@@ -82,6 +82,35 @@ def _cmd_generate_benchmark(args):
     return ["BENCHMARK %d %s" % (len(questions), hashlib.sha256(data).hexdigest())]
 
 
+def _cmd_list_candidates(args):
+    from ivik.candidates import LISTING
+    return ["%s %s" % pair for pair in LISTING]
+
+
+def _cmd_run_experiment(args):
+    from ivik.runner import RunnerError, parse_candidates, run_experiment
+    from ivik.benchmark import BenchmarkError
+    from ivik.world import WorldError
+    try:
+        names = parse_candidates(args.candidates, args.include_oracle)
+        run_id, results, path = run_experiment(
+            args.seed, args.size, args.mutations, args.per_category, names,
+            args.include_oracle)
+    except (RunnerError, WorldError, BenchmarkError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write run: %s" % exc)
+    lines = ["RUN %s" % run_id]
+    for r in results:
+        if r["status"] == "skipped":
+            lines.append("CANDIDATE %s skipped: %s" % (r["name"], r["reason"]))
+        else:
+            lines.append("CANDIDATE %s accuracy=%.3f failures=%d"
+                         % (r["name"], r["accuracy"], r["failures"]))
+    lines.append("RESULT %s" % path)
+    return lines
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -104,6 +133,18 @@ def build_parser():
     p.add_argument("--out", required=True)
     p.add_argument("--per-category", type=int, default=5)
     p.set_defaults(func=_cmd_generate_benchmark)
+
+    p = sub.add_parser("list-candidates", help="list candidates and roles")
+    p.set_defaults(func=_cmd_list_candidates)
+
+    p = sub.add_parser("run-experiment", help="run an experiment and record it")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--candidates", default="none,grep,sqlite-fts")
+    p.add_argument("--include-oracle", action="store_true")
+    p.set_defaults(func=_cmd_run_experiment)
     return parser
 
 
