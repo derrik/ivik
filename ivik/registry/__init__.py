@@ -41,3 +41,9 @@ def read_registry(base):
         return []
     with open(path, encoding="utf-8") as handle:
         return [json.loads(l) for l in handle if l.strip()]
+
+
+def list_runs(base):
+    """Return list of run records sorted by run_id."""
+    registry = read_registry(base)
+    return sorted(registry, key=lambda r: r.get("run_id", ""))

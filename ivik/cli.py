@@ -111,6 +111,67 @@ def _cmd_run_experiment(args):
     return lines
 
 
+def _cmd_list_runs(args):
+    from ivik import registry
+    base = registry.home()
+    runs = registry.list_runs(base)
+    lines = []
+    for run in runs:
+        cand_names = [c["name"] for c in run.get("candidates", []) if c.get("status") == "ok"]
+        lines.append("%s seed=%d size=%d candidates=%s" % (
+            run["run_id"], run["seed"], run["size"], ",".join(cand_names)))
+    return lines
+
+
+def _cmd_export_results(args):
+    from ivik import registry
+    base = registry.home()
+    runs = registry.list_runs(base)
+    if args.run:
+        runs = [r for r in runs if r["run_id"] == args.run]
+        if not runs:
+            raise CLIError("unknown run: %s" % args.run)
+    if args.format == "json":
+        import json
+        output = json.dumps(runs, sort_keys=True)
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                f.write(output)
+            return []
+        return [output]
+    elif args.format == "csv":
+        lines = ["run_id,candidate,competitive,accuracy,direct,paraphrase,reverse,multihop,correction,unanswerable,failures,ingestion_seconds,avg_query_latency_ms,storage_bytes,tokens"]
+        for run in runs:
+            for cand in run.get("candidates", []):
+                if cand["status"] == "skipped":
+                    continue
+                row = [
+                    run["run_id"],
+                    cand["name"],
+                    "true" if cand.get("competitive", False) else "false",
+                    "%.6f" % cand["accuracy"] if cand["accuracy"] is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("direct", "") if cand["accuracy_by_category"].get("direct") is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("paraphrase", "") if cand["accuracy_by_category"].get("paraphrase") is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("reverse", "") if cand["accuracy_by_category"].get("reverse") is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("multihop", "") if cand["accuracy_by_category"].get("multihop") is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("correction", "") if cand["accuracy_by_category"].get("correction") is not None else "",
+                    "%.6f" % cand["accuracy_by_category"].get("unanswerable", "") if cand["accuracy_by_category"].get("unanswerable") is not None else "",
+                    str(cand["failures"]),
+                    "%.6f" % cand["ingestion_seconds"],
+                    "%.6f" % cand["avg_query_latency_ms"],
+                    str(cand["storage_bytes"]),
+                    str(cand["tokens"]) if cand["tokens"] is not None else "",
+                ]
+                lines.append(",".join(row))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines))
+            return []
+        return ["\n".join(lines)]
+    else:
+        raise CLIError("unknown format: %s" % args.format)
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -145,6 +206,15 @@ def build_parser():
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.add_argument("--include-oracle", action="store_true")
     p.set_defaults(func=_cmd_run_experiment)
+
+    p = sub.add_parser("list-runs", help="list saved experiment runs")
+    p.set_defaults(func=_cmd_list_runs)
+
+    p = sub.add_parser("export-results", help="export run results")
+    p.add_argument("--format", choices=["json", "csv"], default="json")
+    p.add_argument("--run")
+    p.add_argument("--out")
+    p.set_defaults(func=_cmd_export_results)
     return parser
 
 
