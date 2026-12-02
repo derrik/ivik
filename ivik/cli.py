@@ -1,0 +1,95 @@
+"""Command-line dispatcher for IVIK."""
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+
+
+class CLIError(Exception):
+    """User-facing error: printed as 'error: <msg>' with exit code 2."""
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise CLIError(message)
+
+
+def _cmd_generate_world(args):
+    from ivik.world import WorldError, dump_world, generate_world
+    try:
+        world = generate_world(args.seed, args.size, args.mutations)
+    except WorldError as exc:
+        raise CLIError(str(exc))
+    data = dump_world(world)
+    try:
+        os.makedirs(args.out, exist_ok=True)
+        with open(os.path.join(args.out, "world.json"), "wb") as handle:
+            handle.write(data)
+    except OSError as exc:
+        raise CLIError("cannot write world: %s" % exc)
+    return ["WORLD %s" % hashlib.sha256(data).hexdigest()]
+
+
+def load_world(world_dir):
+    path = os.path.join(world_dir, "world.json")
+    if not os.path.isfile(path):
+        raise CLIError("world not found: %s" % path)
+    try:
+        with open(path, "rb") as handle:
+            return json.loads(handle.read().decode("utf-8"))
+    except (OSError, ValueError) as exc:
+        raise CLIError("cannot read world: %s" % exc)
+
+
+def _cmd_render_corpus(args):
+    from ivik.render import RenderError, get_renderer, write_corpus
+    try:
+        renderer = get_renderer(args.renderer)
+    except RenderError as exc:
+        raise CLIError(str(exc))
+    world = load_world(args.world)
+    try:
+        documents = renderer.render(world)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise CLIError("invalid world: %s" % exc)
+    try:
+        digest = write_corpus(documents, args.out)
+    except OSError as exc:
+        raise CLIError("cannot write corpus: %s" % exc)
+    return ["CORPUS %d %s" % (len(documents), digest)]
+
+
+def build_parser():
+    parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
+    sub = parser.add_subparsers(dest="command", parser_class=_Parser)
+
+    p = sub.add_parser("generate-world", help="generate a seeded world")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=_cmd_generate_world)
+
+    p = sub.add_parser("render-corpus", help="render a world to Markdown")
+    p.add_argument("--world", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--renderer", default="template")
+    p.set_defaults(func=_cmd_render_corpus)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+        if not getattr(args, "func", None):
+            raise CLIError("a command is required")
+        lines = args.func(args)
+    except CLIError as exc:
+        sys.stderr.write("error: %s\n" % exc)
+        return 2
+    for line in lines:
+        sys.stdout.write(line + "\n")
+    return 0
