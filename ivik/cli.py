@@ -61,6 +61,27 @@ def _cmd_render_corpus(args):
     return ["CORPUS %d %s" % (len(documents), digest)]
 
 
+def _cmd_generate_benchmark(args):
+    from ivik.benchmark import BenchmarkError, dump_json, generate_benchmark
+    world = load_world(args.world)
+    try:
+        questions, answers = generate_benchmark(world, args.per_category)
+    except BenchmarkError as exc:
+        raise CLIError(str(exc))
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        raise CLIError("invalid world: %s" % exc)
+    data = dump_json(questions)
+    try:
+        os.makedirs(args.out, exist_ok=True)
+        with open(os.path.join(args.out, "questions.json"), "wb") as handle:
+            handle.write(data)
+        with open(os.path.join(args.out, "answers.json"), "wb") as handle:
+            handle.write(dump_json(answers))
+    except OSError as exc:
+        raise CLIError("cannot write benchmark: %s" % exc)
+    return ["BENCHMARK %d %s" % (len(questions), hashlib.sha256(data).hexdigest())]
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -77,6 +98,12 @@ def build_parser():
     p.add_argument("--out", required=True)
     p.add_argument("--renderer", default="template")
     p.set_defaults(func=_cmd_render_corpus)
+
+    p = sub.add_parser("generate-benchmark", help="generate questions and answers")
+    p.add_argument("--world", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--per-category", type=int, default=5)
+    p.set_defaults(func=_cmd_generate_benchmark)
     return parser
 
 
