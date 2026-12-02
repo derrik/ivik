@@ -1,0 +1,17 @@
+Create the initial research infrastructure for IVIK (Independent Versioned Information and Knowledge), a standalone, architecture-agnostic, local-first knowledge engine intended to serve frontier language models and other intelligent systems. The ultimate knowledge architecture must be selected through reproducible experimental evidence, not predetermined technological preferences. This milestone is exclusively about building a working experimental laboratory, not the production knowledge engine.
+
+Implement a modular Python project containing a seeded deterministic fictional science-fiction universe generator, a natural-language document renderer, a benchmark question generator, an interchangeable knowledge-system adapter interface, an experiment runner, an independent evaluator, and a persistent experiment results registry.
+
+The fictional universe must contain internally consistent star systems, planets, settlements, characters, factions, relationships, and historical events. Generate canonical structured ground truth independently of the natural-language corpus. Support multiple world seeds, configurable world sizes, and chronological knowledge mutations. Use deterministic document templates initially, with an extensible renderer interface for future LLM-generated prose.
+
+Generate benchmark scenarios covering direct factual recall, paraphrased questions, reverse relationships, multi-hop relationships, knowledge correction, and questions whose answers are not available in the supplied corpus. Distinguish objectively true information from information available to the candidate at a given point in time.
+
+Implement initial candidates using Markdown with ripgrep and SQLite full-text search, plus a no-knowledge control. Provide a common optional frontier-LLM adapter for end-to-end evaluation, without requiring external API access for deterministic unit and integration tests. Include an oracle candidate strictly for validating the evaluation infrastructure, excluded from competitive results.
+
+Candidates must receive only the permitted natural-language corpus, queries, and public experiment configuration. Canonical world state, expected answers, held-out seeds, and evaluation logic must remain isolated from candidate execution. Do not allow candidates to generate or modify their own correctness scores.
+
+Record dataset hashes, seeds, configurations, code revisions, candidate versions, model identifiers, raw answers, accuracy by scenario category, ingestion time, query latency, storage usage, token consumption where applicable, and execution failures. Support repeatable experiments from a single CLI command and machine-readable result exports.
+
+Prioritize simple implementations, explicit contracts, deterministic tests, modularity, reproducibility, and documentation. Establish strict dependency boundaries between world generation, benchmarking, candidate implementations, and evaluation. IVIK must have no dependencies on Workbench or its conventions.
+
+Deliver a complete working vertical slice, including a documented research charter, architecture decisions, CLI usage, automated tests, sample generated corpus, sample benchmark, and an actual successfully executed experiment comparing the initial baselines. Do not fabricate experimental results. Do not implement neural memory, fine-tuning, vector retrieval, or production serving in this milestone. Make reasonable provisional engineering decisions and document them for subsequent human review.

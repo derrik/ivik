@@ -1,0 +1,125 @@
+{
+  "schema": "anvil.plan/v1",
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "World, corpus and benchmark",
+      "tasks": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Candidates, experiments, registry, docs",
+      "tasks": [
+        "T3",
+        "T4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "World generator and corpus renderer",
+      "kind": "implement",
+      "description": "Create ivik.py (argparse dispatcher, error handling: 'error: msg' to stderr, exit 2) and packages ivik/world (seeded generator using random.Random(seed), mutations) and ivik/render (Renderer interface + deterministic TemplateRenderer). Implement generate-world and render-corpus per usage.",
+      "depends_on": [],
+      "criteria": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5"
+      ],
+      "commands": [
+        "generate-world",
+        "render-corpus"
+      ],
+      "files": [
+        "ivik.py",
+        "ivik/__init__.py",
+        "ivik/world/",
+        "ivik/render/",
+        "ivik/cli.py"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Benchmark generator",
+      "kind": "implement",
+      "description": "Create ivik/benchmark producing questions.json and answers.json for the six categories (direct, paraphrase, reverse, multihop, correction, unanswerable) with as_of semantics and availability flags; add generate-benchmark to the CLI.",
+      "depends_on": [
+        "T1"
+      ],
+      "criteria": [
+        "AC6",
+        "AC7",
+        "AC8"
+      ],
+      "commands": [
+        "generate-benchmark"
+      ],
+      "files": [
+        "ivik/benchmark/",
+        "ivik/cli.py"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Candidates, evaluator, experiment runner, registry",
+      "kind": "implement",
+      "description": "Create ivik/candidates (adapter interface, none, grep via rg with Python fallback, sqlite-fts, llm via urllib), ivik/validation/oracle.py, ivik/evaluation (scorer, metrics), ivik/runner and ivik/registry (registry.jsonl, run dirs, result.json). Add list-candidates and run-experiment.",
+      "depends_on": [
+        "T2"
+      ],
+      "criteria": [
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "commands": [
+        "list-candidates",
+        "run-experiment"
+      ],
+      "files": [
+        "ivik/candidates/",
+        "ivik/validation/",
+        "ivik/evaluation/",
+        "ivik/runner/",
+        "ivik/registry/",
+        "ivik/cli.py"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Exports, docs, tests, samples",
+      "kind": "implement",
+      "description": "Add list-runs and export-results (json/csv). Write docs/CHARTER.md, docs/decisions/ ADRs, README with CLI usage, unittest suite under tests/, and run a real experiment to commit samples/ (corpus, questions, result.json) with the documented seed.",
+      "depends_on": [
+        "T3"
+      ],
+      "criteria": [
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "commands": [
+        "list-runs",
+        "export-results"
+      ],
+      "files": [
+        "docs/",
+        "README.md",
+        "tests/",
+        "samples/",
+        "ivik/cli.py"
+      ]
+    }
+  ]
+}
