@@ -15,7 +15,8 @@ def main():
     from os_sandbox import restrict
     setup = json.loads(sys.stdin.readline())
     security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'],
-                        address_space_mb=setup.get('address_space_mb'))
+                        address_space_mb=setup.get('address_space_mb'),
+                        cpu_seconds=setup.get('cpu_seconds'))
     if setup.get('model_dir'):
         # Model-backed retriever: the verified artifact directory and the
         # optional inference packages become visible inside this worker only.

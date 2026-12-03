@@ -32,10 +32,12 @@ class Program(ctypes.Structure):
     _fields_ = [('length', ctypes.c_ushort), ('filters', ctypes.POINTER(Filter))]
 
 
-def restrict(read_paths, write_paths, executable_paths, address_space_mb=None):
+def restrict(read_paths, write_paths, executable_paths, address_space_mb=None,
+             cpu_seconds=None):
     """Confine a candidate worker. ``address_space_mb`` is the address-space
-    cap: the default fits stdlib candidates; model-backed workers pass a
-    larger value for torch/transformers. Never runs without a limit."""
+    cap and ``cpu_seconds`` the CPU-time cap (all threads together): the
+    defaults fit stdlib candidates; model-backed workers pass larger values
+    for torch/transformers. Never runs without a limit."""
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise RuntimeError('OS isolation requires Linux x86_64; no unsafe fallback')
     libc = ctypes.CDLL(None, use_errno=True)
@@ -92,7 +94,8 @@ def restrict(read_paths, write_paths, executable_paths, address_space_mb=None):
     resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024**2, 16 * 1024**2))
     cap_mb = 512 if address_space_mb is None else int(address_space_mb)
     resource.setrlimit(resource.RLIMIT_AS, (cap_mb * 1024**2, cap_mb * 1024**2))
-    resource.setrlimit(resource.RLIMIT_CPU, (120, 120))
+    cpu = 120 if cpu_seconds is None else int(cpu_seconds)
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
     return {'backend': 'landlock-seccomp', 'landlock_abi': abi,
             'protocol': 1, 'network': 'denied', 'fail_closed': True}
 

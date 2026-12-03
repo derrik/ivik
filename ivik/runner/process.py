@@ -78,6 +78,7 @@ class CandidateProcess:
             model_dir = None
             dep_paths = []
             address_space_mb = 512
+            cpu_seconds = 120
             if self.model_key is not None:
                 # Read-only access to the verified model directory and the
                 # optional inference packages' install path, nothing else.
@@ -96,6 +97,9 @@ class CandidateProcess:
                 # torch/transformers address space: qwen3-0.6b in fp32 peaks
                 # near 9.2 GB of virtual memory on CPU (about 4 GB resident).
                 address_space_mb = 16384
+                # CPU time counts every inference thread: qwen3-0.6b in fp32
+                # spends about 50 CPU-seconds embedding one 189-line world.
+                cpu_seconds = 1800
             self.process = subprocess.Popen(
                 [sys.executable, '-I', '-S', '-B', str(code / 'worker.py')],
                 cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -108,7 +112,8 @@ class CandidateProcess:
                         'executables': executables, 'model_dir': model_dir,
                         'embed_device': os.environ.get('IVIK_EMBED_DEVICE', 'auto'),
                         'dep_paths': dep_paths,
-                        'address_space_mb': address_space_mb})
+                        'address_space_mb': address_space_mb,
+                        'cpu_seconds': cpu_seconds})
             reply = self._receive()
             if not reply.get('ok'):
                 raise WorkerError('OS isolation setup failed')

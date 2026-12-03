@@ -1,8 +1,9 @@
 """Model-backed workers inside the OS boundary.
 
 The setup tests always run: they check what a model-backed worker is granted
-(read access to /dev/urandom, which torch opens at import, and a 16 GiB
-address-space cap, which qwen3-0.6b needs in fp32) and that ordinary workers
+(read access to /dev/urandom, which torch opens at import, a 16 GiB
+address-space cap, which qwen3-0.6b needs in fp32, and a 1800 s CPU-time cap,
+since qwen3-0.6b spends about 150 CPU-seconds on one world) and that ordinary workers
 get neither. The end-to-end tests run only where torch imports in this
 interpreter and the model's verified artifacts are in IVIK_MODEL_DIR; they
 run each neural retriever through search-corpus in the real sandbox.
@@ -51,6 +52,7 @@ class ModelWorkerSetupTests(unittest.TestCase):
         self.assertIn('/dev/urandom', setup['read_paths'])
         self.assertIn(models, setup['read_paths'])
         self.assertEqual(setup['address_space_mb'], 16384)
+        self.assertEqual(setup['cpu_seconds'], 1800)
         self.assertEqual(setup['model_dir'], models)
 
     def test_ordinary_worker_gets_no_model_grants(self):
@@ -58,6 +60,7 @@ class ModelWorkerSetupTests(unittest.TestCase):
             setup = self.setup_for(name)
             self.assertNotIn('/dev/urandom', setup['read_paths'], name)
             self.assertEqual(setup['address_space_mb'], 512, name)
+            self.assertEqual(setup['cpu_seconds'], 120, name)
             self.assertIsNone(setup['model_dir'], name)
             self.assertEqual(setup['dep_paths'], [], name)
 
@@ -107,6 +110,22 @@ class ModelWorkerSearchTests(unittest.TestCase):
 
     def test_qwen3(self):
         self.check('qwen3-0.6b')
+
+    def test_qwen3_full_world_fits_worker_limits(self):
+        # A whole V3 world (about 190 lines plus 29 queries) costs qwen3-0.6b
+        # roughly 150 CPU-seconds across threads: more than the 120 s cap of
+        # ordinary workers, which once killed it silently.
+        if not _model_ready('qwen3-0.6b'):
+            self.skipTest('torch or verified qwen3-0.6b artifacts unavailable')
+        with tempfile.TemporaryDirectory() as home:
+            done = subprocess.run(
+                [sys.executable, 'ivik.py', 'run-retrieval', '--seeds', '1',
+                 '--candidates', 'dense-qwen3-0.6b', '--depths', '8',
+                 '--token-budgets', '64'],
+                cwd=ROOT, env=dict(os.environ, IVIK_HOME=home, IVIK_EMBED_DEVICE='cpu'),
+                capture_output=True, text=True, timeout=900)
+        self.assertEqual(done.returncode, 0, done.stderr[-2000:])
+        self.assertIn('COST dense-qwen3-0.6b ingest_ms=', done.stdout)
 
 
 if __name__ == '__main__':
