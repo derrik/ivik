@@ -83,6 +83,9 @@ class CandidateProcess:
                 # optional inference packages' install path, nothing else.
                 model_dir = _retrieval_registry.model_dir()
                 read_paths.append(str(model_dir))
+                # torch's C++ runtime opens /dev/urandom at import; it is an
+                # entropy source and exposes no data.
+                read_paths.append('/dev/urandom')
                 seen = set()
                 for path in (sysconfig.get_path('purelib'),
                              sysconfig.get_path('platlib')):
@@ -90,7 +93,9 @@ class CandidateProcess:
                         seen.add(path)
                         dep_paths.append(path)
                         read_paths.append(path)
-                address_space_mb = 8192  # torch/transformers address space
+                # torch/transformers address space: qwen3-0.6b in fp32 peaks
+                # near 9.2 GB of virtual memory on CPU (about 4 GB resident).
+                address_space_mb = 16384
             self.process = subprocess.Popen(
                 [sys.executable, '-I', '-S', '-B', str(code / 'worker.py')],
                 cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

@@ -75,6 +75,12 @@ insertion or hash order.
   otherwise they are recorded as `unpinned` and hub downloads refuse to run
   rather than trusting an unverified commit — `unpinned` is the honest value
   and can be replaced by `resolve_commit()` where the hub is reachable.
+  All three were pinned on 2026-12-03 from a host that could reach the hub
+  (minilm `1110a243…`, bge-small `5c38ec7c…`, qwen3-0.6b `97b0c614…`;
+  full ids in the registry), after checking every listed file exists at
+  that commit. minilm's maximum sequence length was corrected from 512 to
+  its documented 256 (`sentence_bert_config.json`); corpus lines are far
+  shorter, so no result depends on it.
 * `fetch-model` copies/downloads every listed file into
   `$IVIK_MODEL_DIR/<key>/files/` and writes `manifest.json`
   (`{model, repo, revision, source, files: {name: sha256}}`). A retriever is
@@ -82,7 +88,11 @@ insertion or hash order.
   dependency (`torch`, see `requirements-embeddings.txt`) imports; reasons:
   `model artifacts missing`, `do not match manifest`, `optional dependency
   missing`. Workers may read the verified model directory and the package
-  install path, and never have network access.
+  install path, and never have network access. They may also read
+  `/dev/urandom` (torch's runtime opens it at import) and have a 16 GiB
+  address-space cap (qwen3-0.6b in fp32 peaks near 9.2 GB virtual on CPU).
+  Both were found when the models first ran in the sandbox on 2026-12-03;
+  before that no neural model had executed inside a worker.
 * Device selection is `IVIK_EMBED_DEVICE` (`cpu|cuda|auto`) and is recorded
   in reports.
 

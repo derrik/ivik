@@ -4,13 +4,23 @@
 # standard library alone; without these packages the model-backed retrievers
 # are reported unavailable and every historical command keeps working.
 #
-# Install:  pip install -r requirements-embeddings.txt
-# CPU-only wheels: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Install (CPU-only torch, the configuration tested on 2026-12-03):
+#   python3 -m venv VENV   (or: uv venv --python /usr/bin/python3.12 VENV)
+#   VENV/bin/pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+#   VENV/bin/pip install -r requirements-embeddings.txt
+# then run IVIK with VENV/bin/python: model-backed workers read the running
+# interpreter's site-packages. A CUDA build of torch also works (precision
+# below); install it from the default index instead of the CPU index.
 #
 # Inference device: IVIK_EMBED_DEVICE=cpu|cuda|auto (auto: cuda if available).
 # Documented precision: fp32 on CPU; fp16 on CUDA (minilm, bge-small) and
 # bf16 on CUDA (qwen3-0.6b). Deterministic: gradients disabled, fixed seeds,
 # fixed right padding, fixed batch order.
-torch==2.3.1
-transformers==4.41.2
-safetensors==0.4.3
+#
+# transformers must be >= 4.51 for Qwen3-Embedding (architecture "qwen3").
+# The earlier pins (torch 2.3.1, transformers 4.41.2) were written without
+# network access and could not load qwen3-0.6b.
+torch==2.15.0
+transformers==5.25.1
+tokenizers==0.23.3
+safetensors==0.8.0

@@ -8,11 +8,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from ivik.retrieval import registry
 from ivik.runner.retrieval import (RetrievalError, freeze_retrieval,
                                    load_configuration, run_retrieval)
 
@@ -108,10 +110,14 @@ class FreezeTests(unittest.TestCase):
                        check=True, capture_output=True, env=os.environ,
                        cwd=str(REPO))
         freeze_retrieval(self.out, candidates="dense-minilm")
-        # Unchanged artifacts: the run proceeds (candidate may still be
-        # skipped for a missing optional dependency, which is not an error).
-        _id, report, _path, _lines = run_retrieval(config=self.out,
-                                                   fresh_worlds=1)
+        # Unchanged artifacts: the run proceeds. The artifacts are dummies, so
+        # the inference dependency is hidden even where torch is installed:
+        # the candidate is skipped for a missing optional dependency, which
+        # is not an error, instead of loading the dummy files.
+        with mock.patch.object(registry, "INFERENCE_DEPENDENCIES",
+                               ("ivik_absent_inference_dependency",)):
+            _id, report, _path, _lines = run_retrieval(config=self.out,
+                                                       fresh_worlds=1)
         self.assertEqual(report["role"], "evaluation")
         with open(os.path.join(os.environ["IVIK_MODEL_DIR"], "minilm",
                                "files", "config.json"), "w") as handle:

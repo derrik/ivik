@@ -74,11 +74,11 @@ class ModelSpec:
         self.builtin = builtin
 
 
-# Revisions recorded as 'unpinned' could not be verified against the
-# Hugging Face API in the environment where this registry was authored;
-# run resolve_commit() to obtain the current commit id or fetch the model
-# from a local --source directory. Never invent a commit id: 'unpinned' is
-# the honest value.
+# Revisions are the Hugging Face commit ids returned by the hub API
+# (resolve_commit) on 2026-12-03, each checked to contain every listed file.
+# They were 'unpinned' before then because the authoring environment could
+# not reach the hub. Never invent a commit id: 'unpinned' is the honest value
+# for a revision that has not been verified.
 _MODELS = (
     ModelSpec(
         key="hash",
@@ -90,8 +90,8 @@ _MODELS = (
     ModelSpec(
         key="minilm",
         repo="sentence-transformers/all-MiniLM-L6-v2",
-        revision="unpinned", dim=384, pooling="mean",
-        query_prefix=None, max_seq=512,
+        revision="1110a243fdf4706b3f48f1d95db1a4f5529b4d41", dim=384, pooling="mean",
+        query_prefix=None, max_seq=256,  # sentence_bert_config.json max_seq_length
         precision_cpu="fp32", precision_gpu="fp16",
         files=(
             "1_Pooling/config.json",
@@ -109,7 +109,7 @@ _MODELS = (
     ModelSpec(
         key="bge-small",
         repo="BAAI/bge-small-en-v1.5",
-        revision="unpinned", dim=384, pooling="cls",
+        revision="5c38ec7c405ec4b44b94cc5a9bb96e735b38267a", dim=384, pooling="cls",
         query_prefix=BGE_QUERY_PREFIX, max_seq=512,
         precision_cpu="fp32", precision_gpu="fp16",
         files=(
@@ -128,7 +128,7 @@ _MODELS = (
     ModelSpec(
         key="qwen3-0.6b",
         repo="Qwen/Qwen3-Embedding-0.6B",
-        revision="unpinned", dim=1024, pooling="last-token",
+        revision="97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", dim=1024, pooling="last-token",
         query_prefix=QWEN_QUERY_PREFIX, max_seq=32768,
         precision_cpu="fp32", precision_gpu="bf16",
         files=(
