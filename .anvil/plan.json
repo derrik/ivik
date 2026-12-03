@@ -3,7 +3,7 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "V3 default and mock-backed frontier core",
+      "title": "Ranked lexical, dense and hybrid retrievers with model registry",
       "tasks": [
         "T1",
         "T2"
@@ -11,7 +11,7 @@
     },
     {
       "id": "M2",
-      "title": "Retrieval, budgets and live adapters",
+      "title": "Retrieval tournament and frontier integration",
       "tasks": [
         "T3",
         "T4"
@@ -19,7 +19,7 @@
     },
     {
       "id": "M3",
-      "title": "Freeze, replay and documentation",
+      "title": "Frozen evaluation, Experiment 004 archive and report",
       "tasks": [
         "T5"
       ]
@@ -28,90 +28,142 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Make benchmark V3 the default for new experiments",
+      "title": "sqlite-bm25, dense-hash and hybrid-hash retrievers, search-corpus and list-retrievers",
       "kind": "implement",
-      "description": "In ivik/cli.py set the --benchmark-version default to 3 for run-experiment and run-multiseed only (leave Python function defaults, generate-benchmark and diagnose-retrieval alone). Update tests/unit/test_run_traces_isolation.py tests that relied on the v1 default to pass --benchmark-version 1 without weakening assertions. Update README (historical reproduction: --benchmark-version 1|2).",
+      "description": "Create ivik/candidates/bm25.py (FTS5 BM25, OR-of-tokens query, Year filter, add/remove), ivik/candidates/dense.py (exact cosine retriever over an embedder interface; HashEmbedder exactly as in usage; incremental add/remove), ivik/candidates/hybrid.py (RRF k=60, top 100). Each implements search(term, as_of) returning ranked hits with scores (top K, K configurable via ingest config, default 8) and answer() returning top-8 lines joined plus evidence_refs. Register in ivik/candidate_specs.py (supports_lifecycle, instrumented; leave LISTING unchanged) and ivik/candidates/__init__.py; extend runner/worker.py and runner/process.py to pass depth and scores. Add a retriever registry module (ivik/retrieval/registry.py) with the ten retriever names, architecture and availability (dense/hybrid non-hash names may report 'model artifacts missing' here; full model support is T2). Add search-corpus and list-retrievers to ivik/cli.py; ensure run-experiment, run-multiseed and run-lifecycle accept the new names and skip unavailable ones. Add unit tests for ranking, tie-breaking, normalisation, fusion and incremental updates/deletion.",
       "depends_on": [],
       "criteria": [
         "AC1",
-        "AC2"
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC10",
+        "AC11",
+        "AC12"
       ],
       "commands": [
+        "search-corpus",
+        "list-retrievers",
         "run-experiment",
-        "run-multiseed"
+        "run-multiseed",
+        "run-lifecycle"
+      ],
+      "files": [
+        "ivik/candidates/bm25.py",
+        "ivik/candidates/dense.py",
+        "ivik/candidates/hybrid.py",
+        "ivik/retrieval/registry.py",
+        "ivik/candidate_specs.py",
+        "ivik/candidates/__init__.py",
+        "ivik/runner/worker.py",
+        "ivik/runner/process.py",
+        "ivik/cli.py",
+        "tests/unit/test_retrievers.py"
       ]
     },
     {
       "id": "T2",
-      "title": "Provider interface, isolated inference broker and run-frontier core",
+      "title": "Embedding model registry, acquisition, verification and optional local inference",
       "kind": "implement",
-      "description": "Create ivik/llm/ (provider interface, mock provider, answer parsing, broker) and ivik/runner/frontier.py; add run-frontier to ivik/cli.py. Broker is a separate subprocess: it receives over stdin only instructions, model settings, question text, as_of and permitted corpus/evidence text; restrict it with Landlock (add a function in ivik/runner/os_sandbox.py that limits filesystem to stdlib, system libs, /etc and CA certs, and its copied code; network allowed), fail closed, without changing candidate restrictions. Sanitized env (only proxy variables). Implement llm-none, llm-corpus, outcomes, trials, artifacts, metrics (reuse evaluation.strict and validation.facts as in runner/measurement.py), mock script, one identical system prompt, --input-price-per-mtok/--output-price-per-mtok and cost_usd. Add tests in tests/unit for isolation, parsing, provider errors, leakage.",
-      "depends_on": [],
+      "description": "Create ivik/retrieval/models.py with pinned entries for hash, minilm, bge-small, qwen3-0.6b (repo, 40-hex revision obtained from the Hugging Face API or 'unpinned' if it cannot be verified, files, dim, pooling, L2 normalisation, max sequence length, precision fp32 on CPU / documented GPU precision, query prefix: bge 'Represent this sentence for searching relevant passages: ', qwen 'Instruct: Given a question about a fictional setting, retrieve corpus lines that answer it\\nQuery:', documents unprefixed). Add list-models and fetch-model (local --source copy or https hub download with urllib, sha256 manifest). Availability checks in the documented order (artifacts missing, manifest mismatch, optional dependency missing via importlib.util.find_spec). Implement a lazily imported torch/transformers embedder (CPU and CUDA per IVIK_EMBED_DEVICE, batching, deterministic) used by dense-\u003cmodel\u003e/hybrid-\u003cmodel\u003e in the worker, granting it read-only access to the model directory and package path only. Add requirements-embeddings.txt with pinned versions and unit tests for registry, manifest verification and unavailability.",
+      "depends_on": [
+        "T1"
+      ],
       "criteria": [
-        "AC3",
-        "AC4",
         "AC5",
         "AC6",
         "AC7",
         "AC8",
-        "AC9",
-        "AC10",
-        "AC11"
+        "AC9"
       ],
       "commands": [
-        "run-frontier"
+        "list-models",
+        "fetch-model"
+      ],
+      "files": [
+        "ivik/retrieval/models.py",
+        "ivik/retrieval/embedders.py",
+        "ivik/retrieval/registry.py",
+        "ivik/runner/process.py",
+        "ivik/cli.py",
+        "requirements-embeddings.txt",
+        "tests/unit/test_models.py"
       ]
     },
     {
       "id": "T3",
-      "title": "Retrieval candidates with one-shot and iterative modes",
+      "title": "run-retrieval: retrieval-only tournament",
       "kind": "implement",
-      "description": "Add llm-grep and llm-sqlite-fts using the existing runner.process.CandidateProcess workers (grep, sqlite-fts) for ingest and retrieval; use evidence_refs, validate each ref is a permitted corpus line (Year \u003c= as_of) and send only those lines. Add --retrieval-mode, --max-tool-calls, the text search protocol, default candidate lists, retrieval latency and storage.",
+      "description": "Create ivik/runner/retrieval.py: build V3 worlds per seed (reuse frontier/measurement world building and hashes), ingest each candidate once per world in an isolated worker, query each question once at max depth, compute depth and token-budget metrics with FactIndex.retrieval_metrics, per-category results, unanswerable_empty, ingest/cold/warm latency, storage, skipped candidates, question-level ranked results, per-world metrics and paired bootstrap comparisons (ivik/evaluation/uncertainty.py). Write $IVIK_HOME/retrieval/rt-NNNN/report.json and the documented stdout. Add run-retrieval (--seeds path) to ivik/cli.py and unit tests.",
       "depends_on": [
-        "T2"
+        "T1"
       ],
       "criteria": [
-        "AC12",
         "AC13",
         "AC14",
-        "AC15"
+        "AC15",
+        "AC16"
+      ],
+      "commands": [
+        "run-retrieval"
+      ],
+      "files": [
+        "ivik/runner/retrieval.py",
+        "ivik/cli.py",
+        "tests/unit/test_run_retrieval.py"
       ]
     },
     {
       "id": "T4",
-      "title": "Budgets and live provider adapters with credential protection",
+      "title": "Frontier candidates for new retrievers, retrieval depth and search descriptions",
       "kind": "implement",
-      "description": "Add --max-calls, --max-cost-usd and pricing with pre-call reservation; add openai-chat and anthropic-messages adapters in ivik/llm using urllib inside the broker (no redirects, no proxy for loopback, https required except loopback), --live gating, the unexecuted report (exit 3), and redaction of the key from all response bodies, metadata and errors before they leave the broker. Add unit tests for budgets and credential protection.",
+      "description": "In ivik/runner/frontier.py add llm-\u003cretriever\u003e candidates for the new retrievers (one-shot: worker top-K for the question text; iterative: top-K per search), --retrieval-depth and --search-description (stored in DEFAULT_SETTINGS; configs lacking them default to 8/literal), the changed iterative-mode error message (update tests/unit/test_frontier_retrieval.py accordingly), unavailable-candidate errors before any call. Add the per-architecture 'Search semantics:' sentences in ivik/llm/prompt.py, leaving literal messages byte-identical. Update ivik/cli.py run-frontier/freeze-frontier options and unit tests; replay-frontier must still verify older runs.",
       "depends_on": [
-        "T2"
+        "T1"
       ],
       "criteria": [
-        "AC16",
-        "AC17",
-        "AC18",
         "AC19",
         "AC20",
-        "AC21"
+        "AC21",
+        "AC22"
+      ],
+      "commands": [
+        "run-frontier",
+        "freeze-frontier"
+      ],
+      "files": [
+        "ivik/runner/frontier.py",
+        "ivik/llm/prompt.py",
+        "ivik/cli.py",
+        "tests/unit/test_frontier_retrieval.py",
+        "tests/unit/test_frontier_semantics.py"
       ]
     },
     {
       "id": "T5",
-      "title": "Frozen configurations, fresh worlds, offline replay, docs and pilot record",
+      "title": "Frozen retrieval configs, fresh-world evaluation, Experiment 004 archive and docs",
       "kind": "implement",
-      "description": "Add freeze-frontier, run-frontier --config/--fresh-worlds, replay-frontier and artifact hashes. Write docs/phase-iii.1.md (usage, deterministic datasets vs stochastic models, limitations) and update README. Debug on development seeds with the mock, then freeze a pilot config. Run a small fresh-world live pilot only if IVIK_LLM_API_KEY is actually available, archiving real results under samples/phase-iii.1/; otherwise record there and in the doc that live evaluation remains unexecuted. Never present mock output as live results.",
+      "description": "Add freeze-retrieval and run-retrieval --config/--fresh-worlds (entropy seeds, config_sha256, source-hash and model-manifest checks) in ivik/runner/retrieval.py and ivik/cli.py. Write docs/phase-iii.3.md (methodology, retriever definitions, RRF, model conventions, token approximation, unavoidable differences such as sqlite-fts returning at most 8 lines) and update README. Run Experiment 004A: development sweep over depths/budgets, documented accuracy-efficiency selection, freeze, then \u003e= 20 fresh worlds; attempt dense models only if artifacts and dependencies can be obtained. Run 004B with run-frontier (controls incl. --search-description accurate, $10 cap estimated beforehand) only if IVIK_LLM_API_KEY is available. Archive configs, logs, reports, paired comparisons, Pareto tables and REPORT.md under samples/experiment-004/, recording anything unexecuted; never fabricate.",
       "depends_on": [
+        "T2",
         "T3",
         "T4"
       ],
       "criteria": [
-        "AC22",
-        "AC23",
-        "AC24",
-        "AC25"
+        "AC17",
+        "AC18",
+        "AC23"
       ],
       "commands": [
-        "freeze-frontier",
-        "replay-frontier"
+        "freeze-retrieval"
+      ],
+      "files": [
+        "ivik/runner/retrieval.py",
+        "ivik/cli.py",
+        "docs/phase-iii.3.md",
+        "README.md",
+        "samples/experiment-004/REPORT.md",
+        "tests/unit/test_retrieval_freeze.py"
       ]
     }
   ]

@@ -1,12 +1,12 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Phase III.1: frontier-model orchestration and end-to-end evaluation",
-  "summary": "Make benchmark V3 the default for new experiments and add an end-to-end frontier-LLM evaluation (closed-book, full-corpus, grep and sqlite-fts retrieval) through a provider-independent, isolated inference broker, with a deterministic mock, budgets, cost-limited live mode, frozen configurations, fresh worlds and offline replay.",
+  "title": "IVIK Experiment 004: ranked lexical, dense and hybrid retrieval",
+  "summary": "Add interchangeable retrieval candidates beside the unchanged exact-phrase sqlite-fts: ranked lexical BM25 (SQLite FTS5), dense exact-cosine retrieval with a stdlib reference embedding and optional pinned local models (MiniLM, BGE-small, Qwen3-Embedding-0.6B), and RRF hybrids; model acquisition/verification; a retrieval-only tournament command with frozen configurations and fresh worlds; frontier candidates for the new retrievers with configurable depth and accurate search descriptions; and the Experiment 004 archive and report.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Success: 0.\nUnchanged: generate-world, render-corpus, validate-benchmark, list-candidates, run-lifecycle, list-runs, export-results: as before.\ngenerate-benchmark, diagnose-retrieval: as before (default version 1).\nCHANGED run-experiment, run-multiseed: --benchmark-version now defaults to 3. Explicit 1, 2, 3 behave as before.\n\nNEW run-frontier (--seed INT | --config FILE (--fresh-worlds N | --seed INT))\n [--size INT=5] [--mutations INT=4] [--per-category INT=5]\n [--candidates LIST] [--retrieval-mode one-shot|iterative (default one-shot)] [--trials INT=1]\n [--provider mock|openai-chat|anthropic-messages (default mock)] [--model ID] [--temperature FLOAT (unset: not sent)] [--max-output-tokens INT=256] [--timeout SECONDS(float)=60]\n [--max-context-chars INT=200000] [--max-tool-calls INT=3] [--max-calls INT (unlimited)] [--max-cost-usd FLOAT] [--input-price-per-mtok FLOAT] [--output-price-per-mtok FLOAT]\n [--mock-script FILE] [--live]\nAlways V3. Candidates: llm-none, llm-corpus, llm-grep, llm-sqlite-fts. Default: all four (one-shot); llm-grep,llm-sqlite-fts (iterative). Errors: 'unknown candidate: X'; 'candidate names must be unique'; 'iterative mode supports only llm-grep,llm-sqlite-fts'; '--trials must be at least 1'; 'invalid mock script' (bad file, or non-mock provider).\nMode labels: llm-none closed-book, llm-corpus full-corpus, others one-shot|iterative.\nCall order: world, then candidate (LIST order), then trial, then question.\nStdout (floats %.3f; n/a if no eligible value):\n FRONTIER \u003cfr-NNNN\u003e role=\u003cdevelopment|evaluation\u003e provider=\u003cp\u003e model=\u003cm\u003e mode=\u003cone-shot|iterative\u003e live=\u003cyes|no\u003e\n WORLD seed=\u003cs\u003e questions=\u003cn\u003e            (one per world)\n then three lines per candidate:\n CANDIDATE \u003cname\u003e mode=\u003clabel\u003e trials=\u003ct\u003e responses=\u003cworlds*trials*questions\u003e accuracy=\u003cx\u003e factual=\u003cx\u003e abstention=\u003cx\u003e evidence_recall=\u003cx\u003e evidence_precision=\u003cx\u003e path_recall=\u003cx\u003e failures=\u003crecords whose outcome is not ok\u003e\n OUTCOMES \u003cname\u003e ok=\u003cn\u003e malformed=\u003cn\u003e refusal=\u003cn\u003e timeout=\u003cn\u003e provider_error=\u003cn\u003e context_exceeded=\u003cn\u003e budget_exceeded=\u003cn\u003e tool_limit=\u003cn\u003e retrieval_error=\u003cn\u003e\n USAGE \u003cname\u003e calls=\u003cn\u003e tool_calls=\u003cn\u003e input_tokens=\u003cn\u003e output_tokens=\u003cn\u003e cost_usd=\u003c%.6f|n/a\u003e\n RESULT \u003cpath of result.json\u003e\nFailures count as incorrect (exit 0). evidence_*/path_recall are n/a for llm-none and llm-corpus. cost_usd is n/a (null) without both prices (default model for mock: mock-1).\n\nAnswer contract: the stripped response text must be exactly one JSON object {\"status\":\"answer\",\"value\":\"...\"} or {\"status\":\"abstain\",\"value\":null}; anything else (prose, code fences, extra keys) is 'malformed'. Scored with the strict V3 scorer.\n\nMock: without --mock-script every call returns {\"status\":\"abstain\",\"value\":null}. Script: non-empty JSON array, one entry per call, cycling; entries: {\"text\": STR} (model text), {\"refusal\": STR} (outcome refusal), {\"error\":\"timeout\"}, {\"error\":\"provider_error\"}. Mock usage: positive integer input/output token counts, deterministic.\n\nIterative mode: model may reply {\"tool\":\"search\",\"query\":\"\u003ctext\u003e\"}; retriever runs it (same as_of); lines go in the next call. Each executed search counts in tool_calls. A search request after --max-tool-calls searches =\u003e outcome tool_limit. In one-shot mode such a reply is malformed. No evidence is sent before the first search.\n\nBudgets (run-wide): before each call, if calls made == --max-calls, or --max-cost-usd is set and spent + reservation \u003e max, the call is skipped; record outcome budget_exceeded (all records are still written). Reservation = (UTF-8 bytes of system+all message contents)*input_price/1e6 + max_output_tokens*output_price/1e6. Spent adds each call's usage cost (reservation if no usage). --max-cost-usd without both prices: 'cost limit requires --input-price-per-mtok and --output-price-per-mtok'.\nllm-corpus sends every line of every document with Year \u003c= as_of; if that document text exceeds --max-context-chars, no call, outcome context_exceeded. Same limit for evidence.\n\nLive providers (not mock): require --live ('live providers require --live'), --max-cost-usd \u003e 0 ('live runs require --max-cost-usd') and both prices, and a model (--model or IVIK_LLM_MODEL; 'model required'). If IVIK_LLM_API_KEY is unset/empty: stdout exactly 'LIVE unexecuted: IVIK_LLM_API_KEY not set', exit 3, nothing written. Checked in that order. IVIK_LLM_URL overrides endpoint (defaults https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/messages); it must be https, or http on host 127.0.0.1/localhost, else 'insecure provider URL'. Loopback hosts bypass proxies. No redirects or retries.\n openai-chat: POST header 'Authorization: Bearer KEY', body {model, messages:[{role:system,..},..], max_tokens, temperature if set}; reads choices[0].message.content/.refusal, finish_reason (content_filter =\u003e refusal), usage.prompt_tokens/completion_tokens, model.\n anthropic-messages: headers 'x-api-key', 'anthropic-version: 2023-06-01'; body {model, system, messages, max_tokens, temperature if set}; reads content[] text blocks, stop_reason ('refusal' =\u003e refusal), usage.input_tokens/output_tokens, model.\n Non-2xx, redirect, connection or body error =\u003e provider_error; exceeding --timeout =\u003e timeout.\n\nArtifacts in $IVIK_HOME/frontier/fr-NNNN/ (from fr-0001; not in list-runs):\n result.json: run_id, dataset_role, provider, model, live (bool), retrieval_mode, config (all settings by option name with _ for -, plus system_prompt), worlds [{seed, hashes{world,corpus,benchmark}}], candidates [{name, mode, ingestion_seconds, storage_bytes, avg_{retrieval,model,end_to_end}_latency_ms, calls, tool_calls, input_tokens, output_tokens, cost_usd, outcomes{}, metrics (the six V3 metric names)}], broker {backend:\"landlock\", established:true, fail_closed:true}, reproducibility {dataset:\"deterministic\", model_responses:\"deterministic\" (mock) | \"stochastic\"}, code_revision, source_hashes.\n responses.jsonl: one line per call: world (1-based), candidate, mode, trial (1-based), question_id, call (1-based per record), request {model, system, messages:[{role,content}], max_output_tokens, temperature}, response {text, stop_reason, model, raw (provider body string), metadata (object)} or null, error (null|string), latency_ms, input_tokens, output_tokens, cost_usd.\n records.jsonl: one line per world/candidate/trial/question: world, candidate, mode, trial, question_id, category, question, as_of, outcome, answer (parsed object|null), raw_text, evidence (list of {document,line}; null for llm-none/llm-corpus), expected, correct, {retrieval,model,end_to_end}_latency_ms, input_tokens, output_tokens, tool_calls, cost_usd.\n worlds/\u003ck\u003e/{corpus,public/questions.json,private}.\n\nNEW freeze-frontier --out FILE [any run-frontier option from --size through --output-price-per-mtok]\n Writes FILE (JSON with source_hashes, settings, system_prompt). Stdout 'FROZEN \u003csha256 of FILE\u003e'. Calls no provider, needs no key. Same option errors.\nrun-frontier --config FILE: uses its settings; only --seed, --fresh-worlds, --mock-script, --live may accompany it, else 'settings are fixed by --config'. 'invalid config' if unreadable; 'implementation changed since configuration was frozen' if source_hashes differ. --fresh-worlds N (1..20, else '--fresh-worlds must be 1..20'; without --config: '--fresh-worlds requires --config') draws seeds from system entropy, role=evaluation; result.json has config_sha256. --seed gives role=development.\n\nNEW replay-frontier --run fr-NNNN\n Offline (no provider/network/key): re-parses recorded responses and re-scores; modifies nothing. Stdout: 'REPLAY fr-NNNN' then the original CANDIDATE, OUTCOMES, USAGE lines, then 'MATCH yes' (exit 0) or 'MATCH no' (exit 1) if recomputed outcomes/correctness differ from records.jsonl. result.json stores responses_sha256 and records_sha256; a differing file =\u003e 'recorded artifacts do not match: \u003cfilename\u003e'. Unknown id =\u003e 'unknown run: \u003cid\u003e'.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Floats %.3f; 'n/a' when no eligible value. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates (output unchanged), diagnose-retrieval, replay-frontier, list-runs, export-results.\n\nRETRIEVERS (one evidence unit = one content line: non-empty, not '# ' heading, not 'Year:'; only lines of documents with Year \u003c= as_of are candidates). Order: sqlite-fts, sqlite-bm25, dense-hash, dense-minilm, dense-bge-small, dense-qwen3-0.6b, hybrid-hash, hybrid-minilm, hybrid-bge-small, hybrid-qwen3-0.6b.\n sqlite-fts: existing exact phrase, unranked (document, line order), score n/a.\n sqlite-bm25: FTS5 unicode61; query = distinct lowercase [a-z0-9]+ tokens, each quoted, joined by OR (none =\u003e no hits); score = -bm25() (k1 1.2, b 0.75).\n dense-hash: stdlib reference. tok = lowercase [a-z0-9]+ tokens; features per text: each token 'w:'+tok and each char trigram of '#'+tok+'#' as 'c:'+tri; index int(sha256(feature utf-8).hexdigest(),16)%256, +1 each; L2-normalised; score = cosine (dot); lines with score \u003c= 0 excluded.\n dense-\u003cmodel\u003e: model from list-models, exact cosine over all candidate lines, L2-normalised vectors.\n hybrid-\u003cx\u003e: reciprocal rank fusion of sqlite-bm25 and dense-\u003cx\u003e, each top 100: score = sum 1/(60+rank), rank 1-based.\n Ranked retrievers sort by score desc, then document name asc, then line asc; return top K.\n Unavailable reason (dense/hybrid non-hash, first that applies): 'model artifacts missing: \u003ckey\u003e' | 'model artifacts do not match manifest: \u003ckey\u003e' | 'optional dependency missing: \u003cmodule\u003e'.\n\nNEW list-retrievers: per retriever in order: 'RETRIEVER \u003cname\u003e architecture=\u003cexact-phrase|bm25|dense|hybrid\u003e model=\u003ckey|-\u003e status=available' or '... status=unavailable: \u003creason\u003e'. Exit 0.\n\nNEW list-models: per model (hash, minilm, bge-small, qwen3-0.6b): 'MODEL \u003ckey\u003e repo=\u003crepo|-\u003e revision=\u003c40 lowercase hex|unpinned|-\u003e dim=\u003cn\u003e pooling=\u003chashing|mean|cls|last-token\u003e normalize=l2 query_prefix=\u003cyes|no\u003e files=\u003ccomma list|-\u003e status=\u003cbuiltin|missing|verified|mismatch\u003e'. hash: repo=- revision=- dim=256 pooling=hashing query_prefix=no files=- status=builtin. minilm: sentence-transformers/all-MiniLM-L6-v2, 384, mean, no. bge-small: BAAI/bge-small-en-v1.5, 384, cls, yes. qwen3-0.6b: Qwen/Qwen3-Embedding-0.6B, 1024, last-token, yes.\n\nNEW fetch-model --model KEY [--source DIR]: copies (from DIR, offline) or downloads (https://huggingface.co/\u003crepo\u003e/resolve/\u003crevision\u003e/\u003cfile\u003e) each listed file into $IVIK_MODEL_DIR/\u003ckey\u003e/files/ and writes $IVIK_MODEL_DIR/\u003ckey\u003e/manifest.json {model, repo, revision, source:'local'|'hub', files:{name: sha256}}. Stdout 'FETCHED \u003ckey\u003e files=\u003cn\u003e manifest=\u003csha256 of manifest.json\u003e'. Errors: 'unknown model: \u003ck\u003e'; 'model needs no artifacts: hash'; 'source missing file: \u003cname\u003e'; without --source: 'model revision not pinned: \u003ckey\u003e', 'cannot fetch model: \u003creason\u003e'. On error no manifest is written.\n\nNEW search-corpus --corpus DIR --retriever NAME --query TEXT --as-of INT [--depth INT=8]: runs the retriever in the isolated worker. Stdout 'SEARCH \u003cname\u003e hits=\u003cn\u003e' then per hit 'HIT \u003crank\u003e \u003cdocument\u003e:\u003cline\u003e score=\u003c%.6f|n/a\u003e \u003cline text\u003e' (sqlite-fts: first K in document,line order). Errors: 'unknown retriever: X'; 'corpus not found: DIR'; '--depth must be at least 1'; 'retriever unavailable: \u003cname\u003e: \u003creason\u003e'.\n\nCHANGED run-experiment, run-multiseed: --candidates also accepts sqlite-bm25, dense-*, hybrid-*; answer = top-8 line texts joined by ' ' ('unknown' if none), evidence_refs = those lines; unavailable =\u003e 'CANDIDATE \u003cname\u003e skipped: \u003creason\u003e'. Defaults and other output unchanged.\nCHANGED run-lifecycle: also accepts sqlite-bm25, dense-*, hybrid-* (incremental add/remove; INGEST \u003cname\u003e full=1 incremental=2). Unavailable: 'candidate unavailable: \u003cname\u003e: \u003creason\u003e'.\n\nNEW run-retrieval (--seeds LIST | --config FILE --fresh-worlds N) [--size 5] [--mutations 4] [--per-category 5] [--candidates LIST=sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash] [--depths LIST=1,3,5,8,16] [--token-budgets LIST=32,64,128,256] [--bootstrap-replicates INT=5000]. Benchmark V3, no LLM. Each question text is the query, retrieved once at max depth; depth k = first k; budget b = longest prefix whose total tokens (whitespace words of line texts) \u003c= b. recall/precision/path_recall: means over answerable questions of the V3 evidence metrics on those refs. unanswerable_empty: fraction of unanswerable questions with zero lines. cold_ms: first query per world; warm: the others.\nStdout: 'RETRIEVAL rt-NNNN role=\u003cdevelopment|evaluation\u003e worlds=\u003cw\u003e questions=\u003ctotal\u003e'; per world 'WORLD seed=\u003cs\u003e questions=\u003cn\u003e world_hash=\u003chex\u003e corpus_hash=\u003chex\u003e benchmark_hash=\u003chex\u003e'; per candidate (list order): per depth 'DEPTH \u003cc\u003e k=\u003ck\u003e recall=\u003cx\u003e precision=\u003cx\u003e path_recall=\u003cx\u003e unanswerable_empty=\u003cx\u003e', per budget 'BUDGET \u003cc\u003e tokens=\u003cb\u003e recall=\u003cx\u003e precision=\u003cx\u003e path_recall=\u003cx\u003e mean_lines=\u003cx\u003e', then 'COST \u003cc\u003e ingest_ms=\u003cx\u003e cold_ms=\u003cx\u003e warm_p50_ms=\u003cx\u003e warm_p95_ms=\u003cx\u003e storage_bytes=\u003cn\u003e'; an unavailable candidate prints only 'SKIPPED \u003cc\u003e \u003creason\u003e'. Last 'REPORT \u003cpath\u003e' ($IVIK_HOME/retrieval/rt-NNNN/report.json).\nErrors: 'unknown candidate: X'; 'candidate names must be unique'; 'seeds must be distinct'; 'depths must be positive integers'; 'token budgets must be positive integers'; '--fresh-worlds requires --config'; '--config requires --fresh-worlds'; '--fresh-worlds must be between 1 and 100'; 'settings are fixed by --config'; 'implementation changed since configuration was frozen'; 'model artifacts changed since configuration was frozen'.\n\nNEW freeze-retrieval --out FILE [run-retrieval settings except --seeds/--config/--fresh-worlds]: stdout 'FROZEN \u003csha256 of FILE\u003e'.\n\nCHANGED run-frontier, freeze-frontier: candidates also llm-\u003cr\u003e for every retriever r except sqlite-fts (llm-sqlite-fts, llm-grep unchanged); valid in one-shot and iterative. New --retrieval-depth INT=8 (K for llm-\u003cnew\u003e one-shot evidence for the question text and per search; error '--retrieval-depth must be at least 1') and --search-description literal|accurate (default literal: all messages byte-identical to before). Iterative + accurate: the first user message gets, between the offer paragraph and the question, a paragraph 'Search semantics: \u003cS\u003e' where S is: llm-grep 'each search returns every line containing the query text as one contiguous case-insensitive substring; prefer a single name or short phrase.'; llm-sqlite-fts 'each search returns every line containing the query words as one contiguous phrase, in that order (case and punctuation ignored); prefer a single name or short phrase.'; bm25 'each search ranks lines by BM25 keyword relevance to any query word and returns at most K lines.'; dense 'each search ranks lines by semantic similarity to the query and returns at most K lines.'; hybrid 'each search fuses BM25 keyword and semantic rankings and returns at most K lines.' (K = --retrieval-depth). Unavailable: 'candidate unavailable: \u003cname\u003e: \u003creason\u003e'. llm-none/llm-corpus in iterative mode: 'iterative mode supports only retrieval candidates'. result.json settings and frozen configs record retrieval_depth and search_description.",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -17,204 +17,232 @@
       "run-lifecycle",
       "diagnose-retrieval",
       "run-multiseed",
-      "list-runs",
-      "export-results",
       "run-frontier",
       "freeze-frontier",
-      "replay-frontier"
+      "replay-frontier",
+      "list-runs",
+      "export-results",
+      "list-retrievers",
+      "list-models",
+      "fetch-model",
+      "search-corpus",
+      "run-retrieval",
+      "freeze-retrieval"
     ],
     "environment": [
       {
         "name": "IVIK_HOME",
-        "purpose": "Directory for runs, studies and frontier artifacts (default ./.ivik_home)"
+        "purpose": "Directory for runs, registry, frontier and retrieval studies (default ./.ivik_home)."
+      },
+      {
+        "name": "IVIK_MODEL_DIR",
+        "purpose": "Directory holding fetched embedding model artifacts and their manifests (default $IVIK_HOME/models)."
+      },
+      {
+        "name": "IVIK_EMBED_DEVICE",
+        "purpose": "Embedding inference device for optional models: cpu, cuda or auto (default auto: cuda if available else cpu); recorded in reports."
       },
       {
         "name": "IVIK_LLM_API_KEY",
-        "purpose": "Provider credential for live runs (default unset); given only to the inference broker"
+        "purpose": "API key for live frontier providers (unchanged)."
       },
       {
         "name": "IVIK_LLM_MODEL",
-        "purpose": "Model id when --model is absent for live providers (default unset)"
+        "purpose": "Default model id for frontier providers (unchanged)."
       },
       {
         "name": "IVIK_LLM_URL",
-        "purpose": "Endpoint override for live providers (default: provider's public endpoint)"
+        "purpose": "Optional provider endpoint override (unchanged)."
       }
     ]
   },
   "requirements": [
     {
       "id": "R1",
-      "text": "Benchmark V3 is the default for new experiments (run-experiment, run-multiseed); versions 1 and 2 stay available explicitly."
+      "text": "Add a ranked lexical retriever sqlite-bm25 (SQLite FTS5, BM25) that accepts natural multi-word keyword queries, filters lines by Year \u003c= as_of, ranks by score with deterministic tie-breaking (document, then line) and supports incremental add/remove of documents. The existing sqlite-fts exact-phrase candidate stays byte-for-byte unchanged in behavior."
     },
     {
       "id": "R2",
-      "text": "run-frontier evaluates an LLM end to end on V3 worlds through a provider-independent interface, with closed-book and full-corpus candidates using equal instructions and generation settings."
+      "text": "Add dense retrievers using exact cosine similarity over L2-normalised embeddings: a standard-library reference embedding dense-hash (exactly as defined in usage) and optional local models minilm, bge-small and qwen3-0.6b with pinned repo, revision, dimension, pooling, normalisation, precision, query instruction and preprocessing recorded in a model registry. No vector database or approximate index."
     },
     {
       "id": "R3",
-      "text": "Answers obey the atomic contract; malformed, refusal, timeout, provider and context failures are recorded and counted, never excluded."
+      "text": "Add hybrid retrievers hybrid-\u003cmodel\u003e that fuse sqlite-bm25 and dense-\u003cmodel\u003e rankings by reciprocal rank fusion (k=60, top 100 of each), with deterministic tie-breaking."
     },
     {
       "id": "R4",
-      "text": "Configuration, prompts, raw responses, metadata and the measured metrics are recorded, with repeated trials and a deterministic mock provider."
+      "text": "Heavy dependencies (torch, transformers) are optional: when a model's artifacts are missing, do not match their manifest, or a dependency is missing, the retriever is reported unavailable with the documented reason and every historical command keeps working with the standard library only."
     },
     {
       "id": "R5",
-      "text": "Inference goes through a trusted broker that sees only permitted inputs; no credential, private artifact or ground truth leaks."
+      "text": "fetch-model acquires model artifacts (from a local directory or the pinned hub revision) and records a sha256 manifest under IVIK_MODEL_DIR before any isolated execution; workers get read-only access to that model directory only and never network access."
     },
     {
       "id": "R6",
-      "text": "Retrieval candidates feed evidence from the existing grep and sqlite-fts workers; one-shot and iterative retrieval are distinct and labelled."
+      "text": "list-retrievers and list-models report every retriever and embedding model with architecture, pinned configuration and availability status."
     },
     {
       "id": "R7",
-      "text": "Explicit budgets are enforced before each call; live providers are opt-in, cost-limited, and reported as unexecuted without credentials."
+      "text": "search-corpus runs a single retriever query over a corpus directory inside the isolated worker and prints the ranked hits with scores."
     },
     {
       "id": "R8",
-      "text": "Configurations can be frozen and used on fresh worlds, and recorded runs can be replayed offline."
+      "text": "run-experiment, run-multiseed and run-lifecycle accept the new retrievers as candidates (lifecycle with incremental insertion, correction and deletion)."
+    },
+    {
+      "id": "R9",
+      "text": "run-retrieval performs retrieval-only evaluation (no LLM calls) over V3 worlds with identical corpus, questions and line granularity for all candidates, reporting evidence recall, precision, complete-path recall, unanswerable behaviour at each depth and token budget, ingestion and cold/warm query latency and storage."
+    },
+    {
+      "id": "R10",
+      "text": "run-retrieval writes a report with question-level ranked results, per-category results, per-world metrics and paired world-level comparisons with bootstrap 95% intervals; results are deterministic for the same seeds."
+    },
+    {
+      "id": "R11",
+      "text": "freeze-retrieval freezes run-retrieval settings, source hashes and model revisions/manifests; run-retrieval --config --fresh-worlds evaluates the frozen configuration on fresh entropy-seeded worlds and refuses to run if source or model artifacts changed."
+    },
+    {
+      "id": "R12",
+      "text": "run-frontier and freeze-frontier support llm-\u003cretriever\u003e candidates for the new retrievers in one-shot and iterative modes with a configurable --retrieval-depth; historical candidates, defaults and messages are unchanged."
+    },
+    {
+      "id": "R13",
+      "text": "run-frontier --search-description accurate gives the model, in iterative mode, an accurate one-sentence description of the candidate's search semantics (exact text in usage); literal keeps current messages."
+    },
+    {
+      "id": "R14",
+      "text": "Archive Experiment 004 (004A retrieval tournament, 004B frontier tournament within a $10 budget) under samples/experiment-004/ with configurations, logs, raw results, paired comparisons and a research report; record unexecuted parts honestly and never fabricate results."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "run-experiment --seed 1 with no --benchmark-version records benchmark_version 3 and measurement_version 2 and prints METRICS lines. This intentionally changes behavior checked by tests/unit/test_run_traces_isolation.py (test_defaults_to_version_one and the TestGuard/TestIsolation/TestTraces tests that rely on the v1 default); those tests must be updated to pass --benchmark-version 1, with assertions otherwise unchanged."
+      "text": "Given a corpus directory with one document a.md whose lines are '# A', 'Year: 1', 'Zorvath commands the fleet.' (line 3) and 'The fleet sails north.' (line 4), when 'search-corpus --corpus DIR --retriever sqlite-bm25 --query \"who commands zorvath fleet\" --as-of 5' runs, then it exits 0, prints 'SEARCH sqlite-bm25 hits=2' first and the first HIT line is 'HIT 1 \u003cdoc\u003e:3 score=\u003cpositive %.6f\u003e Zorvath commands the fleet.'"
     },
     {
       "id": "AC2",
       "requirement": "R1",
-      "text": "run-multiseed --seeds 1,2,3,4,5 --candidates none with no --benchmark-version writes a report with benchmark_version 3 and measurement_version 2."
+      "text": "Given two documents a.md and b.md (Year: 1) each with the identical content line 'Kestrel Reach is a moon.', when search-corpus --retriever sqlite-bm25 --query 'kestrel' --as-of 1 runs, then the hits are ranked 1 a.md:3 and 2 b.md:3 with equal scores; and when a document's Year is greater than --as-of, none of its lines is returned."
     },
     {
       "id": "AC3",
       "requirement": "R2",
-      "text": "run-frontier --seed 1 --candidates llm-none,llm-corpus (default mock) exits 0 and prints FRONTIER, WORLD, per-candidate CANDIDATE/OUTCOMES/USAGE and RESULT lines as in usage, with mode closed-book and full-corpus, live=no, ok equal to responses, evidence metrics n/a."
+      "text": "Given a corpus line 'Orin Vale rules Tarsis.', when search-corpus --retriever dense-hash --query 'Orin Vale rules Tarsis.' runs, then that line is HIT 1 with score=1.000000 (normalised vectors, cosine 1), every printed score is \u003c= 1.000000, and a query without [a-z0-9] characters (e.g. '!!!') prints 'SEARCH dense-hash hits=0'."
     },
     {
       "id": "AC4",
-      "requirement": "R2",
-      "text": "In responses.jsonl of that run, request.system, max_output_tokens, temperature and model are identical across llm-none and llm-corpus; llm-corpus requests contain corpus lines from documents with Year \u003c= as_of and none from later documents; llm-none requests contain no corpus lines."
+      "requirement": "R3",
+      "text": "Given a corpus and query, when search-corpus --retriever hybrid-hash --depth 3 runs, then exactly min(3, number of fused lines) HIT lines are printed and each score equals, to 6 decimals, the sum over sqlite-bm25 and dense-hash of 1/(60+rank) of that line in their own search-corpus outputs at --depth 100 (a line absent from one list contributes 0), sorted by score desc then document then line."
     },
     {
       "id": "AC5",
-      "requirement": "R3",
-      "text": "With a mock script cycling a correct-format answer, prose, a code-fenced JSON object, an extra-key object, refusal, timeout and provider_error, OUTCOMES counts each (ok, malformed, refusal, timeout, provider_error), records.jsonl holds every record, failures equals the non-ok count, and failed records are incorrect and remain in responses."
+      "requirement": "R4",
+      "text": "Given an empty IVIK_MODEL_DIR, when list-retrievers runs, then it exits 0 and prints 10 RETRIEVER lines in the documented order including 'RETRIEVER sqlite-bm25 architecture=bm25 model=- status=available', 'RETRIEVER dense-hash architecture=dense model=hash status=available' and 'RETRIEVER dense-minilm architecture=dense model=minilm status=unavailable: model artifacts missing: minilm'."
     },
     {
       "id": "AC6",
-      "requirement": "R3",
-      "text": "With --max-context-chars 10, every llm-corpus record has outcome context_exceeded, calls=0, and no line is written to responses.jsonl for it, while llm-none is unaffected."
+      "requirement": "R4",
+      "text": "Given an empty IVIK_MODEL_DIR, when 'run-experiment --seed 1 --candidates sqlite-bm25,dense-minilm' runs, then it exits 0, prints 'CANDIDATE dense-minilm skipped: model artifacts missing: minilm' and a 'CANDIDATE sqlite-bm25 accuracy=' line; and 'search-corpus --retriever dense-minilm ...' exits 2 with stderr 'error: retriever unavailable: dense-minilm: model artifacts missing: minilm'."
     },
     {
       "id": "AC7",
-      "requirement": "R4",
-      "text": "--trials 3 yields responses = 3 * questions per candidate with trial values 1..3 in records.jsonl, and two runs with the same seed and mock script give identical world/corpus/benchmark hashes, outcomes and answers."
+      "requirement": "R5",
+      "text": "Given a source directory containing every file listed by list-models for minilm, when 'fetch-model --model minilm --source DIR' runs, then it exits 0, prints 'FETCHED minilm files=\u003ccount\u003e manifest=\u003csha256 of the written manifest.json\u003e', and $IVIK_MODEL_DIR/minilm/manifest.json maps every listed file to its sha256; after one copied file is modified, list-retrievers shows 'status=unavailable: model artifacts do not match manifest: minilm' for dense-minilm."
     },
     {
       "id": "AC8",
-      "requirement": "R4",
-      "text": "result.json, responses.jsonl and records.jsonl contain every field listed in usage, including exact model id, system_prompt, decoding settings, raw responses, latencies, token counts, storage, cost_usd (computed from given prices) and reproducibility labels."
+      "requirement": "R5",
+      "text": "'fetch-model --model nope' exits 2 with 'error: unknown model: nope'; 'fetch-model --model hash' exits 2 with 'error: model needs no artifacts: hash'; 'fetch-model --model minilm --source DIR' with a listed file absent exits 2 with 'error: source missing file: \u003cname\u003e' and writes no manifest."
     },
     {
       "id": "AC9",
-      "requirement": "R4",
-      "text": "--model and --temperature values appear verbatim in each recorded request and in result.json; without prices cost_usd prints n/a."
+      "requirement": "R6",
+      "text": "When list-models runs, then it exits 0 with exactly four MODEL lines in order hash, minilm, bge-small, qwen3-0.6b; the hash line contains 'repo=- revision=- dim=256 pooling=hashing normalize=l2 query_prefix=no files=- status=builtin'; the minilm line contains 'repo=sentence-transformers/all-MiniLM-L6-v2', 'dim=384 pooling=mean' and 'query_prefix=no'; bge-small contains 'repo=BAAI/bge-small-en-v1.5', 'dim=384 pooling=cls', 'query_prefix=yes'; qwen3-0.6b contains 'repo=Qwen/Qwen3-Embedding-0.6B', 'dim=1024 pooling=last-token', 'query_prefix=yes'; revision is 40 lowercase hex or 'unpinned'."
     },
     {
       "id": "AC10",
-      "requirement": "R5",
-      "text": "No request in responses.jsonl contains a question category, the world seed field, unanswerable_kind, supporting-fact data, private file paths or the expected value other than as it occurs in permitted question/corpus text (llm-none requests contain only the instructions, question and as_of)."
+      "requirement": "R7",
+      "text": "search-corpus exits 2 with 'error: unknown retriever: nope' for --retriever nope, 'error: --depth must be at least 1' for --depth 0 and 'error: corpus not found: \u003cDIR\u003e' for a missing directory; with --retriever sqlite-fts it prints matching lines in document,line order with score=n/a."
     },
     {
       "id": "AC11",
-      "requirement": "R5",
-      "text": "result.json broker reports backend landlock, established true, fail_closed true; the broker runs in a separate process whose filesystem access excludes IVIK_HOME and the ivik/evaluation and ivik/validation sources."
+      "requirement": "R8",
+      "text": "When 'run-lifecycle --seed 2 --candidates sqlite-bm25,dense-hash,hybrid-hash' runs, then it exits 0 and prints 'INGEST sqlite-bm25 full=1 incremental=2', 'INGEST dense-hash full=1 incremental=2' and 'INGEST hybrid-hash full=1 incremental=2', with PHASE and CLASSIFY lines for each."
     },
     {
       "id": "AC12",
-      "requirement": "R6",
-      "text": "run-frontier --seed 1 (default candidates) reports four candidates; llm-grep and llm-sqlite-fts have mode one-shot, numeric evidence_recall/precision/path_recall, evidence refs in records.jsonl, and their requests include the cited corpus lines; evidence is stored separately from answers."
+      "requirement": "R8",
+      "text": "When 'run-multiseed --seeds 1,2,3,4,5 --candidates sqlite-bm25' runs, then it exits 0 and prints a 'CANDIDATE sqlite-bm25 mean=' line; in run-experiment, traces for sqlite-bm25 carry at most 8 evidence refs per question."
     },
     {
       "id": "AC13",
-      "requirement": "R6",
-      "text": "--retrieval-mode iterative with a script of a search request then an answer yields mode=iterative, tool_calls equal to the number of records, two calls per record, retrieved lines in the second request, and the first request has no documents."
+      "requirement": "R9",
+      "text": "When 'run-retrieval --seeds 1,2' runs, then it exits 0; the first line is 'RETRIEVAL rt-0001 role=development worlds=2 questions=\u003ctotal\u003e', then two WORLD lines with 64-hex hashes, then for each of sqlite-fts, sqlite-bm25, dense-hash, hybrid-hash in order: five DEPTH lines (k=1,3,5,8,16), four BUDGET lines (tokens=32,64,128,256) and one COST line; the last line is 'REPORT \u003cpath\u003e' and that file exists."
     },
     {
       "id": "AC14",
-      "requirement": "R6",
-      "text": "In iterative mode a script that always requests search with --max-tool-calls 1 yields outcome tool_limit for every record with exactly 1 tool call each; in one-shot mode the same reply is malformed."
+      "requirement": "R9",
+      "text": "In 'run-retrieval --seeds 3' output, for every candidate recall and path_recall at k=16 are \u003e= those at k=1 (numerically, n/a excepted), mean_lines on BUDGET lines is non-decreasing in tokens, and the WORLD world_hash equals the hash printed by 'generate-world --seed 3 --size 5 --mutations 4' ('WORLD \u003chash\u003e')."
     },
     {
       "id": "AC15",
-      "requirement": "R6",
-      "text": "--retrieval-mode iterative with --candidates llm-none fails with 'error: iterative mode supports only llm-grep,llm-sqlite-fts', exit 2."
+      "requirement": "R9",
+      "text": "run-retrieval exits 2 with 'error: unknown candidate: nope' (--candidates nope), 'error: candidate names must be unique', 'error: seeds must be distinct' (--seeds 1,1), 'error: depths must be positive integers' (--depths 0), 'error: token budgets must be positive integers' (--token-budgets x), '--fresh-worlds requires --config'; with an empty IVIK_MODEL_DIR and --candidates sqlite-bm25,dense-minilm it prints 'SKIPPED dense-minilm model artifacts missing: minilm' and exits 0."
     },
     {
       "id": "AC16",
-      "requirement": "R7",
-      "text": "--max-calls 2 results in exactly 2 provider calls; all remaining records have outcome budget_exceeded and are still counted in responses."
+      "requirement": "R10",
+      "text": "The run-retrieval report.json has 'questions' with one entry per world, candidate and question containing 'ranked' ([{document, line, score}], at most max depth) and 'category'; per candidate per-category path recall per depth; and 'paired' world-level comparisons with 'ci95' (non-null with \u003e= 2 worlds). Running the same command in a fresh IVIK_HOME gives identical 'ranked' lists and DEPTH/BUDGET lines."
     },
     {
       "id": "AC17",
-      "requirement": "R7",
-      "text": "--max-cost-usd with both prices set so one reservation exceeds it makes calls=0 with every record budget_exceeded; --max-cost-usd without prices is an error with the usage message, exit 2."
+      "requirement": "R11",
+      "text": "When 'freeze-retrieval --out F --size 4 --candidates sqlite-bm25,dense-hash' runs, it prints 'FROZEN \u003csha256 of F\u003e'; then 'run-retrieval --config F --fresh-worlds 2' exits 0 with header 'RETRIEVAL rt-NNNN role=evaluation worlds=2 ...' and report.json records config_sha256 equal to that hash and size 4; 'run-retrieval --config F --fresh-worlds 2 --size 5' exits 2 'error: settings are fixed by --config'; '--config F' alone exits 2 'error: --config requires --fresh-worlds'."
     },
     {
       "id": "AC18",
-      "requirement": "R7",
-      "text": "For a non-mock provider: missing --live, missing --max-cost-usd, and missing model each give their error with exit 2; with all present but no IVIK_LLM_API_KEY, stdout is 'LIVE unexecuted: IVIK_LLM_API_KEY not set', exit 3, and no fr directory is created."
+      "requirement": "R11",
+      "text": "Given a frozen retrieval config whose recorded source hashes were edited, run-retrieval --config F --fresh-worlds 1 exits 2 with 'error: implementation changed since configuration was frozen' and writes no report."
     },
     {
       "id": "AC19",
-      "requirement": "R7",
-      "text": "openai-chat and anthropic-messages with IVIK_LLM_URL pointing at a local 127.0.0.1 server send the documented headers and body, and parse text, refusal, usage and model; HTTP 500, a redirect (not followed) and a slow response are recorded as provider_error, provider_error and timeout."
+      "requirement": "R12",
+      "text": "When 'run-frontier --seed 1 --candidates llm-sqlite-bm25,llm-hybrid-hash --retrieval-depth 3' runs (mock provider), then it exits 0, prints CANDIDATE/OUTCOMES/USAGE lines for both, and every records.jsonl record of those candidates cites at most 3 evidence lines; result.json settings contain retrieval_depth 3 and search_description 'literal'. '--retrieval-depth 0' exits 2 with 'error: --retrieval-depth must be at least 1'."
     },
     {
       "id": "AC20",
-      "requirement": "R5",
-      "text": "With IVIK_LLM_API_KEY set and a local server that echoes the key in success and error bodies and headers, the key appears nowhere in stdout, stderr or any file under IVIK_HOME (it is redacted)."
+      "requirement": "R12",
+      "text": "'run-frontier --seed 1 --retrieval-mode iterative --candidates llm-dense-hash' with a mock script whose first entry is a text entry holding the search request {\"tool\":\"search\",\"query\":\"fleet\"} exits 0 with tool_calls \u003e= 1 on its USAGE line; 'run-frontier --seed 1 --retrieval-mode iterative --candidates llm-none' exits 2 with 'error: iterative mode supports only retrieval candidates' (this changes the message asserted in tests/unit/test_frontier_retrieval.py)."
     },
     {
       "id": "AC21",
-      "requirement": "R7",
-      "text": "A non-loopback http IVIK_LLM_URL for a live provider gives 'error: insecure provider URL', exit 2."
+      "requirement": "R13",
+      "text": "With '--retrieval-mode iterative --search-description accurate --candidates llm-sqlite-fts', the first request's user message in responses.jsonl contains the paragraph 'Search semantics: each search returns every line containing the query words as one contiguous phrase, in that order (case and punctuation ignored); prefer a single name or short phrase.'; with --candidates llm-sqlite-bm25 --retrieval-depth 5 it contains 'Search semantics: each search ranks lines by BM25 keyword relevance to any query word and returns at most 5 lines.'; without the option no request contains 'Search semantics:'."
     },
     {
       "id": "AC22",
-      "requirement": "R8",
-      "text": "freeze-frontier --out F --candidates llm-none --trials 2 prints FROZEN \u003csha256 of F\u003e; run-frontier --config F --fresh-worlds 2 prints role=evaluation, two WORLD lines with different entropy seeds, uses the frozen settings and records config_sha256."
+      "requirement": "R12",
+      "text": "'freeze-frontier --out F --candidates llm-sqlite-bm25 --retrieval-depth 5 --search-description accurate' prints 'FROZEN \u003csha\u003e' and F's settings include retrieval_depth 5 and search_description 'accurate'; 'run-frontier --config F --seed 1' exits 0 and its result.json settings match."
     },
     {
       "id": "AC23",
-      "requirement": "R8",
-      "text": "run-frontier --config F combined with --trials gives 'error: settings are fixed by --config'; --fresh-worlds without --config errors; a config whose source_hashes were altered gives 'error: implementation changed since configuration was frozen'; all exit 2."
-    },
-    {
-      "id": "AC24",
-      "requirement": "R8",
-      "text": "replay-frontier --run fr-0001 without any key prints the original CANDIDATE/OUTCOMES/USAGE lines and MATCH yes, leaving the run's files unchanged."
-    },
-    {
-      "id": "AC25",
-      "requirement": "R8",
-      "text": "Editing responses.jsonl makes replay-frontier fail with 'error: recorded artifacts do not match: responses.jsonl', exit 2; an unknown id gives 'error: unknown run: \u003cid\u003e'."
+      "requirement": "R14",
+      "text": "samples/experiment-004/ contains REPORT.md and frozen retrieval configuration(s) whose sha256 matches the config_sha256 recorded in an archived run-retrieval report.json with role 'evaluation' and at least 20 worlds; README.md documents run-retrieval, search-corpus, list-retrievers, list-models and fetch-model."
     }
   ],
   "constraints": [
-    "Python 3 standard library only.",
-    "Existing benchmark versions' bytes, historical artifacts under samples/, strict scoring, evidence validation and candidate OS isolation are unchanged.",
-    "Candidate workers keep the existing sandbox and sanitized environment; they never receive credentials or network access.",
-    "Fail closed if the broker or worker OS restrictions cannot be established.",
-    "Never fabricate live results.",
-    "Existing tests keep passing, except for the explicit --benchmark-version 1 update described in AC1."
+    "Python 3 standard library only for every code path exercised without optional extras; torch/transformers are optional, imported lazily, and pinned in requirements-embeddings.txt.",
+    "sqlite-fts, grep, llm-grep and llm-sqlite-fts behaviour, the default frontier prompts (--search-description literal) and replay of historical runs stay unchanged.",
+    "Retrievers run inside the existing Landlock/seccomp CandidateProcess worker; dense workers may additionally read only the verified model directory and the optional packages' install path; no network.",
+    "Evaluator data (answers, world, categories) never reaches a retrieval worker; only corpus, question text and as_of.",
+    "Exact vector search only (no vector database, no ANN); deterministic tie-breaking by document then line.",
+    "Existing tests in tests/anvil/p191463e, tests/anvil/pa1bf509, tests/public and tests/unit keep passing, except the iterative-mode error message changed by AC20.",
+    "Never fabricate experimental results; unexecuted parts (e.g. no model artifacts, no API key) are recorded as unexecuted."
   ],
   "non_goals": [
-    "Embeddings, vector databases, knowledge graphs, neural memory, fine-tuning, Workbench integration.",
-    "Changing the defaults of generate-benchmark or diagnose-retrieval (dataset and legacy diagnostic tools).",
-    "Changing the existing llm candidate, list-candidates, export-results or the retrieval algorithms.",
-    "Retries, streaming, parallel calls, or provider-native tool APIs."
+    "Vector databases, approximate nearest-neighbour indexes, graph databases, neural memory overlays, activation injection, fine-tuning or production serving.",
+    "Changing list-candidates output, benchmark generation, scoring contracts or the existing sqlite-fts candidate.",
+    "Any dependency on Workbench; pushing to a remote."
   ]
 }
