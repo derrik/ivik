@@ -182,8 +182,10 @@ class RetrievalRunTests(unittest.TestCase):
         for candidates in ('llm-none', 'llm-corpus', 'llm-none,llm-grep'):
             done = self.run_cli('--retrieval-mode', 'iterative', '--candidates', candidates)
             self.assertEqual(done.returncode, 2)
+            # T4 (AC20): message generalised — every llm-<retriever> candidate
+            # is now valid in iterative mode, not just grep/sqlite-fts.
             self.assertEqual(done.stderr,
-                             'error: iterative mode supports only llm-grep,llm-sqlite-fts\n')
+                             'error: iterative mode supports only retrieval candidates\n')
         self.assertFalse((self.root / 'home').exists())
 
     def test_iterative_searches_are_filtered_by_as_of(self):

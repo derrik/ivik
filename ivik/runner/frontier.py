@@ -26,7 +26,8 @@ from ivik.llm.base import ProviderError
 from ivik.llm.mock import DEFAULT_MODEL, validate_script
 from ivik.llm.parsing import parse_answer, parse_search_request
 from ivik.llm.prompt import (SYSTEM_PROMPT, retrieved_message, search_offer_message,
-                             user_message)
+                             search_semantics, user_message)
+from ivik.retrieval import registry as retrieval_registry
 from ivik.render import corpus_hash, get_renderer, write_corpus
 from ivik.validation.facts import FactIndex, validate_paths
 from ivik.world import dump_world, generate_world
@@ -37,8 +38,18 @@ from .process import CandidateProcess, WorkerError
 
 #: Labels of the candidates that never retrieve.
 MODES = {'llm-none': 'closed-book', 'llm-corpus': 'full-corpus'}
-#: Retrieval candidates and the offline worker that serves them.
-RETRIEVAL_WORKERS = {'llm-grep': 'grep', 'llm-sqlite-fts': 'sqlite-fts'}
+#: Retrieval candidates and the offline worker that serves them: ``llm-grep``
+#: and ``llm-sqlite-fts`` unchanged, plus ``llm-<retriever>`` for every other
+#: retriever in the registry (Experiment 004).
+RETRIEVAL_WORKERS = {'llm-grep': 'grep'}
+RETRIEVAL_WORKERS.update({'llm-%s' % name: name
+                          for name in retrieval_registry.RETRIEVER_NAMES})
+#: Workers whose evidence volume is capped by --retrieval-depth: every new
+#: retriever (one-shot top-K for the question text and per search). ``grep``
+#: and ``sqlite-fts`` keep their historical, uncapped-by-depth behaviour.
+DEPTH_WORKERS = frozenset(
+    worker for worker in set(RETRIEVAL_WORKERS.values())
+    if retrieval_registry.is_retriever(worker) and worker != 'sqlite-fts')
 RETRIEVAL_MODES = ('one-shot', 'iterative')
 DEFAULT_CANDIDATES = {'one-shot': 'llm-none,llm-corpus,llm-grep,llm-sqlite-fts',
                       'iterative': 'llm-grep,llm-sqlite-fts'}
@@ -53,6 +64,7 @@ DEFAULT_SETTINGS = {
     'max_context_chars': 200000, 'max_tool_calls': 3, 'max_calls': None,
     'max_cost_usd': None, 'input_price_per_mtok': None,
     'output_price_per_mtok': None,
+    'retrieval_depth': 8, 'search_description': 'literal',
 }
 #: ``result.json`` keys under which each artifact's sha256 is recorded.
 ARTIFACT_HASHES = (('responses.jsonl', 'responses_sha256'),
@@ -125,8 +137,19 @@ def parse_candidates(text, retrieval_mode='one-shot'):
     if retrieval_mode not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
     if retrieval_mode == 'iterative' and any(n not in RETRIEVAL_WORKERS for n in names):
-        raise FrontierError('iterative mode supports only llm-grep,llm-sqlite-fts')
+        raise FrontierError('iterative mode supports only retrieval candidates')
     return names
+
+
+def _check_available(names):
+    """Refuse retrieval candidates whose retriever cannot run now, before any call."""
+    for name in names:
+        worker = RETRIEVAL_WORKERS.get(name)
+        if worker is None:
+            continue
+        reason = retrieval_registry.unavailable_reason(worker)
+        if reason:
+            raise FrontierError('candidate unavailable: %s: %s' % (name, reason))
 
 
 def _candidate_names(candidates, retrieval_mode):
@@ -159,6 +182,11 @@ def _check_settings(config):  # noqa: C901 - one place for every option check
         raise FrontierError('--max-context-chars must not be negative')
     if config['max_tool_calls'] < 0:
         raise FrontierError('--max-tool-calls must not be negative')
+    depth = config['retrieval_depth']
+    if type(depth) is not int or depth < 1:
+        raise FrontierError('--retrieval-depth must be at least 1')
+    if config['search_description'] not in ('literal', 'accurate'):
+        raise FrontierError('--search-description must be literal or accurate')
     for key in ('temperature', 'input_price_per_mtok', 'output_price_per_mtok'):
         value = config[key]
         if value is not None and not (math.isfinite(value) and value >= 0):
@@ -196,7 +224,8 @@ def freeze_frontier(out, size=5, mutations=4, per_category=5, candidates=None,
                     temperature=None, max_output_tokens=256, timeout=60.0,
                     max_context_chars=200000, max_tool_calls=3, max_calls=None,
                     max_cost_usd=None, input_price_per_mtok=None,
-                    output_price_per_mtok=None):
+                    output_price_per_mtok=None, retrieval_depth=8,
+                    search_description='literal'):
     """Write a frozen run-frontier configuration; calls no provider, needs no key.
 
     The file records the settings (by option name with ``_`` for ``-``), the one
@@ -214,13 +243,16 @@ def freeze_frontier(out, size=5, mutations=4, per_category=5, candidates=None,
                      'max_tool_calls': max_tool_calls, 'max_calls': max_calls,
                      'max_cost_usd': max_cost_usd,
                      'input_price_per_mtok': input_price_per_mtok,
-                     'output_price_per_mtok': output_price_per_mtok})
+                     'output_price_per_mtok': output_price_per_mtok,
+                     'retrieval_depth': retrieval_depth,
+                     'search_description': search_description})
     if settings['retrieval_mode'] not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
     if settings['provider'] != 'mock' and settings['provider'] not in LIVE_PROVIDERS:
         raise FrontierError('unknown provider: %s' % settings['provider'])
     settings['candidates'] = _candidate_names(settings['candidates'],
                                               settings['retrieval_mode'])
+    _check_available(settings['candidates'])
     _check_settings(settings)
     payload = {'settings': settings, 'system_prompt': SYSTEM_PROMPT,
                'source_hashes': source_hashes()}
@@ -467,12 +499,27 @@ def _record_one_shot(broker, config, worker, permitted, question, budget=None):
     return record
 
 
-def _record_iterative(broker, config, worker, permitted, question, budget=None):
+def _semantics_architecture(worker):
+    """The search-semantics architecture key of one retrieval worker."""
+    if worker == 'grep':
+        return 'grep'
+    if worker == 'sqlite-fts':
+        return 'exact-phrase'
+    return retrieval_registry.BY_NAME[worker].architecture
+
+
+def _record_iterative(broker, config, name, worker, permitted, question, budget=None):
     """The model asks for searches; each executed search is one tool call."""
     as_of = question['as_of']
+    semantics = None
+    if config.get('search_description') == 'accurate':
+        semantics = search_semantics(
+            _semantics_architecture(RETRIEVAL_WORKERS[name]),
+            config['retrieval_depth'])
     messages = [{'role': 'user',
                  'content': search_offer_message(question['question'], as_of,
-                                                 config['max_tool_calls'])}]
+                                                 config['max_tool_calls'],
+                                                 semantics=semantics)}]
     calls, shown, seen = [], [], set()
     tool_calls, retrieval_ms = 0, 0.0
     while True:
@@ -492,7 +539,9 @@ def _record_iterative(broker, config, worker, permitted, question, budget=None):
                            retrieval_ms=retrieval_ms, tool_calls=tool_calls)
         started = time.perf_counter()
         try:
-            hits = worker.search(request['query'], as_of)
+            depth = (config['retrieval_depth']
+                     if RETRIEVAL_WORKERS[name] in DEPTH_WORKERS else None)
+            hits = worker.search(request['query'], as_of, depth=depth)
         except (WorkerError, OSError, TypeError, ValueError):
             return _result('retrieval_error', calls=calls, evidence=_citations(shown),
                            retrieval_ms=retrieval_ms, tool_calls=tool_calls)
@@ -563,7 +612,9 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
                  max_context_chars=200000, max_tool_calls=3, max_calls=None,
                  max_cost_usd=None,
                  input_price_per_mtok=None,
-                 output_price_per_mtok=None, mock_script=None, live=False, base=None,
+                 output_price_per_mtok=None, retrieval_depth=8,
+                 search_description='literal',
+                 mock_script=None, live=False, base=None,
                  config=None, fresh_worlds=None):
     """Run the evaluation, write its artifacts and return the stdout lines.
 
@@ -583,7 +634,9 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
                      'max_tool_calls': max_tool_calls, 'max_calls': max_calls,
                      'max_cost_usd': max_cost_usd,
                      'input_price_per_mtok': input_price_per_mtok,
-                     'output_price_per_mtok': output_price_per_mtok})
+                     'output_price_per_mtok': output_price_per_mtok,
+                     'retrieval_depth': retrieval_depth,
+                     'search_description': search_description})
     system_prompt = SYSTEM_PROMPT
     config_sha256 = None
     if fresh_worlds is not None and config is None:
@@ -607,6 +660,8 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
     if retrieval_mode not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
     names = _candidate_names(settings['candidates'], retrieval_mode)
+    # Unavailable retrievers are refused before any world, broker or call.
+    _check_available(names)
     provider = settings['provider']
     if mock_script is not None and provider != 'mock':
         raise FrontierError('invalid mock script')
@@ -684,7 +739,7 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
     return lines
 
 
-def _open_workers(names, corpus_dir):
+def _open_workers(names, corpus_dir, retrieval_depth=8):
     """Start and ingest one offline worker per retrieval candidate (per world)."""
     workers, errors, ingestion, storage = {}, {}, {}, {}
     for name in names:
@@ -693,7 +748,10 @@ def _open_workers(names, corpus_dir):
         started = time.perf_counter()
         try:
             worker = CandidateProcess(RETRIEVAL_WORKERS[name])
-            worker.ingest(str(corpus_dir), {})
+            # New retrievers: the worker's one-shot top-K is --retrieval-depth.
+            ingest_config = ({'top_k': retrieval_depth}
+                             if RETRIEVAL_WORKERS[name] in DEPTH_WORKERS else {})
+            worker.ingest(str(corpus_dir), ingest_config)
             workers[name] = worker
             try:
                 storage[name] = worker.storage_bytes()
@@ -719,7 +777,7 @@ def _execute(broker, config, names, worlds, directory, budget):
             _write_world(world_dir, world)
             permitted = PermittedLines(world['documents'])
             workers, worker_errors, worker_ingestion, worker_storage = _open_workers(
-                names, world_dir / 'corpus')
+                names, world_dir / 'corpus', config['retrieval_depth'])
             try:
                 for name in names:
                     if name == 'llm-corpus':
@@ -782,7 +840,8 @@ def _run_one(broker, config, name, worker, permitted, world, question, budget=No
     if name not in RETRIEVAL_WORKERS:
         return _record_closed_book(broker, config, world, question, budget)
     if config['retrieval_mode'] == 'iterative':
-        return _record_iterative(broker, config, worker, permitted, question, budget)
+        return _record_iterative(broker, config, name, worker, permitted, question,
+                                 budget)
     return _record_one_shot(broker, config, worker, permitted, question, budget)
 
 

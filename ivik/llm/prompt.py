@@ -43,10 +43,50 @@ def _searches(count):
     return '1 text search' if count == 1 else '%d text searches' % count
 
 
-def search_offer_message(question, as_of, max_searches):
-    """First message of an iterative record: the question plus the offer."""
-    return '%s\n\n%s' % (SEARCH_OFFER % _searches(max_searches),
-                         user_message(question, as_of))
+# Experiment 004: with --search-description accurate, the first iterative
+# message states, in one sentence, what the candidate's search actually does.
+# ``%d`` stands for the configured retrieval depth (top-K per search). The
+# default (--search-description literal) never adds this paragraph, so every
+# historical message stays byte-identical.
+SEARCH_SEMANTICS = {
+    'grep': ('each search returns every line containing the query text as one '
+             'contiguous case-insensitive substring; prefer a single name or '
+             'short phrase.'),
+    'exact-phrase': ('each search returns every line containing the query '
+                     'words as one contiguous phrase, in that order (case and '
+                     'punctuation ignored); prefer a single name or short '
+                     'phrase.'),
+    'bm25': ('each search ranks lines by BM25 keyword relevance to any query '
+             'word and returns at most %d lines.'),
+    'dense': ('each search ranks lines by semantic similarity to the query '
+              'and returns at most %d lines.'),
+    'hybrid': ('each search fuses BM25 keyword and semantic rankings and '
+               'returns at most %d lines.'),
+}
+
+
+def search_semantics(architecture, depth):
+    """The 'Search semantics: ...' paragraph for one architecture (or None)."""
+    text = SEARCH_SEMANTICS.get(architecture)
+    if text is None:
+        return None
+    if '%d' in text:
+        text = text % depth
+    return 'Search semantics: %s' % text
+
+
+def search_offer_message(question, as_of, max_searches, semantics=None):
+    """First message of an iterative record: the question plus the offer.
+
+    ``semantics`` (Experiment 004 ``--search-description accurate``) is a
+    'Search semantics: ...' paragraph placed between the offer and the
+    question; when it is None the message is byte-identical to before.
+    """
+    parts = [SEARCH_OFFER % _searches(max_searches)]
+    if semantics:
+        parts.append(semantics)
+    parts.append(user_message(question, as_of))
+    return '\n\n'.join(parts)
 
 
 def retrieved_message(lines, remaining):
