@@ -3,7 +3,7 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "World, corpus and benchmark",
+      "title": "Benchmark integrity and instrumented runs",
       "tasks": [
         "T1",
         "T2"
@@ -11,7 +11,7 @@
     },
     {
       "id": "M2",
-      "title": "Candidates, experiments, registry, docs",
+      "title": "Lifecycle, diagnosis and multi-seed study",
       "tasks": [
         "T3",
         "T4"
@@ -21,104 +21,108 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "World generator and corpus renderer",
+      "title": "Benchmark versioning, de-duplication, validation",
       "kind": "implement",
-      "description": "Create ivik.py (argparse dispatcher, error handling: 'error: msg' to stderr, exit 2) and packages ivik/world (seeded generator using random.Random(seed), mutations) and ivik/render (Renderer interface + deterministic TemplateRenderer). Implement generate-world and render-corpus per usage.",
+      "description": "Add --benchmark-version (1 default unchanged, 2 de-duplicating without padding) and manifest.json to generate-benchmark in ivik/cli.py and ivik/benchmark/generator.py; add ivik/validation/truth.py (independent derivation by parsing question text from world.json, not importing the generator), availability and duplicate checks, and the validate-benchmark command.",
       "depends_on": [],
       "criteria": [
         "AC1",
         "AC2",
         "AC3",
         "AC4",
-        "AC5"
+        "AC5",
+        "AC6",
+        "AC7"
       ],
       "commands": [
-        "generate-world",
-        "render-corpus"
+        "generate-benchmark",
+        "validate-benchmark"
       ],
       "files": [
-        "ivik.py",
-        "ivik/__init__.py",
-        "ivik/world/",
-        "ivik/render/",
-        "ivik/cli.py"
+        "ivik/cli.py",
+        "ivik/benchmark/generator.py",
+        "ivik/validation/truth.py",
+        "ivik/validation/__init__.py"
       ]
     },
     {
       "id": "T2",
-      "title": "Benchmark generator",
+      "title": "Traces, failure classes, isolation, versioned runs",
       "kind": "implement",
-      "description": "Create ivik/benchmark producing questions.json and answers.json for the six categories (direct, paraphrase, reverse, multihop, correction, unanswerable) with as_of semantics and availability flags; add generate-benchmark to the CLI.",
+      "description": "Extend run-experiment: --benchmark-version, result.json fields, traces.jsonl with failure classification (candidates record last evidence in ivik/candidates/*), isolation guard around candidate execution plus the hidden probe candidate and ISOLATION output line, isolation_violations per candidate. Files: ivik/runner/experiment.py, ivik/candidates/*, ivik/cli.py.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC6",
-        "AC7",
-        "AC8"
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC19"
       ],
       "commands": [
-        "generate-benchmark"
+        "run-experiment"
       ],
       "files": [
-        "ivik/benchmark/",
+        "ivik/runner/experiment.py",
+        "ivik/runner/isolation.py",
+        "ivik/candidates/common.py",
+        "ivik/candidates/grep.py",
+        "ivik/candidates/sqlite_fts.py",
+        "ivik/candidates/none.py",
+        "ivik/candidates/probe.py",
         "ivik/cli.py"
       ]
     },
     {
       "id": "T3",
-      "title": "Candidates, evaluator, experiment runner, registry",
+      "title": "Incremental lifecycle experiments",
       "kind": "implement",
-      "description": "Create ivik/candidates (adapter interface, none, grep via rg with Python fallback, sqlite-fts, llm via urllib), ivik/validation/oracle.py, ivik/evaluation (scorer, metrics), ivik/runner and ivik/registry (registry.jsonl, run dirs, result.json). Add list-candidates and run-experiment.",
+      "description": "Add add_document/remove_document to the none, grep and sqlite-fts candidates (no re-ingest) and the run-lifecycle command with before/after-update/after-delete phases, CLASSIFY and INGEST lines and lifecycle/lc-NNNN/result.json. Files: ivik/runner/lifecycle.py, ivik/candidates/*, ivik/cli.py.",
       "depends_on": [
         "T2"
       ],
       "criteria": [
-        "AC9",
-        "AC10",
-        "AC11",
-        "AC12",
         "AC13",
         "AC14",
         "AC15"
       ],
       "commands": [
-        "list-candidates",
-        "run-experiment"
+        "run-lifecycle"
       ],
       "files": [
-        "ivik/candidates/",
-        "ivik/validation/",
-        "ivik/evaluation/",
-        "ivik/runner/",
-        "ivik/registry/",
+        "ivik/runner/lifecycle.py",
+        "ivik/candidates/base.py",
+        "ivik/candidates/grep.py",
+        "ivik/candidates/sqlite_fts.py",
+        "ivik/candidates/none.py",
         "ivik/cli.py"
       ]
     },
     {
       "id": "T4",
-      "title": "Exports, docs, tests, samples",
+      "title": "Diagnosis, multi-seed study and audit docs",
       "kind": "implement",
-      "description": "Add list-runs and export-results (json/csv). Write docs/CHARTER.md, docs/decisions/ ADRs, README with CLI usage, unittest suite under tests/, and run a real experiment to commit samples/ (corpus, questions, result.json) with the documented seed.",
+      "description": "Add diagnose-retrieval and run-multiseed (ivik/runner/multiseed.py, ivik/runner/diagnose.py, ivik/cli.py) built on run_experiment and traces; run the study for five or more seeds and write docs/validity-audit.md (threat model, isolation limitations, results, unresolved limitations) and update README.md.",
       "depends_on": [
-        "T3"
+        "T2"
       ],
       "criteria": [
         "AC16",
         "AC17",
-        "AC18",
-        "AC19"
+        "AC18"
       ],
       "commands": [
-        "list-runs",
-        "export-results"
+        "diagnose-retrieval",
+        "run-multiseed"
       ],
       "files": [
-        "docs/",
-        "README.md",
-        "tests/",
-        "samples/",
-        "ivik/cli.py"
+        "ivik/runner/multiseed.py",
+        "ivik/runner/diagnose.py",
+        "ivik/cli.py",
+        "docs/validity-audit.md",
+        "README.md"
       ]
     }
   ]

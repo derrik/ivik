@@ -1,17 +1,22 @@
-Create the initial research infrastructure for IVIK (Independent Versioned Information and Knowledge), a standalone, architecture-agnostic, local-first knowledge engine intended to serve frontier language models and other intelligent systems. The ultimate knowledge architecture must be selected through reproducible experimental evidence, not predetermined technological preferences. This milestone is exclusively about building a working experimental laboratory, not the production knowledge engine.
+Implement Phase II of IVIK: experimental validity, benchmark integrity, and diagnostic instrumentation. Preserve the existing Genesis implementation and Experiment 000 reproducibility.
 
-Implement a modular Python project containing a seeded deterministic fictional science-fiction universe generator, a natural-language document renderer, a benchmark question generator, an interchangeable knowledge-system adapter interface, an experiment runner, an independent evaluator, and a persistent experiment results registry.
+The objective is to establish that IVIK’s laboratory produces scientifically meaningful results before introducing more sophisticated knowledge architectures.
 
-The fictional universe must contain internally consistent star systems, planets, settlements, characters, factions, relationships, and historical events. Generate canonical structured ground truth independently of the natural-language corpus. Support multiple world seeds, configurable world sizes, and chronological knowledge mutations. Use deterministic document templates initially, with an extensible renderer interface for future LLM-generated prose.
+Requirements:
 
-Generate benchmark scenarios covering direct factual recall, paraphrased questions, reverse relationships, multi-hop relationships, knowledge correction, and questions whose answers are not available in the supplied corpus. Distinguish objectively true information from information available to the candidate at a given point in time.
+1. Implement independent ground-truth validation that derives expected answers from canonical world state without reusing the benchmark question generator’s answer-generation logic.
+2. Validate information availability. Every answerable question must have sufficient supporting evidence in the corpus available to the candidate at query time. Unanswerable questions must genuinely lack sufficient evidence.
+3. Detect duplicate and semantically equivalent benchmark questions. Report requested sample sizes, actual unique sample sizes, and category coverage. Do not silently duplicate questions to satisfy requested counts.
+4. Implement incremental knowledge lifecycle experiments. Evaluate the same candidate before a mutation, apply an update without rebuilding its entire knowledge store, and evaluate afterward. Distinguish historical truth, current truth, factual correction, and explicit knowledge deletion.
+5. Enforce and test isolation between candidate execution and private canonical state, expected answers, held-out datasets, and evaluation logic. Document the threat model and any remaining isolation limitations.
+6. Introduce structured diagnostic traces containing candidate inputs, retrieved evidence, raw answers, expected answers, correctness decisions, timings, and failure classifications. Where instrumentation permits, distinguish retrieval failures from answer-extraction and reasoning failures.
+7. Investigate why Markdown/ripgrep and SQLite FTS produced identical correctness results in Experiment 000. Identify shared implementation logic and determine whether retrieval or downstream answer extraction is responsible for observed failures.
+8. Execute a multi-seed experiment across at least five independently generated worlds. Report per-category accuracy, variation between seeds, unique question counts, latency distributions, and execution failures.
+9. Preserve deterministic generation, experiment manifests, dataset hashing, and reproducibility checks. Version benchmark changes explicitly so historical and new results are not incorrectly treated as directly comparable.
+10. Add automated tests that deliberately introduce incorrect answer keys, unsupported questions, duplicate questions, stale knowledge, and attempted ground-truth access, demonstrating that the laboratory detects these failures.
 
-Implement initial candidates using Markdown with ripgrep and SQLite full-text search, plus a no-knowledge control. Provide a common optional frontier-LLM adapter for end-to-end evaluation, without requiring external API access for deterministic unit and integration tests. Include an oracle candidate strictly for validating the evaluation infrastructure, excluded from competitive results.
+Deliver working code, automated tests, actual experimental results, a documented validity audit, and an explicit list of unresolved limitations. Do not fabricate results or conceal failed experiments.
 
-Candidates must receive only the permitted natural-language corpus, queries, and public experiment configuration. Canonical world state, expected answers, held-out seeds, and evaluation logic must remain isolated from candidate execution. Do not allow candidates to generate or modify their own correctness scores.
+Do not introduce vector retrieval, neural memory, fine-tuning, new production infrastructure, or Workbench integration in this phase. Prefer minimal changes to the existing architecture.
 
-Record dataset hashes, seeds, configurations, code revisions, candidate versions, model identifiers, raw answers, accuracy by scenario category, ingestion time, query latency, storage usage, token consumption where applicable, and execution failures. Support repeatable experiments from a single CLI command and machine-readable result exports.
-
-Prioritize simple implementations, explicit contracts, deterministic tests, modularity, reproducibility, and documentation. Establish strict dependency boundaries between world generation, benchmarking, candidate implementations, and evaluation. IVIK must have no dependencies on Workbench or its conventions.
-
-Deliver a complete working vertical slice, including a documented research charter, architecture decisions, CLI usage, automated tests, sample generated corpus, sample benchmark, and an actual successfully executed experiment comparing the initial baselines. Do not fabricate experimental results. Do not implement neural memory, fine-tuning, vector retrieval, or production serving in this milestone. Make reasonable provisional engineering decisions and document them for subsequent human review.
+The success criterion is confidence in the experimental methodology, not improved candidate accuracy.
