@@ -62,10 +62,14 @@ def _cmd_render_corpus(args):
 
 
 def _cmd_generate_benchmark(args):
-    from ivik.benchmark import BenchmarkError, dump_json, generate_benchmark
+    from ivik.benchmark import BenchmarkError, build_benchmark, dump_json
     world = load_world(args.world)
+    version = getattr(args, "benchmark_version", 1)
+    if version not in (1, 2):
+        raise CLIError("benchmark version must be 1 or 2")
     try:
-        questions, answers = generate_benchmark(world, args.per_category)
+        questions, answers, manifest = build_benchmark(
+            world, args.per_category, version)
     except BenchmarkError as exc:
         raise CLIError(str(exc))
     except (KeyError, TypeError, ValueError, IndexError) as exc:
@@ -77,9 +81,47 @@ def _cmd_generate_benchmark(args):
             handle.write(data)
         with open(os.path.join(args.out, "answers.json"), "wb") as handle:
             handle.write(dump_json(answers))
+        with open(os.path.join(args.out, "manifest.json"), "wb") as handle:
+            handle.write(dump_json(manifest))
     except OSError as exc:
         raise CLIError("cannot write benchmark: %s" % exc)
-    return ["BENCHMARK %d %s" % (len(questions), hashlib.sha256(data).hexdigest())]
+    lines = ["BENCHMARK %d %s"
+             % (len(questions), hashlib.sha256(data).hexdigest())]
+    if version == 2:
+        lines.append("UNIQUE %d/%d" % (manifest["unique_total"],
+                                       manifest["requested_total"]))
+    return lines
+
+
+def _cmd_validate_benchmark(args):
+    from ivik.validation import validate_benchmark
+    world = load_world(args.world)
+    questions_path = os.path.join(args.benchmark, "questions.json")
+    answers_path = os.path.join(args.benchmark, "answers.json")
+    if not os.path.isfile(questions_path):
+        raise CLIError("benchmark not found: %s" % questions_path)
+    if not os.path.isfile(answers_path):
+        raise CLIError("benchmark not found: %s" % answers_path)
+    if not os.path.isdir(args.corpus):
+        raise CLIError("corpus not found: %s" % args.corpus)
+    try:
+        with open(questions_path, "rb") as handle:
+            questions = json.loads(handle.read().decode("utf-8"))
+        with open(answers_path, "rb") as handle:
+            answers = json.loads(handle.read().decode("utf-8"))
+    except (OSError, ValueError) as exc:
+        raise CLIError("cannot read benchmark: %s" % exc)
+    documents = []
+    try:
+        for name in sorted(os.listdir(args.corpus)):
+            if name.endswith(".md"):
+                with open(os.path.join(args.corpus, name), "rb") as handle:
+                    documents.append(handle.read().decode("utf-8"))
+    except OSError as exc:
+        raise CLIError("cannot read corpus: %s" % exc)
+    lines, ok = validate_benchmark(world, questions, answers, documents,
+                                   args.per_category)
+    return lines, 0 if ok else 1
 
 
 def _cmd_list_candidates(args):
@@ -193,7 +235,16 @@ def build_parser():
     p.add_argument("--world", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--benchmark-version", type=int, default=1)
     p.set_defaults(func=_cmd_generate_benchmark)
+
+    p = sub.add_parser("validate-benchmark",
+                       help="independently validate a benchmark")
+    p.add_argument("--world", required=True)
+    p.add_argument("--benchmark", required=True)
+    p.add_argument("--corpus", required=True)
+    p.add_argument("--per-category", type=int, default=5)
+    p.set_defaults(func=_cmd_validate_benchmark)
 
     p = sub.add_parser("list-candidates", help="list candidates and roles")
     p.set_defaults(func=_cmd_list_candidates)
@@ -224,10 +275,14 @@ def main(argv=None):
         args = parser.parse_args(argv)
         if not getattr(args, "func", None):
             raise CLIError("a command is required")
-        lines = args.func(args)
+        result = args.func(args)
+        if isinstance(result, tuple):
+            lines, code = result
+        else:
+            lines, code = result, 0
     except CLIError as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 2
     for line in lines:
         sys.stdout.write(line + "\n")
-    return 0
+    return code

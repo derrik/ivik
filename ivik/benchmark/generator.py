@@ -8,6 +8,7 @@ fact that exists nowhere in the corpus.
 import json
 import random
 
+from ivik.validation.truth import entity_name_set, is_duplicate
 from ivik.world import index, state_at
 
 CATEGORIES = ("direct", "paraphrase", "reverse", "multihop", "correction",
@@ -211,3 +212,60 @@ def generate_benchmark(world, per_category=5):
                             "true_answer": true_answer,
                             "available": cat != "unanswerable"})
     return questions, answers
+
+
+def _unique_per_category(questions, answers, names):
+    """Count unique (non-duplicate, non-equivalent) questions per category."""
+    seen = {cat: [] for cat in CATEGORIES}
+    for q, a in zip(questions, answers):
+        cat = q["category"]
+        seen.setdefault(cat, [])
+        if not any(is_duplicate(q["question"], q["as_of"], a["expected"],
+                                other_q["question"], other_q["as_of"],
+                                other_a["expected"], names)
+                   for other_q, other_a in seen[cat]):
+            seen[cat].append((q, a))
+    return {cat: len(seen[cat]) for cat in seen}
+
+
+def build_benchmark(world, per_category=5, version=1):
+    """Generate a benchmark of the given version.
+
+    Version 1 is the original behaviour (repeated questions may remain).
+    Version 2 drops, within a category, any question duplicating/equivalent
+    to an earlier one; nothing is padded and ids are renumbered q001..
+
+    Returns ``(questions, answers, manifest)``.
+    """
+    if version not in (1, 2):
+        raise BenchmarkError("benchmark version must be 1 or 2")
+    questions, answers = generate_benchmark(world, per_category)
+    names = entity_name_set(world)
+    unique_by_cat = _unique_per_category(questions, answers, names)
+    if version == 2:
+        kept_q, kept_a = [], []
+        seen = {cat: [] for cat in CATEGORIES}
+        for q, a in zip(questions, answers):
+            cat = q["category"]
+            if any(is_duplicate(q["question"], q["as_of"], a["expected"],
+                                other_q["question"], other_q["as_of"],
+                                other_a["expected"], names)
+                   for other_q, other_a in seen[cat]):
+                continue
+            seen[cat].append((q, a))
+            kept_q.append(dict(q))
+            kept_a.append(dict(a))
+        questions, answers = kept_q, kept_a
+    for n, (q, a) in enumerate(zip(questions, answers), 1):
+        q["id"] = a["id"] = "q%03d" % n
+    unique_total = (len(questions) if version == 2
+                    else sum(unique_by_cat.values()))
+    manifest = {
+        "benchmark_version": version,
+        "requested_per_category": per_category,
+        "requested_total": len(CATEGORIES) * per_category,
+        "actual_total": len(questions),
+        "unique_total": unique_total,
+        "unique_per_category": {cat: unique_by_cat[cat] for cat in CATEGORIES},
+    }
+    return questions, answers, manifest
