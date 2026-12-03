@@ -24,13 +24,24 @@ class CandidateSpec:
                 return 'IVIK_LLM_API_KEY not set'
             if not environ.get('IVIK_LLM_MODEL'):
                 return 'IVIK_LLM_MODEL not set'
-        return None
+        # Retrieval candidates: trusted registry metadata, no adapter import.
+        from ivik.retrieval.registry import unavailable_reason
+        return unavailable_reason(self.name, environ)
 
 
 CANDIDATES = {
     'none': CandidateSpec('none', role='control', instrumented=True, supports_lifecycle=True),
     'grep': CandidateSpec('grep', instrumented=True, supports_lifecycle=True),
     'sqlite-fts': CandidateSpec('sqlite-fts', instrumented=True, supports_lifecycle=True),
+    'sqlite-bm25': CandidateSpec('sqlite-bm25', instrumented=True, supports_lifecycle=True),
+    'dense-hash': CandidateSpec('dense-hash', instrumented=True, supports_lifecycle=True),
+    'dense-minilm': CandidateSpec('dense-minilm', instrumented=True, supports_lifecycle=True),
+    'dense-bge-small': CandidateSpec('dense-bge-small', instrumented=True, supports_lifecycle=True),
+    'dense-qwen3-0.6b': CandidateSpec('dense-qwen3-0.6b', instrumented=True, supports_lifecycle=True),
+    'hybrid-hash': CandidateSpec('hybrid-hash', instrumented=True, supports_lifecycle=True),
+    'hybrid-minilm': CandidateSpec('hybrid-minilm', instrumented=True, supports_lifecycle=True),
+    'hybrid-bge-small': CandidateSpec('hybrid-bge-small', instrumented=True, supports_lifecycle=True),
+    'hybrid-qwen3-0.6b': CandidateSpec('hybrid-qwen3-0.6b', instrumented=True, supports_lifecycle=True),
     'llm': CandidateSpec('llm', role='optional', reports_tokens=True),
     'probe': CandidateSpec('probe', role='isolation probe', competitive=False),
 }

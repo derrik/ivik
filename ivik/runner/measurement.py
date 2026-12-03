@@ -116,7 +116,8 @@ def evaluate(name, questions, truth, proofs, documents, corpus_dir):
 def run_validity_experiment(seed, size, mutations, per_category, names,
                             include_oracle, base=None, dataset_role='development',
                             study_id=None):
-    from .experiment import RunnerError, _write, code_revision, write_traces
+    from .experiment import (RunnerError, _skipped, _write, code_revision,
+                             write_traces)
     if dataset_role not in ('development', 'evaluation'):
         raise RunnerError('dataset role must be development or evaluation')
     if dataset_role == 'evaluation' and study_id is None:
@@ -158,7 +159,13 @@ def run_validity_experiment(seed, size, mutations, per_category, names,
     write_corpus(documents, corpus_dir)
     truth = {a['id']: a for a in answers}
     frozen_sources = source_hashes()
-    results = [evaluate(name, questions, truth, proofs, documents, corpus_dir) for name in names]
+    results = []
+    for name in names:
+        reason = CANDIDATES[name].unavailable(os.environ)
+        if reason:
+            results.append(_skipped(CANDIDATES[name], reason))
+        else:
+            results.append(evaluate(name, questions, truth, proofs, documents, corpus_dir))
     if include_oracle:
         # Validation-only reference, in the controller; never transport truth
         # into an ordinary candidate's process or rank oracle retrieval.
@@ -191,7 +198,8 @@ def run_validity_experiment(seed, size, mutations, per_category, names,
                    'answer_key': hashlib.sha256(files['private/answers.json']).hexdigest()},
         'validation': {'method': 'fact-path-v1', 'issues': issues},
         'ranking_metric': 'factual_answer_accuracy',
-        'ranking': [c['name'] for c in sorted((c for c in results if c['competitive']),
+        'ranking': [c['name'] for c in sorted((c for c in results
+                                              if c['status'] == 'ok' and c['competitive']),
                     key=lambda c: (-(c['metrics']['factual_answer_accuracy'] or 0), c['name']))],
         'candidates': results,
     }

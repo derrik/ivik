@@ -282,7 +282,7 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
         cls = CANDIDATES[name]
         reason = cls.unavailable(environ)
         if reason:
-            raise LifecycleError("candidate %s is unavailable: %s"
+            raise LifecycleError("candidate unavailable: %s: %s"
                                  % (name, reason))
         from .process import CandidateProcess, WorkerError
         try:

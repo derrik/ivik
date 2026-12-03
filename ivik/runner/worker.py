@@ -24,7 +24,9 @@ def main():
         try:
             with contextlib.redirect_stdout(sys.stderr):
                 if op == 'ingest':
-                    candidate.ingest(message['corpus'], {'work_dir': message['work']})
+                    conf = {'work_dir': message['work']}
+                    conf.update(message.get('config') or {})
+                    candidate.ingest(message['corpus'], conf)
                     value = None
                 elif op == 'answer':
                     raw = candidate.answer(message['question'])
@@ -33,10 +35,26 @@ def main():
                              'evidence_refs': candidate.last_evidence_refs()}
                 elif op == 'search':
                     # A raw query from the model, still filtered by as_of.
-                    hits = candidate.search(message['term'], message['as_of'])
-                    value = {'lines': [{'document': hit[1], 'line': hit[2],
-                                        'text': hit[3], 'year': hit[0]}
-                                       for hit in hits]}
+                    # Ranked candidates take a depth (top-K) and return a
+                    # fifth tuple element, the score; unranked candidates
+                    # are truncated to the depth in their natural order.
+                    depth = message.get('depth')
+                    if getattr(candidate, 'ranked', False):
+                        hits = candidate.search(message['term'],
+                                                message['as_of'], depth=depth)
+                    elif depth is None:
+                        hits = candidate.search(message['term'], message['as_of'])
+                    else:
+                        hits = candidate.search(message['term'],
+                                                message['as_of'])[:depth]
+                    lines = []
+                    for hit in hits:
+                        entry = {'document': hit[1], 'line': hit[2],
+                                 'text': hit[3], 'year': hit[0]}
+                        if len(hit) > 4:
+                            entry['score'] = hit[4]
+                        lines.append(entry)
+                    value = {'lines': lines}
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])
                     value = None

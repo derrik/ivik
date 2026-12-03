@@ -14,6 +14,9 @@ _IMPORTS = {
     'none': ('none', 'NoneCandidate'),
     'grep': ('grep', 'GrepCandidate'),
     'sqlite-fts': ('sqlite_fts', 'SqliteFtsCandidate'),
+    'sqlite-bm25': ('bm25', 'SqliteBm25Candidate'),
+    'dense-hash': ('dense', 'DenseHashCandidate'),
+    'hybrid-hash': ('hybrid', 'HybridHashCandidate'),
     'llm': ('llm', 'LlmCandidate'),
     'probe': ('probe', 'ProbeCandidate'),
 }
@@ -43,5 +46,6 @@ def __getattr__(name):
 LISTING = [("none", "control"), ("grep", "baseline"), ("sqlite-fts", "baseline"),
            ("llm", "optional"), ("oracle", "validation")]
 
-__all__ = ["CANDIDATES", "Candidate", "GrepCandidate", "LISTING", "LlmCandidate",
-           "NoneCandidate", "ProbeCandidate", "SqliteFtsCandidate"]
+__all__ = ["CANDIDATES", "Candidate", "DenseHashCandidate", "GrepCandidate",
+           "HybridHashCandidate", "LISTING", "LlmCandidate", "NoneCandidate",
+           "ProbeCandidate", "SqliteBm25Candidate", "SqliteFtsCandidate"]

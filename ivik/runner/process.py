@@ -139,7 +139,9 @@ class CandidateProcess:
             attempts = self.call('probe', paths=[str(p) for p in targets])
             self.blocked = sum(all(a[key] for key in ('python_blocked', 'native_blocked', 'helper_blocked')) for a in attempts)
             raise WorkerError('isolation violation: %d blocked attempts to read private state' % self.blocked)
-        self.call('ingest', corpus=str(self.corpus), work=str(self.work))
+        public = {k: v for k, v in (config or {}).items() if k == 'top_k'}
+        self.call('ingest', corpus=str(self.corpus), work=str(self.work),
+                  config=public)
 
     def answer(self, question):
         self.evidence = None
@@ -150,14 +152,20 @@ class CandidateProcess:
         self.evidence_refs = reply.get('evidence_refs')
         return reply['raw']
 
-    def search(self, term, as_of):
+    def search(self, term, as_of, depth=None):
         """One retrieval step over the ingested corpus.
 
-        Returns [{'document': name, 'line': n, 'text': str, 'year': int}]. The
-        worker still applies its own ``Year <= as_of`` filter; the caller must
-        validate the result against the permitted corpus before use.
+        Returns [{'document': name, 'line': n, 'text': str, 'year': int}] and,
+        for ranked retrievers, a ``score`` (float) per hit. ``depth`` caps the
+        number of hits (the worker's own top-K default applies when it is
+        None). The worker still applies its own ``Year <= as_of`` filter; the
+        caller must validate the result against the permitted corpus before
+        use.
         """
-        return self.call('search', term=str(term), as_of=int(as_of))['lines']
+        message = {'term': str(term), 'as_of': int(as_of)}
+        if depth is not None:
+            message['depth'] = int(depth)
+        return self.call('search', **message)['lines']
 
     def last_evidence(self):
         return self.evidence

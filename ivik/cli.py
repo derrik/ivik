@@ -151,6 +151,48 @@ def _cmd_list_candidates(args):
     return ["%s %s" % pair for pair in LISTING]
 
 
+def _cmd_list_retrievers(args):
+    from ivik.retrieval import registry
+    lines = []
+    for spec in registry.RETRIEVERS:
+        reason = registry.unavailable_reason(spec.name, os.environ)
+        head = "RETRIEVER %s architecture=%s model=%s" % (
+            spec.name, spec.architecture, spec.model)
+        if reason is None:
+            lines.append(head + " status=available")
+        else:
+            lines.append(head + " status=unavailable: %s" % reason)
+    return lines
+
+
+def _cmd_search_corpus(args):
+    from ivik.retrieval import registry
+    from ivik.runner.process import CandidateProcess, WorkerError
+    name = args.retriever
+    if not registry.is_retriever(name):
+        raise CLIError("unknown retriever: %s" % name)
+    if args.depth < 1:
+        raise CLIError("--depth must be at least 1")
+    if not os.path.isdir(args.corpus):
+        raise CLIError("corpus not found: %s" % args.corpus)
+    reason = registry.unavailable_reason(name, os.environ)
+    if reason:
+        raise CLIError("retriever unavailable: %s: %s" % (name, reason))
+    try:
+        with CandidateProcess(name) as worker:
+            worker.ingest(args.corpus, {})
+            hits = worker.search(args.query, args.as_of, depth=args.depth)
+    except (WorkerError, OSError) as exc:
+        raise CLIError("cannot search corpus: %s" % exc)
+    lines = ["SEARCH %s hits=%d" % (name, len(hits))]
+    for rank, hit in enumerate(hits, 1):
+        score = hit.get("score")
+        lines.append("HIT %d %s:%d score=%s %s" % (
+            rank, hit["document"], hit["line"],
+            "n/a" if score is None else "%.6f" % score, hit["text"]))
+    return lines
+
+
 def _cmd_run_experiment(args):
     from ivik.runner import RunnerError, parse_candidates, run_experiment
     from ivik.benchmark import BenchmarkError
@@ -382,6 +424,19 @@ def build_parser():
 
     p = sub.add_parser("list-candidates", help="list candidates and roles")
     p.set_defaults(func=_cmd_list_candidates)
+
+    p = sub.add_parser("list-retrievers",
+                       help="list retrieval candidates and availability")
+    p.set_defaults(func=_cmd_list_retrievers)
+
+    p = sub.add_parser("search-corpus",
+                       help="run one retriever query over a corpus directory")
+    p.add_argument("--corpus", required=True)
+    p.add_argument("--retriever", required=True)
+    p.add_argument("--query", required=True)
+    p.add_argument("--as-of", type=int, required=True)
+    p.add_argument("--depth", type=int, default=8)
+    p.set_defaults(func=_cmd_search_corpus)
 
     p = sub.add_parser("run-experiment", help="run an experiment and record it")
     p.add_argument("--seed", type=int, required=True)

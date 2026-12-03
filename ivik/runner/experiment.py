@@ -170,7 +170,8 @@ def _skipped(cls, reason):
             "competitive": cls.competitive, "status": "skipped", "reason": reason,
             "accuracy": None, "accuracy_by_category": {c: None for c in EVAL_CATEGORIES},
             "ingestion_seconds": 0.0, "avg_query_latency_ms": 0.0, "storage_bytes": 0,
-            "tokens": None, "failures": 0, "isolation_violations": 0, "answers": []}
+            "tokens": None, "failures": 0, "isolation_violations": 0, "answers": [],
+            "security": {"established": False}}
 
 
 def write_traces(path, traces):
