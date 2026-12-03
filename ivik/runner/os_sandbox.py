@@ -91,3 +91,43 @@ def restrict(read_paths, write_paths, executable_paths):
     resource.setrlimit(resource.RLIMIT_CPU, (120, 120))
     return {'backend': 'landlock-seccomp', 'landlock_abi': abi,
             'protocol': 1, 'network': 'denied', 'fail_closed': True}
+
+
+def restrict_broker(read_paths):
+    """Confine the inference broker's filesystem to ``read_paths``, read-only.
+
+    Network access stays allowed (the broker calls providers), so this adds no
+    seccomp filter and no Landlock network rules. Candidate workers keep using
+    :func:`restrict`. Raises rather than running unrestricted.
+    """
+    if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+        raise RuntimeError('OS isolation requires Linux x86_64; no unsafe fallback')
+    libc = ctypes.CDLL(None, use_errno=True)
+
+    def checked(value):
+        if value < 0:
+            raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))
+        return value
+
+    abi = checked(libc.syscall(444, 0, 0, 1))
+    if abi < 6:
+        raise RuntimeError('Landlock ABI >= 6 is required; no unsafe fallback')
+    # Every filesystem right is handled; signals and abstract sockets scoped.
+    attr = Ruleset((1 << 16) - 1, 0, 3)
+    ruleset = checked(libc.syscall(444, ctypes.byref(attr), ctypes.sizeof(attr), 0))
+    try:
+        for path in read_paths:
+            path = os.path.realpath(path)
+            fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
+            try:
+                rights = (1 << 2) | (1 << 3) if os.path.isdir(path) else 1 << 2
+                rule = PathRule(rights, fd)
+                checked(libc.syscall(445, ruleset, 1, ctypes.byref(rule), 0))
+            finally:
+                os.close(fd)
+        checked(libc.prctl(38, 1, 0, 0, 0))  # PR_SET_NO_NEW_PRIVS
+        checked(libc.syscall(446, ruleset, 0))
+    finally:
+        os.close(ruleset)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    return {'backend': 'landlock', 'landlock_abi': abi, 'fail_closed': True}

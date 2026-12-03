@@ -229,6 +229,19 @@ def _cmd_run_multiseed(args):
     return lines
 
 
+def _cmd_run_frontier(args):
+    from ivik.runner.frontier import FrontierError, run_frontier
+    from ivik.benchmark import BenchmarkError
+    from ivik.world import WorldError
+    try:
+        return run_frontier(**{k: v for k, v in vars(args).items()
+                               if k not in ('command', 'func')})
+    except (FrontierError, WorldError, BenchmarkError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write frontier run: %s" % exc)
+
+
 def _cmd_list_runs(args):
     from ivik import registry
     base = registry.home()
@@ -377,6 +390,26 @@ def build_parser():
     p.add_argument('--dataset-role', choices=['development', 'evaluation'], default='development')
     p.add_argument('--bootstrap-replicates', type=int, default=5000)
     p.set_defaults(func=_cmd_run_multiseed)
+
+    p = sub.add_parser("run-frontier",
+                       help="end-to-end LLM evaluation on a V3 world")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--candidates", default="llm-none,llm-corpus")
+    p.add_argument("--trials", type=int, default=1)
+    p.add_argument("--provider", default="mock",
+                   choices=["mock", "openai-chat", "anthropic-messages"])
+    p.add_argument("--model")
+    p.add_argument("--temperature", type=float)
+    p.add_argument("--max-output-tokens", type=int, default=256)
+    p.add_argument("--timeout", type=float, default=60.0)
+    p.add_argument("--max-context-chars", type=int, default=200000)
+    p.add_argument("--input-price-per-mtok", type=float)
+    p.add_argument("--output-price-per-mtok", type=float)
+    p.add_argument("--mock-script")
+    p.set_defaults(func=_cmd_run_frontier)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
     p.set_defaults(func=_cmd_list_runs)
