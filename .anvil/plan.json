@@ -3,7 +3,7 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Benchmark integrity and instrumented runs",
+      "title": "V3 default and mock-backed frontier core",
       "tasks": [
         "T1",
         "T2"
@@ -11,118 +11,107 @@
     },
     {
       "id": "M2",
-      "title": "Lifecycle, diagnosis and multi-seed study",
+      "title": "Retrieval, budgets and live adapters",
       "tasks": [
         "T3",
         "T4"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Freeze, replay and documentation",
+      "tasks": [
+        "T5"
       ]
     }
   ],
   "tasks": [
     {
       "id": "T1",
-      "title": "Benchmark versioning, de-duplication, validation",
+      "title": "Make benchmark V3 the default for new experiments",
       "kind": "implement",
-      "description": "Add --benchmark-version (1 default unchanged, 2 de-duplicating without padding) and manifest.json to generate-benchmark in ivik/cli.py and ivik/benchmark/generator.py; add ivik/validation/truth.py (independent derivation by parsing question text from world.json, not importing the generator), availability and duplicate checks, and the validate-benchmark command.",
+      "description": "In ivik/cli.py set the --benchmark-version default to 3 for run-experiment and run-multiseed only (leave Python function defaults, generate-benchmark and diagnose-retrieval alone). Update tests/unit/test_run_traces_isolation.py tests that relied on the v1 default to pass --benchmark-version 1 without weakening assertions. Update README (historical reproduction: --benchmark-version 1|2).",
       "depends_on": [],
       "criteria": [
         "AC1",
-        "AC2",
-        "AC3",
-        "AC4",
-        "AC5",
-        "AC6",
-        "AC7"
+        "AC2"
       ],
       "commands": [
-        "generate-benchmark",
-        "validate-benchmark"
-      ],
-      "files": [
-        "ivik/cli.py",
-        "ivik/benchmark/generator.py",
-        "ivik/validation/truth.py",
-        "ivik/validation/__init__.py"
+        "run-experiment",
+        "run-multiseed"
       ]
     },
     {
       "id": "T2",
-      "title": "Traces, failure classes, isolation, versioned runs",
+      "title": "Provider interface, isolated inference broker and run-frontier core",
       "kind": "implement",
-      "description": "Extend run-experiment: --benchmark-version, result.json fields, traces.jsonl with failure classification (candidates record last evidence in ivik/candidates/*), isolation guard around candidate execution plus the hidden probe candidate and ISOLATION output line, isolation_violations per candidate. Files: ivik/runner/experiment.py, ivik/candidates/*, ivik/cli.py.",
-      "depends_on": [
-        "T1"
-      ],
+      "description": "Create ivik/llm/ (provider interface, mock provider, answer parsing, broker) and ivik/runner/frontier.py; add run-frontier to ivik/cli.py. Broker is a separate subprocess: it receives over stdin only instructions, model settings, question text, as_of and permitted corpus/evidence text; restrict it with Landlock (add a function in ivik/runner/os_sandbox.py that limits filesystem to stdlib, system libs, /etc and CA certs, and its copied code; network allowed), fail closed, without changing candidate restrictions. Sanitized env (only proxy variables). Implement llm-none, llm-corpus, outcomes, trials, artifacts, metrics (reuse evaluation.strict and validation.facts as in runner/measurement.py), mock script, one identical system prompt, --input-price-per-mtok/--output-price-per-mtok and cost_usd. Add tests in tests/unit for isolation, parsing, provider errors, leakage.",
+      "depends_on": [],
       "criteria": [
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7",
         "AC8",
         "AC9",
         "AC10",
-        "AC11",
-        "AC12",
-        "AC19"
+        "AC11"
       ],
       "commands": [
-        "run-experiment"
-      ],
-      "files": [
-        "ivik/runner/experiment.py",
-        "ivik/runner/isolation.py",
-        "ivik/candidates/common.py",
-        "ivik/candidates/grep.py",
-        "ivik/candidates/sqlite_fts.py",
-        "ivik/candidates/none.py",
-        "ivik/candidates/probe.py",
-        "ivik/cli.py"
+        "run-frontier"
       ]
     },
     {
       "id": "T3",
-      "title": "Incremental lifecycle experiments",
+      "title": "Retrieval candidates with one-shot and iterative modes",
       "kind": "implement",
-      "description": "Add add_document/remove_document to the none, grep and sqlite-fts candidates (no re-ingest) and the run-lifecycle command with before/after-update/after-delete phases, CLASSIFY and INGEST lines and lifecycle/lc-NNNN/result.json. Files: ivik/runner/lifecycle.py, ivik/candidates/*, ivik/cli.py.",
+      "description": "Add llm-grep and llm-sqlite-fts using the existing runner.process.CandidateProcess workers (grep, sqlite-fts) for ingest and retrieval; use evidence_refs, validate each ref is a permitted corpus line (Year \u003c= as_of) and send only those lines. Add --retrieval-mode, --max-tool-calls, the text search protocol, default candidate lists, retrieval latency and storage.",
       "depends_on": [
         "T2"
       ],
       "criteria": [
+        "AC12",
         "AC13",
         "AC14",
         "AC15"
-      ],
-      "commands": [
-        "run-lifecycle"
-      ],
-      "files": [
-        "ivik/runner/lifecycle.py",
-        "ivik/candidates/base.py",
-        "ivik/candidates/grep.py",
-        "ivik/candidates/sqlite_fts.py",
-        "ivik/candidates/none.py",
-        "ivik/cli.py"
       ]
     },
     {
       "id": "T4",
-      "title": "Diagnosis, multi-seed study and audit docs",
+      "title": "Budgets and live provider adapters with credential protection",
       "kind": "implement",
-      "description": "Add diagnose-retrieval and run-multiseed (ivik/runner/multiseed.py, ivik/runner/diagnose.py, ivik/cli.py) built on run_experiment and traces; run the study for five or more seeds and write docs/validity-audit.md (threat model, isolation limitations, results, unresolved limitations) and update README.md.",
+      "description": "Add --max-calls, --max-cost-usd and pricing with pre-call reservation; add openai-chat and anthropic-messages adapters in ivik/llm using urllib inside the broker (no redirects, no proxy for loopback, https required except loopback), --live gating, the unexecuted report (exit 3), and redaction of the key from all response bodies, metadata and errors before they leave the broker. Add unit tests for budgets and credential protection.",
       "depends_on": [
         "T2"
       ],
       "criteria": [
         "AC16",
         "AC17",
-        "AC18"
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21"
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Frozen configurations, fresh worlds, offline replay, docs and pilot record",
+      "kind": "implement",
+      "description": "Add freeze-frontier, run-frontier --config/--fresh-worlds, replay-frontier and artifact hashes. Write docs/phase-iii.1.md (usage, deterministic datasets vs stochastic models, limitations) and update README. Debug on development seeds with the mock, then freeze a pilot config. Run a small fresh-world live pilot only if IVIK_LLM_API_KEY is actually available, archiving real results under samples/phase-iii.1/; otherwise record there and in the doc that live evaluation remains unexecuted. Never present mock output as live results.",
+      "depends_on": [
+        "T3",
+        "T4"
+      ],
+      "criteria": [
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
       ],
       "commands": [
-        "diagnose-retrieval",
-        "run-multiseed"
-      ],
-      "files": [
-        "ivik/runner/multiseed.py",
-        "ivik/runner/diagnose.py",
-        "ivik/cli.py",
-        "docs/validity-audit.md",
-        "README.md"
+        "freeze-frontier",
+        "replay-frontier"
       ]
     }
   ]

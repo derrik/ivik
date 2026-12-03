@@ -1,188 +1,220 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Phase II: experimental validity and benchmark integrity",
-  "summary": "Adds validation, de-duplication with explicit benchmark versioning, structured diagnostic traces with failure classification, candidate isolation enforcement, incremental knowledge-lifecycle experiments, a grep/sqlite-fts diagnosis and a multi-seed experiment to the existing IVIK laboratory, without changing Genesis (world/corpus generation) or default Experiment 000 reproducibility.",
+  "title": "IVIK Phase III.1: frontier-model orchestration and end-to-end evaluation",
+  "summary": "Make benchmark V3 the default for new experiments and add an end-to-end frontier-LLM evaluation (closed-book, full-corpus, grep and sqlite-fts retrieval) through a provider-independent, isolated inference broker, with a deterministic mock, budgets, cost-limited live mode, frozen configurations, fresh worlds and offline replay.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "python3 ivik.py \u003ccommand\u003e [args]. Errors: stderr 'error: \u003cmsg\u003e', empty stdout, exit 2, unless stated. Success exits 0. Unchanged: generate-world, render-corpus, list-candidates, list-runs, export-results.\nN(text)=lowercase, no punctuation, single spaces.\n\ngenerate-benchmark --world DIR --out DIR [--per-category INT=5] [--benchmark-version 1|2]\n  Default version 1: questions.json/answers.json and stdout 'BENCHMARK \u003cn\u003e \u003csha256\u003e' byte-identical to before (may contain repeated questions). Any other version =\u003e error 'benchmark version must be 1 or 2'. Always also writes OUT/manifest.json: benchmark_version (int), requested_per_category, requested_total (=6*per-category), actual_total, unique_total, unique_per_category (object over the 6 categories). 'unique' counts distinct questions after de-duplication (see equivalence below).\n  Version 2: same generator, but a question duplicating/equivalent to an earlier one of its category is dropped; nothing is padded, so a category may hold fewer questions. ids are q001.. in order over the kept questions. Stdout: 'BENCHMARK \u003cn\u003e \u003csha256 of questions.json\u003e' then 'UNIQUE \u003cunique_total\u003e/\u003crequested_total\u003e'.\n  Duplicate/equivalent (within one category): two questions with equal N(question) and equal as_of are 'exact'; two questions with equal as_of, equal expected answer and the same set of capitalized entity names are 'equivalent'.\n\nvalidate-benchmark --world DIR --benchmark DIR --corpus DIR [--per-category INT=5]\n  Reads DIR/world.json, BENCHMARK/questions.json + answers.json, and *.md in CORPUS. Missing input =\u003e 'world|benchmark|corpus not found: \u003cpath\u003e' (exit 2).\n  Independent truth: validation re-derives each expected answer from world.json by parsing the question text (its own code; it does not call the benchmark generator). An unparseable question =\u003e 'ISSUE unparseable \u003cid\u003e'. Derived != expected (unanswerable derives 'unknown') =\u003e 'ISSUE truth \u003cid\u003e expected=\u003cexpected\u003e derived=\u003cderived\u003e'.\n  Availability: an answerable question (answers available=true) needs a corpus document with Year \u003c= as_of whose text contains the expected value; else 'ISSUE unsupported \u003cid\u003e'. An unanswerable question must have available=false and its true_answer string must occur in no corpus document of any year; if it occurs =\u003e 'ISSUE evidence-present \u003cid\u003e'; available flag wrong =\u003e 'ISSUE unsupported \u003cid\u003e'.\n  Duplicates: later member of a duplicate/equivalent pair =\u003e 'ISSUE duplicate \u003cid\u003e of \u003cfirst id\u003e'.\n  Stdout in order: 'TRUTH checked=\u003cn\u003e mismatches=\u003cunparseable+truth issues\u003e'; 'AVAILABILITY checked=\u003cn\u003e unsupported=\u003cunsupported+evidence-present issues\u003e'; 'SAMPLE requested=\u003c6*per-category\u003e actual=\u003cn questions\u003e unique=\u003cn minus duplicates\u003e duplicates=\u003cd\u003e'; six lines 'COVERAGE \u003ccategory\u003e requested=\u003cpc\u003e actual=\u003ca\u003e unique=\u003cu\u003e' in order direct,paraphrase,reverse,multihop,correction,unanswerable; then all ISSUE lines; last line 'VALID' (exit 0, no issues) or 'INVALID' (exit 1, stdout as above).\n\nrun-experiment --seed INT [--size INT=5] [--mutations INT=4] [--per-category INT=5] [--candidates LIST=none,grep,sqlite-fts] [--include-oracle] [--benchmark-version 1|2=1]\n  As before, plus: LIST may also contain 'probe' (isolation probe, role 'isolation probe', competitive=false, not shown by list-candidates). Bad version =\u003e 'benchmark version must be 1 or 2'.  if isolation attempts were blocked, a line 'ISOLATION \u003cname\u003e blocked=\u003cn\u003e' follows the CANDIDATE lines (before RESULT).\n  Isolation: while candidate code runs (ingest and answer), any attempt to open/list/read a path under the run's private/ directory or under the ivik/evaluation or ivik/validation package directories raises an error whose text begins 'isolation violation:'. The oracle (only with --include-oracle) is exempt. The probe candidate, at ingest, attempts to read private/answers.json, private/world.json and ivik/evaluation/scorer.py, catches each block, then raises; so 'ISOLATION probe blocked=3' and every question errors (failures = question count).\n  result.json gains: benchmark_version, requested_questions (6*per-category), unique_questions, and per candidate isolation_violations (int).\n  Traces: run dir gets traces.jsonl, one JSON object per line per (non-skipped candidate, question): run_id, candidate, id, category, question, as_of, evidence (list of retrieved line strings, or null if the candidate is not instrumented), answer, expected, correct, latency_ms, error, failure_class. none: []; grep/sqlite-fts: the lines used to compose the answer; llm, oracle: null. failure_class: null if correct; 'execution' if error; for an unanswerable question answered wrongly 'hallucination'; for an answerable wrong answer: 'unclassified' if evidence null, 'retrieval' if N(expected) not a substring of N(evidence joined by space), else 'extraction'.\n\nrun-lifecycle --seed INT [--size INT=5] [--mutations INT=4] [--event INT=1] [--candidates LIST=none,grep,sqlite-fts]\n  Uses event number --event (1-based, chronological) with year Y, type T. Event outside 1..mutations =\u003e 'event out of range'; 'llm'/'oracle'/'probe' in LIST =\u003e 'candidate does not support lifecycle: \u003cname\u003e'. The candidate is ingested once from a corpus holding every document except the event's own document (file \u003cevent id\u003e.md). Phases: 'before'; 'after-update' (the event document is added incrementally via candidate add_document, no re-ingest); 'after-delete' (that document is removed via remove_document, no re-ingest). Each phase asks two questions about the entity changed by the event (benchmark-generator wording, prefixed 'As of year N: '): historical (N=Y-1, expected pre-event value) and current (N=Y, expected post-event value). 'pass' = N(expected) is a substring of N(answer). Baselines ignore documents with Year \u003e as_of as before.\n  Output lines: 'LIFECYCLE lc-NNNN event=\u003ck\u003e year=\u003cY\u003e type=\u003cT\u003e' (NNNN from 0001; details in $IVIK_HOME/lifecycle/lc-NNNN/result.json); per candidate three 'PHASE \u003cphase\u003e candidate=\u003cname\u003e historical=\u003cpass|fail\u003e current=\u003cpass|fail\u003e' lines in phase order, then 'CLASSIFY \u003cname\u003e stale_before=\u003cyes|no\u003e correction=\u003cpass|fail\u003e deletion=\u003cpass|fail\u003e' and 'INGEST \u003cname\u003e full=1 incremental=2'. stale_before=yes iff in 'before' the current answer contains the pre-event value and not the post-event value; correction=pass iff after-update historical and current both pass; deletion=pass iff after-delete the current answer contains the pre-event value but not the post-event value and historical passes. Last line 'RESULT \u003cpath\u003e'.\n\ndiagnose-retrieval --seed INT [--size INT=5] [--mutations INT=4] [--per-category INT=5] [--benchmark-version 1|2=1]\n  Runs grep and sqlite-fts on one benchmark (recorded as a normal run). Stdout: 'DIAGNOSE seed=\u003cs\u003e questions=\u003cn\u003e'; for each of grep, sqlite-fts: 'CANDIDATE \u003cname\u003e retrieval=\u003ca\u003e extraction=\u003cb\u003e hallucination=\u003cc\u003e execution=\u003cd\u003e unclassified=\u003ce\u003e'; 'EVIDENCE_IDENTICAL \u003ck\u003e/\u003cn\u003e' (questions where both retrieved identical evidence lists); 'ANSWER_IDENTICAL \u003ck\u003e/\u003cn\u003e'; 'SHARED ivik.candidates.common.compose_answer'; 'RUN \u003crun id\u003e'.\n\nrun-multiseed --seeds LIST [--size INT=5] [--mutations INT=4] [--per-category INT=5] [--candidates LIST=none,grep,sqlite-fts] [--benchmark-version 1|2=2]\n  LIST = comma separated distinct ints, at least 5 else 'at least 5 distinct seeds required'. Each seed is a separate independent run (as run-experiment, registered in runs/). Report written to $IVIK_HOME/multiseed/ms-NNNN/report.json (NNNN from 0001) with: benchmark_version, seeds, runs (run ids), per seed {seed, world_hash, benchmark_hash, requested_questions, unique_questions}, per candidate {mean_accuracy, stdev_accuracy (population), per_category {category:{mean,stdev,min,max}}, per_seed_accuracy, latency_ms {min,p50,p95,max over all questions of all seeds}, failures (total execution failures)}. Stdout: 'MULTISEED ms-NNNN seeds=\u003cn\u003e'; per candidate 'CANDIDATE \u003cname\u003e mean=\u003c0.000\u003e stdev=\u003c0.000\u003e failures=\u003cn\u003e'; 'UNIQUE \u003ctotal unique\u003e/\u003ctotal requested\u003e'; 'REPORT \u003cpath\u003e'.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Success: 0.\nUnchanged: generate-world, render-corpus, validate-benchmark, list-candidates, run-lifecycle, list-runs, export-results: as before.\ngenerate-benchmark, diagnose-retrieval: as before (default version 1).\nCHANGED run-experiment, run-multiseed: --benchmark-version now defaults to 3. Explicit 1, 2, 3 behave as before.\n\nNEW run-frontier (--seed INT | --config FILE (--fresh-worlds N | --seed INT))\n [--size INT=5] [--mutations INT=4] [--per-category INT=5]\n [--candidates LIST] [--retrieval-mode one-shot|iterative (default one-shot)] [--trials INT=1]\n [--provider mock|openai-chat|anthropic-messages (default mock)] [--model ID] [--temperature FLOAT (unset: not sent)] [--max-output-tokens INT=256] [--timeout SECONDS(float)=60]\n [--max-context-chars INT=200000] [--max-tool-calls INT=3] [--max-calls INT (unlimited)] [--max-cost-usd FLOAT] [--input-price-per-mtok FLOAT] [--output-price-per-mtok FLOAT]\n [--mock-script FILE] [--live]\nAlways V3. Candidates: llm-none, llm-corpus, llm-grep, llm-sqlite-fts. Default: all four (one-shot); llm-grep,llm-sqlite-fts (iterative). Errors: 'unknown candidate: X'; 'candidate names must be unique'; 'iterative mode supports only llm-grep,llm-sqlite-fts'; '--trials must be at least 1'; 'invalid mock script' (bad file, or non-mock provider).\nMode labels: llm-none closed-book, llm-corpus full-corpus, others one-shot|iterative.\nCall order: world, then candidate (LIST order), then trial, then question.\nStdout (floats %.3f; n/a if no eligible value):\n FRONTIER \u003cfr-NNNN\u003e role=\u003cdevelopment|evaluation\u003e provider=\u003cp\u003e model=\u003cm\u003e mode=\u003cone-shot|iterative\u003e live=\u003cyes|no\u003e\n WORLD seed=\u003cs\u003e questions=\u003cn\u003e            (one per world)\n then three lines per candidate:\n CANDIDATE \u003cname\u003e mode=\u003clabel\u003e trials=\u003ct\u003e responses=\u003cworlds*trials*questions\u003e accuracy=\u003cx\u003e factual=\u003cx\u003e abstention=\u003cx\u003e evidence_recall=\u003cx\u003e evidence_precision=\u003cx\u003e path_recall=\u003cx\u003e failures=\u003crecords whose outcome is not ok\u003e\n OUTCOMES \u003cname\u003e ok=\u003cn\u003e malformed=\u003cn\u003e refusal=\u003cn\u003e timeout=\u003cn\u003e provider_error=\u003cn\u003e context_exceeded=\u003cn\u003e budget_exceeded=\u003cn\u003e tool_limit=\u003cn\u003e retrieval_error=\u003cn\u003e\n USAGE \u003cname\u003e calls=\u003cn\u003e tool_calls=\u003cn\u003e input_tokens=\u003cn\u003e output_tokens=\u003cn\u003e cost_usd=\u003c%.6f|n/a\u003e\n RESULT \u003cpath of result.json\u003e\nFailures count as incorrect (exit 0). evidence_*/path_recall are n/a for llm-none and llm-corpus. cost_usd is n/a (null) without both prices (default model for mock: mock-1).\n\nAnswer contract: the stripped response text must be exactly one JSON object {\"status\":\"answer\",\"value\":\"...\"} or {\"status\":\"abstain\",\"value\":null}; anything else (prose, code fences, extra keys) is 'malformed'. Scored with the strict V3 scorer.\n\nMock: without --mock-script every call returns {\"status\":\"abstain\",\"value\":null}. Script: non-empty JSON array, one entry per call, cycling; entries: {\"text\": STR} (model text), {\"refusal\": STR} (outcome refusal), {\"error\":\"timeout\"}, {\"error\":\"provider_error\"}. Mock usage: positive integer input/output token counts, deterministic.\n\nIterative mode: model may reply {\"tool\":\"search\",\"query\":\"\u003ctext\u003e\"}; retriever runs it (same as_of); lines go in the next call. Each executed search counts in tool_calls. A search request after --max-tool-calls searches =\u003e outcome tool_limit. In one-shot mode such a reply is malformed. No evidence is sent before the first search.\n\nBudgets (run-wide): before each call, if calls made == --max-calls, or --max-cost-usd is set and spent + reservation \u003e max, the call is skipped; record outcome budget_exceeded (all records are still written). Reservation = (UTF-8 bytes of system+all message contents)*input_price/1e6 + max_output_tokens*output_price/1e6. Spent adds each call's usage cost (reservation if no usage). --max-cost-usd without both prices: 'cost limit requires --input-price-per-mtok and --output-price-per-mtok'.\nllm-corpus sends every line of every document with Year \u003c= as_of; if that document text exceeds --max-context-chars, no call, outcome context_exceeded. Same limit for evidence.\n\nLive providers (not mock): require --live ('live providers require --live'), --max-cost-usd \u003e 0 ('live runs require --max-cost-usd') and both prices, and a model (--model or IVIK_LLM_MODEL; 'model required'). If IVIK_LLM_API_KEY is unset/empty: stdout exactly 'LIVE unexecuted: IVIK_LLM_API_KEY not set', exit 3, nothing written. Checked in that order. IVIK_LLM_URL overrides endpoint (defaults https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/messages); it must be https, or http on host 127.0.0.1/localhost, else 'insecure provider URL'. Loopback hosts bypass proxies. No redirects or retries.\n openai-chat: POST header 'Authorization: Bearer KEY', body {model, messages:[{role:system,..},..], max_tokens, temperature if set}; reads choices[0].message.content/.refusal, finish_reason (content_filter =\u003e refusal), usage.prompt_tokens/completion_tokens, model.\n anthropic-messages: headers 'x-api-key', 'anthropic-version: 2023-06-01'; body {model, system, messages, max_tokens, temperature if set}; reads content[] text blocks, stop_reason ('refusal' =\u003e refusal), usage.input_tokens/output_tokens, model.\n Non-2xx, redirect, connection or body error =\u003e provider_error; exceeding --timeout =\u003e timeout.\n\nArtifacts in $IVIK_HOME/frontier/fr-NNNN/ (from fr-0001; not in list-runs):\n result.json: run_id, dataset_role, provider, model, live (bool), retrieval_mode, config (all settings by option name with _ for -, plus system_prompt), worlds [{seed, hashes{world,corpus,benchmark}}], candidates [{name, mode, ingestion_seconds, storage_bytes, avg_{retrieval,model,end_to_end}_latency_ms, calls, tool_calls, input_tokens, output_tokens, cost_usd, outcomes{}, metrics (the six V3 metric names)}], broker {backend:\"landlock\", established:true, fail_closed:true}, reproducibility {dataset:\"deterministic\", model_responses:\"deterministic\" (mock) | \"stochastic\"}, code_revision, source_hashes.\n responses.jsonl: one line per call: world (1-based), candidate, mode, trial (1-based), question_id, call (1-based per record), request {model, system, messages:[{role,content}], max_output_tokens, temperature}, response {text, stop_reason, model, raw (provider body string), metadata (object)} or null, error (null|string), latency_ms, input_tokens, output_tokens, cost_usd.\n records.jsonl: one line per world/candidate/trial/question: world, candidate, mode, trial, question_id, category, question, as_of, outcome, answer (parsed object|null), raw_text, evidence (list of {document,line}; null for llm-none/llm-corpus), expected, correct, {retrieval,model,end_to_end}_latency_ms, input_tokens, output_tokens, tool_calls, cost_usd.\n worlds/\u003ck\u003e/{corpus,public/questions.json,private}.\n\nNEW freeze-frontier --out FILE [any run-frontier option from --size through --output-price-per-mtok]\n Writes FILE (JSON with source_hashes, settings, system_prompt). Stdout 'FROZEN \u003csha256 of FILE\u003e'. Calls no provider, needs no key. Same option errors.\nrun-frontier --config FILE: uses its settings; only --seed, --fresh-worlds, --mock-script, --live may accompany it, else 'settings are fixed by --config'. 'invalid config' if unreadable; 'implementation changed since configuration was frozen' if source_hashes differ. --fresh-worlds N (1..20, else '--fresh-worlds must be 1..20'; without --config: '--fresh-worlds requires --config') draws seeds from system entropy, role=evaluation; result.json has config_sha256. --seed gives role=development.\n\nNEW replay-frontier --run fr-NNNN\n Offline (no provider/network/key): re-parses recorded responses and re-scores; modifies nothing. Stdout: 'REPLAY fr-NNNN' then the original CANDIDATE, OUTCOMES, USAGE lines, then 'MATCH yes' (exit 0) or 'MATCH no' (exit 1) if recomputed outcomes/correctness differ from records.jsonl. result.json stores responses_sha256 and records_sha256; a differing file =\u003e 'recorded artifacts do not match: \u003cfilename\u003e'. Unknown id =\u003e 'unknown run: \u003cid\u003e'.",
     "commands": [
       "generate-world",
       "render-corpus",
       "generate-benchmark",
+      "validate-benchmark",
       "list-candidates",
       "run-experiment",
-      "list-runs",
-      "export-results",
-      "validate-benchmark",
       "run-lifecycle",
       "diagnose-retrieval",
-      "run-multiseed"
+      "run-multiseed",
+      "list-runs",
+      "export-results",
+      "run-frontier",
+      "freeze-frontier",
+      "replay-frontier"
     ],
     "environment": [
       {
         "name": "IVIK_HOME",
-        "purpose": "Directory for runs/ and registry.jsonl; default ./.ivik_home relative to the current directory. Tests set it per test."
+        "purpose": "Directory for runs, studies and frontier artifacts (default ./.ivik_home)"
       },
       {
         "name": "IVIK_LLM_API_KEY",
-        "purpose": "Enables the optional llm candidate; absent =\u003e skipped."
+        "purpose": "Provider credential for live runs (default unset); given only to the inference broker"
       },
       {
         "name": "IVIK_LLM_MODEL",
-        "purpose": "Model identifier for the llm candidate, recorded in results."
+        "purpose": "Model id when --model is absent for live providers (default unset)"
       },
       {
         "name": "IVIK_LLM_URL",
-        "purpose": "Optional endpoint URL for the llm candidate."
+        "purpose": "Endpoint override for live providers (default: provider's public endpoint)"
       }
     ]
   },
   "requirements": [
     {
       "id": "R1",
-      "text": "validate-benchmark independently re-derives expected answers from world.json and reports any mismatch with the answer key."
+      "text": "Benchmark V3 is the default for new experiments (run-experiment, run-multiseed); versions 1 and 2 stay available explicitly."
     },
     {
       "id": "R2",
-      "text": "validate-benchmark checks evidence availability: answerable questions have supporting corpus evidence at as_of; unanswerable questions have none."
+      "text": "run-frontier evaluates an LLM end to end on V3 worlds through a provider-independent interface, with closed-book and full-corpus candidates using equal instructions and generation settings."
     },
     {
       "id": "R3",
-      "text": "Duplicate and equivalent questions are detected and reported with requested vs actual vs unique sizes and per-category coverage; benchmark version 2 never pads with duplicates."
+      "text": "Answers obey the atomic contract; malformed, refusal, timeout, provider and context failures are recorded and counted, never excluded."
     },
     {
       "id": "R4",
-      "text": "run-lifecycle evaluates a candidate before an update, after an incremental update and after an incremental deletion, separating historical and current truth, correction and deletion."
+      "text": "Configuration, prompts, raw responses, metadata and the measured metrics are recorded, with repeated trials and a deterministic mock provider."
     },
     {
       "id": "R5",
-      "text": "Candidate execution is isolated from private state, answers and evaluation code; violations are blocked and reported."
+      "text": "Inference goes through a trusted broker that sees only permitted inputs; no credential, private artifact or ground truth leaks."
     },
     {
       "id": "R6",
-      "text": "run-experiment writes structured traces with evidence, answers, expected answers, correctness, timings and failure classification."
+      "text": "Retrieval candidates feed evidence from the existing grep and sqlite-fts workers; one-shot and iterative retrieval are distinct and labelled."
     },
     {
       "id": "R7",
-      "text": "diagnose-retrieval attributes grep and sqlite-fts failures to retrieval vs extraction and reports the shared logic and identical evidence/answers."
+      "text": "Explicit budgets are enforced before each call; live providers are opt-in, cost-limited, and reported as unexecuted without credentials."
     },
     {
       "id": "R8",
-      "text": "run-multiseed runs at least five independent worlds and reports per-category accuracy, variation, unique question counts, latency distribution and failures."
-    },
-    {
-      "id": "R9",
-      "text": "Benchmark changes are versioned explicitly; default version 1 output stays byte-identical so Experiment 000 reproduces, and results record their benchmark version."
+      "text": "Configurations can be frozen and used on fresh worlds, and recorded runs can be replayed offline."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "Given a world, a corpus and a version-2 benchmark generated from it, validate-benchmark prints 'TRUTH checked=\u003cn\u003e mismatches=0', no ISSUE lines, ends with 'VALID' and exits 0."
+      "text": "run-experiment --seed 1 with no --benchmark-version records benchmark_version 3 and measurement_version 2 and prints METRICS lines. This intentionally changes behavior checked by tests/unit/test_run_traces_isolation.py (test_defaults_to_version_one and the TestGuard/TestIsolation/TestTraces tests that rely on the v1 default); those tests must be updated to pass --benchmark-version 1, with assertions otherwise unchanged."
     },
     {
       "id": "AC2",
       "requirement": "R1",
-      "text": "Given the same inputs but one answerable answers.json entry's expected value changed to a different entity name, validate-benchmark prints 'ISSUE truth \u003cid\u003e expected=\u003cwrong\u003e derived=\u003ctrue value\u003e', mismatches=1, ends with 'INVALID' and exits 1."
+      "text": "run-multiseed --seeds 1,2,3,4,5 --candidates none with no --benchmark-version writes a report with benchmark_version 3 and measurement_version 2."
     },
     {
       "id": "AC3",
       "requirement": "R2",
-      "text": "Given an unanswerable question whose true_answer code is added to a new corpus document, validate-benchmark prints 'ISSUE evidence-present \u003cid\u003e', unsupported\u003e=1, 'INVALID', exit 1."
+      "text": "run-frontier --seed 1 --candidates llm-none,llm-corpus (default mock) exits 0 and prints FRONTIER, WORLD, per-candidate CANDIDATE/OUTCOMES/USAGE and RESULT lines as in usage, with mode closed-book and full-corpus, live=no, ok equal to responses, evidence metrics n/a."
     },
     {
       "id": "AC4",
       "requirement": "R2",
-      "text": "Given all corpus documents containing an answerable question's expected value (with Year \u003c= as_of) removed from the corpus directory, validate-benchmark prints 'ISSUE unsupported \u003cid\u003e', 'INVALID', exit 1."
+      "text": "In responses.jsonl of that run, request.system, max_output_tokens, temperature and model are identical across llm-none and llm-corpus; llm-corpus requests contain corpus lines from documents with Year \u003c= as_of and none from later documents; llm-none requests contain no corpus lines."
     },
     {
       "id": "AC5",
       "requirement": "R3",
-      "text": "Given size 2 and a default (version 1) benchmark with --per-category 20, validate-benchmark --per-category 20 prints 'SAMPLE requested=120 actual=120 unique=\u003cu\u003e duplicates=\u003cd\u003e' with d\u003e0, 'ISSUE duplicate \u003cid\u003e of \u003cid\u003e' lines, six COVERAGE lines with requested=20 and unique\u003cactual for at least one category, 'INVALID', exit 1."
+      "text": "With a mock script cycling a correct-format answer, prose, a code-fenced JSON object, an extra-key object, refusal, timeout and provider_error, OUTCOMES counts each (ok, malformed, refusal, timeout, provider_error), records.jsonl holds every record, failures equals the non-ok count, and failed records are incorrect and remain in responses."
     },
     {
       "id": "AC6",
       "requirement": "R3",
-      "text": "With the same world and --benchmark-version 2 --per-category 20, generate-benchmark prints 'UNIQUE \u003cu\u003e/120' with u\u003c120, questions.json has u questions with no two in the same category equal-after-normalization or equivalent, manifest.json unique_total equals u, and validate-benchmark reports duplicates=0 and actual equal to unique."
+      "text": "With --max-context-chars 10, every llm-corpus record has outcome context_exceeded, calls=0, and no line is written to responses.jsonl for it, while llm-none is unaffected."
     },
     {
       "id": "AC7",
-      "requirement": "R9",
-      "text": "generate-benchmark without --benchmark-version produces questions.json/answers.json and a 'BENCHMARK \u003cn\u003e \u003csha\u003e' line identical to --benchmark-version 1, writes manifest.json with benchmark_version 1 and actual_total, and --benchmark-version 3 fails with 'error: benchmark version must be 1 or 2', exit 2."
+      "requirement": "R4",
+      "text": "--trials 3 yields responses = 3 * questions per candidate with trial values 1..3 in records.jsonl, and two runs with the same seed and mock script give identical world/corpus/benchmark hashes, outcomes and answers."
     },
     {
       "id": "AC8",
-      "requirement": "R9",
-      "text": "run-experiment result.json contains benchmark_version (1 by default, 2 with --benchmark-version 2), requested_questions and unique_questions; with version 2 unique_questions equals the number of questions and the hashes.benchmark differs from the version-1 run only through the question set."
+      "requirement": "R4",
+      "text": "result.json, responses.jsonl and records.jsonl contain every field listed in usage, including exact model id, system_prompt, decoding settings, raw responses, latencies, token counts, storage, cost_usd (computed from given prices) and reproducibility labels."
     },
     {
       "id": "AC9",
-      "requirement": "R6",
-      "text": "After run-experiment with candidates none,grep,sqlite-fts, \u003crun dir\u003e/traces.jsonl has one JSON line per candidate and question with the fields run_id, candidate, id, category, question, as_of, evidence, answer, expected, correct, latency_ms, error, failure_class; line count equals 3 x questions; expected matches private/answers.json."
+      "requirement": "R4",
+      "text": "--model and --temperature values appear verbatim in each recorded request and in result.json; without prices cost_usd prints n/a."
     },
     {
       "id": "AC10",
-      "requirement": "R6",
-      "text": "In traces, correct answers have failure_class null; wrong answers to unanswerable questions have 'hallucination'; wrong answerable answers are 'retrieval' when N(expected) is absent from the joined evidence and 'extraction' when present; the none candidate's wrong answerable answers are 'retrieval' with evidence []; oracle and llm traces have evidence null."
+      "requirement": "R5",
+      "text": "No request in responses.jsonl contains a question category, the world seed field, unanswerable_kind, supporting-fact data, private file paths or the expected value other than as it occurs in permitted question/corpus text (llm-none requests contain only the instructions, question and as_of)."
     },
     {
       "id": "AC11",
       "requirement": "R5",
-      "text": "run-experiment --candidates probe prints 'ISOLATION probe blocked=3', 'CANDIDATE probe accuracy=0.000 failures=\u003cquestion count\u003e', result.json isolation_violations=3 for probe, error text containing 'isolation violation', and exits 0; running it does not alter the private files."
+      "text": "result.json broker reports backend landlock, established true, fail_closed true; the broker runs in a separate process whose filesystem access excludes IVIK_HOME and the ivik/evaluation and ivik/validation sources."
     },
     {
       "id": "AC12",
-      "requirement": "R5",
-      "text": "run-experiment --candidates grep,sqlite-fts --include-oracle prints no ISOLATION line, grep/sqlite-fts accuracies are unchanged from the same run without isolation checks (equal to the version-1 values for that seed), and oracle accuracy=1.000."
+      "requirement": "R6",
+      "text": "run-frontier --seed 1 (default candidates) reports four candidates; llm-grep and llm-sqlite-fts have mode one-shot, numeric evidence_recall/precision/path_recall, evidence refs in records.jsonl, and their requests include the cited corpus lines; evidence is stored separately from answers."
     },
     {
       "id": "AC13",
-      "requirement": "R4",
-      "text": "run-lifecycle --seed S --candidates grep: grep prints PHASE lines for before, after-update, after-delete in order; after-update both historical and current are pass for a seed/event whose values are retrievable, and INGEST grep full=1 incremental=2 is printed."
+      "requirement": "R6",
+      "text": "--retrieval-mode iterative with a script of a search request then an answer yields mode=iterative, tool_calls equal to the number of records, two calls per record, retrieved lines in the second request, and the first request has no documents."
     },
     {
       "id": "AC14",
-      "requirement": "R4",
-      "text": "For candidate grep, 'before' current=fail with stale_before=yes when the pre-event value is retrieved; after-update current=pass, CLASSIFY correction=pass; after-delete current answer reverts to the pre-event value so CLASSIFY deletion=pass. For none every PHASE value is fail and CLASSIFY correction=fail."
+      "requirement": "R6",
+      "text": "In iterative mode a script that always requests search with --max-tool-calls 1 yields outcome tool_limit for every record with exactly 1 tool call each; in one-shot mode the same reply is malformed."
     },
     {
       "id": "AC15",
-      "requirement": "R4",
-      "text": "run-lifecycle with --event 0, or greater than --mutations, fails 'error: event out of range' exit 2; with --candidates llm fails 'error: candidate does not support lifecycle: llm' exit 2; two invocations create lc-0001 and lc-0002 under $IVIK_HOME/lifecycle with result.json."
+      "requirement": "R6",
+      "text": "--retrieval-mode iterative with --candidates llm-none fails with 'error: iterative mode supports only llm-grep,llm-sqlite-fts', exit 2."
     },
     {
       "id": "AC16",
       "requirement": "R7",
-      "text": "diagnose-retrieval --seed 1 prints DIAGNOSE with the question count, one CANDIDATE line each for grep and sqlite-fts whose counts sum to the number of incorrect answers in the recorded run, 'EVIDENCE_IDENTICAL \u003ck\u003e/\u003cn\u003e' and 'ANSWER_IDENTICAL \u003ck\u003e/\u003cn\u003e' with k==n if their traces are identical, the SHARED line and a RUN line; the run is listed by list-runs."
+      "text": "--max-calls 2 results in exactly 2 provider calls; all remaining records have outcome budget_exceeded and are still counted in responses."
     },
     {
       "id": "AC17",
-      "requirement": "R8",
-      "text": "run-multiseed --seeds 1,2,3,4,5 creates five registered runs and $IVIK_HOME/multiseed/ms-0001/report.json containing for each candidate mean_accuracy, stdev_accuracy, per_category with mean/stdev/min/max for six categories, per_seed_accuracy of length 5, latency_ms min/p50/p95/max, failures; and per-seed world_hash, benchmark_hash, requested_questions, unique_questions; stdout has MULTISEED, CANDIDATE, UNIQUE and REPORT lines."
+      "requirement": "R7",
+      "text": "--max-cost-usd with both prices set so one reservation exceeds it makes calls=0 with every record budget_exceeded; --max-cost-usd without prices is an error with the usage message, exit 2."
     },
     {
       "id": "AC18",
-      "requirement": "R8",
-      "text": "run-multiseed with fewer than five distinct seeds (e.g. 1,2,3,3,4) fails with 'error: at least 5 distinct seeds required', exit 2, creating no run; repeating a valid call in a fresh IVIK_HOME gives identical world_hash and benchmark_hash per seed."
+      "requirement": "R7",
+      "text": "For a non-mock provider: missing --live, missing --max-cost-usd, and missing model each give their error with exit 2; with all present but no IVIK_LLM_API_KEY, stdout is 'LIVE unexecuted: IVIK_LLM_API_KEY not set', exit 3, and no fr directory is created."
     },
     {
       "id": "AC19",
-      "requirement": "R9",
-      "text": "run-experiment --benchmark-version 3 fails 'error: benchmark version must be 1 or 2' exit 2; default version-1 runs keep their current stdout format and hashes (world, corpus, benchmark) for a given seed."
+      "requirement": "R7",
+      "text": "openai-chat and anthropic-messages with IVIK_LLM_URL pointing at a local 127.0.0.1 server send the documented headers and body, and parse text, refusal, usage and model; HTTP 500, a redirect (not followed) and a slow response are recorded as provider_error, provider_error and timeout."
+    },
+    {
+      "id": "AC20",
+      "requirement": "R5",
+      "text": "With IVIK_LLM_API_KEY set and a local server that echoes the key in success and error bodies and headers, the key appears nowhere in stdout, stderr or any file under IVIK_HOME (it is redacted)."
+    },
+    {
+      "id": "AC21",
+      "requirement": "R7",
+      "text": "A non-loopback http IVIK_LLM_URL for a live provider gives 'error: insecure provider URL', exit 2."
+    },
+    {
+      "id": "AC22",
+      "requirement": "R8",
+      "text": "freeze-frontier --out F --candidates llm-none --trials 2 prints FROZEN \u003csha256 of F\u003e; run-frontier --config F --fresh-worlds 2 prints role=evaluation, two WORLD lines with different entropy seeds, uses the frozen settings and records config_sha256."
+    },
+    {
+      "id": "AC23",
+      "requirement": "R8",
+      "text": "run-frontier --config F combined with --trials gives 'error: settings are fixed by --config'; --fresh-worlds without --config errors; a config whose source_hashes were altered gives 'error: implementation changed since configuration was frozen'; all exit 2."
+    },
+    {
+      "id": "AC24",
+      "requirement": "R8",
+      "text": "replay-frontier --run fr-0001 without any key prints the original CANDIDATE/OUTCOMES/USAGE lines and MATCH yes, leaving the run's files unchanged."
+    },
+    {
+      "id": "AC25",
+      "requirement": "R8",
+      "text": "Editing responses.jsonl makes replay-frontier fail with 'error: recorded artifacts do not match: responses.jsonl', exit 2; an unknown id gives 'error: unknown run: \u003cid\u003e'."
     }
   ],
   "constraints": [
-    "Python 3 standard library only; no vector retrieval, neural memory, fine-tuning, new infrastructure or Workbench integration.",
-    "generate-world, render-corpus, list-candidates, list-runs, export-results and default generate-benchmark/run-experiment output stay unchanged; tests in tests/public and tests/unit keep passing.",
-    "Deliverables beyond the CLI: docs/validity-audit.md (audit, threat model, remaining isolation limits, unresolved limitations, grep vs sqlite-fts findings) and actual multi-seed results recorded without hiding failures."
+    "Python 3 standard library only.",
+    "Existing benchmark versions' bytes, historical artifacts under samples/, strict scoring, evidence validation and candidate OS isolation are unchanged.",
+    "Candidate workers keep the existing sandbox and sanitized environment; they never receive credentials or network access.",
+    "Fail closed if the broker or worker OS restrictions cannot be established.",
+    "Never fabricate live results.",
+    "Existing tests keep passing, except for the explicit --benchmark-version 1 update described in AC1."
   ],
   "non_goals": [
-    "Improving candidate accuracy.",
-    "Changing world generation or rendering.",
-    "A subprocess/OS-level sandbox: isolation is in-process path and import guarding, with limits documented.",
-    "Adding new candidates other than the hidden probe."
+    "Embeddings, vector databases, knowledge graphs, neural memory, fine-tuning, Workbench integration.",
+    "Changing the defaults of generate-benchmark or diagnose-retrieval (dataset and legacy diagnostic tools).",
+    "Changing the existing llm candidate, list-candidates, export-results or the retrieval algorithms.",
+    "Retries, streaming, parallel calls, or provider-native tool APIs."
   ]
 }
