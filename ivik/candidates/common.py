@@ -22,6 +22,21 @@ def stem(word):
     return word[:4]
 
 
+def document_name(name):
+    """Bare file name of a document reference (a path is accepted too)."""
+    return os.path.basename(os.path.normpath(str(name)))
+
+
+def year_of_lines(lines):
+    """Year declared by a document's ``Year: <int>`` line (0 when absent)."""
+    if len(lines) > 1 and lines[1].startswith("Year:"):
+        try:
+            return int(lines[1][5:].strip())
+        except ValueError:
+            return 0
+    return 0
+
+
 def read_corpus(corpus_dir):
     """Return {file name: (year, [lines])} for every Markdown document."""
     docs = {}
@@ -30,13 +45,7 @@ def read_corpus(corpus_dir):
             continue
         with open(os.path.join(corpus_dir, fname), encoding="utf-8") as handle:
             lines = handle.read().split("\n")
-        year = 0
-        if len(lines) > 1 and lines[1].startswith("Year:"):
-            try:
-                year = int(lines[1][5:].strip())
-            except ValueError:
-                year = 0
-        docs[fname] = (year, lines)
+        docs[fname] = (year_of_lines(lines), lines)
     return docs
 
 

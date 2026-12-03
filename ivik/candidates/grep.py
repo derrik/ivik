@@ -1,16 +1,19 @@
 """Baseline: line search over Markdown files with ripgrep (or pure Python)."""
 
+import os
 import shutil
 import subprocess
 
 from .base import Candidate
-from .common import compose_answer, is_content_line, read_corpus, vocabulary
+from .common import (compose_answer, document_name, is_content_line,
+                     read_corpus, vocabulary, year_of_lines)
 
 
 class GrepCandidate(Candidate):
     name = "grep"
     role = "baseline"
     instrumented = True
+    supports_lifecycle = True
     evidence = ()
 
     def ingest(self, corpus_dir, config):
@@ -19,6 +22,35 @@ class GrepCandidate(Candidate):
         self.vocab = vocabulary(self.docs)
         self.rg = shutil.which("rg")
         self.evidence = []
+
+    def _text_of(self, name, text):
+        """Document text, read from disk when it was not handed over."""
+        if text is not None:
+            return text
+        path = name if os.path.isfile(name) else os.path.join(self.dir, name)
+        with open(path, encoding="utf-8") as handle:
+            return handle.read()
+
+    def add_document(self, name, text=None):
+        """Index one new document incrementally (no corpus re-ingest)."""
+        text = self._text_of(name, text)
+        name = document_name(name)
+        lines = text.split("\n")
+        self.docs[name] = (year_of_lines(lines), lines)
+        self.vocab = self.vocab | vocabulary({name: self.docs[name]})
+        # Keep the on-disk corpus in step so line search finds the new file.
+        os.makedirs(self.dir, exist_ok=True)
+        with open(os.path.join(self.dir, name), "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def remove_document(self, name):
+        """Drop one document from the index incrementally (no re-ingest)."""
+        name = document_name(name)
+        self.docs.pop(name, None)
+        self.vocab = vocabulary(self.docs)
+        path = os.path.join(self.dir, name)
+        if os.path.isfile(path):
+            os.remove(path)
 
     def _search_rg(self, term):
         proc = subprocess.run(

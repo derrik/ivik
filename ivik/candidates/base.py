@@ -14,6 +14,8 @@ class Candidate:
     reports_tokens = False
     #: True when the candidate records which corpus lines it used.
     instrumented = False
+    #: True when the corpus can be changed document by document (lifecycle).
+    supports_lifecycle = False
 
     def __init__(self):
         self.tokens = None
@@ -26,12 +28,35 @@ class Candidate:
     def ingest(self, corpus_dir, config):
         """Prepare the candidate from the corpus directory."""
 
+    def add_document(self, name, text=None):
+        """Add one document to the index without re-ingesting the corpus.
+
+        ``name`` is the document file name (``<id>.md``) and ``text`` its
+        content; when ``text`` is ``None``, ``name`` is read as a file path.
+        Only candidates with ``supports_lifecycle`` implement this.
+        """
+        raise NotImplementedError("candidate does not support lifecycle: %s"
+                                  % self.name)
+
+    def remove_document(self, name):
+        """Remove one document from the index without re-ingesting the corpus."""
+        raise NotImplementedError("candidate does not support lifecycle: %s"
+                                  % self.name)
+
     def answer(self, question):
         """Return an answer string for a public question dict."""
         raise NotImplementedError
 
     def storage_bytes(self):
         return 0
+
+    def close(self):
+        """Release what the candidate holds open (an index file, a handle).
+
+        Called by the runner once a candidate has finished answering, so that
+        a long session does not accumulate open resources.  Candidates with no
+        resources have nothing to do.
+        """
 
     def last_evidence(self):
         """Corpus lines behind the last answer, or None when not instrumented."""

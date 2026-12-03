@@ -159,6 +159,21 @@ def _cmd_run_experiment(args):
     return lines
 
 
+def _cmd_run_lifecycle(args):
+    from ivik.runner import (LifecycleError, lifecycle_lines,
+                             parse_lifecycle_candidates, run_lifecycle)
+    from ivik.world import WorldError
+    try:
+        names = parse_lifecycle_candidates(args.candidates)
+        lifecycle_id, record, path = run_lifecycle(
+            args.seed, args.size, args.mutations, args.event, names)
+    except (LifecycleError, WorldError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write lifecycle study: %s" % exc)
+    return lifecycle_lines(lifecycle_id, record, path)
+
+
 def _cmd_list_runs(args):
     from ivik import registry
     base = registry.home()
@@ -264,6 +279,15 @@ def build_parser():
     p.add_argument("--include-oracle", action="store_true")
     p.add_argument("--benchmark-version", type=int, default=1)
     p.set_defaults(func=_cmd_run_experiment)
+
+    p = sub.add_parser("run-lifecycle",
+                       help="incremental update/delete study for one event")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--event", type=int, default=1)
+    p.add_argument("--candidates", default="none,grep,sqlite-fts")
+    p.set_defaults(func=_cmd_run_lifecycle)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
     p.set_defaults(func=_cmd_list_runs)

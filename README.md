@@ -76,6 +76,29 @@ python3 ivik.py run-experiment --seed INT [--size INT] [--mutations INT] [--per-
 - `--candidates`: Comma-separated candidate names (default: none,grep,sqlite-fts)
 - `--include-oracle`: Include oracle candidate
 
+#### `run-lifecycle`
+Measure a candidate across one knowledge mutation: before the update, after the
+event document is added incrementally and after it is removed again. The corpus
+is ingested exactly once.
+
+```bash
+python3 ivik.py run-lifecycle --seed INT [--size INT] [--mutations INT] [--event INT] [--candidates LIST]
+```
+
+- `--seed`: Random seed
+- `--size`: Number of systems
+- `--mutations`: Number of mutations (the event number must be in `1..mutations`)
+- `--event`: Which mutation event to study, 1-based chronological (default: 1)
+- `--candidates`: Comma-separated candidate names (default: none,grep,sqlite-fts);
+  `llm`, `oracle` and `probe` do not support lifecycle
+
+Each phase asks two questions about the changed entity: *historical* (as of year
+Y-1, the pre-event value) and *current* (as of year Y, the post-event value).
+Stdout reports one `PHASE` line per phase and candidate, then a `CLASSIFY` line
+(`stale_before`, `correction`, `deletion`) and an `INGEST` line
+(`full=1 incremental=2`, i.e. one full ingest plus one `add_document` and one
+`remove_document`).
+
 #### `list-runs`
 List saved experiment runs.
 
@@ -113,6 +136,11 @@ Results are stored in `IVIK_HOME/runs/run-NNNN/` with:
 - `result.json`: Experiment results
 
 All results are also appended to `IVIK_HOME/registry.jsonl`.
+
+Lifecycle studies are stored in `IVIK_HOME/lifecycle/lc-NNNN/` with `corpus/`
+(the corpus without the event document), `work/` (candidate scratch space) and
+`result.json` (phases, answers, evidence and the classify verdicts). They are
+not experiment runs and are not registered in `registry.jsonl`.
 
 ## Benchmark Categories
 
