@@ -150,6 +150,15 @@ class CandidateProcess:
         self.evidence_refs = reply.get('evidence_refs')
         return reply['raw']
 
+    def search(self, term, as_of):
+        """One retrieval step over the ingested corpus.
+
+        Returns [{'document': name, 'line': n, 'text': str, 'year': int}]. The
+        worker still applies its own ``Year <= as_of`` filter; the caller must
+        validate the result against the permitted corpus before use.
+        """
+        return self.call('search', term=str(term), as_of=int(as_of))['lines']
+
     def last_evidence(self):
         return self.evidence
 

@@ -2,7 +2,9 @@
 
 The controller owns worlds, ground truth and scoring. Models are reached only
 through the isolated broker, with instructions, settings, the question text,
-as_of and permitted document text.
+as_of and permitted document text. Retrieval candidates use the existing
+grep/sqlite-fts workers; every citation they return is checked against the
+permitted corpus (``Year <= as_of``) and only those lines are sent.
 """
 
 import hashlib
@@ -14,19 +16,28 @@ import time
 
 from ivik import registry
 from ivik.benchmark import build_benchmark, dump_json
+from ivik.candidates.common import is_content_line
 from ivik.evaluation.strict import aggregate
 from ivik.llm.client import Broker, BrokerError
 from ivik.llm.mock import DEFAULT_MODEL, validate_script
-from ivik.llm.parsing import parse_answer
-from ivik.llm.prompt import SYSTEM_PROMPT, user_message
+from ivik.llm.parsing import parse_answer, parse_search_request
+from ivik.llm.prompt import (SYSTEM_PROMPT, retrieved_message, search_offer_message,
+                             user_message)
 from ivik.render import corpus_hash, get_renderer, write_corpus
 from ivik.validation.facts import FactIndex, validate_paths
 from ivik.world import dump_world, generate_world
 
 from .experiment import code_revision
 from .measurement import measure, source_hashes
+from .process import CandidateProcess, WorkerError
 
+#: Labels of the candidates that never retrieve.
 MODES = {'llm-none': 'closed-book', 'llm-corpus': 'full-corpus'}
+#: Retrieval candidates and the offline worker that serves them.
+RETRIEVAL_WORKERS = {'llm-grep': 'grep', 'llm-sqlite-fts': 'sqlite-fts'}
+RETRIEVAL_MODES = ('one-shot', 'iterative')
+DEFAULT_CANDIDATES = {'one-shot': 'llm-none,llm-corpus,llm-grep,llm-sqlite-fts',
+                      'iterative': 'llm-grep,llm-sqlite-fts'}
 OUTCOMES = ('ok', 'malformed', 'refusal', 'timeout', 'provider_error',
             'context_exceeded', 'budget_exceeded', 'tool_limit', 'retrieval_error')
 LATENCIES = ('retrieval', 'model', 'end_to_end')
@@ -36,15 +47,24 @@ class FrontierError(ValueError):
     pass
 
 
-def parse_candidates(text):
+def candidate_mode(name, retrieval_mode):
+    """Record label: closed-book / full-corpus, else the retrieval mode."""
+    return MODES.get(name, retrieval_mode)
+
+
+def parse_candidates(text, retrieval_mode='one-shot'):
     names = [n.strip() for n in text.split(',') if n.strip()]
     for name in names:
-        if name not in MODES:
+        if name not in MODES and name not in RETRIEVAL_WORKERS:
             raise FrontierError('unknown candidate: %s' % name)
     if not names:
         raise FrontierError('no candidates given')
     if len(names) != len(set(names)):
         raise FrontierError('candidate names must be unique')
+    if retrieval_mode not in RETRIEVAL_MODES:
+        raise FrontierError('--retrieval-mode must be one-shot or iterative')
+    if retrieval_mode == 'iterative' and any(n not in RETRIEVAL_WORKERS for n in names):
+        raise FrontierError('iterative mode supports only llm-grep,llm-sqlite-fts')
     return names
 
 
@@ -63,6 +83,8 @@ def _check_settings(config):
         raise FrontierError('--max-output-tokens must be at least 1')
     if config['max_context_chars'] < 0:
         raise FrontierError('--max-context-chars must not be negative')
+    if config['max_tool_calls'] < 0:
+        raise FrontierError('--max-tool-calls must not be negative')
     if not (math.isfinite(config['timeout']) and config['timeout'] > 0):
         raise FrontierError('--timeout must be positive')
     for key in ('temperature', 'input_price_per_mtok', 'output_price_per_mtok'):
@@ -79,6 +101,56 @@ def permitted_documents(documents, as_of):
         if match and int(match[1]) <= as_of:
             texts.append(documents[name])
     return '\n'.join(texts)
+
+
+class PermittedLines:
+    """Index of the corpus lines a model may be shown.
+
+    A line is permitted when its document declares ``Year <= as_of`` and the
+    line itself carries content (titles and year headers do not).
+    """
+
+    def __init__(self, documents):
+        self.years, self.lines = {}, {}
+        for name, text in documents.items():
+            match = re.search(r'^Year: (\d+)$', text, re.M)
+            self.years[name] = int(match[1]) if match else None
+            self.lines[name] = text.splitlines()
+
+    def resolve(self, document, line, as_of):
+        """(document, line, text) when that citation is permitted, else None."""
+        if type(line) is not int:
+            return None
+        name = document if isinstance(document, str) else None
+        if name is None or name not in self.lines:
+            return None
+        year, lines = self.years[name], self.lines[name]
+        if year is None or year > as_of or not 1 <= line <= len(lines):
+            return None
+        text = lines[line - 1]
+        return (name, line, text) if is_content_line(text) else None
+
+
+def evidence_lines(items, permitted, as_of):
+    """Permitted ``(document, line, text)`` tuples from citations or search hits."""
+    lines, seen = [], set()
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        found = permitted.resolve(item.get('document'), item.get('line'), as_of)
+        if found is None or (found[0], found[1]) in seen:
+            continue
+        seen.add((found[0], found[1]))
+        lines.append(found)
+    return lines
+
+
+def _evidence_text(lines):
+    return '\n'.join(text for _name, _number, text in lines)
+
+
+def _citations(lines):
+    return [{'document': name, 'line': number} for name, number, _text in lines]
 
 
 def build_world(seed, size, mutations, per_category):
@@ -134,24 +206,17 @@ def _total(items, key):
     return sum(item[key] or 0 for item in items)
 
 
-def _ask(broker, config, system, content):
-    """One provider call; returns (request, broker reply)."""
-    request = {'model': config['model'], 'system': system,
-               'messages': [{'role': 'user', 'content': content}],
+def _ask(broker, config, messages):
+    """One provider call; returns ``(recorded call, kind, text)``.
+
+    ``kind`` is 'text' when the model answered, otherwise the outcome to record.
+    """
+    request = {'model': config['model'], 'system': config['system_prompt'],
+               # A copy: the conversation keeps growing, each call records its own.
+               'messages': [dict(message) for message in messages],
                'max_output_tokens': config['max_output_tokens'],
                'temperature': config['temperature']}
-    return request, broker.call(request, config['timeout'])
-
-
-def _answer_question(broker, config, name, world, question):
-    """Return (outcome, answer, raw_text, calls) for one record."""
-    documents = None
-    if name == 'llm-corpus':
-        documents = permitted_documents(world['documents'], question['as_of'])
-        if len(documents) > config['max_context_chars']:
-            return 'context_exceeded', None, None, []
-    content = user_message(question['question'], question['as_of'], documents)
-    request, reply = _ask(broker, config, config['system_prompt'], content)
+    reply = broker.call(request, config['timeout'])
     response = reply['response']
     usage = response or {}
     tokens = usage.get('input_tokens'), usage.get('output_tokens')
@@ -162,18 +227,111 @@ def _answer_question(broker, config, name, world, question):
             'input_tokens': tokens[0], 'output_tokens': tokens[1],
             'cost_usd': _cost(config, *tokens)}
     if response is None:
-        return reply['outcome'], None, None, [call]
+        return call, reply['outcome'], None
     text = response.get('text')
     if response.get('refusal'):
-        return 'refusal', None, text, [call]
+        return call, 'refusal', text
+    return call, 'text', text
+
+
+def _result(outcome, answer=None, text=None, calls=(), evidence=None,
+            retrieval_ms=0.0, tool_calls=0):
+    return {'outcome': outcome, 'answer': answer, 'text': text, 'calls': list(calls),
+            'evidence': evidence, 'retrieval_ms': retrieval_ms, 'tool_calls': tool_calls}
+
+
+def _answer_once(broker, config, content):
+    """A single-shot record: one call, the answer contract decides."""
+    call, kind, text = _ask(broker, config, [{'role': 'user', 'content': content}])
+    if kind != 'text':
+        return _result(kind, calls=[call])
     answer = parse_answer(text)
-    return ('ok' if answer else 'malformed'), answer, text, [call]
+    return _result('ok' if answer else 'malformed', answer, text, [call])
 
 
-def _summary(name, records, ingestion, storage, config):
+def _record_closed_book(broker, config, world, question):
+    return _answer_once(broker, config,
+                        user_message(question['question'], question['as_of']))
+
+
+def _record_corpus(broker, config, world, question):
+    documents = permitted_documents(world['documents'], question['as_of'])
+    if len(documents) > config['max_context_chars']:
+        return _result('context_exceeded')
+    return _answer_once(broker, config,
+                        user_message(question['question'], question['as_of'], documents))
+
+
+def _record_one_shot(broker, config, worker, permitted, question):
+    """Retrieve with the worker, show the model those lines, ask once."""
+    as_of = question['as_of']
+    started = time.perf_counter()
+    try:
+        worker.answer({'question': question['question'], 'as_of': as_of})
+        refs = worker.last_evidence_refs()
+    except (WorkerError, OSError) as exc:
+        return _result('retrieval_error', evidence=[], retrieval_ms=_ms(started))
+    retrieval_ms = _ms(started)
+    lines = evidence_lines(refs, permitted, as_of)
+    if len(_evidence_text(lines)) > config['max_context_chars']:
+        return _result('context_exceeded', evidence=_citations(lines),
+                       retrieval_ms=retrieval_ms)
+    content = user_message(question['question'], as_of,
+                           _evidence_text(lines) if lines else None)
+    record = _answer_once(broker, config, content)
+    record['evidence'] = _citations(lines)
+    record['retrieval_ms'] = retrieval_ms
+    return record
+
+
+def _record_iterative(broker, config, worker, permitted, question):
+    """The model asks for searches; each executed search is one tool call."""
+    as_of = question['as_of']
+    messages = [{'role': 'user',
+                 'content': search_offer_message(question['question'], as_of)}]
+    calls, shown, seen = [], [], set()
+    tool_calls, retrieval_ms = 0, 0.0
+    while True:
+        call, kind, text = _ask(broker, config, messages)
+        calls.append(call)
+        if kind != 'text':
+            return _result(kind, calls=calls, evidence=_citations(shown),
+                           retrieval_ms=retrieval_ms, tool_calls=tool_calls)
+        request = parse_search_request(text)
+        if request is None:
+            answer = parse_answer(text)
+            return _result('ok' if answer else 'malformed', answer, text, calls,
+                           _citations(shown), retrieval_ms, tool_calls)
+        if tool_calls >= config['max_tool_calls']:
+            return _result('tool_limit', calls=calls, evidence=_citations(shown),
+                           retrieval_ms=retrieval_ms, tool_calls=tool_calls)
+        started = time.perf_counter()
+        try:
+            hits = worker.search(request['query'], as_of)
+        except (WorkerError, OSError, TypeError, ValueError):
+            return _result('retrieval_error', calls=calls, evidence=_citations(shown),
+                           retrieval_ms=retrieval_ms, tool_calls=tool_calls)
+        retrieval_ms += _ms(started)
+        tool_calls += 1
+        fresh = [line for line in evidence_lines(hits, permitted, as_of)
+                 if (line[0], line[1]) not in seen]
+        seen.update((line[0], line[1]) for line in fresh)
+        shown.extend(fresh)
+        messages.append({'role': 'assistant', 'content': text})
+        if len(_evidence_text(shown)) > config['max_context_chars']:
+            return _result('context_exceeded', calls=calls, evidence=_citations(shown),
+                           retrieval_ms=retrieval_ms, tool_calls=tool_calls)
+        messages.append({'role': 'user', 'content': retrieved_message(fresh)})
+
+
+def _ms(started):
+    return (time.perf_counter() - started) * 1000
+
+
+def _summary(name, mode, records, ingestion, storage, config):
     measured = [r['measured'] for r in records]
     priced = None not in (config['input_price_per_mtok'], config['output_price_per_mtok'])
-    result = {'name': name, 'mode': MODES[name], 'ingestion_seconds': ingestion,
+    result = {'name': name, 'mode': mode, 'ingestion_seconds': ingestion,
               'storage_bytes': storage}
     for kind in LATENCIES:
         key = kind + '_latency_ms'
@@ -213,12 +371,18 @@ def candidate_lines(candidate, records, trials):
 
 
 def run_frontier(seed, size=5, mutations=4, per_category=5,
-                 candidates='llm-none,llm-corpus', trials=1, provider='mock', model=None,
+                 candidates=None, retrieval_mode='one-shot', trials=1,
+                 provider='mock', model=None,
                  temperature=None, max_output_tokens=256, timeout=60.0,
-                 max_context_chars=200000, input_price_per_mtok=None,
+                 max_context_chars=200000, max_tool_calls=3,
+                 input_price_per_mtok=None,
                  output_price_per_mtok=None, mock_script=None, base=None):
     """Run the evaluation, write its artifacts and return the stdout lines."""
-    names = parse_candidates(candidates)
+    if retrieval_mode not in RETRIEVAL_MODES:
+        raise FrontierError('--retrieval-mode must be one-shot or iterative')
+    if candidates is None:
+        candidates = DEFAULT_CANDIDATES[retrieval_mode]
+    names = parse_candidates(candidates, retrieval_mode)
     if mock_script is not None and provider != 'mock':
         raise FrontierError('invalid mock script')
     if provider != 'mock':
@@ -226,10 +390,11 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
     script = None if mock_script is None else load_mock_script(mock_script)
     config = {
         'seed': seed, 'size': size, 'mutations': mutations, 'per_category': per_category,
-        'candidates': names, 'retrieval_mode': 'one-shot', 'trials': trials,
+        'candidates': names, 'retrieval_mode': retrieval_mode, 'trials': trials,
         'provider': provider, 'model': DEFAULT_MODEL if model is None else model,
         'temperature': temperature, 'max_output_tokens': max_output_tokens,
-        'timeout': timeout, 'max_context_chars': max_context_chars, 'max_tool_calls': 3,
+        'timeout': timeout, 'max_context_chars': max_context_chars,
+        'max_tool_calls': max_tool_calls,
         'max_calls': None, 'max_cost_usd': None,
         'input_price_per_mtok': input_price_per_mtok,
         'output_price_per_mtok': output_price_per_mtok,
@@ -271,51 +436,103 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
     return lines
 
 
+def _open_workers(names, corpus_dir):
+    """Start and ingest one offline worker per retrieval candidate (per world)."""
+    workers, errors, ingestion, storage = {}, {}, {}, {}
+    for name in names:
+        if name not in RETRIEVAL_WORKERS:
+            continue
+        started = time.perf_counter()
+        try:
+            worker = CandidateProcess(RETRIEVAL_WORKERS[name])
+            worker.ingest(str(corpus_dir), {})
+            workers[name] = worker
+            try:
+                storage[name] = worker.storage_bytes()
+            except (WorkerError, OSError):
+                storage[name] = 0
+        except (WorkerError, OSError) as exc:
+            errors[name] = str(exc)
+        ingestion[name] = _ms(started) / 1000
+    return workers, errors, ingestion, storage
+
+
 def _execute(broker, config, names, worlds, directory):
     """Call order: world, candidate, trial, question. Appends artifacts as it goes."""
     collected = {name: [] for name in names}
     ingestion = {name: 0.0 for name in names}
     storage = {name: 0 for name in names}
+    mode_of = lambda name: candidate_mode(name, config['retrieval_mode'])
     rows = []
     with open(directory / 'responses.jsonl', 'w', encoding='utf-8') as responses, \
             open(directory / 'records.jsonl', 'w', encoding='utf-8') as records:
         for number, world in enumerate(worlds, 1):
-            _write_world(directory / 'worlds' / str(number), world)
-            for name in names:
-                if name == 'llm-corpus':
-                    started = time.perf_counter()
-                    storage[name] += sum(len(t.encode()) for t in world['documents'].values())
-                    ingestion[name] += time.perf_counter() - started
-                for trial in range(1, config['trials'] + 1):
-                    for question in world['questions']:
-                        common = {'world': number, 'candidate': name, 'mode': MODES[name],
-                                  'trial': trial, 'question_id': question['id']}
+            world_dir = directory / 'worlds' / str(number)
+            _write_world(world_dir, world)
+            permitted = PermittedLines(world['documents'])
+            workers, worker_errors, worker_ingestion, worker_storage = _open_workers(
+                names, world_dir / 'corpus')
+            try:
+                for name in names:
+                    if name == 'llm-corpus':
                         started = time.perf_counter()
-                        outcome, answer, text, calls = _answer_question(
-                            broker, config, name, world, question)
-                        elapsed = (time.perf_counter() - started) * 1000
-                        for index, call in enumerate(calls, 1):
-                            responses.write(json.dumps(dict(common, call=index, **call)) + '\n')
-                        measured = measure(
-                            question, world['truth'][question['id']],
-                            world['proofs'][question['id']], world['facts'], answer, None,
-                            None if outcome == 'ok' else outcome)
-                        priced = None not in (config['input_price_per_mtok'],
-                                              config['output_price_per_mtok'])
-                        row = dict(
-                            common, category=question['category'], question=question['question'],
-                            as_of=question['as_of'], outcome=outcome, answer=answer,
-                            raw_text=text, evidence=None, expected=measured['expected'],
-                            correct=measured['correct'], retrieval_latency_ms=0.0,
-                            model_latency_ms=sum(c['latency_ms'] for c in calls),
-                            end_to_end_latency_ms=elapsed,
-                            input_tokens=_total(calls, 'input_tokens'),
-                            output_tokens=_total(calls, 'output_tokens'), tool_calls=0,
-                            cost_usd=_total(calls, 'cost_usd') if priced else None)
-                        records.write(json.dumps(row) + '\n')
-                        rows.append(row)
-                        collected[name].append(
-                            {'row': row, 'measured': measured, 'calls': len(calls)})
+                        storage[name] += sum(len(t.encode()) for t in world['documents'].values())
+                        ingestion[name] += time.perf_counter() - started
+                    elif name in RETRIEVAL_WORKERS:
+                        ingestion[name] += worker_ingestion.get(name, 0.0)
+                        storage[name] += worker_storage.get(name, 0)
+                    for trial in range(1, config['trials'] + 1):
+                        for question in world['questions']:
+                            common = {'world': number, 'candidate': name,
+                                      'mode': mode_of(name), 'trial': trial,
+                                      'question_id': question['id']}
+                            started = time.perf_counter()
+                            record = _run_one(broker, config, name, workers.get(name),
+                                              permitted, world, question)
+                            elapsed = _ms(started)
+                            calls = record['calls']
+                            for index, call in enumerate(calls, 1):
+                                responses.write(json.dumps(dict(common, call=index, **call)) + '\n')
+                            measured = measure(
+                                question, world['truth'][question['id']],
+                                world['proofs'][question['id']], world['facts'],
+                                record['answer'], record['evidence'],
+                                None if record['outcome'] == 'ok' else record['outcome'])
+                            priced = None not in (config['input_price_per_mtok'],
+                                                  config['output_price_per_mtok'])
+                            row = dict(
+                                common, category=question['category'],
+                                question=question['question'], as_of=question['as_of'],
+                                outcome=record['outcome'], answer=record['answer'],
+                                raw_text=record['text'], evidence=record['evidence'],
+                                expected=measured['expected'], correct=measured['correct'],
+                                retrieval_latency_ms=record['retrieval_ms'],
+                                model_latency_ms=sum(c['latency_ms'] for c in calls),
+                                end_to_end_latency_ms=elapsed,
+                                input_tokens=_total(calls, 'input_tokens'),
+                                output_tokens=_total(calls, 'output_tokens'),
+                                tool_calls=record['tool_calls'],
+                                cost_usd=_total(calls, 'cost_usd') if priced else None)
+                            records.write(json.dumps(row) + '\n')
+                            rows.append(row)
+                            collected[name].append(
+                                {'row': row, 'measured': measured, 'calls': len(calls)})
+            finally:
+                for worker in workers.values():
+                    worker.close()
     count = len(worlds)
-    return [_summary(name, collected[name], ingestion[name] / count,
+    return [_summary(name, mode_of(name), collected[name], ingestion[name] / count,
                      storage[name] // count, config) for name in names], rows
+
+
+def _run_one(broker, config, name, worker, permitted, world, question):
+    """One record: closed-book, full-corpus, one-shot or iterative retrieval."""
+    if name in RETRIEVAL_WORKERS and worker is None:
+        return _result('retrieval_error', evidence=[])
+    if name == 'llm-corpus':
+        return _record_corpus(broker, config, world, question)
+    if name not in RETRIEVAL_WORKERS:
+        return _record_closed_book(broker, config, world, question)
+    if config['retrieval_mode'] == 'iterative':
+        return _record_iterative(broker, config, worker, permitted, question)
+    return _record_one_shot(broker, config, worker, permitted, question)

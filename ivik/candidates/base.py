@@ -43,6 +43,16 @@ class Candidate:
         raise NotImplementedError("candidate does not support lifecycle: %s"
                                   % self.name)
 
+    def search(self, term, as_of):
+        """Return corpus lines matching ``term``, as (year, doc, lineno, text).
+
+        Only retrieval candidates implement this; the frontier runner uses it
+        to serve an iterative search request. Lines newer than ``as_of`` are
+        never returned.
+        """
+        raise NotImplementedError("candidate does not support search: %s"
+                                  % self.name)
+
     def answer(self, question):
         """Return a legacy string or an atomic-v1 structured answer.
 

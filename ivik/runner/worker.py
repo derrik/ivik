@@ -31,6 +31,12 @@ def main():
                     value = {'raw': raw, 'evidence': candidate.last_evidence()
                              if candidate.instrumented else None,
                              'evidence_refs': candidate.last_evidence_refs()}
+                elif op == 'search':
+                    # A raw query from the model, still filtered by as_of.
+                    hits = candidate.search(message['term'], message['as_of'])
+                    value = {'lines': [{'document': hit[1], 'line': hit[2],
+                                        'text': hit[3], 'year': hit[0]}
+                                       for hit in hits]}
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])
                     value = None

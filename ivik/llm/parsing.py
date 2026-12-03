@@ -10,6 +10,25 @@ def _unique(pairs):
     return result
 
 
+def parse_search_request(text):
+    """Return ``{'tool': 'search', 'query': str}`` for a search request.
+
+    The request is the whole message: exactly one JSON object with keys
+    ``tool`` (``"search"``) and ``query`` (a string). Anything else returns
+    None, which leaves it to the answer contract to judge.
+    """
+    if not isinstance(text, str):
+        return None
+    try:
+        value = json.loads(text.strip(), object_pairs_hook=_unique)
+    except (ValueError, RecursionError):
+        return None
+    if (isinstance(value, dict) and set(value) == {'tool', 'query'}
+            and value['tool'] == 'search' and isinstance(value['query'], str)):
+        return {'tool': 'search', 'query': value['query']}
+    return None
+
+
 def parse_answer(text):
     """Return the answer object, or None when the response is malformed."""
     if not isinstance(text, str):

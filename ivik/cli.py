@@ -397,7 +397,11 @@ def build_parser():
     p.add_argument("--size", type=int, default=5)
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--per-category", type=int, default=5)
-    p.add_argument("--candidates", default="llm-none,llm-corpus")
+    p.add_argument("--candidates", default=None,
+                   help="default: llm-none,llm-corpus,llm-grep,llm-sqlite-fts "
+                        "(one-shot); llm-grep,llm-sqlite-fts (iterative)")
+    p.add_argument("--retrieval-mode", choices=["one-shot", "iterative"],
+                   default="one-shot")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--provider", default="mock",
                    choices=["mock", "openai-chat", "anthropic-messages"])
@@ -406,6 +410,7 @@ def build_parser():
     p.add_argument("--max-output-tokens", type=int, default=256)
     p.add_argument("--timeout", type=float, default=60.0)
     p.add_argument("--max-context-chars", type=int, default=200000)
+    p.add_argument("--max-tool-calls", type=int, default=3)
     p.add_argument("--input-price-per-mtok", type=float)
     p.add_argument("--output-price-per-mtok", type=float)
     p.add_argument("--mock-script")

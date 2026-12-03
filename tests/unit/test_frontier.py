@@ -126,7 +126,10 @@ class RunTests(unittest.TestCase):
                 line['cost_usd'], (line['input_tokens'] * 2 + line['output_tokens'] * 4) / 1e6)
 
     def test_context_limit_makes_no_call(self):
-        done = self.run_cli('--max-context-chars', '10')
+        # AC12 made all four candidates the default, so the two-candidate
+        # comparison this test makes is now stated explicitly.
+        done = self.run_cli('--candidates', 'llm-none,llm-corpus',
+                            '--max-context-chars', '10')
         self.assertEqual(done.returncode, 0, done.stderr)
         result, responses, records = self.artifacts()
         self.assertEqual({r['candidate'] for r in responses}, {'llm-none'})
