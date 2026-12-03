@@ -11,6 +11,11 @@ class CLIError(Exception):
     """User-facing error: printed as 'error: <msg>' with exit code 2."""
 
 
+# Marks a run-frontier option that was not given on the command line, so
+# 'run-frontier --config' can tell which settings the caller tried to override.
+_UNSET = object()
+
+
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         raise CLIError(message)
@@ -233,13 +238,45 @@ def _cmd_run_frontier(args):
     from ivik.runner.frontier import FrontierError, run_frontier
     from ivik.benchmark import BenchmarkError
     from ivik.world import WorldError
+    values = {k: v for k, v in vars(args).items() if k not in ('command', 'func')}
+    given = {name for name, value in values.items() if value is not _UNSET}
+    values = {name: value for name, value in values.items() if value is not _UNSET}
+    if values.get('fresh_worlds') is not None and values.get('config') is None:
+        raise CLIError('--fresh-worlds requires --config')
+    if values.get('config') is None and values.get('seed') is None:
+        raise CLIError('one of --seed or --config is required')
+    if values.get('config') is not None:
+        if given - {'config', 'seed', 'fresh_worlds', 'mock_script', 'live'}:
+            raise CLIError('settings are fixed by --config')
+        if values.get('seed') is None and values.get('fresh_worlds') is None:
+            raise CLIError('--config requires --seed or --fresh-worlds')
     try:
-        return run_frontier(**{k: v for k, v in vars(args).items()
-                               if k not in ('command', 'func')})
+        return run_frontier(**values)
     except (FrontierError, WorldError, BenchmarkError) as exc:
         raise CLIError(str(exc))
     except OSError as exc:
         raise CLIError("cannot write frontier run: %s" % exc)
+
+
+def _cmd_freeze_frontier(args):
+    from ivik.runner.frontier import FrontierError, freeze_frontier
+    try:
+        return freeze_frontier(args.out, **{k: v for k, v in vars(args).items()
+                                            if k not in ('command', 'func', 'out')})
+    except FrontierError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write configuration: %s" % exc)
+
+
+def _cmd_replay_frontier(args):
+    from ivik.runner.frontier import FrontierError, replay_frontier
+    try:
+        return replay_frontier(args.run)
+    except FrontierError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot read frontier run: %s" % exc)
 
 
 def _cmd_list_runs(args):
@@ -393,13 +430,51 @@ def build_parser():
 
     p = sub.add_parser("run-frontier",
                        help="end-to-end LLM evaluation on a V3 world")
-    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--seed", type=int,
+                   help="development world; with --config instead of --fresh-worlds")
+    p.add_argument("--config",
+                   help="a freeze-frontier file; only --seed, --fresh-worlds, "
+                        "--mock-script and --live may accompany it")
+    p.add_argument("--fresh-worlds", type=int,
+                   help="with --config: 1..20 evaluation worlds from system entropy")
+    for spec in (("--size", dict(type=int, default=5)),
+                 ("--mutations", dict(type=int, default=4)),
+                 ("--per-category", dict(type=int, default=5)),
+                 ("--candidates", dict(default=None,
+                                       help="default: llm-none,llm-corpus,"
+                                            "llm-grep,llm-sqlite-fts (one-shot); "
+                                            "llm-grep,llm-sqlite-fts (iterative)")),
+                 ("--retrieval-mode", dict(choices=["one-shot", "iterative"],
+                                           default="one-shot")),
+                 ("--trials", dict(type=int, default=1)),
+                 ("--provider", dict(default="mock",
+                                     choices=["mock", "openai-chat",
+                                              "anthropic-messages"])),
+                 ("--model", dict()),
+                 ("--temperature", dict(type=float)),
+                 ("--max-output-tokens", dict(type=int, default=256)),
+                 ("--timeout", dict(type=float, default=60.0)),
+                 ("--max-context-chars", dict(type=int, default=200000)),
+                 ("--max-tool-calls", dict(type=int, default=3)),
+                 ("--max-calls", dict(type=int)),
+                 ("--max-cost-usd", dict(type=float)),
+                 ("--input-price-per-mtok", dict(type=float)),
+                 ("--output-price-per-mtok", dict(type=float))):
+        kwargs = dict(spec[1])
+        kwargs["default"] = _UNSET  # unset-ness is detectable for --config
+        p.add_argument(*spec[:1], **kwargs)
+    p.add_argument("--mock-script")
+    p.add_argument("--live", action="store_true",
+                   help="allow a live provider to be called")
+    p.set_defaults(func=_cmd_run_frontier)
+
+    p = sub.add_parser("freeze-frontier",
+                       help="freeze run-frontier settings into a config file")
+    p.add_argument("--out", required=True)
     p.add_argument("--size", type=int, default=5)
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--per-category", type=int, default=5)
-    p.add_argument("--candidates", default=None,
-                   help="default: llm-none,llm-corpus,llm-grep,llm-sqlite-fts "
-                        "(one-shot); llm-grep,llm-sqlite-fts (iterative)")
+    p.add_argument("--candidates", default=None)
     p.add_argument("--retrieval-mode", choices=["one-shot", "iterative"],
                    default="one-shot")
     p.add_argument("--trials", type=int, default=1)
@@ -415,10 +490,12 @@ def build_parser():
     p.add_argument("--max-cost-usd", type=float)
     p.add_argument("--input-price-per-mtok", type=float)
     p.add_argument("--output-price-per-mtok", type=float)
-    p.add_argument("--mock-script")
-    p.add_argument("--live", action="store_true",
-                   help="allow a live provider to be called")
-    p.set_defaults(func=_cmd_run_frontier)
+    p.set_defaults(func=_cmd_freeze_frontier)
+
+    p = sub.add_parser("replay-frontier",
+                       help="offline re-scoring of a recorded frontier run")
+    p.add_argument("--run", required=True)
+    p.set_defaults(func=_cmd_replay_frontier)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
     p.set_defaults(func=_cmd_list_runs)

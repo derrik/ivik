@@ -158,6 +158,64 @@ requested>` and `REPORT <path>`. The report at
 `unique_questions`, so the study is auditable: repeating it with the same
 seeds in a fresh `IVIK_HOME` reproduces identical hashes.
 
+#### `run-frontier`
+End-to-end frontier-LLM evaluation on a V3 world (always benchmark version 3),
+through the isolated inference broker. Candidates: `llm-none` (closed-book),
+`llm-corpus` (full-corpus), `llm-grep` and `llm-sqlite-fts` (one-shot or
+iterative retrieval). Failures (malformed, refusal, timeout, provider errors,
+context/budget/tool limits) count as incorrect and are never excluded.
+
+```bash
+python3 ivik.py run-frontier --seed INT
+python3 ivik.py run-frontier --config FILE --fresh-worlds N   # evaluation worlds
+```
+
+- `--seed`: development world (deterministic dataset role)
+- `--config`: a `freeze-frontier` file; its settings are used verbatim and
+  only `--seed`, `--fresh-worlds`, `--mock-script` and `--live` may accompany
+  it
+- `--fresh-worlds`: with `--config`, 1..20 evaluation worlds whose seeds come
+  from system entropy; `result.json` records `config_sha256`
+- `--candidates`: default all four (one-shot) or the two retrieval candidates
+  (iterative); `--provider mock|openai-chat|anthropic-messages` (default mock)
+- `--trials`, `--max-context-chars`, `--max-tool-calls`, `--max-calls`,
+  `--max-cost-usd` with `--input-price-per-mtok`/`--output-price-per-mtok`,
+  `--timeout`, `--temperature`, `--max-output-tokens`, `--mock-script`, `--live`
+
+Live providers require `--live`, a positive `--max-cost-usd`, both prices and
+a model; without `IVIK_LLM_API_KEY` the command prints
+`LIVE unexecuted: IVIK_LLM_API_KEY not set`, exits 3 and writes nothing.
+Stdout: `FRONTIER fr-NNNN role=<development|evaluation> ...`, one `WORLD`
+line per world, `CANDIDATE`/`OUTCOMES`/`USAGE` per candidate and `RESULT`.
+
+#### `freeze-frontier`
+Freeze run-frontier settings (every option from `--size` through
+`--output-price-per-mtok`), the shared system prompt and the implementation
+source hashes into a configuration file; calls no provider and needs no key.
+
+```bash
+python3 ivik.py freeze-frontier --out FILE [--size INT ... --output-price-per-mtok FLOAT]
+```
+
+Stdout: `FROZEN <sha256 of FILE>`. A `--config` run refuses to start if the
+source hashes changed since the freeze
+(`implementation changed since configuration was frozen`).
+
+#### `replay-frontier`
+Offline re-scoring of a recorded frontier run: re-parses the recorded
+responses and re-runs the strict scorer against the run's archived ground
+truth. No provider, no network, no key; the run's files are not modified.
+
+```bash
+python3 ivik.py replay-frontier --run fr-NNNN
+```
+
+Stdout: `REPLAY fr-NNNN`, the original `CANDIDATE`/`OUTCOMES`/`USAGE` lines,
+then `MATCH yes` (exit 0) or `MATCH no` (exit 1). The sha256 hashes recorded
+in `result.json` guard the artifacts: an edited `responses.jsonl` or
+`records.jsonl` fails with `recorded artifacts do not match: <filename>`
+(exit 2); an unknown id with `unknown run: <id>`.
+
 #### `list-runs`
 List saved experiment runs.
 
@@ -207,12 +265,25 @@ Multi-seed studies are stored in `IVIK_HOME/multiseed/ms-NNNN/report.json`;
 like lifecycle studies they are not registered themselves, but every
 individual seed run they aggregate is registered under `runs/` as usual.
 
+Frontier runs are stored in `IVIK_HOME/frontier/fr-NNNN/` (they are not
+listed by `list-runs`) with `result.json` (settings, worlds and hashes,
+per-candidate metrics/outcomes/usage, broker report, reproducibility labels,
+`code_revision`, `source_hashes`, `config_sha256` for `--config` runs, and
+the sha256 of both JSONL artifacts), `responses.jsonl` (one line per model
+call: request, raw response, usage, latency), `records.jsonl` (one line per
+world/candidate/trial/question) and `worlds/<k>/` (the archived corpus,
+public questions and private answer key used for offline replay).
+
 ## Validity audit
 
 [`docs/phase-ii.1-validity.md`](docs/phase-ii.1-validity.md) describes the current
 measurement contracts, OS boundary, fresh evaluation policy and limitations.
 The earlier [`docs/validity-audit.md`](docs/validity-audit.md) remains a historical
 record of Phase II and its in-process isolation implementation.
+[`docs/phase-iii.1.md`](docs/phase-iii.1.md) documents the frontier evaluation
+commands, the frozen-configuration/fresh-worlds/offline-replay workflow, the
+split between deterministic datasets and stochastic models, and its
+limitations.
 
 ### Phase II.1 measurement
 
@@ -253,6 +324,11 @@ receive no credit. Existing baselines retain their original passage outputs;
 only citation instrumentation was added. The transport wraps those passages
 unchanged, so retrieval can succeed while strict factual answer accuracy is
 zero. Network-backed candidates are unavailable in the offline OS boundary.
+
+The Phase III.1 pilot record is preserved under `samples/phase-iii.1/`: the
+frozen pilot configuration, the deterministic-mock pipeline validation and
+the record that the **live fresh-world pilot remains unexecuted** (no
+`IVIK_LLM_API_KEY` was available; nothing there is a live result).
 
 Two fresh 20-world studies are preserved under `samples/phase-ii.1/`, including
 the import-boundary review of the first study and a disjoint follow-up under

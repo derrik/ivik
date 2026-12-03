@@ -12,6 +12,7 @@ import json
 import math
 import os
 from pathlib import Path
+import random
 import re
 import time
 
@@ -44,6 +45,20 @@ DEFAULT_CANDIDATES = {'one-shot': 'llm-none,llm-corpus,llm-grep,llm-sqlite-fts',
 OUTCOMES = ('ok', 'malformed', 'refusal', 'timeout', 'provider_error',
             'context_exceeded', 'budget_exceeded', 'tool_limit', 'retrieval_error')
 LATENCIES = ('retrieval', 'model', 'end_to_end')
+#: The run-frontier settings a frozen configuration fixes, with their defaults.
+DEFAULT_SETTINGS = {
+    'size': 5, 'mutations': 4, 'per_category': 5, 'candidates': None,
+    'retrieval_mode': 'one-shot', 'trials': 1, 'provider': 'mock', 'model': None,
+    'temperature': None, 'max_output_tokens': 256, 'timeout': 60.0,
+    'max_context_chars': 200000, 'max_tool_calls': 3, 'max_calls': None,
+    'max_cost_usd': None, 'input_price_per_mtok': None,
+    'output_price_per_mtok': None,
+}
+#: ``result.json`` keys under which each artifact's sha256 is recorded.
+ARTIFACT_HASHES = (('responses.jsonl', 'responses_sha256'),
+                   ('records.jsonl', 'records_sha256'))
+#: Outcomes that skip the provider call, so the record has no response line.
+CALL_FREE_OUTCOMES = ('context_exceeded', 'budget_exceeded', 'retrieval_error')
 #: Printed instead of running, when a live run has no credential.
 UNEXECUTED = 'LIVE unexecuted: IVIK_LLM_API_KEY not set'
 
@@ -114,6 +129,19 @@ def parse_candidates(text, retrieval_mode='one-shot'):
     return names
 
 
+def _candidate_names(candidates, retrieval_mode):
+    """Parse a candidate list: the mode default, option text or a frozen list."""
+    if candidates is None:
+        candidates = DEFAULT_CANDIDATES[retrieval_mode]
+    if isinstance(candidates, list):
+        if not all(isinstance(name, str) for name in candidates):
+            raise FrontierError('candidate names must be strings')
+        candidates = ','.join(candidates)
+    if not isinstance(candidates, str):
+        raise FrontierError('candidate names must be strings')
+    return parse_candidates(candidates, retrieval_mode)
+
+
 def load_mock_script(path):
     try:
         with open(path, 'rb') as handle:
@@ -161,6 +189,80 @@ def _check_live(config):
         validate_endpoint(config['endpoint'])
     except ProviderError as exc:
         raise FrontierError(str(exc))
+
+
+def freeze_frontier(out, size=5, mutations=4, per_category=5, candidates=None,
+                    retrieval_mode='one-shot', trials=1, provider='mock', model=None,
+                    temperature=None, max_output_tokens=256, timeout=60.0,
+                    max_context_chars=200000, max_tool_calls=3, max_calls=None,
+                    max_cost_usd=None, input_price_per_mtok=None,
+                    output_price_per_mtok=None):
+    """Write a frozen run-frontier configuration; calls no provider, needs no key.
+
+    The file records the settings (by option name with ``_`` for ``-``), the one
+    system prompt and the source hashes of this implementation, so a later run
+    can prove the settings are exactly these and nothing has changed since.
+    """
+    settings = dict(DEFAULT_SETTINGS)
+    settings.update({'size': size, 'mutations': mutations,
+                     'per_category': per_category, 'candidates': candidates,
+                     'retrieval_mode': retrieval_mode, 'trials': trials,
+                     'provider': provider, 'model': model,
+                     'temperature': temperature,
+                     'max_output_tokens': max_output_tokens, 'timeout': timeout,
+                     'max_context_chars': max_context_chars,
+                     'max_tool_calls': max_tool_calls, 'max_calls': max_calls,
+                     'max_cost_usd': max_cost_usd,
+                     'input_price_per_mtok': input_price_per_mtok,
+                     'output_price_per_mtok': output_price_per_mtok})
+    if settings['retrieval_mode'] not in RETRIEVAL_MODES:
+        raise FrontierError('--retrieval-mode must be one-shot or iterative')
+    if settings['provider'] != 'mock' and settings['provider'] not in LIVE_PROVIDERS:
+        raise FrontierError('unknown provider: %s' % settings['provider'])
+    settings['candidates'] = _candidate_names(settings['candidates'],
+                                              settings['retrieval_mode'])
+    _check_settings(settings)
+    payload = {'settings': settings, 'system_prompt': SYSTEM_PROMPT,
+               'source_hashes': source_hashes()}
+    data = (json.dumps(payload, sort_keys=True, indent=2) + '\n').encode('utf-8')
+    path = Path(out)
+    if path.parent != Path(''):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return ['FROZEN %s' % hashlib.sha256(data).hexdigest()]
+
+
+def load_frozen_config(path):
+    """Read a freeze-frontier file: its settings, prompt, source hashes and bytes hash."""
+    try:
+        data = Path(path).read_bytes()
+        payload = json.loads(data.decode('utf-8'))
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise FrontierError('invalid config') from exc
+    if not isinstance(payload, dict):
+        raise FrontierError('invalid config')
+    settings = payload.get('settings')
+    hashes = payload.get('source_hashes')
+    system_prompt = payload.get('system_prompt')
+    if (not isinstance(settings, dict) or not isinstance(hashes, dict)
+            or not isinstance(system_prompt, str)
+            or any(key not in DEFAULT_SETTINGS for key in settings)
+            or any(not isinstance(value, str) for value in hashes.values())):
+        raise FrontierError('invalid config')
+    return {'settings': settings, 'source_hashes': hashes,
+            'system_prompt': system_prompt,
+            'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def _entropy_seeds(count):
+    """``count`` distinct seeds drawn from system entropy, in draw order."""
+    entropy = random.SystemRandom()
+    seeds = []
+    while len(seeds) < count:
+        seed = entropy.randrange(1, 2 ** 61)
+        if seed not in seeds:
+            seeds.append(seed)
+    return seeds
 
 
 def permitted_documents(documents, as_of):
@@ -452,41 +554,73 @@ def candidate_lines(candidate, records, trials):
     ]
 
 
-def run_frontier(seed, size=5, mutations=4, per_category=5,
+def run_frontier(seed=None, size=5, mutations=4, per_category=5,
                  candidates=None, retrieval_mode='one-shot', trials=1,
                  provider='mock', model=None,
                  temperature=None, max_output_tokens=256, timeout=60.0,
                  max_context_chars=200000, max_tool_calls=3, max_calls=None,
                  max_cost_usd=None,
                  input_price_per_mtok=None,
-                 output_price_per_mtok=None, mock_script=None, live=False, base=None):
-    """Run the evaluation, write its artifacts and return the stdout lines."""
+                 output_price_per_mtok=None, mock_script=None, live=False, base=None,
+                 config=None, fresh_worlds=None):
+    """Run the evaluation, write its artifacts and return the stdout lines.
+
+    ``config`` is a freeze-frontier file: every setting comes from it and only
+    ``seed``, ``fresh_worlds``, ``mock_script`` and ``live`` may accompany it.
+    ``--fresh-worlds`` draws its seeds from system entropy (role=evaluation);
+    an explicit ``--seed`` is development data.
+    """
+    settings = dict(DEFAULT_SETTINGS)
+    settings.update({'size': size, 'mutations': mutations,
+                     'per_category': per_category, 'candidates': candidates,
+                     'retrieval_mode': retrieval_mode, 'trials': trials,
+                     'provider': provider, 'model': model,
+                     'temperature': temperature,
+                     'max_output_tokens': max_output_tokens, 'timeout': timeout,
+                     'max_context_chars': max_context_chars,
+                     'max_tool_calls': max_tool_calls, 'max_calls': max_calls,
+                     'max_cost_usd': max_cost_usd,
+                     'input_price_per_mtok': input_price_per_mtok,
+                     'output_price_per_mtok': output_price_per_mtok})
+    system_prompt = SYSTEM_PROMPT
+    config_sha256 = None
+    if fresh_worlds is not None and config is None:
+        raise FrontierError('--fresh-worlds requires --config')
+    if config is not None:
+        frozen = load_frozen_config(config)
+        if frozen['source_hashes'] != source_hashes():
+            raise FrontierError('implementation changed since configuration '
+                                'was frozen')
+        settings.update(frozen['settings'])
+        system_prompt = frozen['system_prompt']
+        config_sha256 = frozen['sha256']
+    if fresh_worlds is not None:
+        if type(fresh_worlds) is not int or not 1 <= fresh_worlds <= 20:
+            raise FrontierError('--fresh-worlds must be 1..20')
+        if seed is not None:
+            raise FrontierError('--seed and --fresh-worlds cannot be combined')
+    elif seed is None:
+        raise FrontierError('one of --seed or --config is required')
+    retrieval_mode = settings['retrieval_mode']
     if retrieval_mode not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
-    if candidates is None:
-        candidates = DEFAULT_CANDIDATES[retrieval_mode]
-    names = parse_candidates(candidates, retrieval_mode)
+    names = _candidate_names(settings['candidates'], retrieval_mode)
+    provider = settings['provider']
     if mock_script is not None and provider != 'mock':
         raise FrontierError('invalid mock script')
     if provider != 'mock' and provider not in LIVE_PROVIDERS:
         raise FrontierError('unknown provider: %s' % provider)
     # A mock run is never live: no credential is used and no network is reached.
     live = bool(live) and provider != 'mock'
-    model = model or (DEFAULT_MODEL if provider == 'mock'
-                      else os.environ.get('IVIK_LLM_MODEL'))
+    model = settings['model'] or (DEFAULT_MODEL if provider == 'mock'
+                                  else os.environ.get('IVIK_LLM_MODEL'))
     script = None if mock_script is None else load_mock_script(mock_script)
-    config = {
-        'seed': seed, 'size': size, 'mutations': mutations, 'per_category': per_category,
-        'candidates': names, 'retrieval_mode': retrieval_mode, 'trials': trials,
-        'provider': provider, 'model': DEFAULT_MODEL if model is None else model,
-        'temperature': temperature, 'max_output_tokens': max_output_tokens,
-        'timeout': timeout, 'max_context_chars': max_context_chars,
-        'max_tool_calls': max_tool_calls,
-        'max_calls': max_calls, 'max_cost_usd': max_cost_usd,
-        'input_price_per_mtok': input_price_per_mtok,
-        'output_price_per_mtok': output_price_per_mtok,
-        'mock_script': mock_script, 'live': live, 'system_prompt': SYSTEM_PROMPT,
-    }
+    config = dict(settings)
+    config.update({
+        'seed': seed, 'candidates': names, 'provider': provider,
+        'model': DEFAULT_MODEL if model is None else model,
+        'mock_script': mock_script, 'live': live, 'system_prompt': system_prompt,
+    })
     _check_settings(config)
     if provider != 'mock':
         config['model'] = model
@@ -499,7 +633,14 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
     if provider != 'mock' and not credential:
         # The last check, so a live run that cannot run writes nothing at all.
         return [UNEXECUTED], 3
-    worlds = [build_world(seed, size, mutations, per_category)]
+    if fresh_worlds is not None:
+        role = 'evaluation'
+        seeds = _entropy_seeds(fresh_worlds)
+    else:
+        role = 'development'
+        seeds = [seed]
+    worlds = [build_world(s, settings['size'], settings['mutations'],
+                          settings['per_category']) for s in seeds]
     sources = source_hashes()
     try:
         # Established before anything is written: no broker, no run.
@@ -516,7 +657,7 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
         raise FrontierError(str(exc)) from exc
     recorded = {key: value for key, value in config.items() if key != 'endpoint'}
     result = {
-        'run_id': run_id, 'dataset_role': 'development', 'provider': provider,
+        'run_id': run_id, 'dataset_role': role, 'provider': provider,
         'model': config['model'], 'live': live,
         'retrieval_mode': config['retrieval_mode'], 'config': recorded,
         'worlds': [{'seed': w['seed'], 'hashes': w['hashes']} for w in worlds],
@@ -525,14 +666,18 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
                             'model_responses': 'deterministic' if provider == 'mock' else 'stochastic'},
         'code_revision': code_revision(), 'source_hashes': sources,
     }
+    if config_sha256 is not None:
+        result['config_sha256'] = config_sha256
+    for filename, key in ARTIFACT_HASHES:
+        result[key] = hashlib.sha256((directory / filename).read_bytes()).hexdigest()
     path = directory / 'result.json'
     path.write_text(json.dumps(result, sort_keys=True) + '\n', encoding='utf-8')
-    lines = ['FRONTIER %s role=development provider=%s model=%s mode=%s live=%s'
-             % (run_id, provider, config['model'], config['retrieval_mode'],
+    lines = ['FRONTIER %s role=%s provider=%s model=%s mode=%s live=%s'
+             % (run_id, role, provider, config['model'], config['retrieval_mode'],
                 'yes' if live else 'no')]
     lines += ['WORLD seed=%d questions=%d' % (w['seed'], len(w['questions'])) for w in worlds]
     for summary in summaries:
-        lines += candidate_lines(summary, rows, trials)
+        lines += candidate_lines(summary, rows, config['trials'])
     lines.append('RESULT %s' % path)
     return lines
 
@@ -637,3 +782,109 @@ def _run_one(broker, config, name, worker, permitted, world, question, budget=No
     if config['retrieval_mode'] == 'iterative':
         return _record_iterative(broker, config, worker, permitted, question, budget)
     return _record_one_shot(broker, config, worker, permitted, question, budget)
+
+
+def _read_jsonl(path, run_id):
+    try:
+        with open(path, 'rb') as handle:
+            return [json.loads(line) for line in
+                    handle.read().decode('utf-8').splitlines() if line.strip()]
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise FrontierError('unknown run: %s' % run_id) from exc
+
+
+def _replay_world(directory, number, run_id):
+    """Ground truth of one archived world, rebuilt from the run's own files."""
+    root = directory / 'worlds' / str(number)
+    try:
+        questions = json.loads((root / 'public/questions.json')
+                               .read_bytes().decode('utf-8'))
+        answers = json.loads((root / 'private/answers.json')
+                             .read_bytes().decode('utf-8'))
+        proofs = json.loads((root / 'private/supporting-facts.json')
+                            .read_bytes().decode('utf-8'))
+        documents = {}
+        for path in sorted((root / 'corpus').iterdir()):
+            if path.is_file():
+                documents[path.name] = path.read_bytes().decode('utf-8')
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise FrontierError('unknown run: %s' % run_id) from exc
+    return {'questions': {q['id']: q for q in questions},
+            'truth': {a['id']: a for a in answers}, 'proofs': proofs,
+            'facts': FactIndex(documents)}
+
+
+def _replayed_outcome(recorded, calls, retrieval_mode):
+    """Outcome and parsed answer recomputed from a record's recorded calls."""
+    if not calls:
+        # Only outcomes that skip the provider have no response line.
+        return (recorded if recorded in CALL_FREE_OUTCOMES else 'malformed'), None
+    response = calls[-1].get('response')
+    if response is None or recorded == 'refusal':
+        # Timeout/provider_error/refusal: the kind of failure cannot be
+        # re-derived offline; the recorded outcome is kept, correctness is not.
+        return recorded, None
+    text = response.get('text')
+    if retrieval_mode == 'iterative' and parse_search_request(text) is not None:
+        # Ending on a search request means tool limit, or a budget or context
+        # stop right after a recorded call: a failure either way.
+        return (recorded if recorded in ('tool_limit', 'budget_exceeded',
+                                         'context_exceeded') else 'tool_limit'), None
+    answer = parse_answer(text)
+    return ('ok' if answer else 'malformed'), answer
+
+
+def replay_frontier(run_id, base=None):
+    """Offline re-scoring of a recorded frontier run: no provider, no network, no writes.
+
+    Prints ``REPLAY <id>``, the original CANDIDATE/OUTCOMES/USAGE lines, then
+    ``MATCH yes`` when the outcomes and correctness recomputed from the
+    recorded responses agree with records.jsonl, else ``MATCH no``.
+    """
+    if not re.fullmatch(r'fr-\d{4,}', str(run_id)):
+        raise FrontierError('unknown run: %s' % run_id)
+    directory = Path(base or registry.home()) / 'frontier' / str(run_id)
+    if not directory.is_dir():
+        raise FrontierError('unknown run: %s' % run_id)
+    try:
+        result = json.loads((directory / 'result.json').read_bytes().decode('utf-8'))
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise FrontierError('unknown run: %s' % run_id) from exc
+    if not isinstance(result, dict):
+        raise FrontierError('unknown run: %s' % run_id)
+    for filename, key in ARTIFACT_HASHES:
+        try:
+            actual = hashlib.sha256((directory / filename).read_bytes()).hexdigest()
+        except OSError as exc:
+            raise FrontierError('recorded artifacts do not match: %s' % filename) from exc
+        if result.get(key) != actual:
+            raise FrontierError('recorded artifacts do not match: %s' % filename)
+    rows = _read_jsonl(directory / 'records.jsonl', run_id)
+    responses = _read_jsonl(directory / 'responses.jsonl', run_id)
+    calls_by_key = {}
+    for entry in responses:
+        key = (entry.get('world'), entry.get('candidate'), entry.get('trial'),
+               entry.get('question_id'))
+        calls_by_key.setdefault(key, []).append(entry)
+    for group in calls_by_key.values():
+        group.sort(key=lambda entry: entry.get('call', 0))
+    mode = result.get('retrieval_mode', 'one-shot')
+    worlds = {}
+    mismatches = 0
+    for row in rows:
+        key = (row['world'], row['candidate'], row['trial'], row['question_id'])
+        outcome, answer = _replayed_outcome(row['outcome'], calls_by_key.get(key, []), mode)
+        world = worlds.setdefault(row['world'], _replay_world(directory, row['world'], run_id))
+        measured = measure(world['questions'][row['question_id']],
+                           world['truth'][row['question_id']],
+                           world['proofs'][row['question_id']], world['facts'],
+                           answer, row['evidence'],
+                           None if outcome == 'ok' else outcome)
+        if outcome != row['outcome'] or bool(measured['correct']) != bool(row['correct']):
+            mismatches += 1
+    trials = int(result.get('config', {}).get('trials', 1))
+    lines = ['REPLAY %s' % result.get('run_id', run_id)]
+    for summary in result.get('candidates', []):
+        lines += candidate_lines(summary, rows, trials)
+    lines.append('MATCH no' if mismatches else 'MATCH yes')
+    return lines, 1 if mismatches else 0

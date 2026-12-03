@@ -1,0 +1,114 @@
+# MOCK validation of the Phase III.1 pipeline — NOT LIVE RESULTS.
+#
+# Every line below was produced by the deterministic mock provider
+# (provider=mock, model=mock-1). No API key was present and no network
+# was reached. These runs only validate the measurement pipeline; they
+# say nothing about any real model. Absolute RESULT paths are sanitized
+# to $IVIK_HOME.
+
+## Development seeds, all four candidates, mock
+
+$ ivik.py run-frontier --seed 401
+FRONTIER fr-0001 role=development provider=mock model=mock-1 mode=one-shot live=no
+WORLD seed=401 questions=29
+CANDIDATE llm-none mode=closed-book trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-none ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-none calls=29 tool_calls=0 input_tokens=3862 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=81512 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-grep mode=one-shot trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.743 evidence_precision=0.338 path_recall=0.667 failures=0
+OUTCOMES llm-grep ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=29 tool_calls=0 input_tokens=6838 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.743 evidence_precision=0.338 path_recall=0.667 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=6838 output_tokens=261 cost_usd=n/a
+RESULT $IVIK_HOME/frontier/fr-0001/result.json
+(exit 0)
+
+$ ivik.py run-frontier --seed 402 --trials 2
+FRONTIER fr-0002 role=development provider=mock model=mock-1 mode=one-shot live=no
+WORLD seed=402 questions=29
+CANDIDATE llm-none mode=closed-book trials=2 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-none ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-none calls=58 tool_calls=0 input_tokens=7666 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-corpus mode=full-corpus trials=2 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=58 tool_calls=0 input_tokens=169072 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-grep mode=one-shot trials=2 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.736 evidence_precision=0.305 path_recall=0.625 failures=0
+OUTCOMES llm-grep ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=58 tool_calls=0 input_tokens=13856 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=one-shot trials=2 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.736 evidence_precision=0.305 path_recall=0.625 failures=0
+OUTCOMES llm-sqlite-fts ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=58 tool_calls=0 input_tokens=13856 output_tokens=522 cost_usd=n/a
+RESULT $IVIK_HOME/frontier/fr-0002/result.json
+(exit 0)
+
+$ ivik.py run-frontier --seed 403 --retrieval-mode iterative
+FRONTIER fr-0003 role=development provider=mock model=mock-1 mode=iterative live=no
+WORLD seed=403 questions=29
+CANDIDATE llm-grep mode=iterative trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.000 evidence_precision=n/a path_recall=0.000 failures=0
+OUTCOMES llm-grep ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=29 tool_calls=0 input_tokens=5658 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.000 evidence_precision=n/a path_recall=0.000 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=5658 output_tokens=261 cost_usd=n/a
+RESULT $IVIK_HOME/frontier/fr-0003/result.json
+(exit 0)
+
+## Frozen mock configuration, fresh evaluation worlds, offline replay
+FROZEN c1c9a8c8765f35e4783b2006e90a788d02cc4c33296f3f6ae619ca3978cf225a
+
+
+$ ivik.py run-frontier --config /tmp/ivikpilot/mock/mock-config.json --fresh-worlds 2
+FRONTIER fr-0004 role=evaluation provider=mock model=mock-1 mode=one-shot live=no
+WORLD seed=190316786489126762 questions=29
+WORLD seed=759251802476565041 questions=29
+CANDIDATE llm-none mode=closed-book trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-none ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-none calls=58 tool_calls=0 input_tokens=7674 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=58 tool_calls=0 input_tokens=164958 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-grep mode=one-shot trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.809 evidence_precision=0.330 path_recall=0.729 failures=0
+OUTCOMES llm-grep ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=58 tool_calls=0 input_tokens=13718 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.809 evidence_precision=0.330 path_recall=0.729 failures=0
+OUTCOMES llm-sqlite-fts ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=58 tool_calls=0 input_tokens=13718 output_tokens=522 cost_usd=n/a
+RESULT $IVIK_HOME/frontier/fr-0004/result.json
+(exit 0)
+
+$ ivik.py replay-frontier --run fr-0004
+REPLAY fr-0004
+CANDIDATE llm-none mode=closed-book trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-none ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-none calls=58 tool_calls=0 input_tokens=7674 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=58 tool_calls=0 input_tokens=164958 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-grep mode=one-shot trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.809 evidence_precision=0.330 path_recall=0.729 failures=0
+OUTCOMES llm-grep ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=58 tool_calls=0 input_tokens=13718 output_tokens=522 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=58 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.809 evidence_precision=0.330 path_recall=0.729 failures=0
+OUTCOMES llm-sqlite-fts ok=58 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=58 tool_calls=0 input_tokens=13718 output_tokens=522 cost_usd=n/a
+MATCH yes
+(exit 0)
+
+$ ivik.py replay-frontier --run fr-0001
+REPLAY fr-0001
+CANDIDATE llm-none mode=closed-book trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-none ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-none calls=29 tool_calls=0 input_tokens=3862 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=81512 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-grep mode=one-shot trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.743 evidence_precision=0.338 path_recall=0.667 failures=0
+OUTCOMES llm-grep ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-grep calls=29 tool_calls=0 input_tokens=6838 output_tokens=261 cost_usd=n/a
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.172 factual=0.000 abstention=1.000 evidence_recall=0.743 evidence_precision=0.338 path_recall=0.667 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=6838 output_tokens=261 cost_usd=n/a
+MATCH yes
+(exit 0)
