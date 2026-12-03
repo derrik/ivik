@@ -12,6 +12,8 @@ class Candidate:
     model = None
     competitive = True
     reports_tokens = False
+    #: True when the candidate records which corpus lines it used.
+    instrumented = False
 
     def __init__(self):
         self.tokens = None
@@ -30,3 +32,7 @@ class Candidate:
 
     def storage_bytes(self):
         return 0
+
+    def last_evidence(self):
+        """Corpus lines behind the last answer, or None when not instrumented."""
+        return None

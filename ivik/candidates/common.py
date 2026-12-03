@@ -61,8 +61,13 @@ def names_in(text):
     return found
 
 
-def compose_answer(question, search, vocab):
-    """search(term, as_of) -> list of (year, doc, lineno, text)."""
+def compose_answer(question, search, vocab, evidence=None):
+    """search(term, as_of) -> list of (year, doc, lineno, text).
+
+    When ``evidence`` is a list, the corpus lines the answer is composed from
+    are appended to it (nothing is appended when no line is used), which is how
+    instrumented candidates report evidence in their traces.
+    """
     text = question["question"]
     as_of = question["as_of"]
     entities = names_in(text)
@@ -73,7 +78,7 @@ def compose_answer(question, search, vocab):
                if w not in STOP and not w.isdigit()]
     content = [s for s in content if s not in ent_words]
     if any(s not in vocab for s in content):
-        return "unknown"
+        return _emit("unknown", (), evidence)
 
     hits = {}
     seen_terms = set()
@@ -84,7 +89,7 @@ def compose_answer(question, search, vocab):
             first.append(hit)
         seen_terms.add(ent)
     if not hits:
-        return "unknown"
+        return _emit("unknown", (), evidence)
     if " where " in " " + text.lower() + " ":
         for hit in list(first):
             for name in names_in(hit[3]):
@@ -100,7 +105,13 @@ def compose_answer(question, search, vocab):
         return (-len(qstems & lstems), -hit[0], hit[1], hit[2])
 
     best = sorted(hits.values(), key=score)[:MAX_LINES]
-    return " ".join(h[3] for h in best)
+    return _emit(" ".join(h[3] for h in best), [h[3] for h in best], evidence)
+
+
+def _emit(answer, lines, evidence):
+    if evidence is not None:
+        evidence.extend(lines)
+    return answer
 
 
 def is_content_line(line):

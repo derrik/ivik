@@ -1,5 +1,8 @@
 """Experiment runner."""
 
-from .experiment import RunnerError, parse_candidates, run_experiment
+from . import isolation
+from .experiment import (RunnerError, classify_failure, make_trace,
+                         parse_candidates, run_experiment, write_traces)
 
-__all__ = ["RunnerError", "parse_candidates", "run_experiment"]
+__all__ = ["RunnerError", "classify_failure", "isolation", "make_trace",
+           "parse_candidates", "run_experiment", "write_traces"]

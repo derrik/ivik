@@ -134,10 +134,12 @@ def _cmd_run_experiment(args):
     from ivik.benchmark import BenchmarkError
     from ivik.world import WorldError
     try:
+        if args.benchmark_version not in (1, 2):
+            raise RunnerError("benchmark version must be 1 or 2")
         names = parse_candidates(args.candidates, args.include_oracle)
         run_id, results, path = run_experiment(
             args.seed, args.size, args.mutations, args.per_category, names,
-            args.include_oracle)
+            args.include_oracle, benchmark_version=args.benchmark_version)
     except (RunnerError, WorldError, BenchmarkError) as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -149,6 +151,10 @@ def _cmd_run_experiment(args):
         else:
             lines.append("CANDIDATE %s accuracy=%.3f failures=%d"
                          % (r["name"], r["accuracy"], r["failures"]))
+    for r in results:
+        blocked = r.get("isolation_violations") or 0
+        if blocked:
+            lines.append("ISOLATION %s blocked=%d" % (r["name"], blocked))
     lines.append("RESULT %s" % path)
     return lines
 
@@ -256,6 +262,7 @@ def build_parser():
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.add_argument("--include-oracle", action="store_true")
+    p.add_argument("--benchmark-version", type=int, default=1)
     p.set_defaults(func=_cmd_run_experiment)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")

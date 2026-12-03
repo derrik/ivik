@@ -10,12 +10,15 @@ from .common import compose_answer, is_content_line, read_corpus, vocabulary
 class GrepCandidate(Candidate):
     name = "grep"
     role = "baseline"
+    instrumented = True
+    evidence = ()
 
     def ingest(self, corpus_dir, config):
         self.dir = corpus_dir
         self.docs = read_corpus(corpus_dir)
         self.vocab = vocabulary(self.docs)
         self.rg = shutil.which("rg")
+        self.evidence = []
 
     def _search_rg(self, term):
         proc = subprocess.run(
@@ -52,4 +55,8 @@ class GrepCandidate(Candidate):
         return out
 
     def answer(self, question):
-        return compose_answer(question, self.search, self.vocab)
+        self.evidence = []
+        return compose_answer(question, self.search, self.vocab, self.evidence)
+
+    def last_evidence(self):
+        return list(self.evidence)

@@ -10,6 +10,8 @@ from .common import compose_answer, is_content_line, read_corpus, vocabulary
 class SqliteFtsCandidate(Candidate):
     name = "sqlite-fts"
     role = "baseline"
+    instrumented = True
+    evidence = ()
 
     def ingest(self, corpus_dir, config):
         work = config.get("work_dir") or corpus_dir
@@ -27,6 +29,7 @@ class SqliteFtsCandidate(Candidate):
                 for n, line in enumerate(lines) if is_content_line(line)]
         self.db.executemany("INSERT INTO lines VALUES (?,?,?,?)", rows)
         self.db.commit()
+        self.evidence = []
 
     def search(self, term, as_of):
         phrase = '"%s"' % term.replace('"', '""')
@@ -37,7 +40,11 @@ class SqliteFtsCandidate(Candidate):
         return [(int(y), d, int(n), t) for y, d, n, t in cur.fetchall()]
 
     def answer(self, question):
-        return compose_answer(question, self.search, self.vocab)
+        self.evidence = []
+        return compose_answer(question, self.search, self.vocab, self.evidence)
+
+    def last_evidence(self):
+        return list(self.evidence)
 
     def storage_bytes(self):
         try:
