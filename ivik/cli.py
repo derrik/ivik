@@ -165,6 +165,21 @@ def _cmd_list_retrievers(args):
     return lines
 
 
+def _cmd_list_models(args):
+    from ivik.retrieval import models
+    return models.listing(os.environ)
+
+
+def _cmd_fetch_model(args):
+    from ivik.retrieval import models
+    try:
+        line, _digest, _count = models.fetch_model(args.model, args.source,
+                                                   os.environ)
+    except models.ModelError as exc:
+        raise CLIError(str(exc))
+    return [line]
+
+
 def _cmd_search_corpus(args):
     from ivik.retrieval import registry
     from ivik.runner.process import CandidateProcess, WorkerError
@@ -428,6 +443,19 @@ def build_parser():
     p = sub.add_parser("list-retrievers",
                        help="list retrieval candidates and availability")
     p.set_defaults(func=_cmd_list_retrievers)
+
+    p = sub.add_parser("list-models",
+                       help="list embedding models and artifact status")
+    p.set_defaults(func=_cmd_list_models)
+
+    p = sub.add_parser("fetch-model",
+                       help="copy or download model artifacts and record a "
+                            "sha256 manifest")
+    p.add_argument("--model", required=True)
+    p.add_argument("--source", help="local directory holding the files "
+                                    "(offline); omit to download from the "
+                                    "pinned hub revision")
+    p.set_defaults(func=_cmd_fetch_model)
 
     p = sub.add_parser("search-corpus",
                        help="run one retriever query over a corpus directory")

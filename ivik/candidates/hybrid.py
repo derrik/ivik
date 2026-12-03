@@ -10,7 +10,8 @@ document name, then line number, and truncated to the configured top-K
 
 from .base import Candidate
 from .bm25 import SqliteBm25Candidate
-from .dense import DenseHashCandidate
+from .dense import (DenseBgeSmallCandidate, DenseHashCandidate,
+                    DenseMinilmCandidate, DenseQwen3Candidate)
 
 RRF_K = 60
 COMPONENT_DEPTH = 100
@@ -97,3 +98,21 @@ class HybridCandidate(Candidate):
 class HybridHashCandidate(HybridCandidate):
     name = "hybrid-hash"
     model = "hash"
+
+
+class HybridMinilmCandidate(HybridCandidate):
+    name = "hybrid-minilm"
+    model = "minilm"
+    dense_factory = DenseMinilmCandidate
+
+
+class HybridBgeSmallCandidate(HybridCandidate):
+    name = "hybrid-bge-small"
+    model = "bge-small"
+    dense_factory = DenseBgeSmallCandidate
+
+
+class HybridQwen3Candidate(HybridCandidate):
+    name = "hybrid-qwen3-0.6b"
+    model = "qwen3-0.6b"
+    dense_factory = DenseQwen3Candidate

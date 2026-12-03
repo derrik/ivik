@@ -48,6 +48,17 @@ class CandidateProcess:
             source = Path(__file__).resolve().parents[1]
             shutil.copytree(source / 'candidates', package / 'candidates',
                             ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            from ivik.retrieval import registry as _retrieval_registry
+            retriever_spec = _retrieval_registry.BY_NAME.get(name)
+            self.model_key = (retriever_spec.model
+                              if retriever_spec is not None
+                              and retriever_spec.model not in ('-', 'hash')
+                              else None)
+            if self.model_key is not None:
+                # Model-backed workers additionally see the trusted model
+                # registry metadata (pinned spec only, no evaluator data).
+                shutil.copytree(source / 'retrieval', package / 'retrieval',
+                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
             for filename in ('worker.py', 'os_sandbox.py'):
                 shutil.copy2(Path(__file__).with_name(filename), code / filename)
             self.corpus = self.root / 'corpus'
@@ -64,6 +75,22 @@ class CandidateProcess:
             runtime = [sysconfig.get_path('stdlib'), '/lib', '/lib64', '/usr/lib',
                        '/etc/ld.so.cache']
             read_paths = [str(code)] + [p for p in runtime if Path(p).exists()]
+            model_dir = None
+            dep_paths = []
+            address_space_mb = 512
+            if self.model_key is not None:
+                # Read-only access to the verified model directory and the
+                # optional inference packages' install path, nothing else.
+                model_dir = _retrieval_registry.model_dir()
+                read_paths.append(str(model_dir))
+                seen = set()
+                for path in (sysconfig.get_path('purelib'),
+                             sysconfig.get_path('platlib')):
+                    if path and path not in seen and Path(path).exists():
+                        seen.add(path)
+                        dep_paths.append(path)
+                        read_paths.append(path)
+                address_space_mb = 8192  # torch/transformers address space
             self.process = subprocess.Popen(
                 [sys.executable, '-I', '-S', '-B', str(code / 'worker.py')],
                 cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -73,7 +100,10 @@ class CandidateProcess:
             self._buffer = b''
             self._send({'candidate': name, 'read_paths': read_paths,
                         'write_paths': [str(self.corpus), str(self.work)],
-                        'executables': executables})
+                        'executables': executables, 'model_dir': model_dir,
+                        'embed_device': os.environ.get('IVIK_EMBED_DEVICE', 'auto'),
+                        'dep_paths': dep_paths,
+                        'address_space_mb': address_space_mb})
             reply = self._receive()
             if not reply.get('ok'):
                 raise WorkerError('OS isolation setup failed')

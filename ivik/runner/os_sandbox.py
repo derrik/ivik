@@ -32,7 +32,10 @@ class Program(ctypes.Structure):
     _fields_ = [('length', ctypes.c_ushort), ('filters', ctypes.POINTER(Filter))]
 
 
-def restrict(read_paths, write_paths, executable_paths):
+def restrict(read_paths, write_paths, executable_paths, address_space_mb=None):
+    """Confine a candidate worker. ``address_space_mb`` is the address-space
+    cap: the default fits stdlib candidates; model-backed workers pass a
+    larger value for torch/transformers. Never runs without a limit."""
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise RuntimeError('OS isolation requires Linux x86_64; no unsafe fallback')
     libc = ctypes.CDLL(None, use_errno=True)
@@ -87,7 +90,8 @@ def restrict(read_paths, write_paths, executable_paths):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
     resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024**2, 16 * 1024**2))
-    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024**2, 512 * 1024**2))
+    cap_mb = 512 if address_space_mb is None else int(address_space_mb)
+    resource.setrlimit(resource.RLIMIT_AS, (cap_mb * 1024**2, cap_mb * 1024**2))
     resource.setrlimit(resource.RLIMIT_CPU, (120, 120))
     return {'backend': 'landlock-seccomp', 'landlock_abi': abi,
             'protocol': 1, 'network': 'denied', 'fail_closed': True}

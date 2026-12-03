@@ -14,7 +14,16 @@ def main():
     sys.path.insert(0, root)
     from os_sandbox import restrict
     setup = json.loads(sys.stdin.readline())
-    security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'])
+    security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'],
+                        address_space_mb=setup.get('address_space_mb'))
+    if setup.get('model_dir'):
+        # Model-backed retriever: the verified artifact directory and the
+        # optional inference packages become visible inside this worker only.
+        os.environ['IVIK_MODEL_DIR'] = setup['model_dir']
+        os.environ['IVIK_EMBED_DEVICE'] = setup.get('embed_device') or 'auto'
+        for path in setup.get('dep_paths') or []:
+            if path not in sys.path:
+                sys.path.append(path)
     module = importlib.import_module('ivik.candidates')
     candidate = module.CANDIDATES[setup['candidate']]()
     print(json.dumps({'ok': True, 'security': security}), flush=True)

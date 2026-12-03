@@ -42,6 +42,10 @@ class HashEmbedder:
             for i in range(len(padded) - 2):
                 yield "c:" + padded[i:i + 3]
 
+    def embed_query(self, text):
+        """Reference embedding has no query instruction: embed as-is."""
+        return self.embed(text)
+
     def embed(self, text):
         """L2-normalised hashed feature-count vector (zero for no tokens)."""
         counts = [0.0] * self.dim
@@ -72,15 +76,29 @@ class DenseCandidate(Candidate):
     def ingest(self, corpus_dir, config):
         self.corpus_dir = corpus_dir
         self.top_k = int(config.get("top_k", DEFAULT_TOP_K))
-        self.embedder = self.embedder_factory()
+        self.embedder = self.make_embedder()
         self.docs = read_corpus(corpus_dir)
         self.entries = []  # [year, doc, lineno, text, vector] best-first order
+        pending = []
         for fname, (year, lines) in sorted(self.docs.items()):
             for n, line in enumerate(lines):
                 if is_content_line(line):
-                    self.entries.append(
-                        [year, fname, n + 1, line, self.embedder.embed(line)])
+                    pending.append([year, fname, n + 1, line])
+        for entry, vector in zip(pending, self.embed_texts([e[3] for e in pending])):
+            entry.append(vector)
+            self.entries.append(entry)
         self.evidence = []
+
+    def make_embedder(self):
+        """Instantiate this retriever's embedder (override for model runs)."""
+        return self.embedder_factory()
+
+    def embed_texts(self, texts):
+        """Embed a batch of documents; embedders may offer a fast path."""
+        embed_many = getattr(self.embedder, "embed_many", None)
+        if embed_many is not None:
+            return embed_many(texts)
+        return [self.embedder.embed(text) for text in texts]
 
     def _text_of(self, name, text):
         """Document text, read from the corpus directory when not given."""
@@ -99,10 +117,12 @@ class DenseCandidate(Candidate):
         year = year_of_lines(lines)
         self.docs[name] = (year, lines)
         self.entries = [e for e in self.entries if e[1] != name]
-        for n, line in enumerate(lines):
+        vectors = self.embed_texts([line for line in lines if is_content_line(line)])
+        n = 0
+        for line in lines:
+            n += 1
             if is_content_line(line):
-                self.entries.append(
-                    [year, name, n + 1, line, self.embedder.embed(line)])
+                self.entries.append([year, name, n, line, vectors.pop(0)])
 
     def remove_document(self, name):
         """Drop one document's vectors incrementally (no corpus re-embed)."""
@@ -119,7 +139,8 @@ class DenseCandidate(Candidate):
         """
         if depth is None:
             depth = getattr(self, "top_k", DEFAULT_TOP_K)
-        query = self.embedder.embed(term)
+        embed_query = getattr(self.embedder, "embed_query", self.embedder.embed)
+        query = embed_query(term)
         if not any(query):
             return []
         hits = []
@@ -154,3 +175,39 @@ class DenseCandidate(Candidate):
 class DenseHashCandidate(DenseCandidate):
     name = "dense-hash"
     model = "hash"
+
+
+class DenseModelCandidate(DenseCandidate):
+    """Dense retrieval with an optional local model (torch/transformers).
+
+    The heavy inference dependencies are imported lazily by the embedder,
+    only when a model-backed retriever actually runs inside the worker; the
+    controller refuses to start such a worker unless the artifacts verified
+    and the dependency is importable. The model directory and the device
+    setting reach the worker through the setup message (as IVIK_MODEL_DIR /
+    IVIK_EMBED_DEVICE), never through the candidate configuration.
+    """
+
+    model_key = None
+
+    def make_embedder(self):
+        from .embed import TorchModelEmbedder
+        return TorchModelEmbedder(self.model_key)
+
+
+class DenseMinilmCandidate(DenseModelCandidate):
+    name = "dense-minilm"
+    model = "minilm"
+    model_key = "minilm"
+
+
+class DenseBgeSmallCandidate(DenseModelCandidate):
+    name = "dense-bge-small"
+    model = "bge-small"
+    model_key = "bge-small"
+
+
+class DenseQwen3Candidate(DenseModelCandidate):
+    name = "dense-qwen3-0.6b"
+    model = "qwen3-0.6b"
+    model_key = "qwen3-0.6b"

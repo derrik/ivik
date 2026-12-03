@@ -16,7 +16,13 @@ _IMPORTS = {
     'sqlite-fts': ('sqlite_fts', 'SqliteFtsCandidate'),
     'sqlite-bm25': ('bm25', 'SqliteBm25Candidate'),
     'dense-hash': ('dense', 'DenseHashCandidate'),
+    'dense-minilm': ('dense', 'DenseMinilmCandidate'),
+    'dense-bge-small': ('dense', 'DenseBgeSmallCandidate'),
+    'dense-qwen3-0.6b': ('dense', 'DenseQwen3Candidate'),
     'hybrid-hash': ('hybrid', 'HybridHashCandidate'),
+    'hybrid-minilm': ('hybrid', 'HybridMinilmCandidate'),
+    'hybrid-bge-small': ('hybrid', 'HybridBgeSmallCandidate'),
+    'hybrid-qwen3-0.6b': ('hybrid', 'HybridQwen3Candidate'),
     'llm': ('llm', 'LlmCandidate'),
     'probe': ('probe', 'ProbeCandidate'),
 }
@@ -46,6 +52,9 @@ def __getattr__(name):
 LISTING = [("none", "control"), ("grep", "baseline"), ("sqlite-fts", "baseline"),
            ("llm", "optional"), ("oracle", "validation")]
 
-__all__ = ["CANDIDATES", "Candidate", "DenseHashCandidate", "GrepCandidate",
-           "HybridHashCandidate", "LISTING", "LlmCandidate", "NoneCandidate",
-           "ProbeCandidate", "SqliteBm25Candidate", "SqliteFtsCandidate"]
+__all__ = ["CANDIDATES", "Candidate", "DenseBgeSmallCandidate",
+           "DenseHashCandidate", "DenseMinilmCandidate", "DenseQwen3Candidate",
+           "GrepCandidate", "HybridBgeSmallCandidate", "HybridHashCandidate",
+           "HybridMinilmCandidate", "HybridQwen3Candidate", "LISTING",
+           "LlmCandidate", "NoneCandidate", "ProbeCandidate",
+           "SqliteBm25Candidate", "SqliteFtsCandidate"]

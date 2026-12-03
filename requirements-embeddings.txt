@@ -1,0 +1,16 @@
+# Optional extras for local embedding inference with the pinned model-backed
+# retrievers (dense-minilm, dense-bge-small, dense-qwen3-0.6b and the
+# matching hybrid-* retrievers). Everything else in IVIK runs on the Python 3
+# standard library alone; without these packages the model-backed retrievers
+# are reported unavailable and every historical command keeps working.
+#
+# Install:  pip install -r requirements-embeddings.txt
+# CPU-only wheels: pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+# Inference device: IVIK_EMBED_DEVICE=cpu|cuda|auto (auto: cuda if available).
+# Documented precision: fp32 on CPU; fp16 on CUDA (minilm, bge-small) and
+# bf16 on CUDA (qwen3-0.6b). Deterministic: gradients disabled, fixed seeds,
+# fixed right padding, fixed batch order.
+torch==2.3.1
+transformers==4.41.2
+safetensors==0.4.3
