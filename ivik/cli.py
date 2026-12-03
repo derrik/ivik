@@ -411,9 +411,13 @@ def build_parser():
     p.add_argument("--timeout", type=float, default=60.0)
     p.add_argument("--max-context-chars", type=int, default=200000)
     p.add_argument("--max-tool-calls", type=int, default=3)
+    p.add_argument("--max-calls", type=int)
+    p.add_argument("--max-cost-usd", type=float)
     p.add_argument("--input-price-per-mtok", type=float)
     p.add_argument("--output-price-per-mtok", type=float)
     p.add_argument("--mock-script")
+    p.add_argument("--live", action="store_true",
+                   help="allow a live provider to be called")
     p.set_defaults(func=_cmd_run_frontier)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")

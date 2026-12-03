@@ -10,6 +10,7 @@ permitted corpus (``Year <= as_of``) and only those lines are sent.
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import time
@@ -19,6 +20,8 @@ from ivik.benchmark import build_benchmark, dump_json
 from ivik.candidates.common import is_content_line
 from ivik.evaluation.strict import aggregate
 from ivik.llm.client import Broker, BrokerError
+from ivik.llm.http_provider import ENDPOINTS, LIVE_PROVIDERS, validate_endpoint
+from ivik.llm.base import ProviderError
 from ivik.llm.mock import DEFAULT_MODEL, validate_script
 from ivik.llm.parsing import parse_answer, parse_search_request
 from ivik.llm.prompt import (SYSTEM_PROMPT, retrieved_message, search_offer_message,
@@ -41,10 +44,53 @@ DEFAULT_CANDIDATES = {'one-shot': 'llm-none,llm-corpus,llm-grep,llm-sqlite-fts',
 OUTCOMES = ('ok', 'malformed', 'refusal', 'timeout', 'provider_error',
             'context_exceeded', 'budget_exceeded', 'tool_limit', 'retrieval_error')
 LATENCIES = ('retrieval', 'model', 'end_to_end')
+#: Printed instead of running, when a live run has no credential.
+UNEXECUTED = 'LIVE unexecuted: IVIK_LLM_API_KEY not set'
 
 
 class FrontierError(ValueError):
     pass
+
+
+class Budget:
+    """The run-wide call and cost limit, applied before a call is made.
+
+    A call is skipped when the call count has reached ``max_calls`` or when the
+    reservation for it does not fit in what is left of ``max_cost_usd``. A
+    reservation is the worst case for the request: its prompt bytes at the
+    input price plus ``max_output_tokens`` at the output price.
+    """
+
+    def __init__(self, config):
+        self.max_calls = config['max_calls']
+        self.max_cost = config['max_cost_usd']
+        self.prices = (config['input_price_per_mtok'], config['output_price_per_mtok'])
+        self.max_output_tokens = config['max_output_tokens']
+        self.calls = 0
+        self.spent = 0.0
+
+    def reservation(self, request):
+        """Worst-case cost of ``request``, or None when cost is not tracked."""
+        if self.max_cost is None or None in self.prices:
+            return None
+        text = request['system'] + ''.join(str(m.get('content', ''))
+                                           for m in request['messages'])
+        return ((len(text.encode('utf-8', 'surrogatepass')) * self.prices[0]
+                 + self.max_output_tokens * self.prices[1]) / 1e6)
+
+    def check(self, request):
+        """``(allowed, reservation)`` for the call about to be made."""
+        reservation = self.reservation(request)
+        if self.max_calls is not None and self.calls >= self.max_calls:
+            return False, reservation
+        if reservation is not None and self.spent + reservation > self.max_cost:
+            return False, reservation
+        return True, reservation
+
+    def record(self, cost_usd, reservation):
+        """Account for a call that was actually made."""
+        self.calls += 1
+        self.spent += cost_usd if cost_usd is not None else (reservation or 0.0)
 
 
 def candidate_mode(name, retrieval_mode):
@@ -76,7 +122,7 @@ def load_mock_script(path):
         raise FrontierError('invalid mock script') from exc
 
 
-def _check_settings(config):
+def _check_settings(config):  # noqa: C901 - one place for every option check
     if config['trials'] < 1:
         raise FrontierError('--trials must be at least 1')
     if config['max_output_tokens'] < 1:
@@ -85,12 +131,36 @@ def _check_settings(config):
         raise FrontierError('--max-context-chars must not be negative')
     if config['max_tool_calls'] < 0:
         raise FrontierError('--max-tool-calls must not be negative')
-    if not (math.isfinite(config['timeout']) and config['timeout'] > 0):
-        raise FrontierError('--timeout must be positive')
     for key in ('temperature', 'input_price_per_mtok', 'output_price_per_mtok'):
         value = config[key]
         if value is not None and not (math.isfinite(value) and value >= 0):
             raise FrontierError('--%s must be a non-negative number' % key.replace('_', '-'))
+    if not (math.isfinite(config['timeout']) and config['timeout'] > 0):
+        raise FrontierError('--timeout must be positive')
+    if config['max_calls'] is not None and config['max_calls'] < 0:
+        raise FrontierError('--max-calls must not be negative')
+    if config['max_cost_usd'] is not None:
+        if not (math.isfinite(config['max_cost_usd']) and config['max_cost_usd'] >= 0):
+            raise FrontierError('--max-cost-usd must be a non-negative number')
+        if None in (config['input_price_per_mtok'], config['output_price_per_mtok']):
+            raise FrontierError('cost limit requires --input-price-per-mtok '
+                                'and --output-price-per-mtok')
+
+
+def _check_live(config):
+    """A live run is opt-in, cost-limited, named and reaches a safe endpoint."""
+    if config['provider'] == 'mock':
+        return
+    if not config['live']:
+        raise FrontierError('live providers require --live')
+    if not (config['max_cost_usd'] is not None and config['max_cost_usd'] > 0):
+        raise FrontierError('live runs require --max-cost-usd')
+    if not config['model']:
+        raise FrontierError('model required')
+    try:
+        validate_endpoint(config['endpoint'])
+    except ProviderError as exc:
+        raise FrontierError(str(exc))
 
 
 def permitted_documents(documents, as_of):
@@ -206,16 +276,22 @@ def _total(items, key):
     return sum(item[key] or 0 for item in items)
 
 
-def _ask(broker, config, messages):
+def _ask(broker, config, messages, budget=None):
     """One provider call; returns ``(recorded call, kind, text)``.
 
     ``kind`` is 'text' when the model answered, otherwise the outcome to record.
+    A call the budget refuses is not made at all: ``call`` is None then.
     """
     request = {'model': config['model'], 'system': config['system_prompt'],
                # A copy: the conversation keeps growing, each call records its own.
                'messages': [dict(message) for message in messages],
                'max_output_tokens': config['max_output_tokens'],
                'temperature': config['temperature']}
+    reservation = None
+    if budget is not None:
+        allowed, reservation = budget.check(request)
+        if not allowed:
+            return None, 'budget_exceeded', None
     reply = broker.call(request, config['timeout'])
     response = reply['response']
     usage = response or {}
@@ -226,6 +302,9 @@ def _ask(broker, config, messages):
             'error': reply['error'], 'latency_ms': reply['latency_ms'],
             'input_tokens': tokens[0], 'output_tokens': tokens[1],
             'cost_usd': _cost(config, *tokens)}
+    if budget is not None:
+        # Usage when the provider reported it, the reservation otherwise.
+        budget.record(call['cost_usd'], reservation)
     if response is None:
         return call, reply['outcome'], None
     text = response.get('text')
@@ -240,29 +319,31 @@ def _result(outcome, answer=None, text=None, calls=(), evidence=None,
             'evidence': evidence, 'retrieval_ms': retrieval_ms, 'tool_calls': tool_calls}
 
 
-def _answer_once(broker, config, content):
+def _answer_once(broker, config, content, budget=None):
     """A single-shot record: one call, the answer contract decides."""
-    call, kind, text = _ask(broker, config, [{'role': 'user', 'content': content}])
+    call, kind, text = _ask(broker, config, [{'role': 'user', 'content': content}],
+                            budget)
     if kind != 'text':
-        return _result(kind, calls=[call])
+        return _result(kind, calls=[] if call is None else [call])
     answer = parse_answer(text)
     return _result('ok' if answer else 'malformed', answer, text, [call])
 
 
-def _record_closed_book(broker, config, world, question):
+def _record_closed_book(broker, config, world, question, budget=None):
     return _answer_once(broker, config,
-                        user_message(question['question'], question['as_of']))
+                        user_message(question['question'], question['as_of']), budget)
 
 
-def _record_corpus(broker, config, world, question):
+def _record_corpus(broker, config, world, question, budget=None):
     documents = permitted_documents(world['documents'], question['as_of'])
     if len(documents) > config['max_context_chars']:
         return _result('context_exceeded')
     return _answer_once(broker, config,
-                        user_message(question['question'], question['as_of'], documents))
+                        user_message(question['question'], question['as_of'], documents),
+                        budget)
 
 
-def _record_one_shot(broker, config, worker, permitted, question):
+def _record_one_shot(broker, config, worker, permitted, question, budget=None):
     """Retrieve with the worker, show the model those lines, ask once."""
     as_of = question['as_of']
     started = time.perf_counter()
@@ -278,13 +359,13 @@ def _record_one_shot(broker, config, worker, permitted, question):
                        retrieval_ms=retrieval_ms)
     content = user_message(question['question'], as_of,
                            _evidence_text(lines) if lines else None)
-    record = _answer_once(broker, config, content)
+    record = _answer_once(broker, config, content, budget)
     record['evidence'] = _citations(lines)
     record['retrieval_ms'] = retrieval_ms
     return record
 
 
-def _record_iterative(broker, config, worker, permitted, question):
+def _record_iterative(broker, config, worker, permitted, question, budget=None):
     """The model asks for searches; each executed search is one tool call."""
     as_of = question['as_of']
     messages = [{'role': 'user',
@@ -292,8 +373,9 @@ def _record_iterative(broker, config, worker, permitted, question):
     calls, shown, seen = [], [], set()
     tool_calls, retrieval_ms = 0, 0.0
     while True:
-        call, kind, text = _ask(broker, config, messages)
-        calls.append(call)
+        call, kind, text = _ask(broker, config, messages, budget)
+        if call is not None:
+            calls.append(call)
         if kind != 'text':
             return _result(kind, calls=calls, evidence=_citations(shown),
                            retrieval_ms=retrieval_ms, tool_calls=tool_calls)
@@ -374,9 +456,10 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
                  candidates=None, retrieval_mode='one-shot', trials=1,
                  provider='mock', model=None,
                  temperature=None, max_output_tokens=256, timeout=60.0,
-                 max_context_chars=200000, max_tool_calls=3,
+                 max_context_chars=200000, max_tool_calls=3, max_calls=None,
+                 max_cost_usd=None,
                  input_price_per_mtok=None,
-                 output_price_per_mtok=None, mock_script=None, base=None):
+                 output_price_per_mtok=None, mock_script=None, live=False, base=None):
     """Run the evaluation, write its artifacts and return the stdout lines."""
     if retrieval_mode not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
@@ -385,8 +468,12 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
     names = parse_candidates(candidates, retrieval_mode)
     if mock_script is not None and provider != 'mock':
         raise FrontierError('invalid mock script')
-    if provider != 'mock':
-        raise FrontierError('provider not supported yet: %s' % provider)
+    if provider != 'mock' and provider not in LIVE_PROVIDERS:
+        raise FrontierError('unknown provider: %s' % provider)
+    # A mock run is never live: no credential is used and no network is reached.
+    live = bool(live) and provider != 'mock'
+    model = model or (DEFAULT_MODEL if provider == 'mock'
+                      else os.environ.get('IVIK_LLM_MODEL'))
     script = None if mock_script is None else load_mock_script(mock_script)
     config = {
         'seed': seed, 'size': size, 'mutations': mutations, 'per_category': per_category,
@@ -395,30 +482,43 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
         'temperature': temperature, 'max_output_tokens': max_output_tokens,
         'timeout': timeout, 'max_context_chars': max_context_chars,
         'max_tool_calls': max_tool_calls,
-        'max_calls': None, 'max_cost_usd': None,
+        'max_calls': max_calls, 'max_cost_usd': max_cost_usd,
         'input_price_per_mtok': input_price_per_mtok,
         'output_price_per_mtok': output_price_per_mtok,
-        'mock_script': mock_script, 'live': False, 'system_prompt': SYSTEM_PROMPT,
+        'mock_script': mock_script, 'live': live, 'system_prompt': SYSTEM_PROMPT,
     }
     _check_settings(config)
+    if provider != 'mock':
+        config['model'] = model
+        # IVIK_LLM_URL overrides the endpoint; it is checked before anything runs.
+        config['endpoint'] = os.environ.get('IVIK_LLM_URL') or ENDPOINTS[provider]
+        _check_live(config)
     base = Path(base or registry.home()).resolve()
     package = Path(__file__).resolve().parents[1]
+    credential = os.environ.get('IVIK_LLM_API_KEY') or ''
+    if provider != 'mock' and not credential:
+        # The last check, so a live run that cannot run writes nothing at all.
+        return [UNEXECUTED], 3
     worlds = [build_world(seed, size, mutations, per_category)]
     sources = source_hashes()
     try:
         # Established before anything is written: no broker, no run.
         broker = Broker(provider, script, forbidden=[
-            base, package / 'evaluation', package / 'validation'])
+            base, package / 'evaluation', package / 'validation'],
+            api_key=credential if provider != 'mock' else None,
+            endpoint=config.get('endpoint'))
         with broker:
             run_id, directory = _allocate(base)
-            summaries, rows = _execute(broker, config, names, worlds, directory)
+            summaries, rows = _execute(broker, config, names, worlds, directory,
+                                       Budget(config))
             security = broker.security
     except BrokerError as exc:
         raise FrontierError(str(exc)) from exc
+    recorded = {key: value for key, value in config.items() if key != 'endpoint'}
     result = {
         'run_id': run_id, 'dataset_role': 'development', 'provider': provider,
-        'model': config['model'], 'live': False,
-        'retrieval_mode': config['retrieval_mode'], 'config': config,
+        'model': config['model'], 'live': live,
+        'retrieval_mode': config['retrieval_mode'], 'config': recorded,
         'worlds': [{'seed': w['seed'], 'hashes': w['hashes']} for w in worlds],
         'candidates': summaries, 'broker': security,
         'reproducibility': {'dataset': 'deterministic',
@@ -427,8 +527,9 @@ def run_frontier(seed, size=5, mutations=4, per_category=5,
     }
     path = directory / 'result.json'
     path.write_text(json.dumps(result, sort_keys=True) + '\n', encoding='utf-8')
-    lines = ['FRONTIER %s role=development provider=%s model=%s mode=%s live=no'
-             % (run_id, provider, config['model'], config['retrieval_mode'])]
+    lines = ['FRONTIER %s role=development provider=%s model=%s mode=%s live=%s'
+             % (run_id, provider, config['model'], config['retrieval_mode'],
+                'yes' if live else 'no')]
     lines += ['WORLD seed=%d questions=%d' % (w['seed'], len(w['questions'])) for w in worlds]
     for summary in summaries:
         lines += candidate_lines(summary, rows, trials)
@@ -457,7 +558,7 @@ def _open_workers(names, corpus_dir):
     return workers, errors, ingestion, storage
 
 
-def _execute(broker, config, names, worlds, directory):
+def _execute(broker, config, names, worlds, directory, budget):
     """Call order: world, candidate, trial, question. Appends artifacts as it goes."""
     collected = {name: [] for name in names}
     ingestion = {name: 0.0 for name in names}
@@ -488,7 +589,7 @@ def _execute(broker, config, names, worlds, directory):
                                       'question_id': question['id']}
                             started = time.perf_counter()
                             record = _run_one(broker, config, name, workers.get(name),
-                                              permitted, world, question)
+                                              permitted, world, question, budget)
                             elapsed = _ms(started)
                             calls = record['calls']
                             for index, call in enumerate(calls, 1):
@@ -525,14 +626,14 @@ def _execute(broker, config, names, worlds, directory):
                      storage[name] // count, config) for name in names], rows
 
 
-def _run_one(broker, config, name, worker, permitted, world, question):
+def _run_one(broker, config, name, worker, permitted, world, question, budget=None):
     """One record: closed-book, full-corpus, one-shot or iterative retrieval."""
     if name in RETRIEVAL_WORKERS and worker is None:
         return _result('retrieval_error', evidence=[])
     if name == 'llm-corpus':
-        return _record_corpus(broker, config, world, question)
+        return _record_corpus(broker, config, world, question, budget)
     if name not in RETRIEVAL_WORKERS:
-        return _record_closed_book(broker, config, world, question)
+        return _record_closed_book(broker, config, world, question, budget)
     if config['retrieval_mode'] == 'iterative':
-        return _record_iterative(broker, config, worker, permitted, question)
-    return _record_one_shot(broker, config, worker, permitted, question)
+        return _record_iterative(broker, config, worker, permitted, question, budget)
+    return _record_one_shot(broker, config, worker, permitted, question, budget)

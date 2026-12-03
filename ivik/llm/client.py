@@ -41,10 +41,17 @@ def _runtime_paths():
 
 
 class Broker:
-    def __init__(self, provider='mock', mock_script=None, forbidden=()):
-        """``forbidden`` paths must lie outside everything the broker may read."""
+    def __init__(self, provider='mock', mock_script=None, forbidden=(),
+                 api_key=None, endpoint=None):
+        """``forbidden`` paths must lie outside everything the broker may read.
+
+        ``api_key`` is handed to the broker over stdin and nowhere else; the
+        broker scrubs it from every reply it sends back.
+        """
         self.provider = provider
         self.mock_script = mock_script
+        self.api_key = api_key or ''
+        self.endpoint = endpoint
         self.forbidden = [os.path.realpath(p) for p in forbidden]
         self.calls = 0
         self.process = None
@@ -74,7 +81,8 @@ class Broker:
             self._buffer = b''
             reply = self._exchange({'read_paths': read_paths, 'provider': self.provider,
                                     'mock_script': self.mock_script,
-                                    'calls': self.calls}, SETUP_SECONDS)
+                                    'calls': self.calls, 'api_key': self.api_key,
+                                    'endpoint': self.endpoint}, SETUP_SECONDS)
             if reply.get('ok') is not True:
                 raise BrokerError('inference broker isolation failed: %s'
                                   % reply.get('error', 'invalid reply'))
