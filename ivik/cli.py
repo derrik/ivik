@@ -174,6 +174,36 @@ def _cmd_run_lifecycle(args):
     return lifecycle_lines(lifecycle_id, record, path)
 
 
+def _cmd_diagnose_retrieval(args):
+    from ivik.runner import DiagnoseError, RunnerError, run_diagnose
+    from ivik.benchmark import BenchmarkError
+    from ivik.world import WorldError
+    try:
+        _run_id, _record, lines = run_diagnose(
+            args.seed, args.size, args.mutations, args.per_category,
+            benchmark_version=args.benchmark_version)
+    except (DiagnoseError, RunnerError, WorldError, BenchmarkError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write run: %s" % exc)
+    return lines
+
+
+def _cmd_run_multiseed(args):
+    from ivik.runner import MultiseedError, RunnerError, run_multiseed
+    from ivik.benchmark import BenchmarkError
+    from ivik.world import WorldError
+    try:
+        _ms_id, _report, _path, lines = run_multiseed(
+            args.seeds, args.size, args.mutations, args.per_category,
+            args.candidates, benchmark_version=args.benchmark_version)
+    except (MultiseedError, RunnerError, WorldError, BenchmarkError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write multiseed study: %s" % exc)
+    return lines
+
+
 def _cmd_list_runs(args):
     from ivik import registry
     base = registry.home()
@@ -288,6 +318,26 @@ def build_parser():
     p.add_argument("--event", type=int, default=1)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.set_defaults(func=_cmd_run_lifecycle)
+
+    p = sub.add_parser("diagnose-retrieval",
+                       help="attribute grep/sqlite-fts failures to retrieval "
+                            "vs extraction on one recorded run")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--benchmark-version", type=int, default=1)
+    p.set_defaults(func=_cmd_diagnose_retrieval)
+
+    p = sub.add_parser("run-multiseed",
+                       help="repeat the experiment over at least 5 seeds")
+    p.add_argument("--seeds", required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--candidates", default="none,grep,sqlite-fts")
+    p.add_argument("--benchmark-version", type=int, default=2)
+    p.set_defaults(func=_cmd_run_multiseed)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
     p.set_defaults(func=_cmd_list_runs)

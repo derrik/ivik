@@ -99,6 +99,49 @@ Stdout reports one `PHASE` line per phase and candidate, then a `CLASSIFY` line
 (`full=1 incremental=2`, i.e. one full ingest plus one `add_document` and one
 `remove_document`).
 
+#### `diagnose-retrieval`
+Run the `grep` and `sqlite-fts` baselines on one benchmark (recorded as a
+normal run) and attribute every wrong answer to a failure class from the run's
+traces: retrieval (the expected value was never retrieved), extraction (it was
+retrieved but not read out), hallucination, execution or unclassified.
+
+```bash
+python3 ivik.py diagnose-retrieval --seed INT [--size INT] [--mutations INT] [--per-category INT] [--benchmark-version 1|2]
+```
+
+- `--benchmark-version`: default `1`
+
+Stdout: a `DIAGNOSE seed=<s> questions=<n>` header, one `CANDIDATE <name>
+retrieval=<a> extraction=<b> hallucination=<c> execution=<d> unclassified=<e>`
+line per baseline (the counts sum to that candidate's incorrect answers),
+`EVIDENCE_IDENTICAL <k>/<n>` and `ANSWER_IDENTICAL <k>/<n>` comparing the two
+retrievers question by question, `SHARED ivik.candidates.common.compose_answer`
+(the answer logic both baselines share), and `RUN <run id>`; the run is
+registered and listed by `list-runs`.
+
+#### `run-multiseed`
+Repeat the experiment over at least five distinct seeds — each seed an
+independent, fully registered run — and aggregate per candidate: mean and
+population stdev accuracy, per-category mean/stdev/min/max, per-seed
+accuracies, latency percentiles (min/p50/p95/max over all questions of all
+seeds) and total execution failures.
+
+```bash
+python3 ivik.py run-multiseed --seeds LIST [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--benchmark-version 1|2]
+```
+
+- `--seeds`: comma-separated distinct integers, at least 5 (duplicates are
+counted once; fewer than 5 distinct is an error)
+- `--benchmark-version`: default `2` (de-duplicated benchmark)
+
+Stdout: `MULTISEED ms-NNNN seeds=<n>`, one `CANDIDATE <name> mean=<0.000>
+stdev=<0.000> failures=<n>` line per candidate, `UNIQUE <total unique>/<total
+requested>` and `REPORT <path>`. The report at
+`$IVIK_HOME/multiseed/ms-NNNN/report.json` also records per seed the
+`world_hash`, `benchmark_hash`, `requested_questions` and
+`unique_questions`, so the study is auditable: repeating it with the same
+seeds in a fresh `IVIK_HOME` reproduces identical hashes.
+
 #### `list-runs`
 List saved experiment runs.
 
@@ -133,6 +176,8 @@ Results are stored in `IVIK_HOME/runs/run-NNNN/` with:
 - `public/questions.json`: Benchmark questions
 - `private/world.json`: World data
 - `private/answers.json`: Benchmark answers
+- `traces.jsonl`: one JSON line per candidate and question (question, as_of,
+  retrieved evidence, answer, expected, correct, latency, error, failure class)
 - `result.json`: Experiment results
 
 All results are also appended to `IVIK_HOME/registry.jsonl`.
@@ -141,6 +186,16 @@ Lifecycle studies are stored in `IVIK_HOME/lifecycle/lc-NNNN/` with `corpus/`
 (the corpus without the event document), `work/` (candidate scratch space) and
 `result.json` (phases, answers, evidence and the classify verdicts). They are
 not experiment runs and are not registered in `registry.jsonl`.
+
+Multi-seed studies are stored in `IVIK_HOME/multiseed/ms-NNNN/report.json`;
+like lifecycle studies they are not registered themselves, but every
+individual seed run they aggregate is registered under `runs/` as usual.
+
+## Validity audit
+
+`docs/validity-audit.md` documents the threat model behind candidate
+isolation, its known limitations, the grep vs sqlite-fts retrieval diagnosis
+and the recorded multi-seed results.
 
 ## Benchmark Categories
 

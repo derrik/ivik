@@ -143,6 +143,7 @@ def _evaluate(cand, questions, truth, corpus_dir, config, guard=None):
                         "correct": ok, "latency_ms": latency, "error": err})
         traces.append(make_trace(config.get("run_id"), cand.name, q,
                                  truth[q["id"]], ans, ok, latency, err, evidence))
+    cand.close()  # release open resources (e.g. the sqlite index) promptly
     return {
         "name": cand.name, "version": cand.version, "model": cand.model,
         "role": cand.role, "competitive": cand.competitive, "status": "ok",
