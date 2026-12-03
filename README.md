@@ -4,7 +4,10 @@ IVIK is a CLI tool for reproducible research in information retrieval within fic
 
 ## Installation
 
-No installation required. IVIK is a Python 3 script using only standard library modules.
+IVIK uses Python 3.10+ standard library modules. World generation and validation
+are portable; candidate execution requires Linux x86_64 with Landlock ABI 6+
+and seccomp. Execution fails closed if the OS boundary cannot be established.
+Ripgrep is optional; the grep candidate retains its Python fallback.
 
 ## Usage
 
@@ -41,7 +44,7 @@ python3 ivik.py render-corpus --world DIR --out DIR [--renderer template]
 Generate benchmark questions and answers.
 
 ```bash
-python3 ivik.py generate-benchmark --world DIR --out DIR [--per-category INT]
+python3 ivik.py generate-benchmark --world DIR --out DIR [--per-category INT] [--benchmark-version 1|2|3]
 ```
 
 - `--world`: Directory containing world.json
@@ -66,7 +69,7 @@ Candidates:
 Run an experiment and record results.
 
 ```bash
-python3 ivik.py run-experiment --seed INT [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--include-oracle]
+python3 ivik.py run-experiment --seed INT [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--include-oracle] [--benchmark-version 1|2|3]
 ```
 
 - `--seed`: Random seed
@@ -82,7 +85,7 @@ event document is added incrementally and after it is removed again. The corpus
 is ingested exactly once.
 
 ```bash
-python3 ivik.py run-lifecycle --seed INT [--size INT] [--mutations INT] [--event INT] [--candidates LIST]
+python3 ivik.py run-lifecycle --seed INT [--size INT] [--mutations INT] [--event INT] [--candidates LIST] [--measurement-version 1|2]
 ```
 
 - `--seed`: Random seed
@@ -94,6 +97,11 @@ python3 ivik.py run-lifecycle --seed INT [--size INT] [--mutations INT] [--event
 
 Each phase asks two questions about the changed entity: *historical* (as of year
 Y-1, the pre-event value) and *current* (as of year Y, the post-event value).
+Measurement version 2 is the default: a current fact with its supporting update
+absent requires abstention, while the historical fact remains answerable. It
+uses strict atomic answers and a corpus containing no future-event documents.
+Version 1 retains the historical scoring and phase semantics. Both versions
+use the same OS-isolated worker across ingest, incremental update and deletion.
 Stdout reports one `PHASE` line per phase and candidate, then a `CLASSIFY` line
 (`stale_before`, `correction`, `deletion`) and an `INGEST` line
 (`full=1 incremental=2`, i.e. one full ingest plus one `add_document` and one
@@ -106,7 +114,7 @@ traces: retrieval (the expected value was never retrieved), extraction (it was
 retrieved but not read out), hallucination, execution or unclassified.
 
 ```bash
-python3 ivik.py diagnose-retrieval --seed INT [--size INT] [--mutations INT] [--per-category INT] [--benchmark-version 1|2]
+python3 ivik.py diagnose-retrieval --seed INT [--size INT] [--mutations INT] [--per-category INT] [--benchmark-version 1|2|3]
 ```
 
 - `--benchmark-version`: default `1`
@@ -127,7 +135,7 @@ accuracies, latency percentiles (min/p50/p95/max over all questions of all
 seeds) and total execution failures.
 
 ```bash
-python3 ivik.py run-multiseed --seeds LIST [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--benchmark-version 1|2]
+python3 ivik.py run-multiseed --seeds LIST [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--benchmark-version 1|2|3]
 ```
 
 - `--seeds`: comma-separated distinct integers, at least 5 (duplicates are
@@ -193,9 +201,53 @@ individual seed run they aggregate is registered under `runs/` as usual.
 
 ## Validity audit
 
-`docs/validity-audit.md` documents the threat model behind candidate
-isolation, its known limitations, the grep vs sqlite-fts retrieval diagnosis
-and the recorded multi-seed results.
+[`docs/phase-ii.1-validity.md`](docs/phase-ii.1-validity.md) describes the current
+measurement contracts, OS boundary, fresh evaluation policy and limitations.
+The earlier [`docs/validity-audit.md`](docs/validity-audit.md) remains a historical
+record of Phase II and its in-process isolation implementation.
+
+### Phase II.1 measurement
+
+Benchmark versions 1 and 2 retain their question/answer bytes and legacy
+substring scoring. Version 3 uses measurement version 2: exact atomic answers,
+known-entity unanswerables, and dated supporting relationship paths. Experiment
+defaults remain version 1 for historical reproduction; select version 3 for
+new validity studies. Do not compare scores across measurement versions.
+
+```bash
+# Development: explicit, reusable seeds.
+python3 ivik.py run-experiment --seed 42 --size 10 --mutations 10 --per-category 20 --benchmark-version 3 --include-oracle
+python3 ivik.py run-multiseed --seeds 1,2,3,4,5 --benchmark-version 3
+
+# Evaluation: freeze implementation and settings, then generate fresh worlds.
+python3 ivik.py run-multiseed --fresh-worlds 20 --dataset-role evaluation --benchmark-version 3 --size 10 --mutations 10 --per-category 20
+```
+
+Evaluation accepts no caller-selected seeds. A saved plan fixes source hashes,
+candidates, parameters and seeds before any world generation or execution.
+Each evaluation world is used once; after results are published, replay it as
+development data. Reports contain paired candidate comparisons and 95%
+percentile bootstrap intervals, resampling entire worlds (5,000 replicates by
+default, configurable with `--bootstrap-replicates`).
+
+Results report **evidence recall**, **evidence precision**, **factual answer
+accuracy**, **abstention accuracy**, answerability accuracy and complete-path
+recall separately, with eligible question counts. Traces hold exact document
+and line citations. Private supporting-fact files record every required hop
+and its dated evidence. All metrics and version labels are available in JSON;
+CSV exports containing revised runs append the revised metrics and versions.
+
+Candidate answers use `{"status":"answer","value":"one factual value"}` or
+`{"status":"abstain","value":null}`. Extra fields and additional answer text
+receive no credit. Existing baselines retain their original passage outputs;
+only citation instrumentation was added. The transport wraps those passages
+unchanged, so retrieval can succeed while strict factual answer accuracy is
+zero. Network-backed candidates are unavailable in the offline OS boundary.
+
+Two fresh 20-world studies are preserved under `samples/phase-ii.1/`, including
+the import-boundary review of the first study and a disjoint follow-up under
+the final implementation. See the [final report](samples/phase-ii.1/study-002/report.json)
+and [verified archive](samples/phase-ii.1/study-002/verification.json).
 
 ### Experiment 000 archive
 

@@ -1,0 +1,31 @@
+{
+  "all_workers_isolated": true,
+  "candidate_responses": 6600,
+  "checks": [
+    "frozen source hashes match plan, all runs and report",
+    "all four dataset hashes independently recomputed for every run",
+    "all supporting paths independently validated against archived world and corpus",
+    "every answer and retrieval metric recomputed from raw answers and exact citations",
+    "all traces match saved answers",
+    "all metric denominators recomputed",
+    "paired world bootstrap intervals reproduced from saved runs",
+    "both tar archives read back and every member SHA-256 verified"
+  ],
+  "distinct_world_hashes": 20,
+  "execution_failures": 0,
+  "historical_regression": "Experiment 000 dataset hashes and all 480 raw answers/correctness flags match; version 2 bytes pinned to e2f8bf4",
+  "passed": true,
+  "requested_questions": 2400,
+  "test_runs": [
+    {
+      "command": "python3 -m unittest discover -s tests",
+      "passed": 93
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/anvil/p191463e -v",
+      "passed": 6
+    }
+  ],
+  "unique_questions": 2200,
+  "worlds": 20
+}

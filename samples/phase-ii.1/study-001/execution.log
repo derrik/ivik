@@ -1,0 +1,43 @@
+MULTISEED ms-0001 seeds=20
+CANDIDATE none mean=0.182 stdev=0.000 failures=0
+CANDIDATE grep mean=0.000 stdev=0.000 failures=0
+CANDIDATE sqlite-fts mean=0.000 stdev=0.000 failures=0
+UNIQUE 2200/2400
+METRIC grep evidence_recall mean=0.7381 ci95=[0.7305,0.7456] worlds=20
+METRIC grep evidence_precision mean=0.3347 ci95=[0.3295,0.3400] worlds=20
+METRIC grep factual_answer_accuracy mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC grep abstention_accuracy mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC grep answerability_accuracy mean=0.6641 ci95=[0.6577,0.6705] worlds=20
+METRIC grep complete_path_recall mean=0.6461 ci95=[0.6378,0.6544] worlds=20
+METRIC none evidence_recall mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC none evidence_precision mean=n/a ci95=n/a worlds=0
+METRIC none factual_answer_accuracy mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC none abstention_accuracy mean=1.0000 ci95=[1.0000,1.0000] worlds=20
+METRIC none answerability_accuracy mean=0.1818 ci95=[0.1818,0.1818] worlds=20
+METRIC none complete_path_recall mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC sqlite-fts evidence_recall mean=0.7381 ci95=[0.7305,0.7456] worlds=20
+METRIC sqlite-fts evidence_precision mean=0.3347 ci95=[0.3295,0.3400] worlds=20
+METRIC sqlite-fts factual_answer_accuracy mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC sqlite-fts abstention_accuracy mean=0.0000 ci95=[0.0000,0.0000] worlds=20
+METRIC sqlite-fts answerability_accuracy mean=0.6641 ci95=[0.6577,0.6705] worlds=20
+METRIC sqlite-fts complete_path_recall mean=0.6461 ci95=[0.6378,0.6544] worlds=20
+PAIRED grep-minus-none evidence_recall difference=0.7381 ci95=[0.7305,0.7456] worlds=20
+PAIRED grep-minus-none evidence_precision difference=n/a ci95=n/a worlds=0
+PAIRED grep-minus-none factual_answer_accuracy difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-none abstention_accuracy difference=-1.0000 ci95=[-1.0000,-1.0000] worlds=20
+PAIRED grep-minus-none answerability_accuracy difference=0.4823 ci95=[0.4759,0.4886] worlds=20
+PAIRED grep-minus-none complete_path_recall difference=0.6461 ci95=[0.6378,0.6544] worlds=20
+PAIRED grep-minus-sqlite-fts evidence_recall difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-sqlite-fts evidence_precision difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-sqlite-fts factual_answer_accuracy difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-sqlite-fts abstention_accuracy difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-sqlite-fts answerability_accuracy difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED grep-minus-sqlite-fts complete_path_recall difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED none-minus-sqlite-fts evidence_recall difference=-0.7381 ci95=[-0.7456,-0.7305] worlds=20
+PAIRED none-minus-sqlite-fts evidence_precision difference=n/a ci95=n/a worlds=0
+PAIRED none-minus-sqlite-fts factual_answer_accuracy difference=0.0000 ci95=[0.0000,0.0000] worlds=20
+PAIRED none-minus-sqlite-fts abstention_accuracy difference=1.0000 ci95=[1.0000,1.0000] worlds=20
+PAIRED none-minus-sqlite-fts answerability_accuracy difference=-0.4823 ci95=[-0.4886,-0.4759] worlds=20
+PAIRED none-minus-sqlite-fts complete_path_recall difference=-0.6461 ci95=[-0.6544,-0.6378] worlds=20
+MEASUREMENT version=2 role=evaluation valid=true
+REPORT /home/derrik/Code/ivik/.ivik_home/phase-ii.1-study-001/multiseed/ms-0001/report.json

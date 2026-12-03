@@ -1,20 +1,44 @@
-"""Interchangeable candidate adapters."""
+"""Lazy adapter loading, invoked only inside the restricted worker.
+
+Importing the trusted base interface (e.g. for the oracle) must not import
+ordinary adapter modules as a side effect. Controller discovery uses
+``ivik.candidate_specs``; this loader preserves the direct adapter API.
+"""
+
+from collections.abc import Mapping
+from importlib import import_module
 
 from .base import Candidate
-from .grep import GrepCandidate
-from .llm import LlmCandidate
-from .none import NoneCandidate
-from .probe import ProbeCandidate
-from .sqlite_fts import SqliteFtsCandidate
 
-CANDIDATES = {
-    "none": NoneCandidate,
-    "grep": GrepCandidate,
-    "sqlite-fts": SqliteFtsCandidate,
-    "llm": LlmCandidate,
-    # Hidden isolation probe: runnable, but never listed by list-candidates.
-    "probe": ProbeCandidate,
+_IMPORTS = {
+    'none': ('none', 'NoneCandidate'),
+    'grep': ('grep', 'GrepCandidate'),
+    'sqlite-fts': ('sqlite_fts', 'SqliteFtsCandidate'),
+    'llm': ('llm', 'LlmCandidate'),
+    'probe': ('probe', 'ProbeCandidate'),
 }
+
+
+class _CandidateClasses(Mapping):
+    def __getitem__(self, name):
+        module, attribute = _IMPORTS[name]
+        return getattr(import_module('.' + module, __name__), attribute)
+
+    def __iter__(self):
+        return iter(_IMPORTS)
+
+    def __len__(self):
+        return len(_IMPORTS)
+
+
+CANDIDATES = _CandidateClasses()
+
+
+def __getattr__(name):
+    for key, (_, attribute) in _IMPORTS.items():
+        if attribute == name:
+            return CANDIDATES[key]
+    raise AttributeError(name)
 # (name, role) as listed by list-candidates; oracle lives in ivik.validation.
 LISTING = [("none", "control"), ("grep", "baseline"), ("sqlite-fts", "baseline"),
            ("llm", "optional"), ("oracle", "validation")]

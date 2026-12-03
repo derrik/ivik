@@ -65,8 +65,8 @@ def _cmd_generate_benchmark(args):
     from ivik.benchmark import BenchmarkError, build_benchmark, dump_json
     world = load_world(args.world)
     version = getattr(args, "benchmark_version", 1)
-    if version not in (1, 2):
-        raise CLIError("benchmark version must be 1 or 2")
+    if version not in (1, 2, 3):
+        raise CLIError("benchmark version must be 1, 2 or 3")
     try:
         questions, answers, manifest = build_benchmark(
             world, args.per_category, version)
@@ -87,7 +87,7 @@ def _cmd_generate_benchmark(args):
         raise CLIError("cannot write benchmark: %s" % exc)
     lines = ["BENCHMARK %d %s"
              % (len(questions), hashlib.sha256(data).hexdigest())]
-    if version == 2:
+    if version >= 2:
         lines.append("UNIQUE %d/%d" % (manifest["unique_total"],
                                        manifest["requested_total"]))
     return lines
@@ -111,21 +111,38 @@ def _cmd_validate_benchmark(args):
             answers = json.loads(handle.read().decode("utf-8"))
     except (OSError, ValueError) as exc:
         raise CLIError("cannot read benchmark: %s" % exc)
-    documents = []
+    documents = {}
     try:
         for name in sorted(os.listdir(args.corpus)):
             if name.endswith(".md"):
                 with open(os.path.join(args.corpus, name), "rb") as handle:
-                    documents.append(handle.read().decode("utf-8"))
+                    documents[name] = handle.read().decode("utf-8")
     except OSError as exc:
         raise CLIError("cannot read corpus: %s" % exc)
-    lines, ok = validate_benchmark(world, questions, answers, documents,
+    version = args.benchmark_version
+    manifest_path = os.path.join(args.benchmark, 'manifest.json')
+    if version is None and os.path.isfile(manifest_path):
+        try:
+            with open(manifest_path, encoding='utf-8') as handle:
+                version = json.load(handle)['benchmark_version']
+        except (OSError, ValueError, KeyError) as exc:
+            raise CLIError('cannot read benchmark manifest: %s' % exc)
+    if version == 3:
+        from ivik.validation.facts import validate_paths
+        issues, proofs = validate_paths(world, questions, answers, documents)
+        lines = ['VALIDATION fact-path-v1 checked=%d issues=%d' % (len(proofs), len(issues))]
+        lines.extend(issues)
+        lines.append('INVALID' if issues else 'VALID')
+        return lines, 1 if issues else 0
+    if version not in (None, 1, 2):
+        raise CLIError('benchmark version must be 1, 2 or 3')
+    lines, ok = validate_benchmark(world, questions, answers, list(documents.values()),
                                    args.per_category)
     return lines, 0 if ok else 1
 
 
 def _cmd_list_candidates(args):
-    from ivik.candidates import LISTING
+    from ivik.candidate_specs import LISTING
     return ["%s %s" % pair for pair in LISTING]
 
 
@@ -134,12 +151,13 @@ def _cmd_run_experiment(args):
     from ivik.benchmark import BenchmarkError
     from ivik.world import WorldError
     try:
-        if args.benchmark_version not in (1, 2):
-            raise RunnerError("benchmark version must be 1 or 2")
+        if args.benchmark_version not in (1, 2, 3):
+            raise RunnerError("benchmark version must be 1, 2 or 3")
         names = parse_candidates(args.candidates, args.include_oracle)
         run_id, results, path = run_experiment(
             args.seed, args.size, args.mutations, args.per_category, names,
-            args.include_oracle, benchmark_version=args.benchmark_version)
+            args.include_oracle, benchmark_version=args.benchmark_version,
+            dataset_role=args.dataset_role)
     except (RunnerError, WorldError, BenchmarkError) as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -151,6 +169,10 @@ def _cmd_run_experiment(args):
         else:
             lines.append("CANDIDATE %s accuracy=%.3f failures=%d"
                          % (r["name"], r["accuracy"], r["failures"]))
+            if 'metrics' in r:
+                lines.append('METRICS %s %s' % (r['name'], ' '.join(
+                    '%s=%s' % (key, 'n/a' if value is None else '%.3f' % value)
+                    for key, value in r['metrics'].items())))
     for r in results:
         blocked = r.get("isolation_violations") or 0
         if blocked:
@@ -166,7 +188,8 @@ def _cmd_run_lifecycle(args):
     try:
         names = parse_lifecycle_candidates(args.candidates)
         lifecycle_id, record, path = run_lifecycle(
-            args.seed, args.size, args.mutations, args.event, names)
+            args.seed, args.size, args.mutations, args.event, names,
+            measurement_version=args.measurement_version)
     except (LifecycleError, WorldError) as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -196,7 +219,9 @@ def _cmd_run_multiseed(args):
     try:
         _ms_id, _report, _path, lines = run_multiseed(
             args.seeds, args.size, args.mutations, args.per_category,
-            args.candidates, benchmark_version=args.benchmark_version)
+            args.candidates, benchmark_version=args.benchmark_version,
+            dataset_role=args.dataset_role, fresh_worlds=args.fresh_worlds,
+            repetitions=args.bootstrap_replicates)
     except (MultiseedError, RunnerError, WorldError, BenchmarkError) as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -234,6 +259,10 @@ def _cmd_export_results(args):
         return [output]
     elif args.format == "csv":
         lines = ["run_id,candidate,competitive,accuracy,direct,paraphrase,reverse,multihop,correction,unanswerable,failures,ingestion_seconds,avg_query_latency_ms,storage_bytes,tokens"]
+        revised = any(r.get('measurement_version') == 2 for r in runs)
+        metric_names = ('evidence_recall', 'evidence_precision', 'factual_answer_accuracy', 'abstention_accuracy', 'answerability_accuracy', 'complete_path_recall')
+        if revised:
+            lines[0] += ',benchmark_version,measurement_version,dataset_role,' + ','.join(metric_names)
         for run in runs:
             for cand in run.get("candidates", []):
                 if cand["status"] == "skipped":
@@ -255,6 +284,9 @@ def _cmd_export_results(args):
                     str(cand["storage_bytes"]),
                     str(cand["tokens"]) if cand["tokens"] is not None else "",
                 ]
+                if revised:
+                    row.extend([str(run.get('benchmark_version', 1)), str(run.get('measurement_version', 1)), run.get('dataset_role', 'development')])
+                    row.extend('' if cand.get('metrics', {}).get(m) is None else '%.6f' % cand['metrics'][m] for m in metric_names)
                 lines.append(",".join(row))
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:
@@ -295,6 +327,7 @@ def build_parser():
     p.add_argument("--benchmark", required=True)
     p.add_argument("--corpus", required=True)
     p.add_argument("--per-category", type=int, default=5)
+    p.add_argument('--benchmark-version', type=int)
     p.set_defaults(func=_cmd_validate_benchmark)
 
     p = sub.add_parser("list-candidates", help="list candidates and roles")
@@ -308,6 +341,7 @@ def build_parser():
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.add_argument("--include-oracle", action="store_true")
     p.add_argument("--benchmark-version", type=int, default=1)
+    p.add_argument('--dataset-role', choices=['development', 'evaluation'], default='development')
     p.set_defaults(func=_cmd_run_experiment)
 
     p = sub.add_parser("run-lifecycle",
@@ -317,6 +351,7 @@ def build_parser():
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--event", type=int, default=1)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
+    p.add_argument('--measurement-version', type=int, choices=[1, 2], default=2)
     p.set_defaults(func=_cmd_run_lifecycle)
 
     p = sub.add_parser("diagnose-retrieval",
@@ -331,12 +366,16 @@ def build_parser():
 
     p = sub.add_parser("run-multiseed",
                        help="repeat the experiment over at least 5 seeds")
-    p.add_argument("--seeds", required=True)
+    seeds = p.add_mutually_exclusive_group(required=True)
+    seeds.add_argument('--seeds')
+    seeds.add_argument('--fresh-worlds', type=int)
     p.add_argument("--size", type=int, default=5)
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.add_argument("--benchmark-version", type=int, default=2)
+    p.add_argument('--dataset-role', choices=['development', 'evaluation'], default='development')
+    p.add_argument('--bootstrap-replicates', type=int, default=5000)
     p.set_defaults(func=_cmd_run_multiseed)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")

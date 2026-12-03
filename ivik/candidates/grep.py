@@ -88,7 +88,11 @@ class GrepCandidate(Candidate):
 
     def answer(self, question):
         self.evidence = []
-        return compose_answer(question, self.search, self.vocab, self.evidence)
+        self.evidence_refs = []
+        return compose_answer(question, self.search, self.vocab, self.evidence, self.evidence_refs)
 
     def last_evidence(self):
         return list(self.evidence)
+
+    def last_evidence_refs(self):
+        return list(getattr(self, 'evidence_refs', []))

@@ -104,11 +104,11 @@ class TestVersionedRuns(Base):
 
     def test_bad_version(self):
         code, lines, err = run_cli("run-experiment", "--seed", 1,
-                                   "--benchmark-version", "3")
+                                   "--benchmark-version", "4")
         self.assertEqual(code, 2)
         self.assertEqual(lines, [])
         self.assertEqual(err.strip(),
-                         "error: benchmark version must be 1 or 2")
+                         "error: benchmark version must be 1, 2 or 3")
         self.assertFalse(os.path.isdir(self.run_dir()))
 
 

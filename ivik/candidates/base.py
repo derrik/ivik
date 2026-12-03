@@ -44,7 +44,12 @@ class Candidate:
                                   % self.name)
 
     def answer(self, question):
-        """Return an answer string for a public question dict."""
+        """Return a legacy string or an atomic-v1 structured answer.
+
+        Structured answers contain exactly ``status`` (answer/abstain) and
+        ``value`` (a single factual value, or null for abstention). Evidence is
+        returned separately. The runner never extracts an answer from prose.
+        """
         raise NotImplementedError
 
     def storage_bytes(self):
@@ -60,4 +65,8 @@ class Candidate:
 
     def last_evidence(self):
         """Corpus lines behind the last answer, or None when not instrumented."""
+        return None
+
+    def last_evidence_refs(self):
+        """Exact {document: basename, line: 1-based integer} citations, or None."""
         return None

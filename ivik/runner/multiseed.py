@@ -171,8 +171,17 @@ def build_report(multiseed_id, benchmark_version, seeds, run_records,
 
 
 def run_multiseed(seeds_text, size, mutations, per_category, candidates_text,
-                  benchmark_version=2, base=None, environ=None):
+                  benchmark_version=2, base=None, environ=None,
+                  dataset_role='development', fresh_worlds=None, repetitions=5000):
     """Run one experiment per seed and aggregate; returns (id, report, path, lines)."""
+    if benchmark_version == 3:
+        from .study import run_study
+        return run_study(seeds_text, size, mutations, per_category, candidates_text,
+                         base, dataset_role, fresh_worlds, repetitions)
+    if fresh_worlds is not None or dataset_role != 'development':
+        raise MultiseedError('fresh evaluation studies require benchmark version 3')
+    if seeds_text is None:
+        raise MultiseedError('--seeds is required for historical studies')
     seeds = parse_seeds(seeds_text)
     names = parse_candidates(candidates_text, False)
     base = base or registry.home()

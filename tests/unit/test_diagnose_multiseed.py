@@ -83,9 +83,9 @@ class T(unittest.TestCase):
 
     def test_diagnose_bad_version(self):
         code, lines, err = run_cli("diagnose-retrieval", "--seed", 1,
-                                   "--benchmark-version", 3)
+                                   "--benchmark-version", 4)
         self.assertEqual((code, lines, err),
-                         (2, [], "error: benchmark version must be 1 or 2\n"))
+                         (2, [], "error: benchmark version must be 1, 2 or 3\n"))
 
     def test_diagnose_cli(self):
         os.environ["IVIK_HOME"] = self.base

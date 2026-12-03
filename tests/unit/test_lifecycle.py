@@ -20,6 +20,10 @@ from ivik.world import generate_world, index
 
 
 def run_cli(*argv):
+    # Preserve the Phase II regression assertions under their explicit scoring
+    # version. Phase II.1 default/strict lifecycle behavior has separate tests.
+    if argv and argv[0] == 'run-lifecycle':
+        argv = (*argv, '--measurement-version', '1')
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         code = main(list(map(str, argv)))
@@ -174,8 +178,10 @@ class TestRunLifecycle(Base):
         names = sorted(os.listdir(corpus))
         self.assertNotIn(record["document"], names)
         self.assertTrue(all(n.endswith(".md") for n in names))
-        self.assertTrue(os.path.isfile(os.path.join(self.lc_dir(), "work",
-                                                    "sqlite-fts.db")))
+        # Scratch is now per-process and destroyed after the isolated run.
+        self.assertFalse(os.path.exists(os.path.join(self.lc_dir(), "work")))
+        self.assertEqual(self.candidate(record, 'sqlite-fts')['security']['backend'],
+                         'landlock-seccomp')
         self.assertGreater(self.candidate(record, "sqlite-fts")["storage_bytes"],
                            0)
 

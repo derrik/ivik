@@ -15,7 +15,7 @@ import time
 
 from ivik import registry
 from ivik.benchmark import CATEGORIES, build_benchmark, dump_json
-from ivik.candidates import CANDIDATES
+from ivik.candidate_specs import CANDIDATES
 from ivik.evaluation import (accuracy, accuracy_by_category, avg_latency_ms,
                              is_correct, normalize)
 from ivik.render import corpus_hash, get_renderer, write_corpus
@@ -25,7 +25,7 @@ from ivik.world import dump_world, generate_world
 from . import isolation
 
 DEFAULT_CANDIDATES = "none,grep,sqlite-fts"
-BENCHMARK_VERSIONS = (1, 2)
+BENCHMARK_VERSIONS = (1, 2, 3)
 
 
 class RunnerError(ValueError):
@@ -46,7 +46,7 @@ def parse_candidates(text, include_oracle):
 
 def check_benchmark_version(version):
     if version not in BENCHMARK_VERSIONS:
-        raise RunnerError("benchmark version must be 1 or 2")
+        raise RunnerError("benchmark version must be 1, 2 or 3")
     return version
 
 
@@ -143,7 +143,10 @@ def _evaluate(cand, questions, truth, corpus_dir, config, guard=None):
                         "correct": ok, "latency_ms": latency, "error": err})
         traces.append(make_trace(config.get("run_id"), cand.name, q,
                                  truth[q["id"]], ans, ok, latency, err, evidence))
-    cand.close()  # release open resources (e.g. the sqlite index) promptly
+    try:
+        storage = 0 if ingest_error else cand.storage_bytes()
+    finally:
+        cand.close()  # release the isolated process and its disposable index
     return {
         "name": cand.name, "version": cand.version, "model": cand.model,
         "role": cand.role, "competitive": cand.competitive, "status": "ok",
@@ -151,10 +154,11 @@ def _evaluate(cand, questions, truth, corpus_dir, config, guard=None):
         "accuracy_by_category": accuracy_by_category(records),
         "ingestion_seconds": ingestion,
         "avg_query_latency_ms": avg_latency_ms(records),
-        "storage_bytes": 0 if ingest_error else cand.storage_bytes(),
+        "storage_bytes": storage,
         "tokens": cand.tokens if cand.reports_tokens else None,
         "failures": sum(1 for r in records if r["error"] is not None),
-        "isolation_violations": guard.blocked if guard is not None else 0,
+        "isolation_violations": (guard.blocked if guard is not None else 0) + getattr(cand, 'blocked', 0),
+        "security": getattr(cand, 'security', {'backend': 'controller-oracle', 'exempt': True}),
         "answers": [{k: r[k] for k in ("id", "category", "answer", "correct",
                                        "latency_ms", "error")} for r in records],
     }, traces
@@ -178,8 +182,15 @@ def write_traces(path, traces):
 
 
 def run_experiment(seed, size, mutations, per_category, names, include_oracle,
-                   base=None, environ=None, benchmark_version=1):
+                   base=None, environ=None, benchmark_version=1,
+                   dataset_role='development', study_id=None):
     check_benchmark_version(benchmark_version)
+    if benchmark_version == 3:
+        from .measurement import run_validity_experiment
+        return run_validity_experiment(seed, size, mutations, per_category, names,
+                                       include_oracle, base, dataset_role, study_id)
+    if dataset_role != 'development':
+        raise RunnerError('fresh evaluation studies require benchmark version 3')
     isolation.install()
     environ = os.environ if environ is None else environ
     base = base or registry.home()
@@ -208,12 +219,18 @@ def run_experiment(seed, size, mutations, per_category, names, include_oracle,
     results = []
     traces = []
     for name in names:
+        from .process import CandidateProcess, WorkerError
         cls = CANDIDATES[name]
         reason = cls.unavailable(environ)
+        if name == 'llm' and not reason:
+            reason = 'network candidate unsupported by offline OS isolation'
         if reason:
             results.append(_skipped(cls, reason))
             continue
-        cand = cls(environ) if name == "llm" else cls()
+        try:
+            cand = CandidateProcess(name)
+        except (WorkerError, OSError) as exc:
+            raise RunnerError('OS isolated candidate failed: %s' % exc) from exc
         # A fresh guard per candidate attributes blocked attempts precisely.
         result, cand_traces = _evaluate(cand, questions, truth, corpus_dir,
                                         dict(config),
@@ -236,6 +253,8 @@ def run_experiment(seed, size, mutations, per_category, names, include_oracle,
         "per_category": per_category, "code_revision": code_revision(),
         "python_version": sys.version.split()[0],
         "benchmark_version": benchmark_version,
+        "measurement_version": 1,
+        "dataset_role": "development",
         "requested_questions": len(CATEGORIES) * per_category,
         "unique_questions": manifest["unique_total"],
         "hashes": {"world": hashlib.sha256(world_bytes).hexdigest(),

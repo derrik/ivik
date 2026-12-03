@@ -35,7 +35,7 @@ import re
 import time
 
 from ivik import registry
-from ivik.candidates import CANDIDATES
+from ivik.candidate_specs import CANDIDATES
 from ivik.evaluation import is_correct
 from ivik.render import corpus_hash, get_renderer, write_corpus
 from ivik.world import dump_world, generate_world, index, state_at
@@ -238,7 +238,7 @@ def evaluate_candidate(cand, probes, corpus_dir, documents, doc_name, config):
 
 
 def run_lifecycle(seed, size, mutations, event_number, names, base=None,
-                  environ=None):
+                  environ=None, measurement_version=2):
     """Run the lifecycle study for one event; returns (id, record, path)."""
     environ = os.environ if environ is None else environ
     base = base or registry.home()
@@ -264,6 +264,12 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
     # The candidate starts out blind of the event: every document but its own.
     initial = {name: text for name, text in sorted(documents.items())
                if name != doc_name}
+    if measurement_version == 2:
+        from ivik.validation.truth import parse_document
+        initial = {name: text for name, text in initial.items()
+                   if parse_document(text)[0] < year}
+    elif measurement_version != 1:
+        raise LifecycleError('measurement version must be 1 or 2')
     corpus_dir = os.path.join(directory, "corpus")
     write_corpus(initial, corpus_dir)
 
@@ -278,12 +284,23 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
         if reason:
             raise LifecycleError("candidate %s is unavailable: %s"
                                  % (name, reason))
-        results.append(evaluate_candidate(cls(), probes,
-                                         corpus_dir, documents, doc_name,
-                                         config))
+        from .process import CandidateProcess, WorkerError
+        try:
+            with CandidateProcess(name) as worker:
+                if measurement_version == 2:
+                    result = evaluate_strict_candidate(worker, world, probes, initial,
+                                                       corpus_dir, documents, doc_name)
+                else:
+                    result = evaluate_candidate(worker, probes, corpus_dir,
+                                                documents, doc_name, config)
+                result['security'] = dict(worker.security, established=True)
+                results.append(result)
+        except (WorkerError, OSError) as exc:
+            raise LifecycleError('OS isolated lifecycle failed: %s' % exc) from exc
 
     record = {
         "lifecycle_id": lifecycle_id,
+        "measurement_version": measurement_version,
         "seed": seed, "size": size, "mutations": mutations,
         "event": event_number, "event_id": event["id"],
         "year": year, "type": event["type"],
@@ -299,6 +316,73 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(json.dumps(record, sort_keys=True) + "\n")
     return lifecycle_id, record, path
+
+
+def evaluate_strict_candidate(cand, world, probes, initial, corpus_dir, documents, doc_name):
+    """Keep one OS-isolated process through ingest, update and deletion.
+
+    An unavailable current fact requires abstention. Historical probes retain
+    their original truth. Canonical truth is recorded separately from what is
+    answerable in the corpus at this phase.
+    """
+    from ivik.evaluation.strict import aggregate, score_answer
+    from ivik.validation.facts import FactIndex, derive_path
+    from .measurement import measure
+    phases = {}
+    visible = dict(initial)
+    failure = None
+    start = time.perf_counter()
+    try:
+        cand.ingest(corpus_dir, {})
+    except Exception as exc:
+        failure = 'ingest failed: %s' % exc
+    ingestion = time.perf_counter() - start
+    for phase in PHASES:
+        if phase != 'before':
+            try:
+                if phase == 'after-update':
+                    cand.add_document(doc_name, documents[doc_name])
+                else:
+                    cand.remove_document(doc_name)
+            except Exception as exc:
+                failure = '%s failed: %s' % (phase, exc)
+            if phase == 'after-update':
+                visible[doc_name] = documents[doc_name]
+            else:
+                visible.pop(doc_name, None)
+        facts = FactIndex(visible)
+        phases[phase] = {}
+        for probe in probes:
+            q = probe['question']
+            expected, _, path = derive_path(world, q)
+            support = facts.proof(path, q['as_of'])
+            available = all(support)
+            truth = {'available': available, 'expected': expected if available else 'unknown'}
+            raw, evidence, error = None, None, failure
+            began = time.perf_counter()
+            if not error:
+                try:
+                    raw = cand.answer(q)
+                    evidence = cand.last_evidence_refs()
+                except Exception as exc:
+                    error = str(exc)
+            record = measure(q, truth, {'path': path}, facts, raw, evidence, error)
+            record.update({'pass': record['correct'], 'canonical_expected': expected,
+                           'supporting_path': path, 'support': support,
+                           'latency_ms': (time.perf_counter() - began) * 1000})
+            phases[phase][probe['label']] = record
+    pre = probes[0]['expected']
+    records = [r for phase in phases.values() for r in phase.values()]
+    return {'name': cand.name, 'version': cand.version, 'model': cand.model,
+            'role': cand.role, 'competitive': cand.competitive, 'instrumented': cand.instrumented,
+            'phases': phases, 'ingestion_seconds': ingestion, 'error': failure,
+            'failures': sum(r['error'] is not None for r in records),
+            'storage_bytes': cand.storage_bytes() if not failure else 0,
+            'stale_before': score_answer(pre, True, phases['before']['current']['answer']),
+            'correction': all(r['correct'] for r in phases['after-update'].values()),
+            'deletion': all(r['correct'] for r in phases['after-delete'].values()),
+            'deletion_definition': 'abstain on unsupported current truth; retain historical answer',
+            'ingest': {'full': 1, 'incremental': 2}, **aggregate(records)}
 
 
 def lifecycle_lines(lifecycle_id, record, path):

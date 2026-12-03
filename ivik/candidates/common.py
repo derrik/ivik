@@ -70,7 +70,7 @@ def names_in(text):
     return found
 
 
-def compose_answer(question, search, vocab, evidence=None):
+def compose_answer(question, search, vocab, evidence=None, evidence_refs=None):
     """search(term, as_of) -> list of (year, doc, lineno, text).
 
     When ``evidence`` is a list, the corpus lines the answer is composed from
@@ -114,6 +114,8 @@ def compose_answer(question, search, vocab, evidence=None):
         return (-len(qstems & lstems), -hit[0], hit[1], hit[2])
 
     best = sorted(hits.values(), key=score)[:MAX_LINES]
+    if evidence_refs is not None:
+        evidence_refs.extend({'document': h[1], 'line': h[2]} for h in best)
     return _emit(" ".join(h[3] for h in best), [h[3] for h in best], evidence)
 
 

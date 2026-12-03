@@ -220,6 +220,8 @@ def validate_benchmark(world, questions, answers, documents, per_category):
     """
     names = entity_name_set(world)
     docs = [parse_document(text) for text in documents]
+    from .facts import FactIndex, derive_path
+    facts = FactIndex({'document-%03d.md' % n: text for n, text in enumerate(documents)})
     by_id = {a.get("id"): a for a in answers}
 
     truth_issues = []
@@ -246,10 +248,13 @@ def validate_benchmark(world, questions, answers, documents, per_category):
             if true_answer and any(true_answer in text for _, text in docs):
                 availability_issues.append("ISSUE evidence-present %s"
                                            % q["id"])
-        elif answer.get("available"):
-            expected = answer.get("expected")
-            if not (expected and any(year <= as_of and expected in text
-                                     for year, text in docs)):
+        else:
+            try:
+                _, available, path = derive_path(world, q)
+                supported = available and all(facts.proof(path, as_of))
+            except (UnparseableQuestion, KeyError, TypeError, ValueError):
+                supported = False
+            if not supported or answer.get('available') is not True:
                 availability_issues.append("ISSUE unsupported %s" % q["id"])
 
     duplicate_issues = []

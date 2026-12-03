@@ -1,0 +1,9 @@
+{
+  "study": "study-001",
+  "archive_preserved": true,
+  "measurements_recomputed_and_verified": true,
+  "review_finding": "The controller imported the registered candidate implementations to discover metadata before worker execution. All measured candidates were trusted frozen baselines, and their actual execution used the kernel sandbox, but importing arbitrary future adapters would cross the intended trust boundary.",
+  "correction": "Move controller discovery to a trusted metadata-only registry, load candidate implementations lazily after kernel restrictions, and disable automatic worker site-package initialization. Add import-time boundary regression tests.",
+  "candidate_retrieval_or_answer_logic_changed": false,
+  "followup": "Preserve study-001 exactly and execute study-002 on fresh, disjoint worlds after freezing the corrected implementation. Do not rerun or tune on study-001 evaluation worlds."
+}

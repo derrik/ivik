@@ -203,10 +203,10 @@ class T(unittest.TestCase):
                           "reverse", "unanswerable"])
 
     def test_bad_version(self):
-        code, lines, err, _ = self.generate("bad", "--benchmark-version", 3)
+        code, lines, err, _ = self.generate("bad", "--benchmark-version", 4)
         self.assertEqual(code, 2)
         self.assertEqual(lines, [])
-        self.assertEqual(err, "error: benchmark version must be 1 or 2\n")
+        self.assertEqual(err, "error: benchmark version must be 1, 2 or 3\n")
 
     def test_missing_inputs(self):
         missing = os.path.join(self.root, "nope")

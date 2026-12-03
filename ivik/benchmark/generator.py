@@ -237,8 +237,11 @@ def build_benchmark(world, per_category=5, version=1):
 
     Returns ``(questions, answers, manifest)``.
     """
+    if version == 3:
+        from .v3 import build_v3
+        return build_v3(world, per_category)
     if version not in (1, 2):
-        raise BenchmarkError("benchmark version must be 1 or 2")
+        raise BenchmarkError("benchmark version must be 1, 2 or 3")
     questions, answers = generate_benchmark(world, per_category)
     names = entity_name_set(world)
     unique_by_cat = _unique_per_category(questions, answers, names)

@@ -1,0 +1,3853 @@
+{
+  "all_workers_isolated": true,
+  "benchmark_version": 3,
+  "candidates": {
+    "grep": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 55.85970205720514,
+        "min": 0.014808028936386108,
+        "p50": 3.2130819745361805,
+        "p95": 44.201977900229394
+      },
+      "mean_accuracy": 0.0,
+      "name": "grep",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    },
+    "none": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 0.03592809662222862,
+        "min": 0.008965958841145039,
+        "p50": 0.010018004104495049,
+        "p95": 0.013957032933831215
+      },
+      "mean_accuracy": 0.18181818181818182,
+      "name": "none",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    },
+    "sqlite-fts": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 0.49639190547168255,
+        "min": 0.013384968042373657,
+        "p50": 0.04944205284118652,
+        "p95": 0.3650049911811948
+      },
+      "mean_accuracy": 0.0,
+      "name": "sqlite-fts",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    }
+  },
+  "dataset_role": "evaluation",
+  "execution_failures": 0,
+  "measurement_valid": true,
+  "measurement_version": 2,
+  "multiseed_id": "ms-0002",
+  "mutations": 10,
+  "per_candidate": {
+    "grep": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 55.85970205720514,
+        "min": 0.014808028936386108,
+        "p50": 3.2130819745361805,
+        "p95": 44.201977900229394
+      },
+      "mean_accuracy": 0.0,
+      "name": "grep",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    },
+    "none": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 0.03592809662222862,
+        "min": 0.008965958841145039,
+        "p50": 0.010018004104495049,
+        "p95": 0.013957032933831215
+      },
+      "mean_accuracy": 0.18181818181818182,
+      "name": "none",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182,
+        0.18181818181818182
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    },
+    "sqlite-fts": {
+      "failures": 0,
+      "latency_ms": {
+        "max": 0.49639190547168255,
+        "min": 0.013384968042373657,
+        "p50": 0.04944205284118652,
+        "p95": 0.3650049911811948
+      },
+      "mean_accuracy": 0.0,
+      "name": "sqlite-fts",
+      "per_category": {
+        "correction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "direct": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "multihop": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "paraphrase": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "reverse": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        },
+        "unanswerable": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "per_seed_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "ok",
+      "stdev_accuracy": 0.0
+    }
+  },
+  "per_category": 20,
+  "per_seed": [
+    {
+      "benchmark_hash": "1d2caf52403924d0ae0a225d22fac4fb692e23c72bd88559024b4864e5e3ef04",
+      "requested_questions": 120,
+      "run_id": "run-0021",
+      "seed": 8977612751432059487,
+      "unique_questions": 110,
+      "world_hash": "934959ec86ff6f15c1c94cc4e8bd1e609aeaf663e1c713fcd495ea282dcc5875"
+    },
+    {
+      "benchmark_hash": "9866275d2d8d81c81eeba3697f14540b37f7d25799c3ab9f5923b3e1c108b7d4",
+      "requested_questions": 120,
+      "run_id": "run-0022",
+      "seed": 5340144083544102731,
+      "unique_questions": 110,
+      "world_hash": "229817080da559fff2500ca5902e1500c2e2aaef9f4684c339ba845ad284fdb3"
+    },
+    {
+      "benchmark_hash": "59d75d33a14314fa62db23ce780f88c4b471b056884769decb168f552562f10a",
+      "requested_questions": 120,
+      "run_id": "run-0023",
+      "seed": 414922326891523484,
+      "unique_questions": 110,
+      "world_hash": "d4e94c8a993f869f15d012b8abe1c5a859f4712274cf479f8050b26679931111"
+    },
+    {
+      "benchmark_hash": "caa942057b26584b5830f8bd014d84cb3e1365776cde57245546386f94785587",
+      "requested_questions": 120,
+      "run_id": "run-0024",
+      "seed": 1329520763426758533,
+      "unique_questions": 110,
+      "world_hash": "9ca363d7fe63811dcb23d48c442818333142019709aee467985b923b8ddddee2"
+    },
+    {
+      "benchmark_hash": "b933e6139ded2424645c907f9e0dd9cc44d4f688eef01c727940c130cc768eae",
+      "requested_questions": 120,
+      "run_id": "run-0025",
+      "seed": 1047316065942163633,
+      "unique_questions": 110,
+      "world_hash": "4e579dc6c561047e284b4405ea2774a2ba49ed8597ee9029e79227e7a14053b0"
+    },
+    {
+      "benchmark_hash": "5c85322640900510ccbdac419e2628573510a29d2409c3d618b712f0a39e89d7",
+      "requested_questions": 120,
+      "run_id": "run-0026",
+      "seed": 4038684061477402176,
+      "unique_questions": 110,
+      "world_hash": "e4b2d8b82e70977b42d28b89c5ce56f65349ccfb8596963661100b94b6397042"
+    },
+    {
+      "benchmark_hash": "3edefc6ba2e16223b436ccb7328cf53c1f1218996e523718a433f1dd34b526ce",
+      "requested_questions": 120,
+      "run_id": "run-0027",
+      "seed": 5406545736472660777,
+      "unique_questions": 110,
+      "world_hash": "4c73e31413c2c8d555e24c88ec6bb5b42f7b016c96bc95e380d0c4dce5e63bab"
+    },
+    {
+      "benchmark_hash": "c424e89e651fcf2b1bcb5f4dfba7d2893832ebd92af39daee5df1a29e5a06f93",
+      "requested_questions": 120,
+      "run_id": "run-0028",
+      "seed": 2675620732399362625,
+      "unique_questions": 110,
+      "world_hash": "44725218cd18e967adbcaa7c57742d87cbd735534a0e3c0f8760678156628008"
+    },
+    {
+      "benchmark_hash": "16326708848c00518889feb6764189c4137ce42a6f3c4076cfc1c93625a8465c",
+      "requested_questions": 120,
+      "run_id": "run-0029",
+      "seed": 7244878796659483159,
+      "unique_questions": 110,
+      "world_hash": "5e9952f1a173c30c9e71d1bbd27a83e6a9480b812602d45d70bf169b12694b2b"
+    },
+    {
+      "benchmark_hash": "8b96c49bc5106a68ad475749f039543c12375a38099a9be469d3ed28e778d85e",
+      "requested_questions": 120,
+      "run_id": "run-0030",
+      "seed": 5521015136166253745,
+      "unique_questions": 110,
+      "world_hash": "1081f19be0be008e126ec8e6e7ecb672777d02521d01e3c0340652cb2c0c2289"
+    },
+    {
+      "benchmark_hash": "c897e0ab3e45ddd285aa850d7adb9b56bc82129a395bc4d8569a2e90e7d21dd9",
+      "requested_questions": 120,
+      "run_id": "run-0031",
+      "seed": 7018993766151333647,
+      "unique_questions": 110,
+      "world_hash": "a235c5a3d7c934273784d010f6680c548adb07cd524e29ddb00b178424004abf"
+    },
+    {
+      "benchmark_hash": "b216e952d8450ce48134eaec6bd1279e729370328b9831acab74dcc487190477",
+      "requested_questions": 120,
+      "run_id": "run-0032",
+      "seed": 7871487453411680868,
+      "unique_questions": 110,
+      "world_hash": "54993fea20205c92b7678c4974fff0bed856eedccac5203aac21b91eab2bb2e4"
+    },
+    {
+      "benchmark_hash": "6fbedf30b416852921646f4fa506fcef553f945deca2c5cd249417b4ab0242a7",
+      "requested_questions": 120,
+      "run_id": "run-0033",
+      "seed": 7971646552619725925,
+      "unique_questions": 110,
+      "world_hash": "c6919877d7c963db9395c03b3b397af0df227d5c23782b6b1a0e526929c40f25"
+    },
+    {
+      "benchmark_hash": "37e93603297ceedbd2f2a065a34a6d973e8a816378a22d3394cda1032f18a80f",
+      "requested_questions": 120,
+      "run_id": "run-0034",
+      "seed": 6676934225112776792,
+      "unique_questions": 110,
+      "world_hash": "f8cfd18c090c186d5591afa9900547a6a04a2a53be8574cebe43af7676bf940f"
+    },
+    {
+      "benchmark_hash": "c072d1d358a1f71a00669c15d0360e204a84e3cf6c546ae03d62045a49c15cd2",
+      "requested_questions": 120,
+      "run_id": "run-0035",
+      "seed": 2630515896946747823,
+      "unique_questions": 110,
+      "world_hash": "db2dfee22ab7bf2eee1ccd5644f44caedb49127468b46a05aafeefa787289031"
+    },
+    {
+      "benchmark_hash": "e6ead07306f854dc6daffa13b426f6fa0783e578d13962559f87a1b2ea4cb4d5",
+      "requested_questions": 120,
+      "run_id": "run-0036",
+      "seed": 5569618909247609088,
+      "unique_questions": 110,
+      "world_hash": "498f7fc87dfb72eb0719c379529000575f31793b1ec48393bc92c3a87adeaafd"
+    },
+    {
+      "benchmark_hash": "7402a22121603e09afeb81f53fb8d06666ff700f12875c3ef3027e4dc43b2e8d",
+      "requested_questions": 120,
+      "run_id": "run-0037",
+      "seed": 8101747926974188825,
+      "unique_questions": 110,
+      "world_hash": "4c21590b6911f5bd222f153eccf3b3c3d0aa291d1534d962ddd06974d7b8081d"
+    },
+    {
+      "benchmark_hash": "3e267d70e67f79b942c2f9592b27d02e742ebfe7a58e1866635cf26456d09d15",
+      "requested_questions": 120,
+      "run_id": "run-0038",
+      "seed": 8194295454766851850,
+      "unique_questions": 110,
+      "world_hash": "df9eae87026e1cd20049eb18f8ed66ee8e7d3de7853ebef90a2cc4801d2f81eb"
+    },
+    {
+      "benchmark_hash": "3f277b13fd93a164d9ef1fd4a48a54866e8a916aa92d09bd74e4acc7b7b82e05",
+      "requested_questions": 120,
+      "run_id": "run-0039",
+      "seed": 4311035446235931062,
+      "unique_questions": 110,
+      "world_hash": "cb4590afbaaaca4d70ae5decaea15aef6538cdd42f13c4ab34a7aba0cda86c09"
+    },
+    {
+      "benchmark_hash": "17ed7ff8d728f3fa7de15df009d882dff9bd887639288b8f88613b724ee61d1b",
+      "requested_questions": 120,
+      "run_id": "run-0040",
+      "seed": 578508903206927732,
+      "unique_questions": 110,
+      "world_hash": "15f5c53ff2609bded29d4bf84018224c4fb7ef8505b4dd572bc6687027ddb30d"
+    }
+  ],
+  "plan_sha256": "8552799a5ce9d9f94cb2e074debef3b2a2a6e2e63a9046a9a70193381c204a02",
+  "publication_status_at_execution": "unpublished",
+  "requested_questions": 2400,
+  "runs": [
+    "run-0021",
+    "run-0022",
+    "run-0023",
+    "run-0024",
+    "run-0025",
+    "run-0026",
+    "run-0027",
+    "run-0028",
+    "run-0029",
+    "run-0030",
+    "run-0031",
+    "run-0032",
+    "run-0033",
+    "run-0034",
+    "run-0035",
+    "run-0036",
+    "run-0037",
+    "run-0038",
+    "run-0039",
+    "run-0040"
+  ],
+  "seeds": [
+    8977612751432059487,
+    5340144083544102731,
+    414922326891523484,
+    1329520763426758533,
+    1047316065942163633,
+    4038684061477402176,
+    5406545736472660777,
+    2675620732399362625,
+    7244878796659483159,
+    5521015136166253745,
+    7018993766151333647,
+    7871487453411680868,
+    7971646552619725925,
+    6676934225112776792,
+    2630515896946747823,
+    5569618909247609088,
+    8101747926974188825,
+    8194295454766851850,
+    4311035446235931062,
+    578508903206927732
+  ],
+  "size": 10,
+  "source_hashes": {
+    "__init__.py": "d469590993cc59315a43ebc44a8f43f0f07254e0fdcc6a1930b6f66f21d83b30",
+    "benchmark/__init__.py": "d5675c3c303bcba401fbb4bad09996d8eb5d5980c63636170ae1d476c3086894",
+    "benchmark/generator.py": "5b7771f7e1759bba163a1344cc4ccd33d5bf59dfc6ac388bbf68ddb3af4457e2",
+    "benchmark/v3.py": "044fd5245421809704416382095e45d40ce771d17d73a4c9aeefb5abf0f077de",
+    "candidate_specs.py": "38d684e69443ca8660e0ec05e973596c9a860b54c9273b5d6357d4f04452b3d6",
+    "candidates/__init__.py": "956d7ede474e6439aad5c26bba1e99f8a2f6dc06ed21d2c5f3ead9ad0f8e4016",
+    "candidates/base.py": "4510d1b7a57c8721cff0528839f56a8989d3ef5b66df71cd84ee061c10773558",
+    "candidates/common.py": "826a72c0e66b0590369061e1c67509c380fdb2115722c32f4e329bd7edf9d96a",
+    "candidates/grep.py": "0e0b309742a03b6938ece8577f19541829c06cb4907f10e13af4321dc0eebf7d",
+    "candidates/llm.py": "85ed5952426a0516c7c8f0b4ece137644c99e79a46cacf2295aac14a0e07c5d7",
+    "candidates/none.py": "23038614c257372c906cfc63e015f5fdadc709f59d91f6bf69732c69e6305f63",
+    "candidates/probe.py": "eda0d37dbe0df3f8ffd03ed5a42bd46adee537729b23fbe19d8d0815adfc9a48",
+    "candidates/sqlite_fts.py": "bdc3e9bf2be9ba4b60c31dcadb7b2d9ab74652fe28ac0e95f1d13fb7d01c6d5f",
+    "cli.py": "830df031c51b9a450e6afa4abe534076b17d366b083e2017bacfb4303cc39429",
+    "evaluation/__init__.py": "71467830066ac447769741829f15a899aecc04728dc9d566dc371ad6dcfc0f2e",
+    "evaluation/metrics.py": "c7975cfeef830385b7635eee91c92d130a8d8c00a05afea9488acd00fae5c1a2",
+    "evaluation/scorer.py": "efba878937dd13222994633eda2b18227999e3264a6d7644503311ca0d9404ae",
+    "evaluation/strict.py": "50151d6d4d9420ecf46a83f8d076769edecccea1bb3a15594e5828932c23caa0",
+    "evaluation/uncertainty.py": "72d98cda17144ede0c87cbf99ecd1b9e488a8056995e7288a97d97a350d9165c",
+    "registry/__init__.py": "95b84bf46fc331d13447a6496fab985ccf7a9fdd472246bbabf9202a746c91e1",
+    "render/__init__.py": "5bd21bf3d07f1dff69d2a1d281d02761e2b522b38676df31939c82994213948f",
+    "render/base.py": "ace21d70ef2239346f931c7fc314f033ceac14f67ca152fbbf0cd2ce9093246a",
+    "render/template.py": "f1d73310b124a9406d15cd439cc4a90001c4a3a5224637d3ded9cf1f2d32e5f4",
+    "runner/__init__.py": "40cbc92753e41c74c6331b79e4c3e522d4e9dfe32c4fb9a89de3974cdf0dec8d",
+    "runner/diagnose.py": "76817eea404860d936771d24b5f0b24bbbd52fce6b81ec4e28e1689597120a1d",
+    "runner/experiment.py": "74a5654b13ce97246949a624642aef5f71b5186a0f40512d214a49f234b94e19",
+    "runner/isolation.py": "ba79a48024daa377c94741b3555c49fdde15a8129e22e8e6199d0c26a632c9d7",
+    "runner/lifecycle.py": "b7771199ef685cfddb2182caa20b7c21f2d8603edbe73f2fe1ceb3de195672dc",
+    "runner/measurement.py": "f45a8e55822fde9f5d27934bc1a9f69cacd66a01f27585f6efdc3eece1b7078e",
+    "runner/multiseed.py": "8211a611af6adf3bd4f968655bbd0da8bc095d4f3ec870ae413ca54cef14f9b8",
+    "runner/os_sandbox.py": "f334c38cc3512430b6766f27eba8306c2407db8a2e31982a6ec633a2f98422ee",
+    "runner/process.py": "c2eaa179277dd65f9fd6a0bfea7046bd894fdb08b7850ed199e8a59f5e710746",
+    "runner/study.py": "57589a96d4e2d93c2407f26ef2bcbda7b9a2d5ec7725407a14d8e42ef4023293",
+    "runner/worker.py": "3cd88eee67ee2371a7289ecf7f6fef0cb57699a1a848a4b896543378b2cd52a9",
+    "validation/__init__.py": "b356a0d8767f82e98e0d96ca3f9e90adb5110f00102f6a5049ca73ae9c1a609d",
+    "validation/facts.py": "d091c2d0d2061f44818d78e51781ab9eaa03663e5c2bf83c4a30d52899e2df76",
+    "validation/oracle.py": "642fce6d29d03cbb64e6a8110c54b51f3113be32c6f961d3c06a52a8abbcc834",
+    "validation/truth.py": "88ae751f8d43db79658aaef6b177772694ed071e665c5550efe9f68c7a5f12e1",
+    "world/__init__.py": "99f7c9b532c03ab63944926fb0a4892a4a0e343f05d6bfc81d934ed3ed5c9706",
+    "world/generator.py": "de7b5f5cbbe2fe7fa2e4549685ac3a136f69945bb7b96d8df0ea9a00ed389dbd"
+  },
+  "source_unchanged": true,
+  "uncertainty": {
+    "bootstrap_seed": 20261202,
+    "candidates": {
+      "grep": {
+        "abstention_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        },
+        "answerability_accuracy": {
+          "ci95": [
+            0.6631818181818182,
+            0.6740909090909091
+          ],
+          "estimate": 0.6686363636363637,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.6818181818181818
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.6818181818181818
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.6545454545454545
+            }
+          ],
+          "worlds": 20
+        },
+        "complete_path_recall": {
+          "ci95": [
+            0.6305555555555555,
+            0.6494444444444445
+          ],
+          "estimate": 0.64,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.6888888888888889
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.6333333333333333
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.6222222222222222
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.6222222222222222
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.6
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.6111111111111112
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.6
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.6666666666666666
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.6222222222222222
+            }
+          ],
+          "worlds": 20
+        },
+        "evidence_precision": {
+          "ci95": [
+            0.32829611613154897,
+            0.3364718856352651
+          ],
+          "estimate": 0.33238952018181017,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.3339285714285714
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.31865601503759394
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.32557142857142857
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.348015873015873
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.32466216216216215
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.34346804511278195
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.3393018018018018
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.34178082191780823
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.3168297455968689
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.3277777777777778
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.3279761904761905
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.3299412915851272
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.3271303258145363
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.3267857142857143
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.33116438356164385
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.33370841487279845
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.3479206349206349
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.3222602739726027
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.34584148727984343
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.3350694444444444
+            }
+          ],
+          "worlds": 20
+        },
+        "evidence_recall": {
+          "ci95": [
+            0.730462962962963,
+            0.7458333333333333
+          ],
+          "estimate": 0.7380555555555556,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.7648148148148147
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.7629629629629631
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.7462962962962963
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.7407407407407408
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.7388888888888889
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.7574074074074074
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.7407407407407408
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.7333333333333333
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.7203703703703703
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.7185185185185186
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.7111111111111111
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.7148148148148148
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.7611111111111111
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.7333333333333333
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.7351851851851853
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.7092592592592593
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.7648148148148147
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.7425925925925926
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.7444444444444445
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.7203703703703703
+            }
+          ],
+          "worlds": 20
+        },
+        "factual_answer_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        }
+      },
+      "none": {
+        "abstention_accuracy": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "estimate": 1.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 1.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 1.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 1.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 1.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 1.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 1.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 1.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 1.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 1.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 1.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 1.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 1.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 1.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 1.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 1.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 1.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 1.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 1.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 1.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 1.0
+            }
+          ],
+          "worlds": 20
+        },
+        "answerability_accuracy": {
+          "ci95": [
+            0.18181818181818182,
+            0.18181818181818182
+          ],
+          "estimate": 0.18181818181818182,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.18181818181818182
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.18181818181818182
+            }
+          ],
+          "worlds": 20
+        },
+        "complete_path_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        },
+        "evidence_precision": {
+          "ci95": null,
+          "estimate": null,
+          "missing_worlds": 20,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": null
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": null
+            },
+            {
+              "seed": 414922326891523484,
+              "value": null
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": null
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": null
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": null
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": null
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": null
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": null
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": null
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": null
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": null
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": null
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": null
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": null
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": null
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": null
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": null
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": null
+            },
+            {
+              "seed": 578508903206927732,
+              "value": null
+            }
+          ],
+          "worlds": 0
+        },
+        "evidence_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        },
+        "factual_answer_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        }
+      },
+      "sqlite-fts": {
+        "abstention_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        },
+        "answerability_accuracy": {
+          "ci95": [
+            0.6631818181818182,
+            0.6740909090909091
+          ],
+          "estimate": 0.6686363636363637,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.6818181818181818
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.6727272727272727
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.6909090909090909
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.6545454545454545
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.6818181818181818
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.6636363636363637
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.6545454545454545
+            }
+          ],
+          "worlds": 20
+        },
+        "complete_path_recall": {
+          "ci95": [
+            0.6305555555555555,
+            0.6494444444444445
+          ],
+          "estimate": 0.64,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.6888888888888889
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.6333333333333333
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.6222222222222222
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.6222222222222222
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.6
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.6111111111111112
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.6
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.6555555555555556
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.6666666666666666
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.6444444444444445
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.6222222222222222
+            }
+          ],
+          "worlds": 20
+        },
+        "evidence_precision": {
+          "ci95": [
+            0.32829611613154897,
+            0.3364718856352651
+          ],
+          "estimate": 0.33238952018181017,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.3339285714285714
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.31865601503759394
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.32557142857142857
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.348015873015873
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.32466216216216215
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.34346804511278195
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.3393018018018018
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.34178082191780823
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.3168297455968689
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.3277777777777778
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.3279761904761905
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.3299412915851272
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.3271303258145363
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.3267857142857143
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.33116438356164385
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.33370841487279845
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.3479206349206349
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.3222602739726027
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.34584148727984343
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.3350694444444444
+            }
+          ],
+          "worlds": 20
+        },
+        "evidence_recall": {
+          "ci95": [
+            0.730462962962963,
+            0.7458333333333333
+          ],
+          "estimate": 0.7380555555555556,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.7648148148148147
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.7629629629629631
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.7462962962962963
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.7407407407407408
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.7388888888888889
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.7574074074074074
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.7407407407407408
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.7333333333333333
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.7203703703703703
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.7185185185185186
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.7111111111111111
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.7148148148148148
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.7611111111111111
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.7333333333333333
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.7351851851851853
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.7092592592592593
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.7648148148148147
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.7425925925925926
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.7444444444444445
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.7203703703703703
+            }
+          ],
+          "worlds": 20
+        },
+        "factual_answer_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "missing_worlds": 0,
+          "per_world": [
+            {
+              "seed": 8977612751432059487,
+              "value": 0.0
+            },
+            {
+              "seed": 5340144083544102731,
+              "value": 0.0
+            },
+            {
+              "seed": 414922326891523484,
+              "value": 0.0
+            },
+            {
+              "seed": 1329520763426758533,
+              "value": 0.0
+            },
+            {
+              "seed": 1047316065942163633,
+              "value": 0.0
+            },
+            {
+              "seed": 4038684061477402176,
+              "value": 0.0
+            },
+            {
+              "seed": 5406545736472660777,
+              "value": 0.0
+            },
+            {
+              "seed": 2675620732399362625,
+              "value": 0.0
+            },
+            {
+              "seed": 7244878796659483159,
+              "value": 0.0
+            },
+            {
+              "seed": 5521015136166253745,
+              "value": 0.0
+            },
+            {
+              "seed": 7018993766151333647,
+              "value": 0.0
+            },
+            {
+              "seed": 7871487453411680868,
+              "value": 0.0
+            },
+            {
+              "seed": 7971646552619725925,
+              "value": 0.0
+            },
+            {
+              "seed": 6676934225112776792,
+              "value": 0.0
+            },
+            {
+              "seed": 2630515896946747823,
+              "value": 0.0
+            },
+            {
+              "seed": 5569618909247609088,
+              "value": 0.0
+            },
+            {
+              "seed": 8101747926974188825,
+              "value": 0.0
+            },
+            {
+              "seed": 8194295454766851850,
+              "value": 0.0
+            },
+            {
+              "seed": 4311035446235931062,
+              "value": 0.0
+            },
+            {
+              "seed": 578508903206927732,
+              "value": 0.0
+            }
+          ],
+          "worlds": 20
+        }
+      }
+    },
+    "confidence_level": 0.95,
+    "estimand": "equal-weight mean of world-level question-macro metrics",
+    "independent_unit": "world",
+    "method": "paired world-cluster percentile bootstrap",
+    "multiple_comparison_adjustment": null,
+    "paired_comparisons": [
+      {
+        "direction": "first minus second",
+        "first": "grep",
+        "metrics": {
+          "abstention_accuracy": {
+            "ci95": [
+              -1.0,
+              -1.0
+            ],
+            "estimate": -1.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": -1.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": -1.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": -1.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": -1.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": -1.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": -1.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": -1.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": -1.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": -1.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": -1.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": -1.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": -1.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": -1.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": -1.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": -1.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": -1.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": -1.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": -1.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": -1.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": -1.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "answerability_accuracy": {
+            "ci95": [
+              0.4813636363636363,
+              0.4922727272727273
+            ],
+            "estimate": 0.4868181818181818,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.4909090909090909,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.509090909090909,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.49999999999999994,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.4727272727272727,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.4909090909090909,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.509090909090909,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.4909090909090909,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.4727272727272727,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.4727272727272727,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.509090909090909,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.4727272727272727,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.49999999999999994,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.48181818181818187,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.4727272727272727,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "complete_path_recall": {
+            "ci95": [
+              0.6305555555555555,
+              0.6494444444444445
+            ],
+            "estimate": 0.64,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.6888888888888889,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.6555555555555556,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.6555555555555556,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.6555555555555556,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.6333333333333333,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.6222222222222222,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.6222222222222222,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.6,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.6111111111111112,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.6,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.6555555555555556,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.6666666666666666,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.6444444444444445,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.6222222222222222,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "evidence_precision": {
+            "ci95": null,
+            "estimate": null,
+            "missing_worlds": 20,
+            "per_world": [],
+            "worlds": 0
+          },
+          "evidence_recall": {
+            "ci95": [
+              0.730462962962963,
+              0.7458333333333333
+            ],
+            "estimate": 0.7380555555555556,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.7648148148148147,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.7629629629629631,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.7462962962962963,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.7407407407407408,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.7388888888888889,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.7574074074074074,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.7407407407407408,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.7333333333333333,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.7203703703703703,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.7185185185185186,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.7111111111111111,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.7148148148148148,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.7611111111111111,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.7333333333333333,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.7351851851851853,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.7092592592592593,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.7648148148148147,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.7425925925925926,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.7444444444444445,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.7203703703703703,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "factual_answer_accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          }
+        },
+        "second": "none"
+      },
+      {
+        "direction": "first minus second",
+        "first": "grep",
+        "metrics": {
+          "abstention_accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "answerability_accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "complete_path_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "evidence_precision": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "evidence_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "factual_answer_accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          }
+        },
+        "second": "sqlite-fts"
+      },
+      {
+        "direction": "first minus second",
+        "first": "none",
+        "metrics": {
+          "abstention_accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 1.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 1.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 1.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 1.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 1.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 1.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 1.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 1.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 1.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 1.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 1.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 1.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 1.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 1.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 1.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 1.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 1.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 1.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 1.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 1.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "answerability_accuracy": {
+            "ci95": [
+              -0.4922727272727273,
+              -0.4813636363636363
+            ],
+            "estimate": -0.4868181818181818,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": -0.4909090909090909,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": -0.509090909090909,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": -0.49999999999999994,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": -0.4727272727272727,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": -0.4909090909090909,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": -0.509090909090909,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": -0.4909090909090909,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": -0.4727272727272727,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": -0.4727272727272727,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": -0.509090909090909,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": -0.4727272727272727,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": -0.49999999999999994,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": -0.48181818181818187,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": -0.4727272727272727,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "complete_path_recall": {
+            "ci95": [
+              -0.6494444444444445,
+              -0.6305555555555555
+            ],
+            "estimate": -0.64,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": -0.6888888888888889,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": -0.6555555555555556,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": -0.6555555555555556,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": -0.6555555555555556,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": -0.6333333333333333,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": -0.6222222222222222,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": -0.6222222222222222,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": -0.6,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": -0.6111111111111112,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": -0.6,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": -0.6555555555555556,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": -0.6666666666666666,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": -0.6444444444444445,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": -0.6222222222222222,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "evidence_precision": {
+            "ci95": null,
+            "estimate": null,
+            "missing_worlds": 20,
+            "per_world": [],
+            "worlds": 0
+          },
+          "evidence_recall": {
+            "ci95": [
+              -0.7458333333333333,
+              -0.730462962962963
+            ],
+            "estimate": -0.7380555555555556,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": -0.7648148148148147,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": -0.7629629629629631,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": -0.7462962962962963,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": -0.7407407407407408,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": -0.7388888888888889,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": -0.7574074074074074,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": -0.7407407407407408,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": -0.7333333333333333,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": -0.7203703703703703,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": -0.7185185185185186,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": -0.7111111111111111,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": -0.7148148148148148,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": -0.7611111111111111,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": -0.7333333333333333,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": -0.7351851851851853,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": -0.7092592592592593,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": -0.7648148148148147,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": -0.7425925925925926,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": -0.7444444444444445,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": -0.7203703703703703,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          },
+          "factual_answer_accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "missing_worlds": 0,
+            "per_world": [
+              {
+                "difference": 0.0,
+                "seed": 8977612751432059487
+              },
+              {
+                "difference": 0.0,
+                "seed": 5340144083544102731
+              },
+              {
+                "difference": 0.0,
+                "seed": 414922326891523484
+              },
+              {
+                "difference": 0.0,
+                "seed": 1329520763426758533
+              },
+              {
+                "difference": 0.0,
+                "seed": 1047316065942163633
+              },
+              {
+                "difference": 0.0,
+                "seed": 4038684061477402176
+              },
+              {
+                "difference": 0.0,
+                "seed": 5406545736472660777
+              },
+              {
+                "difference": 0.0,
+                "seed": 2675620732399362625
+              },
+              {
+                "difference": 0.0,
+                "seed": 7244878796659483159
+              },
+              {
+                "difference": 0.0,
+                "seed": 5521015136166253745
+              },
+              {
+                "difference": 0.0,
+                "seed": 7018993766151333647
+              },
+              {
+                "difference": 0.0,
+                "seed": 7871487453411680868
+              },
+              {
+                "difference": 0.0,
+                "seed": 7971646552619725925
+              },
+              {
+                "difference": 0.0,
+                "seed": 6676934225112776792
+              },
+              {
+                "difference": 0.0,
+                "seed": 2630515896946747823
+              },
+              {
+                "difference": 0.0,
+                "seed": 5569618909247609088
+              },
+              {
+                "difference": 0.0,
+                "seed": 8101747926974188825
+              },
+              {
+                "difference": 0.0,
+                "seed": 8194295454766851850
+              },
+              {
+                "difference": 0.0,
+                "seed": 4311035446235931062
+              },
+              {
+                "difference": 0.0,
+                "seed": 578508903206927732
+              }
+            ],
+            "worlds": 20
+          }
+        },
+        "second": "sqlite-fts"
+      }
+    ],
+    "question_resampling": false,
+    "replicates": 5000
+  },
+  "unique_questions": 2200
+}

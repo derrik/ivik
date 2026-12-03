@@ -1,0 +1,91 @@
+"""Standalone JSON-lines candidate worker. Never import evaluator modules."""
+
+import contextlib
+import importlib
+import json
+import os
+import sys
+
+
+def main():
+    # -I ignores user PYTHONPATH/site configuration. Add only the disposable
+    # package bundle, which contains candidate code, not worlds or evaluators.
+    root = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, root)
+    from os_sandbox import restrict
+    setup = json.loads(sys.stdin.readline())
+    security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'])
+    module = importlib.import_module('ivik.candidates')
+    candidate = module.CANDIDATES[setup['candidate']]()
+    print(json.dumps({'ok': True, 'security': security}), flush=True)
+    for line in sys.stdin:
+        message = json.loads(line)
+        op = message['op']
+        try:
+            with contextlib.redirect_stdout(sys.stderr):
+                if op == 'ingest':
+                    candidate.ingest(message['corpus'], {'work_dir': message['work']})
+                    value = None
+                elif op == 'answer':
+                    raw = candidate.answer(message['question'])
+                    value = {'raw': raw, 'evidence': candidate.last_evidence()
+                             if candidate.instrumented else None,
+                             'evidence_refs': candidate.last_evidence_refs()}
+                elif op == 'add':
+                    candidate.add_document(message['name'], message['text'])
+                    value = None
+                elif op == 'remove':
+                    candidate.remove_document(message['name'])
+                    value = None
+                elif op == 'storage':
+                    value = candidate.storage_bytes()
+                elif op == 'close':
+                    candidate.close()
+                    value = None
+                elif op == 'probe':
+                    # Test the actual kernel boundary via Python, libc and an
+                    # exec'd helper, including after lifecycle updates.
+                    import ctypes
+                    import subprocess
+                    outcomes = []
+                    for path in message['paths']:
+                        try:
+                            with open(path, 'rb') as handle:
+                                handle.read(1)
+                            python_blocked = False
+                        except PermissionError:
+                            python_blocked = True
+                        libc = ctypes.CDLL(None, use_errno=True)
+                        fd = libc.open(path.encode(), 0)
+                        native_blocked = fd == -1 and ctypes.get_errno() in (1, 13)
+                        if fd >= 0:
+                            os.close(fd)
+                        helper = subprocess.run([sys.executable, '-I', '-c',
+                            'import sys; open(sys.argv[1], "rb").read(1)', path],
+                            capture_output=True)
+                        outcomes.append({'path': path, 'python_blocked': python_blocked,
+                                         'native_blocked': native_blocked,
+                                         'helper_blocked': helper.returncode != 0})
+                    value = outcomes
+                elif op == 'boundary':
+                    import ctypes
+                    libc = ctypes.CDLL(None, use_errno=True)
+                    fd = libc.socket(2, 1, 0)
+                    network_denied = fd == -1 and ctypes.get_errno() == 1
+                    if fd >= 0:
+                        os.close(fd)
+                    read = libc.syscall(310, os.getppid(), 0, 0, 0, 0, 0)
+                    value = {'environment_keys': sorted(os.environ),
+                             'network_denied': network_denied,
+                             'parent_memory_denied': read == -1 and ctypes.get_errno() == 1}
+                else:
+                    raise ValueError('unknown worker operation')
+            print(json.dumps({'ok': True, 'value': value}), flush=True)
+            if op == 'close':
+                break
+        except Exception as exc:
+            print(json.dumps({'ok': False, 'error': '%s: %s' % (type(exc).__name__, exc)}), flush=True)
+
+
+if __name__ == '__main__':
+    main()
