@@ -1,0 +1,512 @@
+"""Retrieval-only tournament (``run-retrieval``), no LLM anywhere.
+
+Every candidate sees the *same* V3 worlds, corpora, questions and line
+granularity: for each seed one world is built (the same world building and
+hashes as the frontier study), each candidate is ingested once per world in
+its own isolated worker, and each question text is queried exactly once at
+the maximum requested depth. All depth and token-budget metrics are computed
+in the trusted controller from that single ranked result, using the same V3
+evidence metrics (``FactIndex.retrieval_metrics``) as the answer experiments:
+
+* depth ``k``  -> the first ``k`` hits of the ranked list;
+* budget ``b`` -> the longest prefix whose total tokens (whitespace words of
+  the line texts) fit within ``b``.
+
+``recall`` / ``precision`` / ``path_recall`` are means over answerable
+questions; ``unanswerable_empty`` is the fraction of unanswerable questions
+with zero retrieved lines at that depth. Everything except the latency
+fields is deterministic for a fixed set of seeds, so a repeated tournament
+in a fresh ``$IVIK_HOME`` reproduces the ranked lists, DEPTH and BUDGET
+lines and the bootstrap intervals exactly (the bootstrap seed is fixed in
+``ivik.evaluation.uncertainty``).
+
+The report lives at ``$IVIK_HOME/retrieval/rt-NNNN/report.json``; the study
+is not a run and is not registered in ``registry.jsonl``.
+"""
+
+import itertools
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import time
+
+from ivik import registry
+from ivik.benchmark import CATEGORIES
+from ivik.candidate_specs import CANDIDATES
+from ivik.evaluation.uncertainty import interval
+from ivik.render import write_corpus
+from ivik.retrieval.registry import is_retriever
+
+from .frontier import build_world
+from .multiseed import percentile
+from .process import CandidateProcess
+
+#: Defaults for ``run-retrieval``.
+DEFAULT_CANDIDATES = "sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash"
+DEFAULT_DEPTHS = "1,3,5,8,16"
+DEFAULT_TOKEN_BUDGETS = "32,64,128,256"
+DEFAULT_BOOTSTRAP_REPLICATES = 5000
+
+#: Metrics compared pair-wise across worlds (one value per world).
+PAIR_METRICS = ("recall", "precision", "path_recall")
+
+
+class RetrievalError(ValueError):
+    pass
+
+
+def parse_candidate_names(text):
+    """Retriever names in list order; every name must be a known retriever."""
+    names = [token.strip() for token in (text or "").split(",") if token.strip()]
+    if not names:
+        raise RetrievalError("at least one candidate is required")
+    for name in names:
+        if not is_retriever(name):
+            raise RetrievalError("unknown candidate: %s" % name)
+    if len(names) != len(set(names)):
+        raise RetrievalError("candidate names must be unique")
+    return names
+
+
+def parse_seeds(text):
+    """Distinct integer seeds; a repeated seed is an error."""
+    seeds = []
+    for token in (text or "").split(","):
+        token = token.strip()
+        try:
+            value = int(token)
+        except ValueError:
+            raise RetrievalError("invalid seed: %s" % token) from None
+        seeds.append(value)
+    if not seeds:
+        raise RetrievalError("at least one seed is required")
+    if len(seeds) != len(set(seeds)):
+        raise RetrievalError("seeds must be distinct")
+    return seeds
+
+
+def parse_positive_ints(text, message):
+    """Comma separated positive integers (depths, token budgets)."""
+    if isinstance(text, (list, tuple)):
+        text = ",".join(str(value) for value in text)
+    values = []
+    for token in (text or "").split(","):
+        token = token.strip()
+        try:
+            value = int(token)
+        except ValueError:
+            raise RetrievalError(message) from None
+        if value < 1:
+            raise RetrievalError(message)
+        values.append(value)
+    if not values:
+        raise RetrievalError(message)
+    return values
+
+
+def next_retrieval_id(base):
+    """``rt-0001``, ``rt-0002``... over ``<base>/retrieval``."""
+    root = os.path.join(base, "retrieval")
+    top = 0
+    if os.path.isdir(root):
+        for entry in os.listdir(root):
+            match = re.fullmatch(r"rt-(\d{4,})", entry)
+            if match:
+                top = max(top, int(match.group(1)))
+    return "rt-%04d" % (top + 1)
+
+
+def _mean(values):
+    """Mean over non-None values; None when nothing is eligible."""
+    eligible = [value for value in values if value is not None]
+    return sum(eligible) / len(eligible) if eligible else None
+
+
+def _fmt(value):
+    return "n/a" if value is None else "%.3f" % value
+
+
+def budget_prefix_length(ranked, token_counts, budget):
+    """Longest prefix of ``ranked`` whose token sum fits the budget.
+
+    Tokens are whitespace words of the line texts; accumulation stops at the
+    first line that would not fit, so the prefix is always contiguous.
+    """
+    total = 0
+    count = 0
+    for tokens in token_counts:
+        if total + tokens > budget:
+            break
+        total += tokens
+        count += 1
+    return count
+
+
+def _refs(ranked, count):
+    return [{"document": entry["document"], "line": entry["line"]}
+            for entry in ranked[:count]]
+
+
+def evaluate_candidate(name, world, corpus_dir, depths, budgets):
+    """One candidate over one world: ingest once, one query per question.
+
+    Returns ``(block, question_rows)`` where ``block`` holds the world-level
+    depth/budget metrics and cost, and ``question_rows`` the per-question
+    ranked results for the report.
+    """
+    facts = world["facts"]
+    truth = world["truth"]
+    proofs = world["proofs"]
+    max_depth = max(depths)
+    depth_acc = {k: {"recall": [], "precision": [], "path_recall": [],
+                     "unanswerable_empty": []} for k in depths}
+    budget_acc = {b: {"recall": [], "precision": [], "path_recall": [],
+                      "mean_lines": []} for b in budgets}
+    category_acc = {c: {k: {"recall": [], "precision": [], "path_recall": []}
+                        for k in depths} for c in CATEGORIES}
+    question_rows = []
+    warm_latencies = []
+    cold_ms = None
+    storage_bytes = 0
+    worker = None
+    try:
+        worker = CandidateProcess(name)
+        started = time.perf_counter()
+        worker.ingest(corpus_dir, {})
+        ingest_ms = (time.perf_counter() - started) * 1000.0
+        for question in world["questions"]:
+            started = time.perf_counter()
+            hits = worker.search(question["question"], question["as_of"],
+                                 depth=max_depth)
+            latency = (time.perf_counter() - started) * 1000.0
+            if cold_ms is None:
+                cold_ms = latency  # first query per world and candidate
+            else:
+                warm_latencies.append(latency)
+            hits = hits[:max_depth]
+            ranked = [{"document": hit["document"], "line": hit["line"],
+                       "score": hit.get("score")} for hit in hits]
+            token_counts = [len(hit["text"].split()) for hit in hits]
+            available = truth[question["id"]]["available"]
+            path = proofs[question["id"]]["path"]
+            for k in depths:
+                metrics = facts.retrieval_metrics(path, question["as_of"],
+                                                  _refs(ranked, k), available)
+                accumulator = depth_acc[k]
+                if available:
+                    accumulator["recall"].append(metrics["evidence_recall"])
+                    accumulator["precision"].append(metrics["evidence_precision"])
+                    accumulator["path_recall"].append(metrics["complete_path_recall"])
+                    if question["category"] in category_acc:
+                        category = category_acc[question["category"]][k]
+                        category["recall"].append(metrics["evidence_recall"])
+                        category["precision"].append(metrics["evidence_precision"])
+                        category["path_recall"].append(metrics["complete_path_recall"])
+                else:
+                    accumulator["unanswerable_empty"].append(
+                        1.0 if not ranked[:k] else 0.0)
+            for budget in budgets:
+                prefix = budget_prefix_length(ranked, token_counts, budget)
+                metrics = facts.retrieval_metrics(path, question["as_of"],
+                                                  _refs(ranked, prefix), available)
+                accumulator = budget_acc[budget]
+                if available:
+                    accumulator["recall"].append(metrics["evidence_recall"])
+                    accumulator["precision"].append(metrics["evidence_precision"])
+                    accumulator["path_recall"].append(metrics["complete_path_recall"])
+                    accumulator["mean_lines"].append(float(prefix))
+            question_rows.append({
+                "seed": world["seed"], "candidate": name,
+                "question_id": question["id"], "question": question["question"],
+                "as_of": question["as_of"], "category": question["category"],
+                "available": available, "ranked": ranked})
+        try:
+            storage_bytes = worker.storage_bytes()
+        except Exception:
+            storage_bytes = 0
+    finally:
+        if worker is not None:
+            worker.close()
+    block = {
+        "name": name, "seed": world["seed"], "status": "ok",
+        "depths": {str(k): {metric: _mean(values)
+                            for metric, values in depth_acc[k].items()}
+                   for k in depths},
+        "budgets": {str(b): {metric: _mean(values)
+                             for metric, values in budget_acc[b].items()}
+                    for b in budgets},
+        "per_category": {c: {metric: {str(k): _mean(category_acc[c][k][metric])
+                                      for k in depths}
+                             for metric in PAIR_METRICS}
+                         for c in CATEGORIES},
+        "cost": {"ingest_ms": ingest_ms,
+                 "cold_ms": cold_ms if cold_ms is not None else 0.0,
+                 "warm_latencies_ms": warm_latencies,
+                 "storage_bytes": storage_bytes},
+    }
+    return block, question_rows
+
+
+def _summarise(world_blocks, depths, budgets, repetitions):
+    """Tournament-level aggregation of equal-weight world blocks."""
+    def per_world(metric, kind, key):
+        return [block[kind][str(key)][metric] for block in world_blocks]
+
+    depths_summary = {
+        str(k): {metric: _mean(per_world(metric, "depths", k))
+                 for metric in ("recall", "precision", "path_recall",
+                                "unanswerable_empty")}
+        for k in depths}
+    budgets_summary = {
+        str(b): {metric: _mean(per_world(metric, "budgets", b))
+                 for metric in ("recall", "precision", "path_recall",
+                                "mean_lines")}
+        for b in budgets}
+    per_category = {}
+    for category in CATEGORIES:
+        per_category[category] = {
+            metric: {str(k): _mean([block["per_category"][category][metric][str(k)]
+                                    for block in world_blocks])
+                     for k in depths}
+            for metric in PAIR_METRICS}
+    summary = {("%s@%d" % (metric, k)):
+               interval([value for value in
+                         (block["depths"][str(k)][metric]
+                          for block in world_blocks) if value is not None],
+                        repetitions)
+               for metric in PAIR_METRICS for k in depths}
+    cost = {
+        "ingest_ms": _mean([block["cost"]["ingest_ms"] for block in world_blocks]),
+        "cold_ms": _mean([block["cost"]["cold_ms"] for block in world_blocks]),
+        "storage_bytes": sum(block["cost"]["storage_bytes"] for block in world_blocks),
+    }
+    warm = sorted(latency for block in world_blocks
+                  for latency in block["cost"]["warm_latencies_ms"])
+    cost["warm_p50_ms"] = percentile(warm, 0.50)
+    cost["warm_p95_ms"] = percentile(warm, 0.95)
+    return {"status": "ok", "depths": depths_summary, "budgets": budgets_summary,
+            "per_category": per_category, "summary": summary, "cost": cost}
+
+
+def paired_comparisons(blocks_by_candidate, order, depths, repetitions):
+    """Paired percentile bootstrap over worlds for every candidate pair."""
+    comparisons = []
+    for first, second in itertools.combinations(order, 2):
+        for metric in PAIR_METRICS:
+            for k in depths:
+                key = "%s@%d" % (metric, k)
+                deltas = []
+                for seed, block_first in blocks_by_candidate[first].items():
+                    block_second = blocks_by_candidate[second].get(seed)
+                    if block_second is None:
+                        continue
+                    a = block_first["depths"][str(k)][metric]
+                    b = block_second["depths"][str(k)][metric]
+                    if a is not None and b is not None:
+                        deltas.append(a - b)
+                if len(deltas) < 2:
+                    continue  # an interval needs at least two worlds
+                result = interval(deltas, repetitions)
+                comparisons.append({
+                    "first": first, "second": second, "metric": key,
+                    "direction": "first minus second",
+                    "estimate": result["estimate"], "ci95": result["ci95"],
+                    "worlds": result["worlds"]})
+    return {
+        "method": "paired percentile bootstrap over worlds",
+        "estimand": "equal-weight mean of world-level question-macro metrics",
+        "confidence_level": 0.95,
+        "replicates": repetitions,
+        "independent_unit": "world",
+        "comparisons": comparisons,
+    }
+
+
+def load_configuration(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            config = json.load(handle)
+    except OSError as exc:
+        raise RetrievalError("cannot read configuration: %s" % path) from exc
+    except ValueError as exc:
+        raise RetrievalError("invalid configuration: %s" % exc) from None
+    if not isinstance(config, dict):
+        raise RetrievalError("invalid configuration: %s" % path)
+    return config
+
+
+def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
+                  mutations=4, per_category=5, candidates=DEFAULT_CANDIDATES,
+                  depths=DEFAULT_DEPTHS, token_budgets=DEFAULT_TOKEN_BUDGETS,
+                  bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES, base=None):
+    """Run the tournament; returns ``(study_id, report, path, lines)``."""
+    names = parse_candidate_names(candidates)
+    if config is not None:
+        if fresh_worlds is None:
+            raise RetrievalError("--config requires --fresh-worlds")
+        if seeds is not None:
+            raise RetrievalError("seeds are fixed by --config")
+        settings = load_configuration(config)
+        role = "evaluation"
+        if not isinstance(fresh_worlds, int) or not 1 <= fresh_worlds <= 100:
+            raise RetrievalError("--fresh-worlds must be between 1 and 100")
+        size = settings.get("size", size)
+        mutations = settings.get("mutations", mutations)
+        per_category = settings.get("per_category", per_category)
+        candidates = settings.get("candidates", candidates)
+        depths = settings.get("depths", depths)
+        token_budgets = settings.get("token_budgets", token_budgets)
+        bootstrap_replicates = settings.get("bootstrap_replicates",
+                                            bootstrap_replicates)
+        names = parse_candidate_names(candidates)
+        seed_list = []
+        while len(seed_list) < fresh_worlds:
+            value = secrets.randbits(63)
+            if value not in seed_list:
+                seed_list.append(value)
+    else:
+        if fresh_worlds is not None:
+            raise RetrievalError("--fresh-worlds requires --config")
+        if seeds is None:
+            raise RetrievalError("--seeds or --config is required")
+        role = "development"
+        seed_list = parse_seeds(seeds)
+    depth_list = parse_positive_ints(
+        depths, "depths must be positive integers")
+    budget_list = parse_positive_ints(
+        token_budgets, "token budgets must be positive integers")
+    try:
+        repetitions = int(bootstrap_replicates)
+    except (TypeError, ValueError):
+        raise RetrievalError("bootstrap replicates must be an integer") from None
+    if repetitions < 100:
+        raise RetrievalError("at least 100 bootstrap replicates required")
+
+    base = base or registry.home()
+    study_id = next_retrieval_id(base)
+    directory = Path(base) / "retrieval" / study_id
+    directory.mkdir(parents=True)
+
+    worlds = []
+    for seed in seed_list:
+        world = build_world(seed, size, mutations, per_category)
+        corpus_dir = directory / "worlds" / ("seed-%d" % seed) / "corpus"
+        write_corpus(world["documents"], corpus_dir)
+        worlds.append((world, corpus_dir))
+
+    skipped = []
+    blocks_by_candidate = {}
+    question_rows = []
+    for name in names:
+        reason = CANDIDATES[name].unavailable(os.environ)
+        if reason:
+            skipped.append({"name": name, "reason": reason})
+            continue
+        per_candidate = {}
+        for world, corpus_dir in worlds:
+            block, rows = evaluate_candidate(name, world, str(corpus_dir),
+                                             depth_list, budget_list)
+            per_candidate[world["seed"]] = block
+            question_rows.extend(rows)
+        blocks_by_candidate[name] = per_candidate
+
+    candidate_blocks = {}
+    for name in names:
+        if name in blocks_by_candidate:
+            blocks = list(blocks_by_candidate[name].values())
+            candidate_blocks[name] = _summarise(blocks, depth_list, budget_list,
+                                                repetitions)
+        else:
+            reason = next(s["reason"] for s in skipped if s["name"] == name)
+            candidate_blocks[name] = {"status": "skipped", "reason": reason}
+
+    report = {
+        "retrieval_id": study_id,
+        "role": role,
+        "benchmark_version": 3,
+        "size": size,
+        "mutations": mutations,
+        "per_category": per_category,
+        "seeds": list(seed_list),
+        "depths": depth_list,
+        "token_budgets": budget_list,
+        "bootstrap_replicates": repetitions,
+        "candidate_names": list(names),
+        "total_questions": sum(len(world["questions"]) for world, _ in worlds),
+        "worlds": [{
+            "seed": world["seed"],
+            "questions": len(world["questions"]),
+            "world_hash": world["hashes"]["world"],
+            "corpus_hash": world["hashes"]["corpus"],
+            "benchmark_hash": world["hashes"]["benchmark"],
+            "candidates": {name: {
+                "status": "ok",
+                "depths": blocks_by_candidate[name][world["seed"]]["depths"],
+                "budgets": blocks_by_candidate[name][world["seed"]]["budgets"],
+                "per_category": blocks_by_candidate[name][world["seed"]]["per_category"],
+                "cost": {key: value
+                         for key, value in
+                         blocks_by_candidate[name][world["seed"]]["cost"].items()
+                         if key != "warm_latencies_ms"},
+            } for name in names if name in blocks_by_candidate}
+        } for world, _ in worlds],
+        "per_world": None,  # aliased to "worlds" below, like run-multiseed
+        "candidates": candidate_blocks,
+        "per_candidate": None,  # aliased to "candidates", like run-multiseed
+        "skipped": skipped,
+        "questions": question_rows,
+        "paired": paired_comparisons(
+            blocks_by_candidate, [name for name in names
+                                  if name in blocks_by_candidate],
+            depth_list, repetitions),
+    }
+    report["per_world"] = report["worlds"]
+    report["per_candidate"] = report["candidates"]
+    report["paired"]["paired_comparisons"] = report["paired"]["comparisons"]
+    path = directory / "report.json"
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(json.dumps(report, sort_keys=True) + "\n")
+    return study_id, report, str(path), retrieval_lines(report, str(path))
+
+
+def retrieval_lines(report, path):
+    """Stdout of ``run-retrieval``."""
+    lines = ["RETRIEVAL %s role=%s worlds=%d questions=%d"
+             % (report["retrieval_id"], report["role"], len(report["seeds"]),
+                report["total_questions"])]
+    for world in report["worlds"]:
+        lines.append("WORLD seed=%d questions=%d world_hash=%s corpus_hash=%s "
+                     "benchmark_hash=%s"
+                     % (world["seed"], world["questions"], world["world_hash"],
+                        world["corpus_hash"], world["benchmark_hash"]))
+    for name in report["candidate_names"]:
+        block = report["candidates"][name]
+        if block["status"] != "ok":
+            lines.append("SKIPPED %s %s" % (name, block["reason"]))
+            continue
+        for k in report["depths"]:
+            metrics = block["depths"][str(k)]
+            lines.append("DEPTH %s k=%d recall=%s precision=%s path_recall=%s "
+                         "unanswerable_empty=%s"
+                         % (name, k, _fmt(metrics["recall"]),
+                            _fmt(metrics["precision"]),
+                            _fmt(metrics["path_recall"]),
+                            _fmt(metrics["unanswerable_empty"])))
+        for budget in report["token_budgets"]:
+            metrics = block["budgets"][str(budget)]
+            lines.append("BUDGET %s tokens=%d recall=%s precision=%s "
+                         "path_recall=%s mean_lines=%s"
+                         % (name, budget, _fmt(metrics["recall"]),
+                            _fmt(metrics["precision"]),
+                            _fmt(metrics["path_recall"]),
+                            _fmt(metrics["mean_lines"])))
+        cost = block["cost"]
+        lines.append("COST %s ingest_ms=%.3f cold_ms=%.3f warm_p50_ms=%.3f "
+                     "warm_p95_ms=%.3f storage_bytes=%d"
+                     % (name, cost["ingest_ms"], cost["cold_ms"],
+                        cost["warm_p50_ms"], cost["warm_p95_ms"],
+                        cost["storage_bytes"]))
+    lines.append("REPORT %s" % path)
+    return lines

@@ -326,6 +326,30 @@ def _cmd_freeze_frontier(args):
         raise CLIError("cannot write configuration: %s" % exc)
 
 
+def _cmd_run_retrieval(args):
+    from ivik.runner.retrieval import RetrievalError, run_retrieval
+    values = {k: v for k, v in vars(args).items()
+              if k not in ('command', 'func') and v is not _UNSET}
+    given = {name for name, value in vars(args).items()
+             if value is not _UNSET} - {'command', 'func'}
+    if values.get('fresh_worlds') is not None and values.get('config') is None:
+        raise CLIError('--fresh-worlds requires --config')
+    if values.get('config') is not None:
+        if values.get('fresh_worlds') is None:
+            raise CLIError('--config requires --fresh-worlds')
+        if given - {'config', 'fresh_worlds'}:
+            raise CLIError('settings are fixed by --config')
+    elif values.get('seeds') is None:
+        raise CLIError('one of --seeds or --config is required')
+    try:
+        _study_id, _report, _path, lines = run_retrieval(**values)
+    except RetrievalError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write retrieval study: %s" % exc)
+    return lines
+
+
 def _cmd_replay_frontier(args):
     from ivik.runner.frontier import FrontierError, replay_frontier
     try:
@@ -574,6 +598,27 @@ def build_parser():
     p.add_argument("--input-price-per-mtok", type=float)
     p.add_argument("--output-price-per-mtok", type=float)
     p.set_defaults(func=_cmd_freeze_frontier)
+
+    p = sub.add_parser("run-retrieval",
+                       help="retrieval-only tournament over V3 worlds")
+    p.add_argument("--seeds",
+                   help="comma separated distinct development seeds")
+    p.add_argument("--config",
+                   help="a freeze-retrieval file; requires --fresh-worlds")
+    p.add_argument("--fresh-worlds", type=int,
+                   help="with --config: 1..100 evaluation worlds from system entropy")
+    for spec in (("--size", dict(type=int, default=5)),
+                 ("--mutations", dict(type=int, default=4)),
+                 ("--per-category", dict(type=int, default=5)),
+                 ("--candidates", dict(default="sqlite-fts,sqlite-bm25,"
+                                                "dense-hash,hybrid-hash")),
+                 ("--depths", dict(default="1,3,5,8,16")),
+                 ("--token-budgets", dict(default="32,64,128,256")),
+                 ("--bootstrap-replicates", dict(type=int, default=5000))):
+        kwargs = dict(spec[1])
+        kwargs["default"] = _UNSET  # unset-ness is detectable for --config
+        p.add_argument(*spec[:1], **kwargs)
+    p.set_defaults(func=_cmd_run_retrieval)
 
     p = sub.add_parser("replay-frontier",
                        help="offline re-scoring of a recorded frontier run")
