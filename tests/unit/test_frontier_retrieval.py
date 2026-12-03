@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from ivik.llm.parsing import parse_answer, parse_search_request
+from ivik.llm.prompt import retrieved_message, search_offer_message
 from ivik.runner.frontier import PermittedLines, evidence_lines
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -131,6 +132,32 @@ class RetrievalRunTests(unittest.TestCase):
                 self.assertNotIn(text, first)
             self.assertIn(mine[0]['response']['text'], second)
 
+    def test_iterative_prompt_states_configured_search_budget(self):
+        # Regression (Experiment 003): the offer once said "one text search"
+        # while the runner allowed --max-tool-calls searches.
+        script = [{'text': SEARCH % 'Vreilia'}, {'text': SEARCH % 'control'},
+                  {'text': SEARCH % 'leader'}, {'text': ANSWER}]
+        done = self.run_cli('--retrieval-mode', 'iterative', '--candidates', 'llm-sqlite-fts',
+                            '--max-tool-calls', '3', script=script)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        _result, responses, records = self.artifacts()
+        for record in records:
+            self.assertEqual(record['outcome'], 'ok')
+            self.assertEqual(record['tool_calls'], 3)
+            mine = sorted((r for r in responses if r['question_id'] == record['question_id']),
+                          key=lambda r: r['call'])
+            self.assertEqual(len(mine), 4)
+            messages = mine[-1]['request']['messages']
+            offer = messages[0]['content']
+            self.assertIn('up to 3 text searches before answering', offer)
+            self.assertNotIn('one text search', offer)
+            results = [m['content'] for m in messages if m['role'] == 'user'][1:]
+            self.assertEqual(len(results), 3)
+            self.assertTrue(results[0].endswith('Searches remaining: 2.'))
+            self.assertTrue(results[1].endswith('Searches remaining: 1.'))
+            self.assertTrue(results[2].endswith(
+                'No searches remain; reply with the answer object.'))
+
     def test_tool_limit_and_one_shot_malformed(self):
         always = [{'text': SEARCH % 'the'}]
         done = self.run_cli('--retrieval-mode', 'iterative', '--max-tool-calls', '1',
@@ -175,6 +202,17 @@ class RetrievalRunTests(unittest.TestCase):
 class ProtocolTests(unittest.TestCase):
     DOCUMENTS = {'a.md': '# A\nYear: 5\n\nAlpha is led by Antea.\nSecond line.\n',
                  'b.md': '# B\nYear: 9\n\nLater fact.\n'}
+
+    def test_search_offer_matches_budget(self):
+        self.assertIn('up to 1 text search before', search_offer_message('Q?', 3, 1))
+        self.assertIn('up to 3 text searches before', search_offer_message('Q?', 3, 3))
+        self.assertTrue(search_offer_message('Q?', 3, 3).endswith(
+            'As of year: 3\nQuestion: Q?'))
+        self.assertEqual(retrieved_message([], 1),
+                         'The search matched no lines.\n\nSearches remaining: 1.')
+        self.assertEqual(retrieved_message([('a.md', 4, 'Alpha.')], 0),
+                         'Lines:\na.md:4 Alpha.\n\n'
+                         'No searches remain; reply with the answer object.')
 
     def test_search_request_parsing(self):
         self.assertEqual(parse_search_request(' {"tool":"search","query":"x y"} \n'),

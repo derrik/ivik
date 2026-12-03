@@ -471,7 +471,8 @@ def _record_iterative(broker, config, worker, permitted, question, budget=None):
     """The model asks for searches; each executed search is one tool call."""
     as_of = question['as_of']
     messages = [{'role': 'user',
-                 'content': search_offer_message(question['question'], as_of)}]
+                 'content': search_offer_message(question['question'], as_of,
+                                                 config['max_tool_calls'])}]
     calls, shown, seen = [], [], set()
     tool_calls, retrieval_ms = 0, 0.0
     while True:
@@ -505,7 +506,8 @@ def _record_iterative(broker, config, worker, permitted, question, budget=None):
         if len(_evidence_text(shown)) > config['max_context_chars']:
             return _result('context_exceeded', calls=calls, evidence=_citations(shown),
                            retrieval_ms=retrieval_ms, tool_calls=tool_calls)
-        messages.append({'role': 'user', 'content': retrieved_message(fresh)})
+        messages.append({'role': 'user', 'content': retrieved_message(
+            fresh, config['max_tool_calls'] - tool_calls)})
 
 
 def _ms(started):

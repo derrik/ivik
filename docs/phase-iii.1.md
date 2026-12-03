@@ -129,7 +129,13 @@ measurement pipeline is deterministic.
   used exactly once by that run; the seeds are not re-publishable.
 * The iterative protocol is one free-text `search` request per reply with at
   most `--max-tool-calls` executed searches per record; there is no provider
-  tool API, no streaming, no retries and no parallel calls.
+  tool API, no streaming, no retries and no parallel calls. The offer states
+  that budget ("up to N text searches") and each result message states how
+  many searches remain. Runs recorded before Experiment 003 told the model it
+  could request *one* search whatever the budget. A `sqlite-fts` search is an
+  exact-phrase FTS5 match on the query text, and lines already shown in the
+  same record are not re-sent (a repeat search reports no matched lines);
+  the model is told neither.
 * Evidence shown to the model is restricted to corpus lines with
   `Year <= as_of`; undated documents are excluded from full-corpus prompts.
 * The broker requires Linux Landlock; if isolation cannot be established the

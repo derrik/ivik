@@ -25,24 +25,37 @@ def user_message(question, as_of, documents=None):
     return '\n\n'.join(parts)
 
 
-# Iterative retrieval offers the model one text search before it may answer.
+# Iterative retrieval offers the model a budget of text searches before it
+# answers. The offer states the configured budget (``--max-tool-calls``) and
+# every result message states how many searches remain, so the model is told
+# exactly what the runner permits. (Before Experiment 003 the offer said "one
+# text search" whatever the budget; see samples/experiment-003.)
 # The offer carries no corpus text: nothing is sent before the first search.
 SEARCH_OFFER = (
-    'You may request one text search before answering. To request it, reply '
-    'with exactly one JSON object and nothing else: '
+    'You may request up to %s before answering, one search per reply. To '
+    'request a search, reply with exactly one JSON object and nothing else: '
     '{"tool":"search","query":"<text>"}. The matching lines are sent to you '
     'in the next message. Otherwise reply with the answer object.'
 )
 
 
-def search_offer_message(question, as_of):
+def _searches(count):
+    return '1 text search' if count == 1 else '%d text searches' % count
+
+
+def search_offer_message(question, as_of, max_searches):
     """First message of an iterative record: the question plus the offer."""
-    return '%s\n\n%s' % (SEARCH_OFFER, user_message(question, as_of))
+    return '%s\n\n%s' % (SEARCH_OFFER % _searches(max_searches),
+                         user_message(question, as_of))
 
 
-def retrieved_message(lines):
-    """Message handing the model the corpus lines its search returned."""
+def retrieved_message(lines, remaining):
+    """Corpus lines a search returned, and how many searches remain."""
     if not lines:
-        return 'The search matched no lines.'
-    return 'Lines:\n%s' % '\n'.join('%s:%d %s' % (name, number, text)
-                                    for name, number, text in lines)
+        text = 'The search matched no lines.'
+    else:
+        text = 'Lines:\n%s' % '\n'.join('%s:%d %s' % (name, number, line)
+                                         for name, number, line in lines)
+    if remaining > 0:
+        return '%s\n\nSearches remaining: %d.' % (text, remaining)
+    return '%s\n\nNo searches remain; reply with the answer object.' % text
