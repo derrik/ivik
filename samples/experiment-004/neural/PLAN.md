@@ -31,9 +31,9 @@ the only source files that differ are `retrieval/models.py` and
 - **Grid:** identical to `../config-004a.json` — size 5, mutations 4,
   per-category 5, depths 1/3/5/8/16, token budgets 32/64/128/256, 5,000
   bootstrap replicates. `config-004a-neural.json` differs from it only in the
-  candidate list (frozen hash
-  `4ea82712d46ed743043479c4d62dd25666f95e48188986f51ffaefc2058f728a`; it also
-  locks every model file's sha256).
+  candidate list (it also locks every model file's sha256). Current frozen
+  hash: `0669d9b8157e3521675dbcdfa05be89fcaa29c7f3a65b1977d975886f9fb2888`
+  (see the deviation below).
 - **Selection rule (fixed in advance):** as in the original 004A, the frozen
   evaluation keeps the full tournament. Nothing is selected or tuned from
   development data, so the freeze precedes every run.
@@ -57,3 +57,15 @@ Does semantic retrieval rescue paraphrased questions? Is lexical retrieval
 better at exact fictional names? Does hybrid fusion combine their strengths?
 Do neural embeddings beat the hashing embedding (`dense-hash`) that led the
 original 004A? What do they cost in ingestion, query latency and memory?
+
+## Deviation: attempt 1 aborted, configuration refrozen
+
+The first execution (frozen hash `4ea82712…`) aborted during its first
+ingest, before any result was written: `dense-qwen3-0.6b`'s worker exceeded
+the sandbox's 120 s CPU-time cap, which counts every inference thread
+(about 150 CPU-seconds per world). The log is kept as
+`attempt-1-aborted.log`. Commit `e81d161` gives model-backed workers an
+1800 s CPU-time cap (ordinary workers keep 120 s), with a regression test.
+Because the worker source changed, the configuration was refrozen with
+identical settings and candidates (hash `0669d9b8…`). No result from
+attempt 1 exists, so nothing was seen before refreezing.

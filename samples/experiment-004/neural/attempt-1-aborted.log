@@ -1,0 +1,28 @@
+# Attempt 1 (aborted before producing any result): dense-qwen3-0.6b's worker exceeded
+# the 120 s CPU-time cap during its first ingest (seed 1); fixed in the next commit.
+2026-12-03T21:24:47Z == environment
+ENVIRONMENT torch=2.15.0+cpu transformers=5.25.1 device=cpu cpu=AMD Ryzen 7 9800X3D 8-Core Processor
+2026-12-03T21:24:49Z == development sweep (seeds 1-5, role=development, all ten retrievers)
+Traceback (most recent call last):
+  File "/home/derrik/Code/ivik/ivik.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/derrik/Code/ivik/ivik/cli.py", line 674, in main
+    result = args.func(args)
+             ^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/cli.py", line 345, in _cmd_run_retrieval
+    _study_id, _report, _path, lines = run_retrieval(**values)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/retrieval.py", line 546, in run_retrieval
+    block, rows = evaluate_candidate(name, world, str(corpus_dir),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/retrieval.py", line 182, in evaluate_candidate
+    worker.ingest(corpus_dir, {})
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 178, in ingest
+    self.call('ingest', corpus=str(self.corpus), work=str(self.work),
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 158, in call
+    reply = self._receive()
+            ^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 142, in _receive
+    raise WorkerError('candidate worker exited (OS isolation unavailable or worker failed)')
+ivik.runner.process.WorkerError: candidate worker exited (OS isolation unavailable or worker failed)
