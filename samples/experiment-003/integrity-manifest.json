@@ -1,0 +1,2409 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "PREREGISTRATION.md": {
+      "bytes": 6424,
+      "sha256": "9e12d9232fb7d9b390da243922abc3fd51be0c4d78976c6d70fcc2ea0b9a3174"
+    },
+    "REPORT.md": {
+      "bytes": 18682,
+      "sha256": "851586e59a29c1fcbbeb39cc077bee3da4dc076da54eec6ca9e278e6921caaa2"
+    },
+    "SUMMARY.md": {
+      "bytes": 3368,
+      "sha256": "6a50e0d346c7726b5f115575570ba4f4929f245abb1575a002dcafb84578561d"
+    },
+    "config-arm-a-passive.json": {
+      "bytes": 5611,
+      "sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db"
+    },
+    "config-arm-b-active.json": {
+      "bytes": 5612,
+      "sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b"
+    },
+    "dataset-manifest.json": {
+      "bytes": 57925,
+      "sha256": "818580cb1cf16a10922e8b9b4dfd05044f0f85c1297fc1078d750702fdafde32"
+    },
+    "execution.jsonl": {
+      "bytes": 2299,
+      "sha256": "bffe9c1446450e2355c8a73e30d36eab29d98c5c9b0c2467d5edfd85b6e18649"
+    },
+    "execution.log": {
+      "bytes": 9988,
+      "sha256": "073190b5ff13953902b5134e837deb97734a8c102b22452fea869d8d32d49bc3"
+    },
+    "exp002-investigation.json": {
+      "bytes": 8246,
+      "sha256": "88efeabdb177fc9baec509603a0abbc927ac32632a148c95a9e1efaf97e26c55"
+    },
+    "paired-comparison.json": {
+      "bytes": 82249,
+      "sha256": "7849cfa428ee3c921d021fb7b92ac3e8aa4f6d9529729f22065d0bf8b6ad6645"
+    },
+    "preflight.json": {
+      "bytes": 825,
+      "sha256": "24169b5adae86dbe08cd73c704556403e6b91572916bbaaf691eacbae7e8068f"
+    },
+    "replay-archived.txt": {
+      "bytes": 4819,
+      "sha256": "a0347e761ce07544aceec50ca76f3066159cbc9df0b47667cd69b010ba57aa8a"
+    },
+    "runs/fr-0001/records.jsonl": {
+      "bytes": 24716,
+      "sha256": "707ac96b47e8207b195ba4c480fa29e9eb2edd3428c0edb90cfb0a8c4f362acd"
+    },
+    "runs/fr-0001/responses.jsonl": {
+      "bytes": 62774,
+      "sha256": "4201bcebf316d848d3f986e98cfc41c32ae89ffdbd8ce09d95ae03c24d07c9c8"
+    },
+    "runs/fr-0001/result.json": {
+      "bytes": 7107,
+      "sha256": "5ce060180ad515ad03c4d8cf6bb4eb719895d77b7934fa29cb39fd22cfb8ca13"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-001.md": {
+      "bytes": 164,
+      "sha256": "1e850fabe72afe0ea51d27c99f71c89a3e5909e150490b64fcf9719c1c68ef83"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-002.md": {
+      "bytes": 157,
+      "sha256": "a16e281d49c019f645934bb50fb0ee51302b3ce6592048c911dba5920bfa0c7b"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-003.md": {
+      "bytes": 170,
+      "sha256": "33ce71bce6dd0e09cc015c2a0f556f67d573f450fc1f6f805f5dfbc803607f99"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-004.md": {
+      "bytes": 173,
+      "sha256": "965c0b7900afee476f8833b2ffde62727190be66cfccec5ec33e4b0ab6373ec2"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-005.md": {
+      "bytes": 176,
+      "sha256": "120dd513c568aa7a0b40676aeb1f5ab3747cfe9f47b01a43bf26539ffde89b29"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-006.md": {
+      "bytes": 190,
+      "sha256": "c003f2765df87beed11b3ca8f16b81be399d4ae021c5e1d326465f439d864d90"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-007.md": {
+      "bytes": 204,
+      "sha256": "75f393ba36cb7f7728e24064e54f8cad59dc32c4aec51d15e3849d64624da54e"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-008.md": {
+      "bytes": 171,
+      "sha256": "71f6ed2b714261ad455275eb425fe9a7ef6e94221d8c2d97d0fcaa21c9bd98e1"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-009.md": {
+      "bytes": 189,
+      "sha256": "7eacb99f0bf1dd01fa5836d3941d167d8b3b9d4650a99ffe2c2d8e695a8fc27e"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-010.md": {
+      "bytes": 181,
+      "sha256": "5fba24959118547d2b8670de72ed09058551cc2fde83937a142bee10b93097f8"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-011.md": {
+      "bytes": 168,
+      "sha256": "81d4128e3a21d589f7cda91a0a525efaff06353831ca3bfb91ae5c421fba5d31"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-012.md": {
+      "bytes": 158,
+      "sha256": "e7c581a7e2ab66cbdee93c184e4fcb7a8dcdf857efa394b24fed6f216779746d"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-013.md": {
+      "bytes": 196,
+      "sha256": "7ec4acb810bb84f43366e91fd2f265c975e4f66bbfa9ce0ebd2df056d3047a42"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-014.md": {
+      "bytes": 196,
+      "sha256": "8c6254f1a6576197d58ba3e82051ba51c5de8875fda25d0999f9997a0bb7a5a6"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-015.md": {
+      "bytes": 247,
+      "sha256": "4384f15f09a97b6b91c8599fb885702358d38b2dad89b959dd497ec602e58002"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-016.md": {
+      "bytes": 225,
+      "sha256": "7691edce4b7e55df57f42f78f840aa566ab4d780c1f7a5578ca9d5a0950bb1f3"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-017.md": {
+      "bytes": 165,
+      "sha256": "32414d4a300415bca1d3205bddf8374f944bfd7b6c6ccd487595c8f0b47f571a"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-018.md": {
+      "bytes": 164,
+      "sha256": "2b5d22927c7a80c10d3def84d420df287094c19fa27afa8d7e9e43f698a09e9f"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-019.md": {
+      "bytes": 178,
+      "sha256": "0f1caea0195771e22e8a7e4d2b7c7f062f641051c08d5e3b8a7b18426bf920b0"
+    },
+    "runs/fr-0001/worlds/1/corpus/chr-020.md": {
+      "bytes": 182,
+      "sha256": "f094dc98981759be59699a6ca2ceffa8d8d74c6508ab54e30406e0a9b0bc9043"
+    },
+    "runs/fr-0001/worlds/1/corpus/evt-001.md": {
+      "bytes": 203,
+      "sha256": "64d0b1c8d3b7b8c965af30b16916db222edd612de4c9bd72a3b785fadfb1b793"
+    },
+    "runs/fr-0001/worlds/1/corpus/evt-002.md": {
+      "bytes": 201,
+      "sha256": "6c2bc04199a56a01e025e27ec193e32b3d8a75f93c384a76f531bdf1f7ec5f3c"
+    },
+    "runs/fr-0001/worlds/1/corpus/evt-003.md": {
+      "bytes": 210,
+      "sha256": "87deabb70e8f55e27a9661c3d610dec5bd106d909427cc123b4f7bd57342498f"
+    },
+    "runs/fr-0001/worlds/1/corpus/evt-004.md": {
+      "bytes": 256,
+      "sha256": "6435fa001e6ca5e91d7281c02f959ae60130e23ef08dc3b420fbed084b9033d5"
+    },
+    "runs/fr-0001/worlds/1/corpus/fac-001.md": {
+      "bytes": 531,
+      "sha256": "6426a4c05aecdfb43782fd93a5ca1b2c9d6297eeabdb8f3a1ba035becd2f7885"
+    },
+    "runs/fr-0001/worlds/1/corpus/fac-002.md": {
+      "bytes": 489,
+      "sha256": "d00f25f36d2c84446e21d36e42bdcc5393ffc29f630123e8d291b5c42deaf9cf"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-001.md": {
+      "bytes": 235,
+      "sha256": "7e8b64ee14e6f5fbd1a236955d00e4a9474eefc39f25726f24f72592af0d8639"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-002.md": {
+      "bytes": 255,
+      "sha256": "2040a66aee8f85435e9e39ebc18b0d14ffef99d58462ca10c8f7fc586b282b27"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-003.md": {
+      "bytes": 250,
+      "sha256": "18eb4b515438d35fabdfd95f8fd94d18d9118d8cfd6ff9e43d0f83d9b577d8a1"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-004.md": {
+      "bytes": 255,
+      "sha256": "53999598b25e9abfa530cc6aa14c8187ee62f92f49f16481d7295b21b41e42e3"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-005.md": {
+      "bytes": 243,
+      "sha256": "a2234141bb1f0a79dc0e6929edf064bf87ca900689da7013dda848f052318738"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-006.md": {
+      "bytes": 249,
+      "sha256": "1bfd4c4dfa5c6d4b195411eeed1427c32de7425ee8d1ae4c4f48873504c7fe09"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-007.md": {
+      "bytes": 262,
+      "sha256": "3cf517462ed8db1bb24b7e72189472654371490c362c61af4299b0bcfb8bf579"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-008.md": {
+      "bytes": 225,
+      "sha256": "e73016711f7dcca1ed5fe532075ca4c3dbd5e77958a174ea4413951722070384"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-009.md": {
+      "bytes": 243,
+      "sha256": "0f57a96b7e7b87795d67b0b05e15c3c2f114c831158d0aeac64ae789f5d3d02f"
+    },
+    "runs/fr-0001/worlds/1/corpus/pla-010.md": {
+      "bytes": 227,
+      "sha256": "7d22ed0bfef63909940a75553c9c3cc89b39114d7521bf1b6fc5021d4311a45b"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-001.md": {
+      "bytes": 306,
+      "sha256": "6aaf3a0d4387be52b368a9f78062cd3f19cf4246bbaec2869cff5167a24d9569"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-002.md": {
+      "bytes": 215,
+      "sha256": "97975cbb56c54685badd38d25e09a0d8c6f4fef216aa5d39425c4fa38e1b30bf"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-003.md": {
+      "bytes": 236,
+      "sha256": "c1b3ff482c1554a5a06d6cb7b70bd5ec7a851b24adf1ef962b138ef308430262"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-004.md": {
+      "bytes": 200,
+      "sha256": "53dcf9cd1fe7c9b4fe7bae1fa7b4582f31c9e6d97b8e5e9545a881b337cb3455"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-005.md": {
+      "bytes": 241,
+      "sha256": "98c368e1fe309ae6d3133a56ca928dcf00d9294d828eec390b170b2dd39b6e04"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-006.md": {
+      "bytes": 260,
+      "sha256": "80c0a56a8a7615331d0829e402f3dc8dbaa8542b26e78e913f7ea974edcdfeb6"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-007.md": {
+      "bytes": 206,
+      "sha256": "ff4f17aadde336971f69d82683fd7ff38a4f5e4895b9e3a6764311240c3455b1"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-008.md": {
+      "bytes": 177,
+      "sha256": "25ddd9ba8e491c6037dda706caa70786d8cc31184932086c90c5e3fee610b851"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-009.md": {
+      "bytes": 233,
+      "sha256": "1f1f1ce4afd1b9b6cd4ca3e67688b4054f0ea33f37562b5b89620932112d108b"
+    },
+    "runs/fr-0001/worlds/1/corpus/set-010.md": {
+      "bytes": 262,
+      "sha256": "24892b5d146caaa05b55a5f4eedf056a69cf19c0a63bb767a0306afb4e8edba2"
+    },
+    "runs/fr-0001/worlds/1/corpus/sys-001.md": {
+      "bytes": 180,
+      "sha256": "b0af6f2b9e0e1b6c142796181f7f8f5e3ac12f725cd6e92f95024a196ea5816a"
+    },
+    "runs/fr-0001/worlds/1/corpus/sys-002.md": {
+      "bytes": 185,
+      "sha256": "bbea12f37751f605499289ba89fac594c36db95c15d09a9cbe8a16c9af42382f"
+    },
+    "runs/fr-0001/worlds/1/corpus/sys-003.md": {
+      "bytes": 183,
+      "sha256": "0a661b06d1f7a64d445e593560dd84049dc33274d7b7fc0833a2acd5ad28e0f6"
+    },
+    "runs/fr-0001/worlds/1/corpus/sys-004.md": {
+      "bytes": 177,
+      "sha256": "d2f819f16a093b94dff0989265a3948e8d82ba24594148a1cbae056b3d260fae"
+    },
+    "runs/fr-0001/worlds/1/corpus/sys-005.md": {
+      "bytes": 182,
+      "sha256": "dd1add472d4730e8112980008ccf168c6b2763cd3e96c180c538ba7f6a6d5bd8"
+    },
+    "runs/fr-0001/worlds/1/private/answers.json": {
+      "bytes": 4199,
+      "sha256": "15545a896220b1b5368c4348f98d905bfe33632aaed917fc7577b397b1c22e65"
+    },
+    "runs/fr-0001/worlds/1/private/supporting-facts.json": {
+      "bytes": 27224,
+      "sha256": "cac1da59873890332bdec7cdf23e64e3b982dccb2c84dbe0caabef7df37faba9"
+    },
+    "runs/fr-0001/worlds/1/private/world.json": {
+      "bytes": 8228,
+      "sha256": "46aef8052e1849ce499f3d7ba9f984148dfffba72f4e12d0198483b037e45f74"
+    },
+    "runs/fr-0001/worlds/1/public/questions.json": {
+      "bytes": 4398,
+      "sha256": "e7d53ba573c08df503c590e5a453b32c6ac31d9f0fa4691b4c14db47b272375b"
+    },
+    "runs/fr-0002/records.jsonl": {
+      "bytes": 27284,
+      "sha256": "0e0cf14aad5ac7b9170216e552a3e425621fb9b7e1d55ec55b7c2796d26c70ba"
+    },
+    "runs/fr-0002/responses.jsonl": {
+      "bytes": 214016,
+      "sha256": "bffde25ea0fdc76817f0ce287bf6430db6108b840ca9c6c42f0192684c87ea75"
+    },
+    "runs/fr-0002/result.json": {
+      "bytes": 7116,
+      "sha256": "f816ca8c51677fa7a2b0430565d898eeb38363ccd4ecdacdf2396cd23ff24249"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-001.md": {
+      "bytes": 164,
+      "sha256": "1e850fabe72afe0ea51d27c99f71c89a3e5909e150490b64fcf9719c1c68ef83"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-002.md": {
+      "bytes": 157,
+      "sha256": "a16e281d49c019f645934bb50fb0ee51302b3ce6592048c911dba5920bfa0c7b"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-003.md": {
+      "bytes": 170,
+      "sha256": "33ce71bce6dd0e09cc015c2a0f556f67d573f450fc1f6f805f5dfbc803607f99"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-004.md": {
+      "bytes": 173,
+      "sha256": "965c0b7900afee476f8833b2ffde62727190be66cfccec5ec33e4b0ab6373ec2"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-005.md": {
+      "bytes": 176,
+      "sha256": "120dd513c568aa7a0b40676aeb1f5ab3747cfe9f47b01a43bf26539ffde89b29"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-006.md": {
+      "bytes": 190,
+      "sha256": "c003f2765df87beed11b3ca8f16b81be399d4ae021c5e1d326465f439d864d90"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-007.md": {
+      "bytes": 204,
+      "sha256": "75f393ba36cb7f7728e24064e54f8cad59dc32c4aec51d15e3849d64624da54e"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-008.md": {
+      "bytes": 171,
+      "sha256": "71f6ed2b714261ad455275eb425fe9a7ef6e94221d8c2d97d0fcaa21c9bd98e1"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-009.md": {
+      "bytes": 189,
+      "sha256": "7eacb99f0bf1dd01fa5836d3941d167d8b3b9d4650a99ffe2c2d8e695a8fc27e"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-010.md": {
+      "bytes": 181,
+      "sha256": "5fba24959118547d2b8670de72ed09058551cc2fde83937a142bee10b93097f8"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-011.md": {
+      "bytes": 168,
+      "sha256": "81d4128e3a21d589f7cda91a0a525efaff06353831ca3bfb91ae5c421fba5d31"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-012.md": {
+      "bytes": 158,
+      "sha256": "e7c581a7e2ab66cbdee93c184e4fcb7a8dcdf857efa394b24fed6f216779746d"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-013.md": {
+      "bytes": 196,
+      "sha256": "7ec4acb810bb84f43366e91fd2f265c975e4f66bbfa9ce0ebd2df056d3047a42"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-014.md": {
+      "bytes": 196,
+      "sha256": "8c6254f1a6576197d58ba3e82051ba51c5de8875fda25d0999f9997a0bb7a5a6"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-015.md": {
+      "bytes": 247,
+      "sha256": "4384f15f09a97b6b91c8599fb885702358d38b2dad89b959dd497ec602e58002"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-016.md": {
+      "bytes": 225,
+      "sha256": "7691edce4b7e55df57f42f78f840aa566ab4d780c1f7a5578ca9d5a0950bb1f3"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-017.md": {
+      "bytes": 165,
+      "sha256": "32414d4a300415bca1d3205bddf8374f944bfd7b6c6ccd487595c8f0b47f571a"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-018.md": {
+      "bytes": 164,
+      "sha256": "2b5d22927c7a80c10d3def84d420df287094c19fa27afa8d7e9e43f698a09e9f"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-019.md": {
+      "bytes": 178,
+      "sha256": "0f1caea0195771e22e8a7e4d2b7c7f062f641051c08d5e3b8a7b18426bf920b0"
+    },
+    "runs/fr-0002/worlds/1/corpus/chr-020.md": {
+      "bytes": 182,
+      "sha256": "f094dc98981759be59699a6ca2ceffa8d8d74c6508ab54e30406e0a9b0bc9043"
+    },
+    "runs/fr-0002/worlds/1/corpus/evt-001.md": {
+      "bytes": 203,
+      "sha256": "64d0b1c8d3b7b8c965af30b16916db222edd612de4c9bd72a3b785fadfb1b793"
+    },
+    "runs/fr-0002/worlds/1/corpus/evt-002.md": {
+      "bytes": 201,
+      "sha256": "6c2bc04199a56a01e025e27ec193e32b3d8a75f93c384a76f531bdf1f7ec5f3c"
+    },
+    "runs/fr-0002/worlds/1/corpus/evt-003.md": {
+      "bytes": 210,
+      "sha256": "87deabb70e8f55e27a9661c3d610dec5bd106d909427cc123b4f7bd57342498f"
+    },
+    "runs/fr-0002/worlds/1/corpus/evt-004.md": {
+      "bytes": 256,
+      "sha256": "6435fa001e6ca5e91d7281c02f959ae60130e23ef08dc3b420fbed084b9033d5"
+    },
+    "runs/fr-0002/worlds/1/corpus/fac-001.md": {
+      "bytes": 531,
+      "sha256": "6426a4c05aecdfb43782fd93a5ca1b2c9d6297eeabdb8f3a1ba035becd2f7885"
+    },
+    "runs/fr-0002/worlds/1/corpus/fac-002.md": {
+      "bytes": 489,
+      "sha256": "d00f25f36d2c84446e21d36e42bdcc5393ffc29f630123e8d291b5c42deaf9cf"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-001.md": {
+      "bytes": 235,
+      "sha256": "7e8b64ee14e6f5fbd1a236955d00e4a9474eefc39f25726f24f72592af0d8639"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-002.md": {
+      "bytes": 255,
+      "sha256": "2040a66aee8f85435e9e39ebc18b0d14ffef99d58462ca10c8f7fc586b282b27"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-003.md": {
+      "bytes": 250,
+      "sha256": "18eb4b515438d35fabdfd95f8fd94d18d9118d8cfd6ff9e43d0f83d9b577d8a1"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-004.md": {
+      "bytes": 255,
+      "sha256": "53999598b25e9abfa530cc6aa14c8187ee62f92f49f16481d7295b21b41e42e3"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-005.md": {
+      "bytes": 243,
+      "sha256": "a2234141bb1f0a79dc0e6929edf064bf87ca900689da7013dda848f052318738"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-006.md": {
+      "bytes": 249,
+      "sha256": "1bfd4c4dfa5c6d4b195411eeed1427c32de7425ee8d1ae4c4f48873504c7fe09"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-007.md": {
+      "bytes": 262,
+      "sha256": "3cf517462ed8db1bb24b7e72189472654371490c362c61af4299b0bcfb8bf579"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-008.md": {
+      "bytes": 225,
+      "sha256": "e73016711f7dcca1ed5fe532075ca4c3dbd5e77958a174ea4413951722070384"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-009.md": {
+      "bytes": 243,
+      "sha256": "0f57a96b7e7b87795d67b0b05e15c3c2f114c831158d0aeac64ae789f5d3d02f"
+    },
+    "runs/fr-0002/worlds/1/corpus/pla-010.md": {
+      "bytes": 227,
+      "sha256": "7d22ed0bfef63909940a75553c9c3cc89b39114d7521bf1b6fc5021d4311a45b"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-001.md": {
+      "bytes": 306,
+      "sha256": "6aaf3a0d4387be52b368a9f78062cd3f19cf4246bbaec2869cff5167a24d9569"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-002.md": {
+      "bytes": 215,
+      "sha256": "97975cbb56c54685badd38d25e09a0d8c6f4fef216aa5d39425c4fa38e1b30bf"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-003.md": {
+      "bytes": 236,
+      "sha256": "c1b3ff482c1554a5a06d6cb7b70bd5ec7a851b24adf1ef962b138ef308430262"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-004.md": {
+      "bytes": 200,
+      "sha256": "53dcf9cd1fe7c9b4fe7bae1fa7b4582f31c9e6d97b8e5e9545a881b337cb3455"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-005.md": {
+      "bytes": 241,
+      "sha256": "98c368e1fe309ae6d3133a56ca928dcf00d9294d828eec390b170b2dd39b6e04"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-006.md": {
+      "bytes": 260,
+      "sha256": "80c0a56a8a7615331d0829e402f3dc8dbaa8542b26e78e913f7ea974edcdfeb6"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-007.md": {
+      "bytes": 206,
+      "sha256": "ff4f17aadde336971f69d82683fd7ff38a4f5e4895b9e3a6764311240c3455b1"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-008.md": {
+      "bytes": 177,
+      "sha256": "25ddd9ba8e491c6037dda706caa70786d8cc31184932086c90c5e3fee610b851"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-009.md": {
+      "bytes": 233,
+      "sha256": "1f1f1ce4afd1b9b6cd4ca3e67688b4054f0ea33f37562b5b89620932112d108b"
+    },
+    "runs/fr-0002/worlds/1/corpus/set-010.md": {
+      "bytes": 262,
+      "sha256": "24892b5d146caaa05b55a5f4eedf056a69cf19c0a63bb767a0306afb4e8edba2"
+    },
+    "runs/fr-0002/worlds/1/corpus/sys-001.md": {
+      "bytes": 180,
+      "sha256": "b0af6f2b9e0e1b6c142796181f7f8f5e3ac12f725cd6e92f95024a196ea5816a"
+    },
+    "runs/fr-0002/worlds/1/corpus/sys-002.md": {
+      "bytes": 185,
+      "sha256": "bbea12f37751f605499289ba89fac594c36db95c15d09a9cbe8a16c9af42382f"
+    },
+    "runs/fr-0002/worlds/1/corpus/sys-003.md": {
+      "bytes": 183,
+      "sha256": "0a661b06d1f7a64d445e593560dd84049dc33274d7b7fc0833a2acd5ad28e0f6"
+    },
+    "runs/fr-0002/worlds/1/corpus/sys-004.md": {
+      "bytes": 177,
+      "sha256": "d2f819f16a093b94dff0989265a3948e8d82ba24594148a1cbae056b3d260fae"
+    },
+    "runs/fr-0002/worlds/1/corpus/sys-005.md": {
+      "bytes": 182,
+      "sha256": "dd1add472d4730e8112980008ccf168c6b2763cd3e96c180c538ba7f6a6d5bd8"
+    },
+    "runs/fr-0002/worlds/1/private/answers.json": {
+      "bytes": 4199,
+      "sha256": "15545a896220b1b5368c4348f98d905bfe33632aaed917fc7577b397b1c22e65"
+    },
+    "runs/fr-0002/worlds/1/private/supporting-facts.json": {
+      "bytes": 27224,
+      "sha256": "cac1da59873890332bdec7cdf23e64e3b982dccb2c84dbe0caabef7df37faba9"
+    },
+    "runs/fr-0002/worlds/1/private/world.json": {
+      "bytes": 8228,
+      "sha256": "46aef8052e1849ce499f3d7ba9f984148dfffba72f4e12d0198483b037e45f74"
+    },
+    "runs/fr-0002/worlds/1/public/questions.json": {
+      "bytes": 4398,
+      "sha256": "e7d53ba573c08df503c590e5a453b32c6ac31d9f0fa4691b4c14db47b272375b"
+    },
+    "runs/fr-0003/records.jsonl": {
+      "bytes": 25936,
+      "sha256": "a805a936193168ba730db3e80c5bbd214b64b06b8c7cc9af45e3ef39bfcbb6a6"
+    },
+    "runs/fr-0003/responses.jsonl": {
+      "bytes": 211711,
+      "sha256": "512117791aba42ece222f849f7253dec2fb051456879c9440b274d7e54d3c036"
+    },
+    "runs/fr-0003/result.json": {
+      "bytes": 7115,
+      "sha256": "a47ce9e5b768d0175d12bbe1e1133506803d4d993ba23beebd9dee7882affcab"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-001.md": {
+      "bytes": 177,
+      "sha256": "dc2b078b77756c44a8280ffc6f530f67375b0641d1459ffce566caeeae314783"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-002.md": {
+      "bytes": 174,
+      "sha256": "f7b8f21d61e4a05c9d17a5e02d68fc36a241b16514748fc94a232df29a267385"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-003.md": {
+      "bytes": 160,
+      "sha256": "2892a6231b63f360ee8228747eb4f674769a2ae1b7e5d8479bdc15163ff00abf"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-004.md": {
+      "bytes": 157,
+      "sha256": "f69b8ad66a783b8de7534c7e2752571553e1c36f89e37e8fe881ba1b7a206423"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-005.md": {
+      "bytes": 170,
+      "sha256": "6bc8af5fd3d4a09a2974ed749e7254270910c92b0708971ae97450b57fe38212"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-006.md": {
+      "bytes": 185,
+      "sha256": "f7dea980dac02a3424e3997b4094ff277914b271e8270d243cc37c9e8214aa2b"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-007.md": {
+      "bytes": 165,
+      "sha256": "34ea98f09b803a1e151f4930f8794691d84752bf4b9d89117753ae8b85773e87"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-008.md": {
+      "bytes": 174,
+      "sha256": "241f4404e568e4f92fdba5528f555492b3bf0df93a584201b9731dca3e95ff7b"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-009.md": {
+      "bytes": 170,
+      "sha256": "5fb6d0d022fa3d12fb0369e611f71a5092bda2a16acdb6d835d15cef12b77b88"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-010.md": {
+      "bytes": 161,
+      "sha256": "c5b2b576e443f1b566e22242e3d9a03cd1213218ff9c8b487d6fe1bf9de36c28"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-011.md": {
+      "bytes": 181,
+      "sha256": "0f668f9030ce46c1e635090504204feefb8ef62d5e538ce6e33927763a8313e9"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-012.md": {
+      "bytes": 159,
+      "sha256": "f82a2fad7d1d307cca5e3aa2dcb0dbef71768dfaf57cafcbc978ae851b7ba9d7"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-013.md": {
+      "bytes": 168,
+      "sha256": "e3aa02e638cb66aa3adb35d60862772f7961ecd1e05ed02afb3000913a000fd0"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-014.md": {
+      "bytes": 235,
+      "sha256": "f7243687fe9104989087fa88863517d85cdbc5388fdc6a4bab6315a7f5f96fd8"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-015.md": {
+      "bytes": 167,
+      "sha256": "ce13ce0ba4eeb3bc79778c4344938f041ea877dfeb8aa5e69d95098cc854d360"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-016.md": {
+      "bytes": 189,
+      "sha256": "7faf15b8bb4d449ed1610bdf2c5ad1b06c0a655a4d1d2736978caddf106370e8"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-017.md": {
+      "bytes": 204,
+      "sha256": "a719b2bac252204fb9dc9a5fe994359f5611d7f790eef2971fc27126c523cce2"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-018.md": {
+      "bytes": 168,
+      "sha256": "abe45d40aaf9a0bf7ec5b97059167de6418a2051f5c52dfe7a955216193cf0f6"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-019.md": {
+      "bytes": 162,
+      "sha256": "5f9196620009decd903de6f2d831d43a0564ca7204c4f0ff845069225b250327"
+    },
+    "runs/fr-0003/worlds/1/corpus/chr-020.md": {
+      "bytes": 179,
+      "sha256": "3dde6b16e1b5dc3be11f572b2590d7caf549423aa6ec14cb1f8fd0d65850654e"
+    },
+    "runs/fr-0003/worlds/1/corpus/evt-001.md": {
+      "bytes": 237,
+      "sha256": "b26a86a1a569d4738f69197a868248d3b8cfc903f4907d96affe66a804b06fa3"
+    },
+    "runs/fr-0003/worlds/1/corpus/evt-002.md": {
+      "bytes": 221,
+      "sha256": "6e442de0f18d6baeb57d07d93c13fa6e667f68faec3bbaa2380ced6176faaa70"
+    },
+    "runs/fr-0003/worlds/1/corpus/evt-003.md": {
+      "bytes": 237,
+      "sha256": "9cd77dcd7fb6708793fcc06ca289717716ec34f2a28bedc8d849dbabb9b4485f"
+    },
+    "runs/fr-0003/worlds/1/corpus/evt-004.md": {
+      "bytes": 203,
+      "sha256": "bc095de2b6f7e796653a7737370a10f7ccc58c67bf4c37260a538adb7bbf18e7"
+    },
+    "runs/fr-0003/worlds/1/corpus/fac-001.md": {
+      "bytes": 460,
+      "sha256": "ce5126ad3dc06862916d638fd15cab40e7efbb445ded04e517501ba78a36db1d"
+    },
+    "runs/fr-0003/worlds/1/corpus/fac-002.md": {
+      "bytes": 486,
+      "sha256": "c134e5eb335738b1de5ba6d751c55566422afb7cb19b6c74953956ac601afd97"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-001.md": {
+      "bytes": 225,
+      "sha256": "e4c8306428aa2ea43ced06a6dad18b04d032911c15dbf10d821cddffe15101ff"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-002.md": {
+      "bytes": 227,
+      "sha256": "58a15ff887ba44745d802a55fb84360889ed8dde64e69bcb5b8251a74ea60992"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-003.md": {
+      "bytes": 227,
+      "sha256": "63bba0c46a19f65e802abec5d4644956d23a8acf227f973a243fd2c4e30cc30b"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-004.md": {
+      "bytes": 244,
+      "sha256": "285acffb3394a0ce83c08238c26155bb974174312c8112700421e43c48bd2a50"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-005.md": {
+      "bytes": 224,
+      "sha256": "ac083404ee36a6a17fb5c53d89c96005e0f074a07879faed1d204382bbbbcb8b"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-006.md": {
+      "bytes": 226,
+      "sha256": "b3e3272de656f5e2912452d4d5b837d74250b3cd774ab164cf4c1fab16c2e989"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-007.md": {
+      "bytes": 244,
+      "sha256": "e4e28c2d779efd5df8930d978003ff68bce86c5f93db8eacdfbc3a8ec1f352ca"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-008.md": {
+      "bytes": 227,
+      "sha256": "9145705775094546537dd81e589dc6281a0acc6f94d9056d3419357996174ef5"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-009.md": {
+      "bytes": 242,
+      "sha256": "145cedae6abcda7e990399ef861801d66f775e0ccbc1d2d827305b9688c227c7"
+    },
+    "runs/fr-0003/worlds/1/corpus/pla-010.md": {
+      "bytes": 263,
+      "sha256": "782facc3d238abc81dd6a100b4518503ad3e616f89f7865485f07058f48d35c7"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-001.md": {
+      "bytes": 306,
+      "sha256": "56aed080e1c23d2816b331e28b96b5ab2e3bc9006eb3ca75dcc96b4e7306819f"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-002.md": {
+      "bytes": 197,
+      "sha256": "60dbd5b4d91ea51e315bf210a93c2626e5ed6541f5acd40b2502af6b8d8b6c92"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-003.md": {
+      "bytes": 195,
+      "sha256": "9a2f81debad80297e166460b440e33af21440fe19300c5c487b891ce83a7a93e"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-004.md": {
+      "bytes": 206,
+      "sha256": "d3d540da1224b3ccd9b2ab1e5d1fed44635166eb8be906bef47a08ce451f6844"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-005.md": {
+      "bytes": 225,
+      "sha256": "aad688928949d14a9e30a77b2c5eaa61300247e759587d6142abb2fa354af5fc"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-006.md": {
+      "bytes": 223,
+      "sha256": "2af17b9b3e517da9bc3da22f3d7958acece3dfa4813498a687512bc60e4126cc"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-007.md": {
+      "bytes": 245,
+      "sha256": "4f7a85903e38a9499bfe4abdd16f4d2e271d053867ba0fc535c943c2ab7c6347"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-008.md": {
+      "bytes": 193,
+      "sha256": "b6f8b6c8167e14d17cc6455fdac81082499d4a96eb071906cc30bb3e4879f0e8"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-009.md": {
+      "bytes": 205,
+      "sha256": "1e82c9c6e41626e3ce95274a83ef2120fec54e58e49022dbf072ad2f344996be"
+    },
+    "runs/fr-0003/worlds/1/corpus/set-010.md": {
+      "bytes": 238,
+      "sha256": "51b71be37b7baa026375e474ab2df018a072b2529c51da38a346a993a4694db7"
+    },
+    "runs/fr-0003/worlds/1/corpus/sys-001.md": {
+      "bytes": 175,
+      "sha256": "3d5ef1afadb37cd48fa659e9f842d720fa934709a07bde4f5f42ceabb84f609b"
+    },
+    "runs/fr-0003/worlds/1/corpus/sys-002.md": {
+      "bytes": 181,
+      "sha256": "7eb9d02be8a2512d582028f7ad8c053d9450de81eecfbefa1e402899a38a1469"
+    },
+    "runs/fr-0003/worlds/1/corpus/sys-003.md": {
+      "bytes": 179,
+      "sha256": "411a4c073157aad4c932600df6442ff0603b8c245fe7ef426cca1e3323ebf6de"
+    },
+    "runs/fr-0003/worlds/1/corpus/sys-004.md": {
+      "bytes": 186,
+      "sha256": "5ed561a687a1886418fc2589dd612f05b78b5970d3f56cd505b53203b8be7a1a"
+    },
+    "runs/fr-0003/worlds/1/corpus/sys-005.md": {
+      "bytes": 187,
+      "sha256": "8ccfc142021c122dca398ed2af21ecc3b1ba268dd2d3178e99c6d428a7d2c4c5"
+    },
+    "runs/fr-0003/worlds/1/private/answers.json": {
+      "bytes": 4282,
+      "sha256": "63be1ceec5a17ec2423f54cac39a27c006d0d7536c534baebbd2847241aca576"
+    },
+    "runs/fr-0003/worlds/1/private/supporting-facts.json": {
+      "bytes": 21499,
+      "sha256": "71effb3e3c38e6ec9d64abce450c233b537260eb141371487cb671c09bda86f4"
+    },
+    "runs/fr-0003/worlds/1/private/world.json": {
+      "bytes": 8183,
+      "sha256": "c364dfa6a5c1aa5cec8003580ec7af1026bdcaaf611dd0368c1a32212a52a27a"
+    },
+    "runs/fr-0003/worlds/1/public/questions.json": {
+      "bytes": 4300,
+      "sha256": "c4924b7ef4b94ee53c2fdb3a86a5a1171051242eb1ff0e0a52e2cf0a7eac4d87"
+    },
+    "runs/fr-0004/records.jsonl": {
+      "bytes": 24417,
+      "sha256": "2c0fdfa62fe8d3c94b6cc82dc62fa582555d50adedc1aa2e2f361c27f45103cc"
+    },
+    "runs/fr-0004/responses.jsonl": {
+      "bytes": 62095,
+      "sha256": "297cd026fef06974f5f787ed56e2fc1d584965fb3abf06ec94871194e1223ff8"
+    },
+    "runs/fr-0004/result.json": {
+      "bytes": 7106,
+      "sha256": "ff3ac0627b9c5e2ae9baaedb79c7b0b12f3a1255e1f6fb90af3e4a37e50f433c"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-001.md": {
+      "bytes": 177,
+      "sha256": "dc2b078b77756c44a8280ffc6f530f67375b0641d1459ffce566caeeae314783"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-002.md": {
+      "bytes": 174,
+      "sha256": "f7b8f21d61e4a05c9d17a5e02d68fc36a241b16514748fc94a232df29a267385"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-003.md": {
+      "bytes": 160,
+      "sha256": "2892a6231b63f360ee8228747eb4f674769a2ae1b7e5d8479bdc15163ff00abf"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-004.md": {
+      "bytes": 157,
+      "sha256": "f69b8ad66a783b8de7534c7e2752571553e1c36f89e37e8fe881ba1b7a206423"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-005.md": {
+      "bytes": 170,
+      "sha256": "6bc8af5fd3d4a09a2974ed749e7254270910c92b0708971ae97450b57fe38212"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-006.md": {
+      "bytes": 185,
+      "sha256": "f7dea980dac02a3424e3997b4094ff277914b271e8270d243cc37c9e8214aa2b"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-007.md": {
+      "bytes": 165,
+      "sha256": "34ea98f09b803a1e151f4930f8794691d84752bf4b9d89117753ae8b85773e87"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-008.md": {
+      "bytes": 174,
+      "sha256": "241f4404e568e4f92fdba5528f555492b3bf0df93a584201b9731dca3e95ff7b"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-009.md": {
+      "bytes": 170,
+      "sha256": "5fb6d0d022fa3d12fb0369e611f71a5092bda2a16acdb6d835d15cef12b77b88"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-010.md": {
+      "bytes": 161,
+      "sha256": "c5b2b576e443f1b566e22242e3d9a03cd1213218ff9c8b487d6fe1bf9de36c28"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-011.md": {
+      "bytes": 181,
+      "sha256": "0f668f9030ce46c1e635090504204feefb8ef62d5e538ce6e33927763a8313e9"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-012.md": {
+      "bytes": 159,
+      "sha256": "f82a2fad7d1d307cca5e3aa2dcb0dbef71768dfaf57cafcbc978ae851b7ba9d7"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-013.md": {
+      "bytes": 168,
+      "sha256": "e3aa02e638cb66aa3adb35d60862772f7961ecd1e05ed02afb3000913a000fd0"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-014.md": {
+      "bytes": 235,
+      "sha256": "f7243687fe9104989087fa88863517d85cdbc5388fdc6a4bab6315a7f5f96fd8"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-015.md": {
+      "bytes": 167,
+      "sha256": "ce13ce0ba4eeb3bc79778c4344938f041ea877dfeb8aa5e69d95098cc854d360"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-016.md": {
+      "bytes": 189,
+      "sha256": "7faf15b8bb4d449ed1610bdf2c5ad1b06c0a655a4d1d2736978caddf106370e8"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-017.md": {
+      "bytes": 204,
+      "sha256": "a719b2bac252204fb9dc9a5fe994359f5611d7f790eef2971fc27126c523cce2"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-018.md": {
+      "bytes": 168,
+      "sha256": "abe45d40aaf9a0bf7ec5b97059167de6418a2051f5c52dfe7a955216193cf0f6"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-019.md": {
+      "bytes": 162,
+      "sha256": "5f9196620009decd903de6f2d831d43a0564ca7204c4f0ff845069225b250327"
+    },
+    "runs/fr-0004/worlds/1/corpus/chr-020.md": {
+      "bytes": 179,
+      "sha256": "3dde6b16e1b5dc3be11f572b2590d7caf549423aa6ec14cb1f8fd0d65850654e"
+    },
+    "runs/fr-0004/worlds/1/corpus/evt-001.md": {
+      "bytes": 237,
+      "sha256": "b26a86a1a569d4738f69197a868248d3b8cfc903f4907d96affe66a804b06fa3"
+    },
+    "runs/fr-0004/worlds/1/corpus/evt-002.md": {
+      "bytes": 221,
+      "sha256": "6e442de0f18d6baeb57d07d93c13fa6e667f68faec3bbaa2380ced6176faaa70"
+    },
+    "runs/fr-0004/worlds/1/corpus/evt-003.md": {
+      "bytes": 237,
+      "sha256": "9cd77dcd7fb6708793fcc06ca289717716ec34f2a28bedc8d849dbabb9b4485f"
+    },
+    "runs/fr-0004/worlds/1/corpus/evt-004.md": {
+      "bytes": 203,
+      "sha256": "bc095de2b6f7e796653a7737370a10f7ccc58c67bf4c37260a538adb7bbf18e7"
+    },
+    "runs/fr-0004/worlds/1/corpus/fac-001.md": {
+      "bytes": 460,
+      "sha256": "ce5126ad3dc06862916d638fd15cab40e7efbb445ded04e517501ba78a36db1d"
+    },
+    "runs/fr-0004/worlds/1/corpus/fac-002.md": {
+      "bytes": 486,
+      "sha256": "c134e5eb335738b1de5ba6d751c55566422afb7cb19b6c74953956ac601afd97"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-001.md": {
+      "bytes": 225,
+      "sha256": "e4c8306428aa2ea43ced06a6dad18b04d032911c15dbf10d821cddffe15101ff"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-002.md": {
+      "bytes": 227,
+      "sha256": "58a15ff887ba44745d802a55fb84360889ed8dde64e69bcb5b8251a74ea60992"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-003.md": {
+      "bytes": 227,
+      "sha256": "63bba0c46a19f65e802abec5d4644956d23a8acf227f973a243fd2c4e30cc30b"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-004.md": {
+      "bytes": 244,
+      "sha256": "285acffb3394a0ce83c08238c26155bb974174312c8112700421e43c48bd2a50"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-005.md": {
+      "bytes": 224,
+      "sha256": "ac083404ee36a6a17fb5c53d89c96005e0f074a07879faed1d204382bbbbcb8b"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-006.md": {
+      "bytes": 226,
+      "sha256": "b3e3272de656f5e2912452d4d5b837d74250b3cd774ab164cf4c1fab16c2e989"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-007.md": {
+      "bytes": 244,
+      "sha256": "e4e28c2d779efd5df8930d978003ff68bce86c5f93db8eacdfbc3a8ec1f352ca"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-008.md": {
+      "bytes": 227,
+      "sha256": "9145705775094546537dd81e589dc6281a0acc6f94d9056d3419357996174ef5"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-009.md": {
+      "bytes": 242,
+      "sha256": "145cedae6abcda7e990399ef861801d66f775e0ccbc1d2d827305b9688c227c7"
+    },
+    "runs/fr-0004/worlds/1/corpus/pla-010.md": {
+      "bytes": 263,
+      "sha256": "782facc3d238abc81dd6a100b4518503ad3e616f89f7865485f07058f48d35c7"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-001.md": {
+      "bytes": 306,
+      "sha256": "56aed080e1c23d2816b331e28b96b5ab2e3bc9006eb3ca75dcc96b4e7306819f"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-002.md": {
+      "bytes": 197,
+      "sha256": "60dbd5b4d91ea51e315bf210a93c2626e5ed6541f5acd40b2502af6b8d8b6c92"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-003.md": {
+      "bytes": 195,
+      "sha256": "9a2f81debad80297e166460b440e33af21440fe19300c5c487b891ce83a7a93e"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-004.md": {
+      "bytes": 206,
+      "sha256": "d3d540da1224b3ccd9b2ab1e5d1fed44635166eb8be906bef47a08ce451f6844"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-005.md": {
+      "bytes": 225,
+      "sha256": "aad688928949d14a9e30a77b2c5eaa61300247e759587d6142abb2fa354af5fc"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-006.md": {
+      "bytes": 223,
+      "sha256": "2af17b9b3e517da9bc3da22f3d7958acece3dfa4813498a687512bc60e4126cc"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-007.md": {
+      "bytes": 245,
+      "sha256": "4f7a85903e38a9499bfe4abdd16f4d2e271d053867ba0fc535c943c2ab7c6347"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-008.md": {
+      "bytes": 193,
+      "sha256": "b6f8b6c8167e14d17cc6455fdac81082499d4a96eb071906cc30bb3e4879f0e8"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-009.md": {
+      "bytes": 205,
+      "sha256": "1e82c9c6e41626e3ce95274a83ef2120fec54e58e49022dbf072ad2f344996be"
+    },
+    "runs/fr-0004/worlds/1/corpus/set-010.md": {
+      "bytes": 238,
+      "sha256": "51b71be37b7baa026375e474ab2df018a072b2529c51da38a346a993a4694db7"
+    },
+    "runs/fr-0004/worlds/1/corpus/sys-001.md": {
+      "bytes": 175,
+      "sha256": "3d5ef1afadb37cd48fa659e9f842d720fa934709a07bde4f5f42ceabb84f609b"
+    },
+    "runs/fr-0004/worlds/1/corpus/sys-002.md": {
+      "bytes": 181,
+      "sha256": "7eb9d02be8a2512d582028f7ad8c053d9450de81eecfbefa1e402899a38a1469"
+    },
+    "runs/fr-0004/worlds/1/corpus/sys-003.md": {
+      "bytes": 179,
+      "sha256": "411a4c073157aad4c932600df6442ff0603b8c245fe7ef426cca1e3323ebf6de"
+    },
+    "runs/fr-0004/worlds/1/corpus/sys-004.md": {
+      "bytes": 186,
+      "sha256": "5ed561a687a1886418fc2589dd612f05b78b5970d3f56cd505b53203b8be7a1a"
+    },
+    "runs/fr-0004/worlds/1/corpus/sys-005.md": {
+      "bytes": 187,
+      "sha256": "8ccfc142021c122dca398ed2af21ecc3b1ba268dd2d3178e99c6d428a7d2c4c5"
+    },
+    "runs/fr-0004/worlds/1/private/answers.json": {
+      "bytes": 4282,
+      "sha256": "63be1ceec5a17ec2423f54cac39a27c006d0d7536c534baebbd2847241aca576"
+    },
+    "runs/fr-0004/worlds/1/private/supporting-facts.json": {
+      "bytes": 21499,
+      "sha256": "71effb3e3c38e6ec9d64abce450c233b537260eb141371487cb671c09bda86f4"
+    },
+    "runs/fr-0004/worlds/1/private/world.json": {
+      "bytes": 8183,
+      "sha256": "c364dfa6a5c1aa5cec8003580ec7af1026bdcaaf611dd0368c1a32212a52a27a"
+    },
+    "runs/fr-0004/worlds/1/public/questions.json": {
+      "bytes": 4300,
+      "sha256": "c4924b7ef4b94ee53c2fdb3a86a5a1171051242eb1ff0e0a52e2cf0a7eac4d87"
+    },
+    "runs/fr-0005/records.jsonl": {
+      "bytes": 25062,
+      "sha256": "5ab6d3667f812e6d625a1f8ef8da00f0109067263d3797c3000a6c5fc89b7a16"
+    },
+    "runs/fr-0005/responses.jsonl": {
+      "bytes": 63423,
+      "sha256": "bfa7af34653b7fb9494d33b62acd1a68794d1d7bfc2a5631bcfdceda67d2daa4"
+    },
+    "runs/fr-0005/result.json": {
+      "bytes": 7094,
+      "sha256": "f6bdde605b841c6375c9b5339ee193097d489f688b58129cc0cb9a65c2b8d3a9"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-001.md": {
+      "bytes": 171,
+      "sha256": "82ae9edb26c1e23db169fec268187624b96d9ddbf2eb637a0b5adee8a1e829db"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-002.md": {
+      "bytes": 195,
+      "sha256": "da266e762123cfe1adc44b9945a1444380192742157a908df2ceb279ab198f9b"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-003.md": {
+      "bytes": 233,
+      "sha256": "6b7f6ef8a5bafa05235d2e8c83f7e66b174d1d8bcbfee073703ca8d9bdb599d9"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-004.md": {
+      "bytes": 181,
+      "sha256": "f29ea82c9f68b817f436a816a3038939479f06a899dac0ff9cff20180d3f7829"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-005.md": {
+      "bytes": 167,
+      "sha256": "395114a122100a11acacedfa304a5cc1e633f0b86f722670a3e88205afea418d"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-006.md": {
+      "bytes": 170,
+      "sha256": "73ba293bc112e94d3b675bc1c7e7de137dddd563c60b833f0f4e03f87ff18289"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-007.md": {
+      "bytes": 175,
+      "sha256": "8de7b2e998c939c98e04c8cb7c57cf7a27b6745258a8cd6c18cd9d8da2ba5f84"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-008.md": {
+      "bytes": 192,
+      "sha256": "6831bed943bc405db7c1343c8f1bfe1b6f1777e581002c7bebdcf2957bed5810"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-009.md": {
+      "bytes": 172,
+      "sha256": "44cd46a614b65df65597d20ea3d3be30be53b82773e40b34a1600be3cd89069f"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-010.md": {
+      "bytes": 166,
+      "sha256": "7d4e97553241415a83bbce0674e82cdc1adb8daaf4cbe4e18e807ae6a4c4bc5f"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-011.md": {
+      "bytes": 174,
+      "sha256": "a7f5f338657d4080cc6f2b7858515bc6ea42d445e7d24fa8ec813d0b82f089f6"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-012.md": {
+      "bytes": 183,
+      "sha256": "4f1e1505a4409d97c7fc2f6ae698c450cc46a15b804c13f502a077700de61493"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-013.md": {
+      "bytes": 175,
+      "sha256": "34b1cb76c13ba70c7c0504746280b695b133e2af077e2d92e435c737e7de1fb0"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-014.md": {
+      "bytes": 167,
+      "sha256": "b677059daec79662acf9de8453e903057120c3711884381db8113ae0e7ca81cd"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-015.md": {
+      "bytes": 171,
+      "sha256": "ca1b88c5ba8ad6582319d7225382d252c269847014df0943d5a17564eb73a439"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-016.md": {
+      "bytes": 183,
+      "sha256": "9937e39aee98614c731ce9d1e2ebf908a3cc98d187cd96c81a7fc76235fd7e11"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-017.md": {
+      "bytes": 184,
+      "sha256": "1e6260b02913bac2e3305dadbc8065cf01f9d67a1bc7b60aa80b6a4e478ccf7b"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-018.md": {
+      "bytes": 222,
+      "sha256": "1f15a46ae3ae1e0cff817ce9399a8613df1bd1c6d20c3ee3c2b75922c21cba41"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-019.md": {
+      "bytes": 162,
+      "sha256": "67e645aab8f7039ee99cafae003a69320f0417390b3ba725da2bc9d6fcd60750"
+    },
+    "runs/fr-0005/worlds/1/corpus/chr-020.md": {
+      "bytes": 182,
+      "sha256": "ac23ec571c56515c9fbfb6d05f6ef404ca4c5489179662b9db0897c5c05f7c36"
+    },
+    "runs/fr-0005/worlds/1/corpus/evt-001.md": {
+      "bytes": 221,
+      "sha256": "40b58c25cd73d00470ad5d022e5516a51baafee41e502194afecb53750058bd7"
+    },
+    "runs/fr-0005/worlds/1/corpus/evt-002.md": {
+      "bytes": 263,
+      "sha256": "1fba54306357e21f9c63c7ac28faec25a08f60b7f69d63d57ae3b5aaf47d49be"
+    },
+    "runs/fr-0005/worlds/1/corpus/evt-003.md": {
+      "bytes": 218,
+      "sha256": "ffc4b38b29da54ab827d5fe80ff8a2fb3ec69b60e9b03c06706d3824654cac77"
+    },
+    "runs/fr-0005/worlds/1/corpus/evt-004.md": {
+      "bytes": 228,
+      "sha256": "0f4a6d1a245b7eede59ce8bf7795cc931da0ee92c3ed0c57d2f501f1c5daf226"
+    },
+    "runs/fr-0005/worlds/1/corpus/fac-001.md": {
+      "bytes": 496,
+      "sha256": "1acb981b4249ff113fbb7c56c01236e6ee3a767fbf67afab06669864e3ef0a80"
+    },
+    "runs/fr-0005/worlds/1/corpus/fac-002.md": {
+      "bytes": 504,
+      "sha256": "3dcce262c311fe7a0bbb7dd482d376f225155a79792c18125734ee8ad8c22f59"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-001.md": {
+      "bytes": 242,
+      "sha256": "d429c5bb9536fe5a007f6299a852b2e7f4b0530f316596ee654cf199a812895d"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-002.md": {
+      "bytes": 249,
+      "sha256": "8d2bf8733a0616b04fba060e2c6547267235d77b0bf2963f13779e8179d8c3c8"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-003.md": {
+      "bytes": 235,
+      "sha256": "c094a11812c439197047a22bcb08791d0cfe51c9af7b88a0c80417397e0fb772"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-004.md": {
+      "bytes": 238,
+      "sha256": "518310b23eda49f5ae4ae0610bec525f169ab485e3b2a05ad79e053432c39971"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-005.md": {
+      "bytes": 253,
+      "sha256": "4637189e35d022a69f6b2a9f618524549565882ccd84eb3613694f7a2873715f"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-006.md": {
+      "bytes": 229,
+      "sha256": "3f3c6b3b6f1aa65cacc0205a374d66fec74c187d42d008c5106b6d8bae76f997"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-007.md": {
+      "bytes": 253,
+      "sha256": "beb5484f0b150fc2850fffcac5b524ca1a2b27361cb140e6abf94ee65cc9596d"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-008.md": {
+      "bytes": 248,
+      "sha256": "bcb226ecd34a80ce521c6eb3a548d5320acd9aaeb54737940012f608e5062986"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-009.md": {
+      "bytes": 259,
+      "sha256": "b3813893fbc06b0277745bfb5c89851e9a1de281c0bd855a0bb9e0113bc14ad2"
+    },
+    "runs/fr-0005/worlds/1/corpus/pla-010.md": {
+      "bytes": 231,
+      "sha256": "e9135437455599f57770821ffc70f0387df57bdfdf0624c46c8ac82c949829af"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-001.md": {
+      "bytes": 198,
+      "sha256": "baf8a081035c63995600576924858d4dacabf6d6e53e5d4a68cc01cf650bd355"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-002.md": {
+      "bytes": 212,
+      "sha256": "1209932229f74f99ea541599fc09e7b573a75e45eeacdf89911f48f1637a9dd3"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-003.md": {
+      "bytes": 244,
+      "sha256": "bc21edb9716b7de0c6bebe71f5e7288fa87b6bb18f14753a319da68d5e5cad68"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-004.md": {
+      "bytes": 236,
+      "sha256": "8fa8e8d256802437e1e5fde5fbf654dec83a9d51314cd56b2a75485a1b573a92"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-005.md": {
+      "bytes": 268,
+      "sha256": "f7c7021b243e01b83952ceb77219007068cf00cf43bebd25157423bbc1021d4a"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-006.md": {
+      "bytes": 282,
+      "sha256": "8b6a7fce52f48302b5365a4e8c815ba83a5fdb38b53581aa258c07b95fb340d0"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-007.md": {
+      "bytes": 228,
+      "sha256": "c58e29b13c1c7caae639fc600c2554fe5f944e97eba99cfb5c94067dd688a22c"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-008.md": {
+      "bytes": 227,
+      "sha256": "02b17a604879aebd822ff7aafd9d3ea504e0b54cb561be30540ebaab1d60566b"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-009.md": {
+      "bytes": 194,
+      "sha256": "17c358de70e1bb4552d2cac1440b82aaf117368b159f9409bd898fe3cd11ce69"
+    },
+    "runs/fr-0005/worlds/1/corpus/set-010.md": {
+      "bytes": 220,
+      "sha256": "f4d95cb90e85f6eaa930a22068202e6cdead9fca43cdd8a1243053af8de08fff"
+    },
+    "runs/fr-0005/worlds/1/corpus/sys-001.md": {
+      "bytes": 197,
+      "sha256": "b20dece1a8e26e63ea206e2778fa36355e5ccb3783f74559948e4069ab4816e6"
+    },
+    "runs/fr-0005/worlds/1/corpus/sys-002.md": {
+      "bytes": 194,
+      "sha256": "17f1ee8cf013f77061db2be47ee24cd513adb7a4abf09d26fea737f540d4b3ed"
+    },
+    "runs/fr-0005/worlds/1/corpus/sys-003.md": {
+      "bytes": 175,
+      "sha256": "8b7c67218c93cd8afb61889bef1ae05bfd4b63832178b221bc9bfbc7ef8011ae"
+    },
+    "runs/fr-0005/worlds/1/corpus/sys-004.md": {
+      "bytes": 189,
+      "sha256": "0df4a51ddabeb8a5e54605b7851c67005e7a43bd519ccc8601db728e6d10f31e"
+    },
+    "runs/fr-0005/worlds/1/corpus/sys-005.md": {
+      "bytes": 181,
+      "sha256": "8012bd21c2e10c1be7694014356daf75d6669c300500edfdb1cd1cf72b999ace"
+    },
+    "runs/fr-0005/worlds/1/private/answers.json": {
+      "bytes": 4258,
+      "sha256": "e97f45bf7722c8ce71c6aec6bd19a1529a611413c5d5167a1d72f28c3a0affca"
+    },
+    "runs/fr-0005/worlds/1/private/supporting-facts.json": {
+      "bytes": 24164,
+      "sha256": "7ef76ead11009e47c10aa8b7dd7f374ad48d60b3f9362bbaccb7adce8723981f"
+    },
+    "runs/fr-0005/worlds/1/private/world.json": {
+      "bytes": 8200,
+      "sha256": "d13df471bcde6180f6d32ef928717df9c6957c0453fddf8c1a01f608e1ca03bd"
+    },
+    "runs/fr-0005/worlds/1/public/questions.json": {
+      "bytes": 4316,
+      "sha256": "cf85bf04202784ac69c8bd8f6e9f326ab7a1b8be14dfee47a390030c5a3e0880"
+    },
+    "runs/fr-0006/records.jsonl": {
+      "bytes": 29584,
+      "sha256": "d23a54f08a0eb07494a99cd2ab59281be338472be5e851aea36370b3e0eb0f02"
+    },
+    "runs/fr-0006/responses.jsonl": {
+      "bytes": 227816,
+      "sha256": "9162846c91d9305cdea0c43f6f05e5d8a38b958f5a35ffd05fe81649e984d756"
+    },
+    "runs/fr-0006/result.json": {
+      "bytes": 7100,
+      "sha256": "4be6b1b2f55bc79d0d2f84494039c87782b98ee973cff222915ecc35301eeb36"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-001.md": {
+      "bytes": 171,
+      "sha256": "82ae9edb26c1e23db169fec268187624b96d9ddbf2eb637a0b5adee8a1e829db"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-002.md": {
+      "bytes": 195,
+      "sha256": "da266e762123cfe1adc44b9945a1444380192742157a908df2ceb279ab198f9b"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-003.md": {
+      "bytes": 233,
+      "sha256": "6b7f6ef8a5bafa05235d2e8c83f7e66b174d1d8bcbfee073703ca8d9bdb599d9"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-004.md": {
+      "bytes": 181,
+      "sha256": "f29ea82c9f68b817f436a816a3038939479f06a899dac0ff9cff20180d3f7829"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-005.md": {
+      "bytes": 167,
+      "sha256": "395114a122100a11acacedfa304a5cc1e633f0b86f722670a3e88205afea418d"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-006.md": {
+      "bytes": 170,
+      "sha256": "73ba293bc112e94d3b675bc1c7e7de137dddd563c60b833f0f4e03f87ff18289"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-007.md": {
+      "bytes": 175,
+      "sha256": "8de7b2e998c939c98e04c8cb7c57cf7a27b6745258a8cd6c18cd9d8da2ba5f84"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-008.md": {
+      "bytes": 192,
+      "sha256": "6831bed943bc405db7c1343c8f1bfe1b6f1777e581002c7bebdcf2957bed5810"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-009.md": {
+      "bytes": 172,
+      "sha256": "44cd46a614b65df65597d20ea3d3be30be53b82773e40b34a1600be3cd89069f"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-010.md": {
+      "bytes": 166,
+      "sha256": "7d4e97553241415a83bbce0674e82cdc1adb8daaf4cbe4e18e807ae6a4c4bc5f"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-011.md": {
+      "bytes": 174,
+      "sha256": "a7f5f338657d4080cc6f2b7858515bc6ea42d445e7d24fa8ec813d0b82f089f6"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-012.md": {
+      "bytes": 183,
+      "sha256": "4f1e1505a4409d97c7fc2f6ae698c450cc46a15b804c13f502a077700de61493"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-013.md": {
+      "bytes": 175,
+      "sha256": "34b1cb76c13ba70c7c0504746280b695b133e2af077e2d92e435c737e7de1fb0"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-014.md": {
+      "bytes": 167,
+      "sha256": "b677059daec79662acf9de8453e903057120c3711884381db8113ae0e7ca81cd"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-015.md": {
+      "bytes": 171,
+      "sha256": "ca1b88c5ba8ad6582319d7225382d252c269847014df0943d5a17564eb73a439"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-016.md": {
+      "bytes": 183,
+      "sha256": "9937e39aee98614c731ce9d1e2ebf908a3cc98d187cd96c81a7fc76235fd7e11"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-017.md": {
+      "bytes": 184,
+      "sha256": "1e6260b02913bac2e3305dadbc8065cf01f9d67a1bc7b60aa80b6a4e478ccf7b"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-018.md": {
+      "bytes": 222,
+      "sha256": "1f15a46ae3ae1e0cff817ce9399a8613df1bd1c6d20c3ee3c2b75922c21cba41"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-019.md": {
+      "bytes": 162,
+      "sha256": "67e645aab8f7039ee99cafae003a69320f0417390b3ba725da2bc9d6fcd60750"
+    },
+    "runs/fr-0006/worlds/1/corpus/chr-020.md": {
+      "bytes": 182,
+      "sha256": "ac23ec571c56515c9fbfb6d05f6ef404ca4c5489179662b9db0897c5c05f7c36"
+    },
+    "runs/fr-0006/worlds/1/corpus/evt-001.md": {
+      "bytes": 221,
+      "sha256": "40b58c25cd73d00470ad5d022e5516a51baafee41e502194afecb53750058bd7"
+    },
+    "runs/fr-0006/worlds/1/corpus/evt-002.md": {
+      "bytes": 263,
+      "sha256": "1fba54306357e21f9c63c7ac28faec25a08f60b7f69d63d57ae3b5aaf47d49be"
+    },
+    "runs/fr-0006/worlds/1/corpus/evt-003.md": {
+      "bytes": 218,
+      "sha256": "ffc4b38b29da54ab827d5fe80ff8a2fb3ec69b60e9b03c06706d3824654cac77"
+    },
+    "runs/fr-0006/worlds/1/corpus/evt-004.md": {
+      "bytes": 228,
+      "sha256": "0f4a6d1a245b7eede59ce8bf7795cc931da0ee92c3ed0c57d2f501f1c5daf226"
+    },
+    "runs/fr-0006/worlds/1/corpus/fac-001.md": {
+      "bytes": 496,
+      "sha256": "1acb981b4249ff113fbb7c56c01236e6ee3a767fbf67afab06669864e3ef0a80"
+    },
+    "runs/fr-0006/worlds/1/corpus/fac-002.md": {
+      "bytes": 504,
+      "sha256": "3dcce262c311fe7a0bbb7dd482d376f225155a79792c18125734ee8ad8c22f59"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-001.md": {
+      "bytes": 242,
+      "sha256": "d429c5bb9536fe5a007f6299a852b2e7f4b0530f316596ee654cf199a812895d"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-002.md": {
+      "bytes": 249,
+      "sha256": "8d2bf8733a0616b04fba060e2c6547267235d77b0bf2963f13779e8179d8c3c8"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-003.md": {
+      "bytes": 235,
+      "sha256": "c094a11812c439197047a22bcb08791d0cfe51c9af7b88a0c80417397e0fb772"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-004.md": {
+      "bytes": 238,
+      "sha256": "518310b23eda49f5ae4ae0610bec525f169ab485e3b2a05ad79e053432c39971"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-005.md": {
+      "bytes": 253,
+      "sha256": "4637189e35d022a69f6b2a9f618524549565882ccd84eb3613694f7a2873715f"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-006.md": {
+      "bytes": 229,
+      "sha256": "3f3c6b3b6f1aa65cacc0205a374d66fec74c187d42d008c5106b6d8bae76f997"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-007.md": {
+      "bytes": 253,
+      "sha256": "beb5484f0b150fc2850fffcac5b524ca1a2b27361cb140e6abf94ee65cc9596d"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-008.md": {
+      "bytes": 248,
+      "sha256": "bcb226ecd34a80ce521c6eb3a548d5320acd9aaeb54737940012f608e5062986"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-009.md": {
+      "bytes": 259,
+      "sha256": "b3813893fbc06b0277745bfb5c89851e9a1de281c0bd855a0bb9e0113bc14ad2"
+    },
+    "runs/fr-0006/worlds/1/corpus/pla-010.md": {
+      "bytes": 231,
+      "sha256": "e9135437455599f57770821ffc70f0387df57bdfdf0624c46c8ac82c949829af"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-001.md": {
+      "bytes": 198,
+      "sha256": "baf8a081035c63995600576924858d4dacabf6d6e53e5d4a68cc01cf650bd355"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-002.md": {
+      "bytes": 212,
+      "sha256": "1209932229f74f99ea541599fc09e7b573a75e45eeacdf89911f48f1637a9dd3"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-003.md": {
+      "bytes": 244,
+      "sha256": "bc21edb9716b7de0c6bebe71f5e7288fa87b6bb18f14753a319da68d5e5cad68"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-004.md": {
+      "bytes": 236,
+      "sha256": "8fa8e8d256802437e1e5fde5fbf654dec83a9d51314cd56b2a75485a1b573a92"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-005.md": {
+      "bytes": 268,
+      "sha256": "f7c7021b243e01b83952ceb77219007068cf00cf43bebd25157423bbc1021d4a"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-006.md": {
+      "bytes": 282,
+      "sha256": "8b6a7fce52f48302b5365a4e8c815ba83a5fdb38b53581aa258c07b95fb340d0"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-007.md": {
+      "bytes": 228,
+      "sha256": "c58e29b13c1c7caae639fc600c2554fe5f944e97eba99cfb5c94067dd688a22c"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-008.md": {
+      "bytes": 227,
+      "sha256": "02b17a604879aebd822ff7aafd9d3ea504e0b54cb561be30540ebaab1d60566b"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-009.md": {
+      "bytes": 194,
+      "sha256": "17c358de70e1bb4552d2cac1440b82aaf117368b159f9409bd898fe3cd11ce69"
+    },
+    "runs/fr-0006/worlds/1/corpus/set-010.md": {
+      "bytes": 220,
+      "sha256": "f4d95cb90e85f6eaa930a22068202e6cdead9fca43cdd8a1243053af8de08fff"
+    },
+    "runs/fr-0006/worlds/1/corpus/sys-001.md": {
+      "bytes": 197,
+      "sha256": "b20dece1a8e26e63ea206e2778fa36355e5ccb3783f74559948e4069ab4816e6"
+    },
+    "runs/fr-0006/worlds/1/corpus/sys-002.md": {
+      "bytes": 194,
+      "sha256": "17f1ee8cf013f77061db2be47ee24cd513adb7a4abf09d26fea737f540d4b3ed"
+    },
+    "runs/fr-0006/worlds/1/corpus/sys-003.md": {
+      "bytes": 175,
+      "sha256": "8b7c67218c93cd8afb61889bef1ae05bfd4b63832178b221bc9bfbc7ef8011ae"
+    },
+    "runs/fr-0006/worlds/1/corpus/sys-004.md": {
+      "bytes": 189,
+      "sha256": "0df4a51ddabeb8a5e54605b7851c67005e7a43bd519ccc8601db728e6d10f31e"
+    },
+    "runs/fr-0006/worlds/1/corpus/sys-005.md": {
+      "bytes": 181,
+      "sha256": "8012bd21c2e10c1be7694014356daf75d6669c300500edfdb1cd1cf72b999ace"
+    },
+    "runs/fr-0006/worlds/1/private/answers.json": {
+      "bytes": 4258,
+      "sha256": "e97f45bf7722c8ce71c6aec6bd19a1529a611413c5d5167a1d72f28c3a0affca"
+    },
+    "runs/fr-0006/worlds/1/private/supporting-facts.json": {
+      "bytes": 24164,
+      "sha256": "7ef76ead11009e47c10aa8b7dd7f374ad48d60b3f9362bbaccb7adce8723981f"
+    },
+    "runs/fr-0006/worlds/1/private/world.json": {
+      "bytes": 8200,
+      "sha256": "d13df471bcde6180f6d32ef928717df9c6957c0453fddf8c1a01f608e1ca03bd"
+    },
+    "runs/fr-0006/worlds/1/public/questions.json": {
+      "bytes": 4316,
+      "sha256": "cf85bf04202784ac69c8bd8f6e9f326ab7a1b8be14dfee47a390030c5a3e0880"
+    },
+    "runs/fr-0007/records.jsonl": {
+      "bytes": 29048,
+      "sha256": "717dcb9b3fc45d5ded0e62e315ad8807071eb3aa2038a0c7592eea5664b8af17"
+    },
+    "runs/fr-0007/responses.jsonl": {
+      "bytes": 218926,
+      "sha256": "2519594216a48c82f69dd1c5ba41499d0302a80f173da6ce4e230b18653796e0"
+    },
+    "runs/fr-0007/result.json": {
+      "bytes": 7114,
+      "sha256": "4311ca24c304bd6fe5732fce00a8831b581e6eaaee876c45a50628f075cb26b4"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-001.md": {
+      "bytes": 190,
+      "sha256": "e1cd3f2ae98df0ed3b0ba3e9f64ce7c5c42fa8a6f544b0c3776b564a4cde5c31"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-002.md": {
+      "bytes": 187,
+      "sha256": "a9ea3df269ab41cd33f12de4a580b2f638f9320c2b1604347eef81162b64f10c"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-003.md": {
+      "bytes": 166,
+      "sha256": "d991f21f8e98c27236a8dd66fbe61250d560031400163f8cb95daa68db687052"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-004.md": {
+      "bytes": 214,
+      "sha256": "abe1c83f29482a2155b0a1b4c8391544b52834f718fc15a711ad27cde6582c40"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-005.md": {
+      "bytes": 156,
+      "sha256": "6e8f3a9c145f3cfc18aac099d04561c1ef381978b87c287a3ebc2d79e697ff35"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-006.md": {
+      "bytes": 176,
+      "sha256": "cb58613ab5fcd6d60f01e557bcdffb64b3666810720c3a70e4a54cb2b732b72d"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-007.md": {
+      "bytes": 168,
+      "sha256": "6a499e39f66c1b40c7f9340ceb2a3d0a61919fbab9fe9cb1405099786172744f"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-008.md": {
+      "bytes": 167,
+      "sha256": "e4256248424c885732463a96c0fccdda14db7ef35650959229f7110fe3b6820c"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-009.md": {
+      "bytes": 171,
+      "sha256": "052d267eb1992f2d403772134e06d702c45c304d0ce3a3e5bd6f117b39074b41"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-010.md": {
+      "bytes": 157,
+      "sha256": "96d14b649ca5cd5251fa9bff6264f212c9065cd674b573444f8ac2437080615d"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-011.md": {
+      "bytes": 192,
+      "sha256": "b69a8f9a4dc599f963a9df132e54387ad4f00fa58596eb22268d1b136f0f9fe4"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-012.md": {
+      "bytes": 170,
+      "sha256": "0d336526ab0acab26c50448b3a70c207dff1ac4e8d01652ab366147d003d78ca"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-013.md": {
+      "bytes": 163,
+      "sha256": "ded0d4fa3f46711da042fde60ddbc2f97172de87a6173d9e8984fb822d4dfd91"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-014.md": {
+      "bytes": 182,
+      "sha256": "ddc6a55d1c75a3e4e9ee968d2170e46efbfa7bd7f789e5d076bd0f74b454b5c4"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-015.md": {
+      "bytes": 163,
+      "sha256": "5f34d0a5b58bdfc199163d58fadbf8a4889b9731aa17a77b6a57c8bf4108aabe"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-016.md": {
+      "bytes": 161,
+      "sha256": "6e66a61fbc841a4e6c7865f00045097402b894cee6d4fca10926d44eb371b4e6"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-017.md": {
+      "bytes": 211,
+      "sha256": "6e420339e50b8feaf41987763c3d9039a788c9d06baec4f3478856123434ac72"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-018.md": {
+      "bytes": 170,
+      "sha256": "9a02a5cb0f5edd04601fc273639db396194a7423dde0fd06c42d2a72c74bd750"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-019.md": {
+      "bytes": 154,
+      "sha256": "317849b5e396d124d86c8f62f7ebe9583888bb3f2a14760ccbf5571febbebbbe"
+    },
+    "runs/fr-0007/worlds/1/corpus/chr-020.md": {
+      "bytes": 159,
+      "sha256": "f060bd1f95584a399212096d5dbc049da15d740620a67395f172f492dd57d376"
+    },
+    "runs/fr-0007/worlds/1/corpus/evt-001.md": {
+      "bytes": 262,
+      "sha256": "171c0961a62df912fe4fc914b03aa56ac0adccd27a2d3eea3721cd233953e4f6"
+    },
+    "runs/fr-0007/worlds/1/corpus/evt-002.md": {
+      "bytes": 215,
+      "sha256": "3c4567524f211401dbc1f8027278833a3cc8c0af93fb4eb91dcc16602ee2d18f"
+    },
+    "runs/fr-0007/worlds/1/corpus/evt-003.md": {
+      "bytes": 258,
+      "sha256": "257b466bf11e005a70e288fe78ef2014e45a99af4a4c1622b458e901a9d43ccb"
+    },
+    "runs/fr-0007/worlds/1/corpus/evt-004.md": {
+      "bytes": 267,
+      "sha256": "e00e25e862ddbec34e4d59640872f16db8d65945b9017a3e92298a90810feff0"
+    },
+    "runs/fr-0007/worlds/1/corpus/fac-001.md": {
+      "bytes": 463,
+      "sha256": "d7d48dcf12ff998c2d61298e0084214f98ec00ab9d245df0ba1b32484aac691a"
+    },
+    "runs/fr-0007/worlds/1/corpus/fac-002.md": {
+      "bytes": 468,
+      "sha256": "512a867811df34af8bc6d2375d1d31a95d1e7a10b98cefb29c707517054dc3c4"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-001.md": {
+      "bytes": 242,
+      "sha256": "629d19edc2e24e365b8a72da21df1e9d7cdadf5ec47680753fed314c1dfeb8b7"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-002.md": {
+      "bytes": 227,
+      "sha256": "20352aa07a9fea8d3e7c1d08034bbf2558134922006fd5da50c2eabcee79ff62"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-003.md": {
+      "bytes": 240,
+      "sha256": "57bbaa8b08738a28c97ebee12000695d7f6b7c25ab51fd72aad96d9ad710dc36"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-004.md": {
+      "bytes": 236,
+      "sha256": "342f62afcf598dd8231cb173eaf8e7eb51c0e437b98c6486b9d1ded22ad873af"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-005.md": {
+      "bytes": 233,
+      "sha256": "3ea644abc7c9ab9176c31d41e6bab8e6c2b5b3bb89a06440f76bb42f819987e8"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-006.md": {
+      "bytes": 243,
+      "sha256": "038b48c664d46387e430e0f6dda4d0419aab98ccbf769d5aa73c1ec267e700ab"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-007.md": {
+      "bytes": 237,
+      "sha256": "e302522a3062c760ccf0101dcc32a043a677814c97731581024f4943151e2109"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-008.md": {
+      "bytes": 254,
+      "sha256": "83343b5d48c708012989d7bd84d963baea50de13f78fd2ba6ecb76f60daed03b"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-009.md": {
+      "bytes": 250,
+      "sha256": "ee1da5d71d3db045eb7470ab582a52098d6f3904f9eea0ef417510f73fdc3f76"
+    },
+    "runs/fr-0007/worlds/1/corpus/pla-010.md": {
+      "bytes": 254,
+      "sha256": "4294f9b54c7ba448e906c813cdecb439c0e3d0890ba9978370a0747e8e4603e8"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-001.md": {
+      "bytes": 201,
+      "sha256": "906b876e9ef6b20fb1e8cff23ea74043a0c0df18fdf9ca624b4255c41603c090"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-002.md": {
+      "bytes": 260,
+      "sha256": "eb88d6b0e7b58017933d69e4bc74d1110a0b9414d9609746d2582ba331354fbc"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-003.md": {
+      "bytes": 266,
+      "sha256": "1615ffbf9c8c725382eab4b3de09ceec46cda70926ab111fbb3e72d1a134d9e7"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-004.md": {
+      "bytes": 225,
+      "sha256": "cda9db2da90b97a81b1a8de43801331bca0abc9d2482228d8ba7e45dfd2b2f46"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-005.md": {
+      "bytes": 237,
+      "sha256": "3c167c68cdf2346820f19259dd628cf1e48ea1a8629ab55f0c8d56d91c0d9b34"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-006.md": {
+      "bytes": 226,
+      "sha256": "33319ff64323bd886c105a3102c11f49b1e1f086956deb7c82432b62ac12a96f"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-007.md": {
+      "bytes": 192,
+      "sha256": "1bb3a6e226ec48e07909cd779ead5f2f13c2c9565dda172a5c9aef514e25e2de"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-008.md": {
+      "bytes": 221,
+      "sha256": "86875e838fb56c283938e4229295cd419adb0f619b4997c61240b5716022ed54"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-009.md": {
+      "bytes": 186,
+      "sha256": "3b1b8aa03624444a41a4d578b4ff967ee231f6aec9b25c9fa4e23ae4551e1655"
+    },
+    "runs/fr-0007/worlds/1/corpus/set-010.md": {
+      "bytes": 188,
+      "sha256": "fb322e3f4ed2708b6d328ce2fde3aeb994d19e75ac50ceaccf6e94396785068f"
+    },
+    "runs/fr-0007/worlds/1/corpus/sys-001.md": {
+      "bytes": 177,
+      "sha256": "d33f7fb16cbfb169017dce4c6c592e86f3cce96d7861f7c658aa68e129516735"
+    },
+    "runs/fr-0007/worlds/1/corpus/sys-002.md": {
+      "bytes": 190,
+      "sha256": "4ea0df9c69004145ecd097a39773f94cc4f83ee2807fc74145137f719cf20761"
+    },
+    "runs/fr-0007/worlds/1/corpus/sys-003.md": {
+      "bytes": 183,
+      "sha256": "47f25aa2c46d2ead57beff18b6269de3e7a981fed8fae8407dca901aa44134e3"
+    },
+    "runs/fr-0007/worlds/1/corpus/sys-004.md": {
+      "bytes": 174,
+      "sha256": "ad4a605a3f34b5f12cc788801e9772d63c66f0774129d2c82680ea857e0a3a3e"
+    },
+    "runs/fr-0007/worlds/1/corpus/sys-005.md": {
+      "bytes": 192,
+      "sha256": "78b61ae3cc63eace7c2da7e9667ece0381557378166c0eff046dd2aa0a628c86"
+    },
+    "runs/fr-0007/worlds/1/private/answers.json": {
+      "bytes": 4265,
+      "sha256": "bd059eefe39ebc5211cbcf09af1899761656e5ec51da6c0bf799f7e7ac7af428"
+    },
+    "runs/fr-0007/worlds/1/private/supporting-facts.json": {
+      "bytes": 23106,
+      "sha256": "094c61a7f8658778ed27c556065d91ec4e20bf006c04b4d8ad2e98379856e87d"
+    },
+    "runs/fr-0007/worlds/1/private/world.json": {
+      "bytes": 8166,
+      "sha256": "a5b3a8aca1c00d50aca4e5fbde95d96a220b1102d52bee50163801679b931537"
+    },
+    "runs/fr-0007/worlds/1/public/questions.json": {
+      "bytes": 4261,
+      "sha256": "9d71e54e40b4f16d27861efa24f415ca94deda9b85727af5e06bb7d2248ac68d"
+    },
+    "runs/fr-0008/records.jsonl": {
+      "bytes": 24763,
+      "sha256": "e905074bc31631b6796c7a3ac49a00d32f12e35fdd9e40161a6c6db90506574b"
+    },
+    "runs/fr-0008/responses.jsonl": {
+      "bytes": 62387,
+      "sha256": "1e69c922258244bd32d1036fefac94ca20b26c95775e473ecd9165f4cc9f02ad"
+    },
+    "runs/fr-0008/result.json": {
+      "bytes": 7066,
+      "sha256": "8e358700961bbb0cf56ccd7da65c2a04c5cec123787bf8b6b9fe60103315c253"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-001.md": {
+      "bytes": 190,
+      "sha256": "e1cd3f2ae98df0ed3b0ba3e9f64ce7c5c42fa8a6f544b0c3776b564a4cde5c31"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-002.md": {
+      "bytes": 187,
+      "sha256": "a9ea3df269ab41cd33f12de4a580b2f638f9320c2b1604347eef81162b64f10c"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-003.md": {
+      "bytes": 166,
+      "sha256": "d991f21f8e98c27236a8dd66fbe61250d560031400163f8cb95daa68db687052"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-004.md": {
+      "bytes": 214,
+      "sha256": "abe1c83f29482a2155b0a1b4c8391544b52834f718fc15a711ad27cde6582c40"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-005.md": {
+      "bytes": 156,
+      "sha256": "6e8f3a9c145f3cfc18aac099d04561c1ef381978b87c287a3ebc2d79e697ff35"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-006.md": {
+      "bytes": 176,
+      "sha256": "cb58613ab5fcd6d60f01e557bcdffb64b3666810720c3a70e4a54cb2b732b72d"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-007.md": {
+      "bytes": 168,
+      "sha256": "6a499e39f66c1b40c7f9340ceb2a3d0a61919fbab9fe9cb1405099786172744f"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-008.md": {
+      "bytes": 167,
+      "sha256": "e4256248424c885732463a96c0fccdda14db7ef35650959229f7110fe3b6820c"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-009.md": {
+      "bytes": 171,
+      "sha256": "052d267eb1992f2d403772134e06d702c45c304d0ce3a3e5bd6f117b39074b41"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-010.md": {
+      "bytes": 157,
+      "sha256": "96d14b649ca5cd5251fa9bff6264f212c9065cd674b573444f8ac2437080615d"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-011.md": {
+      "bytes": 192,
+      "sha256": "b69a8f9a4dc599f963a9df132e54387ad4f00fa58596eb22268d1b136f0f9fe4"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-012.md": {
+      "bytes": 170,
+      "sha256": "0d336526ab0acab26c50448b3a70c207dff1ac4e8d01652ab366147d003d78ca"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-013.md": {
+      "bytes": 163,
+      "sha256": "ded0d4fa3f46711da042fde60ddbc2f97172de87a6173d9e8984fb822d4dfd91"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-014.md": {
+      "bytes": 182,
+      "sha256": "ddc6a55d1c75a3e4e9ee968d2170e46efbfa7bd7f789e5d076bd0f74b454b5c4"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-015.md": {
+      "bytes": 163,
+      "sha256": "5f34d0a5b58bdfc199163d58fadbf8a4889b9731aa17a77b6a57c8bf4108aabe"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-016.md": {
+      "bytes": 161,
+      "sha256": "6e66a61fbc841a4e6c7865f00045097402b894cee6d4fca10926d44eb371b4e6"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-017.md": {
+      "bytes": 211,
+      "sha256": "6e420339e50b8feaf41987763c3d9039a788c9d06baec4f3478856123434ac72"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-018.md": {
+      "bytes": 170,
+      "sha256": "9a02a5cb0f5edd04601fc273639db396194a7423dde0fd06c42d2a72c74bd750"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-019.md": {
+      "bytes": 154,
+      "sha256": "317849b5e396d124d86c8f62f7ebe9583888bb3f2a14760ccbf5571febbebbbe"
+    },
+    "runs/fr-0008/worlds/1/corpus/chr-020.md": {
+      "bytes": 159,
+      "sha256": "f060bd1f95584a399212096d5dbc049da15d740620a67395f172f492dd57d376"
+    },
+    "runs/fr-0008/worlds/1/corpus/evt-001.md": {
+      "bytes": 262,
+      "sha256": "171c0961a62df912fe4fc914b03aa56ac0adccd27a2d3eea3721cd233953e4f6"
+    },
+    "runs/fr-0008/worlds/1/corpus/evt-002.md": {
+      "bytes": 215,
+      "sha256": "3c4567524f211401dbc1f8027278833a3cc8c0af93fb4eb91dcc16602ee2d18f"
+    },
+    "runs/fr-0008/worlds/1/corpus/evt-003.md": {
+      "bytes": 258,
+      "sha256": "257b466bf11e005a70e288fe78ef2014e45a99af4a4c1622b458e901a9d43ccb"
+    },
+    "runs/fr-0008/worlds/1/corpus/evt-004.md": {
+      "bytes": 267,
+      "sha256": "e00e25e862ddbec34e4d59640872f16db8d65945b9017a3e92298a90810feff0"
+    },
+    "runs/fr-0008/worlds/1/corpus/fac-001.md": {
+      "bytes": 463,
+      "sha256": "d7d48dcf12ff998c2d61298e0084214f98ec00ab9d245df0ba1b32484aac691a"
+    },
+    "runs/fr-0008/worlds/1/corpus/fac-002.md": {
+      "bytes": 468,
+      "sha256": "512a867811df34af8bc6d2375d1d31a95d1e7a10b98cefb29c707517054dc3c4"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-001.md": {
+      "bytes": 242,
+      "sha256": "629d19edc2e24e365b8a72da21df1e9d7cdadf5ec47680753fed314c1dfeb8b7"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-002.md": {
+      "bytes": 227,
+      "sha256": "20352aa07a9fea8d3e7c1d08034bbf2558134922006fd5da50c2eabcee79ff62"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-003.md": {
+      "bytes": 240,
+      "sha256": "57bbaa8b08738a28c97ebee12000695d7f6b7c25ab51fd72aad96d9ad710dc36"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-004.md": {
+      "bytes": 236,
+      "sha256": "342f62afcf598dd8231cb173eaf8e7eb51c0e437b98c6486b9d1ded22ad873af"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-005.md": {
+      "bytes": 233,
+      "sha256": "3ea644abc7c9ab9176c31d41e6bab8e6c2b5b3bb89a06440f76bb42f819987e8"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-006.md": {
+      "bytes": 243,
+      "sha256": "038b48c664d46387e430e0f6dda4d0419aab98ccbf769d5aa73c1ec267e700ab"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-007.md": {
+      "bytes": 237,
+      "sha256": "e302522a3062c760ccf0101dcc32a043a677814c97731581024f4943151e2109"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-008.md": {
+      "bytes": 254,
+      "sha256": "83343b5d48c708012989d7bd84d963baea50de13f78fd2ba6ecb76f60daed03b"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-009.md": {
+      "bytes": 250,
+      "sha256": "ee1da5d71d3db045eb7470ab582a52098d6f3904f9eea0ef417510f73fdc3f76"
+    },
+    "runs/fr-0008/worlds/1/corpus/pla-010.md": {
+      "bytes": 254,
+      "sha256": "4294f9b54c7ba448e906c813cdecb439c0e3d0890ba9978370a0747e8e4603e8"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-001.md": {
+      "bytes": 201,
+      "sha256": "906b876e9ef6b20fb1e8cff23ea74043a0c0df18fdf9ca624b4255c41603c090"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-002.md": {
+      "bytes": 260,
+      "sha256": "eb88d6b0e7b58017933d69e4bc74d1110a0b9414d9609746d2582ba331354fbc"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-003.md": {
+      "bytes": 266,
+      "sha256": "1615ffbf9c8c725382eab4b3de09ceec46cda70926ab111fbb3e72d1a134d9e7"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-004.md": {
+      "bytes": 225,
+      "sha256": "cda9db2da90b97a81b1a8de43801331bca0abc9d2482228d8ba7e45dfd2b2f46"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-005.md": {
+      "bytes": 237,
+      "sha256": "3c167c68cdf2346820f19259dd628cf1e48ea1a8629ab55f0c8d56d91c0d9b34"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-006.md": {
+      "bytes": 226,
+      "sha256": "33319ff64323bd886c105a3102c11f49b1e1f086956deb7c82432b62ac12a96f"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-007.md": {
+      "bytes": 192,
+      "sha256": "1bb3a6e226ec48e07909cd779ead5f2f13c2c9565dda172a5c9aef514e25e2de"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-008.md": {
+      "bytes": 221,
+      "sha256": "86875e838fb56c283938e4229295cd419adb0f619b4997c61240b5716022ed54"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-009.md": {
+      "bytes": 186,
+      "sha256": "3b1b8aa03624444a41a4d578b4ff967ee231f6aec9b25c9fa4e23ae4551e1655"
+    },
+    "runs/fr-0008/worlds/1/corpus/set-010.md": {
+      "bytes": 188,
+      "sha256": "fb322e3f4ed2708b6d328ce2fde3aeb994d19e75ac50ceaccf6e94396785068f"
+    },
+    "runs/fr-0008/worlds/1/corpus/sys-001.md": {
+      "bytes": 177,
+      "sha256": "d33f7fb16cbfb169017dce4c6c592e86f3cce96d7861f7c658aa68e129516735"
+    },
+    "runs/fr-0008/worlds/1/corpus/sys-002.md": {
+      "bytes": 190,
+      "sha256": "4ea0df9c69004145ecd097a39773f94cc4f83ee2807fc74145137f719cf20761"
+    },
+    "runs/fr-0008/worlds/1/corpus/sys-003.md": {
+      "bytes": 183,
+      "sha256": "47f25aa2c46d2ead57beff18b6269de3e7a981fed8fae8407dca901aa44134e3"
+    },
+    "runs/fr-0008/worlds/1/corpus/sys-004.md": {
+      "bytes": 174,
+      "sha256": "ad4a605a3f34b5f12cc788801e9772d63c66f0774129d2c82680ea857e0a3a3e"
+    },
+    "runs/fr-0008/worlds/1/corpus/sys-005.md": {
+      "bytes": 192,
+      "sha256": "78b61ae3cc63eace7c2da7e9667ece0381557378166c0eff046dd2aa0a628c86"
+    },
+    "runs/fr-0008/worlds/1/private/answers.json": {
+      "bytes": 4265,
+      "sha256": "bd059eefe39ebc5211cbcf09af1899761656e5ec51da6c0bf799f7e7ac7af428"
+    },
+    "runs/fr-0008/worlds/1/private/supporting-facts.json": {
+      "bytes": 23106,
+      "sha256": "094c61a7f8658778ed27c556065d91ec4e20bf006c04b4d8ad2e98379856e87d"
+    },
+    "runs/fr-0008/worlds/1/private/world.json": {
+      "bytes": 8166,
+      "sha256": "a5b3a8aca1c00d50aca4e5fbde95d96a220b1102d52bee50163801679b931537"
+    },
+    "runs/fr-0008/worlds/1/public/questions.json": {
+      "bytes": 4261,
+      "sha256": "9d71e54e40b4f16d27861efa24f415ca94deda9b85727af5e06bb7d2248ac68d"
+    },
+    "runs/fr-0009/records.jsonl": {
+      "bytes": 24811,
+      "sha256": "d5143de391e1ec19bc4898b6809b54568d9edef1e0504f9f5d42236cb32253f3"
+    },
+    "runs/fr-0009/responses.jsonl": {
+      "bytes": 62803,
+      "sha256": "801cbdeda2c2268a515a8936c62f735a5b03527d47762916280a4c79b2b976f8"
+    },
+    "runs/fr-0009/result.json": {
+      "bytes": 7083,
+      "sha256": "da5c610a57bedfa210dbc1d16e42f3584ee90775a7953bfcc80c59ef8841391b"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-001.md": {
+      "bytes": 211,
+      "sha256": "7db67dccd3bb5df0c802cf137a946e8f340aaf50c06da759063fc7ece77ac12a"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-002.md": {
+      "bytes": 174,
+      "sha256": "e495b1a83c11bffdb3e4b2ddd47df434543cdd0e2d1e72c975985e3be472bf0d"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-003.md": {
+      "bytes": 190,
+      "sha256": "cec4fe6ee8b81b3b583d86fa7b8c03d24d23259be9f001d32cbff2b5c0ae9995"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-004.md": {
+      "bytes": 189,
+      "sha256": "d7d09db6ac5f2e918b971b0290fdd519b1e3c84b7c4849c0ac8ccc75e91b25fb"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-005.md": {
+      "bytes": 156,
+      "sha256": "3e4c79ab4b67e9660aacb0d413b0adf61770f792b1d522fb1e47795fd0919d0b"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-006.md": {
+      "bytes": 175,
+      "sha256": "5288cc5a024849803284b5b7128bd669bc62a4ac557fc2e0729cf223efee638e"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-007.md": {
+      "bytes": 174,
+      "sha256": "ee7cf67a28078b37f05927d4fcb441ff6fb211e989926fd4bcfd64759b5b21e9"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-008.md": {
+      "bytes": 227,
+      "sha256": "40102ce0310a904e6dfdcfbdcbdf0e874237f29a8866d15b4f86b5976355eb26"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-009.md": {
+      "bytes": 152,
+      "sha256": "f0807ef4d907d1e2bc86140b2ee1033483c3667118266f426bcd188fb3063381"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-010.md": {
+      "bytes": 169,
+      "sha256": "4dcc86ba3ebec4c83518b05eff68e5a31eb651c31b3343b80661b43fb3a624b8"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-011.md": {
+      "bytes": 154,
+      "sha256": "bfe1e63855417f5f2c759aac57cd085c0ad998fbcbf8dcc87f816593cf5c171d"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-012.md": {
+      "bytes": 184,
+      "sha256": "bcff67cd5910c46e4b2c5a27526419ceb43091ee527ab098f45aab5e5900aa91"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-013.md": {
+      "bytes": 151,
+      "sha256": "37c1b346496143f86f5f780127c1e15bcd324535b708a27ddf164714deba62de"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-014.md": {
+      "bytes": 168,
+      "sha256": "278b85df6d3bfae983ac04180cb645ade22018fd03bd83f1679a23a61fef4242"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-015.md": {
+      "bytes": 175,
+      "sha256": "d3d3b92c3348e952a7881e8142c844cb8ad869c0118426fcd32ed33edecb6820"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-016.md": {
+      "bytes": 182,
+      "sha256": "e925df762f82e85424b28867858cca8312387589af6447d800277560aa7a9c4f"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-017.md": {
+      "bytes": 175,
+      "sha256": "98d9debddd60895bf5a6ca3a97e5569321737baac40c58b805642a4925d87026"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-018.md": {
+      "bytes": 184,
+      "sha256": "6113fc4531e89fb3e6fbca3896772d1a209949a4db068c5f26774736c6afbdf5"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-019.md": {
+      "bytes": 182,
+      "sha256": "4f2a3b3b4f1ce3d8d0ad7bb6a6c01f46bd6028bbd409b1216d906842a23f655c"
+    },
+    "runs/fr-0009/worlds/1/corpus/chr-020.md": {
+      "bytes": 175,
+      "sha256": "64b197bb6b3ee2cfde421b9ae4fde4e7905a2fce59f8d83b0abeea704812a8ad"
+    },
+    "runs/fr-0009/worlds/1/corpus/evt-001.md": {
+      "bytes": 217,
+      "sha256": "8fdfffaa118ddda0587b5a4c5abd976a61de3d6543e2a855e43d7c2c47c29522"
+    },
+    "runs/fr-0009/worlds/1/corpus/evt-002.md": {
+      "bytes": 255,
+      "sha256": "da91430dd88117a88eaf30dd13022b9a9d1a13b2c56215155708e3c69dfc1a24"
+    },
+    "runs/fr-0009/worlds/1/corpus/evt-003.md": {
+      "bytes": 250,
+      "sha256": "aab7d6a3f940b8f4f5ef96ea7a5004b35e50ae6ec0b7d33657ed2673c61df3bd"
+    },
+    "runs/fr-0009/worlds/1/corpus/evt-004.md": {
+      "bytes": 238,
+      "sha256": "cb0b4e3637b642c93251a38acc6f000c8a14d71640b11555af2901cc11aaa74b"
+    },
+    "runs/fr-0009/worlds/1/corpus/fac-001.md": {
+      "bytes": 458,
+      "sha256": "dc1817ef28b4de41222cd16266891bc4f6ec6f92fdf576e29d7481e70041f367"
+    },
+    "runs/fr-0009/worlds/1/corpus/fac-002.md": {
+      "bytes": 509,
+      "sha256": "96bb411c91995d45120d5931572747ad9fed05061dec189cd8f8f1db905695a4"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-001.md": {
+      "bytes": 248,
+      "sha256": "662a586899d2cd1387f981f8429b2ebf7ab6b8d5beb659ead88c429c866ec7d2"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-002.md": {
+      "bytes": 235,
+      "sha256": "6047cfb86965ede442b1e53f0388803f69d4d8bb399b727a9b4e93319814c3d3"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-003.md": {
+      "bytes": 236,
+      "sha256": "7411f2e770ee6d860953e70ba47338e3fad8db78aa6753d274fd38242ac78843"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-004.md": {
+      "bytes": 251,
+      "sha256": "69602e2434fddebc50cdd98e68479efacdaab2bb2aab5ae8802a0269959d7757"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-005.md": {
+      "bytes": 243,
+      "sha256": "09b6d7531b546e49a4456932363dd3274c34d20902af1de10ab7966cc88610ce"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-006.md": {
+      "bytes": 248,
+      "sha256": "cce885c8b6a1c4511c4e30041ace894639dd8d57d51bd5803714f33bf3aace83"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-007.md": {
+      "bytes": 228,
+      "sha256": "2a060cf6f2268b26d394b55a2fee88b3dbe0c4d607816b8930984bf6b3172929"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-008.md": {
+      "bytes": 239,
+      "sha256": "0f285331c32aa14ac4247df99f45800a0780896fdd1d8eaabf281097e3aaefc1"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-009.md": {
+      "bytes": 221,
+      "sha256": "1c7fa0faed0921f474a00ca41c9b34e7d68c0a8ac128109d0dee5657fd2f9f30"
+    },
+    "runs/fr-0009/worlds/1/corpus/pla-010.md": {
+      "bytes": 231,
+      "sha256": "56c0a062f8a08ea7cfd6d85b5a83137865c436170deb9a510eb44ffc7c355b32"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-001.md": {
+      "bytes": 251,
+      "sha256": "b0b57c1b719233641ab9fc105bc3dbb10a4d2d1b99fabd8ba753deaba0ff5778"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-002.md": {
+      "bytes": 195,
+      "sha256": "4555566159275417709de215f19708fb011e4fc6615084a0fc355066f7d1b1b8"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-003.md": {
+      "bytes": 260,
+      "sha256": "5c23cf0a6a6ad1d062c445e7fa1a087752d58ad9c1b09083b17690abf615ee5a"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-004.md": {
+      "bytes": 217,
+      "sha256": "3854f46ad561507f042864e040eafcdd3120138ee7918bcda08704ba31bbbab0"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-005.md": {
+      "bytes": 207,
+      "sha256": "0ba63f5592b8a159546007260164b63dbf4d8d35f4f04166b30fcd1929a15aec"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-006.md": {
+      "bytes": 204,
+      "sha256": "8984b2d366e2e38c0702c3c653541d7ec7f44cb7bb388781aa21f5e26d75c3ce"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-007.md": {
+      "bytes": 200,
+      "sha256": "15618d5d246e3e7e72ef228b8c80aa09e64714f9a98ada99d38c9148fc50921b"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-008.md": {
+      "bytes": 282,
+      "sha256": "be7a79938604ae43a128eb0edb1f12d847d03de60bc11dfa8a4438f1fb1e1e3a"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-009.md": {
+      "bytes": 200,
+      "sha256": "97a1826aaca05067a8197f35722f53c63cb305177b637a180c3e9413ebfeec0b"
+    },
+    "runs/fr-0009/worlds/1/corpus/set-010.md": {
+      "bytes": 202,
+      "sha256": "006b079a2265d746694db901215851ae7952e1313418de3ef7cf596934b7698b"
+    },
+    "runs/fr-0009/worlds/1/corpus/sys-001.md": {
+      "bytes": 190,
+      "sha256": "9f884843e8386cd64dfd223e8730831bc27b00a66bc80abede12c512599f9e03"
+    },
+    "runs/fr-0009/worlds/1/corpus/sys-002.md": {
+      "bytes": 180,
+      "sha256": "6c23e3a927b62fff06e76a590f630fd2997c5935b327748df9bd0cf5857b83df"
+    },
+    "runs/fr-0009/worlds/1/corpus/sys-003.md": {
+      "bytes": 182,
+      "sha256": "827543a2204e0235c2508392bcfe1ae6e8ef57c4a7eaff2baaf1e41c6c7cb673"
+    },
+    "runs/fr-0009/worlds/1/corpus/sys-004.md": {
+      "bytes": 173,
+      "sha256": "d0bd65cd30b3921e3e0fe11c0b3207fd517087abb9663ae770e55d270581993c"
+    },
+    "runs/fr-0009/worlds/1/corpus/sys-005.md": {
+      "bytes": 185,
+      "sha256": "f329b270e6d1b0c2dc44fecf486d315ecf154a52f3549fe7afedb281f2e43ef5"
+    },
+    "runs/fr-0009/worlds/1/private/answers.json": {
+      "bytes": 4297,
+      "sha256": "3393ecfc76977576c54094accfb935d96316b5e9a1d007d67aae40f9fd0514ff"
+    },
+    "runs/fr-0009/worlds/1/private/supporting-facts.json": {
+      "bytes": 24273,
+      "sha256": "14a653411aa1ccd9ac466fb8408718b5c75a0130693787f60419baef019a3140"
+    },
+    "runs/fr-0009/worlds/1/private/world.json": {
+      "bytes": 8184,
+      "sha256": "23c737b181565595d155d2d9307d0e05517ce6467fe891009119013eb8ffdb4c"
+    },
+    "runs/fr-0009/worlds/1/public/questions.json": {
+      "bytes": 4377,
+      "sha256": "017d26c1db2ed00d342f5a5e394a110e4eba2ff66a232e0c96dbe859dfcdfd61"
+    },
+    "runs/fr-0010/records.jsonl": {
+      "bytes": 26857,
+      "sha256": "38c6c512ee441b5d0bbeea48a4fa55d212b4e15d7b350fb311b98821db5580ad"
+    },
+    "runs/fr-0010/responses.jsonl": {
+      "bytes": 219981,
+      "sha256": "99999178aba0957cbb01a507c8cc0984249c7b4efdec892ac170a7351e6de5f5"
+    },
+    "runs/fr-0010/result.json": {
+      "bytes": 7116,
+      "sha256": "94b374d03c6de6bd6c9906bac70cb4dac9f1dce1899f155738e7d00b86c91afd"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-001.md": {
+      "bytes": 211,
+      "sha256": "7db67dccd3bb5df0c802cf137a946e8f340aaf50c06da759063fc7ece77ac12a"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-002.md": {
+      "bytes": 174,
+      "sha256": "e495b1a83c11bffdb3e4b2ddd47df434543cdd0e2d1e72c975985e3be472bf0d"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-003.md": {
+      "bytes": 190,
+      "sha256": "cec4fe6ee8b81b3b583d86fa7b8c03d24d23259be9f001d32cbff2b5c0ae9995"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-004.md": {
+      "bytes": 189,
+      "sha256": "d7d09db6ac5f2e918b971b0290fdd519b1e3c84b7c4849c0ac8ccc75e91b25fb"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-005.md": {
+      "bytes": 156,
+      "sha256": "3e4c79ab4b67e9660aacb0d413b0adf61770f792b1d522fb1e47795fd0919d0b"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-006.md": {
+      "bytes": 175,
+      "sha256": "5288cc5a024849803284b5b7128bd669bc62a4ac557fc2e0729cf223efee638e"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-007.md": {
+      "bytes": 174,
+      "sha256": "ee7cf67a28078b37f05927d4fcb441ff6fb211e989926fd4bcfd64759b5b21e9"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-008.md": {
+      "bytes": 227,
+      "sha256": "40102ce0310a904e6dfdcfbdcbdf0e874237f29a8866d15b4f86b5976355eb26"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-009.md": {
+      "bytes": 152,
+      "sha256": "f0807ef4d907d1e2bc86140b2ee1033483c3667118266f426bcd188fb3063381"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-010.md": {
+      "bytes": 169,
+      "sha256": "4dcc86ba3ebec4c83518b05eff68e5a31eb651c31b3343b80661b43fb3a624b8"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-011.md": {
+      "bytes": 154,
+      "sha256": "bfe1e63855417f5f2c759aac57cd085c0ad998fbcbf8dcc87f816593cf5c171d"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-012.md": {
+      "bytes": 184,
+      "sha256": "bcff67cd5910c46e4b2c5a27526419ceb43091ee527ab098f45aab5e5900aa91"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-013.md": {
+      "bytes": 151,
+      "sha256": "37c1b346496143f86f5f780127c1e15bcd324535b708a27ddf164714deba62de"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-014.md": {
+      "bytes": 168,
+      "sha256": "278b85df6d3bfae983ac04180cb645ade22018fd03bd83f1679a23a61fef4242"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-015.md": {
+      "bytes": 175,
+      "sha256": "d3d3b92c3348e952a7881e8142c844cb8ad869c0118426fcd32ed33edecb6820"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-016.md": {
+      "bytes": 182,
+      "sha256": "e925df762f82e85424b28867858cca8312387589af6447d800277560aa7a9c4f"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-017.md": {
+      "bytes": 175,
+      "sha256": "98d9debddd60895bf5a6ca3a97e5569321737baac40c58b805642a4925d87026"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-018.md": {
+      "bytes": 184,
+      "sha256": "6113fc4531e89fb3e6fbca3896772d1a209949a4db068c5f26774736c6afbdf5"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-019.md": {
+      "bytes": 182,
+      "sha256": "4f2a3b3b4f1ce3d8d0ad7bb6a6c01f46bd6028bbd409b1216d906842a23f655c"
+    },
+    "runs/fr-0010/worlds/1/corpus/chr-020.md": {
+      "bytes": 175,
+      "sha256": "64b197bb6b3ee2cfde421b9ae4fde4e7905a2fce59f8d83b0abeea704812a8ad"
+    },
+    "runs/fr-0010/worlds/1/corpus/evt-001.md": {
+      "bytes": 217,
+      "sha256": "8fdfffaa118ddda0587b5a4c5abd976a61de3d6543e2a855e43d7c2c47c29522"
+    },
+    "runs/fr-0010/worlds/1/corpus/evt-002.md": {
+      "bytes": 255,
+      "sha256": "da91430dd88117a88eaf30dd13022b9a9d1a13b2c56215155708e3c69dfc1a24"
+    },
+    "runs/fr-0010/worlds/1/corpus/evt-003.md": {
+      "bytes": 250,
+      "sha256": "aab7d6a3f940b8f4f5ef96ea7a5004b35e50ae6ec0b7d33657ed2673c61df3bd"
+    },
+    "runs/fr-0010/worlds/1/corpus/evt-004.md": {
+      "bytes": 238,
+      "sha256": "cb0b4e3637b642c93251a38acc6f000c8a14d71640b11555af2901cc11aaa74b"
+    },
+    "runs/fr-0010/worlds/1/corpus/fac-001.md": {
+      "bytes": 458,
+      "sha256": "dc1817ef28b4de41222cd16266891bc4f6ec6f92fdf576e29d7481e70041f367"
+    },
+    "runs/fr-0010/worlds/1/corpus/fac-002.md": {
+      "bytes": 509,
+      "sha256": "96bb411c91995d45120d5931572747ad9fed05061dec189cd8f8f1db905695a4"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-001.md": {
+      "bytes": 248,
+      "sha256": "662a586899d2cd1387f981f8429b2ebf7ab6b8d5beb659ead88c429c866ec7d2"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-002.md": {
+      "bytes": 235,
+      "sha256": "6047cfb86965ede442b1e53f0388803f69d4d8bb399b727a9b4e93319814c3d3"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-003.md": {
+      "bytes": 236,
+      "sha256": "7411f2e770ee6d860953e70ba47338e3fad8db78aa6753d274fd38242ac78843"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-004.md": {
+      "bytes": 251,
+      "sha256": "69602e2434fddebc50cdd98e68479efacdaab2bb2aab5ae8802a0269959d7757"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-005.md": {
+      "bytes": 243,
+      "sha256": "09b6d7531b546e49a4456932363dd3274c34d20902af1de10ab7966cc88610ce"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-006.md": {
+      "bytes": 248,
+      "sha256": "cce885c8b6a1c4511c4e30041ace894639dd8d57d51bd5803714f33bf3aace83"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-007.md": {
+      "bytes": 228,
+      "sha256": "2a060cf6f2268b26d394b55a2fee88b3dbe0c4d607816b8930984bf6b3172929"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-008.md": {
+      "bytes": 239,
+      "sha256": "0f285331c32aa14ac4247df99f45800a0780896fdd1d8eaabf281097e3aaefc1"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-009.md": {
+      "bytes": 221,
+      "sha256": "1c7fa0faed0921f474a00ca41c9b34e7d68c0a8ac128109d0dee5657fd2f9f30"
+    },
+    "runs/fr-0010/worlds/1/corpus/pla-010.md": {
+      "bytes": 231,
+      "sha256": "56c0a062f8a08ea7cfd6d85b5a83137865c436170deb9a510eb44ffc7c355b32"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-001.md": {
+      "bytes": 251,
+      "sha256": "b0b57c1b719233641ab9fc105bc3dbb10a4d2d1b99fabd8ba753deaba0ff5778"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-002.md": {
+      "bytes": 195,
+      "sha256": "4555566159275417709de215f19708fb011e4fc6615084a0fc355066f7d1b1b8"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-003.md": {
+      "bytes": 260,
+      "sha256": "5c23cf0a6a6ad1d062c445e7fa1a087752d58ad9c1b09083b17690abf615ee5a"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-004.md": {
+      "bytes": 217,
+      "sha256": "3854f46ad561507f042864e040eafcdd3120138ee7918bcda08704ba31bbbab0"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-005.md": {
+      "bytes": 207,
+      "sha256": "0ba63f5592b8a159546007260164b63dbf4d8d35f4f04166b30fcd1929a15aec"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-006.md": {
+      "bytes": 204,
+      "sha256": "8984b2d366e2e38c0702c3c653541d7ec7f44cb7bb388781aa21f5e26d75c3ce"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-007.md": {
+      "bytes": 200,
+      "sha256": "15618d5d246e3e7e72ef228b8c80aa09e64714f9a98ada99d38c9148fc50921b"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-008.md": {
+      "bytes": 282,
+      "sha256": "be7a79938604ae43a128eb0edb1f12d847d03de60bc11dfa8a4438f1fb1e1e3a"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-009.md": {
+      "bytes": 200,
+      "sha256": "97a1826aaca05067a8197f35722f53c63cb305177b637a180c3e9413ebfeec0b"
+    },
+    "runs/fr-0010/worlds/1/corpus/set-010.md": {
+      "bytes": 202,
+      "sha256": "006b079a2265d746694db901215851ae7952e1313418de3ef7cf596934b7698b"
+    },
+    "runs/fr-0010/worlds/1/corpus/sys-001.md": {
+      "bytes": 190,
+      "sha256": "9f884843e8386cd64dfd223e8730831bc27b00a66bc80abede12c512599f9e03"
+    },
+    "runs/fr-0010/worlds/1/corpus/sys-002.md": {
+      "bytes": 180,
+      "sha256": "6c23e3a927b62fff06e76a590f630fd2997c5935b327748df9bd0cf5857b83df"
+    },
+    "runs/fr-0010/worlds/1/corpus/sys-003.md": {
+      "bytes": 182,
+      "sha256": "827543a2204e0235c2508392bcfe1ae6e8ef57c4a7eaff2baaf1e41c6c7cb673"
+    },
+    "runs/fr-0010/worlds/1/corpus/sys-004.md": {
+      "bytes": 173,
+      "sha256": "d0bd65cd30b3921e3e0fe11c0b3207fd517087abb9663ae770e55d270581993c"
+    },
+    "runs/fr-0010/worlds/1/corpus/sys-005.md": {
+      "bytes": 185,
+      "sha256": "f329b270e6d1b0c2dc44fecf486d315ecf154a52f3549fe7afedb281f2e43ef5"
+    },
+    "runs/fr-0010/worlds/1/private/answers.json": {
+      "bytes": 4297,
+      "sha256": "3393ecfc76977576c54094accfb935d96316b5e9a1d007d67aae40f9fd0514ff"
+    },
+    "runs/fr-0010/worlds/1/private/supporting-facts.json": {
+      "bytes": 24273,
+      "sha256": "14a653411aa1ccd9ac466fb8408718b5c75a0130693787f60419baef019a3140"
+    },
+    "runs/fr-0010/worlds/1/private/world.json": {
+      "bytes": 8184,
+      "sha256": "23c737b181565595d155d2d9307d0e05517ce6467fe891009119013eb8ffdb4c"
+    },
+    "runs/fr-0010/worlds/1/public/questions.json": {
+      "bytes": 4377,
+      "sha256": "017d26c1db2ed00d342f5a5e394a110e4eba2ff66a232e0c96dbe859dfcdfd61"
+    },
+    "scripts/analyze.py": {
+      "bytes": 31252,
+      "sha256": "1a6ec6b54496309cbd2e7d450c79eee46dd82497f2ceef01074e3a8996ca27db"
+    },
+    "scripts/archive.py": {
+      "bytes": 2554,
+      "sha256": "9bec7f04a4ab3c096d44d26ead7d0aa31b0ac58514de15667359d745251fef51"
+    },
+    "scripts/execute.py": {
+      "bytes": 4543,
+      "sha256": "6eb9010130e529d65ea860e1aa5ba55327e7b480c935ea746ee107f10b1419b0"
+    },
+    "scripts/investigate_exp002.py": {
+      "bytes": 3364,
+      "sha256": "f7fed5add8ee08fd337322eda7d132b0b3209f382ba7315eff03d479b96cdda7"
+    },
+    "scripts/preflight.py": {
+      "bytes": 2741,
+      "sha256": "dce2d477b4b60d88ada2ee587260e69e976d5912676f40dbc4c8f1a3f555c67d"
+    },
+    "scripts/preregister.py": {
+      "bytes": 2112,
+      "sha256": "1f71fcd5bab7efd070b195ccc438a08f8b7bfcdf224b0cca9e1796424ca20ccb"
+    },
+    "seeds.json": {
+      "bytes": 2435,
+      "sha256": "3549fcd7c5052b38b4b856e763be5e5922451b1ad5877de19e8c5deb0b49c38b"
+    },
+    "traces.json": {
+      "bytes": 30027,
+      "sha256": "968ac621d7968118c4c15f21686e799744787d142155c7ccd9ff643563b62c94"
+    },
+    "verification.json": {
+      "bytes": 12649,
+      "sha256": "6d1ce80048f5c50e1527c0fb75e91d2256efb0edff85e6a91f8a30858fb7a0cb"
+    }
+  }
+}

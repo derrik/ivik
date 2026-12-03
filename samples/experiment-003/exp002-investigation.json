@@ -1,0 +1,271 @@
+{
+  "candidates": {
+    "llm-corpus": {
+      "malformed": 15,
+      "malformed_by_category": {
+        "multihop": 5,
+        "unanswerable": 10
+      },
+      "malformed_prose_then_valid_json": 15,
+      "malformed_records": [
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q016",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Soukriadal Collective\"}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q019",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Soukriadal Collective\"}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Tistoupul\"}",
+          "world": 1
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q025",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q026",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q027",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Riatros Fakrum\"}",
+          "world": 1
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q028",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q029",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Biseth Kuvro\"}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q017",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Seren\"}",
+          "world": 2
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Briathevrae\"}",
+          "world": 2
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q025",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 2
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q026",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Trupu Vaniam\"}",
+          "world": 2
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q027",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 2
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q028",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 2
+        },
+        {
+          "category": "unanswerable",
+          "prose_then_valid_json": true,
+          "question_id": "q029",
+          "trailing_json": "{\"status\":\"answer\",\"value\":\"Thoudrihi Krebobia\"}",
+          "world": 2
+        }
+      ],
+      "path_vs_correct_answerable": null,
+      "path_vs_correct_by_category": null
+    },
+    "llm-grep": {
+      "malformed": 2,
+      "malformed_by_category": {
+        "multihop": 2
+      },
+      "malformed_prose_then_valid_json": 2,
+      "malformed_records": [
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q017",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        }
+      ],
+      "path_vs_correct_answerable": {
+        "path_complete_correct_True": 30,
+        "path_incomplete_correct_False": 18
+      },
+      "path_vs_correct_by_category": {
+        "correction": {
+          "path_complete_correct_True": 8
+        },
+        "direct": {
+          "path_complete_correct_True": 5,
+          "path_incomplete_correct_False": 5
+        },
+        "multihop": {
+          "path_complete_correct_True": 2,
+          "path_incomplete_correct_False": 8
+        },
+        "paraphrase": {
+          "path_complete_correct_True": 5,
+          "path_incomplete_correct_False": 5
+        },
+        "reverse": {
+          "path_complete_correct_True": 10
+        }
+      }
+    },
+    "llm-none": {
+      "malformed": 6,
+      "malformed_by_category": {
+        "multihop": 6
+      },
+      "malformed_prose_then_valid_json": 6,
+      "malformed_records": [
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q016",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q018",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q019",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q016",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 2
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 2
+        }
+      ],
+      "path_vs_correct_answerable": null,
+      "path_vs_correct_by_category": null
+    },
+    "llm-sqlite-fts": {
+      "malformed": 2,
+      "malformed_by_category": {
+        "multihop": 2
+      },
+      "malformed_prose_then_valid_json": 2,
+      "malformed_records": [
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q017",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        },
+        {
+          "category": "multihop",
+          "prose_then_valid_json": true,
+          "question_id": "q020",
+          "trailing_json": "{\"status\":\"abstain\",\"value\":null}",
+          "world": 1
+        }
+      ],
+      "path_vs_correct_answerable": {
+        "path_complete_correct_True": 30,
+        "path_incomplete_correct_False": 18
+      },
+      "path_vs_correct_by_category": {
+        "correction": {
+          "path_complete_correct_True": 8
+        },
+        "direct": {
+          "path_complete_correct_True": 5,
+          "path_incomplete_correct_False": 5
+        },
+        "multihop": {
+          "path_complete_correct_True": 2,
+          "path_incomplete_correct_False": 8
+        },
+        "paraphrase": {
+          "path_complete_correct_True": 5,
+          "path_incomplete_correct_False": 5
+        },
+        "reverse": {
+          "path_complete_correct_True": 10
+        }
+      }
+    }
+  },
+  "recorded_records_sha256": "6dd99aef907c785b9a3c31e45b007a997505d4ab9ca442763712150e10f11455",
+  "records_sha256": "6dd99aef907c785b9a3c31e45b007a997505d4ab9ca442763712150e10f11455",
+  "run": "fr-0002"
+}

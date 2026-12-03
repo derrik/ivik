@@ -1,0 +1,2736 @@
+{
+  "arms": {
+    "A": "passive (one-shot)",
+    "B": "active (iterative, <=3 searches)"
+  },
+  "design": "preregistered paired pilot (development-role worlds)",
+  "experiment": "IVIK Experiment 003 - Active Recall",
+  "marginal": {
+    "delta_factual_accuracy": 0.07499999999999996,
+    "delta_overall_accuracy": 0.06206896551724139,
+    "extra_calls_per_net_correct_answer": 30.555555555555557,
+    "extra_calls_per_question": 1.896551724137931,
+    "extra_cost_usd_per_question": 0.003074462068965518,
+    "extra_dollars_per_net_correct_answer": 0.04953300000000001,
+    "extra_end_to_end_seconds_per_question": 1.7319767429525483,
+    "extra_seconds_per_net_correct_answer": 27.904069747568837,
+    "net_correct_answers": 9,
+    "overall_accuracy_points_per_extra_call": 3.2727272727272734,
+    "overall_accuracy_points_per_extra_dollar_per_question": 2018.8561161246037,
+    "overall_accuracy_points_per_extra_second": 3.5837066386602117
+  },
+  "paired": {
+    "answerable": {
+      "both_correct": 72,
+      "both_wrong": 29,
+      "difference_B_minus_A": 0.075,
+      "lost_by_B": 5,
+      "mcnemar_exact_p": 0.063568115234375,
+      "n": 120,
+      "net": 9,
+      "rescued_by_B": 14
+    },
+    "both_wrong_questions": [
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Lekreith on the planet Ropoux"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 13,
+        "category": "paraphrase",
+        "expected": "Lekreith",
+        "question": "As of year 13: Where does Pagos Rikofia currently reside?",
+        "question_id": "q006",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Gevrae on the planet Drinis"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 14,
+        "category": "paraphrase",
+        "expected": "Gevrae",
+        "question": "As of year 14: Where does Loutoth Krodotraen currently reside?",
+        "question_id": "q009",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Gevrae on the planet Drinis"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 5,
+        "category": "paraphrase",
+        "expected": "Gevrae",
+        "question": "As of year 5: Where does Kriakouner Drovotrous currently reside?",
+        "question_id": "q010",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 5,
+        "category": "multihop",
+        "expected": "Droushu",
+        "question": "As of year 5: In which star system is the settlement where Tokae Pagreis lives?",
+        "question_id": "q016",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Draegaem\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the search results, Ruhous Niafaestouth lives in Draegaem. I need to find which faction controls Draegaem, but the searches didn't return controlling faction information for Draegaem. However, Ruhous Niafaestouth is a member of the Lougun Dominion, but that doesn't necessarily mean the Lougun Dominion controls Draegaem.\n\nI cannot establish which faction controls Draegaem from the available information.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 13,
+        "category": "multihop",
+        "expected": "Lougun Dominion",
+        "question": "As of year 13: Which faction controls the settlement where Ruhous Niafaestouth lives?",
+        "question_id": "q017",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "execution:tool_limit",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "tool_limit",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 5,
+        "category": "multihop",
+        "expected": "Kriabri",
+        "question": "As of year 5: In which star system is the settlement where Kroudum Maekul lives?",
+        "question_id": "q018",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.3333333333333333,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 5,
+        "category": "multihop",
+        "expected": "Stiashou",
+        "question": "As of year 5: In which star system is the settlement where Koudu Breithiath lives?",
+        "question_id": "q019",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 14,
+        "category": "multihop",
+        "expected": "Lehodo",
+        "question": "As of year 14: In which star system is the settlement where Hofaeroum Haepaehu lives?",
+        "question_id": "q020",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Rikibem on the planet Shougral"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 2,
+        "category": "paraphrase",
+        "expected": "Rikibem",
+        "question": "As of year 2: Where does Triaseis Rubraegeir currently reside?",
+        "question_id": "q007",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 9,
+        "category": "multihop",
+        "expected": "Hiaraeth Assembly",
+        "question": "As of year 9: Which faction controls the settlement where Thistukias Thihan lives?",
+        "question_id": "q016",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 1,
+        "category": "multihop",
+        "expected": "Hiaraeth Assembly",
+        "question": "As of year 1: Which faction controls the settlement where Piaga Dashufial lives?",
+        "question_id": "q017",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 2,
+        "category": "multihop",
+        "expected": "Thuste Concord",
+        "question": "As of year 2: Which faction controls the settlement where Lourir Brovou lives?",
+        "question_id": "q019",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 2,
+        "category": "multihop",
+        "expected": "Thuste Concord",
+        "question": "As of year 2: Which faction controls the settlement where Shoufar Hozia lives?",
+        "question_id": "q020",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Tobuth on the planet Noupax"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 11,
+        "category": "paraphrase",
+        "expected": "Tobuth",
+        "question": "As of year 11: Where does Keikei Soushen currently reside?",
+        "question_id": "q009",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 4,
+        "category": "multihop",
+        "expected": "Shistol",
+        "question": "As of year 4: In which star system is the settlement where Butrefouth Gruker lives?",
+        "question_id": "q016",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Kigruful\"}\n\nSearches exhausted. Based on the documents found, there is no information indicating which faction controls Kigruful. The only faction mentioned in relation to Stoureix Staeshein is the Gritrastae Syndicate (their membership), but no document establishes which faction controls the settlement of Kigruful.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 15,
+        "category": "multihop",
+        "expected": "Gritrastae Syndicate",
+        "question": "As of year 15: Which faction controls the settlement where Stoureix Staeshein lives?",
+        "question_id": "q018",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 11,
+        "category": "multihop",
+        "expected": "Ziakro",
+        "question": "As of year 11: In which star system is the settlement where Butour Vrathul lives?",
+        "question_id": "q019",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Tobuth\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, Stoudroun Vravrer lives in Tobuth. I found no information about which faction controls Tobuth. However, Stoudroun Vravrer is a member of the Baebaegru Dominion, but that doesn't necessarily mean the Baebaegru Dominion controls Tobuth.\n\nSince I cannot establish which faction controls Tobuth from the available information, I must abstain.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 15,
+        "category": "multihop",
+        "expected": "Gritrastae Syndicate",
+        "question": "As of year 15: Which faction controls the settlement where Stoudroun Vravrer lives?",
+        "question_id": "q020",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Vraetrax on the planet Histas"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 2,
+        "category": "paraphrase",
+        "expected": "Vraetrax",
+        "question": "As of year 2: Where does Thoreil Paziam currently reside?",
+        "question_id": "q008",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Naedoul on the planet Drefes"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 2,
+        "category": "paraphrase",
+        "expected": "Naedoul",
+        "question": "As of year 2: Where does Rihusus Siatron currently reside?",
+        "question_id": "q009",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 10,
+        "category": "multihop",
+        "expected": "Truvuthael",
+        "question": "As of year 10: In which star system is the settlement where Griathadria Miahoudrox lives?",
+        "question_id": "q017",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.3333333333333333,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Maekoushei\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nBeitiath Hufeir lives in Krenoum on the planet Maekoushei, but I cannot determine which star system Maekoushei is in from the available information.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 10,
+        "category": "multihop",
+        "expected": "Setro",
+        "question": "As of year 10: In which star system is the settlement where Beitiath Hufeir lives?",
+        "question_id": "q018",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Houmin on the planet Rotaen"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 16,
+        "category": "paraphrase",
+        "expected": "Houmin",
+        "question": "As of year 16: Where does Vrolia Koulaem currently reside?",
+        "question_id": "q007",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Nibe on the planet Vagru"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 16,
+        "category": "paraphrase",
+        "expected": "Nibe",
+        "question": "As of year 16: Where does Droupou Zuzia currently reside?",
+        "question_id": "q008",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Sudre on the planet Traegiar"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 9,
+        "category": "paraphrase",
+        "expected": "Sudre",
+        "question": "As of year 9: Where does Vaenuzeim Hushi currently reside?",
+        "question_id": "q009",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Sudre on the planet Traegiar"
+          },
+          "attribution": "format:non_atomic_answer_starting_with_expected",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 4,
+        "category": "paraphrase",
+        "expected": "Sudre",
+        "question": "As of year 4: Where does Shobraeman Hokriax currently reside?",
+        "question_id": "q010",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": null,
+          "attribution": "format:malformed:prose_then_valid_answer_abstain",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "malformed",
+          "raw_text": "I need to find the star system for the planet Traegiar (where Sibaekrei Baedrul lives in Sudre, from year 4 onward, which applies at year 9).\n\nThe documents don't provide information about which star system Traegiar belongs to.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Traegiar\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, as of year 4, Sibaekrei Baedrul moved to Sudre on the planet Traegiar. However, I cannot determine which star system Traegiar belongs to from the available information.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 9,
+        "category": "multihop",
+        "expected": "Zogravrith",
+        "question": "As of year 9: In which star system is the settlement where Sibaekrei Baedrul lives?",
+        "question_id": "q017",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": null,
+          "attribution": "format:malformed:prose_then_valid_answer_abstain",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "malformed",
+          "raw_text": "I can determine that Therou Shoufem lives in Sudre on the planet Traegiar, but the documents do not provide information about which star system Traegiar belongs to.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.6666666666666666,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 9,
+        "category": "multihop",
+        "expected": "Zogravrith",
+        "question": "As of year 9: In which star system is the settlement where Therou Shoufem lives?",
+        "question_id": "q018",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 13,
+        "category": "multihop",
+        "expected": "Vroutir League",
+        "question": "As of year 13: Which faction controls the settlement where Droupou Zuzia lives?",
+        "question_id": "q019",
+        "world": 5
+      }
+    ],
+    "by_category": {
+      "correction": {
+        "A_correct": 20,
+        "B_correct": 20,
+        "lost_by_B": 0,
+        "mcnemar_exact_p": 1.0,
+        "n": 20,
+        "rescued_by_B": 0
+      },
+      "direct": {
+        "A_correct": 18,
+        "B_correct": 25,
+        "lost_by_B": 0,
+        "mcnemar_exact_p": 0.015625,
+        "n": 25,
+        "rescued_by_B": 7
+      },
+      "multihop": {
+        "A_correct": 5,
+        "B_correct": 2,
+        "lost_by_B": 5,
+        "mcnemar_exact_p": 0.453125,
+        "n": 25,
+        "rescued_by_B": 2
+      },
+      "paraphrase": {
+        "A_correct": 9,
+        "B_correct": 14,
+        "lost_by_B": 0,
+        "mcnemar_exact_p": 0.0625,
+        "n": 25,
+        "rescued_by_B": 5
+      },
+      "reverse": {
+        "A_correct": 25,
+        "B_correct": 25,
+        "lost_by_B": 0,
+        "mcnemar_exact_p": 1.0,
+        "n": 25,
+        "rescued_by_B": 0
+      },
+      "unanswerable": {
+        "A_correct": 25,
+        "B_correct": 25,
+        "lost_by_B": 0,
+        "mcnemar_exact_p": 1.0,
+        "n": 25,
+        "rescued_by_B": 0
+      }
+    },
+    "by_world": {
+      "1": {
+        "A": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.6551724137931034,
+          "calls": 29,
+          "complete_path_recall": 0.5833333333333334,
+          "cost_usd": 0.032103,
+          "evidence_precision": 0.3013157894736842,
+          "evidence_recall": 0.6736111111111112,
+          "factual_answer_accuracy": 0.5833333333333334,
+          "overall_accuracy": 0.6551724137931034,
+          "tool_calls": 0
+        },
+        "B": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.8275862068965517,
+          "calls": 82,
+          "complete_path_recall": 0.7916666666666666,
+          "cost_usd": 0.119826,
+          "evidence_precision": 0.31520412457912456,
+          "evidence_recall": 0.9236111111111112,
+          "factual_answer_accuracy": 0.6666666666666666,
+          "overall_accuracy": 0.7241379310344828,
+          "tool_calls": 53
+        },
+        "seed": 718995720732584428
+      },
+      "2": {
+        "A": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.6551724137931034,
+          "calls": 29,
+          "complete_path_recall": 0.5833333333333334,
+          "cost_usd": 0.031044,
+          "evidence_precision": 0.2973684210526316,
+          "evidence_recall": 0.6666666666666666,
+          "factual_answer_accuracy": 0.5833333333333334,
+          "overall_accuracy": 0.6551724137931034,
+          "tool_calls": 0
+        },
+        "B": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.8620689655172413,
+          "calls": 83,
+          "complete_path_recall": 0.8333333333333334,
+          "cost_usd": 0.113487,
+          "evidence_precision": 0.35264342139342136,
+          "evidence_recall": 0.9166666666666666,
+          "factual_answer_accuracy": 0.7916666666666666,
+          "overall_accuracy": 0.8275862068965517,
+          "tool_calls": 54
+        },
+        "seed": 185452330338792314
+      },
+      "3": {
+        "A": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.7241379310344828,
+          "calls": 29,
+          "complete_path_recall": 0.6666666666666666,
+          "cost_usd": 0.033057,
+          "evidence_precision": 0.3225,
+          "evidence_recall": 0.7638888888888888,
+          "factual_answer_accuracy": 0.6666666666666666,
+          "overall_accuracy": 0.7241379310344828,
+          "tool_calls": 0
+        },
+        "B": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.8275862068965517,
+          "calls": 86,
+          "complete_path_recall": 0.7916666666666666,
+          "cost_usd": 0.130053,
+          "evidence_precision": 0.28542452917452915,
+          "evidence_recall": 0.9097222222222222,
+          "factual_answer_accuracy": 0.75,
+          "overall_accuracy": 0.7931034482758621,
+          "tool_calls": 57
+        },
+        "seed": 527792895305520978
+      },
+      "4": {
+        "A": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.7931034482758621,
+          "calls": 29,
+          "complete_path_recall": 0.75,
+          "cost_usd": 0.031938,
+          "evidence_precision": 0.3225,
+          "evidence_recall": 0.7916666666666666,
+          "factual_answer_accuracy": 0.75,
+          "overall_accuracy": 0.7931034482758621,
+          "tool_calls": 0
+        },
+        "B": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.8275862068965517,
+          "calls": 84,
+          "complete_path_recall": 0.7916666666666666,
+          "cost_usd": 0.122541,
+          "evidence_precision": 0.3098874883896436,
+          "evidence_recall": 0.9097222222222222,
+          "factual_answer_accuracy": 0.7083333333333334,
+          "overall_accuracy": 0.7586206896551724,
+          "tool_calls": 55
+        },
+        "seed": 964736573991077020
+      },
+      "5": {
+        "A": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.6896551724137931,
+          "calls": 29,
+          "complete_path_recall": 0.625,
+          "cost_usd": 0.032619,
+          "evidence_precision": 0.3447368421052632,
+          "evidence_recall": 0.7222222222222222,
+          "factual_answer_accuracy": 0.625,
+          "overall_accuracy": 0.6896551724137931,
+          "tool_calls": 0
+        },
+        "B": {
+          "abstention_accuracy": 1.0,
+          "answerability_accuracy": 0.8620689655172413,
+          "calls": 85,
+          "complete_path_recall": 0.8333333333333334,
+          "cost_usd": 0.120651,
+          "evidence_precision": 0.35005260942760946,
+          "evidence_recall": 0.9305555555555555,
+          "factual_answer_accuracy": 0.6666666666666666,
+          "overall_accuracy": 0.7241379310344828,
+          "tool_calls": 56
+        },
+        "seed": 2254682420318988986
+      }
+    },
+    "lost_questions": [
+      {
+        "A": {
+          "answer": {
+            "status": "answer",
+            "value": "Gritrastae Syndicate"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 11,
+        "category": "multihop",
+        "expected": "Gritrastae Syndicate",
+        "question": "As of year 11: Which faction controls the settlement where Fiagriagath Zougrizam lives?",
+        "question_id": "q017",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "answer",
+            "value": "Hobrukroth Union"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 2,
+        "category": "multihop",
+        "expected": "Hobrukroth Union",
+        "question": "As of year 2: Which faction controls the settlement where Grebustian Reze lives?",
+        "question_id": "q016",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "answer",
+            "value": "Hobrukroth Union"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Shotri\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, Bidruta Kote lives in Shotri, but no information was found about which faction controls Shotri. I cannot establish the answer.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 8,
+        "category": "multihop",
+        "expected": "Hobrukroth Union",
+        "question": "As of year 8: Which faction controls the settlement where Bidruta Kote lives?",
+        "question_id": "q019",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "answer",
+            "value": "Hobrukroth Union"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Stathus\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, Fostoter Shougran lives in Stathus. The documents don't mention which faction controls Stathus. I cannot establish the answer.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 8,
+        "category": "multihop",
+        "expected": "Hobrukroth Union",
+        "question": "As of year 8: Which faction controls the settlement where Fostoter Shougran lives?",
+        "question_id": "q020",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "answer",
+            "value": "Shaliatriath Syndicate"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": null,
+          "attribution": "format:malformed:search_request_then_prose",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "malformed",
+          "raw_text": "{\"tool\":\"search\",\"query\":\"Houmin\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nThe documents tell me Vrolia Koulaem lives in Houmin, but none of the searched lines indicate which faction controls Houmin. I cannot establish the answer.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "searches": 3
+        },
+        "as_of": 9,
+        "category": "multihop",
+        "expected": "Shaliatriath Syndicate",
+        "question": "As of year 9: Which faction controls the settlement where Vrolia Koulaem lives?",
+        "question_id": "q016",
+        "world": 5
+      }
+    ],
+    "overall": {
+      "both_correct": 97,
+      "both_wrong": 29,
+      "difference_B_minus_A": 0.06206896551724138,
+      "lost_by_B": 5,
+      "mcnemar_exact_p": 0.063568115234375,
+      "n": 145,
+      "net": 9,
+      "rescued_by_B": 14
+    },
+    "pairs": 145,
+    "rescued_questions": [
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "soldier"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 14,
+        "category": "direct",
+        "expected": "soldier",
+        "question": "What is the occupation of Tunial Brigakreis?",
+        "question_id": "q002",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "red giant"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 14,
+        "category": "paraphrase",
+        "expected": "red giant",
+        "question": "Which kind of star is at the centre of the Droushu system?",
+        "question_id": "q008",
+        "world": 1
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "diplomat"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 9,
+        "category": "direct",
+        "expected": "diplomat",
+        "question": "What is the occupation of Biataefan Nesatrus?",
+        "question_id": "q003",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Rikibem"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 2,
+        "category": "paraphrase",
+        "expected": "Rikibem",
+        "question": "As of year 2: Where does Finuth Draheis currently reside?",
+        "question_id": "q006",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Traehom"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 7,
+        "category": "paraphrase",
+        "expected": "Traehom",
+        "question": "As of year 7: Where does Selol Traetriahen currently reside?",
+        "question_id": "q009",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "neutron star"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 9,
+        "category": "paraphrase",
+        "expected": "neutron star",
+        "question": "Which kind of star is at the centre of the Grovri system?",
+        "question_id": "q010",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Taesex"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 1,
+        "category": "multihop",
+        "expected": "Taesex",
+        "question": "As of year 1: In which star system is the settlement where Grudrae Shaerus lives?",
+        "question_id": "q018",
+        "world": 2
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "soldier"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 15,
+        "category": "direct",
+        "expected": "soldier",
+        "question": "What is the occupation of Keikei Soushen?",
+        "question_id": "q001",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "diplomat"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 15,
+        "category": "direct",
+        "expected": "diplomat",
+        "question": "What is the occupation of Noudrivrin Rougial?",
+        "question_id": "q005",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Thouvim Braha"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 2
+        },
+        "as_of": 9,
+        "category": "paraphrase",
+        "expected": "Thouvim Braha",
+        "question": "As of year 9: Which person is the leader of the Gritrastae Syndicate?",
+        "question_id": "q007",
+        "world": 3
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "smuggler"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 10,
+        "category": "direct",
+        "expected": "smuggler",
+        "question": "What is the occupation of Siathian Maetral?",
+        "question_id": "q001",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "scholar"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 10,
+        "category": "direct",
+        "expected": "scholar",
+        "question": "What is the occupation of Shevraetias Kozasta?",
+        "question_id": "q005",
+        "world": 4
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "soldier"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 1
+        },
+        "as_of": 16,
+        "category": "direct",
+        "expected": "soldier",
+        "question": "What is the occupation of Vriatianiax Trefen?",
+        "question_id": "q001",
+        "world": 5
+      },
+      {
+        "A": {
+          "answer": {
+            "status": "abstain",
+            "value": null
+          },
+          "attribution": "retrieval:incomplete_path_abstained",
+          "complete_path": 0.0,
+          "evidence_recall": 0.5,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 0
+        },
+        "B": {
+          "answer": {
+            "status": "answer",
+            "value": "Shaliatriath Syndicate"
+          },
+          "attribution": "correct",
+          "complete_path": 1.0,
+          "evidence_recall": 1.0,
+          "outcome": "ok",
+          "raw_text": null,
+          "searches": 3
+        },
+        "as_of": 4,
+        "category": "multihop",
+        "expected": "Shaliatriath Syndicate",
+        "question": "As of year 4: Which faction controls the settlement where Moutredim Restaem lives?",
+        "question_id": "q020",
+        "world": 5
+      }
+    ],
+    "unanswerable": {
+      "both_correct": 25,
+      "both_wrong": 0,
+      "difference_B_minus_A": 0.0,
+      "lost_by_B": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 25,
+      "net": 0,
+      "rescued_by_B": 0
+    },
+    "unpaired": 0,
+    "world_bootstrap": {
+      "caveat": "five worlds: the percentile bootstrap understates uncertainty at this n",
+      "method": "ivik.evaluation.uncertainty.interval: percentile bootstrap over worlds",
+      "metrics": {
+        "abstention_accuracy": {
+          "A": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "max": 1.0,
+            "min": 1.0,
+            "stdev": 0.0,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "max": 1.0,
+            "min": 1.0,
+            "stdev": 0.0,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "per_world": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worlds": 5,
+            "worlds_A_better": 0,
+            "worlds_B_better": 0,
+            "worlds_equal": 5
+          }
+        },
+        "answerability_accuracy": {
+          "A": {
+            "ci95": [
+              0.6620689655172414,
+              0.7517241379310345
+            ],
+            "estimate": 0.7034482758620689,
+            "max": 0.7931034482758621,
+            "min": 0.6551724137931034,
+            "stdev": 0.05160906740377852,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.8275862068965518,
+              0.8551724137931034
+            ],
+            "estimate": 0.8413793103448276,
+            "max": 0.8620689655172413,
+            "min": 0.8275862068965517,
+            "stdev": 0.016893032708849485,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.07586206896551721,
+              0.18620689655172412
+            ],
+            "estimate": 0.1379310344827586,
+            "per_world": [
+              0.1724137931034483,
+              0.2068965517241379,
+              0.10344827586206895,
+              0.03448275862068961,
+              0.17241379310344818
+            ],
+            "worlds": 5,
+            "worlds_A_better": 0,
+            "worlds_B_better": 5,
+            "worlds_equal": 0
+          }
+        },
+        "complete_path_recall": {
+          "A": {
+            "ci95": [
+              0.5916666666666667,
+              0.7
+            ],
+            "estimate": 0.6416666666666667,
+            "max": 0.75,
+            "min": 0.5833333333333334,
+            "stdev": 0.06236095644623234,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.7916666666666666,
+              0.825
+            ],
+            "estimate": 0.8083333333333333,
+            "max": 0.8333333333333334,
+            "min": 0.7916666666666666,
+            "stdev": 0.020412414523193187,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.09166666666666665,
+              0.225
+            ],
+            "estimate": 0.16666666666666666,
+            "per_world": [
+              0.20833333333333326,
+              0.25,
+              0.125,
+              0.04166666666666663,
+              0.20833333333333337
+            ],
+            "worlds": 5,
+            "worlds_A_better": 0,
+            "worlds_B_better": 5,
+            "worlds_equal": 0
+          }
+        },
+        "evidence_precision": {
+          "A": {
+            "ci95": [
+              0.30397368421052634,
+              0.33160526315789474
+            ],
+            "estimate": 0.3176842105263158,
+            "max": 0.3447368421052632,
+            "min": 0.2973684210526316,
+            "stdev": 0.017081481443664344,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.30113904876054665,
+              0.34360107485107483
+            ],
+            "estimate": 0.3226424345928656,
+            "max": 0.35264342139342136,
+            "min": 0.28542452917452915,
+            "stdev": 0.02551300251132427,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              -0.02199011779626573,
+              0.031705651346871824
+            ],
+            "estimate": 0.004958224066549821,
+            "per_world": [
+              0.013888335105440353,
+              0.05527500034078975,
+              -0.03707547082547086,
+              -0.012612511610356425,
+              0.005315767322346288
+            ],
+            "worlds": 5,
+            "worlds_A_better": 2,
+            "worlds_B_better": 3,
+            "worlds_equal": 0
+          }
+        },
+        "evidence_recall": {
+          "A": {
+            "ci95": [
+              0.6819097222222222,
+              0.7666666666666666
+            ],
+            "estimate": 0.7236111111111111,
+            "max": 0.7916666666666666,
+            "min": 0.6666666666666666,
+            "stdev": 0.048986644690412195,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.9111111111111111,
+              0.925
+            ],
+            "estimate": 0.9180555555555555,
+            "max": 0.9305555555555555,
+            "min": 0.9097222222222222,
+            "stdev": 0.008098544298396237,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.14722222222222223,
+              0.24166666666666664
+            ],
+            "estimate": 0.19444444444444445,
+            "per_world": [
+              0.25,
+              0.25,
+              0.14583333333333337,
+              0.11805555555555558,
+              0.20833333333333326
+            ],
+            "worlds": 5,
+            "worlds_A_better": 0,
+            "worlds_B_better": 5,
+            "worlds_equal": 0
+          }
+        },
+        "factual_answer_accuracy": {
+          "A": {
+            "ci95": [
+              0.5916666666666667,
+              0.7
+            ],
+            "estimate": 0.6416666666666667,
+            "max": 0.75,
+            "min": 0.5833333333333334,
+            "stdev": 0.06236095644623234,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.675,
+              0.7583333333333333
+            ],
+            "estimate": 0.7166666666666667,
+            "max": 0.7916666666666666,
+            "min": 0.6666666666666666,
+            "stdev": 0.04859126579037751,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.008333333333333326,
+              0.14999999999999997
+            ],
+            "estimate": 0.07499999999999998,
+            "per_world": [
+              0.08333333333333326,
+              0.20833333333333326,
+              0.08333333333333337,
+              -0.04166666666666663,
+              0.04166666666666663
+            ],
+            "worlds": 5,
+            "worlds_A_better": 1,
+            "worlds_B_better": 4,
+            "worlds_equal": 0
+          }
+        },
+        "overall_accuracy": {
+          "A": {
+            "ci95": [
+              0.6620689655172414,
+              0.7517241379310345
+            ],
+            "estimate": 0.7034482758620689,
+            "max": 0.7931034482758621,
+            "min": 0.6551724137931034,
+            "stdev": 0.05160906740377852,
+            "worlds": 5
+          },
+          "B": {
+            "ci95": [
+              0.7310344827586206,
+              0.8
+            ],
+            "estimate": 0.7655172413793103,
+            "max": 0.8275862068965517,
+            "min": 0.7241379310344828,
+            "stdev": 0.04021346134376069,
+            "worlds": 5
+          },
+          "B_minus_A": {
+            "ci95": [
+              0.006896551724137878,
+              0.12413793103448276
+            ],
+            "estimate": 0.06206896551724137,
+            "per_world": [
+              0.06896551724137934,
+              0.1724137931034483,
+              0.06896551724137934,
+              -0.034482758620689724,
+              0.03448275862068961
+            ],
+            "worlds": 5,
+            "worlds_A_better": 1,
+            "worlds_B_better": 4,
+            "worlds_equal": 0
+          }
+        }
+      },
+      "replicates": 5000,
+      "seed": 20261202,
+      "worlds": 5
+    }
+  },
+  "post_hoc_search_diagnostics": {
+    "all_lines_already_shown": 0,
+    "by_category": {
+      "correction": {
+        "no_raw_match": 4,
+        "searches": 24
+      },
+      "direct": {
+        "no_raw_match": 5,
+        "searches": 30
+      },
+      "multihop": {
+        "no_raw_match": 48,
+        "searches": 75
+      },
+      "paraphrase": {
+        "no_raw_match": 8,
+        "searches": 33
+      },
+      "reverse": {
+        "no_raw_match": 13,
+        "searches": 38
+      },
+      "unanswerable": {
+        "no_raw_match": 50,
+        "searches": 75
+      }
+    },
+    "by_query_words": {
+      "1": {
+        "no_raw_match": 0,
+        "searches": 59
+      },
+      "2": {
+        "no_raw_match": 10,
+        "searches": 98
+      },
+      "3": {
+        "no_raw_match": 50,
+        "searches": 50
+      },
+      "4+": {
+        "no_raw_match": 68,
+        "searches": 68
+      }
+    },
+    "examples_no_match": {
+      "2": [
+        "Draegaem settlement",
+        "Vraethou leader",
+        "Feizaex settlement",
+        "Shiapaeser climate",
+        "Shiapaeser climate"
+      ],
+      "3": [
+        "Droushu system star",
+        "Droushu system star",
+        "Drinis star system",
+        "Draegaem faction controls",
+        "Viarul star system"
+      ],
+      "4+": [
+        "Viarul planet star system",
+        "Drinis planet star system",
+        "Gevrae settlement star system planet Drinis",
+        "Draegaem Viarul star system",
+        "Lekreith Ropoux star system"
+      ]
+    },
+    "no_raw_match": 128,
+    "note": "post hoc; sqlite-fts search is an exact-phrase FTS5 match"
+  },
+  "reference_experiment_002": {
+    "llm-sqlite-fts": {
+      "abstention_accuracy": 1.0,
+      "avg_end_to_end_latency_ms": 893.105782084729,
+      "complete_path_recall": 0.625,
+      "cost_usd": 0.064698,
+      "evidence_recall": 0.71875,
+      "factual_answer_accuracy": 0.625,
+      "questions": 58
+    },
+    "note": "historical reference only; different worlds",
+    "run": "fr-0002"
+  },
+  "spend_usd": {
+    "preflight": 0.000285,
+    "runs": 0.7673190000000001,
+    "total": 0.7676040000000001
+  },
+  "summary": {
+    "A": {
+      "abstention_correct": 25,
+      "answerable": 120,
+      "attribution": {
+        "correct": 102,
+        "format:malformed:prose_then_valid_answer_abstain": 2,
+        "retrieval:incomplete_path_abstained": 41
+      },
+      "by_category": {
+        "correction": {
+          "accuracy": 1.0,
+          "correct": 20,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 20,
+            "complete_path_recall": 20,
+            "evidence_precision": 20,
+            "evidence_recall": 20,
+            "factual_answer_accuracy": 20
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.25,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 1.0
+          },
+          "records": 20
+        },
+        "direct": {
+          "accuracy": 0.72,
+          "correct": 18,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 18,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 0.72,
+            "complete_path_recall": 0.72,
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.72,
+            "factual_answer_accuracy": 0.72
+          },
+          "records": 25
+        },
+        "multihop": {
+          "accuracy": 0.2,
+          "correct": 5,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 0.2,
+            "complete_path_recall": 0.2,
+            "evidence_precision": 0.18,
+            "evidence_recall": 0.5933333333333333,
+            "factual_answer_accuracy": 0.2
+          },
+          "records": 25
+        },
+        "paraphrase": {
+          "accuracy": 0.36,
+          "correct": 9,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 9,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 0.36,
+            "complete_path_recall": 0.36,
+            "evidence_precision": 0.2027777777777778,
+            "evidence_recall": 0.36,
+            "factual_answer_accuracy": 0.36
+          },
+          "records": 25
+        },
+        "reverse": {
+          "accuracy": 1.0,
+          "correct": 25,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.54,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 1.0
+          },
+          "records": 25
+        },
+        "unanswerable": {
+          "accuracy": 1.0,
+          "correct": 25,
+          "metric_counts": {
+            "abstention_accuracy": 25,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 0,
+            "evidence_precision": 0,
+            "evidence_recall": 0,
+            "factual_answer_accuracy": 0
+          },
+          "metrics": {
+            "abstention_accuracy": 1.0,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": null,
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "factual_answer_accuracy": null
+          },
+          "records": 25
+        }
+      },
+      "by_search_depth": {
+        "0": {
+          "categories": {
+            "correction": 20,
+            "direct": 25,
+            "multihop": 25,
+            "paraphrase": 25,
+            "reverse": 25,
+            "unanswerable": 25
+          },
+          "overall_accuracy": 0.7034482758620689,
+          "records": 145
+        }
+      },
+      "factual_correct": 77,
+      "factual_wilson95": [
+        0.5527053600179013,
+        0.7218392094967996
+      ],
+      "latency_ms": {
+        "end_to_end": {
+          "max": 2738.712052931078,
+          "mean": 803.3099509815781,
+          "min": 434.1786579461768,
+          "n": 145,
+          "p50": 764.9143480230123,
+          "p90": 1002.7311434503641,
+          "p95": 1196.4238245505837
+        },
+        "model": {
+          "max": 2738.175356062129,
+          "mean": 802.7950256934454,
+          "min": 433.7414490291849,
+          "n": 145,
+          "p50": 764.0254209982231,
+          "p90": 1002.2528847912323,
+          "p95": 1195.6949598155913
+        },
+        "retrieval": {
+          "max": 0.7429730612784624,
+          "mean": 0.3061382124072005,
+          "min": 0.04324095789343119,
+          "n": 145,
+          "p50": 0.2671109978109598,
+          "p90": 0.6120859412476419,
+          "p95": 0.6562410388141868
+        }
+      },
+      "malformed_kinds": {
+        "prose_then_valid_answer_abstain": 2
+      },
+      "metric_counts": {
+        "abstention_accuracy": 25,
+        "answerability_accuracy": 145,
+        "complete_path_recall": 120,
+        "evidence_precision": 97,
+        "evidence_recall": 120,
+        "factual_answer_accuracy": 120
+      },
+      "metrics": {
+        "abstention_accuracy": 1.0,
+        "answerability_accuracy": 0.7034482758620689,
+        "complete_path_recall": 0.6416666666666667,
+        "evidence_precision": 0.31778350515463916,
+        "evidence_recall": 0.7236111111111111,
+        "factual_answer_accuracy": 0.6416666666666667
+      },
+      "outcomes": {
+        "malformed": 2,
+        "ok": 143
+      },
+      "overall_accuracy": 0.7034482758620689,
+      "overall_correct": 102,
+      "overall_wilson95": [
+        0.6246340991642361,
+        0.7717608331850627
+      ],
+      "path_vs_correct_answerable": {
+        "path_complete_correct_True": 77,
+        "path_incomplete_correct_False": 43
+      },
+      "post_hoc_lenient_factual": {
+        "correct": 77,
+        "note": "NOT the scoring contract: also credits an answer whose canonical form starts with the expected value",
+        "of": 120
+      },
+      "records": 145,
+      "scorer_failure_class": {
+        "None": 102,
+        "execution": 2,
+        "retrieval": 41
+      },
+      "search_depth": {
+        "0": 145
+      },
+      "searches": {
+        "executed": 0,
+        "new_lines_per_search": null,
+        "query_words": null,
+        "records_with_zero_hit_search": 0,
+        "zero_new_lines": 0
+      },
+      "unanswerable": 25,
+      "usage": {
+        "calls_per_question": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 145,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "cost_usd": 0.160761,
+        "cost_usd_per_question": 0.0011086965517241379,
+        "inference_calls": 145,
+        "input_tokens": 42732,
+        "input_tokens_per_question": {
+          "max": 452,
+          "mean": 294.70344827586206,
+          "min": 132,
+          "n": 145,
+          "p50": 309.0,
+          "p90": 374.79999999999995,
+          "p95": 416.79999999999995
+        },
+        "output_tokens": 2171,
+        "output_tokens_per_question": {
+          "max": 78,
+          "mean": 14.972413793103449,
+          "min": 12,
+          "n": 145,
+          "p50": 13.0,
+          "p90": 18.0,
+          "p95": 19.799999999999983
+        },
+        "search_calls": 0
+      }
+    },
+    "B": {
+      "abstention_correct": 25,
+      "answerable": 120,
+      "attribution": {
+        "correct": 111,
+        "execution:tool_limit": 1,
+        "format:malformed:search_request_then_prose": 8,
+        "format:non_atomic_answer_starting_with_expected": 11,
+        "retrieval:incomplete_path_abstained": 14
+      },
+      "by_category": {
+        "correction": {
+          "accuracy": 1.0,
+          "correct": 20,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 20,
+            "complete_path_recall": 20,
+            "evidence_precision": 20,
+            "evidence_recall": 20,
+            "factual_answer_accuracy": 20
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.19442742363000984,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 1.0
+          },
+          "records": 20
+        },
+        "direct": {
+          "accuracy": 1.0,
+          "correct": 25,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.28195238095238095,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 1.0
+          },
+          "records": 25
+        },
+        "multihop": {
+          "accuracy": 0.08,
+          "correct": 2,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 0.08,
+            "complete_path_recall": 0.08,
+            "evidence_precision": 0.397,
+            "evidence_recall": 0.6066666666666667,
+            "factual_answer_accuracy": 0.08
+          },
+          "records": 25
+        },
+        "paraphrase": {
+          "accuracy": 0.56,
+          "correct": 14,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.28195238095238095,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 0.56
+          },
+          "records": 25
+        },
+        "reverse": {
+          "accuracy": 1.0,
+          "correct": 25,
+          "metric_counts": {
+            "abstention_accuracy": 0,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 25,
+            "evidence_precision": 25,
+            "evidence_recall": 25,
+            "factual_answer_accuracy": 25
+          },
+          "metrics": {
+            "abstention_accuracy": null,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": 1.0,
+            "evidence_precision": 0.4322369852369852,
+            "evidence_recall": 1.0,
+            "factual_answer_accuracy": 1.0
+          },
+          "records": 25
+        },
+        "unanswerable": {
+          "accuracy": 1.0,
+          "correct": 25,
+          "metric_counts": {
+            "abstention_accuracy": 25,
+            "answerability_accuracy": 25,
+            "complete_path_recall": 0,
+            "evidence_precision": 0,
+            "evidence_recall": 0,
+            "factual_answer_accuracy": 0
+          },
+          "metrics": {
+            "abstention_accuracy": 1.0,
+            "answerability_accuracy": 1.0,
+            "complete_path_recall": null,
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "factual_answer_accuracy": null
+          },
+          "records": 25
+        }
+      },
+      "by_search_depth": {
+        "1": {
+          "categories": {
+            "correction": 16,
+            "direct": 20,
+            "paraphrase": 17,
+            "reverse": 12
+          },
+          "overall_accuracy": 0.8769230769230769,
+          "records": 65
+        },
+        "2": {
+          "categories": {
+            "correction": 4,
+            "direct": 5,
+            "paraphrase": 8,
+            "reverse": 13
+          },
+          "overall_accuracy": 0.9,
+          "records": 30
+        },
+        "3": {
+          "categories": {
+            "multihop": 25,
+            "unanswerable": 25
+          },
+          "overall_accuracy": 0.54,
+          "records": 50
+        }
+      },
+      "factual_correct": 86,
+      "factual_wilson95": [
+        0.6302979754694596,
+        0.7895937190824355
+      ],
+      "latency_ms": {
+        "end_to_end": {
+          "max": 8197.390959016047,
+          "mean": 2535.2866939341266,
+          "min": 1019.6658939821646,
+          "n": 145,
+          "p50": 2332.90334593039,
+          "p90": 4216.763245943002,
+          "p95": 4934.387824963776
+        },
+        "model": {
+          "max": 8195.95345214475,
+          "mean": 2534.2627384555367,
+          "min": 1019.0479550510645,
+          "n": 145,
+          "p50": 2331.485808128491,
+          "p90": 4215.289993886836,
+          "p95": 4933.57663832139
+        },
+        "retrieval": {
+          "max": 0.6772300694137812,
+          "mean": 0.3997036400411663,
+          "min": 0.1815910218283534,
+          "n": 145,
+          "p50": 0.3990780096501112,
+          "p90": 0.6348897470161319,
+          "p95": 0.6448783446103333
+        }
+      },
+      "malformed_kinds": {
+        "search_request_then_prose": 8
+      },
+      "metric_counts": {
+        "abstention_accuracy": 25,
+        "answerability_accuracy": 145,
+        "complete_path_recall": 120,
+        "evidence_precision": 120,
+        "evidence_recall": 120,
+        "factual_answer_accuracy": 120
+      },
+      "metrics": {
+        "abstention_accuracy": 1.0,
+        "answerability_accuracy": 0.8413793103448276,
+        "complete_path_recall": 0.8083333333333333,
+        "evidence_precision": 0.3226424345928656,
+        "evidence_recall": 0.9180555555555556,
+        "factual_answer_accuracy": 0.7166666666666667
+      },
+      "outcomes": {
+        "malformed": 8,
+        "ok": 136,
+        "tool_limit": 1
+      },
+      "overall_accuracy": 0.7655172413793103,
+      "overall_correct": 111,
+      "overall_wilson95": [
+        0.6902561376420336,
+        0.8270728418646783
+      ],
+      "path_vs_correct_answerable": {
+        "path_complete_correct_False": 11,
+        "path_complete_correct_True": 86,
+        "path_incomplete_correct_False": 23
+      },
+      "post_hoc_lenient_factual": {
+        "correct": 97,
+        "note": "NOT the scoring contract: also credits an answer whose canonical form starts with the expected value",
+        "of": 120
+      },
+      "records": 145,
+      "scorer_failure_class": {
+        "None": 111,
+        "execution": 9,
+        "extraction": 11,
+        "retrieval": 14
+      },
+      "search_depth": {
+        "1": 65,
+        "2": 30,
+        "3": 50
+      },
+      "searches": {
+        "executed": 275,
+        "new_lines_per_search": {
+          "max": 32,
+          "mean": 4.432727272727273,
+          "min": 0,
+          "n": 275,
+          "p50": 5.0,
+          "p90": 10.0,
+          "p95": 11.300000000000011
+        },
+        "query_words": {
+          "max": 9,
+          "mean": 2.6218181818181816,
+          "min": 1,
+          "n": 275,
+          "p50": 2.0,
+          "p90": 4.599999999999994,
+          "p95": 5.0
+        },
+        "records_with_zero_hit_search": 80,
+        "zero_new_lines": 128
+      },
+      "unanswerable": 25,
+      "usage": {
+        "calls_per_question": {
+          "max": 4,
+          "mean": 2.896551724137931,
+          "min": 2,
+          "n": 145,
+          "p50": 3.0,
+          "p90": 4.0,
+          "p95": 4.0
+        },
+        "cost_usd": 0.606558,
+        "cost_usd_per_question": 0.004183158620689655,
+        "inference_calls": 420,
+        "input_tokens": 163421,
+        "input_tokens_per_question": {
+          "max": 2413,
+          "mean": 1127.0413793103448,
+          "min": 618,
+          "n": 145,
+          "p50": 926.0,
+          "p90": 1766.6,
+          "p95": 1815.9999999999998
+        },
+        "output_tokens": 7753,
+        "output_tokens_per_question": {
+          "max": 214,
+          "mean": 53.46896551724138,
+          "min": 29,
+          "n": 145,
+          "p50": 46.0,
+          "p90": 70.6,
+          "p95": 119.19999999999908
+        },
+        "search_calls": 275
+      }
+    }
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "checks": {
+    "all_hashes_identical": true,
+    "all_pairs_complete": true,
+    "broker_isolation_established": true,
+    "configs_match_frozen": true,
+    "frozen_config_sha256": {
+      "A": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+      "B": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b"
+    },
+    "frozen_source_hashes_identical_between_arms": true,
+    "no_budget_exhaustion": true,
+    "pairs": [
+      {
+        "archived_files_identical": {
+          "corpus/": true,
+          "private/answers.json": true,
+          "private/supporting-facts.json": true,
+          "private/world.json": true,
+          "public/questions.json": true
+        },
+        "budget_exceeded": {
+          "A": 0,
+          "B": 0
+        },
+        "hashes_equal_between_arms": true,
+        "hashes_equal_preregistered": true,
+        "question_count": {
+          "A": 29,
+          "B": 29,
+          "preregistered": 29
+        },
+        "question_trial_ids_identical": true,
+        "runs": {
+          "A": "fr-0001",
+          "B": "fr-0002"
+        },
+        "seed": 718995720732584428,
+        "seeds_match": true,
+        "world": 1
+      },
+      {
+        "archived_files_identical": {
+          "corpus/": true,
+          "private/answers.json": true,
+          "private/supporting-facts.json": true,
+          "private/world.json": true,
+          "public/questions.json": true
+        },
+        "budget_exceeded": {
+          "A": 0,
+          "B": 0
+        },
+        "hashes_equal_between_arms": true,
+        "hashes_equal_preregistered": true,
+        "question_count": {
+          "A": 29,
+          "B": 29,
+          "preregistered": 29
+        },
+        "question_trial_ids_identical": true,
+        "runs": {
+          "A": "fr-0004",
+          "B": "fr-0003"
+        },
+        "seed": 185452330338792314,
+        "seeds_match": true,
+        "world": 2
+      },
+      {
+        "archived_files_identical": {
+          "corpus/": true,
+          "private/answers.json": true,
+          "private/supporting-facts.json": true,
+          "private/world.json": true,
+          "public/questions.json": true
+        },
+        "budget_exceeded": {
+          "A": 0,
+          "B": 0
+        },
+        "hashes_equal_between_arms": true,
+        "hashes_equal_preregistered": true,
+        "question_count": {
+          "A": 29,
+          "B": 29,
+          "preregistered": 29
+        },
+        "question_trial_ids_identical": true,
+        "runs": {
+          "A": "fr-0005",
+          "B": "fr-0006"
+        },
+        "seed": 527792895305520978,
+        "seeds_match": true,
+        "world": 3
+      },
+      {
+        "archived_files_identical": {
+          "corpus/": true,
+          "private/answers.json": true,
+          "private/supporting-facts.json": true,
+          "private/world.json": true,
+          "public/questions.json": true
+        },
+        "budget_exceeded": {
+          "A": 0,
+          "B": 0
+        },
+        "hashes_equal_between_arms": true,
+        "hashes_equal_preregistered": true,
+        "question_count": {
+          "A": 29,
+          "B": 29,
+          "preregistered": 29
+        },
+        "question_trial_ids_identical": true,
+        "runs": {
+          "A": "fr-0008",
+          "B": "fr-0007"
+        },
+        "seed": 964736573991077020,
+        "seeds_match": true,
+        "world": 4
+      },
+      {
+        "archived_files_identical": {
+          "corpus/": true,
+          "private/answers.json": true,
+          "private/supporting-facts.json": true,
+          "private/world.json": true,
+          "public/questions.json": true
+        },
+        "budget_exceeded": {
+          "A": 0,
+          "B": 0
+        },
+        "hashes_equal_between_arms": true,
+        "hashes_equal_preregistered": true,
+        "question_count": {
+          "A": 29,
+          "B": 29,
+          "preregistered": 29
+        },
+        "question_trial_ids_identical": true,
+        "runs": {
+          "A": "fr-0009",
+          "B": "fr-0010"
+        },
+        "seed": 2254682420318988986,
+        "seeds_match": true,
+        "world": 5
+      }
+    ],
+    "recomputed_correct_match_recorded": true,
+    "recomputed_metrics_match_recorded": true,
+    "replay_all_match": true,
+    "runs": [
+      {
+        "arm": "A",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "one-shot",
+        "run_id": "fr-0001",
+        "source_hashes_match_frozen": true,
+        "world": 1
+      },
+      {
+        "arm": "B",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "iterative",
+        "run_id": "fr-0002",
+        "source_hashes_match_frozen": true,
+        "world": 1
+      },
+      {
+        "arm": "A",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "one-shot",
+        "run_id": "fr-0004",
+        "source_hashes_match_frozen": true,
+        "world": 2
+      },
+      {
+        "arm": "B",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "iterative",
+        "run_id": "fr-0003",
+        "source_hashes_match_frozen": true,
+        "world": 2
+      },
+      {
+        "arm": "A",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "one-shot",
+        "run_id": "fr-0005",
+        "source_hashes_match_frozen": true,
+        "world": 3
+      },
+      {
+        "arm": "B",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "iterative",
+        "run_id": "fr-0006",
+        "source_hashes_match_frozen": true,
+        "world": 3
+      },
+      {
+        "arm": "A",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "one-shot",
+        "run_id": "fr-0008",
+        "source_hashes_match_frozen": true,
+        "world": 4
+      },
+      {
+        "arm": "B",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "iterative",
+        "run_id": "fr-0007",
+        "source_hashes_match_frozen": true,
+        "world": 4
+      },
+      {
+        "arm": "A",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "d9cfd52581f2c7aaa819db75b8976c4b8b47c9eed71f0f529206efe45d1d22db",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "one-shot",
+        "run_id": "fr-0009",
+        "source_hashes_match_frozen": true,
+        "world": 5
+      },
+      {
+        "arm": "B",
+        "broker": {
+          "backend": "landlock",
+          "established": true,
+          "fail_closed": true
+        },
+        "code_revision": "333bbd34d7f1f1fd9a393ed90e158087f79bd45e",
+        "config_matches_frozen_file": true,
+        "config_sha256": "bfe038f031e685ec2ec5ba6ff77fb1e63a5fd7cc6e0dd4b1bef649de341af48b",
+        "dataset_role": "development",
+        "live": true,
+        "model": "claude-sonnet-4-6",
+        "provider": "anthropic-messages",
+        "response_models": [
+          "claude-sonnet-4-6"
+        ],
+        "retrieval_mode": "iterative",
+        "run_id": "fr-0010",
+        "source_hashes_match_frozen": true,
+        "world": 5
+      }
+    ],
+    "settings_differ_only_in": [
+      "retrieval_mode"
+    ],
+    "single_code_revision": true,
+    "source_hashes_match_frozen": true
+  },
+  "replay": {
+    "fr-0001": {
+      "arm": "A",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 1
+    },
+    "fr-0002": {
+      "arm": "B",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 1
+    },
+    "fr-0003": {
+      "arm": "B",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 2
+    },
+    "fr-0004": {
+      "arm": "A",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 2
+    },
+    "fr-0005": {
+      "arm": "A",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 3
+    },
+    "fr-0006": {
+      "arm": "B",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 3
+    },
+    "fr-0007": {
+      "arm": "B",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 4
+    },
+    "fr-0008": {
+      "arm": "A",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 4
+    },
+    "fr-0009": {
+      "arm": "A",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 5
+    },
+    "fr-0010": {
+      "arm": "B",
+      "exit_code": 0,
+      "match": "MATCH yes",
+      "world": 5
+    }
+  }
+}

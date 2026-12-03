@@ -150,4 +150,6 @@ against the mock. **A live fresh-world pilot was not executed**: the build
 environment has no `IVIK_LLM_API_KEY`, and `run-frontier --config
 pilot-config.json --fresh-worlds 2 --live` correctly reports
 `LIVE unexecuted: IVIK_LLM_API_KEY not set` (exit 3) without writing a run.
-No live results exist in this repository, by design.
+No live results existed in this repository at that point. The first
+archived live frontier results are Experiment 003
+([`samples/experiment-003/`](../samples/experiment-003/)).

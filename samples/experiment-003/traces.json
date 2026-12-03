@@ -1,0 +1,580 @@
+{
+  "active_failure_with_zero_hit_search": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 325,
+          "latency_ms": 637.4,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nFrom year 5, Gefisam Hupar lives in Gevrae on the planet Drinis.\nGefisam Hupar no longer lives in Draegaem.\nTokae Pagreis lives in Gevrae on the planet Drinis.\nKroudum Maekul lives in Draegaem on the planet Viarul.\nGravrim Stebrin lives in Videithux on the planet Boutrelos.\nKriastougae Stouthunaes lives in Lekreith on the planet Ropoux.\nBraevougaen Riagein lives in Tregrim on the planet Zaemaeth.\nPagos Rikofia lives in Vraethou on the planet Gadeith.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Tokae Pagreis lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.4,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 207,
+          "latency_ms": 1191.1,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Tokae Pagreis\"}",
+          "output_tokens": 18,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Tokae Pagreis lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 509,
+          "latency_ms": 1316.8,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Gevrae settlement star system planet Drinis\"}",
+          "output_tokens": 21,
+          "shown_to_model": "Lines:\nchr-001.md:4 Tokae Pagreis is an engineer.\nchr-001.md:5 Tokae Pagreis is a member of the Trograedrouth Dominion.\nchr-001.md:6 Tokae Pagreis lives in Gevrae on the planet Drinis.\nfac-001.md:7 Members of the Trograedrouth Dominion: Tokae Pagreis, Kroudum Maekul, Gravrim Stebrin, Kriastougae Stouthunaes, Braevougaen Riagein, Pagos Rikofia, Kriakouner Drovotrous, Loutoth Krodotraen, Gefisam Hupar and Koudu Breithiath.\nset-001.md:7 Residents of Gevrae: Tokae Pagreis, Kriakouner Drovotrous, Briakreithael Daetumaem, Loutoth Krodotraen, Thilia Krestotrom and Fuposhal Krevar.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 547,
+          "latency_ms": 1096.6,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Drinis star system\"}",
+          "output_tokens": 16,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 583,
+          "latency_ms": 1706.3,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 5,
+    "category": "multihop",
+    "count": 26,
+    "expected": "Droushu",
+    "question": "As of year 5: In which star system is the settlement where Tokae Pagreis lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "active_hallucination": {
+    "count": 0
+  },
+  "active_malformed": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.125,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 336,
+          "latency_ms": 764.0,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nSettlements controlled by the Lougun Dominion: Videithux, Hodroupi, Tregrim, Vaetu and Draegaem.\nFrom year 8, Hivrein Somei lives in Gevrae on the planet Drinis.\nHivrein Somei no longer lives in Tregrim.\nFrom year 5, Gefisam Hupar lives in Gevrae on the planet Drinis.\nGefisam Hupar no longer lives in Draegaem.\nZaeso Shikra lives in Tregrim on the planet Zaemaeth.\nKroudum Maekul lives in Draegaem on the planet Viarul.\nTunial Brigakreis lives in Draegaem on the planet Viarul.\n\nAs of year: 13\nQuestion: As of year 13: Which faction controls the settlement where Ruhous Niafaestouth lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": null,
+      "attribution": "format:malformed:search_request_then_prose",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.4,
+      "evidence_recall": 0.5,
+      "outcome": "malformed",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 208,
+          "latency_ms": 677.5,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Ruhous Niafaestouth\"}",
+          "output_tokens": 21,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 13\nQuestion: As of year 13: Which faction controls the settlement where Ruhous Niafaestouth lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 501,
+          "latency_ms": 646.3,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Draegaem faction controls\"}",
+          "output_tokens": 18,
+          "shown_to_model": "Lines:\nchr-010.md:4 Ruhous Niafaestouth is a scholar.\nchr-010.md:5 Ruhous Niafaestouth is a member of the Lougun Dominion.\nchr-010.md:6 Ruhous Niafaestouth lives in Draegaem on the planet Viarul.\nfac-002.md:7 Members of the Lougun Dominion: Zaeso Shikra, Tunial Brigakreis, Shimadrein Zeithadrus, Tisaevol Hivriar, Ruhous Niafaestouth, Hivrein Somei, Briakreithael Daetumaem, Thilia Krestotrom, Fuposhal Krevar and Hofaeroum Haepaehu.\nset-010.md:7 Residents of Draegaem: Kroudum Maekul, Tunial Brigakreis, Ruhous Niafaestouth and Gefisam Hupar.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 536,
+          "latency_ms": 635.1,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Draegaem settlement\"}",
+          "output_tokens": 17,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 573,
+          "latency_ms": 3132.0,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Draegaem\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the search results, Ruhous Niafaestouth lives in Draegaem. I need to find which faction controls Draegaem, but the searches didn't return controlling faction information for Draegaem. However, Ruhous Niafaestouth is a member of the Lougun Dominion, but that doesn't necessarily mean the Lougun Dominion controls Draegaem.\n\nI cannot establish which faction controls Draegaem from the available information.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 158,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 13,
+    "category": "multihop",
+    "count": 8,
+    "expected": "Lougun Dominion",
+    "question": "As of year 13: Which faction controls the settlement where Ruhous Niafaestouth lives?",
+    "question_id": "q017",
+    "world": 1
+  },
+  "active_non_atomic_answer": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 137,
+          "latency_ms": 1110.0,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "As of year: 13\nQuestion: As of year 13: Where does Pagos Rikofia currently reside?"
+        }
+      ]
+    },
+    "B": {
+      "answer": {
+        "status": "answer",
+        "value": "Lekreith on the planet Ropoux"
+      },
+      "attribution": "format:non_atomic_answer_starting_with_expected",
+      "complete_path": 1.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 203,
+          "latency_ms": 932.7,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Pagos Rikofia\"}",
+          "output_tokens": 18,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 13\nQuestion: As of year 13: Where does Pagos Rikofia currently reside?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 562,
+          "latency_ms": 887.4,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Lekreith on the planet Ropoux\"}",
+          "output_tokens": 22,
+          "shown_to_model": "Lines:\nchr-011.md:4 Pagos Rikofia is an archivist.\nchr-011.md:5 Pagos Rikofia is a member of the Trograedrouth Dominion.\nchr-011.md:6 Pagos Rikofia lives in Vraethou on the planet Gadeith.\nevt-003.md:4 In year 13, Pagos Rikofia moved from Vraethou to Lekreith.\nevt-003.md:5 From year 13, Pagos Rikofia lives in Lekreith on the planet Ropoux.\nevt-003.md:6 Pagos Rikofia no longer lives in Vraethou.\nfac-001.md:7 Members of the Trograedrouth Dominion: Tokae Pagreis, Kroudum Maekul, Gravrim Stebrin, Kriastougae Stouthunaes, Braevougaen Riagein, Pagos Rikofia, Kriakouner Drovotrous, Loutoth Krodotraen, Gefisam Hupar and Koudu Breithiath.\nset-009.md:7 Residents of Vraethou: Tisaevol Hivriar and Pagos Rikofia.\n\nSearches remaining: 2."
+        }
+      ]
+    },
+    "as_of": 13,
+    "category": "paraphrase",
+    "count": 11,
+    "expected": "Lekreith",
+    "question": "As of year 13: Where does Pagos Rikofia currently reside?",
+    "question_id": "q006",
+    "world": 1
+  },
+  "active_reasoning_failure_complete_path": {
+    "count": 0
+  },
+  "active_tool_limit": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 327,
+          "latency_ms": 595.2,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nFrom year 5, Gefisam Hupar lives in Gevrae on the planet Drinis.\nGefisam Hupar no longer lives in Draegaem.\nTokae Pagreis lives in Gevrae on the planet Drinis.\nKroudum Maekul lives in Draegaem on the planet Viarul.\nTunial Brigakreis lives in Draegaem on the planet Viarul.\nGravrim Stebrin lives in Videithux on the planet Boutrelos.\nKriastougae Stouthunaes lives in Lekreith on the planet Ropoux.\nBraevougaen Riagein lives in Tregrim on the planet Zaemaeth.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Kroudum Maekul lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": null,
+      "attribution": "execution:tool_limit",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.4,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "tool_limit",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 208,
+          "latency_ms": 655.9,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Kroudum Maekul\"}",
+          "output_tokens": 19,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Kroudum Maekul lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 496,
+          "latency_ms": 612.5,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Draegaem Viarul star system\"}",
+          "output_tokens": 21,
+          "shown_to_model": "Lines:\nchr-003.md:4 Kroudum Maekul is a physician.\nchr-003.md:5 Kroudum Maekul is a member of the Trograedrouth Dominion.\nchr-003.md:6 Kroudum Maekul lives in Draegaem on the planet Viarul.\nfac-001.md:7 Members of the Trograedrouth Dominion: Tokae Pagreis, Kroudum Maekul, Gravrim Stebrin, Kriastougae Stouthunaes, Braevougaen Riagein, Pagos Rikofia, Kriakouner Drovotrous, Loutoth Krodotraen, Gefisam Hupar and Koudu Breithiath.\nset-010.md:7 Residents of Draegaem: Kroudum Maekul, Tunial Brigakreis, Ruhous Niafaestouth and Gefisam Hupar.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 534,
+          "latency_ms": 542.2,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Viarul star system\"}",
+          "output_tokens": 16,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 570,
+          "latency_ms": 531.1,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"planet Viarul\"}",
+          "output_tokens": 15,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 5,
+    "category": "multihop",
+    "count": 1,
+    "expected": "Kriabri",
+    "question": "As of year 5: In which star system is the settlement where Kroudum Maekul lives?",
+    "question_id": "q018",
+    "world": 1
+  },
+  "lost_by_active_recall": {
+    "A": {
+      "answer": {
+        "status": "answer",
+        "value": "Gritrastae Syndicate"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.25,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 362,
+          "latency_ms": 1280.9,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Gritrastae Syndicate\"}",
+          "output_tokens": 19,
+          "shown_to_model": "Documents:\nSettlements controlled by the Gritrastae Syndicate: Thiapei, Kigruful, Treilihian, Vronex and Tobuth.\nIn year 9, control of Treilihian passed from the Gritrastae Syndicate to the Baebaegru Dominion.\nThe Gritrastae Syndicate no longer controls Treilihian.\nFrom year 4, Thounin Livagrour lives in Kigruful on the planet Drinax.\nThounin Livagrour no longer lives in Zaedeim.\nFiagriagath Zougrizam lives in Thiapei on the planet Grovaes.\nSheikrita Morodru lives in Treilihian on the planet Fokei.\nFiakran Laevei lives in Zaedeim on the planet Shiapaeser.\n\nAs of year: 11\nQuestion: As of year 11: Which faction controls the settlement where Fiagriagath Zougrizam lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.4,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 209,
+          "latency_ms": 1157.8,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Fiagriagath Zougrizam\"}",
+          "output_tokens": 22,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 11\nQuestion: As of year 11: Which faction controls the settlement where Fiagriagath Zougrizam lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 484,
+          "latency_ms": 969.9,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Thiapei faction controls\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Lines:\nchr-002.md:4 Fiagriagath Zougrizam is a smuggler.\nchr-002.md:5 Fiagriagath Zougrizam is a member of the Gritrastae Syndicate.\nchr-002.md:6 Fiagriagath Zougrizam lives in Thiapei on the planet Grovaes.\nfac-002.md:7 Members of the Gritrastae Syndicate: Fiagriagath Zougrizam, Sheikrita Morodru, Fiakran Laevei, Veikoushom Lobopex, Fouloun Ziagou, Thounin Livagrour, Negroul Perous, Noudrivrin Rougial, Thouvim Braha and Stoureix Staeshein.\nset-002.md:7 Residents of Thiapei: Fiagriagath Zougrizam.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 518,
+          "latency_ms": 882.4,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Thiapei settlement controlling faction\"}",
+          "output_tokens": 18,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 556,
+          "latency_ms": 754.3,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 11,
+    "category": "multihop",
+    "count": 5,
+    "expected": "Gritrastae Syndicate",
+    "question": "As of year 11: Which faction controls the settlement where Fiagriagath Zougrizam lives?",
+    "question_id": "q017",
+    "world": 3
+  },
+  "multihop_success_multi_search": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.0,
+      "evidence_recall": 0.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 329,
+          "latency_ms": 865.9,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nTekein Geineifus lives in Shimial on the planet Draeliam.\nTredo Zashae lives in Lousufae on the planet Krudom.\nTriaseis Rubraegeir lives in Rikibem on the planet Shougral.\nSelol Traetriahen lives in Traehom on the planet Feiger.\nShoufar Hozia lives in Lousufae on the planet Krudom.\nLourir Brovou lives in Lousufae on the planet Krudom.\nBraethaex Thiakom lives in Traehom on the planet Feiger.\nVegroushian Thevrour lives in Feizaex on the planet Boubrustoth.\n\nAs of year: 1\nQuestion: As of year 1: In which star system is the settlement where Grudrae Shaerus lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": {
+        "status": "answer",
+        "value": "Taesex"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.625,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 207,
+          "latency_ms": 931.7,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Grudrae Shaerus\"}",
+          "output_tokens": 18,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 1\nQuestion: As of year 1: In which star system is the settlement where Grudrae Shaerus lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 460,
+          "latency_ms": 888.3,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Karath star system\"}",
+          "output_tokens": 16,
+          "shown_to_model": "Lines:\nchr-018.md:4 Grudrae Shaerus is a smuggler.\nchr-018.md:5 Grudrae Shaerus is a member of the Hiaraeth Assembly.\nchr-018.md:6 Grudrae Shaerus lives in Thoupeil on the planet Karath.\nfac-002.md:7 Members of the Hiaraeth Assembly: Tekein Geineifus, Tredo Zashae, Triaseis Rubraegeir, Selol Traetriahen, Shoufar Hozia, Lourir Brovou, Braethaex Thiakom, Vegroushian Thevrour, Grudrae Shaerus and Shelukaen Tragroth.\nset-005.md:7 Residents of Thoupeil: Grudrae Shaerus and Shelukaen Tragroth.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 493,
+          "latency_ms": 793.6,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"planet Karath\"}",
+          "output_tokens": 15,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 610,
+          "latency_ms": 764.5,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Taesex\"}",
+          "output_tokens": 15,
+          "shown_to_model": "Lines:\nchr-020.md:6 Shelukaen Tragroth lives in Thoupeil on the planet Karath.\npla-005.md:5 The planet Karath orbits within the Taesex system.\nset-005.md:4 Thoupeil is a station on the planet Karath in the Taesex system.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 1,
+    "category": "multihop",
+    "count": 2,
+    "expected": "Taesex",
+    "question": "As of year 1: In which star system is the settlement where Grudrae Shaerus lives?",
+    "question_id": "q018",
+    "world": 2
+  },
+  "passive_malformed": {
+    "A": {
+      "answer": null,
+      "attribution": "format:malformed:prose_then_valid_answer_abstain",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.375,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "malformed",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 336,
+          "latency_ms": 2249.7,
+          "model_reply": "I need to find the star system for the planet Traegiar (where Sibaekrei Baedrul lives in Sudre, from year 4 onward, which applies at year 9).\n\nThe documents don't provide information about which star system Traegiar belongs to.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 78,
+          "shown_to_model": "Documents:\nFrom year 4, Sibaekrei Baedrul lives in Sudre on the planet Traegiar.\nSibaekrei Baedrul no longer lives in Geidaes.\nVaenuzeim Hushi lives in Sudre on the planet Traegiar.\nBegreisheth Krodezoux lives in Geidaes on the planet Tiviabae.\nSteiroulaex Triveix lives in Houmin on the planet Rotaen.\nNiabeil Graestia lives in Geidaes on the planet Tiviabae.\nShoukrin Muma lives in Geidaes on the planet Tiviabae.\nTherou Shoufem lives in Sudre on the planet Traegiar.\n\nAs of year: 9\nQuestion: As of year 9: In which star system is the settlement where Sibaekrei Baedrul lives?"
+        }
+      ]
+    },
+    "B": {
+      "answer": null,
+      "attribution": "format:malformed:search_request_then_prose",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "malformed",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 209,
+          "latency_ms": 716.3,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Sibaekrei Baedrul\"}",
+          "output_tokens": 20,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 9\nQuestion: As of year 9: In which star system is the settlement where Sibaekrei Baedrul lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 601,
+          "latency_ms": 711.8,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Sudre star system Traegiar\"}",
+          "output_tokens": 20,
+          "shown_to_model": "Lines:\nchr-016.md:4 Sibaekrei Baedrul is a merchant.\nchr-016.md:5 Sibaekrei Baedrul is a member of the Shaliatriath Syndicate.\nchr-016.md:6 Sibaekrei Baedrul lives in Geidaes on the planet Tiviabae.\nevt-001.md:4 In year 4, Sibaekrei Baedrul moved from Geidaes to Sudre.\nevt-001.md:5 From year 4, Sibaekrei Baedrul lives in Sudre on the planet Traegiar.\nevt-001.md:6 Sibaekrei Baedrul no longer lives in Geidaes.\nfac-002.md:7 Members of the Shaliatriath Syndicate: Vaenuzeim Hushi, Steiroulaex Triveix, Niabeil Graestia, Shoukrin Muma, Therou Shoufem, Moutredim Restaem, Hezas Susteisix, Sibaekrei Baedrul, Kiathul Brotheiriar and Thiabre Shuthaes.\nset-003.md:7 Residents of Geidaes: Begreisheth Krodezoux, Niabeil Graestia, Shoukrin Muma and Sibaekrei Baedrul.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 638,
+          "latency_ms": 714.2,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Traegiar planet star system\"}",
+          "output_tokens": 18,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 676,
+          "latency_ms": 2036.7,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Traegiar\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, as of year 4, Sibaekrei Baedrul moved to Sudre on the planet Traegiar. However, I cannot determine which star system Traegiar belongs to from the available information.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 95,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "as_of": 9,
+    "category": "multihop",
+    "count": 2,
+    "expected": "Zogravrith",
+    "question": "As of year 9: In which star system is the settlement where Sibaekrei Baedrul lives?",
+    "question_id": "q017",
+    "world": 5
+  },
+  "rescued_by_active_recall": {
+    "A": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 132,
+          "latency_ms": 866.6,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "As of year: 14\nQuestion: What is the occupation of Tunial Brigakreis?"
+        }
+      ]
+    },
+    "B": {
+      "answer": {
+        "status": "answer",
+        "value": "soldier"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.2,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 198,
+          "latency_ms": 1193.0,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Tunial Brigakreis\"}",
+          "output_tokens": 19,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 14\nQuestion: What is the occupation of Tunial Brigakreis?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 483,
+          "latency_ms": 1012.3,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"soldier\"}",
+          "output_tokens": 12,
+          "shown_to_model": "Lines:\nchr-004.md:4 Tunial Brigakreis is a soldier.\nchr-004.md:5 Tunial Brigakreis is a member of the Lougun Dominion.\nchr-004.md:6 Tunial Brigakreis lives in Draegaem on the planet Viarul.\nfac-002.md:7 Members of the Lougun Dominion: Zaeso Shikra, Tunial Brigakreis, Shimadrein Zeithadrus, Tisaevol Hivriar, Ruhous Niafaestouth, Hivrein Somei, Briakreithael Daetumaem, Thilia Krestotrom, Fuposhal Krevar and Hofaeroum Haepaehu.\nset-010.md:7 Residents of Draegaem: Kroudum Maekul, Tunial Brigakreis, Ruhous Niafaestouth and Gefisam Hupar.\n\nSearches remaining: 2."
+        }
+      ]
+    },
+    "as_of": 14,
+    "category": "direct",
+    "count": 14,
+    "expected": "soldier",
+    "question": "What is the occupation of Tunial Brigakreis?",
+    "question_id": "q002",
+    "world": 1
+  }
+}

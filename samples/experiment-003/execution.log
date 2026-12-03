@@ -1,0 +1,82 @@
+2026-12-03T15:48:58.780409+00:00 START experiment-003 ivik_home=/home/derrik/Code/ivik/.ivik_home/experiment-003 preflight_usd=0.000285
+2026-12-03T15:48:58.780445+00:00 RUN world=1 arm=A seed=718995720732584428 cmd=ivik.py run-frontier --config $EXP/config-arm-a-passive.json --seed 718995720732584428 --live
+  | FRONTIER fr-0001 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+  | WORLD seed=718995720732584428 questions=29
+  | CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.655 factual=0.583 abstention=1.000 evidence_recall=0.674 evidence_precision=0.301 path_recall=0.583 failures=0
+  | OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8701 output_tokens=400 cost_usd=0.032103
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0001/result.json
+2026-12-03T15:49:20.068905+00:00 DONE world=1 arm=A run=fr-0001 exit=0 wall=21.3s cost=0.032103 cumulative=0.032388
+2026-12-03T15:49:20.068931+00:00 RUN world=1 arm=B seed=718995720732584428 cmd=ivik.py run-frontier --config $EXP/config-arm-b-active.json --seed 718995720732584428 --live
+  | FRONTIER fr-0002 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+  | WORLD seed=718995720732584428 questions=29
+  | CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.924 evidence_precision=0.315 path_recall=0.792 failures=2
+  | OUTCOMES llm-sqlite-fts ok=27 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=1 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=82 tool_calls=53 input_tokens=32357 output_tokens=1517 cost_usd=0.119826
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0002/result.json
+2026-12-03T15:50:28.205742+00:00 DONE world=1 arm=B run=fr-0002 exit=0 wall=68.1s cost=0.119826 cumulative=0.152214
+2026-12-03T15:50:28.205769+00:00 RUN world=2 arm=B seed=185452330338792314 cmd=ivik.py run-frontier --config $EXP/config-arm-b-active.json --seed 185452330338792314 --live
+  | FRONTIER fr-0003 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+  | WORLD seed=185452330338792314 questions=29
+  | CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.917 evidence_precision=0.353 path_recall=0.833 failures=0
+  | OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=83 tool_calls=54 input_tokens=30964 output_tokens=1373 cost_usd=0.113487
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0003/result.json
+2026-12-03T15:51:34.664198+00:00 DONE world=2 arm=B run=fr-0003 exit=0 wall=66.5s cost=0.113487 cumulative=0.265701
+2026-12-03T15:51:34.664226+00:00 RUN world=2 arm=A seed=185452330338792314 cmd=ivik.py run-frontier --config $EXP/config-arm-a-passive.json --seed 185452330338792314 --live
+  | FRONTIER fr-0004 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+  | WORLD seed=185452330338792314 questions=29
+  | CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.655 factual=0.583 abstention=1.000 evidence_recall=0.667 evidence_precision=0.297 path_recall=0.583 failures=0
+  | OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8303 output_tokens=409 cost_usd=0.031044
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0004/result.json
+2026-12-03T15:51:56.031480+00:00 DONE world=2 arm=A run=fr-0004 exit=0 wall=21.4s cost=0.031044 cumulative=0.296745
+2026-12-03T15:51:56.031508+00:00 RUN world=3 arm=A seed=527792895305520978 cmd=ivik.py run-frontier --config $EXP/config-arm-a-passive.json --seed 527792895305520978 --live
+  | FRONTIER fr-0005 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+  | WORLD seed=527792895305520978 questions=29
+  | CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.764 evidence_precision=0.323 path_recall=0.667 failures=0
+  | OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8964 output_tokens=411 cost_usd=0.033057
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0005/result.json
+2026-12-03T15:52:22.680744+00:00 DONE world=3 arm=A run=fr-0005 exit=0 wall=26.6s cost=0.033057 cumulative=0.329802
+2026-12-03T15:52:22.680773+00:00 RUN world=3 arm=B seed=527792895305520978 cmd=ivik.py run-frontier --config $EXP/config-arm-b-active.json --seed 527792895305520978 --live
+  | FRONTIER fr-0006 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+  | WORLD seed=527792895305520978 questions=29
+  | CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.910 evidence_precision=0.285 path_recall=0.792 failures=2
+  | OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=86 tool_calls=57 input_tokens=35026 output_tokens=1665 cost_usd=0.130053
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0006/result.json
+2026-12-03T15:53:43.225325+00:00 DONE world=3 arm=B run=fr-0006 exit=0 wall=80.5s cost=0.130053 cumulative=0.459855
+2026-12-03T15:53:43.225349+00:00 RUN world=4 arm=B seed=964736573991077020 cmd=ivik.py run-frontier --config $EXP/config-arm-b-active.json --seed 964736573991077020 --live
+  | FRONTIER fr-0007 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+  | WORLD seed=964736573991077020 questions=29
+  | CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.708 abstention=1.000 evidence_recall=0.910 evidence_precision=0.310 path_recall=0.792 failures=3
+  | OUTCOMES llm-sqlite-fts ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=84 tool_calls=55 input_tokens=32757 output_tokens=1618 cost_usd=0.122541
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0007/result.json
+2026-12-03T15:55:05.816232+00:00 DONE world=4 arm=B run=fr-0007 exit=0 wall=82.6s cost=0.122541 cumulative=0.582396
+2026-12-03T15:55:05.816260+00:00 RUN world=4 arm=A seed=964736573991077020 cmd=ivik.py run-frontier --config $EXP/config-arm-a-passive.json --seed 964736573991077020 --live
+  | FRONTIER fr-0008 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+  | WORLD seed=964736573991077020 questions=29
+  | CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.792 evidence_precision=0.323 path_recall=0.750 failures=0
+  | OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8531 output_tokens=423 cost_usd=0.031938
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0008/result.json
+2026-12-03T15:55:27.711270+00:00 DONE world=4 arm=A run=fr-0008 exit=0 wall=21.9s cost=0.031938 cumulative=0.614334
+2026-12-03T15:55:27.711298+00:00 RUN world=5 arm=A seed=2254682420318988986 cmd=ivik.py run-frontier --config $EXP/config-arm-a-passive.json --seed 2254682420318988986 --live
+  | FRONTIER fr-0009 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+  | WORLD seed=2254682420318988986 questions=29
+  | CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.690 factual=0.625 abstention=1.000 evidence_recall=0.722 evidence_precision=0.345 path_recall=0.625 failures=2
+  | OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8233 output_tokens=528 cost_usd=0.032619
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0009/result.json
+2026-12-03T15:55:53.636380+00:00 DONE world=5 arm=A run=fr-0009 exit=0 wall=25.9s cost=0.032619 cumulative=0.646953
+2026-12-03T15:55:53.636408+00:00 RUN world=5 arm=B seed=2254682420318988986 cmd=ivik.py run-frontier --config $EXP/config-arm-b-active.json --seed 2254682420318988986 --live
+  | FRONTIER fr-0010 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+  | WORLD seed=2254682420318988986 questions=29
+  | CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.931 evidence_precision=0.350 path_recall=0.833 failures=2
+  | OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+  | USAGE llm-sqlite-fts calls=85 tool_calls=56 input_tokens=32317 output_tokens=1580 cost_usd=0.120651
+  | RESULT /home/derrik/Code/ivik/.ivik_home/experiment-003/frontier/fr-0010/result.json
+2026-12-03T15:57:04.210535+00:00 DONE world=5 arm=B run=fr-0010 exit=0 wall=70.6s cost=0.120651 cumulative=0.767604
+2026-12-03T15:57:04.210551+00:00 END spent_usd=0.767604

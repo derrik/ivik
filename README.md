@@ -347,6 +347,18 @@ timing differed. These are historical version-1 results, including ten repeated
 correction questions. Candidate scratch databases and the redundant registry
 are omitted from the archive; the original run files remain in `.ivik_home/`.
 
+### Experiment 003 archive (Active Recall)
+
+[`samples/experiment-003/`](samples/experiment-003/) holds a preregistered,
+paired live comparison of passive one-shot versus model-directed iterative
+(up to 3 searches) `llm-sqlite-fts` retrieval with `claude-sonnet-4-6` on five
+development-role V3 worlds: frozen configurations, seeds, all run artifacts,
+offline replay verification, paired analysis, the
+[report](samples/experiment-003/REPORT.md) and an
+[executive summary](samples/experiment-003/SUMMARY.md). Iterative runs from
+before commit `1139f44` told the model it could make one search whatever
+`--max-tool-calls` was; they are not comparable with later iterative runs.
+
 ## Benchmark Categories
 
 Questions are generated in six categories:
