@@ -1,0 +1,333 @@
+{
+  "corpus_correct_minilm_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 4,
+    "expected": "Navath",
+    "one-shot:llm-corpus": {
+      "answer": {
+        "status": "answer",
+        "value": "Navath"
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 4521,
+          "latency_ms": 1320.6,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Navath\"}",
+          "output_tokens": 14,
+          "shown_to_model": "Documents:\n# Theistis Thialael\nYear: 0\n\nTheistis Thialael is a smuggler.\nTheistis Thialael is a member of the Thiathol Concord.\nTheistis Thialael lives in Kaziam on the planet Finin.\n\n# Vrodrou Stedria\nYear: 0\n\nVrodrou Stedria is a merchant.\nVrodrou Stedria is a member of the Vrisavros Assembly.\nVrodrou Stedria lives in Thekria on the planet Thuvram.\n\n# Lagaeti Zagrir\nYear: 0\n\nLagaeti Zagrir is a scholar.\nLagaeti Zagrir is a member of the Thiathol Concord.\nLagaeti Zagrir lives in Thutru on the planet Griashou.\n\n# Miavreil Monun\nYear: 0\n\nMiavreil Monun is a soldier.\nMiavreil Monun is a member of the Vrisavros Assembly.\nMiavreil Monun lives in Thekria on the planet Thuvram.\n\n# Vrobaes Vofil\nYear: 0\n\nVrobaes Vofil is a pilot.\nVrobaes Vofil is a member of the Thiathol Concord.\nVrobaes Vofil lives in Fagibriar on the planet Shekriagoth.\n\n# Neibra Trevrithou\nYear: 0\n\nNeibra Trevrithou is an archivist.\nNeibra Trevrithou is a member of the Vrisavros Assembly.\nNeibra Trevrithou lives in Thekria on the planet Thuvram.\n\n# Vroure Grazei\nYear: 0\n\nVroure Grazei is a merchant.\nVroure Grazei is a member of the Thiathol Concord.\nVroure Grazei lives in Fagibriar on the planet Shekriagoth.\nVroure Grazei is the leader of the Thiathol Concord.\n\n# Bramal Paehom\nYear: 0\n\nBramal Paehom is a scholar.\nBramal Paehom is a member of the Vrisavros Assembly.\nBramal Paehom lives in Keidis on the planet Zouhefes.\n\n# Paeshoth Tripeifaeth\nYear: 0\n\nPaeshoth Tripeifaeth is a diplomat.\nPaeshoth Tripeifaeth is a member of the Thiathol Concord.\nPaeshoth Tripeifaeth lives in Keidis on the planet Zouhefes.\n\n# Fidestor Gitriax\nYear: 0\n\nFidestor Gitriax is a diplomat.\nFidestor Gitriax is a member of the Vrisavros Assembly.\nFidestor Gitriax lives in Zouzour on the planet Zeikreshaeth.\n\n# Mourae Shopath\nYear: 0\n\nMourae Shopath is a navigator.\nMourae Shopath is a member of the Thiathol Concord.\nMourae Shopath lives in Kaziam on the planet Finin.\n\n# Niavral Luhoth\nYear: 0\n\nNiavral Luhoth is a pilot.\nNiavral Luhoth is a member of the Vrisavros Assembly.\nNiavral Luhoth lives in Vivapaex on the planet Zunodriam.\n\n# Ziheirex Bavous\nYear: 0\n\nZiheirex Bavous is a pilot.\nZiheirex Bavous is a member of the Thiathol Concord.\nZiheirex Bavous lives in Reivreinou on the planet Graevogre.\n\n# Kouner Beivril\nYear: 0\n\nKouner Beivril is a diplomat.\nKouner Beivril is a member of the Vrisavros Assembly.\nKouner Beivril lives in Keidis on the planet Zouhefes.\nKouner Beivril is the leader of the Vrisavros Assembly.\n\n# Sorupaer Grigei\nYear: 0\n\nSorupaer Grigei is a navigator.\nSorupaer Grigei is a member of the Thiathol Concord.\nSorupaer Grigei lives in Vivapaex on the planet Zunodriam.\n\n# Greipugru Meidria\nYear: 0\n\nGreipugru Meidria is a diplomat.\nGreipugru Meidria is a member of the Vrisavros Assembly.\nGreipugru Meidria lives in Fagibriar on the planet Shekriagoth.\n\n# Feidrax Treistaex\nYear: 0\n\nFeidrax Treistaex is an archivist.\nFeidrax Treistaex is a member of the Thiathol Concord.\nFeidrax Treistaex lives in Thutru on the planet Griashou.\n\n# Fufi Shotrae\nYear: 0\n\nFufi Shotrae is a physician.\nFufi Shotrae is a member of the Vrisavros Assembly.\nFufi Shotrae lives in Thutru on the planet Griashou.\n\n# Zepipux Briahim\nYear: 0\n\nZepipux Briahim is an engineer.\nZepipux Briahim is a member of the Thiathol Concord.\nZepipux Briahim lives in Kaziam on the planet Finin.\n\n# Krumel Fabrou\nYear: 0\n\nKrumel Fabrou is a pilot.\nKrumel Fabrou is a member of the Vrisavros Assembly.\nKrumel Fabrou lives in Keidis on the planet Zouhefes.\n\n# Leadership change in the Vrisavros Assembly\nYear: 3\n\nIn year 3, Greipugru Meidria replaced Kouner Beivril as leader of the Vrisavros Assembly.\nFrom year 3, the Vrisavros Assembly is led by Greipugru Meidria.\nKouner Beivril is no longer the leader of the Vrisavros Assembly.\n\n# Leadership change in the Thiathol Concord\nYear: 8\n\nIn year 8, Ziheirex Bavous replaced Vroure Grazei as leader of the Thiathol Concord.\nFrom year 8, the Thiathol Concord is led by Ziheirex Bavous.\nVroure Grazei is no longer the leader of the Thiathol Concord.\n\n# Leadership change in the Vrisavros Assembly\nYear: 11\n\nIn year 11, Krumel Fabrou replaced Greipugru Meidria as leader of the Vrisavros Assembly.\nFrom year 11, the Vrisavros Assembly is led by Krumel Fabrou.\nGreipugru Meidria is no longer the leader of the Vrisavros Assembly.\n\n# Thiathol Concord\nYear: 0\n\nThe Thiathol Concord is a faction.\nThe Thiathol Concord is led by Vroure Grazei.\nThe leader of the Thiathol Concord is Vroure Grazei.\nMembers of the Thiathol Concord: Theistis Thialael, Lagaeti Zagrir, Vrobaes Vofil, Vroure Grazei, Paeshoth Tripeifaeth, Mourae Shopath, Ziheirex Bavous, Sorupaer Grigei, Feidrax Treistaex and Zepipux Briahim.\nSettlements controlled by the Thiathol Concord: Zouzour, Kaziam, Reivreinou, Fagibriar and Vivapaex.\n\n# Vrisavros Assembly\nYear: 0\n\nThe Vrisavros Assembly is a faction.\nThe Vrisavros Assembly is led by Kouner Beivril.\nThe leader of the Vrisavros Assembly is Kouner Beivril.\nMembers of the Vrisavros Assembly: Vrodrou Stedria, Miavreil Monun, Neibra Trevrithou, Bramal Paehom, Fidestor Gitriax, Niavral Luhoth, Kouner Beivril, Greipugru Meidria, Fufi Shotrae and Krumel Fabrou.\nSettlements controlled by the Vrisavros Assembly: Keidis, Bemo, Thutru, Thekria and Zuziafam.\n\n# Zeikreshaeth\nYear: 0\n\nZeikreshaeth is a frozen planet in the Susu system.\nThe planet Zeikreshaeth orbits within the Susu system.\nThe climate of Zeikreshaeth is frozen.\nSettlements on Zeikreshaeth: Zouzour.\nZeikreshaeth is controlled by the Thiathol Concord.\n\n# Zouhefes\nYear: 0\n\nZouhefes is a volcanic planet in the Susu system.\nThe planet Zouhefes orbits within the Susu system.\nThe climate of Zouhefes is volcanic.\nSettlements on Zouhefes: Keidis.\nZouhefes is controlled by the Vrisavros Assembly.\n\n# Finin\nYear: 0\n\nFinin is an arid planet in the Navath system.\nThe planet Finin orbits within the Navath system.\nThe climate of Finin is arid.\nSettlements on Finin: Kaziam.\nFinin is controlled by the Thiathol Concord.\n\n# Raekeith\nYear: 0\n\nRaekeith is a frozen planet in the Navath system.\nThe planet Raekeith orbits within the Navath system.\nThe climate of Raekeith is frozen.\nSettlements on Raekeith: Bemo.\nRaekeith is controlled by the Vrisavros Assembly.\n\n# Graevogre\nYear: 0\n\nGraevogre is a desert planet in the Vrivimae system.\nThe planet Graevogre orbits within the Vrivimae system.\nThe climate of Graevogre is desert.\nSettlements on Graevogre: Reivreinou.\nGraevogre is controlled by the Thiathol Concord.\n\n# Griashou\nYear: 0\n\nGriashou is a temperate planet in the Vrivimae system.\nThe planet Griashou orbits within the Vrivimae system.\nThe climate of Griashou is temperate.\nSettlements on Griashou: Thutru.\nGriashou is controlled by the Vrisavros Assembly.\n\n# Shekriagoth\nYear: 0\n\nShekriagoth is a frozen planet in the Haebraerous system.\nThe planet Shekriagoth orbits within the Haebraerous system.\nThe climate of Shekriagoth is frozen.\nSettlements on Shekriagoth: Fagibriar.\nShekriagoth is controlled by the Thiathol Concord.\n\n# Thuvram\nYear: 0\n\nThuvram is a temperate planet in the Haebraerous system.\nThe planet Thuvram orbits within the Haebraerous system.\nThe climate of Thuvram is temperate.\nSettlements on Thuvram: Thekria.\nThuvram is controlled by the Vrisavros Assembly.\n\n# Zunodriam\nYear: 0\n\nZunodriam is a tundra planet in the Stiarozeir system.\nThe planet Zunodriam orbits within the Stiarozeir system.\nThe climate of Zunodriam is tundra.\nSettlements on Zunodriam: Vivapaex.\nZunodriam is controlled by the Thiathol Concord.\n\n# Breipi\nYear: 0\n\nBreipi is a tundra planet in the Stiarozeir system.\nThe planet Breipi orbits within the Stiarozeir system.\nThe climate of Breipi is tundra.\nSettlements on Breipi: Zuziafam.\nBreipi is controlled by the Vrisavros Assembly.\n\n# Zouzour\nYear: 0\n\nZouzour is a port on the planet Zeikreshaeth in the Susu system.\nZouzour is located on Zeikreshaeth.\nZouzour is controlled by the Thiathol Concord.\nResidents of Zouzour: Fidestor Gitriax.\n\n# Keidis\nYear: 0\n\nKeidis is a port on the planet Zouhefes in the Susu system.\nKeidis is located on Zouhefes.\nKeidis is controlled by the Vrisavros Assembly.\nResidents of Keidis: Bramal Paehom, Paeshoth Tripeifaeth, Kouner Beivril and Krumel Fabrou.\n\n# Kaziam\nYear: 0\n\nKaziam is a port on the planet Finin in the Navath system.\nKaziam is located on Finin.\nKaziam is controlled by the Thiathol Concord.\nResidents of Kaziam: Theistis Thialael, Mourae Shopath and Zepipux Briahim.\n\n# Bemo\nYear: 0\n\nBemo is a citadel on the planet Raekeith in the Navath system.\nBemo is located on Raekeith.\nBemo is controlled by the Vrisavros Assembly.\nResidents of Bemo: none.\n\n# Reivreinou\nYear: 0\n\nReivreinou is a station on the planet Graevogre in the Vrivimae system.\nReivreinou is located on Graevogre.\nReivreinou is controlled by the Thiathol Concord.\nResidents of Reivreinou: Ziheirex Bavous.\n\n# Thutru\nYear: 0\n\nThutru is a citadel on the planet Griashou in the Vrivimae system.\nThutru is located on Griashou.\nThutru is controlled by the Vrisavros Assembly.\nResidents of Thutru: Lagaeti Zagrir, Feidrax Treistaex and Fufi Shotrae.\n\n# Fagibriar\nYear: 0\n\nFagibriar is a village on the planet Shekriagoth in the Haebraerous system.\nFagibriar is located on Shekriagoth.\nFagibriar is controlled by the Thiathol Concord.\nResidents of Fagibriar: Vrobaes Vofil, Vroure Grazei and Greipugru Meidria.\n\n# Thekria\nYear: 0\n\nThekria is a station on the planet Thuvram in the Haebraerous system.\nThekria is located on Thuvram.\nThekria is controlled by the Vrisavros Assembly.\nResidents of Thekria: Vrodrou Stedria, Miavreil Monun and Neibra Trevrithou.\n\n# Vivapaex\nYear: 0\n\nVivapaex is a colony on the planet Zunodriam in the Stiarozeir system.\nVivapaex is located on Zunodriam.\nVivapaex is controlled by the Thiathol Concord.\nResidents of Vivapaex: Niavral Luhoth and Sorupaer Grigei.\n\n# Zuziafam\nYear: 0\n\nZuziafam is a station on the planet Breipi in the Stiarozeir system.\nZuziafam is located on Breipi.\nZuziafam is controlled by the Vrisavros Assembly.\nResidents of Zuziafam: none.\n\n# Susu system\nYear: 0\n\nSusu is a star system orbiting a red giant.\nThe star of the Susu system is a red giant.\nThe planets of the Susu system are Zeikreshaeth and Zouhefes.\n\n# Navath system\nYear: 0\n\nNavath is a star system orbiting a white dwarf.\nThe star of the Navath system is a white dwarf.\nThe planets of the Navath system are Finin and Raekeith.\n\n# Vrivimae system\nYear: 0\n\nVrivimae is a star system orbiting a blue giant.\nThe star of the Vrivimae system is a blue giant.\nThe planets of the Vrivimae system are Graevogre and Griashou.\n\n# Haebraerous system\nYear: 0\n\nHaebraerous is a star system orbiting an orange dwarf.\nThe star of the Haebraerous system is an orange dwarf.\nThe planets of the Haebraerous system are Shekriagoth and Thuvram.\n\n# Stiarozeir system\nYear: 0\n\nStiarozeir is a star system orbiting a neutron star.\nThe star of the Stiarozeir system is a neutron star.\nThe planets of the Stiarozeir system are Zunodriam and Breipi.\n\n\nAs of year: 11\nQuestion: As of year 11: In which star system is the settlement where Zepipux Briahim lives?"
+        }
+      ]
+    },
+    "one-shot:llm-dense-minilm": {
+      "answer": null,
+      "attribution": "format:malformed:prose_then_valid_answer_abstain",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.125,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "malformed",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 293,
+          "latency_ms": 1602.8,
+          "model_reply": "The documents state Zepipux Briahim lives in Kaziam on the planet Finin, but no star system is given for Finin.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 49,
+          "shown_to_model": "Documents:\nZepipux Briahim lives in Kaziam on the planet Finin.\nZepipux Briahim is a member of the Thiathol Concord.\nZepipux Briahim is an engineer.\nSettlements on Zeikreshaeth: Zouzour.\nFidestor Gitriax lives in Zouzour on the planet Zeikreshaeth.\nSettlements on Breipi: Zuziafam.\nZeikreshaeth is a frozen planet in the Susu system.\nThe planet Zeikreshaeth orbits within the Susu system.\n\nAs of year: 11\nQuestion: As of year 11: In which star system is the settlement where Zepipux Briahim lives?"
+        }
+      ]
+    },
+    "question": "As of year 11: In which star system is the settlement where Zepipux Briahim lives?",
+    "question_id": "q016",
+    "world": 3
+  },
+  "fts_accurate_rescues_literal": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 21,
+    "expected": "Troukialiax Collective",
+    "iter-accurate:llm-sqlite-fts": {
+      "answer": {
+        "status": "answer",
+        "value": "Troukialiax Collective"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.3076923076923077,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 244,
+          "latency_ms": 1162.4,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Laepiath Kebrar\"}",
+          "output_tokens": 19,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nSearch semantics: each search returns every line containing the query words as one contiguous phrase, in that order (case and punctuation ignored); prefer a single name or short phrase.\n\nAs of year: 2\nQuestion: As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 530,
+          "latency_ms": 1160.0,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Shaeputh faction controls\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Lines:\nchr-014.md:4 Laepiath Kebrar is an engineer.\nchr-014.md:5 Laepiath Kebrar is a member of the Troukialiax Collective.\nchr-014.md:6 Laepiath Kebrar lives in Shaeputh on the planet Peivra.\nfac-002.md:7 Members of the Troukialiax Collective: Mouthu Faziax, Graeloun Kriboux, Dridoukrus Loukram, Gekria Dipiakae, Loutriax Nouvroux, Voraex Gaeriath, Laepiath Kebrar, Shouvum Shousiagru, Labrouth Roliar and Hiatrou Geitheikrei.\nset-006.md:7 Residents of Shaeputh: Graeloun Kriboux, Laepiath Kebrar, Labrouth Roliar and Hiatrou Geitheikrei.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 564,
+          "latency_ms": 980.7,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Shaeputh\"}",
+          "output_tokens": 15,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 837,
+          "latency_ms": 1056.9,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Troukialiax Collective\"}",
+          "output_tokens": 19,
+          "shown_to_model": "Lines:\nchr-004.md:6 Graeloun Kriboux lives in Shaeputh on the planet Peivra.\nchr-018.md:6 Labrouth Roliar lives in Shaeputh on the planet Peivra.\nchr-020.md:6 Hiatrou Geitheikrei lives in Shaeputh on the planet Peivra.\nfac-002.md:8 Settlements controlled by the Troukialiax Collective: Ligour, Fumedei, Shaeputh, Mani and Laevren.\npla-006.md:7 Settlements on Peivra: Shaeputh.\nset-006.md:4 Shaeputh is an outpost on the planet Peivra in the Rashael system.\nset-006.md:5 Shaeputh is located on Peivra.\nset-006.md:6 Shaeputh is controlled by the Troukialiax Collective.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "iter-literal:llm-sqlite-fts": {
+      "answer": null,
+      "attribution": "format:malformed:search_request_then_prose",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.4,
+      "evidence_recall": 0.5,
+      "outcome": "malformed",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 206,
+          "latency_ms": 650.5,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Laepiath Kebrar\"}",
+          "output_tokens": 19,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nAs of year: 2\nQuestion: As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 492,
+          "latency_ms": 701.2,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Shaeputh faction controls settlement\"}",
+          "output_tokens": 18,
+          "shown_to_model": "Lines:\nchr-014.md:4 Laepiath Kebrar is an engineer.\nchr-014.md:5 Laepiath Kebrar is a member of the Troukialiax Collective.\nchr-014.md:6 Laepiath Kebrar lives in Shaeputh on the planet Peivra.\nfac-002.md:7 Members of the Troukialiax Collective: Mouthu Faziax, Graeloun Kriboux, Dridoukrus Loukram, Gekria Dipiakae, Loutriax Nouvroux, Voraex Gaeriath, Laepiath Kebrar, Shouvum Shousiagru, Labrouth Roliar and Hiatrou Geitheikrei.\nset-006.md:7 Residents of Shaeputh: Graeloun Kriboux, Laepiath Kebrar, Labrouth Roliar and Hiatrou Geitheikrei.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 527,
+          "latency_ms": 700.8,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Shaeputh controlling faction year\"}",
+          "output_tokens": 18,
+          "shown_to_model": "The search matched no lines.\n\nSearches remaining: 1."
+        },
+        {
+          "call": 4,
+          "input_tokens": 565,
+          "latency_ms": 3244.0,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Shaeputh\"}\n\nWait, I have no searches remaining. Let me work with what I have.\n\nFrom the documents, Laepiath Kebrar lives in Shaeputh, and is a member of the Troukialiax Collective. The search results don't indicate any other faction controlling Shaeputh. The Troukialiax Collective has multiple members living in Shaeputh (Graeloun Kriboux, Laepiath Kebrar, Labrouth Roliar, Hiatrou Geitheikrei).\n\nHowever, I cannot confirm from the available information which faction *controls* the settlement of Shaeputh \u2014 membership in a collective doesn't necessarily mean that collective controls the settlement.\n\n{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 186,
+          "shown_to_model": "The search matched no lines.\n\nNo searches remain; reply with the answer object."
+        }
+      ]
+    },
+    "question": "As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "iterative_minilm_multihop_correct": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 24,
+    "expected": "Troukialiax Collective",
+    "iter-accurate:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Troukialiax Collective"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.375,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 230,
+          "latency_ms": 924.9,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Laepiath Kebrar settlement faction\"}",
+          "output_tokens": 21,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nSearch semantics: each search ranks lines by semantic similarity to the query and returns at most 8 lines.\n\nAs of year: 2\nQuestion: As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 516,
+          "latency_ms": 841.8,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Troukialiax Collective\"}",
+          "output_tokens": 19,
+          "shown_to_model": "Lines:\nchr-014.md:5 Laepiath Kebrar is a member of the Troukialiax Collective.\npla-010.md:7 Settlements on Lobiax: Laevren.\npla-007.md:7 Settlements on Faetral: Thostir.\nchr-014.md:6 Laepiath Kebrar lives in Shaeputh on the planet Peivra.\nfac-002.md:8 Settlements controlled by the Troukialiax Collective: Ligour, Fumedei, Shaeputh, Mani and Laevren.\nchr-014.md:4 Laepiath Kebrar is an engineer.\nset-006.md:7 Residents of Shaeputh: Graeloun Kriboux, Laepiath Kebrar, Labrouth Roliar and Hiatrou Geitheikrei.\npla-001.md:7 Settlements on Votrer: Mastukrar.\n\nSearches remaining: 2."
+        }
+      ]
+    },
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Troukialiax Collective"
+      },
+      "attribution": "correct",
+      "complete_path": 0.0,
+      "correct": true,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 314,
+          "latency_ms": 479.6,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Troukialiax Collective\"}",
+          "output_tokens": 19,
+          "shown_to_model": "Documents:\nLaepiath Kebrar lives in Shaeputh on the planet Peivra.\nLaepiath Kebrar is a member of the Troukialiax Collective.\nLaepiath Kebrar is an engineer.\nSettlements on Lobiax: Laevren.\nLaevren is an outpost on the planet Lobiax in the Saefa system.\nResidents of Laevren: none.\nLaevren is controlled by the Troukialiax Collective.\nResidents of Shaeputh: Graeloun Kriboux, Laepiath Kebrar, Labrouth Roliar and Hiatrou Geitheikrei.\n\nAs of year: 2\nQuestion: As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?"
+        }
+      ]
+    },
+    "question": "As of year 2: Which faction controls the settlement where Laepiath Kebrar lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "iterative_minilm_multihop_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 1,
+    "expected": "Grida League",
+    "iter-accurate:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "the Grida League"
+      },
+      "attribution": "reasoning:complete_path_wrong_answer",
+      "complete_path": 1.0,
+      "correct": false,
+      "evidence_precision": 0.26666666666666666,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 229,
+          "latency_ms": 893.3,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Vrishou Gathu settlement faction\"}",
+          "output_tokens": 20,
+          "shown_to_model": "You may request up to 3 text searches before answering, one search per reply. To request a search, reply with exactly one JSON object and nothing else: {\"tool\":\"search\",\"query\":\"<text>\"}. The matching lines are sent to you in the next message. Otherwise reply with the answer object.\n\nSearch semantics: each search ranks lines by semantic similarity to the query and returns at most 8 lines.\n\nAs of year: 6\nQuestion: As of year 6: Which faction controls the settlement where Vrishou Gathu lives?"
+        },
+        {
+          "call": 2,
+          "input_tokens": 492,
+          "latency_ms": 880.2,
+          "model_reply": "{\"tool\":\"search\",\"query\":\"Veirae faction control year 6\"}",
+          "output_tokens": 20,
+          "shown_to_model": "Lines:\nchr-003.md:5 Vrishou Gathu is a member of the Minam Collective.\nchr-003.md:6 Vrishou Gathu lives in Veirae on the planet Griazix.\nchr-003.md:4 Vrishou Gathu is an archivist.\npla-010.md:7 Settlements on Vothahei: Tevrouvrul.\npla-003.md:7 Settlements on Vipounin: Hesodouth.\npla-006.md:7 Settlements on Zofitrax: Godianial.\nset-004.md:7 Residents of Veirae: Dovril Feipaebraem, Vrishou Gathu, Hopameim Vuhom and Peikreix Draedrudae.\npla-004.md:7 Settlements on Griazix: Veirae.\n\nSearches remaining: 2."
+        },
+        {
+          "call": 3,
+          "input_tokens": 713,
+          "latency_ms": 797.4,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"the Grida League\"}",
+          "output_tokens": 16,
+          "shown_to_model": "Lines:\nset-004.md:6 Veirae is controlled by the Grida League.\nset-004.md:4 Veirae is a citadel on the planet Griazix in the Draegroul system.\npla-001.md:8 Vekei is controlled by the Minam Collective.\nset-004.md:5 Veirae is located on Griazix.\nfac-002.md:4 The Grida League is a faction.\nfac-001.md:4 The Minam Collective is a faction.\nfac-002.md:8 Settlements controlled by the Grida League: Brobroubar, Veirae, Godianial, Brovretroux and Tevrouvrul.\n\nSearches remaining: 1."
+        }
+      ]
+    },
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Grida League"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.375,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 330,
+          "latency_ms": 877.4,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Grida League\"}",
+          "output_tokens": 15,
+          "shown_to_model": "Documents:\nVrishou Gathu lives in Veirae on the planet Griazix.\nVrishou Gathu is a member of the Minam Collective.\nVrishou Gathu is an archivist.\nSettlements on Vothahei: Tevrouvrul.\nSettlements on Vipounin: Hesodouth.\nSettlements on Zofitrax: Godianial.\nResidents of Veirae: Dovril Feipaebraem, Vrishou Gathu, Hopameim Vuhom and Peikreix Draedrudae.\nSettlements controlled by the Grida League: Brobroubar, Veirae, Godianial, Brovretroux and Tevrouvrul.\n\nAs of year: 6\nQuestion: As of year 6: Which faction controls the settlement where Vrishou Gathu lives?"
+        }
+      ]
+    },
+    "question": "As of year 6: Which faction controls the settlement where Vrishou Gathu lives?",
+    "question_id": "q017",
+    "world": 5
+  },
+  "minilm_one_shot_beats_fts_one_shot": {
+    "category": "direct",
+    "chosen": "first match in (world, question_id) order",
+    "count": 23,
+    "expected": "pilot",
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "pilot"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.125,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 284,
+          "latency_ms": 754.1,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"pilot\"}",
+          "output_tokens": 12,
+          "shown_to_model": "Documents:\nVrousteir Muger lives in Mastukrar on the planet Votrer.\nVrousteir Muger is a member of the Sheireim Union.\nVrousteir Muger is a pilot.\nResidents of Mastukrar: Vrousteir Muger and Krodrour Bovreivex.\nThofakror Foubroubaer is a merchant.\nSettlements on Votrer: Mastukrar.\nThofakror Foubroubaer lives in Mani on the planet Heiliax.\nMastukrar is located on Votrer.\n\nAs of year: 13\nQuestion: What is the occupation of Vrousteir Muger?"
+        }
+      ]
+    },
+    "one-shot:llm-sqlite-fts": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 132,
+          "latency_ms": 849.7,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "As of year: 13\nQuestion: What is the occupation of Vrousteir Muger?"
+        }
+      ]
+    },
+    "question": "What is the occupation of Vrousteir Muger?",
+    "question_id": "q001",
+    "world": 1
+  }
+}

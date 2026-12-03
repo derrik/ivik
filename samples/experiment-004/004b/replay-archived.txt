@@ -1,0 +1,182 @@
+# Offline replay of the archived runs (samples/experiment-004/004b/runs), 2026-12-03T22:41:12Z
+# IVIK_HOME=<tmp> with frontier -> samples/experiment-004/004b/runs; code revision 4307192fe60738c7cfde3f79cda83169b154622e
+REPLAY fr-0001
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=1.000 factual=1.000 abstention=1.000 evidence_recall=1.000 evidence_precision=0.283 path_recall=1.000 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=78 tool_calls=49 input_tokens=34916 output_tokens=1241 cost_usd=0.123363
+CANDIDATE llm-sqlite-bm25 mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.833 abstention=0.400 evidence_recall=1.000 evidence_precision=0.251 path_recall=1.000 failures=2
+OUTCOMES llm-sqlite-bm25 ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=71 tool_calls=42 input_tokens=28896 output_tokens=1294 cost_usd=0.106098
+CANDIDATE llm-dense-minilm mode=iterative trials=1 responses=29 accuracy=0.931 factual=1.000 abstention=0.600 evidence_recall=1.000 evidence_precision=0.232 path_recall=1.000 failures=1
+OUTCOMES llm-dense-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=70 tool_calls=41 input_tokens=29329 output_tokens=1510 cost_usd=0.110637
+MATCH yes
+REPLAY fr-0002
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.690 factual=0.625 abstention=1.000 evidence_recall=0.715 evidence_precision=0.301 path_recall=0.625 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8350 output_tokens=429 cost_usd=0.031485
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.690 factual=0.833 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=9
+OUTCOMES llm-corpus ok=20 malformed=9 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=128128 output_tokens=852 cost_usd=0.397164
+CANDIDATE llm-sqlite-bm25 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.819 evidence_precision=0.208 path_recall=0.708 failures=2
+OUTCOMES llm-sqlite-bm25 ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=29 tool_calls=0 input_tokens=9244 output_tokens=505 cost_usd=0.035307
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.944 evidence_precision=0.245 path_recall=0.875 failures=3
+OUTCOMES llm-dense-hash ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=9395 output_tokens=538 cost_usd=0.036255
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.966 factual=0.958 abstention=1.000 evidence_recall=0.944 evidence_precision=0.240 path_recall=0.875 failures=1
+OUTCOMES llm-dense-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=8521 output_tokens=470 cost_usd=0.032613
+CANDIDATE llm-hybrid-minilm mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.903 evidence_precision=0.234 path_recall=0.792 failures=1
+OUTCOMES llm-hybrid-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-minilm calls=29 tool_calls=0 input_tokens=8869 output_tokens=468 cost_usd=0.033627
+MATCH yes
+REPLAY fr-0003
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.924 evidence_precision=0.281 path_recall=0.833 failures=2
+OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=84 tool_calls=55 input_tokens=32096 output_tokens=1642 cost_usd=0.120918
+MATCH yes
+REPLAY fr-0004
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.903 evidence_precision=0.313 path_recall=0.833 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=84 tool_calls=55 input_tokens=33099 output_tokens=1492 cost_usd=0.121677
+MATCH yes
+REPLAY fr-0005
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.792 evidence_precision=0.330 path_recall=0.750 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8628 output_tokens=414 cost_usd=0.032094
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.655 factual=0.792 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=10
+OUTCOMES llm-corpus ok=19 malformed=10 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=129041 output_tokens=956 cost_usd=0.401463
+CANDIDATE llm-sqlite-bm25 mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.708 abstention=0.800 evidence_recall=0.826 evidence_precision=0.240 path_recall=0.708 failures=3
+OUTCOMES llm-sqlite-bm25 ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=29 tool_calls=0 input_tokens=9153 output_tokens=669 cost_usd=0.037494
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.924 evidence_precision=0.271 path_recall=0.875 failures=1
+OUTCOMES llm-dense-hash ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=9396 output_tokens=451 cost_usd=0.034953
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.951 evidence_precision=0.271 path_recall=0.875 failures=1
+OUTCOMES llm-dense-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=8841 output_tokens=459 cost_usd=0.033408
+CANDIDATE llm-hybrid-minilm mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.792 abstention=0.800 evidence_recall=0.910 evidence_precision=0.281 path_recall=0.792 failures=1
+OUTCOMES llm-hybrid-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-minilm calls=29 tool_calls=0 input_tokens=8796 output_tokens=453 cost_usd=0.033183
+MATCH yes
+REPLAY fr-0006
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.931 factual=0.958 abstention=0.800 evidence_recall=0.958 evidence_precision=0.309 path_recall=0.958 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=1 retrieval_error=0
+USAGE llm-sqlite-fts calls=79 tool_calls=50 input_tokens=36323 output_tokens=1257 cost_usd=0.127824
+CANDIDATE llm-sqlite-bm25 mode=iterative trials=1 responses=29 accuracy=0.793 factual=0.917 abstention=0.200 evidence_recall=1.000 evidence_precision=0.312 path_recall=1.000 failures=3
+OUTCOMES llm-sqlite-bm25 ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=72 tool_calls=43 input_tokens=30225 output_tokens=1462 cost_usd=0.112605
+CANDIDATE llm-dense-minilm mode=iterative trials=1 responses=29 accuracy=0.724 factual=0.875 abstention=0.000 evidence_recall=0.958 evidence_precision=0.235 path_recall=0.958 failures=6
+OUTCOMES llm-dense-minilm ok=23 malformed=6 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=72 tool_calls=43 input_tokens=30874 output_tokens=1887 cost_usd=0.120927
+MATCH yes
+REPLAY fr-0007
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.778 evidence_precision=0.317 path_recall=0.667 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8318 output_tokens=459 cost_usd=0.031839
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.724 factual=0.875 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=8
+OUTCOMES llm-corpus ok=21 malformed=8 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=131134 output_tokens=932 cost_usd=0.407382
+CANDIDATE llm-sqlite-bm25 mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.708 abstention=0.800 evidence_recall=0.847 evidence_precision=0.250 path_recall=0.708 failures=0
+OUTCOMES llm-sqlite-bm25 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=29 tool_calls=0 input_tokens=9150 output_tokens=416 cost_usd=0.033690
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.750 abstention=0.600 evidence_recall=0.861 evidence_precision=0.224 path_recall=0.750 failures=4
+OUTCOMES llm-dense-hash ok=25 malformed=4 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=9024 output_tokens=617 cost_usd=0.036327
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.931 evidence_precision=0.234 path_recall=0.792 failures=3
+OUTCOMES llm-dense-minilm ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=8745 output_tokens=537 cost_usd=0.034290
+CANDIDATE llm-hybrid-minilm mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.792 abstention=0.800 evidence_recall=0.931 evidence_precision=0.266 path_recall=0.792 failures=1
+OUTCOMES llm-hybrid-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-minilm calls=29 tool_calls=0 input_tokens=8571 output_tokens=479 cost_usd=0.032898
+MATCH yes
+REPLAY fr-0008
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.931 evidence_precision=0.324 path_recall=0.875 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=82 tool_calls=53 input_tokens=37104 output_tokens=1396 cost_usd=0.132252
+CANDIDATE llm-sqlite-bm25 mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.917 abstention=0.600 evidence_recall=1.000 evidence_precision=0.295 path_recall=1.000 failures=1
+OUTCOMES llm-sqlite-bm25 ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=71 tool_calls=42 input_tokens=28773 output_tokens=1305 cost_usd=0.105894
+CANDIDATE llm-dense-minilm mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.917 abstention=0.000 evidence_recall=0.958 evidence_precision=0.237 path_recall=0.958 failures=2
+OUTCOMES llm-dense-minilm ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=72 tool_calls=43 input_tokens=30438 output_tokens=1611 cost_usd=0.115479
+MATCH yes
+REPLAY fr-0009
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.750 abstention=0.800 evidence_recall=0.931 evidence_precision=0.289 path_recall=0.792 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=1 retrieval_error=0
+USAGE llm-sqlite-fts calls=88 tool_calls=59 input_tokens=35158 output_tokens=1473 cost_usd=0.127569
+MATCH yes
+REPLAY fr-0010
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.986 evidence_precision=0.313 path_recall=0.958 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=82 tool_calls=53 input_tokens=37416 output_tokens=1318 cost_usd=0.132018
+CANDIDATE llm-sqlite-bm25 mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.875 abstention=0.200 evidence_recall=1.000 evidence_precision=0.310 path_recall=1.000 failures=4
+OUTCOMES llm-sqlite-bm25 ok=25 malformed=4 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=73 tool_calls=44 input_tokens=30500 output_tokens=1492 cost_usd=0.113880
+CANDIDATE llm-dense-minilm mode=iterative trials=1 responses=29 accuracy=0.793 factual=0.875 abstention=0.400 evidence_recall=0.917 evidence_precision=0.239 path_recall=0.917 failures=1
+OUTCOMES llm-dense-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=72 tool_calls=43 input_tokens=30613 output_tokens=1383 cost_usd=0.112584
+MATCH yes
+REPLAY fr-0011
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.812 evidence_precision=0.334 path_recall=0.708 failures=2
+OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8547 output_tokens=505 cost_usd=0.033216
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.690 factual=0.833 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=9
+OUTCOMES llm-corpus ok=20 malformed=9 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=131192 output_tokens=916 cost_usd=0.407316
+CANDIDATE llm-sqlite-bm25 mode=one-shot trials=1 responses=29 accuracy=0.759 factual=0.750 abstention=0.800 evidence_recall=0.833 evidence_precision=0.234 path_recall=0.708 failures=2
+OUTCOMES llm-sqlite-bm25 ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=29 tool_calls=0 input_tokens=9030 output_tokens=483 cost_usd=0.034335
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.833 abstention=0.800 evidence_recall=0.861 evidence_precision=0.219 path_recall=0.792 failures=2
+OUTCOMES llm-dense-hash ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=9100 output_tokens=517 cost_usd=0.035055
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.938 evidence_precision=0.240 path_recall=0.833 failures=3
+OUTCOMES llm-dense-minilm ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=8667 output_tokens=596 cost_usd=0.034941
+CANDIDATE llm-hybrid-minilm mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.833 abstention=0.800 evidence_recall=0.917 evidence_precision=0.276 path_recall=0.792 failures=0
+OUTCOMES llm-hybrid-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-minilm calls=29 tool_calls=0 input_tokens=8796 output_tokens=421 cost_usd=0.032703
+MATCH yes
+REPLAY fr-0012
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.708 abstention=1.000 evidence_recall=0.854 evidence_precision=0.304 path_recall=0.750 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=85 tool_calls=56 input_tokens=33026 output_tokens=1409 cost_usd=0.120213
+MATCH yes
+REPLAY fr-0013
+CANDIDATE llm-sqlite-fts mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.667 abstention=1.000 evidence_recall=0.750 evidence_precision=0.302 path_recall=0.667 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=29 tool_calls=0 input_tokens=8249 output_tokens=405 cost_usd=0.030822
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.690 factual=0.833 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=9
+OUTCOMES llm-corpus ok=20 malformed=9 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=126807 output_tokens=952 cost_usd=0.394701
+CANDIDATE llm-sqlite-bm25 mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.826 evidence_precision=0.219 path_recall=0.708 failures=0
+OUTCOMES llm-sqlite-bm25 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=29 tool_calls=0 input_tokens=8833 output_tokens=403 cost_usd=0.032544
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.792 abstention=0.800 evidence_recall=0.910 evidence_precision=0.234 path_recall=0.833 failures=5
+OUTCOMES llm-dense-hash ok=24 malformed=5 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=9053 output_tokens=697 cost_usd=0.037614
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.931 evidence_precision=0.255 path_recall=0.833 failures=2
+OUTCOMES llm-dense-minilm ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=8452 output_tokens=490 cost_usd=0.032706
+CANDIDATE llm-hybrid-minilm mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.910 evidence_precision=0.266 path_recall=0.792 failures=1
+OUTCOMES llm-hybrid-minilm ok=28 malformed=1 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-minilm calls=29 tool_calls=0 input_tokens=8785 output_tokens=445 cost_usd=0.033030
+MATCH yes
+REPLAY fr-0014
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.938 evidence_precision=0.331 path_recall=0.875 failures=2
+OUTCOMES llm-sqlite-fts ok=27 malformed=2 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=83 tool_calls=54 input_tokens=31344 output_tokens=1473 cost_usd=0.116127
+MATCH yes
+REPLAY fr-0015
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.966 factual=0.958 abstention=1.000 evidence_recall=0.958 evidence_precision=0.327 path_recall=0.958 failures=0
+OUTCOMES llm-sqlite-fts ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-fts calls=80 tool_calls=51 input_tokens=34603 output_tokens=1262 cost_usd=0.122739
+CANDIDATE llm-sqlite-bm25 mode=iterative trials=1 responses=29 accuracy=0.655 factual=0.708 abstention=0.400 evidence_recall=1.000 evidence_precision=0.282 path_recall=1.000 failures=3
+OUTCOMES llm-sqlite-bm25 ok=26 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-sqlite-bm25 calls=73 tool_calls=44 input_tokens=30195 output_tokens=1374 cost_usd=0.111195
+CANDIDATE llm-dense-minilm mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.958 abstention=0.200 evidence_recall=1.000 evidence_precision=0.250 path_recall=1.000 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=70 tool_calls=41 input_tokens=28830 output_tokens=1228 cost_usd=0.104910
+MATCH yes

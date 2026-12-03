@@ -2,7 +2,10 @@
 
 > **Update 2026-12-03:** the neural models have since been measured — see
 > [`neural/REPORT.md`](neural/REPORT.md) (all ten retrievers, 20 fresh
-> worlds). The text below is the original archive, unchanged.
+> worlds) — and 004B has been executed under a new preregistration — see
+> [`004b/REPORT.md`](004b/REPORT.md) (10 arms, 5 worlds, $5.21). The text
+> below is the original archive, unchanged; its 004B design sketch was
+> superseded by `004b/PREREGISTRATION.md`.
 
 Status: **004A executed** (development sweep + frozen evaluation on 20 fresh
 worlds, standard-library retrievers only). **Neural dense models unexecuted**
