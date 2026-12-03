@@ -1,0 +1,90 @@
+{
+  "experiment": "IVIK Experiment 004B - frontier tournament",
+  "drawn_at_utc": "2026-12-03T22:03:29.746401+00:00",
+  "seed_source": "random.SystemRandom().randrange(1, 2**61), distinct",
+  "order_seed": 1106987455259816036,
+  "order_method": "random.Random(order_seed).shuffle per world, worlds in order",
+  "world_settings": {
+    "size": 5,
+    "mutations": 4,
+    "per_category": 5,
+    "benchmark_version": 3
+  },
+  "worlds": [
+    {
+      "world": 1,
+      "seed": 2058688678775608415,
+      "hashes": {
+        "world": "ecda3e7381c28b75bd20bad98388b837a8195213b106bb41bc82dfd1e36c69ce",
+        "corpus": "7d69bbb0a068c2918ad6acf38e2abaa61d5829da253f6e6200e8aeda1b80054c",
+        "benchmark": "4381a877cc5a73932101baa7e24a5cd1390c048d0d6d823f00aa57e670907d39"
+      },
+      "questions": 29,
+      "order": [
+        "iter-accurate",
+        "one-shot",
+        "iter-literal"
+      ]
+    },
+    {
+      "world": 2,
+      "seed": 1168132851859914774,
+      "hashes": {
+        "world": "dca4847a5f32583edfbddef2b6b21f99ea5b26a91f8bf1276a275bc71897522d",
+        "corpus": "f4082f4bc185e22060f01d06ae95c0cc5b37d47bb2d4818b591c36f253c59e5b",
+        "benchmark": "2544aa3b2ad6feb3c2213c2e594399f358d3ca5c8bf7fa0a73352ad5e0160b27"
+      },
+      "questions": 29,
+      "order": [
+        "iter-literal",
+        "one-shot",
+        "iter-accurate"
+      ]
+    },
+    {
+      "world": 3,
+      "seed": 804468894687281427,
+      "hashes": {
+        "world": "b9ce8cc00a48b8766392ee39446f3f75dc8d0da476091d465522e5abd31db032",
+        "corpus": "815a4922ec13d98bed67d0edbd6122507208fd4edbfca391c97fa844192f6078",
+        "benchmark": "6ecc427af9514a17f3cd88b911402376d38943d34dc084b265f2b25141488df5"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iter-accurate",
+        "iter-literal"
+      ]
+    },
+    {
+      "world": 4,
+      "seed": 1890118303052711540,
+      "hashes": {
+        "world": "a5fdca5dd0c32cd361f713352aeaf1eeaf7bc12d7dc23c0a20a4728c75dc3a0b",
+        "corpus": "bdd70b80e39203efdfe3ecaa4bd3e52ff3a16c30d4ebb797a1fb92f35695795f",
+        "benchmark": "b73543be6369c7a0e38285bdee57fb93fb5d8d9915982cd70436ef3565b67550"
+      },
+      "questions": 29,
+      "order": [
+        "iter-accurate",
+        "one-shot",
+        "iter-literal"
+      ]
+    },
+    {
+      "world": 5,
+      "seed": 709964394317124128,
+      "hashes": {
+        "world": "cc7db6fe4a8e67964a4c885801fd5513a419ed33b82a5a73fe6715b89ffe94f9",
+        "corpus": "a43fe072fa46fd8df86e6bb181b3f3bb69763f2fd4c6876dd72a152acc855470",
+        "benchmark": "163f22c91f6ed4e74ce3027030c6bbc3592fce543182393501ee487784dd131f"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iter-literal",
+        "iter-accurate"
+      ]
+    }
+  ]
+}
