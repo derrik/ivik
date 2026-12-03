@@ -1,0 +1,10 @@
+RETRIEVER sqlite-fts architecture=exact-phrase model=- status=available
+RETRIEVER sqlite-bm25 architecture=bm25 model=- status=available
+RETRIEVER dense-hash architecture=dense model=hash status=available
+RETRIEVER dense-minilm architecture=dense model=minilm status=unavailable: model artifacts missing: minilm
+RETRIEVER dense-bge-small architecture=dense model=bge-small status=unavailable: model artifacts missing: bge-small
+RETRIEVER dense-qwen3-0.6b architecture=dense model=qwen3-0.6b status=unavailable: model artifacts missing: qwen3-0.6b
+RETRIEVER hybrid-hash architecture=hybrid model=hash status=available
+RETRIEVER hybrid-minilm architecture=hybrid model=minilm status=unavailable: model artifacts missing: minilm
+RETRIEVER hybrid-bge-small architecture=hybrid model=bge-small status=unavailable: model artifacts missing: bge-small
+RETRIEVER hybrid-qwen3-0.6b architecture=hybrid model=qwen3-0.6b status=unavailable: model artifacts missing: qwen3-0.6b

@@ -24,6 +24,7 @@ The report lives at ``$IVIK_HOME/retrieval/rt-NNNN/report.json``; the study
 is not a run and is not registered in ``registry.jsonl``.
 """
 
+import hashlib
 import itertools
 import json
 import os
@@ -37,9 +38,11 @@ from ivik.benchmark import CATEGORIES
 from ivik.candidate_specs import CANDIDATES
 from ivik.evaluation.uncertainty import interval
 from ivik.render import write_corpus
-from ivik.retrieval.registry import is_retriever
+from ivik.retrieval.registry import BY_NAME as RETRIEVERS_BY_NAME
+from ivik.retrieval.registry import is_retriever, model_dir
 
 from .frontier import build_world
+from .measurement import source_hashes
 from .multiseed import percentile
 from .process import CandidateProcess
 
@@ -59,6 +62,8 @@ class RetrievalError(ValueError):
 
 def parse_candidate_names(text):
     """Retriever names in list order; every name must be a known retriever."""
+    if isinstance(text, (list, tuple)):
+        text = ",".join(str(value) for value in text)
     names = [token.strip() for token in (text or "").split(",") if token.strip()]
     if not names:
         raise RetrievalError("at least one candidate is required")
@@ -324,17 +329,140 @@ def paired_comparisons(blocks_by_candidate, order, depths, repetitions):
     }
 
 
-def load_configuration(path):
+#: The run-retrieval settings a frozen configuration fixes.
+FROZEN_SETTING_KEYS = ("size", "mutations", "per_category", "candidates",
+                       "depths", "token_budgets", "bootstrap_replicates")
+
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _model_keys(names):
+    """Model keys (in candidate order, deduplicated) a candidate list needs."""
+    keys = []
+    for name in names:
+        model = RETRIEVERS_BY_NAME[name].model
+        if model != "-" and model != "hash" and model not in keys:
+            keys.append(model)
+    return keys
+
+
+def _model_lock(model_key, environ=None):
+    """Freezable state of one model: pinned revision plus manifest and file hashes.
+
+    ``manifest_sha256`` is the hash of ``manifest.json`` itself and ``files``
+    the sha256 of every file the manifest records (a file that cannot be read
+    or is absent is recorded as None). A model whose artifacts are not
+    installed yet is locked as ``{manifest_sha256: None, files: None}``.
+    """
+    from ivik.retrieval.models import model_spec
+    spec = model_spec(model_key)
+    directory = os.path.join(model_dir(environ), model_key)
+    manifest_path = os.path.join(directory, "manifest.json")
     try:
-        with open(path, encoding="utf-8") as handle:
-            config = json.load(handle)
+        with open(manifest_path, "rb") as handle:
+            data = handle.read()
+        manifest = json.loads(data.decode("utf-8"))
+        files = manifest["files"]
+        if not isinstance(files, dict) or not files:
+            raise ValueError("empty files")
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"revision": spec.revision, "manifest_sha256": None,
+                "files": None}
+    locked_files = {}
+    for name in files:
+        try:
+            locked_files[name] = _sha256_file(os.path.join(directory, "files", name))
+        except OSError:
+            locked_files[name] = None
+    return {"revision": spec.revision,
+            "manifest_sha256": hashlib.sha256(data).hexdigest(),
+            "files": locked_files}
+
+
+def model_locks(names, environ=None):
+    """The frozen artifact state of every model-backed candidate in ``names``."""
+    return {key: _model_lock(key, environ) for key in _model_keys(names)}
+
+
+def _check_model_locks(locks, environ=None):
+    """Refuse to run when any recorded model artifact state differs now."""
+    if not isinstance(locks, dict):
+        raise RetrievalError("invalid configuration: missing model state")
+    for key, recorded in locks.items():
+        if _model_lock(key, environ) != recorded:
+            raise RetrievalError("model artifacts changed since configuration "
+                                 "was frozen")
+
+
+def freeze_retrieval(out, size=5, mutations=4, per_category=5,
+                     candidates=DEFAULT_CANDIDATES, depths=DEFAULT_DEPTHS,
+                     token_budgets=DEFAULT_TOKEN_BUDGETS,
+                     bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES):
+    """Write a frozen ``run-retrieval`` configuration; runs no worlds, no worker.
+
+    The file records the settings (by option name with ``_`` for ``-``), the
+    source hashes of this implementation and the manifest/file state of every
+    model the candidates need, so a later ``run-retrieval --config`` can prove
+    the settings are exactly these and nothing has changed since the freeze.
+    """
+    names = parse_candidate_names(candidates)
+    for label, value in (("--size", size), ("--mutations", mutations),
+                         ("--per-category", per_category)):
+        try:
+            if int(value) < 1:
+                raise ValueError
+        except (TypeError, ValueError):
+            raise RetrievalError("%s must be a positive integer" % label) from None
+    depth_list = parse_positive_ints(depths, "depths must be positive integers")
+    budget_list = parse_positive_ints(token_budgets,
+                                      "token budgets must be positive integers")
+    try:
+        repetitions = int(bootstrap_replicates)
+    except (TypeError, ValueError):
+        raise RetrievalError("bootstrap replicates must be an integer") from None
+    if repetitions < 100:
+        raise RetrievalError("at least 100 bootstrap replicates required")
+    settings = {"size": int(size), "mutations": int(mutations),
+                "per_category": int(per_category), "candidates": names,
+                "depths": depth_list, "token_budgets": budget_list,
+                "bootstrap_replicates": repetitions}
+    payload = {"settings": settings, "source_hashes": source_hashes(),
+               "models": model_locks(names)}
+    data = (json.dumps(payload, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    path = Path(out)
+    if path.parent != Path(""):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return ["FROZEN %s" % hashlib.sha256(data).hexdigest()]
+
+
+def load_configuration(path):
+    """Read a freeze-retrieval file: settings, source hashes, model state, hash."""
+    try:
+        data = Path(path).read_bytes()
+        config = json.loads(data.decode("utf-8"))
     except OSError as exc:
         raise RetrievalError("cannot read configuration: %s" % path) from exc
-    except ValueError as exc:
+    except (ValueError, UnicodeDecodeError, RecursionError) as exc:
         raise RetrievalError("invalid configuration: %s" % exc) from None
     if not isinstance(config, dict):
         raise RetrievalError("invalid configuration: %s" % path)
-    return config
+    settings = config.get("settings")
+    hashes = config.get("source_hashes")
+    models = config.get("models")
+    if (not isinstance(settings, dict) or not isinstance(hashes, dict)
+            or not isinstance(models, dict)
+            or any(key not in FROZEN_SETTING_KEYS for key in settings)
+            or any(not isinstance(value, str) for value in hashes.values())):
+        raise RetrievalError("invalid configuration: %s" % path)
+    return {"settings": settings, "source_hashes": hashes, "models": models,
+            "sha256": hashlib.sha256(data).hexdigest()}
 
 
 def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
@@ -343,15 +471,24 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
                   bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES, base=None):
     """Run the tournament; returns ``(study_id, report, path, lines)``."""
     names = parse_candidate_names(candidates)
+    config_sha256 = None
     if config is not None:
         if fresh_worlds is None:
             raise RetrievalError("--config requires --fresh-worlds")
         if seeds is not None:
-            raise RetrievalError("seeds are fixed by --config")
-        settings = load_configuration(config)
+            raise RetrievalError("settings are fixed by --config")
+        frozen = load_configuration(config)
         role = "evaluation"
         if not isinstance(fresh_worlds, int) or not 1 <= fresh_worlds <= 100:
             raise RetrievalError("--fresh-worlds must be between 1 and 100")
+        # Both checks run before anything is written: a stale configuration
+        # leaves no partial study behind.
+        if frozen["source_hashes"] != source_hashes():
+            raise RetrievalError("implementation changed since configuration "
+                                 "was frozen")
+        _check_model_locks(frozen["models"])
+        config_sha256 = frozen["sha256"]
+        settings = frozen["settings"]
         size = settings.get("size", size)
         mutations = settings.get("mutations", mutations)
         per_category = settings.get("per_category", per_category)
@@ -434,6 +571,7 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
         "token_budgets": budget_list,
         "bootstrap_replicates": repetitions,
         "candidate_names": list(names),
+        "config_sha256": config_sha256,
         "total_questions": sum(len(world["questions"]) for world, _ in worlds),
         "worlds": [{
             "seed": world["seed"],

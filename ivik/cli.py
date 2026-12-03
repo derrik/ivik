@@ -337,7 +337,7 @@ def _cmd_run_retrieval(args):
     if values.get('config') is not None:
         if values.get('fresh_worlds') is None:
             raise CLIError('--config requires --fresh-worlds')
-        if given - {'config', 'fresh_worlds'}:
+        if given - {'config', 'fresh_worlds', 'seeds'}:
             raise CLIError('settings are fixed by --config')
     elif values.get('seeds') is None:
         raise CLIError('one of --seeds or --config is required')
@@ -348,6 +348,17 @@ def _cmd_run_retrieval(args):
     except OSError as exc:
         raise CLIError("cannot write retrieval study: %s" % exc)
     return lines
+
+
+def _cmd_freeze_retrieval(args):
+    from ivik.runner.retrieval import RetrievalError, freeze_retrieval
+    try:
+        return freeze_retrieval(args.out, **{k: v for k, v in vars(args).items()
+                                             if k not in ('command', 'func', 'out')})
+    except RetrievalError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write configuration: %s" % exc)
 
 
 def _cmd_replay_frontier(args):
@@ -624,6 +635,19 @@ def build_parser():
         kwargs["default"] = _UNSET  # unset-ness is detectable for --config
         p.add_argument(*spec[:1], **kwargs)
     p.set_defaults(func=_cmd_run_retrieval)
+
+    p = sub.add_parser("freeze-retrieval",
+                       help="freeze run-retrieval settings into a config file")
+    p.add_argument("--out", required=True)
+    p.add_argument("--size", type=int, default=5)
+    p.add_argument("--mutations", type=int, default=4)
+    p.add_argument("--per-category", type=int, default=5)
+    p.add_argument("--candidates",
+                   default="sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash")
+    p.add_argument("--depths", default="1,3,5,8,16")
+    p.add_argument("--token-budgets", default="32,64,128,256")
+    p.add_argument("--bootstrap-replicates", type=int, default=5000)
+    p.set_defaults(func=_cmd_freeze_retrieval)
 
     p = sub.add_parser("replay-frontier",
                        help="offline re-scoring of a recorded frontier run")

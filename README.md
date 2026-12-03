@@ -158,6 +158,126 @@ requested>` and `REPORT <path>`. The report at
 `unique_questions`, so the study is auditable: repeating it with the same
 seeds in a fresh `IVIK_HOME` reproduces identical hashes.
 
+#### `list-retrievers`
+Report all ten retrieval candidates — architecture, embedding model key and
+availability. Order: `sqlite-fts`, `sqlite-bm25`, `dense-hash`,
+`dense-minilm`, `dense-bge-small`, `dense-qwen3-0.6b`, `hybrid-hash`,
+`hybrid-minilm`, `hybrid-bge-small`, `hybrid-qwen3-0.6b`.
+
+```bash
+python3 ivik.py list-retrievers
+```
+
+Output: one `RETRIEVER <name> architecture=<exact-phrase|bm25|dense|hybrid>
+model=<key|-> status=available` line per retriever, or
+`... status=unavailable: <reason>` where the reason is
+`model artifacts missing: <key>`, `model artifacts do not match manifest: <key>`
+or `optional dependency missing: <module>`.
+
+#### `list-models`
+Report the four registered embedding models with their pinned configuration
+and artifact status.
+
+```bash
+python3 ivik.py list-models
+```
+
+Output: one `MODEL <key> repo=<repo|-> revision=<40-hex|unpinned|-> dim=<n>
+pooling=<hashing|mean|cls|last-token> normalize=l2 query_prefix=<yes|no>
+files=<comma list|-> status=<builtin|missing|verified|mismatch>` line per
+model, in order `hash`, `minilm`, `bge-small`, `qwen3-0.6b`. `hash` is the
+standard-library reference embedding (status `builtin`, no artifacts).
+
+#### `fetch-model`
+Acquire one model's artifacts — copied from a local `--source DIR` (offline)
+or downloaded from the pinned Hugging Face revision — into
+`$IVIK_MODEL_DIR/<key>/files/`, and write `manifest.json`
+(`{model, repo, revision, source, files: {name: sha256}}`) beside them.
+
+```bash
+python3 ivik.py fetch-model --model KEY [--source DIR]
+```
+
+Stdout: `FETCHED <key> files=<n> manifest=<sha256 of manifest.json>`. Errors
+(exit 2, no manifest written): `unknown model: <k>`,
+`model needs no artifacts: hash`, `source missing file: <name>`,
+`model revision not pinned: <key>` and `cannot fetch model: <reason>`.
+
+#### `search-corpus`
+Run a single retriever over a corpus directory inside the isolated worker and
+print the ranked hits. One evidence unit is one content line; only lines of
+documents with `Year: <= --as-of` are candidates.
+
+```bash
+python3 ivik.py search-corpus --corpus DIR --retriever NAME --query TEXT --as-of INT [--depth INT=8]
+```
+
+Stdout: `SEARCH <name> hits=<n>`, then per hit
+`HIT <rank> <document>:<line> score=<%.6f|n/a> <line text>` (`sqlite-fts`
+returns the first K lines in document, line order with `score=n/a`). Ranked
+retrievers sort by score desc, then document, then line. `hybrid-<x>` fuses
+`sqlite-bm25` and `dense-<x>` rankings by reciprocal rank fusion
+(`1/(60+rank)`, each ranked list truncated to 100). Errors: `unknown
+retriever: X`, `corpus not found: DIR`, `--depth must be at least 1`,
+`retriever unavailable: <name>: <reason>`.
+
+#### `run-retrieval`
+Retrieval-only tournament (no LLM anywhere): every candidate sees the same V3
+worlds, corpora and questions; each question text is retrieved once at the
+maximum depth and all depth and token-budget metrics are computed from that
+single ranked list with the same V3 evidence metrics as the answer
+experiments.
+
+```bash
+python3 ivik.py run-retrieval --seeds LIST
+python3 ivik.py run-retrieval --config FILE --fresh-worlds N   # evaluation worlds
+```
+
+- `--seeds`: comma-separated distinct integers (development worlds)
+- `--config` / `--fresh-worlds`: a `freeze-retrieval` file plus 1..100
+  evaluation worlds whose seeds come from system entropy; the report records
+  `config_sha256`, and the run refuses to start if the implementation source
+  or the recorded model artifacts changed since the freeze
+- `--size 5 --mutations 4 --per-category 5`,
+  `--candidates sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash`,
+  `--depths 1,3,5,8,16`, `--token-budgets 32,64,128,256`,
+  `--bootstrap-replicates 5000` (tokens = whitespace words of the line
+  texts; a budget takes the longest fitting prefix)
+
+Stdout: `RETRIEVAL rt-NNNN role=<development|evaluation> worlds=<w>
+questions=<n>`, one `WORLD seed=<s> questions=<n> world_hash=<hex>
+corpus_hash=<hex> benchmark_hash=<hex>` line per world, then per candidate
+(in list order) the `DEPTH <c> k=<k> recall=… precision=… path_recall=…
+unanswerable_empty=…` lines, the `BUDGET <c> tokens=<b> recall=…
+precision=… path_recall=… mean_lines=…` lines and one `COST <c>
+ingest_ms=… cold_ms=… warm_p50_ms=… warm_p95_ms=… storage_bytes=<n>` line
+(an unavailable candidate prints only `SKIPPED <c> <reason>`), and finally
+`REPORT <path>`. The report at `$IVIK_HOME/retrieval/rt-NNNN/report.json`
+holds question-level ranked results, per-category results, per-world metrics
+and paired world-level comparisons with bootstrap 95% intervals; ranked
+lists and DEPTH/BUDGET lines are deterministic for the same seeds. Errors
+include `unknown candidate: X`, `candidate names must be unique`,
+`seeds must be distinct`, `depths must be positive integers`,
+`token budgets must be positive integers`, `--fresh-worlds requires --config`,
+`--config requires --fresh-worlds`, `--fresh-worlds must be between 1 and
+100`, `settings are fixed by --config`,
+`implementation changed since configuration was frozen` and
+`model artifacts changed since configuration was frozen`.
+
+#### `freeze-retrieval`
+Freeze the `run-retrieval` settings (everything except `--seeds`,
+`--config` and `--fresh-worlds`), the implementation source hashes and the
+manifest/file hashes of every model the candidates need into a configuration
+file; runs no worlds and no workers.
+
+```bash
+python3 ivik.py freeze-retrieval --out FILE [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--depths LIST] [--token-budgets LIST] [--bootstrap-replicates INT]
+```
+
+Stdout: `FROZEN <sha256 of FILE>`. A `run-retrieval --config` run refuses to
+start when the source hashes or the model artifacts changed since the freeze
+and then writes no report.
+
 #### `run-frontier`
 End-to-end frontier-LLM evaluation on a V3 world (always benchmark version 3),
 through the isolated inference broker. Candidates: `llm-none` (closed-book),
@@ -239,6 +359,11 @@ python3 ivik.py export-results --format json|csv [--run RUN_ID] [--out FILE]
 ## Environment Variables
 
 - `IVIK_HOME`: Directory for runs and registry (default: ./.ivik_home)
+- `IVIK_MODEL_DIR`: Directory holding fetched embedding model artifacts and
+  their manifests (default: `$IVIK_HOME/models`)
+- `IVIK_EMBED_DEVICE`: Embedding inference device for optional models: `cpu`,
+  `cuda` or `auto` (default `auto`: cuda if available else cpu); recorded in
+  reports
 - `IVIK_LLM_API_KEY`: API key for LLM candidate
 - `IVIK_LLM_MODEL`: Model identifier for LLM candidate
 - `IVIK_LLM_URL`: Optional endpoint URL for LLM candidate
@@ -358,6 +483,20 @@ offline replay verification, paired analysis, the
 [executive summary](samples/experiment-003/SUMMARY.md). Iterative runs from
 before commit `1139f44` told the model it could make one search whatever
 `--max-tool-calls` was; they are not comparable with later iterative runs.
+
+### Experiment 004 archive (Ranked retrieval)
+
+[`samples/experiment-004/`](samples/experiment-004/) holds the ranked
+lexical/dense/hybrid retrieval tournament: a development sweep
+(`run-retrieval --seeds 1,2,3,4,5`), the frozen evaluation configuration
+[`config-004a.json`](samples/experiment-004/config-004a.json) (its sha256 is
+the `config_sha256` recorded in the archived 20-fresh-world evaluation
+report), full `report.json` files, stdout logs, accuracy-efficiency and
+Pareto tables, paired comparisons, the model-artifact acquisition attempt and
+the [report](samples/experiment-004/REPORT.md). The neural dense models
+(MiniLM, BGE-small, Qwen3-Embedding-0.6B) and the frontier arm (004B) were
+not executable in the experiment environment and are recorded as unexecuted.
+Methodology: [docs/phase-iii.3.md](docs/phase-iii.3.md).
 
 ## Benchmark Categories
 

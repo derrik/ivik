@@ -1,0 +1,20 @@
+$ python3 ivik.py fetch-model --model minilm
+error: model revision not pinned: minilm
+exit=2
+$ python3 ivik.py fetch-model --model bge-small
+error: model revision not pinned: bge-small
+exit=2
+$ python3 ivik.py fetch-model --model qwen3-0.6b
+error: model revision not pinned: qwen3-0.6b
+exit=2
+$ python3 -c "import torch, transformers"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+$ python3 -c "from ivik.retrieval.models import resolve_commit; print(resolve_commit(\"minilm\"))"
+resolve_commit(minilm): None  # huggingface.co unreachable from this environment
+
+Conclusion: dense-minilm / dense-bge-small / dense-qwen3-0.6b and the
+matching hybrid-* retrievers could NOT be measured in Experiment 004:
+model revisions are unpinned and the hub is unreachable (no fetch), and
+torch/transformers are not installed and cannot be installed (no PyPI).
+list-retrievers status below was recorded at experiment time.
