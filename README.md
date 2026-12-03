@@ -197,6 +197,18 @@ individual seed run they aggregate is registered under `runs/` as usual.
 isolation, its known limitations, the grep vs sqlite-fts retrieval diagnosis
 and the recorded multi-seed results.
 
+### Experiment 000 archive
+
+The original laboratory reproducibility check is preserved in
+[`samples/experiment-000/comparison.json`](samples/experiment-000/comparison.json),
+with both runs' datasets and results under `samples/experiment-000/runs/`.
+It ran twice at revision `40529185c12ab292aacd0cefb232930a1bbb70cf` using
+`--seed 42 --size 10 --mutations 10 --per-category 20 --include-oracle`.
+All answers, correctness flags, and dataset hashes matched; only run IDs and
+timing differed. These are historical version-1 results, including ten repeated
+correction questions. Candidate scratch databases and the redundant registry
+are omitted from the archive; the original run files remain in `.ivik_home/`.
+
 ## Benchmark Categories
 
 Questions are generated in six categories:

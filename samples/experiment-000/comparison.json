@@ -1,0 +1,212 @@
+{
+  "candidate_comparisons": [
+    {
+      "accuracy_metrics_identical": true,
+      "accuracy_run_1": 0.16666666666666666,
+      "accuracy_run_2": 0.16666666666666666,
+      "answers_correctness_and_errors_identical": true,
+      "candidate": "none",
+      "category_correct_counts_run_1": {
+        "correction": 0,
+        "direct": 0,
+        "multihop": 0,
+        "paraphrase": 0,
+        "reverse": 0,
+        "unanswerable": 20
+      },
+      "category_correct_counts_run_2": {
+        "correction": 0,
+        "direct": 0,
+        "multihop": 0,
+        "paraphrase": 0,
+        "reverse": 0,
+        "unanswerable": 20
+      },
+      "correct_run_1": 20,
+      "correct_run_2": 20,
+      "same_candidate": true,
+      "total_per_run": 120
+    },
+    {
+      "accuracy_metrics_identical": true,
+      "accuracy_run_1": 0.7583333333333333,
+      "accuracy_run_2": 0.7583333333333333,
+      "answers_correctness_and_errors_identical": true,
+      "candidate": "grep",
+      "category_correct_counts_run_1": {
+        "correction": 20,
+        "direct": 15,
+        "multihop": 8,
+        "paraphrase": 8,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "category_correct_counts_run_2": {
+        "correction": 20,
+        "direct": 15,
+        "multihop": 8,
+        "paraphrase": 8,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "correct_run_1": 91,
+      "correct_run_2": 91,
+      "same_candidate": true,
+      "total_per_run": 120
+    },
+    {
+      "accuracy_metrics_identical": true,
+      "accuracy_run_1": 0.7583333333333333,
+      "accuracy_run_2": 0.7583333333333333,
+      "answers_correctness_and_errors_identical": true,
+      "candidate": "sqlite-fts",
+      "category_correct_counts_run_1": {
+        "correction": 20,
+        "direct": 15,
+        "multihop": 8,
+        "paraphrase": 8,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "category_correct_counts_run_2": {
+        "correction": 20,
+        "direct": 15,
+        "multihop": 8,
+        "paraphrase": 8,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "correct_run_1": 91,
+      "correct_run_2": 91,
+      "same_candidate": true,
+      "total_per_run": 120
+    },
+    {
+      "accuracy_metrics_identical": true,
+      "accuracy_run_1": 1.0,
+      "accuracy_run_2": 1.0,
+      "answers_correctness_and_errors_identical": true,
+      "candidate": "oracle",
+      "category_correct_counts_run_1": {
+        "correction": 20,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "category_correct_counts_run_2": {
+        "correction": 20,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "correct_run_1": 120,
+      "correct_run_2": 120,
+      "same_candidate": true,
+      "total_per_run": 120
+    }
+  ],
+  "checks": {
+    "all_candidate_answers_and_correctness_identical": true,
+    "all_dataset_files_byte_identical": true,
+    "all_dataset_hashes_match": true,
+    "all_results_identical_except_run_id_and_timing": true,
+    "registry_matches_saved_results": true,
+    "run-0001_all_candidates_ran_without_errors": true,
+    "run-0001_control_only_unanswerable_correct": true,
+    "run-0001_metrics_match_correctness_flags": true,
+    "run-0001_oracle_all_correct_and_excluded_from_ranking": true,
+    "run-0001_parameters": true,
+    "run-0001_recorded_hashes_verified": true,
+    "run-0001_six_categories_20_each": true,
+    "run-0001_unique_ids_and_aligned_answers": true,
+    "run-0002_all_candidates_ran_without_errors": true,
+    "run-0002_control_only_unanswerable_correct": true,
+    "run-0002_metrics_match_correctness_flags": true,
+    "run-0002_oracle_all_correct_and_excluded_from_ranking": true,
+    "run-0002_parameters": true,
+    "run-0002_recorded_hashes_verified": true,
+    "run-0002_six_categories_20_each": true,
+    "run-0002_unique_ids_and_aligned_answers": true
+  },
+  "code_revision": "40529185c12ab292aacd0cefb232930a1bbb70cf",
+  "command_executed_twice": "python3 ivik.py run-experiment --seed 42 --size 10 --mutations 10 --per-category 20 --include-oracle",
+  "dataset_files_compared": 108,
+  "datasets": [
+    {
+      "category_counts": {
+        "correction": 20,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "corpus_files": 105,
+      "hashes": {
+        "answer_key": "e86d4bd328fc8f3fa0099ffbdff6bc875d4064660c2dd8251b9aa01a90d76045",
+        "benchmark": "7edc2eabf0f409f7eff35ddce4edf49f086085bab916b5e60ae94f9a381ba0be",
+        "corpus": "9c3ac8929e5410c29824491172075259a4683ec9e77683acedfdc1a25582fd8b",
+        "world": "5c9a4a16bf64840ec0f272545e857e41a73d085f62aca921ed71fbfb9605a00a"
+      },
+      "run_id": "run-0001",
+      "unique_question_counts": {
+        "correction": 10,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      }
+    },
+    {
+      "category_counts": {
+        "correction": 20,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      },
+      "corpus_files": 105,
+      "hashes": {
+        "answer_key": "e86d4bd328fc8f3fa0099ffbdff6bc875d4064660c2dd8251b9aa01a90d76045",
+        "benchmark": "7edc2eabf0f409f7eff35ddce4edf49f086085bab916b5e60ae94f9a381ba0be",
+        "corpus": "9c3ac8929e5410c29824491172075259a4683ec9e77683acedfdc1a25582fd8b",
+        "world": "5c9a4a16bf64840ec0f272545e857e41a73d085f62aca921ed71fbfb9605a00a"
+      },
+      "run_id": "run-0002",
+      "unique_question_counts": {
+        "correction": 10,
+        "direct": 20,
+        "multihop": 20,
+        "paraphrase": 20,
+        "reverse": 20,
+        "unanswerable": 20
+      }
+    }
+  ],
+  "expected_differences": [
+    "run_id",
+    "ingestion_seconds",
+    "avg_query_latency_ms",
+    "latency_ms"
+  ],
+  "experiment": "IVIK Experiment 000: laboratory reproducibility validation",
+  "parameters": {
+    "mutations": 10,
+    "per_category": 20,
+    "seed": 42,
+    "size": 10
+  },
+  "passed": true,
+  "python_version": "3.12.3",
+  "run_ids": [
+    "run-0001",
+    "run-0002"
+  ],
+  "scope": "Reproducibility, category coverage, recorded metric consistency, and oracle/control behavior; oracle reads the generated answer key and does not independently establish its semantic correctness."
+}
