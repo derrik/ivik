@@ -340,7 +340,7 @@ def build_parser():
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
     p.add_argument("--include-oracle", action="store_true")
-    p.add_argument("--benchmark-version", type=int, default=1)
+    p.add_argument("--benchmark-version", type=int, default=3)
     p.add_argument('--dataset-role', choices=['development', 'evaluation'], default='development')
     p.set_defaults(func=_cmd_run_experiment)
 
@@ -373,7 +373,7 @@ def build_parser():
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--candidates", default="none,grep,sqlite-fts")
-    p.add_argument("--benchmark-version", type=int, default=2)
+    p.add_argument("--benchmark-version", type=int, default=3)
     p.add_argument('--dataset-role', choices=['development', 'evaluation'], default='development')
     p.add_argument('--bootstrap-replicates', type=int, default=5000)
     p.set_defaults(func=_cmd_run_multiseed)

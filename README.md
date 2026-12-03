@@ -78,6 +78,13 @@ python3 ivik.py run-experiment --seed INT [--size INT] [--mutations INT] [--per-
 - `--per-category`: Questions per category
 - `--candidates`: Comma-separated candidate names (default: none,grep,sqlite-fts)
 - `--include-oracle`: Include oracle candidate
+- `--benchmark-version`: default `3` (measurement version 2). Pass
+  `--benchmark-version 1|2` to reproduce historical measurements made with the
+  legacy question sets and substring scoring.
+
+Each V3 run also prints one `METRICS <candidate> ...` line with the six V3
+metrics (evidence recall/precision, factual answer accuracy, abstention and
+answerability accuracy, complete path recall).
 
 #### `run-lifecycle`
 Measure a candidate across one knowledge mutation: before the update, after the
@@ -140,7 +147,8 @@ python3 ivik.py run-multiseed --seeds LIST [--size INT] [--mutations INT] [--per
 
 - `--seeds`: comma-separated distinct integers, at least 5 (duplicates are
 counted once; fewer than 5 distinct is an error)
-- `--benchmark-version`: default `2` (de-duplicated benchmark)
+- `--benchmark-version`: default `3` (measurement version 2). Pass
+  `--benchmark-version 1|2` to reproduce a historical multi-seed study.
 
 Stdout: `MULTISEED ms-NNNN seeds=<n>`, one `CANDIDATE <name> mean=<0.000>
 stdev=<0.000> failures=<n>` line per candidate, `UNIQUE <total unique>/<total
@@ -210,9 +218,11 @@ record of Phase II and its in-process isolation implementation.
 
 Benchmark versions 1 and 2 retain their question/answer bytes and legacy
 substring scoring. Version 3 uses measurement version 2: exact atomic answers,
-known-entity unanswerables, and dated supporting relationship paths. Experiment
-defaults remain version 1 for historical reproduction; select version 3 for
-new validity studies. Do not compare scores across measurement versions.
+known-entity unanswerables, and dated supporting relationship paths.
+`run-experiment` and `run-multiseed` default to version 3 for new validity
+studies; `generate-benchmark` and `diagnose-retrieval` still default to version
+1. To reproduce historical numbers, pass `--benchmark-version 1|2` explicitly.
+Do not compare scores across measurement versions.
 
 ```bash
 # Development: explicit, reusable seeds.

@@ -73,7 +73,10 @@ class Base(unittest.TestCase):
 
 class TestVersionedRuns(Base):
     def test_defaults_to_version_one(self):
-        code, lines, err = run_cli("run-experiment", "--seed", 1)
+        # The CLI default is now benchmark version 3, so version 1 is requested
+        # explicitly; the assertions below are unchanged.
+        code, lines, err = run_cli("run-experiment", "--seed", 1,
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         result = self.result()
         self.assertEqual(result["benchmark_version"], 1)
@@ -92,7 +95,8 @@ class TestVersionedRuns(Base):
         self.assertEqual(result["unique_questions"], len(self.questions()))
 
     def test_version_changes_only_the_question_set(self):
-        run_cli("run-experiment", "--seed", 1, "--candidates", "none")
+        run_cli("run-experiment", "--seed", 1, "--candidates", "none",
+                "--benchmark-version", "1")
         first = self.result()
         run_cli("run-experiment", "--seed", 1, "--candidates", "none",
                 "--benchmark-version", "2")
@@ -115,7 +119,8 @@ class TestVersionedRuns(Base):
 class TestTraces(Base):
     def setUp(self):
         super().setUp()
-        code, lines, err = run_cli("run-experiment", "--seed", 2, "--size", 2)
+        code, lines, err = run_cli("run-experiment", "--seed", 2, "--size", 2,
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
 
     def test_one_line_per_candidate_and_question(self):
@@ -189,7 +194,8 @@ class TestTraces(Base):
 
     def test_oracle_and_llm_evidence_is_null(self):
         code, lines, err = run_cli("run-experiment", "--seed", 2, "--size", 2,
-                                   "--candidates", "none", "--include-oracle")
+                                   "--candidates", "none", "--include-oracle",
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         oracle = [t for t in self.traces(2) if t["candidate"] == "oracle"]
         self.assertTrue(oracle)
@@ -211,7 +217,8 @@ class TestIsolation(Base):
 
     def test_probe_reports_blocked_attempts(self):
         code, lines, err = run_cli("run-experiment", "--seed", 1,
-                                   "--candidates", "probe")
+                                   "--candidates", "probe",
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         self.assertIn("ISOLATION probe blocked=3", lines)
         self.assertIn("CANDIDATE probe accuracy=0.000 failures=30", lines)
@@ -231,11 +238,13 @@ class TestIsolation(Base):
                             for a in probe["answers"]))
 
     def test_probe_does_not_alter_private_files(self):
-        run_cli("run-experiment", "--seed", 1, "--candidates", "none")
+        run_cli("run-experiment", "--seed", 1, "--candidates", "none",
+                "--benchmark-version", "1")
         private = os.path.join(self.run_dir(), "private")
         before = self.snapshot(private)
         code, lines, err = run_cli("run-experiment", "--seed", 1,
-                                   "--candidates", "probe")
+                                   "--candidates", "probe",
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         self.assertEqual(self.snapshot(private), before)
         probe_answers = self.private_answers(2)
@@ -253,7 +262,8 @@ class TestIsolation(Base):
     def test_oracle_is_exempt_and_clean_candidates_are_unaffected(self):
         code, lines, err = run_cli("run-experiment", "--seed", 1,
                                    "--candidates", "grep,sqlite-fts",
-                                   "--include-oracle")
+                                   "--include-oracle",
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         self.assertFalse([l for l in lines if l.startswith("ISOLATION")])
         printed = {l.split()[1]: l for l in lines if l.startswith("CANDIDATE")}
@@ -267,7 +277,8 @@ class TestIsolation(Base):
 
     def test_skipped_candidates_have_no_violations(self):
         code, lines, err = run_cli("run-experiment", "--seed", 1,
-                                   "--candidates", "llm")
+                                   "--candidates", "llm",
+                                   "--benchmark-version", "1")
         self.assertEqual(code, 0, err)
         self.assertEqual(self.result()["candidates"][0]["isolation_violations"], 0)
         self.assertEqual(self.traces(), [])
@@ -312,7 +323,8 @@ class TestGuard(Base):
         self.assertEqual(self.guard.blocked, 0)
 
     def test_grep_candidate_is_clean(self):
-        run_cli("run-experiment", "--seed", 1, "--candidates", "grep")
+        run_cli("run-experiment", "--seed", 1, "--candidates", "grep",
+                "--benchmark-version", "1")
         self.assertEqual(self.result()["candidates"][0]["isolation_violations"], 0)
 
 
