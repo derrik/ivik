@@ -1,5 +1,9 @@
 # Experiment 004 — Ranked lexical, dense and hybrid retrieval
 
+> **Update 2026-12-03:** the neural models have since been measured — see
+> [`neural/REPORT.md`](neural/REPORT.md) (all ten retrievers, 20 fresh
+> worlds). The text below is the original archive, unchanged.
+
 Status: **004A executed** (development sweep + frozen evaluation on 20 fresh
 worlds, standard-library retrievers only). **Neural dense models unexecuted**
 (artifacts and dependencies unobtainable in the experiment environment — see
