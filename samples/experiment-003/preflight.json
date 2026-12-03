@@ -1,0 +1,35 @@
+{
+  "broker": {
+    "backend": "landlock",
+    "established": true,
+    "fail_closed": true
+  },
+  "cost_usd": 0.000285,
+  "error": null,
+  "input_tokens": 30,
+  "latency_ms": 911.2527000252157,
+  "outcome": null,
+  "output_tokens": 13,
+  "prices_per_mtok": {
+    "input": 3.0,
+    "output": 15.0
+  },
+  "purpose": "Experiment 003 preflight (credential, model, broker)",
+  "request": {
+    "max_output_tokens": 16,
+    "messages": [
+      {
+        "content": "Reply with {\"status\":\"abstain\",\"value\":null}",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-4-6",
+    "system": "Reply with exactly one JSON object and nothing else.",
+    "temperature": 0.0
+  },
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "stop_reason": "end_turn",
+    "text": "{\"status\":\"abstain\",\"value\":null}"
+  }
+}
