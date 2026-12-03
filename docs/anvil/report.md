@@ -1,70 +1,87 @@
-# Anvil report: IVIK Phase II: experimental validity and benchmark integrity
+# Anvil report: IVIK Phase III.1: frontier-model orchestration and end-to-end evaluation
 
-**Project:** p191463e · **Status:** succeeded · **anvil/p191463e:** `6dcbdf9c5866`
+**Project:** pa1bf509 · **Status:** succeeded · **anvil/pa1bf509:** `c6e836947e57`
 
 all tasks verified and final acceptance passed
 
-**Intent:** Implement Phase II of IVIK: experimental validity, benchmark integrity, and diagnostic instrumentation. Preserve the existing Genesis implementation and Experiment 000 reproducibility.
+**Intent:** Implement IVIK Phase III.1: frontier intelligence orchestration and end-to-end knowledge-system evaluation.
 
-The objective is to establish that IVIK’s laboratory produces scientifically meaningful results before introducing more sophisticated knowledge architectures.
+Preserve all existing benchmark versions, historical artifacts, strict scoring, evidence validation, OS-level candidate isolation and reproducibility guarantees. Make benchmark V3 the default for new experiments while retaining explicit historical reproduction modes.
 
-Requirements:
+The purpose of this milestone is to measure the practical value of local knowledge systems when consumed by a frontier language model, rather than treating retrieval passages as final answers.
 
-1. Implement independent ground-truth validation that derives expected answers from canonical world state without reusing the benchmark question generator’s answer-generation logic.
-2. Validate information availability. Every answerable question must have sufficient supporting evidence in the corpus available to the candidate at query time. Unanswerable questions must genuinely lack sufficient evidence.
-3. Detect duplicate and semantically equivalent benchmark questions. Report requested sample sizes, actual unique sample sizes, and category coverage. Do not silently duplicate questions to satisfy requested counts.
-4. Implement incremental knowledge lifecycle experiments. Evaluate the same candidate before a mutation, apply an update without rebuilding its entire knowledge store, and evaluate afterward. Distinguish historical truth, current truth, factual correction, and explicit knowledge deletion.
-5. Enforce and test isolation between candidate execution and private canonical state, expected answers, held-out datasets, and evaluation logic. Document the threat model and any remaining isolation limitations.
-6. Introduce structured diagnostic traces containing candidate inputs, retrieved evidence, raw answers, expected answers, correctness decisions, timings, and failure classifications. Where instrumentation permits, distinguish retrieval failures from answer-extraction and reasoning failures.
-7. Investigate why Markdown/ripgrep and SQLite FTS produced identical correctness results in Experiment 000. Identify shared implementation logic and determine whether retrieval or downstream answer extraction is responsible for observed failures.
-8. Execute a multi-seed experiment across at least five independently generated worlds. Report per-category accuracy, variation between seeds, unique question counts, latency distributions, and execution failures.
-9. Preserve deterministic generation, experiment manifests, dataset hashing, and reproducibility checks. Version benchmark changes explicitly so historical and new results are not incorrectly treated as directly comparable.
-10. Add automated tests that deliberately introduce incorrect answer keys, unsupported questions, duplicate questions, stale knowledge, and attempted ground-truth access, demonstrating that the laboratory detects these failures.
+Implement a provider-independent LLM interface and a trusted, narrowly scoped inference broker that preserves the existing candidate isolation boundary. Candidate workers must not receive API credentials, unrestricted network access, private benchmark information or evaluator access. The inference broker must operate exclusively on explicitly permitted inputs and must not be able to access private evaluation artifacts.
 
-Deliver working code, automated tests, actual experimental results, a documented validity audit, and an explicit list of unresolved limitations. Do not fabricate results or conceal failed experiments.
+Implement four initial end-to-end candidates:
 
-Do not introduce vector retrieval, neural memory, fine-tuning, new production infrastructure, or Workbench integration in this phase. Prefer minimal changes to the existing architecture.
+1. Frontier LLM without access to the knowledge corpus.
+2. Frontier LLM with the entire permitted corpus, subject to explicit context limits.
+3. Frontier LLM with evidence retrieved by the existing Markdown/ripgrep implementation.
+4. Frontier LLM with evidence retrieved by the existing SQLite FTS implementation.
 
-The success criterion is confidence in the experimental methodology, not improved candidate accuracy.
+Use equivalent answer instructions, model configurations and generation budgets. Distinguish one-shot retrieval from optional iterative tool-assisted retrieval, and do not combine their results without explicit labeling.
 
-**Extends existing code** from `434077c292e8`: its tests that passed then (in tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
+Require the existing atomic answer-or-abstain contract. Record malformed responses, refusals, timeouts and provider failures without silently excluding them from results. Keep retrieval evidence separate from generated answers.
+
+Measure factual answer accuracy, abstention accuracy, evidence recall and precision, complete-path recall, ingestion time, retrieval latency, model latency, end-to-end latency, input and output tokens, tool calls, storage consumption and reported inference costs.
+
+Record exact model identifiers, prompts, decoding settings, provider metadata, raw responses and experiment configuration. Distinguish deterministic dataset reproducibility from stochastic model behavior. Support repeated model trials and offline replay of recorded responses.
+
+Provide configurable provider adapters, a deterministic mock provider for automated tests, explicit experiment budgets and a cost-limited live evaluation mode. Never fabricate live experimental results.
+
+Include automated tests for broker isolation, credential protection, answer parsing, provider errors, budget enforcement, and prevention of ground-truth leakage.
+
+Use development worlds for implementation and debugging, then freeze configurations before conducting a small fresh-world live pilot. Archive actual results and document limitations. If live credentials are unavailable, clearly report that live evaluation remains unexecuted.
+
+Do not implement embeddings, vector databases, knowledge graphs, neural memory, fine-tuning or Workbench integration in this milestone. Establish a trustworthy end-to-end frontier-model baseline first.
+
+IVIK remains a standalone, architecture-neutral knowledge-engine research project.
+
+**Extends existing code** from `59694283fbb0`: its tests that passed then (in tests/anvil/p191463e, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
 
 Run it: `python3 ivik.py ...` — see `docs/anvil/spec.md` for usage.
 
-Anvil fast-forwards `main` to this branch as the project finishes. If it could not (for example, `main` had new commits), `anvil status` says why; then merge it yourself: `git merge anvil/p191463e`.
+Anvil fast-forwards `main` to this branch as the project finishes. If it could not (for example, `main` had new commits), `anvil status` says why; then merge it yourself: `git merge anvil/pa1bf509`.
 
 ## Tasks
 
 | Task | Title | State | Implementation attempts |
 |---|---|---|---|
-| T1 | Benchmark versioning, de-duplication, validation | verified | 1 |
-| T2 | Traces, failure classes, isolation, versioned runs | verified | 1 |
-| T3 | Incremental lifecycle experiments | verified | 1 |
-| T4 | Diagnosis, multi-seed study and audit docs | verified | 1 |
+| T1 | Make benchmark V3 the default for new experiments | verified | 1 |
+| T2 | Provider interface, isolated inference broker and run-frontier core | verified | 3 |
+| T3 | Retrieval candidates with one-shot and iterative modes | verified | 2 |
+| T4 | Budgets and live provider adapters with credential protection | verified | 2 |
+| T5 | Frozen configurations, fresh worlds, offline replay, docs and pilot record | verified | 1 |
 
 ## Final acceptance (verdict: pass)
 
 | Criterion | Status | Checks | Failed | Text |
 |---|---|---|---|---|
-| AC1 | satisfied | 2 | 0 | Given a world, a corpus and a version-2 benchmark generated from it, validate-benchmark prints 'TRUTH checked=<n> mismatches=0', no ISSUE lines, ends with 'VALID' and exits 0. |
-| AC2 | satisfied | 3 | 0 | Given the same inputs but one answerable answers.json entry's expected value changed to a different entity name, validate-benchmark prints 'ISSUE truth <id> expected=<wrong> derived=<true value>', mismatches=1, ends with 'INVALID' and exits 1. |
-| AC3 | satisfied | 2 | 0 | Given an unanswerable question whose true_answer code is added to a new corpus document, validate-benchmark prints 'ISSUE evidence-present <id>', unsupported>=1, 'INVALID', exit 1. |
-| AC4 | satisfied | 1 | 0 | Given all corpus documents containing an answerable question's expected value (with Year <= as_of) removed from the corpus directory, validate-benchmark prints 'ISSUE unsupported <id>', 'INVALID', exit 1. |
-| AC5 | satisfied | 2 | 0 | Given size 2 and a default (version 1) benchmark with --per-category 20, validate-benchmark --per-category 20 prints 'SAMPLE requested=120 actual=120 unique=<u> duplicates=<d>' with d>0, 'ISSUE duplicate <id> of <id>' lines, six COVERAGE lines with requested=20 and unique<actual for at least one category, 'INVALID', exit 1. |
-| AC6 | satisfied | 1 | 0 | With the same world and --benchmark-version 2 --per-category 20, generate-benchmark prints 'UNIQUE <u>/120' with u<120, questions.json has u questions with no two in the same category equal-after-normalization or equivalent, manifest.json unique_total equals u, and validate-benchmark reports duplicates=0 and actual equal to unique. |
-| AC7 | satisfied | 2 | 0 | generate-benchmark without --benchmark-version produces questions.json/answers.json and a 'BENCHMARK <n> <sha>' line identical to --benchmark-version 1, writes manifest.json with benchmark_version 1 and actual_total, and --benchmark-version 3 fails with 'error: benchmark version must be 1 or 2', exit 2. |
-| AC8 | satisfied | 1 | 0 | run-experiment result.json contains benchmark_version (1 by default, 2 with --benchmark-version 2), requested_questions and unique_questions; with version 2 unique_questions equals the number of questions and the hashes.benchmark differs from the version-1 run only through the question set. |
-| AC9 | satisfied | 1 | 0 | After run-experiment with candidates none,grep,sqlite-fts, <run dir>/traces.jsonl has one JSON line per candidate and question with the fields run_id, candidate, id, category, question, as_of, evidence, answer, expected, correct, latency_ms, error, failure_class; line count equals 3 x questions; expected matches private/answers.json. |
-| AC10 | satisfied | 1 | 0 | In traces, correct answers have failure_class null; wrong answers to unanswerable questions have 'hallucination'; wrong answerable answers are 'retrieval' when N(expected) is absent from the joined evidence and 'extraction' when present; the none candidate's wrong answerable answers are 'retrieval' with evidence []; oracle and llm traces have evidence null. |
-| AC11 | satisfied | 1 | 0 | run-experiment --candidates probe prints 'ISOLATION probe blocked=3', 'CANDIDATE probe accuracy=0.000 failures=<question count>', result.json isolation_violations=3 for probe, error text containing 'isolation violation', and exits 0; running it does not alter the private files. |
-| AC12 | satisfied | 1 | 0 | run-experiment --candidates grep,sqlite-fts --include-oracle prints no ISOLATION line, grep/sqlite-fts accuracies are unchanged from the same run without isolation checks (equal to the version-1 values for that seed), and oracle accuracy=1.000. |
-| AC13 | satisfied | 1 | 0 | run-lifecycle --seed S --candidates grep: grep prints PHASE lines for before, after-update, after-delete in order; after-update both historical and current are pass for a seed/event whose values are retrievable, and INGEST grep full=1 incremental=2 is printed. |
-| AC14 | satisfied | 1 | 0 | For candidate grep, 'before' current=fail with stale_before=yes when the pre-event value is retrieved; after-update current=pass, CLASSIFY correction=pass; after-delete current answer reverts to the pre-event value so CLASSIFY deletion=pass. For none every PHASE value is fail and CLASSIFY correction=fail. |
-| AC15 | satisfied | 2 | 0 | run-lifecycle with --event 0, or greater than --mutations, fails 'error: event out of range' exit 2; with --candidates llm fails 'error: candidate does not support lifecycle: llm' exit 2; two invocations create lc-0001 and lc-0002 under $IVIK_HOME/lifecycle with result.json. |
-| AC16 | satisfied | 1 | 0 | diagnose-retrieval --seed 1 prints DIAGNOSE with the question count, one CANDIDATE line each for grep and sqlite-fts whose counts sum to the number of incorrect answers in the recorded run, 'EVIDENCE_IDENTICAL <k>/<n>' and 'ANSWER_IDENTICAL <k>/<n>' with k==n if their traces are identical, the SHARED line and a RUN line; the run is listed by list-runs. |
-| AC17 | satisfied | 1 | 0 | run-multiseed --seeds 1,2,3,4,5 creates five registered runs and $IVIK_HOME/multiseed/ms-0001/report.json containing for each candidate mean_accuracy, stdev_accuracy, per_category with mean/stdev/min/max for six categories, per_seed_accuracy of length 5, latency_ms min/p50/p95/max, failures; and per-seed world_hash, benchmark_hash, requested_questions, unique_questions; stdout has MULTISEED, CANDIDATE, UNIQUE and REPORT lines. |
-| AC18 | satisfied | 2 | 0 | run-multiseed with fewer than five distinct seeds (e.g. 1,2,3,3,4) fails with 'error: at least 5 distinct seeds required', exit 2, creating no run; repeating a valid call in a fresh IVIK_HOME gives identical world_hash and benchmark_hash per seed. |
-| AC19 | satisfied | 2 | 0 | run-experiment --benchmark-version 3 fails 'error: benchmark version must be 1 or 2' exit 2; default version-1 runs keep their current stdout format and hashes (world, corpus, benchmark) for a given seed. |
+| AC1 | satisfied | 2 | 0 | run-experiment --seed 1 with no --benchmark-version records benchmark_version 3 and measurement_version 2 and prints METRICS lines. This intentionally changes behavior checked by tests/unit/test_run_traces_isolation.py (test_defaults_to_version_one and the TestGuard/TestIsolation/TestTraces tests that rely on the v1 default); those tests must be updated to pass --benchmark-version 1, with assertions otherwise unchanged. |
+| AC2 | satisfied | 1 | 0 | run-multiseed --seeds 1,2,3,4,5 --candidates none with no --benchmark-version writes a report with benchmark_version 3 and measurement_version 2. |
+| AC3 | satisfied | 2 | 0 | run-frontier --seed 1 --candidates llm-none,llm-corpus (default mock) exits 0 and prints FRONTIER, WORLD, per-candidate CANDIDATE/OUTCOMES/USAGE and RESULT lines as in usage, with mode closed-book and full-corpus, live=no, ok equal to responses, evidence metrics n/a. |
+| AC4 | satisfied | 1 | 0 | In responses.jsonl of that run, request.system, max_output_tokens, temperature and model are identical across llm-none and llm-corpus; llm-corpus requests contain corpus lines from documents with Year <= as_of and none from later documents; llm-none requests contain no corpus lines. |
+| AC5 | satisfied | 2 | 0 | With a mock script cycling a correct-format answer, prose, a code-fenced JSON object, an extra-key object, refusal, timeout and provider_error, OUTCOMES counts each (ok, malformed, refusal, timeout, provider_error), records.jsonl holds every record, failures equals the non-ok count, and failed records are incorrect and remain in responses. |
+| AC6 | satisfied | 1 | 0 | With --max-context-chars 10, every llm-corpus record has outcome context_exceeded, calls=0, and no line is written to responses.jsonl for it, while llm-none is unaffected. |
+| AC7 | satisfied | 1 | 0 | --trials 3 yields responses = 3 * questions per candidate with trial values 1..3 in records.jsonl, and two runs with the same seed and mock script give identical world/corpus/benchmark hashes, outcomes and answers. |
+| AC8 | satisfied | 1 | 0 | result.json, responses.jsonl and records.jsonl contain every field listed in usage, including exact model id, system_prompt, decoding settings, raw responses, latencies, token counts, storage, cost_usd (computed from given prices) and reproducibility labels. |
+| AC9 | satisfied | 1 | 0 | --model and --temperature values appear verbatim in each recorded request and in result.json; without prices cost_usd prints n/a. |
+| AC10 | satisfied | 1 | 0 | No request in responses.jsonl contains a question category, the world seed field, unanswerable_kind, supporting-fact data, private file paths or the expected value other than as it occurs in permitted question/corpus text (llm-none requests contain only the instructions, question and as_of). |
+| AC11 | satisfied | 1 | 0 | result.json broker reports backend landlock, established true, fail_closed true; the broker runs in a separate process whose filesystem access excludes IVIK_HOME and the ivik/evaluation and ivik/validation sources. |
+| AC12 | satisfied | 1 | 0 | run-frontier --seed 1 (default candidates) reports four candidates; llm-grep and llm-sqlite-fts have mode one-shot, numeric evidence_recall/precision/path_recall, evidence refs in records.jsonl, and their requests include the cited corpus lines; evidence is stored separately from answers. |
+| AC13 | satisfied | 1 | 0 | --retrieval-mode iterative with a script of a search request then an answer yields mode=iterative, tool_calls equal to the number of records, two calls per record, retrieved lines in the second request, and the first request has no documents. |
+| AC14 | satisfied | 1 | 0 | In iterative mode a script that always requests search with --max-tool-calls 1 yields outcome tool_limit for every record with exactly 1 tool call each; in one-shot mode the same reply is malformed. |
+| AC15 | satisfied | 1 | 0 | --retrieval-mode iterative with --candidates llm-none fails with 'error: iterative mode supports only llm-grep,llm-sqlite-fts', exit 2. |
+| AC16 | satisfied | 1 | 0 | --max-calls 2 results in exactly 2 provider calls; all remaining records have outcome budget_exceeded and are still counted in responses. |
+| AC17 | satisfied | 3 | 0 | --max-cost-usd with both prices set so one reservation exceeds it makes calls=0 with every record budget_exceeded; --max-cost-usd without prices is an error with the usage message, exit 2. |
+| AC18 | satisfied | 1 | 0 | For a non-mock provider: missing --live, missing --max-cost-usd, and missing model each give their error with exit 2; with all present but no IVIK_LLM_API_KEY, stdout is 'LIVE unexecuted: IVIK_LLM_API_KEY not set', exit 3, and no fr directory is created. |
+| AC19 | satisfied | 2 | 0 | openai-chat and anthropic-messages with IVIK_LLM_URL pointing at a local 127.0.0.1 server send the documented headers and body, and parse text, refusal, usage and model; HTTP 500, a redirect (not followed) and a slow response are recorded as provider_error, provider_error and timeout. |
+| AC20 | satisfied | 1 | 0 | With IVIK_LLM_API_KEY set and a local server that echoes the key in success and error bodies and headers, the key appears nowhere in stdout, stderr or any file under IVIK_HOME (it is redacted). |
+| AC21 | satisfied | 1 | 0 | A non-loopback http IVIK_LLM_URL for a live provider gives 'error: insecure provider URL', exit 2. |
+| AC22 | satisfied | 2 | 0 | freeze-frontier --out F --candidates llm-none --trials 2 prints FROZEN <sha256 of F>; run-frontier --config F --fresh-worlds 2 prints role=evaluation, two WORLD lines with different entropy seeds, uses the frozen settings and records config_sha256. |
+| AC23 | satisfied | 2 | 0 | run-frontier --config F combined with --trials gives 'error: settings are fixed by --config'; --fresh-worlds without --config errors; a config whose source_hashes were altered gives 'error: implementation changed since configuration was frozen'; all exit 2. |
+| AC24 | satisfied | 2 | 0 | replay-frontier --run fr-0001 without any key prints the original CANDIDATE/OUTCOMES/USAGE lines and MATCH yes, leaving the run's files unchanged. |
+| AC25 | satisfied | 2 | 0 | Editing responses.jsonl makes replay-frontier fail with 'error: recorded artifacts do not match: responses.jsonl', exit 2; an unknown id gives 'error: unknown run: <id>'. |
 
 _Passing means the candidate behaved as the listed tests check, for the inputs they exercise, in an isolated sandbox. It is evidence, not proof of correctness; criteria without tests are not judged._
 
@@ -72,15 +89,20 @@ _Passing means the candidate behaved as the listed tests check, for the inputs t
 
 | Role | Harness | Model | Attempts | Succeeded | Input tokens | Output tokens | Reported cost | Time |
 |---|---|---|---|---|---|---|---|---|
-| architect | claude |  | 2 | 2 | 1999197 | 61695 | $1.39 | 478s |
-| implementer | pi | qwen3.8-flash-next | 4 | 4 | 11141334 | 163821 | $0.00 | 7735s |
-| test_author | codex |  | 1 | 1 | 882028 | 13229 | $0.00 | 328s |
-| verifier | verifier |  | 6 | 6 | 0 | 0 | $0.00 | 199s |
+| architect | claude |  | 1 | 1 | 978638 | 23674 | $0.75 | 217s |
+| implementer | pi | qwen3.8-flash-next | 8 | 5 | 21359971 | 354289 | $0.00 | 18264s |
+| implementer | claude |  | 1 | 1 | 528432 | 25301 | $0.67 | 217s |
+| test_author | codex |  | 1 | 1 | 945678 | 17387 | $0.00 | 390s |
+| verifier | verifier |  | 8 | 8 | 0 | 0 | $0.00 | 514s |
 
 ## Issues
 
-- **invalid_output**  architect output rejected
-- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_validate_benchmark.py
-- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_run_traces_isolation.py
-- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_lifecycle.py
-- **existing_tests_changed** T4 T4 changed existing tests: tests/unit/test_diagnose_multiseed.py
+- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_default_benchmark_version.py, tests/unit/test_run_traces_isolation.py
+- **worker_failed** T2 attempt 1 timed_out: agent exceeded 2700s; sandbox stopped
+- **worker_failed** T2 attempt 2 timed_out: agent exceeded 2700s; sandbox stopped
+- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_frontier.py
+- **verification_failed** T3 attempt 1 failed verification: 2 acceptance criteria not satisfied
+- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_frontier.py, tests/unit/test_frontier_retrieval.py
+- **worker_failed** T4 attempt 1 timed_out: agent exceeded 2700s; sandbox stopped
+- **existing_tests_changed** T4 T4 changed existing tests: tests/unit/live_server.py, tests/unit/test_frontier_live.py
+- **existing_tests_changed** T5 T5 changed existing tests: tests/unit/test_frontier_freeze_replay.py
