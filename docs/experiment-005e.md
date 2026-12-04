@@ -188,8 +188,11 @@ Not covered by the harness:
 
 Check each with a small fixture corpus and
 `search-corpus --trace`, once per candidate, with `--as-of` before and after
-the date (a line `From year 3, Port Zed is controlled by the Blue Guild.` must
-supersede the earlier controller at `--as-of 2`). Archive corpus, commands and
+the date: a line `From year 3, Port Zed is controlled by the Blue Guild.` must
+not appear (nor change the controller) at `--as-of 2`, and must supersede the
+earlier controller at `--as-of 3`. (Corrected in the pre-freeze audit: an
+earlier draft said it must supersede at `--as-of 2`, which contradicts its own
+date and AC6.) Archive corpus, commands and
 output. Report stale conclusions introduced by path ranking, and whether
 source-independent identity keeps still-supported paths after `hub-delete`
 (compare `graph-h2+...` with `graph-id-h2+...` under the same ranker and

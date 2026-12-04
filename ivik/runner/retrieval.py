@@ -62,7 +62,8 @@ from ivik import registry
 from ivik.benchmark import CATEGORIES
 from ivik.candidate_specs import spec_for
 from ivik.evaluation.oracle import (corpus_statistics, failure_class,
-                                    oracle_feasible, question_oracle)
+                                    oracle_feasible, question_oracle,
+                                    token_failure_class, token_feasible)
 from ivik.evaluation.uncertainty import interval
 from ivik.render import write_corpus
 from ivik.retrieval.registry import BY_NAME as RETRIEVERS_BY_NAME
@@ -275,6 +276,9 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
     oracle_acc = {k: {"observed": [], "feasible": []} for k in depths}
     failure_counts = {k: {"discovery": 0, "traversal": 0, "budget": 0,
                           "selection": 0} for k in depths}
+    token_oracle_acc = {b: {"observed": [], "feasible": []} for b in budgets}
+    token_failure_counts = {b: {"discovery": 0, "traversal": 0, "budget": 0,
+                                "selection": 0} for b in budgets}
     pathfind_rows = []
     question_rows = []
     exploration_rows = []
@@ -334,6 +338,7 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
             else:
                 oracle = None
             failures = {str(k): None for k in depths}
+            token_failures = {str(b): None for b in budgets}
             for k in depths:
                 refs = (_hit_refs(depth_selections[k]) if pathfinder
                         else _refs(ranked, k))
@@ -381,6 +386,18 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                     accumulator["precision"].append(metrics["evidence_precision"])
                     accumulator["path_recall"].append(metrics["complete_path_recall"])
                     accumulator["mean_lines"].append(float(lines_used))
+                if pathfinder and available:
+                    complete = metrics["complete_path_recall"]
+                    if complete is not None:
+                        # Token-budget oracle (005E pre-freeze audit): could
+                        # a supporting selection from the pool fit b words?
+                        token_oracle_acc[budget]["observed"].append(complete)
+                        token_oracle_acc[budget]["feasible"].append(
+                            1.0 if token_feasible(oracle, budget) else 0.0)
+                        if complete == 0.0:
+                            failure = token_failure_class(oracle, budget)
+                            token_failure_counts[budget][failure] += 1
+                            token_failures[str(budget)] = failure
             row = {
                 "seed": world["seed"], "candidate": name,
                 "question_id": question["id"], "question": question["question"],
@@ -394,7 +411,20 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                     "duplicates": int(multi.get("duplicates") or 0),
                     "stop": multi.get("stop"),
                     "latency_ms": latency_ms,
-                    "failure": failures}
+                    "failure": failures,
+                    # Audit additions (controller-side; the oracle minima
+                    # never reach the worker).
+                    "failure_tokens": token_failures,
+                    "future_dated": int(multi.get("future_dated") or 0),
+                    "paths": int(multi.get("paths") or 0),
+                    "stops": multi.get("stops") or {},
+                    "stopped_early": multi.get("stopped_early") or {},
+                    "oracle_minimum_lines": (oracle or {}).get("minimum"),
+                    "oracle_minimum_tokens": (oracle or {}).get(
+                        "minimum_tokens")}
+                if available:
+                    row["pathfinder"]["oracle_hops_in_pool"] = [
+                        bool(hop) for hop in (oracle or {}).get("hops", [])]
                 pathfind_rows.append({
                     "pool": len(pool),
                     "duplicates": int(multi.get("duplicates") or 0),
@@ -441,6 +471,11 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                                     "feasible": oracle_acc[k]["feasible"],
                                     "counts": failure_counts[k]}
                            for k in depths}
+        block["token_oracle"] = {
+            str(b): {"observed": token_oracle_acc[b]["observed"],
+                     "feasible": token_oracle_acc[b]["feasible"],
+                     "counts": token_failure_counts[b]}
+            for b in budgets}
     return block, question_rows
 
 
@@ -525,6 +560,20 @@ def _summarise(world_blocks, depths, budgets, repetitions):
                    for cls in ("discovery", "traversal", "budget",
                                "selection")})
             for k in depths}
+    token_blocks = [block["token_oracle"] for block in world_blocks
+                    if block.get("token_oracle") is not None]
+    if token_blocks:
+        summary_block["token_oracle"] = {
+            str(b): dict({
+                "observed": _mean([_mean(oracle[str(b)]["observed"])
+                                   for oracle in token_blocks]),
+                "oracle": _mean([_mean(oracle[str(b)]["feasible"])
+                                 for oracle in token_blocks])},
+                **{cls: sum(oracle[str(b)]["counts"][cls]
+                            for oracle in token_blocks)
+                   for cls in ("discovery", "traversal", "budget",
+                               "selection")})
+            for b in budgets}
     return summary_block
 
 
@@ -856,6 +905,12 @@ def _world_candidate_block(block):
                        "oracle": _mean(values["feasible"])},
                       **values["counts"])
             for key, values in block["oracle"].items()}
+    if block.get("token_oracle") is not None:
+        entry["token_oracle"] = {
+            key: dict({"observed": _mean(values["observed"]),
+                       "oracle": _mean(values["feasible"])},
+                      **values["counts"])
+            for key, values in block["token_oracle"].items()}
     return entry
 
 
@@ -922,6 +977,23 @@ def retrieval_lines(report, path):
                              "discovery=%d traversal=%d budget=%d "
                              "selection=%d"
                              % (name, k, _fmt(observed), _fmt(oracle),
+                                _fmt(gap), ceiling["discovery"],
+                                ceiling["traversal"], ceiling["budget"],
+                                ceiling["selection"]))
+            # Token-budget oracle (005E pre-freeze audit), one line per
+            # budget after the ORACLE lines.
+            for budget in report["token_budgets"]:
+                ceiling = (block.get("token_oracle") or {}).get(str(budget))
+                if ceiling is None:
+                    continue
+                observed = ceiling["observed"]
+                oracle = ceiling["oracle"]
+                gap = (oracle - observed
+                       if oracle is not None and observed is not None else None)
+                lines.append("TOKEN-ORACLE %s b=%d observed=%s oracle=%s "
+                             "gap=%s discovery=%d traversal=%d budget=%d "
+                             "selection=%d"
+                             % (name, budget, _fmt(observed), _fmt(oracle),
                                 _fmt(gap), ceiling["discovery"],
                                 ceiling["traversal"], ceiling["budget"],
                                 ceiling["selection"]))

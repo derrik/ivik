@@ -59,6 +59,7 @@ class Budget:
         self.chosen = []
         self.tokens = 0
         self.skipped_tokens = False
+        self.token_skips = 0  # lines offered but rejected for T
 
     def full(self):
         return self.limit is not None and len(self.chosen) >= self.limit
@@ -69,6 +70,7 @@ class Budget:
         if self.token_limit is not None \
                 and self.tokens + cost > self.token_limit:
             self.skipped_tokens = True
+            self.token_skips += 1
             return False
         self.tokens += cost
         self.chosen.append(pair)
@@ -76,11 +78,17 @@ class Budget:
 
 
 class Selection:
-    def __init__(self, request, budget, paths=(), low_value=False):
+    def __init__(self, request, budget, paths=(), low_value=False,
+                 stopped_early=0):
         self.chosen = budget.chosen
-        # Everything left out so far is a budget rejection (token skips and
-        # lines left once the line budget was reached).
-        self.rejected_budget = len(request.ranked) - len(budget.chosen)
+        # Budget rejections are token skips and the lines left once the line
+        # budget was reached. Lines never considered because the adaptive
+        # selector stopped on low marginal value are not budget rejections
+        # (pre-freeze audit): they are counted in ``stopped_early``.
+        self.stopped_early = stopped_early
+        self.rejected_tokens = budget.token_skips
+        self.rejected_budget = (len(request.ranked) - len(budget.chosen)
+                                - stopped_early)
         self.paths = list(paths)
         if budget.full() and len(budget.chosen) < len(request.ranked):
             self.stop = "line-budget"
@@ -210,18 +218,21 @@ def select_adaptive(request):
     covered = set()
     mentioned = set()
     low_value = False
-    for pair in request.ranked:
+    stopped_early = 0
+    for position, pair in enumerate(request.ranked):
         if budget.full():
             break
         concepts = set(covered_concepts(request.concepts, [pair[0].text]))
         entities = set(request.lexicon.mentions(pair[0].text))
         if budget.chosen and concepts <= covered and entities <= mentioned:
             low_value = True
+            stopped_early = len(request.ranked) - position
             break
         if budget.offer(pair):
             covered |= concepts
             mentioned |= entities
-    return Selection(request, budget, low_value=low_value)
+    return Selection(request, budget, low_value=low_value,
+                     stopped_early=stopped_early)
 
 
 SELECTORS = {

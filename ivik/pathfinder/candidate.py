@@ -88,6 +88,9 @@ class PathfinderCandidate(Candidate):
             "kind": "pathfind", "pool": len(found.lines),
             "duplicates": found.duplicates, "selected": len(chosen.chosen),
             "rejected_budget": chosen.rejected_budget,
+            "rejected_tokens": chosen.rejected_tokens,
+            "stopped_early": chosen.stopped_early,
+            "future_dated": found.future_dated,
             "paths": len(chosen.paths), "stop": chosen.stop,
             "covered": covered, "concepts": len(concepts),
             "latency_ms": latency}
@@ -110,6 +113,9 @@ class PathfinderCandidate(Candidate):
                         for line, score in ranked],
             "selected": [line.ref for line, _score in chosen.chosen],
             "rejected_budget": chosen.rejected_budget,
+            "rejected_tokens": chosen.rejected_tokens,
+            "stopped_early": chosen.stopped_early,
+            "future_dated": found.future_dated,
             "stop": chosen.stop,
             "sufficiency": "%d/%d" % (covered, len(concepts)),
             "entity_sources": found.entity_sources,
@@ -148,14 +154,22 @@ class PathfinderCandidate(Candidate):
 
         selections = {}
         stop = None
-        for lines in sorted((int(v) for v in line_budgets), reverse=True):
-            selection = select(lines, None)
-            selections["d%d" % lines] = self._hits(selection)
-            if stop is None:
-                stop = selection.stop
-        for tokens in sorted((int(v) for v in token_budgets), reverse=True):
-            selection = select(None, tokens)
-            selections["b%d" % tokens] = self._hits(selection)
+        stops = {}
+        select_ms = {}
+        paths = 0
+        early = {}
+        requested = ([("d%d" % v, v, None) for v in
+                      sorted((int(v) for v in line_budgets), reverse=True)]
+                     + [("b%d" % v, None, v) for v in
+                        sorted((int(v) for v in token_budgets), reverse=True)])
+        for key, lines, tokens in requested:
+            begun = time.perf_counter()
+            selection = select(lines, tokens)
+            select_ms[key] = _ms(begun, time.perf_counter())
+            selections[key] = self._hits(selection)
+            stops[key] = selection.stop
+            early[key] = selection.stopped_early
+            paths = max(paths, len(selection.paths))
             if stop is None:
                 stop = selection.stop
         selected_at = time.perf_counter()
@@ -164,11 +178,19 @@ class PathfinderCandidate(Candidate):
             "pool": [{"document": line.document, "line": line.line}
                      for line in found.lines],
             "duplicates": found.duplicates,
+            "future_dated": found.future_dated,
             "stop": stop,
+            # Audit additions: per-selection stop and adaptive early-stop
+            # counts, candidate paths generated (independent of budgets) and
+            # the latency of each selection; "select" stays the sum.
+            "stops": stops,
+            "stopped_early": early,
+            "paths": paths,
             "latency_ms": {"explore": _ms(started, explored),
                            "rank": _ms(explored, ranked_at),
                            "select": _ms(ranked_at, selected_at),
-                           "total": _ms(started, selected_at)},
+                           "total": _ms(started, selected_at),
+                           "select_by_selection": select_ms},
         }
 
     @staticmethod

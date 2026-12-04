@@ -99,7 +99,11 @@ def main():
                                        in result['selections'].items()},
                         'pool': result['pool'],
                         'duplicates': result['duplicates'],
+                        'future_dated': result.get('future_dated', 0),
                         'stop': result['stop'],
+                        'stops': result.get('stops', {}),
+                        'stopped_early': result.get('stopped_early', {}),
+                        'paths': result.get('paths', 0),
                         'latency_ms': result['latency_ms']}
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])

@@ -1,0 +1,9 @@
+{
+  "purpose": "The audit fixes must not change any V3 measurement: compare pre-audit (dcb5f527) and fixed trees",
+  "command": "run-retrieval --seeds 1,2,3,4,5 --candidates graph-h2+hop+top,graph-h2+bm25+path,adjacency-h2+hash+mmr,graph-id-h2+hop-bm25+adaptive,hybrid-graph-hash-h1+bm25+path,graph-id-h2+bm25+top,adjacency-h2+bm25+adaptive --depths 1,3,5,8,16,32 --token-budgets 32,64,128,256,512 --bootstrap-replicates 100",
+  "question_rows_compared": 1015,
+  "ranked_lists_identical": 1015,
+  "depth_budget_oracle_lines_compared": 119,
+  "depth_budget_oracle_lines_identical": 119,
+  "v3_pool_duplicates_pre_audit_dedup": {"graph-h2": 0, "adjacency-h2": 0, "graph-id-h2": 0, "hybrid-graph-hash-h1": 0, "questions_per_pool": 120, "seeds": [1, 2, 3, 4, 5]}
+}

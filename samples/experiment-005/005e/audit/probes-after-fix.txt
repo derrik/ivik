@@ -1,0 +1,144 @@
+# tree: working tree with the audit fixes
+
+$ ivik.py search-corpus --corpus <restatement> --retriever graph-h2+hop+top --query "Where does Ann Lee live?" --as-of 3 --depth 20
+SEARCH graph-h2+hop+top hits=5
+HIT 1 c1.md:4 score=0.500000 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 c2.md:4 score=0.500000 In year 2, Ann Lee moved from Port Zed to Port Ash.
+HIT 3 c3.md:4 score=0.500000 Ann Lee lives in Port Zed on the planet Kor.
+HIT 4 chr.md:4 score=0.500000 Ann Lee is a pilot.
+HIT 5 port.md:4 score=0.333333 Port Zed is controlled by the Red Guild.
+PATHFIND graph-h2+hop+top pool=5 duplicates=0 selected=5 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=3/3
+GRAPH entities=7 edges=2 current=2 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 5, "rejected_budget": 0, "rejected_tokens": 0, "selected": 5, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "3/3"}
+
+$ ivik.py search-corpus --corpus <restatement> --retriever adjacency-h2+bm25+top --query "Where does Ann Lee live?" --as-of 3 --depth 20
+SEARCH adjacency-h2+bm25+top hits=7
+HIT 1 chr.md:4 score=1.359250 Ann Lee is a pilot.
+HIT 2 c1.md:4 score=1.043960 Ann Lee lives in Port Zed on the planet Kor.
+HIT 3 c3.md:4 score=1.043960 Ann Lee lives in Port Zed on the planet Kor.
+HIT 4 c2.md:4 score=0.955322 In year 2, Ann Lee moved from Port Zed to Port Ash.
+HIT 5 ash.md:4 score=0.000000 Port Ash is controlled by the Red Guild.
+HIT 6 kor.md:4 score=0.000000 Kor is cold.
+HIT 7 port.md:4 score=0.000000 Port Zed is controlled by the Red Guild.
+PATHFIND adjacency-h2+bm25+top pool=7 duplicates=0 selected=7 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=3/3
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 7, "rejected_budget": 0, "rejected_tokens": 0, "selected": 7, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "3/3"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever adjacency-h2+bm25+top --query "Which faction controls the settlement where Ann Lee lives?" --as-of 2 --depth 20
+SEARCH adjacency-h2+bm25+top hits=2
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 port.md:4 score=0.087888 Port Zed is controlled by the Red Guild.
+PATHFIND adjacency-h2+bm25+top pool=2 duplicates=0 selected=2 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=4/6
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 1, "initial_entities": ["Ann Lee"], "pool": 2, "rejected_budget": 0, "rejected_tokens": 0, "selected": 2, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "4/6"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever adjacency-h2+bm25+top --query "Which faction controls the settlement where Ann Lee lives?" --as-of 3 --depth 20
+SEARCH adjacency-h2+bm25+top hits=3
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 port.md:4 score=0.087888 Port Zed is controlled by the Red Guild.
+HIT 3 port.md:5 score=0.076347 From year 3, Port Zed is controlled by the Blue Guild.
+PATHFIND adjacency-h2+bm25+top pool=3 duplicates=0 selected=3 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=4/6
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 3, "rejected_budget": 0, "rejected_tokens": 0, "selected": 3, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "4/6"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever explore-hash-h2+bm25+top --query "Which faction controls the settlement where Ann Lee lives?" --as-of 2 --depth 20
+SEARCH explore-hash-h2+bm25+top hits=4
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 blue.md:4 score=1.081142 The Blue Guild is a faction.
+HIT 3 red.md:4 score=1.081142 The Red Guild is a faction.
+HIT 4 port.md:4 score=0.087888 Port Zed is controlled by the Red Guild.
+PATHFIND explore-hash-h2+bm25+top pool=4 duplicates=0 selected=4 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=5/6
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 1, "initial_entities": ["Ann Lee"], "pool": 4, "rejected_budget": 0, "rejected_tokens": 0, "selected": 4, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "5/6"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever hybrid-graph-hash-h1+bm25+top --query "Which faction controls the settlement where Ann Lee lives?" --as-of 2 --depth 20
+SEARCH hybrid-graph-hash-h1+bm25+top hits=4
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 blue.md:4 score=1.081142 The Blue Guild is a faction.
+HIT 3 red.md:4 score=1.081142 The Red Guild is a faction.
+HIT 4 port.md:4 score=0.087888 Port Zed is controlled by the Red Guild.
+PATHFIND hybrid-graph-hash-h1+bm25+top pool=4 duplicates=0 selected=4 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=5/6
+GRAPH entities=4 edges=2 current=1 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 1, "initial_entities": ["Ann Lee"], "pool": 4, "rejected_budget": 0, "rejected_tokens": 0, "selected": 4, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "5/6"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever graph-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 2 --depth 20
+SEARCH graph-h2+bm25+path hits=1
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+PATHFIND graph-h2+bm25+path pool=1 duplicates=0 selected=1 rejected_budget=0 paths=1 stop=pool-exhausted sufficiency=3/6
+GRAPH entities=4 edges=2 current=1 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 1, "rejected_budget": 0, "rejected_tokens": 0, "selected": 1, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <dated> --retriever graph-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 3 --depth 20
+SEARCH graph-h2+bm25+path hits=1
+HIT 1 chr.md:4 score=3.896029 Ann Lee lives in Port Zed on the planet Kor.
+PATHFIND graph-h2+bm25+path pool=1 duplicates=0 selected=1 rejected_budget=0 paths=1 stop=pool-exhausted sufficiency=3/6
+GRAPH entities=4 edges=2 current=1 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 1, "rejected_budget": 0, "rejected_tokens": 0, "selected": 1, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <P> --retriever graph-h2+bm25+adaptive --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 50
+SEARCH graph-h2+bm25+adaptive hits=1
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+PATHFIND graph-h2+bm25+adaptive pool=6 duplicates=0 selected=1 rejected_budget=0 paths=0 stop=low-marginal-value sufficiency=3/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 0, "rejected_tokens": 0, "selected": 1, "stop": "low-marginal-value", "stopped_early": 5, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <P> --retriever graph-h2+bm25+adaptive --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 50 --token-budget 12
+SEARCH graph-h2+bm25+adaptive hits=1
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+PATHFIND graph-h2+bm25+adaptive pool=6 duplicates=0 selected=1 rejected_budget=0 paths=0 stop=low-marginal-value sufficiency=3/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 0, "rejected_tokens": 0, "selected": 1, "stop": "low-marginal-value", "stopped_early": 5, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <P> --retriever graph-h2+bm25+top --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 2
+SEARCH graph-h2+bm25+top hits=2
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 chr.md:5 score=1.635565 Ann Lee is tall.
+PATHFIND graph-h2+bm25+top pool=6 duplicates=0 selected=2 rejected_budget=4 paths=0 stop=line-budget sufficiency=3/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 4, "rejected_tokens": 0, "selected": 2, "stop": "line-budget", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <P> --retriever graph-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 2
+SEARCH graph-h2+bm25+path hits=2
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 port.md:4 score=0.445971 Port Zed is controlled by the Red Guild.
+PATHFIND graph-h2+bm25+path pool=6 duplicates=0 selected=2 rejected_budget=4 paths=18 stop=line-budget sufficiency=4/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 4, "rejected_tokens": 0, "selected": 2, "stop": "line-budget", "stopped_early": 0, "sufficiency": "4/6"}
+
+$ ivik.py search-corpus --corpus <P> --retriever graph-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 2 --max-expansions 3
+SEARCH graph-h2+bm25+path hits=2
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 chr.md:5 score=1.635565 Ann Lee is tall.
+PATHFIND graph-h2+bm25+path pool=6 duplicates=0 selected=2 rejected_budget=4 paths=3 stop=line-budget sufficiency=3/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 4, "rejected_tokens": 0, "selected": 2, "stop": "line-budget", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <hub-deleted> --retriever graph-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 3
+SEARCH graph-h2+bm25+path hits=3
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 chr.md:5 score=1.635565 Ann Lee is tall.
+HIT 3 chr.md:7 score=1.607918 Ann Lee is a member of the Night Club.
+PATHFIND graph-h2+bm25+path pool=5 duplicates=0 selected=3 rejected_budget=2 paths=17 stop=line-budget sufficiency=3/6
+GRAPH entities=4 edges=1 current=1 conflicts=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 5, "rejected_budget": 2, "rejected_tokens": 0, "selected": 3, "stop": "line-budget", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <hub-deleted> --retriever graph-id-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 3
+SEARCH graph-id-h2+bm25+path hits=3
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 guild.md:5 score=0.445971 Settlements controlled by the Red Guild: Port Zed.
+HIT 3 chr.md:5 score=1.635565 Ann Lee is tall.
+PATHFIND graph-id-h2+bm25+path pool=6 duplicates=0 selected=3 rejected_budget=3 paths=18 stop=line-budget sufficiency=5/6
+GRAPH entities=5 edges=4 current=4 conflicts=0
+IDENTITY entities=5 heading=4 assertion_only=1 ambiguous=0
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 3, "rejected_tokens": 0, "selected": 3, "stop": "line-budget", "stopped_early": 0, "sufficiency": "5/6"}
+
+$ ivik.py search-corpus --corpus <hub-deleted> --retriever adjacency-h2+bm25+path --query "Which faction controls the settlement where Ann Lee lives?" --as-of 0 --depth 3
+SEARCH adjacency-h2+bm25+path hits=3
+HIT 1 chr.md:6 score=2.977827 Ann Lee lives in Port Zed on the planet Kor.
+HIT 2 chr.md:5 score=1.635565 Ann Lee is tall.
+HIT 3 chr.md:7 score=1.607918 Ann Lee is a member of the Night Club.
+PATHFIND adjacency-h2+bm25+path pool=6 duplicates=0 selected=3 rejected_budget=3 paths=18 stop=line-budget sufficiency=3/6
+TRACE {"ambiguous": [], "duplicates": 0, "future_dated": 0, "initial_entities": ["Ann Lee"], "pool": 6, "rejected_budget": 3, "rejected_tokens": 0, "selected": 3, "stop": "line-budget", "stopped_early": 0, "sufficiency": "3/6"}
+
+$ ivik.py search-corpus --corpus <alias> --retriever graph-id-h1+hop+top --query "What does AL do?" --as-of 0 --depth 5
+SEARCH graph-id-h1+hop+top hits=0
+PATHFIND graph-id-h1+hop+top pool=0 duplicates=0 selected=0 rejected_budget=0 paths=0 stop=pool-exhausted sufficiency=0/1
+GRAPH entities=2 edges=0 current=0 conflicts=0
+IDENTITY entities=2 heading=2 assertion_only=0 ambiguous=1
+TRACE {"ambiguous": ["AL"], "duplicates": 0, "future_dated": 0, "initial_entities": [], "pool": 0, "rejected_budget": 0, "rejected_tokens": 0, "selected": 0, "stop": "pool-exhausted", "stopped_early": 0, "sufficiency": "0/1"}

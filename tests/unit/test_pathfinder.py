@@ -75,8 +75,12 @@ class PathfinderSearch(unittest.TestCase):
             record = json.loads(trace.read_text(encoding="utf-8"))
             self.assertEqual(record["budgets"], {"lines": 50, "tokens": 12})
             self.assertEqual(record["initial_entities"], ["Ann Lee"])
-            self.assertEqual(len(record["selected"]) + record["rejected_budget"],
-                             len(record["pool"]))
+            # 005E pre-freeze audit: lines left by an adaptive early stop are
+            # counted in stopped_early, not as budget rejections.
+            self.assertEqual(len(record["selected"]) + record["rejected_budget"]
+                             + record["stopped_early"], len(record["pool"]))
+            if selector != "adaptive":
+                self.assertEqual(record["stopped_early"], 0)
             self.assertTrue(record["traversed_relationships"])
 
     def test_path_selector_keeps_the_later_hop_fact(self):

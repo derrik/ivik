@@ -1,11 +1,32 @@
-"""Exploration stage: an existing explorer run in-process at unlimited depth."""
+"""Exploration stage: an existing explorer run in-process at unlimited depth.
 
+Two pool rules apply on top of the explorer's output (Experiment 005E
+pre-freeze audit):
+
+* a line whose own date prefix (``From year Y, `` / ``In year Y, ``) is after
+  ``as_of`` is not yet evidence and is dropped (counted in ``future_dated``),
+  whatever the date of its document; the graph explorers already apply this
+  rule, the adjacency and hash explorers do not;
+* a duplicate is a line whose token list *and* document year equal an
+  earlier pool line's. The same sentence restated in a later document is a
+  later assertion (e.g. A -> B -> A), not redundant evidence, so it is kept.
+"""
+
+import re
 import sys
 
 from ivik.candidates import CANDIDATES
 from ivik.candidates.common import is_content_line
 from ivik.candidates.identity import BY_NAME as IDENTITY_EXPLORERS
 from ivik.candidates.lexicon import build_lexicon, tokens
+
+_DATED = re.compile(r"^(?:From|In) year (\d+), ")
+
+
+def statement_year(year, text):
+    """The year a line asserts from: its own date prefix, else its document's."""
+    dated = _DATED.match(text.strip())
+    return int(dated.group(1)) if dated else year
 
 
 class PoolLine:
@@ -72,8 +93,12 @@ class ExplorerPool:
         lines = []
         seen = set()
         duplicates = 0
+        future_dated = 0
         for year, document, lineno, text, hop in hits:
-            key = tuple(tokens(text))
+            if statement_year(year, text) > as_of:
+                future_dated += 1
+                continue
+            key = (year, tuple(tokens(text)))
             if key in seen:
                 duplicates += 1
                 continue
@@ -87,6 +112,7 @@ class ExplorerPool:
         return Exploration(
             lines=lines,
             duplicates=duplicates,
+            future_dated=future_dated,
             lexicon=lexicon,
             initial_entities=sorted(lexicon.mentions(term)),
             initial_evidence=[i.ref for i in lines if i.hop == first],

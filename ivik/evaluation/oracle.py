@@ -65,16 +65,65 @@ def minimum_hitting_size(hops):
     return best
 
 
+def minimum_hitting_tokens(hops, cost):
+    """Fewest whitespace words of a pool line set meeting every hop, or None.
+
+    ``cost`` maps a reference to its token cost (whitespace words of the line
+    text, the selectors' token measure). Exact enumeration like
+    :func:`minimum_hitting_size`.
+    """
+    if not hops:
+        return 0
+    if any(not choices for choices in hops):
+        return None
+    best = None
+    for picks in itertools.product(*(sorted(hop) for hop in hops)):
+        total = sum(cost(ref) for ref in set(picks))
+        if best is None or total < best:
+            best = total
+    return best
+
+
 def question_oracle(facts, path, as_of, pool_refs):
-    """One question's oracle record: hop pool sets and the minimum size."""
+    """One question's oracle record: hop pool sets and the minimum size.
+
+    ``minimum_tokens`` is the token-budget counterpart (added by the 005E
+    pre-freeze audit): the fewest whitespace words of a complete supporting
+    selection from the pool.
+    """
     hops = hop_pools(facts, path, as_of, pool_refs)
-    return {"hops": hops, "minimum": minimum_hitting_size(hops)}
+
+    def cost(ref):
+        return len(facts.lines[ref]["text"].split())
+
+    return {"hops": hops, "minimum": minimum_hitting_size(hops),
+            "minimum_tokens": minimum_hitting_tokens(hops, cost)}
 
 
 def oracle_feasible(record, k):
     """True when the pool admits a supporting selection of at most ``k`` lines."""
     return record is not None and record["minimum"] is not None \
         and record["minimum"] <= k
+
+
+def token_feasible(record, budget):
+    """True when the pool admits a supporting selection of at most ``budget`` words."""
+    return record is not None and record.get("minimum_tokens") is not None \
+        and record["minimum_tokens"] <= budget
+
+
+def token_failure_class(record, budget):
+    """Failure class of an incomplete token-budget selection (``budget`` words)."""
+    hops = record["hops"] if record is not None else []
+    if not hops:
+        return "selection"
+    if not hops[0]:
+        return "discovery"
+    if any(not hop for hop in hops[1:]):
+        return "traversal"
+    if record.get("minimum_tokens") is None or record["minimum_tokens"] > budget:
+        return "budget"
+    return "selection"
 
 
 def failure_class(record, k):
