@@ -266,8 +266,16 @@ rank, hops >= 1 by query-token overlap desc, document asc, line asc; first
   the dense score. The verdict distinguishes `no-entity` (the query names no
   known entity) from `absent` (no line passes) and `supported`.
 - `graph-hN` / `hybrid-graph-hash-hN` (`graph` / `hybrid-graph`): typed
-  temporal knowledge-graph traversal (and its semantic-to-graph hybrid); see
-  their task for extraction, supersession and conflict semantics.
+  temporal knowledge-graph traversal (and its semantic-to-graph hybrid).
+  Whole-line patterns extract `member_of`, `lives_in`, `located_on`,
+  `controlled_by`, `led_by` and `in_system` edges with their source lines; a
+  leading `From year <Y>, ` sets `valid_from` (else the document year).
+  "no longer" lines end edges, a newer object supersedes an older one for
+  every predicate but `member_of`, and two or more current objects count as a
+  conflict. Statements and endings dated after `as_of` are not yet in effect.
+  Each hop adds the source lines of the frontier entities' current edges and
+  their attribute (non-pattern) lines. The hybrid starts with the top 4
+  `dense-hash` lines and also enters the graph through their entities.
 
 #### `run-retrieval`
 Retrieval-only tournament (no LLM anywhere): every candidate sees the same V3
