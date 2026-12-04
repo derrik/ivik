@@ -3,7 +3,7 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Local explorer retrievers",
+      "title": "Pathfinder core: pools, rankers, selectors, identity graph",
       "tasks": [
         "T1",
         "T2"
@@ -11,7 +11,7 @@
     },
     {
       "id": "M2",
-      "title": "Study, lifecycle and frontier integration",
+      "title": "Study, oracle, lifecycle and frontier integration",
       "tasks": [
         "T3",
         "T4"
@@ -21,98 +21,109 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Explorer registry, lexicon, adjacency, associative exploration and gate",
+      "title": "Pathfinder registry, pool, rankers, top/mmr selectors and search-corpus",
       "kind": "implement",
-      "description": "Add an EXPLORERS registry (17 names, architecture, model) in ivik/retrieval/registry.py alongside the unchanged 10-entry RETRIEVERS/RETRIEVER_NAMES; is_retriever also accepts explorers; availability always None. Create ivik/candidates/lexicon.py (heading-derived entity names, ' system' stripping, 'also known as' aliases, boundary-checked mentions, overlap, frontier rule) and ivik/candidates/explore.py with gated-hash, explore-hash-hN and adjacency-hN candidates (reusing dense-hash and sqlite-bm25 code in-process), supporting ingest, search(term, as_of, depth), add_document/remove_document and a per-search trailer (hops, steps, entities, gate verdict). Register them in the worker candidate map (ivik/candidates/__init__.py / candidate_specs.py, ivik/runner/process.py, worker.py) so the worker returns the trailer data. Update ivik/cli.py: list-retrievers --all and search-corpus trailer lines (EXPLORE/GATE). Update README.",
+      "description": "Create package ivik/pathfinder/ (stdlib only): pool.py (run an existing explorer at unlimited depth in-process, keep hop and explorer order, drop token-identical duplicate lines and count them, record initial entities/evidence, traversed relationships, explore steps and explore_stop), rank.py (hop, bm25 with k1=1.2 b=0.75 over all permitted content lines, hash via the dense-hash embedder, minilm via the existing dense-minilm model runtime, hop-bm25), select.py (query concepts and coverage, line/token budgets with rejected_budget, stop precedence, sufficiency, top and mmr selectors; leave a registry hook for path/adaptive), candidate.py (PathfinderCandidate '\u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e' with ingest/search/add_document/remove_document, per-stage latencies, trailer and full trace dict). Pools: explore-hash-hN, adjacency-hN, graph-hN, hybrid-graph-hash-hN (graph-id-hN is registered as a name here but implemented in T2). Extend ivik/retrieval/registry.py with POOLS/RANKERS/SELECTORS, parse_pathfinder(name), is_retriever accepting pathfinders and unavailable_reason (minilm ranker -\u003e dense-minilm reason); keep RETRIEVERS/EXPLORERS and --all output unchanged. Register the candidate factory in ivik/candidates/__init__.py / ivik/candidate_specs.py and the worker (ivik/runner/process.py, worker.py) so search messages carry line budget, token budget and max_expansions and return the trailer/trace. ivik/cli.py: list-retrievers --components; search-corpus --token-budget, --max-expansions, --trace and the PATHFIND/GRAPH/IDENTITY/LATENCY lines and errors. Do not change existing explorer behavior.",
       "depends_on": [],
       "criteria": [
         "AC1",
         "AC2",
         "AC3",
         "AC4",
-        "AC5"
+        "AC12"
       ],
       "commands": [
         "list-retrievers",
         "search-corpus"
       ],
       "files": [
+        "ivik/pathfinder/__init__.py",
+        "ivik/pathfinder/pool.py",
+        "ivik/pathfinder/rank.py",
+        "ivik/pathfinder/select.py",
+        "ivik/pathfinder/candidate.py",
         "ivik/retrieval/registry.py",
-        "ivik/candidates/lexicon.py",
-        "ivik/candidates/explore.py",
         "ivik/candidates/__init__.py",
+        "ivik/candidate_specs.py",
         "ivik/runner/process.py",
         "ivik/runner/worker.py",
-        "ivik/cli.py",
-        "README.md"
-      ]
-    },
-    {
-      "id": "T2",
-      "title": "Typed temporal knowledge graph and hybrid graph exploration",
-      "kind": "implement",
-      "description": "Create ivik/candidates/graph.py: deterministic pattern extraction of typed edges (member_of, lives_in, located_on, controlled_by, led_by, in_system) with list splitting, 'From year Y,' validity, endings, per-edge provenance sets, min valid_from, supersession, conflict counting and attribute lines; incremental add/remove of a document's lines; graph-hN and hybrid-graph-hash-hN candidates using the lexicon and frontier rule from T1, with the GRAPH summary in the search trailer. Register them and extend the search-corpus trailer in ivik/cli.py to print the GRAPH line.",
-      "depends_on": [
-        "T1"
-      ],
-      "criteria": [
-        "AC6",
-        "AC7",
-        "AC8",
-        "AC9"
-      ],
-      "files": [
-        "ivik/candidates/graph.py",
-        "ivik/candidates/__init__.py",
         "ivik/cli.py"
       ]
     },
     {
-      "id": "T3",
-      "title": "run-retrieval, freeze-retrieval and run-lifecycle support for explorers",
+      "id": "T2",
+      "title": "Path and adaptive selectors, source-independent identity graph pool",
       "kind": "implement",
-      "description": "In ivik/runner/retrieval.py accept explorer names, collect per-question trailer data and print 'EXPLORE \u003cc\u003e steps_mean= entities_mean=' or 'GATE gated-hash answerable_supported= unanswerable_absent=' after each explorer's COST line (also stored in report.json); freeze-retrieval accepts them. In ivik/runner/lifecycle.py accept explorers (incremental add/remove through the worker, INGEST full=1 incremental=2). Update README.",
+      "description": "In ivik/pathfinder/select.py add the path selector (candidate evidence paths of 1..N distinct pool lines connected by shared lexicon entities, starting at query-entity lines or hop-0 lines when Q is empty; beam search keeping the best 8 paths per length; every generated path counts toward paths and generation stops at max_expansions; documented path ordering and composition, then rank-order fill) and the adaptive selector (low-marginal-value stopping). Record every considered path (refs, entities, concepts, score) in the trace. Add graph-id-hN pools: in ivik/candidates/graph.py (or a new ivik/candidates/identity.py) a lexicon/graph variant where entity names also come from capitalized relationship-pattern slots that are not ambiguous aliases, tracking entity sources (heading, alias, assertion refs) separately from edge provenance, with IDENTITY counts, ambiguous list and entity_sources in the trace; incremental add/remove re-links like graph-hN. Existing graph-hN behavior must stay byte-identical.",
       "depends_on": [
-        "T1",
-        "T2"
+        "T1"
       ],
       "criteria": [
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
         "AC10",
-        "AC11",
-        "AC12"
+        "AC11"
+      ],
+      "files": [
+        "ivik/pathfinder/select.py",
+        "ivik/candidates/graph.py",
+        "ivik/candidates/identity.py",
+        "ivik/candidates/lexicon.py",
+        "ivik/pathfinder/pool.py"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "run-retrieval/freeze-retrieval: per-budget selection, oracle ceiling and corpus statistics",
+      "kind": "implement",
+      "description": "In ivik/runner/retrieval.py accept pathfinder names in --candidates (freeze and run). For a pathfinder, explore once per question and obtain one selection per depth (L=k) and per token budget (T=b, no line limit) from the worker (one request returning all selections plus pool refs, stop and latencies). Create ivik/evaluation/oracle.py (controller-side only): minimum hitting-set size of the supporting path's hops within the pool, oracle feasibility per k and failure classification (discovery, traversal, budget, selection). Print PATHFIND and ORACLE lines after the candidate's COST line, aggregate observed/oracle exactly like DEPTH path_recall, store per-question 'pathfinder' objects and per-world 'corpus_stats' (documents, lines, tokens, entities, relationships, mean_neighborhood, density via graph-id extraction over the whole corpus) in report.json. Make sure source_hashes in freeze configs cover ivik/pathfinder. Never pass answer keys to the worker.",
+      "depends_on": [
+        "T1"
+      ],
+      "criteria": [
+        "AC13",
+        "AC14",
+        "AC15"
       ],
       "commands": [
         "run-retrieval",
-        "freeze-retrieval",
-        "run-lifecycle"
+        "freeze-retrieval"
       ],
       "files": [
         "ivik/runner/retrieval.py",
-        "ivik/runner/lifecycle.py",
-        "ivik/cli.py",
-        "README.md"
+        "ivik/evaluation/oracle.py",
+        "ivik/runner/measurement.py",
+        "ivik/cli.py"
       ]
     },
     {
       "id": "T4",
-      "title": "Frontier one-shot llm-\u003cexplorer\u003e candidates",
+      "title": "Lifecycle rebuild check, frontier one-shot pathfinders and 005E documentation",
       "kind": "implement",
-      "description": "In ivik/runner/frontier.py add llm-\u003cexplorer\u003e to RETRIEVAL_WORKERS and DEPTH_WORKERS for one-shot evidence (top --retrieval-depth lines); reject them in iterative mode with 'exploration candidates support only one-shot mode: \u003cname\u003e' before any run is recorded; freeze-frontier validates the same way. Existing defaults and prompts unchanged. Update README.",
+      "description": "ivik/runner/lifecycle.py: accept pathfinder candidates (incremental add/remove through the worker, INGEST line) and after INGEST print 'REBUILD \u003cc\u003e match=\u003cyes|no\u003e' comparing each phase's hits with a freshly ingested worker on the same document set. ivik/runner/frontier.py: accept llm-\u003cpathfinder\u003e in run-frontier and freeze-frontier, one-shot only (evidence = selection with L=--retrieval-depth), iterative rejected with the existing error. Documentation: README sections for pathfinders and new options/lines; docs/experiment-005e.md with the 005E.1-005E.4 protocols, exact operator commands (development sweeps seeds 1-5, depths 1,3,5,8,16,32, token budgets 32..512, freeze then \u003e=20 fresh worlds, scaling sizes 5/10/20 (+50/100 stress), lifecycle scenarios, frontier tournament with Claude Sonnet 4.6, json-schema responses, budget estimate under $10), the candidate-selection rule and preregistration draft; samples/experiment-005/005e/README.md stating that no study has been executed yet.",
       "depends_on": [
         "T1",
         "T2"
       ],
       "criteria": [
-        "AC13"
+        "AC16",
+        "AC17"
       ],
       "commands": [
+        "run-lifecycle",
         "run-frontier",
         "freeze-frontier"
       ],
       "files": [
+        "ivik/runner/lifecycle.py",
         "ivik/runner/frontier.py",
         "ivik/cli.py",
-        "README.md"
+        "README.md",
+        "docs/experiment-005e.md",
+        "samples/experiment-005/005e/README.md"
       ]
     }
   ]

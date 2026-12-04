@@ -1,12 +1,12 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Experiment 005 (Nexus): local knowledge exploration retrievers",
-  "summary": "Adds the local, frontier-free candidate architectures of Experiment 005A/005B to IVIK as 17 new 'explorer' retrievers built only from the permitted corpus: gated semantic retrieval (C), recursive associative exploration (D), entity adjacency traversal (E), a typed temporal knowledge graph with aliases, provenance, supersession and conflict detection (F), and semantic-to-graph hybrid exploration (G), each at bounded hop depths 1-4 with explicit branching and evidence budgets. They are reachable through list-retrievers --all, search-corpus, run-retrieval/freeze-retrieval (with exploration and gate measurements), run-lifecycle (incremental updates and deletion) and run-frontier one-shot (llm-\u003cexplorer\u003e) so Experiments 005A-005C can be run. Existing retrievers, candidates and outputs are unchanged.",
+  "title": "IVIK Experiment 005E (Pathfinder): evidence ranking, selection and path composition",
+  "summary": "Adds composable local 'pathfinder' retrievers \u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e that separate exploration (the unchanged Experiment 005 explorers plus a new source-independent identity graph pool graph-id-hN), ranking (hop, BM25, dense-hash, MiniLM, hop+BM25) and selection under line and token budgets (greedy top, MMR diversity, beam-searched connected paths, adaptive stopping), with full per-query instrumentation. They are usable in search-corpus (budgets, trace file), run-retrieval/freeze-retrieval (per-budget selection, evaluator-side oracle ceilings and failure classification, corpus statistics), run-lifecycle (fresh-rebuild check) and run-frontier one-shot, so Experiment 005E studies can be run. Existing candidates, explorers and outputs are unchanged.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Floats as before. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates, run-experiment, diagnose-retrieval, run-multiseed, replay-frontier, list-runs, export-results, list-models, fetch-model. The ten existing retrievers behave and print exactly as before.\n\nEXPLORERS (17 new retrievers, run in the existing isolated worker, local only, stdlib, deterministic), order: gated-hash; explore-hash-h1..h4; adjacency-h1..h4; graph-h1..h4; hybrid-graph-hash-h1..h4 (hN = N hops). Evidence unit, candidate lines (documents with Year \u003c= as_of) and HIT refs as for existing retrievers.\nLexicon (rebuilt from candidate documents): each document heading (text after '# ') with a trailing ' system' removed is an entity name. A content line '\u003cA\u003e is also known as \u003cB\u003e.' makes B an alias resolving to A. Mentions(text) = canonical names of all names/aliases occurring case-sensitively in text with no [A-Za-z0-9] immediately before or after. Query entities Q = Mentions(query). Overlap(line) = number of distinct query tokens (lowercase [a-z0-9]+) among the line's tokens.\nFrontier rule (applied only when another hop follows): new entities not yet visited, found in the lines added at that hop (graph: the other endpoints of the edges traversed at that hop), sorted by number of those lines mentioning them (graph: of those edges reaching them) desc then name asc; the first 8 (branching limit) become the next frontier and are marked visited; stop when the frontier is empty. Each line is returned at most once (first hop reaching it); visited entities are never expanded again.\nOutput order: hop asc; hop-0 lines in dense-hash rank; hops \u003e= 1 by overlap desc, document asc, line asc; first K (--depth). HIT score = hop as %.6f (0.000000 for hop 0).\nadjacency-hN (architecture adjacency, model -): frontier = Q (name asc); hop h=1..N adds all lines mentioning a frontier entity. Q empty =\u003e no hits.\nexplore-hash-hN (exploration, hash): hop 0 = top 4 dense-hash lines; first frontier from them by the frontier rule; hop h=1..N: per frontier entity, a sqlite-bm25 search with the entity name as query, top 4, adds unseen lines.\ngraph-hN (graph, -): typed edges extracted from candidate lines. A leading 'From year \u003cY\u003e, ' is stripped and sets valid_from=Y, else the document Year. \u003cX\u003e,\u003cY\u003e must be names/aliases (optional 'the ' before); \u003clist\u003e = items split on ', ' and ' and ', non-entity items skipped. Patterns (whole line): '\u003cX\u003e is a member of the \u003cY\u003e.' and 'Members of the \u003cY\u003e: \u003clist\u003e.' =\u003e member_of; '\u003cX\u003e lives in \u003cY\u003e on the planet \u003cZ\u003e.' =\u003e X lives_in Y and Y located_on Z; 'Residents of \u003cY\u003e: \u003clist\u003e.' =\u003e lives_in; '\u003cX\u003e is located on \u003cY\u003e.' and 'Settlements on \u003cY\u003e: \u003clist\u003e.' =\u003e located_on; '\u003cX\u003e is controlled by the \u003cY\u003e.' and 'Settlements controlled by the \u003cY\u003e: \u003clist\u003e.' =\u003e controlled_by; '\u003cX\u003e is led by \u003cY\u003e.' and 'The leader of the \u003cX\u003e is \u003cY\u003e.' =\u003e led_by; 'The planet \u003cX\u003e orbits within the \u003cY\u003e system.' and 'The planets of the \u003cY\u003e system are \u003clist\u003e.' =\u003e in_system. Endings: '\u003cX\u003e no longer lives in \u003cY\u003e.', 'The \u003cY\u003e no longer controls \u003cX\u003e.', '\u003cY\u003e is no longer the leader of the \u003cX\u003e.' end that edge from their valid_from. An edge (subject, predicate, object) keeps every source line (provenance) and exists while one remains; valid_from = min over sources. Functional predicates (all but member_of): per subject only objects with the greatest valid_from are current, others superseded; ended edges are not current; \u003e= 2 current objects = one conflict (all kept). Lines that are not pattern or ending lines are attribute lines of each entity they mention. Hop h=1..N: for each frontier entity add the source lines of its current edges (either direction) and its attribute lines; the next frontier comes from the other endpoints of those edges. Q empty =\u003e no hits.\nhybrid-graph-hash-hN (hybrid-graph, hash): hop 0 = top 4 dense-hash lines; first frontier = Q (name asc) followed by the frontier rule over hop-0 lines (entities not in Q), 8 in total; then as graph-hN.\ngated-hash (gated, hash): considers all dense-hash lines (score \u003e 0). Relation tokens R = query tokens minus tokens of matched mention strings, digit-only tokens and {a an the of in on at to for as by is are was what which who whom where when does do did year has have}. A line passes iff Q nonempty, it mentions an entity of Q, and (R empty or some line token equals an R token, or both have length \u003e= 4 and equal first 4 characters). Passing lines in dense-hash order, score = dense score, first K. Verdict: no-entity (Q empty), absent (no line passes), supported.\nExample graph corpus G (each file '# \u003cheading\u003e', 'Year: \u003cn\u003e', blank line, then the listed lines): All Year 0 unless stated: chr.md '# Ann Lee': 'Ann Lee is a pilot.','Ann Lee lives in Port Zed on the planet Kor.','Ann Lee is a member of the Red Guild.'; set.md '# Port Zed': 'Port Zed is located on Kor.','Port Zed is controlled by the Red Guild.','Residents of Port Zed: Ann Lee and Bo Ray.'; pla.md '# Kor': 'The climate of Kor is arid.','The planet Kor orbits within the Vex system.'; sys.md '# Vex system': 'The planets of the Vex system are Kor.'; fr.md '# Red Guild': 'The Red Guild is a faction.','Settlements controlled by the Red Guild: Port Zed.'; fb.md '# Blue Guild': 'The Blue Guild is a faction.'; evt.md '# Change of control over Port Zed' Year 3: 'From year 3, Port Zed is controlled by the Blue Guild.','The Red Guild no longer controls Port Zed.'.\n\nCHANGED list-retrievers [--all]: without --all output unchanged (10 lines). With --all the 10 lines then per explorer 'RETRIEVER \u003cname\u003e architecture=\u003cgated|exploration|adjacency|graph|hybrid-graph\u003e model=\u003chash|-\u003e status=available'. Exit 0.\n\nCHANGED search-corpus: --retriever also accepts every explorer. Output: 'SEARCH'/'HIT' lines as before, then for gated-hash 'GATE gated-hash query_entities=\u003c|Q|\u003e passed=\u003clines passing before K\u003e verdict=\u003csupported|absent|no-entity\u003e'; for the others 'EXPLORE \u003cname\u003e hops=\u003chops executed with a non-empty frontier\u003e steps=\u003cs\u003e entities=\u003cvisited count\u003e' (steps = hops executed; for explore-hash = sub-searches run), and for graph-hN/hybrid-graph-hash-hN then 'GRAPH entities=\u003ccanonical names\u003e edges=\u003cdistinct edges\u003e current=\u003ccurrent edges\u003e conflicts=\u003cn\u003e'. Q empty =\u003e 'EXPLORE \u003cname\u003e hops=0 steps=0 entities=0' (adjacency, graph).\n\nCHANGED run-retrieval, freeze-retrieval: --candidates also accept explorers (defaults unchanged). After the COST line: gated-hash prints 'GATE gated-hash answerable_supported=\u003cfraction of answerable questions with verdict supported\u003e unanswerable_absent=\u003cfraction of unanswerable questions with verdict absent\u003e'; other explorers print 'EXPLORE \u003cc\u003e steps_mean=\u003cx\u003e entities_mean=\u003cx\u003e' (means over all questions). Existing lines unchanged.\n\nCHANGED run-lifecycle: --candidates also accepts explorers; the explorer worker ingests once and applies add_document/remove_document incrementally (lexicon, adjacency and graph updated without full re-ingest); 'INGEST \u003cname\u003e full=1 incremental=2'.\n\nCHANGED run-frontier, freeze-frontier: candidates also llm-\u003cexplorer\u003e (one-shot evidence = explorer's top --retrieval-depth lines for the question text). With --retrieval-mode iterative: error 'exploration candidates support only one-shot mode: \u003cname\u003e', exit 2.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates, run-experiment, diagnose-retrieval, run-multiseed, replay-frontier, list-runs, export-results, list-models, fetch-model. Existing retrievers/explorers and their output are unchanged. Corpus fixtures in the criteria: each file is '# \u003cHeading\u003e', 'Year: \u003cY\u003e' (0 unless stated), '' then the listed lines (first listed line = line 4).\n\nPATHFINDER retrievers (Experiment 005E): name '\u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e', run in the isolated worker, local, stdlib, deterministic. Pools (20): explore-hash-hN, adjacency-hN, graph-hN, hybrid-graph-hash-hN, graph-id-hN (N=1..4). Rankers: hop, bm25, hash, minilm, hop-bm25. Selectors: top, mmr, path, adaptive. Unknown component =\u003e 'unknown retriever: \u003cname\u003e' (search-corpus) / 'unknown candidate: \u003cname\u003e' (run-retrieval, freeze-retrieval).\n1 Explore: pool = every line the pool explorer returns at unlimited depth, in its output order; a line whose token list (lowercase [a-z0-9]+) equals an earlier pool line's is dropped and counted in duplicates. Exploration runs once per query; its result does not depend on ranker or selector.\n2 Rank (higher score better; ties: explorer order): hop = 1/(1+hop) (so +hop+top reproduces explorer order); bm25 = Okapi BM25 (k1=1.2, b=0.75, idf ln(1+(N-n+0.5)/(n+0.5))) of the query against the line, statistics over all permitted content lines; hash = dense-hash score; minilm = dense-minilm score (needs artifacts, else unavailable as dense-minilm); hop-bm25 = 0.5*bm25/max pool bm25 (0 if max 0) + 0.5/(1+hop).\n3 Select under line budget L (--depth) and optional token budget T (whitespace words of the line texts): a line that does not fit T is skipped and counted in rejected_budget; lines left unselected because L was reached are also counted in rejected_budget. Never more than L lines or T tokens. Query concepts C = query tokens minus digit-only tokens and the gated-hash stop list; a line covers c if a token equals c or both have length \u003e= 4 and share the first 4 characters.\n top: rank order. mmr: repeatedly pick max 0.7*rel - 0.3*maxJaccard(token sets, selected lines), rel = score/max pool score (0 if max 0); ties rank order.\n path: candidate paths are sequences of 1..N distinct pool lines; line 1 mentions a query entity (Q empty: a hop-0 line), each next line mentions an entity mentioned by the previous line. Beam search by length: all starts, then only the best 8 paths of each length are extended. Each generated path counts toward paths; generation stops at --max-expansions (default 256). Path order: covered concepts desc, length asc, summed score desc, refs asc. Paths are taken in that order, adding a path's unselected lines when all fit L and T; then remaining pool lines fill in rank order.\n adaptive: rank order, at least 1 line; stops (stop=low-marginal-value) before a line that covers no concept uncovered so far and mentions no entity not yet mentioned by selected lines.\n stop (first that applies): line-budget (L lines selected while unselected pool lines remained), low-marginal-value (adaptive stopped), token-budget (a line was skipped for T), else pool-exhausted. sufficiency = covered/|C| over selected lines (a diagnostic, not a proof).\ngraph-id-hN = graph-hN plus source-independent identity: besides headings and aliases, the text of each entity slot of a relationship pattern (after optional 'the ') that starts with [A-Z] and is not an ambiguous alias is an entity, so an entity without its own document and its edges survive. Entity sources (heading, alias, assertion lines) are tracked separately from edge sources. Ambiguous aliases (lexicon rule) resolve to nothing and are counted.\n\nCHANGED list-retrievers: new flag --components prints 20 'POOL \u003cpool\u003e architecture=\u003cexplorer architecture; graph-id-hN: graph-id\u003e' lines (order above), then 'RANKER \u003cr\u003e model=\u003cm\u003e' for hop -, bm25 -, hash hash, minilm minilm, hop-bm25 - (in that order), then 'SELECTOR \u003cs\u003e' (top,mmr,path,adaptive); exit 0. Plain and --all output unchanged.\n\nCHANGED search-corpus: --retriever accepts pathfinders; new options --token-budget INT, --max-expansions INT, --trace FILE (pathfinders only, else 'option requires a pathfinder retriever: \u003c--option\u003e'); '--token-budget must be at least 1', '--max-expansions must be at least 1'. Pathfinder stdout: 'SEARCH \u003cname\u003e hits=\u003cn\u003e', HIT lines in selection order with score = ranker score %.6f and the unaltered original line text, then 'PATHFIND \u003cname\u003e pool=\u003cn\u003e duplicates=\u003cn\u003e selected=\u003cn\u003e rejected_budget=\u003cn\u003e paths=\u003cn\u003e stop=\u003cstop\u003e sufficiency=\u003ccovered\u003e/\u003cconcepts\u003e', for graph/graph-id pools 'GRAPH ...' (as before), for graph-id pools 'IDENTITY entities=\u003cn\u003e heading=\u003cn\u003e assertion_only=\u003cn\u003e ambiguous=\u003cn\u003e', finally 'LATENCY \u003cname\u003e explore_ms=\u003cx\u003e rank_ms=\u003cx\u003e select_ms=\u003cx\u003e total_ms=\u003cx\u003e' (%.3f). --trace writes one JSON object: retriever, query, as_of, budgets {lines, tokens|null}, initial_entities, initial_evidence, pool, duplicates, traversed_relationships, explore_steps, explore_stop (frontier-exhausted|hop-limit), paths [{refs, entities, concepts, score}], ranking [{ref, score}], selected, rejected_budget, stop, sufficiency, entity_sources (graph-id: entity -\u003e refs/'doc:heading'), ambiguous (sorted list), latency_ms {explore, rank, select, total}; refs are '\u003cdocument\u003e:\u003cline\u003e'.\n\nCHANGED run-retrieval, freeze-retrieval: --candidates accept pathfinders. For a pathfinder, exploration runs once per question; DEPTH k uses the selection with L=k, BUDGET b the selection with T=b and no line limit. After its COST line: 'PATHFIND \u003cc\u003e pool_mean=\u003cx\u003e duplicates_mean=\u003cx\u003e explore_ms_p50=\u003cx\u003e rank_ms_p50=\u003cx\u003e select_ms_p50=\u003cx\u003e' then per depth 'ORACLE \u003cc\u003e k=\u003ck\u003e observed=\u003cx\u003e oracle=\u003cx\u003e gap=\u003cx\u003e discovery=\u003cn\u003e traversal=\u003cn\u003e budget=\u003cn\u003e selection=\u003cn\u003e' (x %.3f). Evaluator-side only (the worker never receives answer keys): observed = DEPTH path_recall; oracle = same aggregation of 1/0 'pool contains a complete supporting path selectable within k lines' (minimum hitting set over hops); gap = oracle-observed. Each answerable question incomplete at k is one of: discovery (no evidence of the first hop in pool), traversal (first hop present, a later hop absent), budget (all hops in pool, minimum \u003e k), selection (otherwise). report.json: per question a 'pathfinder' object (pool, duplicates, stop, latency_ms, failure {k: class|null}); each world gains 'corpus_stats' {documents, lines, tokens, entities, relationships, mean_neighborhood, density} (graph-id extraction over the whole corpus). Other output unchanged.\n\nCHANGED run-lifecycle: --candidates accept pathfinders (incremental add/remove; 'INGEST \u003cc\u003e full=1 incremental=2'), followed by 'REBUILD \u003cc\u003e match=\u003cyes|no\u003e': yes iff each phase's hits equal those of a freshly ingested worker on the same documents.\n\nCHANGED run-frontier, freeze-frontier: candidates llm-\u003cpathfinder\u003e, one-shot only (evidence = the selection with L=--retrieval-depth); iterative =\u003e 'exploration candidates support only one-shot mode: \u003cname\u003e'.",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -32,11 +32,11 @@
     "environment": [
       {
         "name": "IVIK_HOME",
-        "purpose": "Directory for runs, registry, frontier and retrieval studies (default ./.ivik_home)."
+        "purpose": "Directory for runs, registry, frontier, lifecycle and retrieval studies (default ./.ivik_home); unchanged."
       },
       {
         "name": "IVIK_MODEL_DIR",
-        "purpose": "Directory holding fetched embedding model artifacts and manifests (default $IVIK_HOME/models); unchanged."
+        "purpose": "Fetched embedding model artifacts and manifests (default $IVIK_HOME/models); the minilm ranker needs minilm artifacts here."
       },
       {
         "name": "IVIK_EMBED_DEVICE",
@@ -59,119 +59,145 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "A registry of 17 explorer retrievers (gated-hash, explore-hash-h1..h4, adjacency-h1..h4, graph-h1..h4, hybrid-graph-hash-h1..h4) is listed by 'list-retrievers --all' while plain list-retrievers output stays unchanged."
+      "text": "Pathfinder retrievers named \u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e compose an unchanged explorer pool (20 pools incl. graph-id-hN), one of 5 rankers and one of 4 selectors; list-retrievers --components lists the components."
     },
     {
       "id": "R2",
-      "text": "adjacency-hN traverses an entity-to-line adjacency index built from document headings and aliases, starting at the query's entities, for at most N hops with branching limit 8, cycle prevention, line deduplication, as_of filtering and the documented ordering and trailer line."
+      "text": "Exploration is separated from ranking and selection: all rankers of one pool rank the identical deduplicated pool, and hop ranking with top selection reproduces the original hop-ordered explorer output."
     },
     {
       "id": "R3",
-      "text": "explore-hash-hN performs local recursive retrieval: dense-hash entry lines, then per discovered entity sqlite-bm25 sub-searches, for at most N hops with the documented budgets, without any frontier inference."
+      "text": "Selectors respect the evidence-count (--depth) and token (--token-budget) budgets, handle duplicate evidence, and report selection decisions, budget rejections, stop reason and separate explore/rank/select latencies."
     },
     {
       "id": "R4",
-      "text": "gated-hash returns only dense-hash lines that mention a query entity and lexically support the queried relation, and reports a verdict distinguishing an unlocatable query (no-entity) from a justified absence (absent)."
+      "text": "The path selector ranks connected evidence paths with bounded beam search (beam 8, --max-expansions), terminates on cyclic graphs, respects temporal validity and returns original evidence lines with provenance, so a necessary later-hop fact can survive a tight budget."
     },
     {
       "id": "R5",
-      "text": "graph-hN extracts typed, directed, temporally valid edges with provenance from the permitted corpus by the documented patterns, resolves aliases, supersedes and ends edges, detects conflicts, traverses current edges in both directions for at most N hops, and prints the GRAPH summary."
+      "text": "The adaptive selector stops on low marginal value and distinguishes budget exhaustion from pool exhaustion."
     },
     {
       "id": "R6",
-      "text": "hybrid-graph-hash-hN uses dense-hash entry lines as additional graph entry points before graph traversal, so it can return evidence for queries naming no known entity."
+      "text": "graph-id-hN derives entity identity from headings, aliases and relationship assertions, so entities and edges survive without a primary document; ambiguous aliases never resolve and are counted."
     },
     {
       "id": "R7",
-      "text": "run-retrieval and freeze-retrieval accept explorers and run-retrieval reports per-explorer exploration (EXPLORE) or gate (GATE) measurements."
+      "text": "search-corpus --trace writes a JSON record of the whole pathfinder query; results are deterministic for identical inputs apart from latency."
     },
     {
       "id": "R8",
-      "text": "run-lifecycle accepts explorers and updates their lexicon, adjacency and graph incrementally on add and remove."
+      "text": "run-retrieval and freeze-retrieval accept pathfinders, select per depth and token budget from one exploration, and report PATHFIND, evaluator-side ORACLE ceilings with failure classes, per-question pathfinder records and per-world corpus statistics."
     },
     {
       "id": "R9",
-      "text": "run-frontier and freeze-frontier accept llm-\u003cexplorer\u003e candidates in one-shot mode and reject them in iterative mode with the documented error."
+      "text": "run-lifecycle accepts pathfinders and verifies incremental state against fresh rebuilds (REBUILD line)."
+    },
+    {
+      "id": "R10",
+      "text": "run-frontier and freeze-frontier accept llm-\u003cpathfinder\u003e candidates in one-shot mode only."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "`list-retrievers --all` exits 0 and prints 27 lines: the first 10 equal plain `list-retrievers` output, line 11 is 'RETRIEVER gated-hash architecture=gated model=hash status=available', line 12 'RETRIEVER explore-hash-h1 architecture=exploration model=hash status=available', line 16 'RETRIEVER adjacency-h1 architecture=adjacency model=- status=available', line 20 'RETRIEVER graph-h1 architecture=graph model=- status=available' and line 27 'RETRIEVER hybrid-graph-hash-h4 architecture=hybrid-graph model=hash status=available'."
+      "text": "`list-retrievers --components` exits 0 and prints 29 lines: line 1 'POOL explore-hash-h1 architecture=exploration', line 5 'POOL adjacency-h1 architecture=adjacency', line 17 'POOL graph-id-h1 architecture=graph-id', line 20 'POOL graph-id-h4 architecture=graph-id', line 21 'RANKER hop model=-', line 23 'RANKER hash model=hash', line 24 'RANKER minilm model=minilm', line 26 'SELECTOR top', line 29 'SELECTOR adaptive'. `list-retrievers --all` still prints exactly 27 lines."
     },
     {
       "id": "AC2",
       "requirement": "R2",
-      "text": "Corpus (all Year 0): a.md '# Alpha' lines 'Alpha lives in Beta.','Alpha is tall.'; b.md '# Beta' lines 'Beta is controlled by the Gamma.','Beta is cold.'; c.md '# Gamma' lines 'Gamma is a faction.','Gamma is allied with Delta.'; d.md '# Delta' line 'Delta is old.'. `search-corpus --retriever adjacency-h1 --query 'Where does Alpha live?' --as-of 0 --depth 20` prints 'SEARCH adjacency-h1 hits=2', HIT 1 text 'Alpha lives in Beta.' and HIT 2 'Alpha is tall.' both score=1.000000, then 'EXPLORE adjacency-h1 hops=1 steps=1 entities=1'. With adjacency-h2 it prints hits=4, the two b.md lines last with score=2.000000, and 'EXPLORE adjacency-h2 hops=2 steps=2 entities=2'."
+      "text": "Corpus P: chr.md '# Ann Lee' lines 'Ann Lee is a pilot.','Ann Lee is tall.','Ann Lee lives in Port Zed on the planet Kor.','Ann Lee is a member of the Night Club.'; port.md '# Port Zed' 'Port Zed is controlled by the Red Guild.'; guild.md '# Red Guild' 'The Red Guild is a faction.'; kor.md '# Kor' 'Kor is cold.'; club.md '# Night Club' 'The Night Club is a society.'. QP = 'Which faction controls the settlement where Ann Lee lives?'. search-corpus QP --as-of 0 --depth 100 with graph-h2+hop+top, graph-h2+bm25+top, graph-h2+hash+top and graph-h2+hop-bm25+top each print 'SEARCH \u003cname\u003e hits=6' and PATHFIND with 'pool=6 duplicates=0'; the four sets of document:line refs are identical and equal the refs of graph-h2 at --depth 100; graph-h2+hop+top lists HIT texts in graph-h2's order."
     },
     {
       "id": "AC3",
-      "requirement": "R2",
-      "text": "On the AC2 corpus, adjacency-h4 with the same query prints 'SEARCH adjacency-h4 hits=7', every document:line once, scores in order 1,1,2,2,3,3,4 (as %.6f; the last hit text 'Delta is old.') and 'EXPLORE adjacency-h4 hops=4 steps=4 entities=4'; with --depth 3 it prints hits=3. Query 'Where does Omega live?' prints 'SEARCH adjacency-h2 hits=0' and 'EXPLORE adjacency-h2 hops=0 steps=0 entities=0'. Adding e.md '# Move', 'Year: 5', 'Alpha lives in Delta.': with --as-of 0 adjacency-h1 output is unchanged (no e.md hit); with --as-of 5 it includes 'Alpha lives in Delta.'."
+      "requirement": "R3",
+      "text": "Corpus D: a.md '# Alpha' 'Alpha is tall.','Alpha knows Beta.'; b.md '# Beta' 'Alpha is tall.','Beta is old.'. search-corpus --retriever adjacency-h1+bm25+top --query 'Alpha' --as-of 0 --depth 10 prints 'SEARCH adjacency-h1+bm25+top hits=2', the text 'Alpha is tall.' in exactly one HIT (a.md:4), and a PATHFIND line containing 'pool=2 duplicates=1 selected=2 rejected_budget=0'."
     },
     {
       "id": "AC4",
       "requirement": "R3",
-      "text": "On the AC2 corpus, `search-corpus --retriever explore-hash-h2 --query 'Alpha' --as-of 0 --depth 50` exits 0; no document:line repeats; scores are non-decreasing and only 0.000000, 1.000000 or 2.000000; at most 4 hits have score 0.000000; a hit with text 'Gamma is a faction.' is present; the last line starts with 'EXPLORE explore-hash-h2 hops=' and its steps value is between 1 and 16."
+      "text": "On corpus P with QP --as-of 0, for each selector s in top,mmr,path,adaptive and retriever graph-h2+bm25+s: with --depth 2 at most 2 HIT lines; with --depth 50 --token-budget 12 the HIT texts total at most 12 whitespace words; every HIT text equals the corpus line at its document:line; for top, selected + rejected_budget = pool. graph-h2+bm25+top --depth 2 prints PATHFIND with 'stop=line-budget'. --token-budget 0 =\u003e exit 2 'error: --token-budget must be at least 1'; --token-budget 5 with --retriever graph-h2 =\u003e exit 2 'error: option requires a pathfinder retriever: --token-budget'."
     },
     {
       "id": "AC5",
       "requirement": "R4",
-      "text": "On the AC2 corpus plus b.md line 'The climate of Beta is cold.': gated-hash query 'What is the climate of Beta?' (--as-of 0) prints 'SEARCH gated-hash hits=1' with HIT text 'The climate of Beta is cold.' and 'GATE gated-hash query_entities=1 passed=1 verdict=supported'; query 'What is the registration code of Beta?' prints hits=0 and 'GATE gated-hash query_entities=1 passed=0 verdict=absent'; query 'What is the climate of Omega?' prints hits=0 and 'GATE gated-hash query_entities=0 passed=0 verdict=no-entity'."
+      "text": "On corpus P with QP --as-of 0 --depth 2: graph-h2+bm25+path prints exactly two HITs, 'Ann Lee lives in Port Zed on the planet Kor.' and 'Port Zed is controlled by the Red Guild.' (a hop-2 fact), whereas graph-h2+hop+top prints 'Ann Lee lives in Port Zed on the planet Kor.' and 'Ann Lee is a member of the Night Club.'. With --trace FILE the JSON 'paths' contains an entry whose refs are ['chr.md:6','port.md:4'] and 'selected' equals ['chr.md:6','port.md:4']."
     },
     {
       "id": "AC6",
-      "requirement": "R5",
-      "text": "On the example graph corpus G (usage), graph-h1 query 'Ann Lee' prints 'SEARCH graph-h1 hits=' and its last line is 'GRAPH entities=6 edges=5 current=5 conflicts=0' with --as-of 0 and 'GRAPH entities=7 edges=6 current=5 conflicts=0' with --as-of 3 (the Red Guild control edge is superseded and ended)."
+      "requirement": "R4",
+      "text": "Corpus T = corpus P plus news.md '# News' 'Year: 3' 'From year 3, Port Zed is controlled by the Blue Guild.' and blue.md '# Blue Guild' 'The Blue Guild is a faction.'. graph-h2+bm25+path QP --depth 2: --as-of 0 hits include 'Port Zed is controlled by the Red Guild.' and not the Blue Guild line; --as-of 3 hits include 'From year 3, Port Zed is controlled by the Blue Guild.' and no hit contains 'Red Guild'."
     },
     {
       "id": "AC7",
-      "requirement": "R5",
-      "text": "On corpus G, graph-h2 query 'Which faction controls the settlement where Ann Lee lives?' --depth 50: with --as-of 3 hits include 'From year 3, Port Zed is controlled by the Blue Guild.' with score=2.000000 and exclude 'Port Zed is controlled by the Red Guild.' and 'Settlements controlled by the Red Guild: Port Zed.'; with --as-of 0 hits include 'Port Zed is controlled by the Red Guild.' with score=2.000000. graph-h1 with the same query returns only score=1.000000 hits, including 'Ann Lee is a pilot.' and 'Ann Lee lives in Port Zed on the planet Kor.'."
+      "requirement": "R4",
+      "text": "Cyclic corpus C: a.md '# Alpha' 'Alpha is a member of the Beta.'; b.md '# Beta' 'Beta is a member of the Gamma.'; c.md '# Gamma' 'Gamma is a member of the Alpha.'. graph-h4+bm25+path and adjacency-h4+hash+path, query 'Alpha' --as-of 0 --depth 10, each exit 0 within 30 s with 'hits=3' and no repeated document:line; their PATHFIND paths value is \u003c= 256. On corpus P, graph-h2+bm25+path QP --max-expansions 3 prints 'paths=' with a value \u003c= 3 and the trace 'paths' list has at most 3 entries; --max-expansions 0 exits 2 with 'error: --max-expansions must be at least 1'."
     },
     {
       "id": "AC8",
       "requirement": "R5",
-      "text": "Adding the line 'Ann Lee is also known as Annie.' to chr.md of corpus G, graph-h1 query 'Where does Annie live?' --as-of 0 includes hit 'Ann Lee lives in Port Zed on the planet Kor.' and GRAPH entities=6. Adding instead rumor.md '# Rumor' Year 0 'Port Zed is controlled by the Blue Guild.', graph-h1 query 'Port Zed' --as-of 0 ends with 'GRAPH entities=7 edges=6 current=6 conflicts=1' and includes both 'controlled by' lines."
+      "text": "On corpus P with QP --as-of 0 --depth 50: graph-h2+bm25+adaptive prints a PATHFIND line whose stop is low-marginal-value or pool-exhausted and whose selected value is between 1 and 6; graph-h2+bm25+top --depth 50 prints 'stop=pool-exhausted' and 'sufficiency=\u003ca\u003e/6' with 0 \u003c= a \u003c= 6; graph-h2+bm25+top --depth 50 --token-budget 5 prints 'stop=token-budget'."
     },
     {
       "id": "AC9",
       "requirement": "R6",
-      "text": "On corpus G with --as-of 0 and query 'pilot': graph-h1 prints 'SEARCH graph-h1 hits=0'; hybrid-graph-hash-h1 prints hits \u003e= 1 with 1 to 4 hits of score 0.000000 listed first, a hit 'Ann Lee is a pilot.', a line starting 'EXPLORE hybrid-graph-hash-h1 hops=' and a line starting 'GRAPH entities=6 '."
+      "text": "Corpus Q: chr.md '# Ann Lee' 'Ann Lee lives in Port Zed on the planet Kor.'; guild.md '# Red Guild' 'Settlements controlled by the Red Guild: Port Zed.' (no Port Zed or Kor document). Query 'Ann Lee' --as-of 0 --depth 10: graph-id-h2+hop+top prints hits=2 including 'Settlements controlled by the Red Guild: Port Zed.', 'GRAPH entities=4 edges=3 current=3 conflicts=0' and 'IDENTITY entities=4 heading=2 assertion_only=2 ambiguous=0'; graph-h2+hop+top prints hits=1."
     },
     {
       "id": "AC10",
-      "requirement": "R7",
-      "text": "`run-retrieval --seeds 1 --candidates adjacency-h2,gated-hash --depths 8 --token-budgets 64 --bootstrap-replicates 100` exits 0, prints 'DEPTH adjacency-h2 k=8 ', 'COST adjacency-h2 ' and 'EXPLORE adjacency-h2 steps_mean=\u003cx\u003e entities_mean=\u003cx\u003e' lines (x %.3f) and 'GATE gated-hash answerable_supported=\u003cx\u003e unanswerable_absent=\u003cx\u003e' with values in [0,1]; the EXPLORE line follows that candidate's COST line."
+      "requirement": "R6",
+      "text": "Corpus A: chr.md '# Ann Lee' 'Ann Lee is also known as AL.','Ann Lee is a pilot.'; bob.md '# Bob Ray' 'Bob Ray is also known as AL.','Bob Ray is a cook.'. graph-id-h1+hop+top --query 'What does AL do?' --as-of 0 prints 'hits=0' and an IDENTITY line ending 'ambiguous=1'; with --trace the JSON 'ambiguous' is ['AL'] and 'initial_entities' is []."
     },
     {
       "id": "AC11",
       "requirement": "R7",
-      "text": "`freeze-retrieval --out FILE --candidates graph-h2,hybrid-graph-hash-h3` exits 0 and prints 'FROZEN \u003c64 lowercase hex\u003e' equal to the sha256 of FILE."
+      "text": "On corpus P, graph-id-h2+hop-bm25+mmr QP --as-of 0 --depth 3 --trace F run twice: stdout identical except the LATENCY line (format 'LATENCY \u003cname\u003e explore_ms=\u003cx\u003e rank_ms=\u003cx\u003e select_ms=\u003cx\u003e total_ms=\u003cx\u003e', all \u003e= 0), and both trace files identical except 'latency_ms'; the trace has every documented key, budgets == {'lines': 3, 'tokens': null}, 'initial_entities' == ['Ann Lee'] and every 'selected' ref is in 'pool'."
     },
     {
       "id": "AC12",
-      "requirement": "R8",
-      "text": "`run-lifecycle --seed 1 --candidates adjacency-h2,graph-h2` exits 0, prints PHASE lines for both candidates and 'INGEST adjacency-h2 full=1 incremental=2' and 'INGEST graph-h2 full=1 incremental=2'."
+      "requirement": "R1",
+      "text": "With an empty IVIK_MODEL_DIR, search-corpus --retriever graph-h2+minilm+top exits 2 with stderr 'error: retriever unavailable: graph-h2+minilm+top: model artifacts missing: minilm'; --retriever graph-h2+bm99+top exits 2 with 'error: unknown retriever: graph-h2+bm99+top'."
     },
     {
       "id": "AC13",
+      "requirement": "R8",
+      "text": "`run-retrieval --seeds 1 --candidates graph-h2+bm25+path,adjacency-h2+hop+top --depths 1,8 --token-budgets 64 --bootstrap-replicates 100` exits 0; for each candidate, right after its COST line a 'PATHFIND \u003cc\u003e pool_mean=' line, then 'ORACLE \u003cc\u003e k=1 ' and 'ORACLE \u003cc\u003e k=8 ' lines; in each ORACLE line oracle \u003e= observed, observed equals the path_recall of the DEPTH line with the same k, gap = oracle-observed (±0.001), and the four counts are non-negative integers."
+    },
+    {
+      "id": "AC14",
+      "requirement": "R8",
+      "text": "In the report.json of the AC13 run, every question row of a pathfinder candidate has a 'pathfinder' object with 'pool', 'stop', 'latency_ms' and 'failure' (keys '1','8'; values null or one of discovery, traversal, budget, selection), and report['worlds'][0]['corpus_stats'] has integer documents, lines, tokens, entities (\u003e= 1), relationships and numeric mean_neighborhood and density."
+    },
+    {
+      "id": "AC15",
+      "requirement": "R8",
+      "text": "`freeze-retrieval --out FILE --candidates graph-id-h2+bm25+path,graph-h2+hop-bm25+adaptive` exits 0 and prints 'FROZEN \u003csha256 of FILE\u003e'; with --candidates graph-h2+bm99+top it exits 2 with 'error: unknown candidate: graph-h2+bm99+top'."
+    },
+    {
+      "id": "AC16",
       "requirement": "R9",
-      "text": "`run-frontier --seed 1 --candidates llm-graph-h2,llm-gated-hash` (mock provider) exits 0 and prints lines starting 'CANDIDATE llm-graph-h2 mode=one-shot ' and 'CANDIDATE llm-gated-hash mode=one-shot '. `run-frontier --seed 1 --retrieval-mode iterative --candidates llm-adjacency-h2` exits 2 with stderr 'error: exploration candidates support only one-shot mode: llm-adjacency-h2'."
+      "text": "`run-lifecycle --seed 1 --candidates graph-id-h2+bm25+path,adjacency-h2+hash+mmr` exits 0, prints PHASE lines for both, 'INGEST graph-id-h2+bm25+path full=1 incremental=2', 'REBUILD graph-id-h2+bm25+path match=yes', 'INGEST adjacency-h2+hash+mmr full=1 incremental=2' and 'REBUILD adjacency-h2+hash+mmr match=yes'."
+    },
+    {
+      "id": "AC17",
+      "requirement": "R10",
+      "text": "`run-frontier --seed 1 --candidates llm-graph-id-h2+bm25+path` (mock provider) exits 0 and prints a line starting 'CANDIDATE llm-graph-id-h2+bm25+path mode=one-shot '; `run-frontier --seed 1 --retrieval-mode iterative --candidates llm-graph-h2+bm25+top` exits 2 with stderr 'error: exploration candidates support only one-shot mode: llm-graph-h2+bm25+top'; `freeze-frontier --out F --candidates llm-adjacency-h2+bm25+mmr` prints 'FROZEN \u003csha256\u003e'."
     }
   ],
   "constraints": [
-    "Python 3 standard library only for all explorers; no graph database, vector database or ANN index; SQLite or in-memory adjacency structures only.",
-    "Explorers learn only from the permitted corpus inside the isolated worker: no world state, entity ids, answers, benchmark paths or documents with Year \u003e as_of reach them.",
-    "Deterministic: identical corpus, query, as_of and depth give identical output; ties broken by name, document, then line.",
-    "Existing retrievers, candidates, default options, prompts, replay of historical runs and all existing output lines stay unchanged; existing tests in tests/anvil/p191463e, tests/anvil/p60ae0f0, tests/anvil/pa1bf509, tests/public and tests/unit keep passing.",
-    "Never fabricate experimental results."
+    "Python 3 standard library only; no graph database or large framework; no network access or frontier inference during local exploration.",
+    "Existing candidates (dense-hash, dense-minilm, dense-bge-small, adjacency-h2, graph-h2, hybrid-graph-hash-h1, all others) and the hop-ordered explorers keep their exact behavior and output; existing tests keep passing.",
+    "Pathfinder components reuse the existing explorer, dense and lexicon code rather than duplicating retrieval implementations.",
+    "Path scoring and selection never use expected answers, supporting-fact annotations, canonical world state or hidden paths; the oracle runs only in the trusted controller after the worker returns, and no benchmark-category router or question-template solver is implemented.",
+    "Deterministic tie-breaking everywhere; identical frozen inputs give identical results apart from latency fields; freeze configurations, source hashes and model-artifact checks cover the new modules.",
+    "Paid frontier inference is never run automatically; mock provider only in tests."
   ],
   "non_goals": [
-    "Running Experiments 005A-005D, live frontier evaluation, the $10 budget runs, archiving results, Pareto analyses or the executive summary (this change supplies the instruments only).",
-    "The diagnostic oracle using independent annotations, LLM-based extraction, threshold calibration sweeps for the gate, and the realistic-corpus benchmark track (005D); V3 benchmark unchanged.",
-    "Iterative frontier mode for explorer candidates; explorers in run-experiment or run-multiseed.",
-    "New CLI commands (the command set stays at 20); mutable neural weights, fine-tuning, production serving, Workbench integration, pushing to a remote."
+    "Executing the 005E.1-005E.4 studies, drawing fresh evaluation worlds or live Claude calls (documented operator commands and a preregistration draft only).",
+    "Experiment 005D narrative benchmark, neural memory, logit overlays, activation injection, fine-tuning, production serving, Workbench integration.",
+    "A materialized incremental graph index; generator changes for relationship density.",
+    "New top-level commands; changes to world generation, benchmarks or scoring contracts.",
+    "Choosing IVIK's production architecture or requiring any strategy to win."
   ]
 }
