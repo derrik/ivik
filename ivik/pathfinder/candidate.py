@@ -118,6 +118,64 @@ class PathfinderCandidate(Candidate):
         return [(line.year, line.document, line.line, line.text, score)
                 for line, score in chosen.chosen]
 
+    def search_multi(self, term, as_of, line_budgets=(), token_budgets=(),
+                     max_expansions=None):
+        """One exploration; one selection per budget, from the same ranked pool.
+
+        ``line_budgets`` give the selections with L=k lines (key ``d<k>``) and
+        ``token_budgets`` the selections with T=b tokens and no line limit
+        (key ``b<t>``). Returns ``{"selections": {key: hits}, "pool":
+        [{"document", "line"}], "duplicates": n, "stop": str, "latency_ms":
+        {...}}``; ``stop`` is that of the widest line-budget selection (the
+        widest token-budget selection when no line budget was given).
+        """
+        if max_expansions is None:
+            max_expansions = DEFAULT_MAX_EXPANSIONS
+        started = time.perf_counter()
+        found = self.pool.explore(term, as_of)
+        explored = time.perf_counter()
+        ranked = rank_order(found.lines, self.ranker.scores(
+            term, found.lines, self.pool.content_texts(as_of)))
+        ranked_at = time.perf_counter()
+        concepts = query_concepts(term)
+
+        def select(lines, token_budget):
+            return self.selector(Request(
+                ranked, lines=lines, token_budget=token_budget,
+                max_expansions=max_expansions, concepts=concepts,
+                lexicon=found.lexicon, query_entities=found.initial_entities,
+                max_length=found.hops))
+
+        selections = {}
+        stop = None
+        for lines in sorted((int(v) for v in line_budgets), reverse=True):
+            selection = select(lines, None)
+            selections["d%d" % lines] = self._hits(selection)
+            if stop is None:
+                stop = selection.stop
+        for tokens in sorted((int(v) for v in token_budgets), reverse=True):
+            selection = select(None, tokens)
+            selections["b%d" % tokens] = self._hits(selection)
+            if stop is None:
+                stop = selection.stop
+        selected_at = time.perf_counter()
+        return {
+            "selections": selections,
+            "pool": [{"document": line.document, "line": line.line}
+                     for line in found.lines],
+            "duplicates": found.duplicates,
+            "stop": stop,
+            "latency_ms": {"explore": _ms(started, explored),
+                           "rank": _ms(explored, ranked_at),
+                           "select": _ms(ranked_at, selected_at),
+                           "total": _ms(started, selected_at)},
+        }
+
+    @staticmethod
+    def _hits(selection):
+        return [(line.year, line.document, line.line, line.text, score)
+                for line, score in selection.chosen]
+
     def answer(self, question):
         hits = self.search(question["question"], question["as_of"])
         self.evidence = [hit[3] for hit in hits]

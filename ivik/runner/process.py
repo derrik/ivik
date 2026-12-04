@@ -222,6 +222,25 @@ class CandidateProcess:
         self.trace = result.get('trace')
         return result['lines']
 
+    def search_multi(self, term, as_of, line_budgets=(), token_budgets=(),
+                     max_expansions=None):
+        """One pathfinder request returning every budget's selection.
+
+        The worker explores once and returns a selection per line budget
+        (key ``d<k>``) and per token budget, no line limit (key ``b<t>``),
+        plus pool refs, the duplicate count, the stop reason of the widest
+        line-budget selection and the stage latencies. Only public query
+        text and budgets cross the boundary.
+        """
+        result = self.call('search_multi', term=str(term), as_of=int(as_of),
+                           line_budgets=[int(v) for v in line_budgets],
+                           token_budgets=[int(v) for v in token_budgets],
+                           max_expansions=(None if max_expansions is None
+                                           else int(max_expansions)))
+        self.trailer = None
+        self.trace = None
+        return result
+
     def last_trace(self):
         """Pathfinder query record of the last traced search, else None."""
         return self.trace

@@ -27,6 +27,24 @@ questions) or, for ``gated-hash``, ``GATE gated-hash
 answerable_supported=<x> unanswerable_absent=<x>``; the same counts are
 stored per world and pooled in the report.
 
+Pathfinder candidates (Experiment 005E, ``<pool>+<ranker>+<selector>``) run
+one exploration per question in the worker and return one selection per
+depth (L=k) and per token budget (T=b, no line limit) in a single request
+(pool refs, stop and latencies included; the worker never sees an answer
+key). DEPTH ``k`` scores the L=k selection and BUDGET ``b`` the T=b
+selection. After the COST line come ``PATHFIND <c> pool_mean=<x>
+duplicates_mean=<x> explore_ms_p50=<x> rank_ms_p50=<x> select_ms_p50=<x>``
+and one ``ORACLE <c> k=<k> observed=<x> oracle=<x> gap=<x> discovery=<n>
+traversal=<n> budget=<n> selection=<n>`` line per depth: observed is the
+DEPTH path_recall and oracle is the same aggregation of "the pool contains
+a complete supporting path selectable within k lines" (minimum hitting set
+over the supporting path's hops, controller-side only), with incomplete
+questions classified into the four failure counts. Each report question row
+of a pathfinder carries a ``pathfinder`` object (pool, duplicates, stop,
+latency_ms, failure) and each world carries ``corpus_stats`` (documents,
+lines, tokens, entities, relationships, mean_neighborhood, density via
+graph-id extraction over the whole corpus).
+
 The report lives at ``$IVIK_HOME/retrieval/rt-NNNN/report.json``; the study
 is not a run and is not registered in ``registry.jsonl``.
 """
@@ -42,11 +60,14 @@ import time
 
 from ivik import registry
 from ivik.benchmark import CATEGORIES
-from ivik.candidate_specs import CANDIDATES
+from ivik.candidate_specs import spec_for
+from ivik.evaluation.oracle import (corpus_statistics, failure_class,
+                                    oracle_feasible, question_oracle)
 from ivik.evaluation.uncertainty import interval
 from ivik.render import write_corpus
 from ivik.retrieval.registry import BY_NAME as RETRIEVERS_BY_NAME
 from ivik.retrieval.registry import model_dir
+from ivik.retrieval.registry import model_key, parse_pathfinder
 
 from .frontier import build_world
 from .measurement import source_hashes
@@ -68,15 +89,14 @@ class RetrievalError(ValueError):
 
 
 def parse_candidate_names(text):
-    """Retriever names in list order; every name must be a known retriever."""
+    """Retriever or pathfinder names in list order; unknown names error."""
     if isinstance(text, (list, tuple)):
         text = ",".join(str(value) for value in text)
     names = [token.strip() for token in (text or "").split(",") if token.strip()]
     if not names:
         raise RetrievalError("at least one candidate is required")
     for name in names:
-        # Pathfinder names are not accepted by studies yet.
-        if name not in RETRIEVERS_BY_NAME:
+        if name not in RETRIEVERS_BY_NAME and parse_pathfinder(name) is None:
             raise RetrievalError("unknown candidate: %s" % name)
     if len(names) != len(set(names)):
         raise RetrievalError("candidate names must be unique")
@@ -235,18 +255,27 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
 
     Returns ``(block, question_rows)`` where ``block`` holds the world-level
     depth/budget metrics and cost, and ``question_rows`` the per-question
-    ranked results for the report.
+    ranked results for the report. A pathfinder answers each question with
+    one worker request that explores once and returns a selection per depth
+    (L=k, key ``d<k>``) and per token budget (T=b, no line limit, key
+    ``b<t>``); the oracle ceiling and failure classes are computed in the
+    controller from the returned pool refs, never in the worker.
     """
     facts = world["facts"]
     truth = world["truth"]
     proofs = world["proofs"]
     max_depth = max(depths)
+    pathfinder = parse_pathfinder(name) is not None
     depth_acc = {k: {"recall": [], "precision": [], "path_recall": [],
                      "unanswerable_empty": []} for k in depths}
     budget_acc = {b: {"recall": [], "precision": [], "path_recall": [],
                       "mean_lines": []} for b in budgets}
     category_acc = {c: {k: {"recall": [], "precision": [], "path_recall": []}
                         for k in depths} for c in CATEGORIES}
+    oracle_acc = {k: {"observed": [], "feasible": []} for k in depths}
+    failure_counts = {k: {"discovery": 0, "traversal": 0, "budget": 0,
+                          "selection": 0} for k in depths}
+    pathfind_rows = []
     question_rows = []
     exploration_rows = []
     warm_latencies = []
@@ -260,28 +289,56 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
         ingest_ms = (time.perf_counter() - started) * 1000.0
         for question in world["questions"]:
             started = time.perf_counter()
-            hits = worker.search(question["question"], question["as_of"],
-                                 depth=max_depth)
+            multi = None
+            if pathfinder:
+                multi = worker.search_multi(question["question"],
+                                            question["as_of"],
+                                            line_budgets=depths,
+                                            token_budgets=budgets)
+            else:
+                hits = worker.search(question["question"], question["as_of"],
+                                     depth=max_depth)
             latency = (time.perf_counter() - started) * 1000.0
             if cold_ms is None:
                 cold_ms = latency  # first query per world and candidate
             else:
                 warm_latencies.append(latency)
-            hits = hits[:max_depth]
-            ranked = [{"document": hit["document"], "line": hit["line"],
-                       "score": hit.get("score")} for hit in hits]
-            token_counts = [len(hit["text"].split()) for hit in hits]
             available = truth[question["id"]]["available"]
-            # Explorer candidates report per-search measurements (hops/steps/
-            # entities or the gate verdict); non-explorers report nothing.
-            trailer = worker.last_trailer()
-            if isinstance(trailer, dict) and trailer.get("kind") in ("explore",
-                                                                      "gate"):
-                exploration_rows.append(_exploration_row(available, trailer))
+            if pathfinder:
+                selections = multi.get("selections") or {}
+                depth_selections = {k: selections.get("d%d" % k, [])
+                                    for k in depths}
+                budget_selections = {b: selections.get("b%d" % b, [])
+                                     for b in budgets}
+                ranked = [{"document": entry["document"],
+                           "line": entry["line"], "score": entry.get("score")}
+                          for entry in depth_selections[max_depth]]
+            else:
+                hits = hits[:max_depth]
+                ranked = [{"document": hit["document"], "line": hit["line"],
+                           "score": hit.get("score")} for hit in hits]
+                token_counts = [len(hit["text"].split()) for hit in hits]
+                # Explorer candidates report per-search measurements (hops/
+                # steps/entities or the gate verdict); others report nothing.
+                trailer = worker.last_trailer()
+                if isinstance(trailer, dict) and trailer.get("kind") in (
+                        "explore", "gate"):
+                    exploration_rows.append(
+                        _exploration_row(available, trailer))
             path = proofs[question["id"]]["path"]
+            if pathfinder and available:
+                pool_refs = {(entry["document"], int(entry["line"]))
+                             for entry in multi.get("pool") or []}
+                oracle = question_oracle(facts, path, question["as_of"],
+                                         pool_refs)
+            else:
+                oracle = None
+            failures = {str(k): None for k in depths}
             for k in depths:
+                refs = (_hit_refs(depth_selections[k]) if pathfinder
+                        else _refs(ranked, k))
                 metrics = facts.retrieval_metrics(path, question["as_of"],
-                                                  _refs(ranked, k), available)
+                                                  refs, available)
                 accumulator = depth_acc[k]
                 if available:
                     accumulator["recall"].append(metrics["evidence_recall"])
@@ -294,22 +351,57 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                         category["path_recall"].append(metrics["complete_path_recall"])
                 else:
                     accumulator["unanswerable_empty"].append(
-                        1.0 if not ranked[:k] else 0.0)
+                        1.0 if not refs else 0.0)
+                if pathfinder and available:
+                    complete = metrics["complete_path_recall"]
+                    if complete is not None:
+                        # Observed is the same per-question value DEPTH
+                        # path_recall averages; oracle is the pool ceiling.
+                        oracle_acc[k]["observed"].append(complete)
+                        oracle_acc[k]["feasible"].append(
+                            1.0 if oracle_feasible(oracle, k) else 0.0)
+                        if complete == 0.0:
+                            failure = failure_class(oracle, k)
+                            failure_counts[k][failure] += 1
+                            failures[str(k)] = failure
             for budget in budgets:
-                prefix = budget_prefix_length(ranked, token_counts, budget)
+                if pathfinder:
+                    selection = budget_selections[budget]
+                    lines_used = len(selection)
+                    refs = _hit_refs(selection)
+                else:
+                    prefix = budget_prefix_length(ranked, token_counts, budget)
+                    lines_used = prefix
+                    refs = _refs(ranked, prefix)
                 metrics = facts.retrieval_metrics(path, question["as_of"],
-                                                  _refs(ranked, prefix), available)
+                                                  refs, available)
                 accumulator = budget_acc[budget]
                 if available:
                     accumulator["recall"].append(metrics["evidence_recall"])
                     accumulator["precision"].append(metrics["evidence_precision"])
                     accumulator["path_recall"].append(metrics["complete_path_recall"])
-                    accumulator["mean_lines"].append(float(prefix))
-            question_rows.append({
+                    accumulator["mean_lines"].append(float(lines_used))
+            row = {
                 "seed": world["seed"], "candidate": name,
                 "question_id": question["id"], "question": question["question"],
                 "as_of": question["as_of"], "category": question["category"],
-                "available": available, "ranked": ranked})
+                "available": available, "ranked": ranked}
+            if pathfinder:
+                pool = multi.get("pool") or []
+                latency_ms = multi.get("latency_ms") or {}
+                row["pathfinder"] = {
+                    "pool": len(pool),
+                    "duplicates": int(multi.get("duplicates") or 0),
+                    "stop": multi.get("stop"),
+                    "latency_ms": latency_ms,
+                    "failure": failures}
+                pathfind_rows.append({
+                    "pool": len(pool),
+                    "duplicates": int(multi.get("duplicates") or 0),
+                    "explore_ms": float(latency_ms.get("explore") or 0.0),
+                    "rank_ms": float(latency_ms.get("rank") or 0.0),
+                    "select_ms": float(latency_ms.get("select") or 0.0)})
+            question_rows.append(row)
         try:
             storage_bytes = worker.storage_bytes()
         except Exception:
@@ -337,7 +429,36 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
     exploration = _exploration_block(exploration_rows)
     if exploration is not None:
         block["exploration"] = exploration
+    if pathfinder:
+        block["pathfind"] = {
+            "pool": [row["pool"] for row in pathfind_rows],
+            "duplicates": [row["duplicates"] for row in pathfind_rows],
+            "explore_ms": [row["explore_ms"] for row in pathfind_rows],
+            "rank_ms": [row["rank_ms"] for row in pathfind_rows],
+            "select_ms": [row["select_ms"] for row in pathfind_rows],
+        }
+        block["oracle"] = {str(k): {"observed": oracle_acc[k]["observed"],
+                                    "feasible": oracle_acc[k]["feasible"],
+                                    "counts": failure_counts[k]}
+                           for k in depths}
     return block, question_rows
+
+
+def _hit_refs(selection):
+    return [{"document": entry["document"], "line": entry["line"]}
+            for entry in selection]
+
+
+def _pathfind_reduce(rows_by_world):
+    """Pool per-question pathfind measurements over worlds (means and p50s)."""
+    def pooled(key):
+        return [value for rows in rows_by_world for value in rows[key]]
+
+    return {"pool_mean": _mean(pooled("pool")),
+            "duplicates_mean": _mean(pooled("duplicates")),
+            "explore_ms_p50": percentile(sorted(pooled("explore_ms")), 0.50),
+            "rank_ms_p50": percentile(sorted(pooled("rank_ms")), 0.50),
+            "select_ms_p50": percentile(sorted(pooled("select_ms")), 0.50)}
 
 
 def _summarise(world_blocks, depths, budgets, repetitions):
@@ -383,6 +504,27 @@ def _summarise(world_blocks, depths, budgets, repetitions):
     exploration = _exploration_summary(world_blocks)
     if exploration is not None:
         summary_block["exploration"] = exploration
+    pathfind_blocks = [block["pathfind"] for block in world_blocks
+                       if block.get("pathfind") is not None]
+    if pathfind_blocks:
+        summary_block["pathfind"] = _pathfind_reduce(pathfind_blocks)
+    oracle_blocks = [block["oracle"] for block in world_blocks
+                     if block.get("oracle") is not None]
+    if oracle_blocks:
+        # Observed/oracle are aggregated exactly like DEPTH path_recall:
+        # the mean over each world's answerable questions, then an
+        # equal-weight mean over worlds; failure counts are pooled sums.
+        summary_block["oracle"] = {
+            str(k): dict({
+                "observed": _mean([_mean(oracle[str(k)]["observed"])
+                                   for oracle in oracle_blocks]),
+                "oracle": _mean([_mean(oracle[str(k)]["feasible"])
+                                 for oracle in oracle_blocks])},
+                **{cls: sum(oracle[str(k)]["counts"][cls]
+                            for oracle in oracle_blocks)
+                   for cls in ("discovery", "traversal", "budget",
+                               "selection")})
+            for k in depths}
     return summary_block
 
 
@@ -437,9 +579,9 @@ def _model_keys(names):
     """Model keys (in candidate order, deduplicated) a candidate list needs."""
     keys = []
     for name in names:
-        model = RETRIEVERS_BY_NAME[name].model
-        if model != "-" and model != "hash" and model not in keys:
-            keys.append(model)
+        key = model_key(name)  # None for unpinned, '-' and 'hash' models
+        if key is not None and key not in keys:
+            keys.append(key)
     return keys
 
 
@@ -628,7 +770,7 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
     blocks_by_candidate = {}
     question_rows = []
     for name in names:
-        reason = CANDIDATES[name].unavailable(os.environ)
+        reason = spec_for(name).unavailable(os.environ)
         if reason:
             skipped.append({"name": name, "reason": reason})
             continue
@@ -670,6 +812,7 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
             "world_hash": world["hashes"]["world"],
             "corpus_hash": world["hashes"]["corpus"],
             "benchmark_hash": world["hashes"]["benchmark"],
+            "corpus_stats": corpus_statistics(world["documents"]),
             "candidates": {name: _world_candidate_block(
                 blocks_by_candidate[name][world["seed"]]
             ) for name in names if name in blocks_by_candidate}
@@ -705,6 +848,14 @@ def _world_candidate_block(block):
     }
     if block.get("exploration") is not None:
         entry["exploration"] = block["exploration"]
+    if block.get("pathfind") is not None:
+        entry["pathfind"] = _pathfind_reduce([block["pathfind"]])
+    if block.get("oracle") is not None:
+        entry["oracle"] = {
+            key: dict({"observed": _mean(values["observed"]),
+                       "oracle": _mean(values["feasible"])},
+                      **values["counts"])
+            for key, values in block["oracle"].items()}
     return entry
 
 
@@ -750,5 +901,29 @@ def retrieval_lines(report, path):
         exploration = block.get("exploration")
         if exploration is not None:
             lines.append(_exploration_line(name, exploration))
+        # Pathfinder candidates: PATHFIND, then one ORACLE line per depth,
+        # right after the COST line (oracle >= observed by construction).
+        pathfind = block.get("pathfind")
+        if pathfind is not None:
+            lines.append("PATHFIND %s pool_mean=%s duplicates_mean=%s "
+                         "explore_ms_p50=%s rank_ms_p50=%s select_ms_p50=%s"
+                         % (name, _fmt(pathfind["pool_mean"]),
+                            _fmt(pathfind["duplicates_mean"]),
+                            _fmt(pathfind["explore_ms_p50"]),
+                            _fmt(pathfind["rank_ms_p50"]),
+                            _fmt(pathfind["select_ms_p50"])))
+            for k in report["depths"]:
+                ceiling = block["oracle"][str(k)]
+                observed = ceiling["observed"]
+                oracle = ceiling["oracle"]
+                gap = (oracle - observed
+                       if oracle is not None and observed is not None else None)
+                lines.append("ORACLE %s k=%d observed=%s oracle=%s gap=%s "
+                             "discovery=%d traversal=%d budget=%d "
+                             "selection=%d"
+                             % (name, k, _fmt(observed), _fmt(oracle),
+                                _fmt(gap), ceiling["discovery"],
+                                ceiling["traversal"], ceiling["budget"],
+                                ceiling["selection"]))
     lines.append("REPORT %s" % path)
     return lines

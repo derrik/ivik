@@ -7,6 +7,18 @@ import os
 import sys
 
 
+def _hit_entries(hits):
+    """Worker hit tuples to the transported line records."""
+    lines = []
+    for hit in hits:
+        entry = {'document': hit[1], 'line': hit[2],
+                 'text': hit[3], 'year': hit[0]}
+        if len(hit) > 4:
+            entry['score'] = hit[4]
+        lines.append(entry)
+    return lines
+
+
 def main():
     # -I ignores user PYTHONPATH/site configuration. Add only the disposable
     # package bundle, which contains candidate code, not worlds or evaluators.
@@ -62,14 +74,7 @@ def main():
                     else:
                         hits = candidate.search(message['term'],
                                                 message['as_of'])[:depth]
-                    lines = []
-                    for hit in hits:
-                        entry = {'document': hit[1], 'line': hit[2],
-                                 'text': hit[3], 'year': hit[0]}
-                        if len(hit) > 4:
-                            entry['score'] = hit[4]
-                        lines.append(entry)
-                    value = {'lines': lines}
+                    value = {'lines': _hit_entries(hits)}
                     # Exploration retrievers report per-search measurements
                     # (hops, steps, entities, gate verdict) alongside hits.
                     get_trailer = getattr(candidate, 'last_trailer', None)
@@ -77,6 +82,25 @@ def main():
                         value['trailer'] = get_trailer()
                     if message.get('trace'):
                         value['trace'] = candidate.last_trace()
+                elif op == 'search_multi':
+                    # One pathfinder exploration; one selection per line and
+                    # token budget, plus pool refs, stop and latencies. Only
+                    # public query text and budgets cross the boundary.
+                    if not getattr(candidate, 'pathfinder', False):
+                        raise ValueError('search_multi requires a pathfinder')
+                    result = candidate.search_multi(
+                        message['term'], message['as_of'],
+                        line_budgets=message.get('line_budgets') or (),
+                        token_budgets=message.get('token_budgets') or (),
+                        max_expansions=message.get('max_expansions'))
+                    value = {
+                        'selections': {key: _hit_entries(hits)
+                                       for key, hits
+                                       in result['selections'].items()},
+                        'pool': result['pool'],
+                        'duplicates': result['duplicates'],
+                        'stop': result['stop'],
+                        'latency_ms': result['latency_ms']}
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])
                     value = None
