@@ -1,0 +1,439 @@
+{
+ "report": "development/development-report.json.gz",
+ "retrieval_id": "rt-0001",
+ "role": "development",
+ "rule1": {
+  "latency_p50_sum_ms": 11.210705153644085,
+  "mean_lines@512": 39.925,
+  "multihop@8": 1.0,
+  "name": "graph-h2+hop+path",
+  "neural": false,
+  "overall@8": 1.0,
+  "path_recall@512": 1.0
+ },
+ "rule1_ranking": [
+  {
+   "latency_p50_sum_ms": 11.210705153644085,
+   "mean_lines@512": 39.925,
+   "multihop@8": 1.0,
+   "name": "graph-h2+hop+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.502909939736128,
+   "mean_lines@512": 39.90833333333333,
+   "multihop@8": 1.0,
+   "name": "graph-h2+bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.54327392578125,
+   "mean_lines@512": 39.925,
+   "multihop@8": 1.0,
+   "name": "graph-id-h2+hop+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.584787862375379,
+   "mean_lines@512": 39.90833333333333,
+   "multihop@8": 1.0,
+   "name": "graph-h2+hop-bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.704763863235712,
+   "mean_lines@512": 39.90833333333333,
+   "multihop@8": 1.0,
+   "name": "graph-id-h2+hop-bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.786998016759753,
+   "mean_lines@512": 39.90833333333333,
+   "multihop@8": 1.0,
+   "name": "graph-id-h2+bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 15.911473194137216,
+   "mean_lines@512": 55.608333333333334,
+   "multihop@8": 1.0,
+   "name": "adjacency-h2+hop+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 16.148078255355358,
+   "mean_lines@512": 55.55833333333334,
+   "multihop@8": 1.0,
+   "name": "adjacency-h2+bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 16.24477910809219,
+   "mean_lines@512": 55.55833333333334,
+   "multihop@8": 1.0,
+   "name": "adjacency-h2+hop-bm25+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 7.305175997316837,
+   "mean_lines@512": 42.891666666666666,
+   "multihop@8": 0.2,
+   "name": "hybrid-graph-hash-h1+hop+path",
+   "neural": false,
+   "overall@8": 0.8333333333333334,
+   "path_recall@512": 0.9833333333333334
+  },
+  {
+   "latency_p50_sum_ms": 7.696744054555893,
+   "mean_lines@512": 42.975,
+   "multihop@8": 0.04,
+   "name": "hybrid-graph-hash-h1+hop-bm25+path",
+   "neural": false,
+   "overall@8": 0.8,
+   "path_recall@512": 0.9416666666666667
+  },
+  {
+   "latency_p50_sum_ms": 7.741239853203297,
+   "mean_lines@512": 42.975,
+   "multihop@8": 0.04,
+   "name": "hybrid-graph-hash-h1+bm25+path",
+   "neural": false,
+   "overall@8": 0.8,
+   "path_recall@512": 0.9416666666666667
+  }
+ ],
+ "rule2": {
+  "latency_p50_sum_ms": 11.592648224905133,
+  "mean_lines@512": 39.916666666666664,
+  "multihop@8": 1.0,
+  "name": "graph-h2+hash+path",
+  "neural": false,
+  "overall@8": 1.0,
+  "path_recall@512": 1.0
+ },
+ "rule2_ranking": [
+  {
+   "latency_p50_sum_ms": 11.592648224905133,
+   "mean_lines@512": 39.916666666666664,
+   "multihop@8": 1.0,
+   "name": "graph-h2+hash+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 11.775020277127624,
+   "mean_lines@512": 39.916666666666664,
+   "multihop@8": 1.0,
+   "name": "graph-id-h2+hash+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 16.356730135157704,
+   "mean_lines@512": 55.358333333333334,
+   "multihop@8": 1.0,
+   "name": "adjacency-h2+hash+path",
+   "neural": false,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 16.70470368117094,
+   "mean_lines@512": 39.94166666666666,
+   "multihop@8": 1.0,
+   "name": "graph-h2+minilm+path",
+   "neural": true,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 16.791434958577156,
+   "mean_lines@512": 39.94166666666666,
+   "multihop@8": 1.0,
+   "name": "graph-id-h2+minilm+path",
+   "neural": true,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 19.487472716718912,
+   "mean_lines@512": 55.46666666666666,
+   "multihop@8": 1.0,
+   "name": "adjacency-h2+minilm+path",
+   "neural": true,
+   "overall@8": 1.0,
+   "path_recall@512": 1.0
+  },
+  {
+   "latency_p50_sum_ms": 12.945264810696244,
+   "mean_lines@512": 43.233333333333334,
+   "multihop@8": 0.4,
+   "name": "hybrid-graph-hash-h1+minilm+path",
+   "neural": true,
+   "overall@8": 0.875,
+   "path_recall@512": 0.9833333333333334
+  },
+  {
+   "latency_p50_sum_ms": 7.305175997316837,
+   "mean_lines@512": 42.891666666666666,
+   "multihop@8": 0.2,
+   "name": "hybrid-graph-hash-h1+hop+path",
+   "neural": false,
+   "overall@8": 0.8333333333333334,
+   "path_recall@512": 0.9833333333333334
+  },
+  {
+   "latency_p50_sum_ms": 7.802095031365752,
+   "mean_lines@512": 43.19166666666666,
+   "multihop@8": 0.16,
+   "name": "hybrid-graph-hash-h1+hash+path",
+   "neural": false,
+   "overall@8": 0.825,
+   "path_recall@512": 0.9833333333333334
+  },
+  {
+   "latency_p50_sum_ms": 7.696744054555893,
+   "mean_lines@512": 42.975,
+   "multihop@8": 0.04,
+   "name": "hybrid-graph-hash-h1+hop-bm25+path",
+   "neural": false,
+   "overall@8": 0.8,
+   "path_recall@512": 0.9416666666666667
+  },
+  {
+   "latency_p50_sum_ms": 7.741239853203297,
+   "mean_lines@512": 42.975,
+   "multihop@8": 0.04,
+   "name": "hybrid-graph-hash-h1+bm25+path",
+   "neural": false,
+   "overall@8": 0.8,
+   "path_recall@512": 0.9416666666666667
+  }
+ ],
+ "rule3": {
+  "latency_p50_sum_ms": 3.4487179946154356,
+  "mean_lines@512": 3.5666666666666664,
+  "multihop@8": 0.04,
+  "name": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+  "neural": false,
+  "overall@8": 0.7833333333333333,
+  "path_recall@512": 0.7833333333333333
+ },
+ "rule3_admitted_to_005e4": false,
+ "rule3_check": {
+  "mean_lines@512": 3.5666666666666664,
+  "overall@8_difference_vs_rule1": -0.21666666666666667,
+  "rule1_mean_lines@512": 39.925
+ },
+ "rule3_ranking": [
+  {
+   "latency_p50_sum_ms": 3.4487179946154356,
+   "mean_lines@512": 3.5666666666666664,
+   "multihop@8": 0.04,
+   "name": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7833333333333333,
+   "path_recall@512": 0.7833333333333333
+  },
+  {
+   "latency_p50_sum_ms": 6.966614164412022,
+   "mean_lines@512": 2.7666666666666666,
+   "multihop@8": 0.12000000000000002,
+   "name": "graph-h2+minilm+adaptive",
+   "neural": true,
+   "overall@8": 0.7666666666666666,
+   "path_recall@512": 0.7666666666666666
+  },
+  {
+   "latency_p50_sum_ms": 7.112555904313922,
+   "mean_lines@512": 2.7666666666666666,
+   "multihop@8": 0.12000000000000002,
+   "name": "graph-id-h2+minilm+adaptive",
+   "neural": true,
+   "overall@8": 0.7666666666666666,
+   "path_recall@512": 0.7666666666666666
+  },
+  {
+   "latency_p50_sum_ms": 8.526679128408432,
+   "mean_lines@512": 2.658333333333333,
+   "multihop@8": 0.12000000000000002,
+   "name": "hybrid-graph-hash-h1+minilm+adaptive",
+   "neural": true,
+   "overall@8": 0.7666666666666666,
+   "path_recall@512": 0.7666666666666666
+  },
+  {
+   "latency_p50_sum_ms": 9.439616231247783,
+   "mean_lines@512": 2.725,
+   "multihop@8": 0.12000000000000002,
+   "name": "adjacency-h2+minilm+adaptive",
+   "neural": true,
+   "overall@8": 0.7666666666666666,
+   "path_recall@512": 0.7666666666666666
+  },
+  {
+   "latency_p50_sum_ms": 2.187039004638791,
+   "mean_lines@512": 3.0166666666666666,
+   "multihop@8": 0.24000000000000005,
+   "name": "graph-h2+hash+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333334,
+   "path_recall@512": 0.7333333333333334
+  },
+  {
+   "latency_p50_sum_ms": 2.350399037823081,
+   "mean_lines@512": 3.0166666666666666,
+   "multihop@8": 0.24000000000000005,
+   "name": "graph-id-h2+hash+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333334,
+   "path_recall@512": 0.7333333333333334
+  },
+  {
+   "latency_p50_sum_ms": 2.167167840525508,
+   "mean_lines@512": 3.1916666666666664,
+   "multihop@8": 0.0,
+   "name": "graph-h2+hop-bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 2.168905222788453,
+   "mean_lines@512": 3.225,
+   "multihop@8": 0.0,
+   "name": "graph-h2+bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 2.3246346972882748,
+   "mean_lines@512": 3.1916666666666664,
+   "multihop@8": 0.0,
+   "name": "graph-id-h2+hop-bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 2.3355111479759216,
+   "mean_lines@512": 3.225,
+   "multihop@8": 0.0,
+   "name": "graph-id-h2+bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 3.1219611410051584,
+   "mean_lines@512": 3.125,
+   "multihop@8": 0.0,
+   "name": "adjacency-h2+bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 3.1371689401566982,
+   "mean_lines@512": 3.05,
+   "multihop@8": 0.0,
+   "name": "adjacency-h2+hop-bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.7333333333333333,
+   "path_recall@512": 0.7333333333333333
+  },
+  {
+   "latency_p50_sum_ms": 3.351288614794612,
+   "mean_lines@512": 3.1333333333333333,
+   "multihop@8": 0.0,
+   "name": "hybrid-graph-hash-h1+bm25+adaptive",
+   "neural": false,
+   "overall@8": 0.725,
+   "path_recall@512": 0.725
+  },
+  {
+   "latency_p50_sum_ms": 3.1636699568480253,
+   "mean_lines@512": 2.8916666666666666,
+   "multihop@8": 0.16,
+   "name": "adjacency-h2+hash+adaptive",
+   "neural": false,
+   "overall@8": 0.7083333333333333,
+   "path_recall@512": 0.7083333333333333
+  },
+  {
+   "latency_p50_sum_ms": 3.4992138389497995,
+   "mean_lines@512": 3.3583333333333334,
+   "multihop@8": 0.16,
+   "name": "hybrid-graph-hash-h1+hash+adaptive",
+   "neural": false,
+   "overall@8": 0.7083333333333333,
+   "path_recall@512": 0.7083333333333333
+  },
+  {
+   "latency_p50_sum_ms": 3.0480632558465004,
+   "mean_lines@512": 3.891666666666667,
+   "multihop@8": 0.12000000000000002,
+   "name": "hybrid-graph-hash-h1+hop+adaptive",
+   "neural": false,
+   "overall@8": 0.7,
+   "path_recall@512": 0.7166666666666667
+  },
+  {
+   "latency_p50_sum_ms": 1.882432959973812,
+   "mean_lines@512": 2.7083333333333335,
+   "multihop@8": 0.0,
+   "name": "graph-h2+hop+adaptive",
+   "neural": false,
+   "overall@8": 0.6416666666666667,
+   "path_recall@512": 0.6416666666666667
+  },
+  {
+   "latency_p50_sum_ms": 2.0503499545156956,
+   "mean_lines@512": 2.7083333333333335,
+   "multihop@8": 0.0,
+   "name": "graph-id-h2+hop+adaptive",
+   "neural": false,
+   "overall@8": 0.6416666666666667,
+   "path_recall@512": 0.6416666666666667
+  },
+  {
+   "latency_p50_sum_ms": 2.8241160325706005,
+   "mean_lines@512": 2.7083333333333335,
+   "multihop@8": 0.0,
+   "name": "adjacency-h2+hop+adaptive",
+   "neural": false,
+   "overall@8": 0.6416666666666667,
+   "path_recall@512": 0.6416666666666667
+  }
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "skipped_candidates": []
+}

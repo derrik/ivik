@@ -49,6 +49,27 @@ def validate_endpoint(url):
     raise ProviderError('insecure provider URL')
 
 
+
+def _error_summary(raw):
+    """': <type>: <message>' from a JSON error body, else ''.
+
+    Only the provider's own error type and message (at most 200 characters)
+    are kept, so a recorded failure says why it failed (for example an
+    account condition) without storing the rest of the body. Error bodies do
+    not echo request headers, so no credential can appear here.
+    """
+    try:
+        data = json.loads(raw.decode('utf-8'))
+        error = data.get('error') if isinstance(data, dict) else None
+        if isinstance(error, dict):
+            kind = str(error.get('type') or '')[:60]
+            message = str(error.get('message') or '')[:200]
+            if kind or message:
+                return ': %s: %s' % (kind, message)
+    except Exception:
+        pass
+    return ''
+
 class _RefuseRedirect(urllib.request.HTTPRedirectHandler):
     """Answer a redirect with a redirect refusal, never with a second request."""
 
@@ -140,7 +161,8 @@ class HTTPProvider(Provider):
                         pass
                 if 300 <= status < 400:
                     raise ProviderError('provider redirected (%d)' % status) from exc
-                raise ProviderError('provider returned HTTP %d' % status) from exc
+                raise ProviderError('provider returned HTTP %d%s'
+                                    % (status, _error_summary(raw))) from exc
         except ProviderError:
             raise
         except (socket.timeout, TimeoutError) as exc:

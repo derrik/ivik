@@ -229,3 +229,20 @@ class TokenOracleReport(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProviderErrorSummary(unittest.TestCase):
+    """005E.4 preflight: a provider error records the API's error type and
+    message (not the rest of the body), so account conditions are visible."""
+
+    def test_summary(self):
+        from ivik.llm.http_provider import _error_summary
+        body = json.dumps({"type": "error", "error": {
+            "type": "invalid_request_error",
+            "message": "Your credit balance is too low."}}).encode()
+        self.assertEqual(_error_summary(body),
+                         ": invalid_request_error: Your credit balance is too low.")
+        self.assertEqual(_error_summary(b"not json"), "")
+        self.assertEqual(_error_summary(b'{"x": 1}'), "")
+        long = json.dumps({"error": {"type": "t", "message": "m" * 500}}).encode()
+        self.assertEqual(len(_error_summary(long)), len(": t: ") + 200)

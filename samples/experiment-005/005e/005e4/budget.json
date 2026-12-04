@@ -1,0 +1,16 @@
+{
+ "by_run": {
+  "fr-0002": 0.431412,
+  "fr-0003": 0,
+  "fr-0004": 0
+ },
+ "ceiling_usd": 10.0,
+ "note": "Rejected (HTTP 400) calls are not billed by the provider; the harness's budget conservatively charged them their worst-case reservation, which is why later arms were recorded as budget_exceeded.",
+ "runs": {
+  "fr-0001": "mock provider pipeline check, seed 1 (no cost)",
+  "fr-0002": "paid preflight one-shot, seed 1: llm-corpus completed (29 calls), llm-dense-minilm 4 calls then HTTP 400; later arms provider_error/budget_exceeded",
+  "fr-0003": "paid preflight iterative, seed 1: every call HTTP 400",
+  "fr-0004": "diagnostic one-arm run after recording provider error messages: HTTP 400 invalid_request_error 'Your credit balance is too low to access the Anthropic API.' (no cost)"
+ },
+ "spent_preflight_usd": 0.431412
+}

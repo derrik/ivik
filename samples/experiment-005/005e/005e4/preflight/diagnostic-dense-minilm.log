@@ -1,0 +1,6 @@
+FRONTIER fr-0004 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+WORLD seed=1 questions=29
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.000 factual=0.000 abstention=0.000 evidence_recall=0.924 evidence_precision=0.255 path_recall=0.833 failures=29
+OUTCOMES llm-dense-minilm ok=0 malformed=0 refusal=0 timeout=0 provider_error=15 context_exceeded=0 budget_exceeded=14 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=15 tool_calls=0 input_tokens=0 output_tokens=0 cost_usd=0.000000
+RESULT /home/derrik/.local/share/ivik/exp005e/frontier/fr-0004/result.json

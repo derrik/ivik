@@ -1,0 +1,602 @@
+[
+ {
+  "id": "H1",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "primary"
+ },
+ {
+  "id": "H2",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "primary"
+ },
+ {
+  "id": "H3",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "primary"
+ },
+ {
+  "id": "H7",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "primary"
+ },
+ {
+  "id": "H1s",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 5,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 16,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "graph-h2+bm25+top",
+  "second": "graph-h2+hop+top",
+  "metric": "all",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 5,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 16,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "all",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 5,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "multihop",
+  "k": 16,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "graph-h2+bm25+mmr",
+  "second": "graph-h2+bm25+top",
+  "metric": "all",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 5,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 16,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-minilm",
+  "metric": "all",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hash+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hash+path",
+  "second": "dense-minilm",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hash+path",
+  "second": "dense-minilm",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+minilm+path",
+  "second": "graph-h2+hop+path",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+minilm+path",
+  "second": "graph-h2+hop+path",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+minilm+path",
+  "second": "graph-h2+hop+path",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hash+path",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hash+path",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hash+path",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-bge-small",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-bge-small",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "dense-bge-small",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "sqlite-bm25",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "sqlite-bm25",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H7s",
+  "first": "graph-h2+hop+path",
+  "second": "sqlite-bm25",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H2s",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+path",
+  "second": "adjacency-h2+hop+path",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+path",
+  "second": "adjacency-h2+hop+path",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+path",
+  "second": "adjacency-h2+hop+path",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+bm25+path",
+  "second": "adjacency-h2+bm25+path",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+bm25+path",
+  "second": "adjacency-h2+bm25+path",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+bm25+path",
+  "second": "adjacency-h2+bm25+path",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+top",
+  "second": "adjacency-h2",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+top",
+  "second": "adjacency-h2",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "Q4",
+  "first": "graph-h2+hop+top",
+  "second": "adjacency-h2",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "ID",
+  "first": "graph-id-h2+hop+path",
+  "second": "graph-h2+hop+path",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "ID",
+  "first": "graph-id-h2+hop+path",
+  "second": "graph-h2+hop+path",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "ID",
+  "first": "graph-id-h2+hop+path",
+  "second": "graph-h2+hop+path",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "CTL",
+  "first": "graph-h2+hop+top",
+  "second": "graph-h2",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "CTL",
+  "first": "graph-h2+hop+top",
+  "second": "graph-h2",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "CTL",
+  "first": "graph-h2+hop+top",
+  "second": "graph-h2",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H4",
+  "first": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+  "second": "hybrid-graph-hash-h1+hop-bm25+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H4",
+  "first": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+  "second": "hybrid-graph-hash-h1+hop-bm25+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H4",
+  "first": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+  "second": "hybrid-graph-hash-h1+hop-bm25+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "hybrid-graph-hash-h1+bm25+mmr",
+  "second": "hybrid-graph-hash-h1+bm25+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "hybrid-graph-hash-h1+bm25+mmr",
+  "second": "hybrid-graph-hash-h1+bm25+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H3s",
+  "first": "hybrid-graph-hash-h1+bm25+mmr",
+  "second": "hybrid-graph-hash-h1+bm25+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "hybrid-graph-hash-h1+bm25+top",
+  "second": "hybrid-graph-hash-h1+hop+top",
+  "metric": "multihop",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "hybrid-graph-hash-h1+bm25+top",
+  "second": "hybrid-graph-hash-h1+hop+top",
+  "metric": "multihop",
+  "k": 3,
+  "kind": "secondary"
+ },
+ {
+  "id": "H1s",
+  "first": "hybrid-graph-hash-h1+bm25+top",
+  "second": "hybrid-graph-hash-h1+hop+top",
+  "metric": "all",
+  "k": 8,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "budget",
+  "k": 64,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "budget",
+  "k": 64,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "budget",
+  "k": 128,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "budget",
+  "k": 128,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+hop+path",
+  "second": "graph-h2+hop+top",
+  "metric": "budget",
+  "k": 256,
+  "kind": "secondary"
+ },
+ {
+  "id": "TOK",
+  "first": "graph-h2+bm25+path",
+  "second": "graph-h2+bm25+top",
+  "metric": "budget",
+  "k": 256,
+  "kind": "secondary"
+ }
+]
