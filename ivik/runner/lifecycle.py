@@ -18,6 +18,10 @@ fresh full ingest.
 An answer passes when ``N(expected)`` is a substring of ``N(answer)``.  Three
 verdicts are derived per candidate:
 
+The seventeen explorer retrievers are accepted as candidates: their worker
+ingests once and applies ``add_document``/``remove_document`` incrementally
+(lexicon, adjacency and graph updated in place, never a full re-ingest).
+
 ``stale_before``  the ``before`` current answer holds the pre-event value and
                   not the post-event value (the index is stale, as expected);
 ``correction``    after the update both historical and current pass;

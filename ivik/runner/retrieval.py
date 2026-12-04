@@ -20,6 +20,13 @@ in a fresh ``$IVIK_HOME`` reproduces the ranked lists, DEPTH and BUDGET
 lines and the bootstrap intervals exactly (the bootstrap seed is fixed in
 ``ivik.evaluation.uncertainty``).
 
+Explorer candidates (Experiment 005) are accepted in ``--candidates`` and
+report per-question exploration or gate measurements: after a candidate's
+COST line, ``EXPLORE <c> steps_mean=<x> entities_mean=<x>`` (means over all
+questions) or, for ``gated-hash``, ``GATE gated-hash
+answerable_supported=<x> unanswerable_absent=<x>``; the same counts are
+stored per world and pooled in the report.
+
 The report lives at ``$IVIK_HOME/retrieval/rt-NNNN/report.json``; the study
 is not a run and is not registered in ``registry.jsonl``.
 """
@@ -133,6 +140,74 @@ def _fmt(value):
     return "n/a" if value is None else "%.3f" % value
 
 
+def _exploration_row(available, trailer):
+    """One question's explorer trailer, reduced to countable measurements."""
+    if trailer.get("kind") == "gate":
+        return {"kind": "gate", "available": bool(available),
+                "verdict": trailer.get("verdict")}
+    return {"kind": "explore", "steps": int(trailer.get("steps", 0)),
+            "entities": int(trailer.get("entities", 0))}
+
+
+def _exploration_block(rows):
+    """World-level exploration/gate measurements, or None for non-explorers."""
+    if not rows:
+        return None
+    if rows[0]["kind"] == "gate":
+        answerable = [row for row in rows if row["available"]]
+        unanswerable = [row for row in rows if not row["available"]]
+        return {"kind": "gate", "questions": len(rows),
+                "answerable": len(answerable),
+                "supported": sum(1 for row in answerable
+                                 if row["verdict"] == "supported"),
+                "unanswerable": len(unanswerable),
+                "absent": sum(1 for row in unanswerable
+                              if row["verdict"] == "absent")}
+    return {"kind": "explore", "questions": len(rows),
+            "steps_total": sum(row["steps"] for row in rows),
+            "entities_total": sum(row["entities"] for row in rows)}
+
+
+def _exploration_summary(blocks):
+    """Pool world-level exploration blocks; None when no explorer ran."""
+    rows = [block["exploration"] for block in blocks
+            if block.get("exploration") is not None]
+    if not rows:
+        return None
+    if rows[0]["kind"] == "gate":
+        answerable = sum(row["answerable"] for row in rows)
+        unanswerable = sum(row["unanswerable"] for row in rows)
+        return {"kind": "gate",
+                "questions": sum(row["questions"] for row in rows),
+                "answerable": answerable,
+                "supported": sum(row["supported"] for row in rows),
+                "unanswerable": unanswerable,
+                "absent": sum(row["absent"] for row in rows),
+                "answerable_supported": (sum(row["supported"] for row in rows)
+                                         / answerable if answerable else None),
+                "unanswerable_absent": (sum(row["absent"] for row in rows)
+                                        / unanswerable if unanswerable else None)}
+    questions = sum(row["questions"] for row in rows)
+    return {"kind": "explore", "questions": questions,
+            "steps_total": sum(row["steps_total"] for row in rows),
+            "entities_total": sum(row["entities_total"] for row in rows),
+            "steps_mean": (sum(row["steps_total"] for row in rows) / questions
+                           if questions else None),
+            "entities_mean": (sum(row["entities_total"] for row in rows)
+                              / questions if questions else None)}
+
+
+def _exploration_line(name, exploration):
+    """The EXPLORE/GATE line printed after a candidate's COST line."""
+    if exploration["kind"] == "gate":
+        return "GATE %s answerable_supported=%s unanswerable_absent=%s" % (
+            name, _fmt(exploration.get("answerable_supported")),
+            _fmt(exploration.get("unanswerable_absent")))
+    return "EXPLORE %s steps_mean=%s entities_mean=%s" % (
+        name, _fmt(exploration.get("steps_mean")),
+        _fmt(exploration.get("entities_mean")))
+
+
 def budget_prefix_length(ranked, token_counts, budget):
     """Longest prefix of ``ranked`` whose token sum fits the budget.
 
@@ -172,6 +247,7 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
     category_acc = {c: {k: {"recall": [], "precision": [], "path_recall": []}
                         for k in depths} for c in CATEGORIES}
     question_rows = []
+    exploration_rows = []
     warm_latencies = []
     cold_ms = None
     storage_bytes = 0
@@ -195,6 +271,12 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                        "score": hit.get("score")} for hit in hits]
             token_counts = [len(hit["text"].split()) for hit in hits]
             available = truth[question["id"]]["available"]
+            # Explorer candidates report per-search measurements (hops/steps/
+            # entities or the gate verdict); non-explorers report nothing.
+            trailer = worker.last_trailer()
+            if isinstance(trailer, dict) and trailer.get("kind") in ("explore",
+                                                                      "gate"):
+                exploration_rows.append(_exploration_row(available, trailer))
             path = proofs[question["id"]]["path"]
             for k in depths:
                 metrics = facts.retrieval_metrics(path, question["as_of"],
@@ -251,6 +333,9 @@ def evaluate_candidate(name, world, corpus_dir, depths, budgets):
                  "warm_latencies_ms": warm_latencies,
                  "storage_bytes": storage_bytes},
     }
+    exploration = _exploration_block(exploration_rows)
+    if exploration is not None:
+        block["exploration"] = exploration
     return block, question_rows
 
 
@@ -291,8 +376,13 @@ def _summarise(world_blocks, depths, budgets, repetitions):
                   for latency in block["cost"]["warm_latencies_ms"])
     cost["warm_p50_ms"] = percentile(warm, 0.50)
     cost["warm_p95_ms"] = percentile(warm, 0.95)
-    return {"status": "ok", "depths": depths_summary, "budgets": budgets_summary,
-            "per_category": per_category, "summary": summary, "cost": cost}
+    summary_block = {"status": "ok", "depths": depths_summary,
+                     "budgets": budgets_summary, "per_category": per_category,
+                     "summary": summary, "cost": cost}
+    exploration = _exploration_summary(world_blocks)
+    if exploration is not None:
+        summary_block["exploration"] = exploration
+    return summary_block
 
 
 def paired_comparisons(blocks_by_candidate, order, depths, repetitions):
@@ -579,16 +669,9 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
             "world_hash": world["hashes"]["world"],
             "corpus_hash": world["hashes"]["corpus"],
             "benchmark_hash": world["hashes"]["benchmark"],
-            "candidates": {name: {
-                "status": "ok",
-                "depths": blocks_by_candidate[name][world["seed"]]["depths"],
-                "budgets": blocks_by_candidate[name][world["seed"]]["budgets"],
-                "per_category": blocks_by_candidate[name][world["seed"]]["per_category"],
-                "cost": {key: value
-                         for key, value in
-                         blocks_by_candidate[name][world["seed"]]["cost"].items()
-                         if key != "warm_latencies_ms"},
-            } for name in names if name in blocks_by_candidate}
+            "candidates": {name: _world_candidate_block(
+                blocks_by_candidate[name][world["seed"]]
+            ) for name in names if name in blocks_by_candidate}
         } for world, _ in worlds],
         "per_world": None,  # aliased to "worlds" below, like run-multiseed
         "candidates": candidate_blocks,
@@ -607,6 +690,21 @@ def run_retrieval(seeds=None, config=None, fresh_worlds=None, size=5,
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(json.dumps(report, sort_keys=True) + "\n")
     return study_id, report, str(path), retrieval_lines(report, str(path))
+
+
+def _world_candidate_block(block):
+    """One candidate's per-world report entry (warm latencies stay out)."""
+    entry = {
+        "status": "ok",
+        "depths": block["depths"],
+        "budgets": block["budgets"],
+        "per_category": block["per_category"],
+        "cost": {key: value for key, value in block["cost"].items()
+                 if key != "warm_latencies_ms"},
+    }
+    if block.get("exploration") is not None:
+        entry["exploration"] = block["exploration"]
+    return entry
 
 
 def retrieval_lines(report, path):
@@ -646,5 +744,10 @@ def retrieval_lines(report, path):
                      % (name, cost["ingest_ms"], cost["cold_ms"],
                         cost["warm_p50_ms"], cost["warm_p95_ms"],
                         cost["storage_bytes"]))
+        # Explorer candidates report exploration or gate measurements right
+        # after their own COST line; other candidates print nothing extra.
+        exploration = block.get("exploration")
+        if exploration is not None:
+            lines.append(_exploration_line(name, exploration))
     lines.append("REPORT %s" % path)
     return lines

@@ -100,7 +100,11 @@ python3 ivik.py run-lifecycle --seed INT [--size INT] [--mutations INT] [--event
 - `--mutations`: Number of mutations (the event number must be in `1..mutations`)
 - `--event`: Which mutation event to study, 1-based chronological (default: 1)
 - `--candidates`: Comma-separated candidate names (default: none,grep,sqlite-fts);
-  `llm`, `oracle` and `probe` do not support lifecycle
+  `llm`, `oracle` and `probe` do not support lifecycle. The seventeen
+  explorer retrievers are accepted: the explorer worker ingests once and
+  applies `add_document`/`remove_document` incrementally (lexicon, adjacency
+  and graph updated in place, without a full re-ingest), so each explorer
+  prints `INGEST <name> full=1 incremental=2`.
 
 Each phase asks two questions about the changed entity: *historical* (as of year
 Y-1, the pre-event value) and *current* (as of year Y, the post-event value).
@@ -277,6 +281,10 @@ rank, hops >= 1 by query-token overlap desc, document asc, line asc; first
   their attribute (non-pattern) lines. The hybrid starts with the top 4
   `dense-hash` lines and also enters the graph through their entities.
 
+Every explorer is also accepted by `run-retrieval` and `freeze-retrieval`
+(with exploration and gate measurements, see below) and by `run-lifecycle`
+(incremental add/remove through the worker); defaults are unchanged.
+
 #### `run-retrieval`
 Retrieval-only tournament (no LLM anywhere): every candidate sees the same V3
 worlds, corpora and questions; each question text is retrieved once at the
@@ -295,7 +303,8 @@ python3 ivik.py run-retrieval --config FILE --fresh-worlds N   # evaluation worl
   `config_sha256`, and the run refuses to start if the implementation source
   or the recorded model artifacts changed since the freeze
 - `--size 5 --mutations 4 --per-category 5`,
-  `--candidates sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash`,
+  `--candidates sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash` (the seventeen
+  explorer names are also accepted; defaults unchanged),
   `--depths 1,3,5,8,16`, `--token-budgets 32,64,128,256`,
   `--bootstrap-replicates 5000` (tokens = whitespace words of the line
   texts; a budget takes the longest fitting prefix)
@@ -307,10 +316,19 @@ corpus_hash=<hex> benchmark_hash=<hex>` line per world, then per candidate
 unanswerable_empty=…` lines, the `BUDGET <c> tokens=<b> recall=…
 precision=… path_recall=… mean_lines=…` lines and one `COST <c>
 ingest_ms=… cold_ms=… warm_p50_ms=… warm_p95_ms=… storage_bytes=<n>` line
-(an unavailable candidate prints only `SKIPPED <c> <reason>`), and finally
-`REPORT <path>`. The report at `$IVIK_HOME/retrieval/rt-NNNN/report.json`
+(an unavailable candidate prints only `SKIPPED <c> <reason>`). Explorer
+candidates then print one measurement line after their own `COST` line:
+`EXPLORE <c> steps_mean=<x> entities_mean=<x>` (means over all questions;
+`steps` = hops executed, or bm25 sub-searches for `explore-hash-hN`) or,
+for `gated-hash`,
+`GATE gated-hash answerable_supported=<x> unanswerable_absent=<x>` (the
+fraction of answerable questions whose verdict is `supported` and of
+unanswerable questions whose verdict is `absent`). Non-explorer candidates
+print nothing extra. Finally `REPORT <path>`. The report at
+`$IVIK_HOME/retrieval/rt-NNNN/report.json`
 holds question-level ranked results, per-category results, per-world metrics
-and paired world-level comparisons with bootstrap 95% intervals; ranked
+(the explorer `exploration` counts per world and pooled) and paired
+world-level comparisons with bootstrap 95% intervals; ranked
 lists and DEPTH/BUDGET lines are deterministic for the same seeds. Errors
 include `unknown candidate: X`, `candidate names must be unique`,
 `seeds must be distinct`, `depths must be positive integers`,
@@ -330,7 +348,9 @@ file; runs no worlds and no workers.
 python3 ivik.py freeze-retrieval --out FILE [--size INT] [--mutations INT] [--per-category INT] [--candidates LIST] [--depths LIST] [--token-budgets LIST] [--bootstrap-replicates INT]
 ```
 
-Stdout: `FROZEN <sha256 of FILE>`. A `run-retrieval --config` run refuses to
+`--candidates` also accepts the explorer names (they need no fetched model
+artifacts). Stdout: `FROZEN <sha256 of FILE>`. A `run-retrieval --config`
+run refuses to
 start when the source hashes or the model artifacts changed since the freeze
 and then writes no report.
 
