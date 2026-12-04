@@ -118,6 +118,12 @@ Stdout reports one `PHASE` line per phase and candidate, then a `CLASSIFY` line
 (`full=1 incremental=2`, i.e. one full ingest plus one `add_document` and one
 `remove_document`).
 
+Pathfinder candidates (see "Pathfinders" below) are accepted too. Their
+`INGEST <name> full=1 incremental=2` line is followed by
+`REBUILD <name> match=<yes|no>`: `yes` only if, in every phase, both probes
+return the same hits from the incrementally updated worker as from a new
+worker that freshly ingests the same documents.
+
 #### `diagnose-retrieval`
 Run the `grep` and `sqlite-fts` baselines on one benchmark (recorded as a
 normal run) and attribute every wrong answer to a failure class from the run's
@@ -186,6 +192,10 @@ order, by the seventeen *explorer* retrievers of Experiment 005
 model=<hash|-> status=available` (explorers are local and always available).
 Without `--all` the output is unchanged.
 
+With `--components` the command instead prints the pathfinder components:
+20 `POOL <pool> architecture=<explorer architecture|graph-id>` lines, five
+`RANKER <ranker> model=<key|->` lines and four `SELECTOR <selector>` lines.
+
 #### `list-models`
 Report the four registered embedding models with their pinned configuration
 and artifact status.
@@ -238,6 +248,53 @@ non-empty frontier, steps/sub-searches, visited entities), and for the
 graph architectures additionally `GRAPH entities=<n> edges=<n> current=<n>
 conflicts=<n>`. Errors: `unknown retriever: X`, `corpus not found: DIR`,
 `--depth must be at least 1`, `retriever unavailable: <name>: <reason>`.
+
+`--retriever` also accepts pathfinders, which add the options
+`--token-budget INT`, `--max-expansions INT` (default 256) and `--trace FILE`
+(see "Pathfinders" below).
+
+#### Pathfinders (Experiment 005E)
+
+A pathfinder is named `<pool>+<ranker>+<selector>`, for example
+`graph-id-h2+bm25+path`. It runs in the isolated worker and is local,
+deterministic and (except the `minilm` ranker) standard-library only.
+
+- **Pools** (what is explored, N = 1..4): `explore-hash-hN`, `adjacency-hN`,
+  `graph-hN`, `hybrid-graph-hash-hN` and `graph-id-hN`. The pool is every line
+  the explorer returns at unlimited depth; lines with identical tokens are
+  dropped and counted as duplicates. `graph-id-hN` is `graph-hN` with
+  source-independent identity: entities are also derived from relationship
+  assertions, so an entity and its edges survive without its own document.
+  Ambiguous aliases resolve to nothing and are counted.
+- **Rankers**: `hop` (`1/(1+hop)`), `bm25` (k1=1.2, b=0.75), `hash`, `minilm`
+  (needs the fetched `minilm` artifacts), `hop-bm25` (half normalised BM25,
+  half hop score).
+- **Selectors**: `top` (rank order), `mmr` (0.7 relevance, 0.3 redundancy),
+  `path` (beam search, width 8, over connected line sequences, then rank-order
+  fill) and `adaptive` (stops before a line adding no new query concept or
+  entity).
+
+`--depth` is the line budget; `--token-budget` limits the whitespace words of
+the selected line texts. Neither is ever exceeded.
+
+Pathfinder `search-corpus` output: `SEARCH <name> hits=<n>`, `HIT` lines in
+selection order (score = ranker score; text unaltered), then
+`PATHFIND <name> pool=<n> duplicates=<n> selected=<n> rejected_budget=<n>
+paths=<n> stop=<line-budget|low-marginal-value|token-budget|pool-exhausted>
+sufficiency=<covered>/<concepts>`, for graph pools `GRAPH ...`, for graph-id
+pools `IDENTITY entities=<n> heading=<n> assertion_only=<n> ambiguous=<n>`,
+and `LATENCY <name> explore_ms=<x> rank_ms=<x> select_ms=<x> total_ms=<x>`.
+`sufficiency` is a lexical diagnostic, not proof that a question is
+answerable. `--trace FILE` writes the whole query record as JSON (pool,
+paths, ranking, selection, budgets, stop reasons, entity sources, latencies).
+Errors: `unknown retriever: <name>`, `--token-budget must be at least 1`,
+`--max-expansions must be at least 1`,
+`option requires a pathfinder retriever: <--option>`.
+
+Pathfinders are also accepted by `run-retrieval`, `freeze-retrieval`,
+`run-lifecycle` and (as `llm-<pathfinder>`, one-shot) `run-frontier` and
+`freeze-frontier`. The study protocols are in
+[docs/experiment-005e.md](docs/experiment-005e.md).
 
 #### Explorers (Experiment 005)
 
@@ -326,7 +383,22 @@ for `gated-hash`,
 `GATE gated-hash answerable_supported=<x> unanswerable_absent=<x>` (the
 fraction of answerable questions whose verdict is `supported` and of
 unanswerable questions whose verdict is `absent`). Non-explorer candidates
-print nothing extra. Finally `REPORT <path>`. The report at
+print nothing extra.
+
+For pathfinder candidates exploration runs once per question; `DEPTH k` is the
+selection with a k-line budget and `BUDGET b` the selection with a b-token
+budget and no line limit. After the `COST` line come
+`PATHFIND <c> pool_mean=<x> duplicates_mean=<x> explore_ms_p50=<x>
+rank_ms_p50=<x> select_ms_p50=<x>` and, per depth,
+`ORACLE <c> k=<k> observed=<x> oracle=<x> gap=<x> discovery=<n> traversal=<n>
+budget=<n> selection=<n>`. The oracle is computed only by the trusted
+controller, from answer keys the worker never sees: `oracle` is the path
+recall an ideal selection from the same pool could reach within k lines, and
+the counts classify incomplete answerable questions. In the report each
+pathfinder question row has a `pathfinder` object and each world has
+`corpus_stats`.
+
+Finally `REPORT <path>`. The report at
 `$IVIK_HOME/retrieval/rt-NNNN/report.json`
 holds question-level ranked results, per-category results, per-world metrics
 (the explorer `exploration` counts per world and pooled) and paired
@@ -366,7 +438,9 @@ one-shot only: their evidence is the explorer's top `--retrieval-depth`
 lines for the question text, and with `--retrieval-mode iterative` they are
 rejected before any run is recorded with
 `error: exploration candidates support only one-shot mode: <name>` (exit 2);
-`freeze-frontier` validates the same way. Failures (malformed, refusal,
+`freeze-frontier` validates the same way. `llm-<pathfinder>` candidates
+follow the same rule and message: their evidence is the pathfinder's selection
+with a line budget of `--retrieval-depth` for the question text. Failures (malformed, refusal,
 timeout, provider errors,
 context/budget/tool limits) count as incorrect and are never excluded.
 

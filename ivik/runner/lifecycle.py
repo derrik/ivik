@@ -18,6 +18,10 @@ fresh full ingest.
 An answer passes when ``N(expected)`` is a substring of ``N(answer)``.  Three
 verdicts are derived per candidate:
 
+Pathfinder candidates ('<pool>+<ranker>+<selector>') are accepted too. Their
+incremental state is additionally compared, phase by phase, with a freshly
+ingested worker on the same documents (the ``REBUILD`` line).
+
 The seventeen explorer retrievers are accepted as candidates: their worker
 ingests once and applies ``add_document``/``remove_document`` incrementally
 (lexicon, adjacency and graph updated in place, never a full re-ingest).
@@ -39,9 +43,10 @@ import re
 import time
 
 from ivik import registry
-from ivik.candidate_specs import CANDIDATES
+from ivik.candidate_specs import CANDIDATES, spec_for
 from ivik.evaluation import is_correct
 from ivik.render import corpus_hash, get_renderer, write_corpus
+from ivik.retrieval.registry import parse_pathfinder
 from ivik.world import dump_world, generate_world, index, state_at
 
 DEFAULT_CANDIDATES = "none,grep,sqlite-fts"
@@ -77,9 +82,11 @@ def parse_lifecycle_candidates(text):
             # is not even a candidate class here, it lives in ivik.validation.
             raise LifecycleError("candidate does not support lifecycle: %s"
                                  % name)
-        if name not in CANDIDATES:
-            raise LifecycleError("unknown candidate: %s" % name)
-        if not getattr(CANDIDATES[name], "supports_lifecycle", False):
+        try:
+            spec = spec_for(name)
+        except KeyError:
+            raise LifecycleError("unknown candidate: %s" % name) from None
+        if not getattr(spec, "supports_lifecycle", False):
             raise LifecycleError("candidate does not support lifecycle: %s"
                                  % name)
     return names
@@ -184,11 +191,48 @@ def ask(cand, probe, ingest_error):
     }
 
 
-def evaluate_candidate(cand, probes, corpus_dir, documents, doc_name, config):
+class RebuildCheck:
+    """Compare an incrementally updated pathfinder with fresh rebuilds.
+
+    Called once per phase: the hits of every probe from the incremental worker
+    must equal those of a new worker that ingests exactly the phase's
+    documents. A failed incremental search counts as a mismatch.
+    """
+
+    def __init__(self, name, probes, directory):
+        self.name = name
+        self.probes = probes
+        self.directory = directory
+        self.match = True
+
+    def __call__(self, cand, phase, visible, failed):
+        from .process import CandidateProcess, WorkerError
+        if failed:
+            self.match = False
+            return
+        corpus_dir = os.path.join(self.directory, phase)
+        write_corpus(visible, corpus_dir)
+        with CandidateProcess(self.name) as fresh:
+            fresh.ingest(corpus_dir, {})
+            for probe in self.probes:
+                question = probe["question"]
+                expected = fresh.search(question["question"], question["as_of"])
+                try:
+                    actual = cand.search(question["question"], question["as_of"])
+                except (WorkerError, OSError):
+                    self.match = False
+                    continue
+                if actual != expected:
+                    self.match = False
+
+
+def evaluate_candidate(cand, probes, corpus_dir, documents, doc_name, config,
+                       initial=None, rebuild=None):
     """Ingest once, then measure the three phases without re-ingesting."""
     phases = {}
     ingest_error = None
     incremental = 0
+    visible = dict(initial or {})
     began = time.perf_counter()
     try:
         cand.ingest(corpus_dir, dict(config))
@@ -209,8 +253,14 @@ def evaluate_candidate(cand, probes, corpus_dir, documents, doc_name, config):
                 ingest_error = "%s failed: %s: %s" % (
                     phase, type(exc).__name__, exc)
             incremental += 1
+            if phase == "after-update":
+                visible[doc_name] = documents[doc_name]
+            else:
+                visible.pop(doc_name, None)
         phases[phase] = {probe["label"]: ask(cand, probe, ingest_error)
                          for probe in probes}
+        if rebuild is not None:
+            rebuild(cand, phase, visible, ingest_error is not None)
     pre = probes[0]["expected"]
     post = probes[1]["expected"]
     storage = 0 if ingest_error else cand.storage_bytes()
@@ -283,21 +333,29 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
               "work_dir": os.path.join(directory, "work")}
     results = []
     for name in names:
-        cls = CANDIDATES[name]
+        cls = spec_for(name)
         reason = cls.unavailable(environ)
         if reason:
             raise LifecycleError("candidate unavailable: %s: %s"
                                  % (name, reason))
         from .process import CandidateProcess, WorkerError
+        rebuild = None
+        if parse_pathfinder(name) is not None:
+            rebuild = RebuildCheck(name, probes,
+                                   os.path.join(directory, "rebuild", name))
         try:
             with CandidateProcess(name) as worker:
                 if measurement_version == 2:
                     result = evaluate_strict_candidate(worker, world, probes, initial,
-                                                       corpus_dir, documents, doc_name)
+                                                       corpus_dir, documents, doc_name,
+                                                       rebuild=rebuild)
                 else:
                     result = evaluate_candidate(worker, probes, corpus_dir,
-                                                documents, doc_name, config)
+                                                documents, doc_name, config,
+                                                initial=initial, rebuild=rebuild)
                 result['security'] = dict(worker.security, established=True)
+                if rebuild is not None:
+                    result['rebuild'] = {'match': rebuild.match}
                 results.append(result)
         except (WorkerError, OSError) as exc:
             raise LifecycleError('OS isolated lifecycle failed: %s' % exc) from exc
@@ -322,7 +380,8 @@ def run_lifecycle(seed, size, mutations, event_number, names, base=None,
     return lifecycle_id, record, path
 
 
-def evaluate_strict_candidate(cand, world, probes, initial, corpus_dir, documents, doc_name):
+def evaluate_strict_candidate(cand, world, probes, initial, corpus_dir, documents, doc_name,
+                              rebuild=None):
     """Keep one OS-isolated process through ingest, update and deletion.
 
     An unavailable current fact requires abstention. Historical probes retain
@@ -375,6 +434,8 @@ def evaluate_strict_candidate(cand, world, probes, initial, corpus_dir, document
                            'supporting_path': path, 'support': support,
                            'latency_ms': (time.perf_counter() - began) * 1000})
             phases[phase][probe['label']] = record
+        if rebuild is not None:
+            rebuild(cand, phase, visible, failure is not None)
     pre = probes[0]['expected']
     records = [r for phase in phases.values() for r in phase.values()]
     return {'name': cand.name, 'version': cand.version, 'model': cand.model,
@@ -408,5 +469,9 @@ def lifecycle_lines(lifecycle_id, record, path):
         lines.append("INGEST %s full=%d incremental=%d"
                      % (cand["name"], cand["ingest"]["full"],
                         cand["ingest"]["incremental"]))
+        if "rebuild" in cand:
+            lines.append("REBUILD %s match=%s"
+                         % (cand["name"],
+                            "yes" if cand["rebuild"]["match"] else "no"))
     lines.append("RESULT %s" % path)
     return lines

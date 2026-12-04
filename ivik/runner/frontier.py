@@ -128,6 +128,26 @@ class Budget:
         self.spent += cost_usd if cost_usd is not None else (reservation or 0.0)
 
 
+def retrieval_worker(name):
+    """The offline worker behind a retrieval candidate, else None.
+
+    Pathfinders ('llm-<pool>+<ranker>+<selector>', Experiment 005E) are composed
+    names and therefore not entries of ``RETRIEVAL_WORKERS``.
+    """
+    if name in RETRIEVAL_WORKERS:
+        return RETRIEVAL_WORKERS[name]
+    if (name.startswith('llm-')
+            and retrieval_registry.parse_pathfinder(name[4:]) is not None):
+        return name[4:]
+    return None
+
+
+def _depth_capped(worker):
+    """True when --retrieval-depth caps this worker's evidence."""
+    return (worker in DEPTH_WORKERS
+            or retrieval_registry.parse_pathfinder(worker) is not None)
+
+
 def candidate_mode(name, retrieval_mode):
     """Record label: closed-book / full-corpus, else the retrieval mode."""
     return MODES.get(name, retrieval_mode)
@@ -136,7 +156,7 @@ def candidate_mode(name, retrieval_mode):
 def parse_candidates(text, retrieval_mode='one-shot'):
     names = [n.strip() for n in text.split(',') if n.strip()]
     for name in names:
-        if name not in MODES and name not in RETRIEVAL_WORKERS:
+        if name not in MODES and retrieval_worker(name) is None:
             raise FrontierError('unknown candidate: %s' % name)
     if not names:
         raise FrontierError('no candidates given')
@@ -144,11 +164,13 @@ def parse_candidates(text, retrieval_mode='one-shot'):
         raise FrontierError('candidate names must be unique')
     if retrieval_mode not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
-    if retrieval_mode == 'iterative' and any(n not in RETRIEVAL_WORKERS for n in names):
+    if retrieval_mode == 'iterative' and any(retrieval_worker(n) is None for n in names):
         raise FrontierError('iterative mode supports only retrieval candidates')
     if retrieval_mode == 'iterative':
         for name in names:
-            if RETRIEVAL_WORKERS.get(name) in retrieval_registry.EXPLORER_NAMES:
+            worker = retrieval_worker(name)
+            if (worker in retrieval_registry.EXPLORER_NAMES
+                    or retrieval_registry.parse_pathfinder(worker) is not None):
                 raise FrontierError('exploration candidates support only '
                                     'one-shot mode: %s' % name)
     return names
@@ -157,7 +179,7 @@ def parse_candidates(text, retrieval_mode='one-shot'):
 def _check_available(names):
     """Refuse retrieval candidates whose retriever cannot run now, before any call."""
     for name in names:
-        worker = RETRIEVAL_WORKERS.get(name)
+        worker = retrieval_worker(name)
         if worker is None:
             continue
         reason = retrieval_registry.unavailable_reason(worker)
@@ -537,7 +559,7 @@ def _record_iterative(broker, config, name, worker, permitted, question, budget=
     semantics = None
     if config.get('search_description') == 'accurate':
         semantics = search_semantics(
-            _semantics_architecture(RETRIEVAL_WORKERS[name]),
+            _semantics_architecture(retrieval_worker(name)),
             config['retrieval_depth'])
     messages = [{'role': 'user',
                  'content': search_offer_message(question['question'], as_of,
@@ -563,7 +585,7 @@ def _record_iterative(broker, config, name, worker, permitted, question, budget=
         started = time.perf_counter()
         try:
             depth = (config['retrieval_depth']
-                     if RETRIEVAL_WORKERS[name] in DEPTH_WORKERS else None)
+                     if _depth_capped(retrieval_worker(name)) else None)
             hits = worker.search(request['query'], as_of, depth=depth)
         except (WorkerError, OSError, TypeError, ValueError):
             return _result('retrieval_error', calls=calls, evidence=_citations(shown),
@@ -767,14 +789,14 @@ def _open_workers(names, corpus_dir, retrieval_depth=8):
     """Start and ingest one offline worker per retrieval candidate (per world)."""
     workers, errors, ingestion, storage = {}, {}, {}, {}
     for name in names:
-        if name not in RETRIEVAL_WORKERS:
+        if retrieval_worker(name) is None:
             continue
         started = time.perf_counter()
         try:
-            worker = CandidateProcess(RETRIEVAL_WORKERS[name])
+            worker = CandidateProcess(retrieval_worker(name))
             # New retrievers: the worker's one-shot top-K is --retrieval-depth.
             ingest_config = ({'top_k': retrieval_depth}
-                             if RETRIEVAL_WORKERS[name] in DEPTH_WORKERS else {})
+                             if _depth_capped(retrieval_worker(name)) else {})
             worker.ingest(str(corpus_dir), ingest_config)
             workers[name] = worker
             try:
@@ -808,7 +830,7 @@ def _execute(broker, config, names, worlds, directory, budget):
                         started = time.perf_counter()
                         storage[name] += sum(len(t.encode()) for t in world['documents'].values())
                         ingestion[name] += time.perf_counter() - started
-                    elif name in RETRIEVAL_WORKERS:
+                    elif retrieval_worker(name) is not None:
                         ingestion[name] += worker_ingestion.get(name, 0.0)
                         storage[name] += worker_storage.get(name, 0)
                     for trial in range(1, config['trials'] + 1):
@@ -857,11 +879,11 @@ def _execute(broker, config, names, worlds, directory, budget):
 
 def _run_one(broker, config, name, worker, permitted, world, question, budget=None):
     """One record: closed-book, full-corpus, one-shot or iterative retrieval."""
-    if name in RETRIEVAL_WORKERS and worker is None:
+    if retrieval_worker(name) is not None and worker is None:
         return _result('retrieval_error', evidence=[])
     if name == 'llm-corpus':
         return _record_corpus(broker, config, world, question, budget)
-    if name not in RETRIEVAL_WORKERS:
+    if retrieval_worker(name) is None:
         return _record_closed_book(broker, config, world, question, budget)
     if config['retrieval_mode'] == 'iterative':
         return _record_iterative(broker, config, name, worker, permitted, question,
