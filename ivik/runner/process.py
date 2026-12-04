@@ -36,6 +36,7 @@ class CandidateProcess:
         self.timeout = timeout
         self.evidence = None
         self.evidence_refs = None
+        self.trailer = None
         self.blocked = 0
         self.temp = tempfile.TemporaryDirectory(prefix='ivik-worker-')
         self.root = Path(self.temp.name)
@@ -205,7 +206,13 @@ class CandidateProcess:
         message = {'term': str(term), 'as_of': int(as_of)}
         if depth is not None:
             message['depth'] = int(depth)
-        return self.call('search', **message)['lines']
+        result = self.call('search', **message)
+        self.trailer = result.get('trailer') if isinstance(result, dict) else None
+        return result['lines']
+
+    def last_trailer(self):
+        """Per-search exploration/gate measurements of the last search call."""
+        return self.trailer
 
     def last_evidence(self):
         return self.evidence

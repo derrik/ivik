@@ -174,6 +174,14 @@ model=<key|-> status=available` line per retriever, or
 `model artifacts missing: <key>`, `model artifacts do not match manifest: <key>`
 or `optional dependency missing: <module>`.
 
+With `--all` the same ten lines are followed, after them and in a fixed
+order, by the seventeen *explorer* retrievers of Experiment 005
+(`gated-hash`, `explore-hash-h1..h4`, `adjacency-h1..h4`, `graph-h1..h4`,
+`hybrid-graph-hash-h1..h4`), each reported as
+`RETRIEVER <name> architecture=<gated|exploration|adjacency|graph|hybrid-graph>
+model=<hash|-> status=available` (explorers are local and always available).
+Without `--all` the output is unchanged.
+
 #### `list-models`
 Report the four registered embedding models with their pinned configuration
 and artifact status.
@@ -217,9 +225,49 @@ Stdout: `SEARCH <name> hits=<n>`, then per hit
 returns the first K lines in document, line order with `score=n/a`). Ranked
 retrievers sort by score desc, then document, then line. `hybrid-<x>` fuses
 `sqlite-bm25` and `dense-<x>` rankings by reciprocal rank fusion
-(`1/(60+rank)`, each ranked list truncated to 100). Errors: `unknown
-retriever: X`, `corpus not found: DIR`, `--depth must be at least 1`,
-`retriever unavailable: <name>: <reason>`.
+(`1/(60+rank)`, each ranked list truncated to 100). `--retriever` also
+accepts every explorer (see below); explorer searches then print a trailer
+after the hits: `GATE gated-hash query_entities=<n> passed=<n>
+verdict=<supported|absent|no-entity>` for `gated-hash`, otherwise
+`EXPLORE <name> hops=<n> steps=<n> entities=<n>` (hops executed with a
+non-empty frontier, steps/sub-searches, visited entities), and for the
+graph architectures additionally `GRAPH entities=<n> edges=<n> current=<n>
+conflicts=<n>`. Errors: `unknown retriever: X`, `corpus not found: DIR`,
+`--depth must be at least 1`, `retriever unavailable: <name>: <reason>`.
+
+#### Explorers (Experiment 005)
+
+Seventeen local, deterministic, stdlib-only explorer retrievers run in the
+same isolated worker and learn only from the permitted corpus (documents
+with `Year <= as_of`); one evidence unit is one content line as before.
+They share a lexicon rebuilt from the candidate documents: each document
+heading (text after `# `, with a trailing ` system` removed) is an entity
+name, a line `<A> is also known as <B>.` makes `B` an alias of `A`, and
+mentions match names/aliases case-sensitively with no `[A-Za-z0-9]` character
+immediately before or after. Hops expand at most 8 frontier entities
+(sorted by lines reaching them desc, then name asc), never re-expand visited
+entities, return each line only for the first hop reaching it, and stop when
+the frontier is empty. Output order: hop ascending; hop-0 lines in dense-hash
+rank, hops >= 1 by query-token overlap desc, document asc, line asc; first
+`--depth` hits, scored by hop as `%.6f` (hop 0 scores 0.000000).
+
+- `adjacency-hN` (architecture `adjacency`, model `-`): starts from the
+  query's entities and adds, per hop, all lines mentioning a frontier entity.
+  A query with no known entity returns no hits
+  (`EXPLORE <name> hops=0 steps=0 entities=0`).
+- `explore-hash-hN` (`exploration`, `hash`): hop 0 is the top 4 `dense-hash`
+  lines; each hop then runs one `sqlite-bm25` sub-search (top 4) per frontier
+  entity and adds unseen lines; `steps` counts the sub-searches.
+- `gated-hash` (`gated`, `hash`): keeps only `dense-hash` lines (score > 0)
+  that mention a query entity and lexically support the queried relation
+  (relation tokens = query tokens minus matched mention tokens, digits and
+  common stop words; a line passes on an exact relation token or a
+  shared first-four-character prefix at length >= 4), in dense order with
+  the dense score. The verdict distinguishes `no-entity` (the query names no
+  known entity) from `absent` (no line passes) and `supported`.
+- `graph-hN` / `hybrid-graph-hash-hN` (`graph` / `hybrid-graph`): typed
+  temporal knowledge-graph traversal (and its semantic-to-graph hybrid); see
+  their task for extraction, supersession and conflict semantics.
 
 #### `run-retrieval`
 Retrieval-only tournament (no LLM anywhere): every candidate sees the same V3

@@ -44,6 +44,24 @@ CANDIDATES = {
     'hybrid-qwen3-0.6b': CandidateSpec('hybrid-qwen3-0.6b', instrumented=True, supports_lifecycle=True),
     'llm': CandidateSpec('llm', role='optional', reports_tokens=True),
     'probe': CandidateSpec('probe', role='isolation probe', competitive=False),
+    # Explorers (Experiment 005): local, deterministic, lifecycle-capable.
+    'gated-hash': CandidateSpec('gated-hash', instrumented=True,
+                                supports_lifecycle=True),
+    **{('explore-hash-h%d' % _h): CandidateSpec('explore-hash-h%d' % _h,
+                                                instrumented=True,
+                                                supports_lifecycle=True)
+       for _h in (1, 2, 3, 4)},
+    **{('adjacency-h%d' % _h): CandidateSpec('adjacency-h%d' % _h,
+                                             instrumented=True,
+                                             supports_lifecycle=True)
+       for _h in (1, 2, 3, 4)},
+    **{('graph-h%d' % _h): CandidateSpec('graph-h%d' % _h,
+                                         instrumented=True,
+                                         supports_lifecycle=True)
+       for _h in (1, 2, 3, 4)},
+    **{('hybrid-graph-hash-h%d' % _h): CandidateSpec(
+           'hybrid-graph-hash-h%d' % _h, instrumented=True,
+           supports_lifecycle=True) for _h in (1, 2, 3, 4)},
 }
 
 LISTING = [('none', 'control'), ('grep', 'baseline'), ('sqlite-fts', 'baseline'),

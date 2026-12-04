@@ -153,8 +153,12 @@ def _cmd_list_candidates(args):
 
 def _cmd_list_retrievers(args):
     from ivik.retrieval import registry
+    specs = list(registry.RETRIEVERS)
+    if getattr(args, "all", False):
+        # --all additionally lists the seventeen explorer retrievers.
+        specs = specs + list(registry.EXPLORERS)
     lines = []
-    for spec in registry.RETRIEVERS:
+    for spec in specs:
         reason = registry.unavailable_reason(spec.name, os.environ)
         head = "RETRIEVER %s architecture=%s model=%s" % (
             spec.name, spec.architecture, spec.model)
@@ -205,6 +209,28 @@ def _cmd_search_corpus(args):
         lines.append("HIT %d %s:%d score=%s %s" % (
             rank, hit["document"], hit["line"],
             "n/a" if score is None else "%.6f" % score, hit["text"]))
+    lines.extend(_trailer_lines(name, worker.last_trailer()))
+    return lines
+
+
+def _trailer_lines(name, trailer):
+    """Explorer trailer lines (GATE / EXPLORE / GRAPH) for search-corpus."""
+    lines = []
+    if not trailer:
+        return lines
+    if trailer.get("kind") == "gate":
+        lines.append("GATE gated-hash query_entities=%d passed=%d verdict=%s"
+                     % (trailer["query_entities"], trailer["passed"],
+                        trailer["verdict"]))
+    else:
+        lines.append("EXPLORE %s hops=%d steps=%d entities=%d"
+                     % (name, trailer["hops"], trailer["steps"],
+                        trailer["entities"]))
+    graph = trailer.get("graph")
+    if graph:
+        lines.append("GRAPH entities=%d edges=%d current=%d conflicts=%d"
+                     % (graph["entities"], graph["edges"], graph["current"],
+                        graph["conflicts"]))
     return lines
 
 
@@ -477,6 +503,8 @@ def build_parser():
 
     p = sub.add_parser("list-retrievers",
                        help="list retrieval candidates and availability")
+    p.add_argument("--all", action="store_true",
+                   help="also list the explorer retrievers")
     p.set_defaults(func=_cmd_list_retrievers)
 
     p = sub.add_parser("list-models",

@@ -44,11 +44,29 @@ RETRIEVERS = (
     RetrieverSpec("hybrid-qwen3-0.6b", "hybrid", "qwen3-0.6b"),
 )
 
-BY_NAME = {spec.name: spec for spec in RETRIEVERS}
+#: The seventeen explorer retrievers (Experiment 005), in reporting order.
+#: They are listed by ``list-retrievers --all`` and accepted by search and
+#: study commands, but never by plain ``list-retrievers`` (which keeps the
+#: original ten lines) and never through ``RETRIEVER_NAMES``.
+EXPLORERS = tuple(
+    [RetrieverSpec("gated-hash", "gated", "hash")]
+    + [RetrieverSpec("explore-hash-h%d" % h, "exploration", "hash")
+       for h in (1, 2, 3, 4)]
+    + [RetrieverSpec("adjacency-h%d" % h, "adjacency", "-")
+       for h in (1, 2, 3, 4)]
+    + [RetrieverSpec("graph-h%d" % h, "graph", "-")
+       for h in (1, 2, 3, 4)]
+    + [RetrieverSpec("hybrid-graph-hash-h%d" % h, "hybrid-graph", "hash")
+       for h in (1, 2, 3, 4)]
+)
+
+BY_NAME = {spec.name: spec for spec in list(RETRIEVERS) + list(EXPLORERS)}
 RETRIEVER_NAMES = tuple(spec.name for spec in RETRIEVERS)
+EXPLORER_NAMES = tuple(spec.name for spec in EXPLORERS)
 
 
 def is_retriever(name):
+    """True for the ten retrievers and for every explorer."""
     return name in BY_NAME
 
 

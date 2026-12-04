@@ -65,6 +65,11 @@ def main():
                             entry['score'] = hit[4]
                         lines.append(entry)
                     value = {'lines': lines}
+                    # Exploration retrievers report per-search measurements
+                    # (hops, steps, entities, gate verdict) alongside hits.
+                    get_trailer = getattr(candidate, 'last_trailer', None)
+                    if get_trailer is not None:
+                        value['trailer'] = get_trailer()
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])
                     value = None
