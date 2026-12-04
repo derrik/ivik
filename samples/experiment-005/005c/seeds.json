@@ -1,0 +1,113 @@
+{
+  "experiment": "IVIK Experiment 005C - frontier exploration tournament",
+  "drawn_at_utc": "2026-12-04T05:47:19.819137+00:00",
+  "seed_source": "random.SystemRandom().randrange(1, 2**61), distinct",
+  "order_seed": 1468532374451569897,
+  "order_method": "random.Random(order_seed).shuffle per world, worlds in order",
+  "world_settings": {
+    "size": 5,
+    "mutations": 4,
+    "per_category": 5,
+    "benchmark_version": 3
+  },
+  "worlds": [
+    {
+      "world": 1,
+      "seed": 614856501853090508,
+      "hashes": {
+        "world": "255141d52792624a52a9572c22455a63268557d9312d2af4c8c9c7a8f6e6d127",
+        "corpus": "c1aa5caf3fce1b6234836d766d8ee8f3d4c9e73b271614fec0b5b4b374f6631a",
+        "benchmark": "2261a47446dd2d7211c90e9b0f55e434a9bf47eb3fdbba122c1f25cb438a5657"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iterative"
+      ]
+    },
+    {
+      "world": 2,
+      "seed": 2142282136522643460,
+      "hashes": {
+        "world": "d132a12b7b46c946ab8f52697707eb98988687e5d339b9402053cf344b6910a8",
+        "corpus": "0af1db7f45f563982b17cedb866d5f4bb1b964e30f0ac6b539889e944e481177",
+        "benchmark": "a2a317ca09b5b531b4de896b989bc24f436378e32c11d6d1abd7a6e5185b5b45"
+      },
+      "questions": 29,
+      "order": [
+        "iterative",
+        "one-shot"
+      ]
+    },
+    {
+      "world": 3,
+      "seed": 1027356929425741803,
+      "hashes": {
+        "world": "39d98bbfa9217039db1944b0204a3d5af64a27c239679ba04f2024494ca64052",
+        "corpus": "b60cf5997f68c097122cf0c593bbe933e1d63c350e5f73116b5d6f64a72b591c",
+        "benchmark": "dd43068cf8198183e481056fcd4f52dce0246fbef778f03b71917c1eee6e632e"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iterative"
+      ]
+    },
+    {
+      "world": 4,
+      "seed": 1882471367422770634,
+      "hashes": {
+        "world": "9ba477b5a70d60500ef888ecc45a31593d170f67917b63cabf110c665430682d",
+        "corpus": "2f9dd13de5f0c102a2c559db62ed3b03c34c33e490d7aafeab27576c841729c6",
+        "benchmark": "f2db2c282b25c3480eb59bfbbdc01b8989bfee16bfbdc52f98f23446913aca9e"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iterative"
+      ]
+    },
+    {
+      "world": 5,
+      "seed": 1065488578457956242,
+      "hashes": {
+        "world": "3acd9914142aad83ca4a8a8e12e1e4aab69f5dc021a77f27f5fcee3d8601036d",
+        "corpus": "c4555754a6896e6fc6e6b46badedde00d2270b705fb384584d06cebe31377a51",
+        "benchmark": "65515a24af9016fbe5dd00e796eb5304074249e4ca03c9084960fdf8811901b5"
+      },
+      "questions": 29,
+      "order": [
+        "iterative",
+        "one-shot"
+      ]
+    },
+    {
+      "world": 6,
+      "seed": 921198044267633888,
+      "hashes": {
+        "world": "27283bb73c0bf49279b249afdd3f8f149508426061d6165034cb42f5d1a346e4",
+        "corpus": "9d06f0eb33fb9097befa93edfe86b568fa50a07180b52edfc0c5fe9103094527",
+        "benchmark": "15ed0dee726ae2b87bd5866e9052a6bdd0765214480e1fe555468320373a4f0d"
+      },
+      "questions": 29,
+      "order": [
+        "iterative",
+        "one-shot"
+      ]
+    },
+    {
+      "world": 7,
+      "seed": 1513054919728042860,
+      "hashes": {
+        "world": "4ec8cefd8c05c58d1638ec78cc267afa43d4ff479cc57314020bafe389e99aca",
+        "corpus": "f7368736f5213e00acf9cd01d8867ff700f49c2ca815dbb316a0e93c8409f147",
+        "benchmark": "3728be149241a1c7edd01becef68c2bac25dd42a52774795208bf208d77da838"
+      },
+      "questions": 29,
+      "order": [
+        "one-shot",
+        "iterative"
+      ]
+    }
+  ]
+}
