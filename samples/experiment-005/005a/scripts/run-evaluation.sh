@@ -11,7 +11,10 @@ E=samples/experiment-005/005a
 export IVIK_EMBED_DEVICE=cpu
 stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 "$PY" $E/scripts/environment.py $E/environment.json
-for run in "005a 20 evaluation" "005a-size10 5 scaling-size10" "005a-size20 5 scaling-size20" "005a-mutations12 5 scaling-mutations12"; do
+# RUNS selects configurations (default: all four); see deviations/worker-timeout.md.
+RUNS=${RUNS:-"005a:20:evaluation 005a-size10:5:scaling-size10 005a-size20:5:scaling-size20 005a-mutations12:5:scaling-mutations12"}
+for run in $RUNS; do
+    run=$(echo "$run" | tr ':' ' ')
     set -- $run
     mkdir -p $E/$3
     echo "$(stamp) == $1: $2 fresh worlds"

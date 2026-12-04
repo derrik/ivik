@@ -1,0 +1,1276 @@
+{
+  "extraction": {
+    "controlled_by": {
+      "correct": 1000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "in_system": {
+      "correct": 1000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "led_by": {
+      "correct": 250,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "lives_in": {
+      "correct": 2000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "located_on": {
+      "correct": 1000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "member_of": {
+      "correct": 2000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "planet_controlled_by": {
+      "correct": 981,
+      "incorrect": 19,
+      "missing": 19
+    }
+  },
+  "redundancy": {
+    "adjacency-h1": {
+      "16": {
+        "irrelevant": 0.6784846634846635,
+        "n": 120,
+        "novel": 0.14235068172568172,
+        "redundant": 0.1791646547896548
+      },
+      "8": {
+        "irrelevant": 0.6485714285714285,
+        "n": 120,
+        "novel": 0.1561309523809524,
+        "redundant": 0.19529761904761905
+      }
+    },
+    "adjacency-h2": {
+      "16": {
+        "irrelevant": 0.8255208333333334,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1046875
+      },
+      "8": {
+        "irrelevant": 0.6833333333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.18020833333333333
+      }
+    },
+    "adjacency-h3": {
+      "16": {
+        "irrelevant": 0.8255208333333334,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1046875
+      },
+      "8": {
+        "irrelevant": 0.6833333333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.18020833333333333
+      }
+    },
+    "adjacency-h4": {
+      "16": {
+        "irrelevant": 0.8255208333333334,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1046875
+      },
+      "8": {
+        "irrelevant": 0.6833333333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.18020833333333333
+      }
+    },
+    "dense-bge-small": {
+      "16": {
+        "irrelevant": 0.8515625,
+        "n": 120,
+        "novel": 0.06614583333333333,
+        "redundant": 0.08229166666666667
+      },
+      "8": {
+        "irrelevant": 0.7395833333333334,
+        "n": 120,
+        "novel": 0.12708333333333333,
+        "redundant": 0.13333333333333333
+      }
+    },
+    "dense-hash": {
+      "16": {
+        "irrelevant": 0.8776041666666666,
+        "n": 120,
+        "novel": 0.059895833333333336,
+        "redundant": 0.0625
+      },
+      "8": {
+        "irrelevant": 0.7979166666666667,
+        "n": 120,
+        "novel": 0.11041666666666666,
+        "redundant": 0.09166666666666666
+      }
+    },
+    "dense-minilm": {
+      "16": {
+        "irrelevant": 0.8739583333333333,
+        "n": 120,
+        "novel": 0.06458333333333334,
+        "redundant": 0.06145833333333333
+      },
+      "8": {
+        "irrelevant": 0.78125,
+        "n": 120,
+        "novel": 0.12604166666666666,
+        "redundant": 0.09270833333333334
+      }
+    },
+    "explore-hash-h1": {
+      "16": {
+        "irrelevant": 0.8868416652791653,
+        "n": 120,
+        "novel": 0.059038253413253416,
+        "redundant": 0.05412008130758131
+      },
+      "8": {
+        "irrelevant": 0.8010416666666667,
+        "n": 120,
+        "novel": 0.11041666666666666,
+        "redundant": 0.08854166666666667
+      }
+    },
+    "explore-hash-h2": {
+      "16": {
+        "irrelevant": 0.8885416666666667,
+        "n": 120,
+        "novel": 0.057291666666666664,
+        "redundant": 0.05416666666666667
+      },
+      "8": {
+        "irrelevant": 0.8010416666666667,
+        "n": 120,
+        "novel": 0.11041666666666666,
+        "redundant": 0.08854166666666667
+      }
+    },
+    "explore-hash-h3": {
+      "16": {
+        "irrelevant": 0.8885416666666667,
+        "n": 120,
+        "novel": 0.057291666666666664,
+        "redundant": 0.05416666666666667
+      },
+      "8": {
+        "irrelevant": 0.8010416666666667,
+        "n": 120,
+        "novel": 0.11041666666666666,
+        "redundant": 0.08854166666666667
+      }
+    },
+    "explore-hash-h4": {
+      "16": {
+        "irrelevant": 0.8885416666666667,
+        "n": 120,
+        "novel": 0.057291666666666664,
+        "redundant": 0.05416666666666667
+      },
+      "8": {
+        "irrelevant": 0.8010416666666667,
+        "n": 120,
+        "novel": 0.11041666666666666,
+        "redundant": 0.08854166666666667
+      }
+    },
+    "gated-hash": {
+      "16": {
+        "irrelevant": 0.26283692722371965,
+        "n": 106,
+        "novel": 0.5479372566636718,
+        "redundant": 0.18922581611260855
+      },
+      "8": {
+        "irrelevant": 0.25788409703504045,
+        "n": 106,
+        "novel": 0.550348158131177,
+        "redundant": 0.19176774483378256
+      }
+    },
+    "graph-h1": {
+      "16": {
+        "irrelevant": 0.6690519434269434,
+        "n": 120,
+        "novel": 0.14706704175454177,
+        "redundant": 0.18388101481851482
+      },
+      "8": {
+        "irrelevant": 0.6432738095238094,
+        "n": 120,
+        "novel": 0.15877976190476192,
+        "redundant": 0.19794642857142858
+      }
+    },
+    "graph-h2": {
+      "16": {
+        "irrelevant": 0.8286458333333333,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1015625
+      },
+      "8": {
+        "irrelevant": 0.6895833333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.17395833333333333
+      }
+    },
+    "graph-h3": {
+      "16": {
+        "irrelevant": 0.8286458333333333,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1015625
+      },
+      "8": {
+        "irrelevant": 0.6895833333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.17395833333333333
+      }
+    },
+    "graph-h4": {
+      "16": {
+        "irrelevant": 0.8286458333333333,
+        "n": 120,
+        "novel": 0.06979166666666667,
+        "redundant": 0.1015625
+      },
+      "8": {
+        "irrelevant": 0.6895833333333333,
+        "n": 120,
+        "novel": 0.13645833333333332,
+        "redundant": 0.17395833333333333
+      }
+    },
+    "hybrid-bge-small": {
+      "16": {
+        "irrelevant": 0.8447916666666667,
+        "n": 120,
+        "novel": 0.0625,
+        "redundant": 0.09270833333333334
+      },
+      "8": {
+        "irrelevant": 0.7083333333333334,
+        "n": 120,
+        "novel": 0.125,
+        "redundant": 0.16666666666666666
+      }
+    },
+    "hybrid-graph-hash-h1": {
+      "16": {
+        "irrelevant": 0.8552083333333333,
+        "n": 120,
+        "novel": 0.06614583333333333,
+        "redundant": 0.07864583333333333
+      },
+      "8": {
+        "irrelevant": 0.7260416666666667,
+        "n": 120,
+        "novel": 0.128125,
+        "redundant": 0.14583333333333334
+      }
+    },
+    "hybrid-graph-hash-h2": {
+      "16": {
+        "irrelevant": 0.8552083333333333,
+        "n": 120,
+        "novel": 0.06614583333333333,
+        "redundant": 0.07864583333333333
+      },
+      "8": {
+        "irrelevant": 0.7260416666666667,
+        "n": 120,
+        "novel": 0.128125,
+        "redundant": 0.14583333333333334
+      }
+    },
+    "hybrid-graph-hash-h3": {
+      "16": {
+        "irrelevant": 0.8552083333333333,
+        "n": 120,
+        "novel": 0.06614583333333333,
+        "redundant": 0.07864583333333333
+      },
+      "8": {
+        "irrelevant": 0.7260416666666667,
+        "n": 120,
+        "novel": 0.128125,
+        "redundant": 0.14583333333333334
+      }
+    },
+    "hybrid-graph-hash-h4": {
+      "16": {
+        "irrelevant": 0.8552083333333333,
+        "n": 120,
+        "novel": 0.06614583333333333,
+        "redundant": 0.07864583333333333
+      },
+      "8": {
+        "irrelevant": 0.7260416666666667,
+        "n": 120,
+        "novel": 0.128125,
+        "redundant": 0.14583333333333334
+      }
+    },
+    "hybrid-hash": {
+      "16": {
+        "irrelevant": 0.8526041666666667,
+        "n": 120,
+        "novel": 0.0625,
+        "redundant": 0.08489583333333334
+      },
+      "8": {
+        "irrelevant": 0.7333333333333333,
+        "n": 120,
+        "novel": 0.12291666666666666,
+        "redundant": 0.14375
+      }
+    },
+    "hybrid-minilm": {
+      "16": {
+        "irrelevant": 0.8494791666666667,
+        "n": 120,
+        "novel": 0.0625,
+        "redundant": 0.08802083333333334
+      },
+      "8": {
+        "irrelevant": 0.7145833333333333,
+        "n": 120,
+        "novel": 0.125,
+        "redundant": 0.16041666666666668
+      }
+    },
+    "sqlite-bm25": {
+      "16": {
+        "irrelevant": 0.8494791666666667,
+        "n": 120,
+        "novel": 0.06302083333333333,
+        "redundant": 0.0875
+      },
+      "8": {
+        "irrelevant": 0.70625,
+        "n": 120,
+        "novel": 0.12604166666666666,
+        "redundant": 0.16770833333333332
+      }
+    }
+  },
+  "report": "samples/experiment-005/005a/scaling-size20/report.json",
+  "reproducibility": {
+    "adjacency-h1": {
+      "different": 0,
+      "identical": 145
+    },
+    "adjacency-h2": {
+      "different": 0,
+      "identical": 145
+    },
+    "adjacency-h3": {
+      "different": 0,
+      "identical": 145
+    },
+    "adjacency-h4": {
+      "different": 0,
+      "identical": 145
+    },
+    "dense-hash": {
+      "different": 0,
+      "identical": 145
+    },
+    "explore-hash-h1": {
+      "different": 0,
+      "identical": 145
+    },
+    "explore-hash-h2": {
+      "different": 0,
+      "identical": 145
+    },
+    "explore-hash-h3": {
+      "different": 0,
+      "identical": 145
+    },
+    "explore-hash-h4": {
+      "different": 0,
+      "identical": 145
+    },
+    "gated-hash": {
+      "different": 0,
+      "identical": 145
+    },
+    "graph-h1": {
+      "different": 0,
+      "identical": 145
+    },
+    "graph-h2": {
+      "different": 0,
+      "identical": 145
+    },
+    "graph-h3": {
+      "different": 0,
+      "identical": 145
+    },
+    "graph-h4": {
+      "different": 0,
+      "identical": 145
+    },
+    "hybrid-graph-hash-h1": {
+      "different": 0,
+      "identical": 145
+    },
+    "hybrid-graph-hash-h2": {
+      "different": 0,
+      "identical": 145
+    },
+    "hybrid-graph-hash-h3": {
+      "different": 0,
+      "identical": 145
+    },
+    "hybrid-graph-hash-h4": {
+      "different": 0,
+      "identical": 145
+    },
+    "hybrid-hash": {
+      "different": 0,
+      "identical": 145
+    },
+    "sqlite-bm25": {
+      "different": 0,
+      "identical": 145
+    },
+    "sqlite-fts": {
+      "different": 0,
+      "identical": 145
+    }
+  },
+  "role": "evaluation",
+  "seeds": [
+    1596162321400007637,
+    5184269885592214845,
+    4359460499325087459,
+    3407378763864197620,
+    5314898032901552244
+  ],
+  "unlimited_exploration": {
+    "adjacency-h1": {
+      "all": {
+        "mean_lines": 8.666666666666666,
+        "median_lines": 8,
+        "n": 120,
+        "path_recall": 0.7916666666666666
+      },
+      "correction": {
+        "mean_lines": 15.9,
+        "median_lines": 12,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 6.56,
+        "median_lines": 6,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 5.36,
+        "median_lines": 5,
+        "n": 25,
+        "path_recall": 0.0
+      },
+      "paraphrase": {
+        "mean_lines": 6.56,
+        "median_lines": 6,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 10.4,
+        "median_lines": 11,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 8.96,
+        "median_lines": 9,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "adjacency-h2": {
+      "all": {
+        "mean_lines": 53.09166666666667,
+        "median_lines": 52,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 64.25,
+        "median_lines": 61,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 50.0,
+        "median_lines": 50,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 50.76,
+        "median_lines": 50,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 50.0,
+        "median_lines": 50,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 52.68,
+        "median_lines": 52,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 44.8,
+        "median_lines": 53,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "adjacency-h3": {
+      "all": {
+        "mean_lines": 106.88333333333334,
+        "median_lines": 106,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 108.7,
+        "median_lines": 110,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 104.44,
+        "median_lines": 104,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 111.56,
+        "median_lines": 111,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 104.44,
+        "median_lines": 104,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 105.64,
+        "median_lines": 106,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 95.8,
+        "median_lines": 90,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "adjacency-h4": {
+      "all": {
+        "mean_lines": 150.08333333333334,
+        "median_lines": 149,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 158.65,
+        "median_lines": 159,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 147.2,
+        "median_lines": 145,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 150.76,
+        "median_lines": 152,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 147.2,
+        "median_lines": 145,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 148.32,
+        "median_lines": 147,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 143.6,
+        "median_lines": 142,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "explore-hash-h1": {
+      "all": {
+        "mean_lines": 22.358333333333334,
+        "median_lines": 22,
+        "n": 120,
+        "path_recall": 0.825
+      },
+      "correction": {
+        "mean_lines": 17.2,
+        "median_lines": 16,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 24.04,
+        "median_lines": 25,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "multihop": {
+        "mean_lines": 24.52,
+        "median_lines": 23,
+        "n": 25,
+        "path_recall": 0.28
+      },
+      "paraphrase": {
+        "mean_lines": 23.6,
+        "median_lines": 24,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "reverse": {
+        "mean_lines": 21.4,
+        "median_lines": 23,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "unanswerable": {
+        "mean_lines": 26.68,
+        "median_lines": 27,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "explore-hash-h2": {
+      "all": {
+        "mean_lines": 43.86666666666667,
+        "median_lines": 47,
+        "n": 120,
+        "path_recall": 0.825
+      },
+      "correction": {
+        "mean_lines": 34.75,
+        "median_lines": 33,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 44.76,
+        "median_lines": 47,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "multihop": {
+        "mean_lines": 50.72,
+        "median_lines": 52,
+        "n": 25,
+        "path_recall": 0.28
+      },
+      "paraphrase": {
+        "mean_lines": 42.76,
+        "median_lines": 47,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "reverse": {
+        "mean_lines": 44.52,
+        "median_lines": 51,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "unanswerable": {
+        "mean_lines": 48.12,
+        "median_lines": 51,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "explore-hash-h3": {
+      "all": {
+        "mean_lines": 60.9,
+        "median_lines": 64,
+        "n": 120,
+        "path_recall": 0.8416666666666667
+      },
+      "correction": {
+        "mean_lines": 50.5,
+        "median_lines": 51,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 60.8,
+        "median_lines": 62,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "multihop": {
+        "mean_lines": 67.0,
+        "median_lines": 68,
+        "n": 25,
+        "path_recall": 0.36
+      },
+      "paraphrase": {
+        "mean_lines": 59.76,
+        "median_lines": 63,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "reverse": {
+        "mean_lines": 64.36,
+        "median_lines": 69,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "unanswerable": {
+        "mean_lines": 66.16,
+        "median_lines": 69,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "explore-hash-h4": {
+      "all": {
+        "mean_lines": 81.53333333333333,
+        "median_lines": 85,
+        "n": 120,
+        "path_recall": 0.8416666666666667
+      },
+      "correction": {
+        "mean_lines": 70.2,
+        "median_lines": 72,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 80.2,
+        "median_lines": 82,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "multihop": {
+        "mean_lines": 88.6,
+        "median_lines": 93,
+        "n": 25,
+        "path_recall": 0.36
+      },
+      "paraphrase": {
+        "mean_lines": 79.48,
+        "median_lines": 81,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "reverse": {
+        "mean_lines": 86.92,
+        "median_lines": 94,
+        "n": 25,
+        "path_recall": 0.96
+      },
+      "unanswerable": {
+        "mean_lines": 88.68,
+        "median_lines": 93,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "graph-h1": {
+      "all": {
+        "mean_lines": 8.15,
+        "median_lines": 8,
+        "n": 120,
+        "path_recall": 0.7916666666666666
+      },
+      "correction": {
+        "mean_lines": 12.8,
+        "median_lines": 9,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 6.56,
+        "median_lines": 6,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 5.36,
+        "median_lines": 5,
+        "n": 25,
+        "path_recall": 0.0
+      },
+      "paraphrase": {
+        "mean_lines": 6.56,
+        "median_lines": 6,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 10.4,
+        "median_lines": 11,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 8.96,
+        "median_lines": 9,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "graph-h2": {
+      "all": {
+        "mean_lines": 35.358333333333334,
+        "median_lines": 34,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 46.2,
+        "median_lines": 45,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 31.8,
+        "median_lines": 32,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 31.28,
+        "median_lines": 31,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 31.8,
+        "median_lines": 32,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 37.88,
+        "median_lines": 38,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 32.28,
+        "median_lines": 30,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "graph-h3": {
+      "all": {
+        "mean_lines": 76.175,
+        "median_lines": 74,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 93.85,
+        "median_lines": 95,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 72.72,
+        "median_lines": 73,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 73.64,
+        "median_lines": 74,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 72.72,
+        "median_lines": 73,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 71.48,
+        "median_lines": 71,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 81.88,
+        "median_lines": 68,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "graph-h4": {
+      "all": {
+        "mean_lines": 120.275,
+        "median_lines": 117,
+        "n": 120,
+        "path_recall": 1.0
+      },
+      "correction": {
+        "mean_lines": 144.1,
+        "median_lines": 143,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 111.72,
+        "median_lines": 113,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 115.16,
+        "median_lines": 114,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "paraphrase": {
+        "mean_lines": 111.72,
+        "median_lines": 113,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 123.44,
+        "median_lines": 124,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 114.4,
+        "median_lines": 107,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "hybrid-graph-hash-h1": {
+      "all": {
+        "mean_lines": 49.791666666666664,
+        "median_lines": 43,
+        "n": 120,
+        "path_recall": 0.9083333333333333
+      },
+      "correction": {
+        "mean_lines": 45.65,
+        "median_lines": 41,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 59.28,
+        "median_lines": 59,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 54.68,
+        "median_lines": 44,
+        "n": 25,
+        "path_recall": 0.56
+      },
+      "paraphrase": {
+        "mean_lines": 48.08,
+        "median_lines": 43,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 40.44,
+        "median_lines": 41,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 56.24,
+        "median_lines": 60,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "hybrid-graph-hash-h2": {
+      "all": {
+        "mean_lines": 98.9,
+        "median_lines": 98,
+        "n": 120,
+        "path_recall": 0.9583333333333334
+      },
+      "correction": {
+        "mean_lines": 88.75,
+        "median_lines": 82,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 105.4,
+        "median_lines": 108,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 103.36,
+        "median_lines": 101,
+        "n": 25,
+        "path_recall": 0.8
+      },
+      "paraphrase": {
+        "mean_lines": 99.24,
+        "median_lines": 101,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 95.72,
+        "median_lines": 97,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 96.28,
+        "median_lines": 102,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "hybrid-graph-hash-h3": {
+      "all": {
+        "mean_lines": 145.425,
+        "median_lines": 145,
+        "n": 120,
+        "path_recall": 0.9666666666666667
+      },
+      "correction": {
+        "mean_lines": 135.9,
+        "median_lines": 134,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 145.24,
+        "median_lines": 146,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 152.4,
+        "median_lines": 152,
+        "n": 25,
+        "path_recall": 0.84
+      },
+      "paraphrase": {
+        "mean_lines": 141.0,
+        "median_lines": 143,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 150.68,
+        "median_lines": 144,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 146.32,
+        "median_lines": 148,
+        "n": 25,
+        "path_recall": null
+      }
+    },
+    "hybrid-graph-hash-h4": {
+      "all": {
+        "mean_lines": 189.50833333333333,
+        "median_lines": 190,
+        "n": 120,
+        "path_recall": 0.9666666666666667
+      },
+      "correction": {
+        "mean_lines": 185.5,
+        "median_lines": 181,
+        "n": 20,
+        "path_recall": 1.0
+      },
+      "direct": {
+        "mean_lines": 188.68,
+        "median_lines": 192,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "multihop": {
+        "mean_lines": 192.28,
+        "median_lines": 193,
+        "n": 25,
+        "path_recall": 0.84
+      },
+      "paraphrase": {
+        "mean_lines": 191.28,
+        "median_lines": 187,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "reverse": {
+        "mean_lines": 189.0,
+        "median_lines": 190,
+        "n": 25,
+        "path_recall": 1.0
+      },
+      "unanswerable": {
+        "mean_lines": 189.8,
+        "median_lines": 190,
+        "n": 25,
+        "path_recall": null
+      }
+    }
+  },
+  "unsupported_traversal": {
+    "graph-h1": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "graph-h2": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "graph-h3": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "graph-h4": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "hybrid-graph-hash-h1": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "hybrid-graph-hash-h2": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "hybrid-graph-hash-h3": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    },
+    "hybrid-graph-hash-h4": {
+      "16": {
+        "mean_false_edges": 0.006896551724137931,
+        "questions": 145,
+        "questions_with_false_edge": 1
+      },
+      "8": {
+        "mean_false_edges": 0.0,
+        "questions": 145,
+        "questions_with_false_edge": 0
+      }
+    }
+  }
+}

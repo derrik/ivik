@@ -1,0 +1,26 @@
+candidates: sqlite-fts, sqlite-bm25, dense-hash, dense-minilm, dense-bge-small, hybrid-hash, hybrid-minilm, hybrid-bge-small, gated-hash, explore-hash-h1, explore-hash-h2, explore-hash-h3, explore-hash-h4, adjacency-h1, adjacency-h2, adjacency-h3, adjacency-h4, graph-h1, graph-h2, graph-h3, graph-h4, hybrid-graph-hash-h1, hybrid-graph-hash-h2, hybrid-graph-hash-h3, hybrid-graph-hash-h4
+sqlite-fts: recall@8=0.000 best recall@1=0.000 path_recall@16=0.000 warm_p50=0.0ms
+sqlite-bm25: recall@8=0.899 best recall@8=0.899 path_recall@16=0.775 warm_p50=0.8ms
+dense-hash: recall@8=0.831 best recall@16=0.885 path_recall@16=0.817 warm_p50=4.3ms
+dense-minilm: recall@8=0.919 best recall@16=0.932 path_recall@16=0.825 warm_p50=8.8ms
+dense-bge-small: recall@8=0.922 best recall@16=0.942 path_recall@16=0.850 warm_p50=11.9ms
+hybrid-hash: recall@8=0.904 best recall@16=0.914 path_recall@16=0.800 warm_p50=5.1ms
+hybrid-minilm: recall@8=0.915 best recall@5=0.915 path_recall@16=0.792 warm_p50=9.7ms
+hybrid-bge-small: recall@8=0.915 best recall@5=0.915 path_recall@16=0.792 warm_p50=12.9ms
+gated-hash: recall@8=0.799 best recall@5=0.799 path_recall@16=0.675 warm_p50=27.3ms
+explore-hash-h1: recall@8=0.832 best recall@16=0.844 path_recall@16=0.792 warm_p50=6.2ms
+explore-hash-h2: recall@8=0.832 best recall@16=0.844 path_recall@16=0.792 warm_p50=7.1ms
+explore-hash-h3: recall@8=0.832 best recall@16=0.844 path_recall@16=0.792 warm_p50=7.9ms
+explore-hash-h4: recall@8=0.832 best recall@16=0.844 path_recall@16=0.792 warm_p50=8.6ms
+adjacency-h1: recall@8=0.915 best recall@5=0.915 path_recall@16=0.792 warm_p50=23.3ms
+adjacency-h2: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=23.7ms
+adjacency-h3: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=25.2ms
+adjacency-h4: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=27.1ms
+graph-h1: recall@8=0.915 best recall@5=0.915 path_recall@16=0.792 warm_p50=10.9ms
+graph-h2: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=10.9ms
+graph-h3: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=11.0ms
+graph-h4: recall@8=0.946 best recall@16=0.954 path_recall@16=0.908 warm_p50=11.1ms
+hybrid-graph-hash-h1: recall@8=0.921 best recall@16=0.938 path_recall@16=0.850 warm_p50=15.4ms
+hybrid-graph-hash-h2: recall@8=0.921 best recall@16=0.938 path_recall@16=0.850 warm_p50=15.4ms
+hybrid-graph-hash-h3: recall@8=0.921 best recall@16=0.938 path_recall@16=0.850 warm_p50=15.7ms
+hybrid-graph-hash-h4: recall@8=0.921 best recall@16=0.938 path_recall@16=0.850 warm_p50=15.7ms

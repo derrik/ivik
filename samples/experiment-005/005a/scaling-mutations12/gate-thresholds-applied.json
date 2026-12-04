@@ -1,0 +1,167 @@
+{
+  "dense-bge-small": {
+    "answerable_supported": 0.768,
+    "balanced_accuracy": 0.8440000000000001,
+    "per_world": {
+      "2782497438069021012": {
+        "answerable_supported": 0.8,
+        "balanced_accuracy": 0.8,
+        "unanswerable_absent": 0.8
+      },
+      "4321357543790896921": {
+        "answerable_supported": 0.76,
+        "balanced_accuracy": 0.88,
+        "unanswerable_absent": 1.0
+      },
+      "5161593758744901626": {
+        "answerable_supported": 0.72,
+        "balanced_accuracy": 0.86,
+        "unanswerable_absent": 1.0
+      },
+      "5956773856789086487": {
+        "answerable_supported": 0.8,
+        "balanced_accuracy": 0.8,
+        "unanswerable_absent": 0.8
+      },
+      "6890460955472619122": {
+        "answerable_supported": 0.76,
+        "balanced_accuracy": 0.88,
+        "unanswerable_absent": 1.0
+      }
+    },
+    "tau": 0.7353877037588109,
+    "unanswerable_absent": 0.92
+  },
+  "dense-hash": {
+    "answerable_supported": 0.216,
+    "balanced_accuracy": 0.608,
+    "per_world": {
+      "2782497438069021012": {
+        "answerable_supported": 0.16,
+        "balanced_accuracy": 0.58,
+        "unanswerable_absent": 1.0
+      },
+      "4321357543790896921": {
+        "answerable_supported": 0.2,
+        "balanced_accuracy": 0.6,
+        "unanswerable_absent": 1.0
+      },
+      "5161593758744901626": {
+        "answerable_supported": 0.2,
+        "balanced_accuracy": 0.6,
+        "unanswerable_absent": 1.0
+      },
+      "5956773856789086487": {
+        "answerable_supported": 0.24,
+        "balanced_accuracy": 0.62,
+        "unanswerable_absent": 1.0
+      },
+      "6890460955472619122": {
+        "answerable_supported": 0.28,
+        "balanced_accuracy": 0.64,
+        "unanswerable_absent": 1.0
+      }
+    },
+    "tau": 0.662756564514956,
+    "unanswerable_absent": 1.0
+  },
+  "dense-minilm": {
+    "answerable_supported": 0.88,
+    "balanced_accuracy": 0.86,
+    "per_world": {
+      "2782497438069021012": {
+        "answerable_supported": 0.92,
+        "balanced_accuracy": 0.96,
+        "unanswerable_absent": 1.0
+      },
+      "4321357543790896921": {
+        "answerable_supported": 0.8,
+        "balanced_accuracy": 0.6000000000000001,
+        "unanswerable_absent": 0.4
+      },
+      "5161593758744901626": {
+        "answerable_supported": 0.92,
+        "balanced_accuracy": 0.8600000000000001,
+        "unanswerable_absent": 0.8
+      },
+      "5956773856789086487": {
+        "answerable_supported": 0.84,
+        "balanced_accuracy": 0.9199999999999999,
+        "unanswerable_absent": 1.0
+      },
+      "6890460955472619122": {
+        "answerable_supported": 0.92,
+        "balanced_accuracy": 0.96,
+        "unanswerable_absent": 1.0
+      }
+    },
+    "tau": 0.6580404053204796,
+    "unanswerable_absent": 0.84
+  },
+  "dense-qwen3-0.6b": {
+    "answerable_supported": 0.92,
+    "balanced_accuracy": 0.96,
+    "per_world": {
+      "2782497438069021012": {
+        "answerable_supported": 0.84,
+        "balanced_accuracy": 0.9199999999999999,
+        "unanswerable_absent": 1.0
+      },
+      "4321357543790896921": {
+        "answerable_supported": 0.96,
+        "balanced_accuracy": 0.98,
+        "unanswerable_absent": 1.0
+      },
+      "5161593758744901626": {
+        "answerable_supported": 1.0,
+        "balanced_accuracy": 1.0,
+        "unanswerable_absent": 1.0
+      },
+      "5956773856789086487": {
+        "answerable_supported": 0.92,
+        "balanced_accuracy": 0.96,
+        "unanswerable_absent": 1.0
+      },
+      "6890460955472619122": {
+        "answerable_supported": 0.88,
+        "balanced_accuracy": 0.94,
+        "unanswerable_absent": 1.0
+      }
+    },
+    "tau": 0.7105852825543338,
+    "unanswerable_absent": 1.0
+  },
+  "sqlite-bm25": {
+    "answerable_supported": 0.848,
+    "balanced_accuracy": 0.5640000000000001,
+    "per_world": {
+      "2782497438069021012": {
+        "answerable_supported": 0.8,
+        "balanced_accuracy": 0.5,
+        "unanswerable_absent": 0.2
+      },
+      "4321357543790896921": {
+        "answerable_supported": 0.84,
+        "balanced_accuracy": 0.62,
+        "unanswerable_absent": 0.4
+      },
+      "5161593758744901626": {
+        "answerable_supported": 0.96,
+        "balanced_accuracy": 0.58,
+        "unanswerable_absent": 0.2
+      },
+      "5956773856789086487": {
+        "answerable_supported": 0.72,
+        "balanced_accuracy": 0.56,
+        "unanswerable_absent": 0.4
+      },
+      "6890460955472619122": {
+        "answerable_supported": 0.92,
+        "balanced_accuracy": 0.56,
+        "unanswerable_absent": 0.2
+      }
+    },
+    "tau": 6.854974046162322,
+    "unanswerable_absent": 0.28
+  }
+}

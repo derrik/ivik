@@ -1,0 +1,123 @@
+CROSSCHECK ok
+retriever                  mh@8    mh@16    all@8   all@16
+sqlite-fts                0.000    0.000    0.000    0.000
+sqlite-bm25               0.000    0.000    0.775    0.775
+dense-hash                0.080    0.120    0.783    0.817
+dense-minilm              0.040    0.160    0.800    0.825
+dense-bge-small           0.080    0.280    0.808    0.850
+hybrid-hash               0.000    0.040    0.792    0.800
+hybrid-minilm             0.000    0.000    0.792    0.792
+hybrid-bge-small          0.000    0.000    0.792    0.792
+gated-hash                0.000    0.000    0.675    0.675
+explore-hash-h1           0.080    0.120    0.783    0.792
+explore-hash-h2           0.080    0.120    0.783    0.792
+explore-hash-h3           0.080    0.120    0.783    0.792
+explore-hash-h4           0.080    0.120    0.783    0.792
+adjacency-h1              0.000    0.000    0.792    0.792
+adjacency-h2              0.440    0.560    0.883    0.908
+adjacency-h3              0.440    0.560    0.883    0.908
+adjacency-h4              0.440    0.560    0.883    0.908
+graph-h1                  0.000    0.000    0.792    0.792
+graph-h2                  0.440    0.560    0.883    0.908
+graph-h3                  0.440    0.560    0.883    0.908
+graph-h4                  0.440    0.560    0.883    0.908
+hybrid-graph-hash-h1      0.160    0.280    0.817    0.850
+hybrid-graph-hash-h2      0.160    0.280    0.817    0.850
+hybrid-graph-hash-h3      0.160    0.280    0.817    0.850
+hybrid-graph-hash-h4      0.160    0.280    0.817    0.850
+H1    graph-h2               - dense-minilm           multihop @8  +0.400 [+0.160, +0.640] *
+H1    graph-h2               - dense-minilm           multihop @16 +0.400 [+0.160, +0.640] *
+H1    graph-h2               - dense-minilm           all      @8  +0.083 [+0.033, +0.133] *
+H1    graph-h2               - dense-hash             multihop @8  +0.360 [+0.080, +0.640] *
+H1    graph-h2               - dense-hash             multihop @16 +0.440 [+0.080, +0.760] *
+H1    graph-h2               - dense-hash             all      @8  +0.100 [+0.058, +0.142] *
+H1    graph-h2               - sqlite-bm25            multihop @8  +0.440 [+0.240, +0.640] *
+H1    graph-h2               - sqlite-bm25            multihop @16 +0.560 [+0.360, +0.760] *
+H1    graph-h2               - sqlite-bm25            all      @8  +0.108 [+0.050, +0.167] *
+H1    adjacency-h2           - dense-minilm           multihop @8  +0.400 [+0.160, +0.640] *
+H1    adjacency-h2           - dense-minilm           multihop @16 +0.400 [+0.160, +0.640] *
+H1    adjacency-h2           - dense-minilm           all      @8  +0.083 [+0.033, +0.133] *
+H1    adjacency-h2           - dense-hash             multihop @8  +0.360 [+0.080, +0.640] *
+H1    adjacency-h2           - dense-hash             multihop @16 +0.440 [+0.080, +0.760] *
+H1    adjacency-h2           - dense-hash             all      @8  +0.100 [+0.058, +0.142] *
+H1    adjacency-h2           - sqlite-bm25            multihop @8  +0.440 [+0.240, +0.640] *
+H1    adjacency-h2           - sqlite-bm25            multihop @16 +0.560 [+0.360, +0.760] *
+H1    adjacency-h2           - sqlite-bm25            all      @8  +0.108 [+0.050, +0.167] *
+H1    explore-hash-h2        - dense-minilm           multihop @8  +0.040 [+0.000, +0.120]
+H1    explore-hash-h2        - dense-minilm           multihop @16 -0.040 [-0.200, +0.120]
+H1    explore-hash-h2        - dense-minilm           all      @8  -0.017 [-0.033, +0.000]
+H1    explore-hash-h2        - dense-hash             multihop @8  +0.000 [+0.000, +0.000]
+H1    explore-hash-h2        - dense-hash             multihop @16 +0.000 [-0.120, +0.120]
+H1    explore-hash-h2        - dense-hash             all      @8  +0.000 [-0.025, +0.025]
+H1    explore-hash-h2        - sqlite-bm25            multihop @8  +0.080 [+0.000, +0.160]
+H1    explore-hash-h2        - sqlite-bm25            multihop @16 +0.120 [+0.040, +0.200] *
+H1    explore-hash-h2        - sqlite-bm25            all      @8  +0.008 [+0.000, +0.025]
+H1    hybrid-graph-hash-h2   - dense-minilm           multihop @8  +0.120 [+0.040, +0.200] *
+H1    hybrid-graph-hash-h2   - dense-minilm           multihop @16 +0.120 [-0.080, +0.280]
+H1    hybrid-graph-hash-h2   - dense-minilm           all      @8  +0.017 [+0.000, +0.033]
+H1    hybrid-graph-hash-h2   - dense-hash             multihop @8  +0.080 [+0.000, +0.160]
+H1    hybrid-graph-hash-h2   - dense-hash             multihop @16 +0.160 [-0.040, +0.360]
+H1    hybrid-graph-hash-h2   - dense-hash             all      @8  +0.033 [+0.008, +0.058] *
+H1    hybrid-graph-hash-h2   - sqlite-bm25            multihop @8  +0.160 [+0.080, +0.200] *
+H1    hybrid-graph-hash-h2   - sqlite-bm25            multihop @16 +0.280 [+0.200, +0.360] *
+H1    hybrid-graph-hash-h2   - sqlite-bm25            all      @8  +0.042 [+0.008, +0.083] *
+H5    graph-h1               - adjacency-h1           multihop @8  +0.000 [+0.000, +0.000]
+H5    graph-h1               - adjacency-h1           multihop @16 +0.000 [+0.000, +0.000]
+H5    graph-h1               - adjacency-h1           all      @8  +0.000 [+0.000, +0.000]
+H5    graph-h1               - adjacency-h1           all      @16 +0.000 [+0.000, +0.000]
+H5    graph-h2               - adjacency-h2           multihop @8  +0.000 [+0.000, +0.000]
+H5    graph-h2               - adjacency-h2           multihop @16 +0.000 [+0.000, +0.000]
+H5    graph-h2               - adjacency-h2           all      @8  +0.000 [+0.000, +0.000]
+H5    graph-h2               - adjacency-h2           all      @16 +0.000 [+0.000, +0.000]
+H5    graph-h3               - adjacency-h3           multihop @8  +0.000 [+0.000, +0.000]
+H5    graph-h3               - adjacency-h3           multihop @16 +0.000 [+0.000, +0.000]
+H5    graph-h3               - adjacency-h3           all      @8  +0.000 [+0.000, +0.000]
+H5    graph-h3               - adjacency-h3           all      @16 +0.000 [+0.000, +0.000]
+H5    graph-h4               - adjacency-h4           multihop @8  +0.000 [+0.000, +0.000]
+H5    graph-h4               - adjacency-h4           multihop @16 +0.000 [+0.000, +0.000]
+H5    graph-h4               - adjacency-h4           all      @8  +0.000 [+0.000, +0.000]
+H5    graph-h4               - adjacency-h4           all      @16 +0.000 [+0.000, +0.000]
+H4    hybrid-graph-hash-h2   - graph-h2               multihop @8  -0.280 [-0.560, -0.040] *
+H4    hybrid-graph-hash-h2   - graph-h2               multihop @16 -0.280 [-0.480, -0.120] *
+H4    hybrid-graph-hash-h2   - graph-h2               all      @8  -0.067 [-0.117, -0.025] *
+H4    hybrid-graph-hash-h2   - dense-hash             multihop @8  +0.080 [+0.000, +0.160]
+H4    hybrid-graph-hash-h2   - dense-hash             multihop @16 +0.160 [-0.040, +0.360]
+H4    hybrid-graph-hash-h2   - dense-hash             all      @8  +0.033 [+0.008, +0.058] *
+hops  explore-hash-h2        - explore-hash-h1        multihop @8  +0.000 [+0.000, +0.000]
+hops  explore-hash-h2        - explore-hash-h1        multihop @16 +0.000 [+0.000, +0.000]
+hops  explore-hash-h2        - explore-hash-h1        all      @8  +0.000 [+0.000, +0.000]
+hops  explore-hash-h3        - explore-hash-h2        multihop @8  +0.000 [+0.000, +0.000]
+hops  explore-hash-h3        - explore-hash-h2        multihop @16 +0.000 [+0.000, +0.000]
+hops  explore-hash-h3        - explore-hash-h2        all      @8  +0.000 [+0.000, +0.000]
+hops  explore-hash-h4        - explore-hash-h3        multihop @8  +0.000 [+0.000, +0.000]
+hops  explore-hash-h4        - explore-hash-h3        multihop @16 +0.000 [+0.000, +0.000]
+hops  explore-hash-h4        - explore-hash-h3        all      @8  +0.000 [+0.000, +0.000]
+hops  adjacency-h2           - adjacency-h1           multihop @8  +0.440 [+0.240, +0.640] *
+hops  adjacency-h2           - adjacency-h1           multihop @16 +0.560 [+0.360, +0.760] *
+hops  adjacency-h2           - adjacency-h1           all      @8  +0.092 [+0.050, +0.133] *
+hops  adjacency-h3           - adjacency-h2           multihop @8  +0.000 [+0.000, +0.000]
+hops  adjacency-h3           - adjacency-h2           multihop @16 +0.000 [+0.000, +0.000]
+hops  adjacency-h3           - adjacency-h2           all      @8  +0.000 [+0.000, +0.000]
+hops  adjacency-h4           - adjacency-h3           multihop @8  +0.000 [+0.000, +0.000]
+hops  adjacency-h4           - adjacency-h3           multihop @16 +0.000 [+0.000, +0.000]
+hops  adjacency-h4           - adjacency-h3           all      @8  +0.000 [+0.000, +0.000]
+hops  graph-h2               - graph-h1               multihop @8  +0.440 [+0.240, +0.640] *
+hops  graph-h2               - graph-h1               multihop @16 +0.560 [+0.360, +0.760] *
+hops  graph-h2               - graph-h1               all      @8  +0.092 [+0.050, +0.133] *
+hops  graph-h3               - graph-h2               multihop @8  +0.000 [+0.000, +0.000]
+hops  graph-h3               - graph-h2               multihop @16 +0.000 [+0.000, +0.000]
+hops  graph-h3               - graph-h2               all      @8  +0.000 [+0.000, +0.000]
+hops  graph-h4               - graph-h3               multihop @8  +0.000 [+0.000, +0.000]
+hops  graph-h4               - graph-h3               multihop @16 +0.000 [+0.000, +0.000]
+hops  graph-h4               - graph-h3               all      @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h2   - hybrid-graph-hash-h1   multihop @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h2   - hybrid-graph-hash-h1   multihop @16 +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h2   - hybrid-graph-hash-h1   all      @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h3   - hybrid-graph-hash-h2   multihop @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h3   - hybrid-graph-hash-h2   multihop @16 +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h3   - hybrid-graph-hash-h2   all      @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h4   - hybrid-graph-hash-h3   multihop @8  +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h4   - hybrid-graph-hash-h3   multihop @16 +0.000 [+0.000, +0.000]
+hops  hybrid-graph-hash-h4   - hybrid-graph-hash-h3   all      @8  +0.000 [+0.000, +0.000]
+H3    gated-hash             - dense-hash             multihop @8  -0.080 [-0.160, +0.000]
+H3    gated-hash             - dense-hash             all      @8  -0.108 [-0.158, -0.083] *

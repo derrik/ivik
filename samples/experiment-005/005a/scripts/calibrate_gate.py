@@ -60,6 +60,9 @@ def apply(taus, report):
     for name, frozen in taus.items():
         tau = math.inf if frozen['always_absent'] else frozen['tau']
         rows = tops(report, name)
+        if not rows:  # retriever not in this report (e.g. skipped at size 20)
+            out[name] = {'skipped': 'not in report', 'tau': frozen['tau']}
+            continue
         out[name] = dict(judge(rows, tau), tau=frozen['tau'])
         by_world = {}
         for seed in sorted({r[0] for r in rows}):
@@ -78,6 +81,9 @@ if __name__ == '__main__':
     with open(out, 'w') as handle:
         json.dump(result, handle, indent=2, sort_keys=True)
     for name, v in result.items():
+        if 'skipped' in v:
+            print('%-18s skipped (%s)' % (name, v['skipped']))
+            continue
         print('%-18s tau=%s supported=%.3f absent=%.3f balanced=%.3f'
               % (name, v['tau'], v['answerable_supported'], v['unanswerable_absent'],
                  v['balanced_accuracy']))

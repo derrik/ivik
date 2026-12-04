@@ -1,0 +1,5453 @@
+{
+  "contrasts": [
+    {
+      "category": "multihop",
+      "ci95": [
+        0.16,
+        0.64
+      ],
+      "estimate": 0.4,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.16,
+        0.64
+      ],
+      "estimate": 0.4,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.03333333333333335,
+        0.1333333333333334
+      ],
+      "estimate": 0.08333333333333337,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.08,
+        0.64
+      ],
+      "estimate": 0.36,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.08,
+        0.76
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.05833333333333339,
+        0.1416666666666667
+      ],
+      "estimate": 0.10000000000000005,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.24000000000000005,
+        0.64
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.36,
+        0.76
+      ],
+      "estimate": 0.56,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.050000000000000065,
+        0.16666666666666669
+      ],
+      "estimate": 0.10833333333333336,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.16,
+        0.64
+      ],
+      "estimate": 0.4,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.16,
+        0.64
+      ],
+      "estimate": 0.4,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 16,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.03333333333333335,
+        0.1333333333333334
+      ],
+      "estimate": 0.08333333333333337,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.08,
+        0.64
+      ],
+      "estimate": 0.36,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.08,
+        0.76
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 16,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.05833333333333339,
+        0.1416666666666667
+      ],
+      "estimate": 0.10000000000000005,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.24000000000000005,
+        0.64
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.36,
+        0.76
+      ],
+      "estimate": 0.56,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 16,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.050000000000000065,
+        0.16666666666666669
+      ],
+      "estimate": 0.10833333333333336,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.12000000000000002
+      ],
+      "estimate": 0.04,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.2,
+        0.12000000000000002
+      ],
+      "estimate": -0.04,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 16,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        -0.03333333333333337,
+        0.0
+      ],
+      "estimate": -0.016666666666666673,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.12000000000000002,
+        0.12000000000000002
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 16,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        -0.024999999999999977,
+        0.024999999999999977
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.16
+      ],
+      "estimate": 0.08,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.04,
+        0.2
+      ],
+      "estimate": 0.12000000000000001,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 16,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.024999999999999977
+      ],
+      "estimate": 0.008333333333333326,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.04,
+        0.2
+      ],
+      "estimate": 0.12000000000000001,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.08,
+        0.28
+      ],
+      "estimate": 0.12000000000000001,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.033333333333333395
+      ],
+      "estimate": 0.016666666666666698,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-minilm",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.16
+      ],
+      "estimate": 0.08,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.04,
+        0.36
+      ],
+      "estimate": 0.16,
+      "excludes_zero": false,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.008333333333333349,
+        0.05833333333333339
+      ],
+      "estimate": 0.03333333333333337,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.08,
+        0.2
+      ],
+      "estimate": 0.16,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.2,
+        0.36
+      ],
+      "estimate": 0.28,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.008333333333333349,
+        0.08333333333333334
+      ],
+      "estimate": 0.0416666666666667,
+      "excludes_zero": true,
+      "family": "H1",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "sqlite-bm25",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h1",
+      "k": 8,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h1",
+      "k": 16,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h1",
+      "k": 8,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h1",
+      "k": 16,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h3",
+      "k": 8,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h3",
+      "k": 16,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h3",
+      "k": 8,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h3",
+      "k": 16,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h4",
+      "k": 8,
+      "second": "adjacency-h4",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h4",
+      "k": 16,
+      "second": "adjacency-h4",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h4",
+      "k": 8,
+      "second": "adjacency-h4",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "H5",
+      "first": "graph-h4",
+      "k": 16,
+      "second": "adjacency-h4",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.56,
+        -0.04
+      ],
+      "estimate": -0.28,
+      "excludes_zero": true,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.4800000000000001,
+        -0.11999999999999997
+      ],
+      "estimate": -0.28,
+      "excludes_zero": true,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        -0.11666666666666674,
+        -0.025
+      ],
+      "estimate": -0.06666666666666668,
+      "excludes_zero": true,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.16
+      ],
+      "estimate": 0.08,
+      "excludes_zero": false,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.04,
+        0.36
+      ],
+      "estimate": 0.16,
+      "excludes_zero": false,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.008333333333333349,
+        0.05833333333333339
+      ],
+      "estimate": 0.03333333333333337,
+      "excludes_zero": true,
+      "family": "H4",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "explore-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h2",
+      "k": 16,
+      "second": "explore-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h2",
+      "k": 8,
+      "second": "explore-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h3",
+      "k": 8,
+      "second": "explore-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h3",
+      "k": 16,
+      "second": "explore-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h3",
+      "k": 8,
+      "second": "explore-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h4",
+      "k": 8,
+      "second": "explore-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h4",
+      "k": 16,
+      "second": "explore-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "explore-hash-h4",
+      "k": 8,
+      "second": "explore-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.24000000000000005,
+        0.64
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.36,
+        0.76
+      ],
+      "estimate": 0.56,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "adjacency-h2",
+      "k": 16,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.050000000000000065,
+        0.1333333333333334
+      ],
+      "estimate": 0.09166666666666672,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "adjacency-h2",
+      "k": 8,
+      "second": "adjacency-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h3",
+      "k": 8,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h3",
+      "k": 16,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h3",
+      "k": 8,
+      "second": "adjacency-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h4",
+      "k": 8,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h4",
+      "k": 16,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "adjacency-h4",
+      "k": 8,
+      "second": "adjacency-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.24000000000000005,
+        0.64
+      ],
+      "estimate": 0.44,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "graph-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.36,
+        0.76
+      ],
+      "estimate": 0.56,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "graph-h2",
+      "k": 16,
+      "second": "graph-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.050000000000000065,
+        0.1333333333333334
+      ],
+      "estimate": 0.09166666666666672,
+      "excludes_zero": true,
+      "family": "hops",
+      "first": "graph-h2",
+      "k": 8,
+      "second": "graph-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h3",
+      "k": 8,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h3",
+      "k": 16,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h3",
+      "k": 8,
+      "second": "graph-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h4",
+      "k": 8,
+      "second": "graph-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h4",
+      "k": 16,
+      "second": "graph-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "graph-h4",
+      "k": 8,
+      "second": "graph-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "hybrid-graph-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h2",
+      "k": 16,
+      "second": "hybrid-graph-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h2",
+      "k": 8,
+      "second": "hybrid-graph-hash-h1",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h3",
+      "k": 8,
+      "second": "hybrid-graph-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h3",
+      "k": 16,
+      "second": "hybrid-graph-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h3",
+      "k": 8,
+      "second": "hybrid-graph-hash-h2",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h4",
+      "k": 8,
+      "second": "hybrid-graph-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h4",
+      "k": 16,
+      "second": "hybrid-graph-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "excludes_zero": false,
+      "family": "hops",
+      "first": "hybrid-graph-hash-h4",
+      "k": 8,
+      "second": "hybrid-graph-hash-h3",
+      "worlds": 5
+    },
+    {
+      "category": "multihop",
+      "ci95": [
+        -0.16,
+        0.0
+      ],
+      "estimate": -0.08,
+      "excludes_zero": false,
+      "family": "H3",
+      "first": "gated-hash",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    },
+    {
+      "category": "all",
+      "ci95": [
+        -0.15833333333333333,
+        -0.08333333333333326
+      ],
+      "estimate": -0.10833333333333328,
+      "excludes_zero": true,
+      "family": "H3",
+      "first": "gated-hash",
+      "k": 8,
+      "second": "dense-hash",
+      "worlds": 5
+    }
+  ],
+  "crosscheck_mismatches": [],
+  "report": "samples/experiment-005/005a/scaling-size20/report.json",
+  "table": {
+    "adjacency-h1": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "adjacency-h2": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "adjacency-h3": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "adjacency-h4": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "dense-bge-small": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5333333333333333,
+          "world_mean": 0.5333333333333334
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.85,
+          "world_mean": 0.85
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7666666666666667,
+          "world_mean": 0.7666666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8083333333333333,
+          "world_mean": 0.8083333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.6,
+          "world_mean": 0.6
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.28,
+          "world_mean": 0.27999999999999997
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.76,
+          "world_mean": 0.76
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "dense-hash": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.8166666666666667,
+          "world_mean": 0.8166666666666667
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7666666666666667,
+          "world_mean": 0.7666666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.88,
+          "world_mean": 0.8800000000000001
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.12,
+          "world_mean": 0.12000000000000002
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      }
+    },
+    "dense-minilm": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.65,
+          "world_mean": 0.65
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.825,
+          "world_mean": 0.825
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.6,
+          "world_mean": 0.6
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.88,
+          "world_mean": 0.8800000000000001
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.16,
+          "world_mean": 0.16
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "explore-hash-h1": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.12,
+          "world_mean": 0.12000000000000002
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      }
+    },
+    "explore-hash-h2": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.12,
+          "world_mean": 0.12000000000000002
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      }
+    },
+    "explore-hash-h3": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.12,
+          "world_mean": 0.12000000000000002
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      }
+    },
+    "explore-hash-h4": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.12,
+          "world_mean": 0.12000000000000002
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      }
+    },
+    "gated-hash": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.625,
+          "world_mean": 0.625
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.675,
+          "world_mean": 0.675
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.6666666666666666,
+          "world_mean": 0.6666666666666667
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.675,
+          "world_mean": 0.675
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.675,
+          "world_mean": 0.675
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.7,
+          "world_mean": 0.7
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "graph-h1": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "graph-h2": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "graph-h3": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "graph-h4": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5,
+          "world_mean": 0.5
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.9083333333333333,
+          "world_mean": 0.9083333333333334
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7416666666666667,
+          "world_mean": 0.7416666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8833333333333333,
+          "world_mean": 0.8833333333333334
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.2,
+          "world_mean": 0.2
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.44,
+          "world_mean": 0.44000000000000006
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-bge-small": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.6083333333333333,
+          "world_mean": 0.6083333333333333
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.5599999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.5599999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.88,
+          "world_mean": 0.8800000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-graph-hash-h1": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.85,
+          "world_mean": 0.85
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8166666666666667,
+          "world_mean": 0.8166666666666667
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.28,
+          "world_mean": 0.28
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.16,
+          "world_mean": 0.16
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-graph-hash-h2": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.85,
+          "world_mean": 0.85
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8166666666666667,
+          "world_mean": 0.8166666666666667
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.28,
+          "world_mean": 0.28
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.16,
+          "world_mean": 0.16
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-graph-hash-h3": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.85,
+          "world_mean": 0.85
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8166666666666667,
+          "world_mean": 0.8166666666666667
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.28,
+          "world_mean": 0.28
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.16,
+          "world_mean": 0.16
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-graph-hash-h4": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.49166666666666664,
+          "world_mean": 0.4916666666666667
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.85,
+          "world_mean": 0.85
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7333333333333333,
+          "world_mean": 0.7333333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.8166666666666667,
+          "world_mean": 0.8166666666666667
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.75,
+          "world_mean": 0.75
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.36,
+          "world_mean": 0.36
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.28,
+          "world_mean": 0.28
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.08,
+          "world_mean": 0.08
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.16,
+          "world_mean": 0.16
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.92,
+          "world_mean": 0.9199999999999999
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.72,
+          "world_mean": 0.72
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-hash": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.6,
+          "world_mean": 0.6
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7166666666666667,
+          "world_mean": 0.7166666666666666
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.95,
+          "world_mean": 0.95
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.5599999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.04,
+          "world_mean": 0.04
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.56
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.84,
+          "world_mean": 0.8400000000000001
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "hybrid-minilm": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5916666666666667,
+          "world_mean": 0.5916666666666666
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.7833333333333333,
+          "world_mean": 0.7833333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.7916666666666666,
+          "world_mean": 0.7916666666666666
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.64,
+          "world_mean": 0.64
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.56,
+          "world_mean": 0.5599999999999999
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "sqlite-bm25": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.5583333333333333,
+          "world_mean": 0.5583333333333333
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.6833333333333333,
+          "world_mean": 0.6833333333333333
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.7,
+          "world_mean": 0.7
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.775,
+          "world_mean": 0.775
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.4,
+          "world_mean": 0.4
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.8,
+          "world_mean": 0.8
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.48,
+          "world_mean": 0.48
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.68,
+          "world_mean": 0.6799999999999999
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.76,
+          "world_mean": 0.76
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.96,
+          "world_mean": 0.96
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 1.0,
+          "world_mean": 1.0
+        }
+      }
+    },
+    "sqlite-fts": {
+      "all": {
+        "1": {
+          "n": 120,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 120,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 120,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 120,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 120,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "correction": {
+        "1": {
+          "n": 20,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 20,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 20,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 20,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 20,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "direct": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "multihop": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "paraphrase": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      },
+      "reverse": {
+        "1": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "16": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "3": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "5": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        },
+        "8": {
+          "n": 25,
+          "pooled": 0.0,
+          "world_mean": 0.0
+        }
+      }
+    }
+  },
+  "worlds": 5
+}

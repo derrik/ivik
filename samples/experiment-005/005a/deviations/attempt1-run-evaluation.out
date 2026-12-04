@@ -1,0 +1,27 @@
+ENVIRONMENT torch=2.15.0+cpu transformers=5.25.1 device=cpu cpu=AMD Ryzen 7 9800X3D 8-Core Processor
+2026-12-04T04:58:20Z == 005a: 20 fresh worlds
+2026-12-04T05:12:47Z == 005a: diagnostics
+2026-12-04T05:13:36Z == 005a-size10: 5 fresh worlds
+Traceback (most recent call last):
+  File "/home/derrik/Code/ivik/ivik.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/derrik/Code/ivik/ivik/cli.py", line 707, in main
+    result = args.func(args)
+             ^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/cli.py", line 371, in _cmd_run_retrieval
+    _study_id, _report, _path, lines = run_retrieval(**values)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/retrieval.py", line 636, in run_retrieval
+    block, rows = evaluate_candidate(name, world, str(corpus_dir),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/retrieval.py", line 258, in evaluate_candidate
+    worker.ingest(corpus_dir, {})
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 184, in ingest
+    self.call('ingest', corpus=str(self.corpus), work=str(self.work),
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 164, in call
+    reply = self._receive()
+            ^^^^^^^^^^^^^^^
+  File "/home/derrik/Code/ivik/ivik/runner/process.py", line 145, in _receive
+    raise WorkerError('candidate worker timed out')
+ivik.runner.process.WorkerError: candidate worker timed out

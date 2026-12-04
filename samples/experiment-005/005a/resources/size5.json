@@ -1,0 +1,154 @@
+{
+  "baseline": {
+    "peak_rss_mib": 22.42578125
+  },
+  "content_lines": 189,
+  "device": "cpu",
+  "documents": 51,
+  "measured_utc": "2026-12-04T05:34:25Z",
+  "model_storage_bytes": {
+    "bge-small": 134412260,
+    "minilm": 91569029,
+    "qwen3-0.6b": 1207471326
+  },
+  "retrievers": {
+    "adjacency-h1": {
+      "ingest_s": 0.00027701002545654774,
+      "mean_query_ms": 2.113067276037202,
+      "peak_rss_mib": 25.29296875
+    },
+    "adjacency-h2": {
+      "ingest_s": 0.00026714103296399117,
+      "mean_query_ms": 2.3006373767516224,
+      "peak_rss_mib": 25.4609375
+    },
+    "adjacency-h3": {
+      "ingest_s": 0.00026720098685473204,
+      "mean_query_ms": 2.863798860524749,
+      "peak_rss_mib": 25.4375
+    },
+    "adjacency-h4": {
+      "ingest_s": 0.0002699960023164749,
+      "mean_query_ms": 3.4855171026469307,
+      "peak_rss_mib": 25.56640625
+    },
+    "dense-bge-small": {
+      "ingest_s": 1.7822609440190718,
+      "mean_query_ms": 5.311397859698226,
+      "peak_rss_mib": 535.703125
+    },
+    "dense-hash": {
+      "ingest_s": 0.007436328916810453,
+      "mean_query_ms": 1.1486403066022641,
+      "peak_rss_mib": 24.2421875
+    },
+    "dense-minilm": {
+      "ingest_s": 1.5708921329351142,
+      "mean_query_ms": 3.2450914832538573,
+      "peak_rss_mib": 501.859375
+    },
+    "dense-qwen3-0.6b": {
+      "ingest_s": 8.44636101310607,
+      "mean_query_ms": 72.69658472244467,
+      "peak_rss_mib": 4082.87890625
+    },
+    "explore-hash-h1": {
+      "ingest_s": 0.022919329931028187,
+      "mean_query_ms": 1.78351362059214,
+      "peak_rss_mib": 25.9609375
+    },
+    "explore-hash-h2": {
+      "ingest_s": 0.023995639057829976,
+      "mean_query_ms": 2.0459762389033003,
+      "peak_rss_mib": 26.2421875
+    },
+    "explore-hash-h3": {
+      "ingest_s": 0.02290224691387266,
+      "mean_query_ms": 2.2960428975458287,
+      "peak_rss_mib": 26.40234375
+    },
+    "explore-hash-h4": {
+      "ingest_s": 0.023846329073421657,
+      "mean_query_ms": 2.5657304795458913,
+      "peak_rss_mib": 26.171875
+    },
+    "gated-hash": {
+      "ingest_s": 0.00030209694523364305,
+      "mean_query_ms": 3.2621885505344332,
+      "peak_rss_mib": 25.51171875
+    },
+    "graph-h1": {
+      "ingest_s": 0.0009715120540931821,
+      "mean_query_ms": 1.0446722755722444,
+      "peak_rss_mib": 23.5
+    },
+    "graph-h2": {
+      "ingest_s": 0.0009541800245642662,
+      "mean_query_ms": 1.1108954123959973,
+      "peak_rss_mib": 23.89453125
+    },
+    "graph-h3": {
+      "ingest_s": 0.0009051980450749397,
+      "mean_query_ms": 1.1822807217209503,
+      "peak_rss_mib": 23.5703125
+    },
+    "graph-h4": {
+      "ingest_s": 0.0009336010552942753,
+      "mean_query_ms": 1.2513281745386533,
+      "peak_rss_mib": 23.765625
+    },
+    "hybrid-bge-small": {
+      "ingest_s": 1.8715654399711639,
+      "mean_query_ms": 5.715819344663158,
+      "peak_rss_mib": 544.171875
+    },
+    "hybrid-graph-hash-h1": {
+      "ingest_s": 0.0010105250403285027,
+      "mean_query_ms": 2.617147963911552,
+      "peak_rss_mib": 25.5546875
+    },
+    "hybrid-graph-hash-h2": {
+      "ingest_s": 0.0009543710621073842,
+      "mean_query_ms": 2.668543690654995,
+      "peak_rss_mib": 25.58203125
+    },
+    "hybrid-graph-hash-h3": {
+      "ingest_s": 0.0010005059884861112,
+      "mean_query_ms": 2.7465468979087366,
+      "peak_rss_mib": 25.3046875
+    },
+    "hybrid-graph-hash-h4": {
+      "ingest_s": 0.0009621239732950926,
+      "mean_query_ms": 2.7854284472313933,
+      "peak_rss_mib": 25.9453125
+    },
+    "hybrid-hash": {
+      "ingest_s": 0.03630444500595331,
+      "mean_query_ms": 1.3811547260988377,
+      "peak_rss_mib": 26.26953125
+    },
+    "hybrid-minilm": {
+      "ingest_s": 1.6706943340832368,
+      "mean_query_ms": 3.5646962090234817,
+      "peak_rss_mib": 501.9765625
+    },
+    "hybrid-qwen3-0.6b": {
+      "ingest_s": 8.468346295994706,
+      "mean_query_ms": 72.43177034201678,
+      "peak_rss_mib": 3982.5078125
+    },
+    "sqlite-bm25": {
+      "ingest_s": 0.0260966980131343,
+      "mean_query_ms": 0.21594882428903003,
+      "peak_rss_mib": 24.28125
+    },
+    "sqlite-fts": {
+      "ingest_s": 0.027762994053773582,
+      "mean_query_ms": 0.009071483308898991,
+      "peak_rss_mib": 24.06640625
+    }
+  },
+  "seed": 1,
+  "size": 5,
+  "vram_mib": 0
+}

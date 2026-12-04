@@ -1,0 +1,26 @@
+REPRO identical for all
+UNLIMITED explore-hash-h1        path_all=0.890 path_multihop=0.54 median_lines=19
+UNLIMITED explore-hash-h2        path_all=0.912 path_multihop=0.65 median_lines=38
+UNLIMITED explore-hash-h3        path_all=0.923 path_multihop=0.7 median_lines=51
+UNLIMITED explore-hash-h4        path_all=0.925 path_multihop=0.7 median_lines=63
+UNLIMITED adjacency-h1           path_all=0.792 path_multihop=0.0 median_lines=8
+UNLIMITED adjacency-h2           path_all=1.000 path_multihop=1.0 median_lines=58
+UNLIMITED adjacency-h3           path_all=1.000 path_multihop=1.0 median_lines=105
+UNLIMITED adjacency-h4           path_all=1.000 path_multihop=1.0 median_lines=133
+UNLIMITED graph-h1               path_all=0.792 path_multihop=0.0 median_lines=7
+UNLIMITED graph-h2               path_all=1.000 path_multihop=1.0 median_lines=39
+UNLIMITED graph-h3               path_all=1.000 path_multihop=1.0 median_lines=75
+UNLIMITED graph-h4               path_all=1.000 path_multihop=1.0 median_lines=108
+UNLIMITED hybrid-graph-hash-h1   path_all=0.977 path_multihop=0.89 median_lines=46
+UNLIMITED hybrid-graph-hash-h2   path_all=0.994 path_multihop=0.97 median_lines=91
+UNLIMITED hybrid-graph-hash-h3   path_all=0.996 path_multihop=0.98 median_lines=117
+UNLIMITED hybrid-graph-hash-h4   path_all=0.998 path_multihop=0.99 median_lines=134
+UNSUPPORTED graph-h1               k=8 mean=0.029 questions=17
+UNSUPPORTED graph-h2               k=8 mean=0.029 questions=17
+UNSUPPORTED graph-h3               k=8 mean=0.029 questions=17
+UNSUPPORTED graph-h4               k=8 mean=0.029 questions=17
+UNSUPPORTED hybrid-graph-hash-h1   k=8 mean=0.009 questions=5
+UNSUPPORTED hybrid-graph-hash-h2   k=8 mean=0.009 questions=5
+UNSUPPORTED hybrid-graph-hash-h3   k=8 mean=0.009 questions=5
+UNSUPPORTED hybrid-graph-hash-h4   k=8 mean=0.009 questions=5
+EXTRACTION {"lives_in": {"correct": 2000, "missing": 0, "incorrect": 0}, "member_of": {"correct": 2000, "missing": 0, "incorrect": 0}, "controlled_by": {"correct": 1000, "missing": 0, "incorrect": 0}, "located_on": {"correct": 1000, "missing": 0, "incorrect": 0}, "in_system": {"correct": 1000, "missing": 0, "incorrect": 0}, "led_by": {"correct": 200, "missing": 0, "incorrect": 0}, "planet_controlled_by": {"correct": 918, "missing": 82, "incorrect": 82}}
