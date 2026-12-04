@@ -282,8 +282,10 @@ rank, hops >= 1 by query-token overlap desc, document asc, line asc; first
   `dense-hash` lines and also enters the graph through their entities.
 
 Every explorer is also accepted by `run-retrieval` and `freeze-retrieval`
-(with exploration and gate measurements, see below) and by `run-lifecycle`
-(incremental add/remove through the worker); defaults are unchanged.
+(with exploration and gate measurements, see below), by `run-lifecycle`
+(incremental add/remove through the worker) and — as `llm-<explorer>` — by
+`run-frontier` and `freeze-frontier` in one-shot mode only (see below);
+defaults are unchanged.
 
 #### `run-retrieval`
 Retrieval-only tournament (no LLM anywhere): every candidate sees the same V3
@@ -358,7 +360,14 @@ and then writes no report.
 End-to-end frontier-LLM evaluation on a V3 world (always benchmark version 3),
 through the isolated inference broker. Candidates: `llm-none` (closed-book),
 `llm-corpus` (full-corpus), `llm-grep` and `llm-sqlite-fts` (one-shot or
-iterative retrieval). Failures (malformed, refusal, timeout, provider errors,
+iterative retrieval), plus `llm-<retriever>` for every registry retriever
+and `llm-<explorer>` for the seventeen explorers. Explorer candidates are
+one-shot only: their evidence is the explorer's top `--retrieval-depth`
+lines for the question text, and with `--retrieval-mode iterative` they are
+rejected before any run is recorded with
+`error: exploration candidates support only one-shot mode: <name>` (exit 2);
+`freeze-frontier` validates the same way. Failures (malformed, refusal,
+timeout, provider errors,
 context/budget/tool limits) count as incorrect and are never excluded.
 
 ```bash

@@ -40,13 +40,16 @@ from .process import CandidateProcess, WorkerError
 MODES = {'llm-none': 'closed-book', 'llm-corpus': 'full-corpus'}
 #: Retrieval candidates and the offline worker that serves them: ``llm-grep``
 #: and ``llm-sqlite-fts`` unchanged, plus ``llm-<retriever>`` for every other
-#: retriever in the registry (Experiment 004).
+#: retriever in the registry (Experiment 004) and ``llm-<explorer>`` for every
+#: explorer (Experiment 005, one-shot only).
 RETRIEVAL_WORKERS = {'llm-grep': 'grep'}
 RETRIEVAL_WORKERS.update({'llm-%s' % name: name
-                          for name in retrieval_registry.RETRIEVER_NAMES})
+                          for name in retrieval_registry.RETRIEVER_NAMES
+                          + retrieval_registry.EXPLORER_NAMES})
 #: Workers whose evidence volume is capped by --retrieval-depth: every new
-#: retriever (one-shot top-K for the question text and per search). ``grep``
-#: and ``sqlite-fts`` keep their historical, uncapped-by-depth behaviour.
+#: retriever and every explorer (one-shot top-K for the question text and per
+#: search). ``grep`` and ``sqlite-fts`` keep their historical, uncapped-by-depth
+#: behaviour.
 DEPTH_WORKERS = frozenset(
     worker for worker in set(RETRIEVAL_WORKERS.values())
     if retrieval_registry.is_retriever(worker) and worker != 'sqlite-fts')
@@ -138,6 +141,11 @@ def parse_candidates(text, retrieval_mode='one-shot'):
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
     if retrieval_mode == 'iterative' and any(n not in RETRIEVAL_WORKERS for n in names):
         raise FrontierError('iterative mode supports only retrieval candidates')
+    if retrieval_mode == 'iterative':
+        for name in names:
+            if RETRIEVAL_WORKERS.get(name) in retrieval_registry.EXPLORER_NAMES:
+                raise FrontierError('exploration candidates support only '
+                                    'one-shot mode: %s' % name)
     return names
 
 
