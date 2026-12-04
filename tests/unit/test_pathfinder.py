@@ -79,6 +79,28 @@ class PathfinderSearch(unittest.TestCase):
                              len(record["pool"]))
             self.assertTrue(record["traversed_relationships"])
 
+    def test_path_selector_keeps_the_later_hop_fact(self):
+        trace = self.root / "trace.json"
+        hits = self.hits(self.search("graph-h2+bm25+path", "--depth", "2",
+                                     "--trace", str(trace)))
+        self.assertEqual([h[2] for h in hits], ["chr.md:6", "port.md:4"])
+        record = json.loads(trace.read_text(encoding="utf-8"))
+        self.assertEqual(record["selected"], ["chr.md:6", "port.md:4"])
+        self.assertIn(["chr.md:6", "port.md:4"],
+                      [path["refs"] for path in record["paths"]])
+
+    def test_adaptive_stops_on_low_marginal_value(self):
+        result = self.search("graph-h2+bm25+adaptive", "--depth", "50")
+        self.assertIn(" stop=low-marginal-value ", result.stdout)
+
+    def test_identity_pool_keeps_entities_without_documents(self):
+        (self.corpus / "port.md").unlink()
+        (self.corpus / "kor.md").unlink()
+        result = self.search("graph-id-h2+hop+top")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("IDENTITY entities=5 heading=3 assertion_only=2 "
+                      "ambiguous=0", result.stdout.splitlines())
+
     def test_errors(self):
         for retriever, extra, message in (
                 ("graph-h2", ("--token-budget", "5"),

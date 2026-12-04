@@ -4,6 +4,7 @@ import sys
 
 from ivik.candidates import CANDIDATES
 from ivik.candidates.common import is_content_line
+from ivik.candidates.identity import BY_NAME as IDENTITY_EXPLORERS
 from ivik.candidates.lexicon import build_lexicon, tokens
 
 
@@ -37,7 +38,8 @@ class ExplorerPool:
 
     def __init__(self, name):
         self.name = name
-        self.explorer = CANDIDATES[name]()
+        factory = IDENTITY_EXPLORERS.get(name) or CANDIDATES[name]
+        self.explorer = factory()
 
     def ingest(self, corpus_dir, config):
         self.explorer.ingest(corpus_dir, config)
@@ -78,7 +80,9 @@ class ExplorerPool:
             seen.add(key)
             lines.append(PoolLine(len(lines), year, document, lineno, text,
                                   int(hop)))
-        lexicon = build_lexicon(self.permitted_docs(as_of))
+        # graph-id explorers expose the identity lexicon of this search.
+        lexicon = getattr(self.explorer, "last_lexicon", None) \
+            or build_lexicon(self.permitted_docs(as_of))
         first = min((item.hop for item in lines), default=0)
         return Exploration(
             lines=lines,
@@ -94,13 +98,12 @@ class ExplorerPool:
                           if trailer.get("hops", 0) < self.explorer.hops
                           else "hop-limit"),
             graph=trailer.get("graph"),
-            identity=None,
-            entity_sources={},
+            identity=getattr(self.explorer, "last_identity", None),
+            entity_sources=getattr(self.explorer, "last_entity_sources", {}),
+            hops=self.explorer.hops,
             ambiguous=sorted(lexicon.ambiguous))
 
 
 def make_pool(name):
-    """Pool by name. ``graph-id-hN`` is registered but not yet implemented."""
-    if name.startswith("graph-id-"):
-        raise NotImplementedError("pool not implemented yet: %s" % name)
+    """Pool by name."""
     return ExplorerPool(name)

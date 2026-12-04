@@ -75,7 +75,8 @@ class PathfinderCandidate(Candidate):
         chosen = self.selector(Request(
             ranked, lines=depth, token_budget=token_budget,
             max_expansions=max_expansions, concepts=concepts,
-            lexicon=found.lexicon, query_entities=found.initial_entities))
+            lexicon=found.lexicon, query_entities=found.initial_entities,
+            max_length=found.hops))
         covered = len(covered_concepts(
             concepts, [line.text for line, _score in chosen.chosen]))
         selected_at = time.perf_counter()

@@ -1,14 +1,14 @@
 """Selection stage: choose evidence under line and token budgets.
 
 A selector takes a :class:`Request` and returns a :class:`Selection`; new
-selectors are added to :data:`SELECTORS`. ``path`` and ``adaptive`` are not
-implemented yet: their registry entries currently select exactly like ``top``.
+selectors are added to :data:`SELECTORS`.
 """
 
 from ivik.candidates.explore import GATE_STOP
 from ivik.candidates.lexicon import tokens
 
 DEFAULT_MAX_EXPANSIONS = 256
+BEAM_WIDTH = 8  #: paths of each length that are extended
 
 
 def query_concepts(query):
@@ -39,7 +39,7 @@ class Request:
 
     def __init__(self, ranked, lines=None, token_budget=None,
                  max_expansions=DEFAULT_MAX_EXPANSIONS, concepts=(),
-                 lexicon=None, query_entities=()):
+                 lexicon=None, query_entities=(), max_length=1):
         self.ranked = ranked
         self.lines = lines                # None: no line limit
         self.token_budget = token_budget  # None: no token limit
@@ -47,6 +47,7 @@ class Request:
         self.concepts = list(concepts)
         self.lexicon = lexicon
         self.query_entities = list(query_entities)
+        self.max_length = max_length      # lines per path (pool hops)
 
 
 class Budget:
@@ -122,9 +123,110 @@ def select_mmr(request):
     return Selection(request, budget)
 
 
+def _mentions(request):
+    """Per ranked position, the entities the line mentions."""
+    return [request.lexicon.mentions(line.text)
+            for line, _score in request.ranked]
+
+
+def _path_record(request, mentions, path):
+    """Trace record of one path (``path``: ranked positions)."""
+    pairs = [request.ranked[i] for i in path]
+    entities = []
+    for i in path:
+        entities.extend(e for e in mentions[i] if e not in entities)
+    return {"refs": [line.ref for line, _score in pairs],
+            "entities": entities,
+            "concepts": covered_concepts(
+                request.concepts, [line.text for line, _score in pairs]),
+            "score": sum(score for _line, score in pairs)}
+
+
+def _path_key(entry):
+    """Covered concepts desc, length asc, summed score desc, refs asc."""
+    _path, record = entry
+    return (-len(record["concepts"]), len(record["refs"]), -record["score"],
+            record["refs"])
+
+
+def _search_paths(request):
+    """Beam search by length: [(positions, record)] in generation order."""
+    mentions = _mentions(request)
+    query = set(request.query_entities)
+    everything = range(len(request.ranked))
+    if query:
+        extensions = ((i,) for i in everything
+                      if query.intersection(mentions[i]))
+    else:
+        extensions = ((i,) for i in everything
+                      if request.ranked[i][0].hop == 0)
+    generated = []
+    for length in range(1, request.max_length + 1):
+        level = []
+        for path in extensions:
+            if len(generated) >= request.max_expansions:
+                return generated
+            entry = (path, _path_record(request, mentions, path))
+            generated.append(entry)
+            level.append(entry)
+        if not level or length == request.max_length:
+            break
+        beam = [path for path, _record in
+                sorted(level, key=_path_key)[:BEAM_WIDTH]]
+        extensions = (
+            path + (i,) for path in beam for i in everything
+            if i not in path
+            and not set(mentions[path[-1]]).isdisjoint(mentions[i]))
+    return generated
+
+
+def select_path(request):
+    budget = Budget(request)
+    taken = set()
+    paths = _search_paths(request)
+    for path, _record in sorted(paths, key=_path_key):
+        new = [i for i in path if i not in taken]
+        if request.lines is not None \
+                and len(budget.chosen) + len(new) > request.lines:
+            continue
+        cost = sum(token_cost(request.ranked[i][0].text) for i in new)
+        if request.token_budget is not None \
+                and budget.tokens + cost > request.token_budget:
+            continue
+        for i in new:
+            budget.offer(request.ranked[i])
+            taken.add(i)
+    for i, pair in enumerate(request.ranked):
+        if budget.full():
+            break
+        if i not in taken:
+            budget.offer(pair)
+    return Selection(request, budget,
+                     paths=[record for _path, record in paths])
+
+
+def select_adaptive(request):
+    budget = Budget(request)
+    covered = set()
+    mentioned = set()
+    low_value = False
+    for pair in request.ranked:
+        if budget.full():
+            break
+        concepts = set(covered_concepts(request.concepts, [pair[0].text]))
+        entities = set(request.lexicon.mentions(pair[0].text))
+        if budget.chosen and concepts <= covered and entities <= mentioned:
+            low_value = True
+            break
+        if budget.offer(pair):
+            covered |= concepts
+            mentioned |= entities
+    return Selection(request, budget, low_value=low_value)
+
+
 SELECTORS = {
     "top": select_top,
     "mmr": select_mmr,
-    "path": select_top,      # hook: not implemented yet
-    "adaptive": select_top,  # hook: not implemented yet
+    "path": select_path,
+    "adaptive": select_adaptive,
 }
