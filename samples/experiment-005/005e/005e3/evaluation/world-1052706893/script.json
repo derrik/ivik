@@ -1,0 +1,431 @@
+{
+  "seed": 1052706893,
+  "entities": {
+    "last_event_year": 14,
+    "C1": "Kraegoubein Gikial",
+    "A": "Vreivreth",
+    "B": "Goumougru",
+    "C2": "Deifiafa Neisteith",
+    "A2": "Vreivreth",
+    "E": "Zazou",
+    "C3": "Tuvubru Kiavouthon",
+    "alias": "Yenvelzor Velyenzor",
+    "C4": "Shudria Pouvidrur",
+    "X1": "Noubriadax",
+    "X2": "Vreivreth",
+    "newcomer": "Broxvelzor Yenvellume",
+    "newcomer_home": "Faesei",
+    "newcomer_faction": "Hovram Covenant",
+    "hub": "Bokan",
+    "hub_document": "set-004.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Kraegoubein Gikial\nYear: 15\n\nIn year 15, Kraegoubein Gikial moved from Vreivreth to Goumougru.\nFrom year 15, Kraegoubein Gikial lives in Goumougru on the planet Vreifeis.\nKraegoubein Gikial no longer lives in Vreivreth.\n",
+    "zz-r2.md": "# Relocation of Kraegoubein Gikial\nYear: 16\n\nIn year 16, Kraegoubein Gikial moved from Goumougru to Vreivreth.\nFrom year 16, Kraegoubein Gikial lives in Vreivreth on the planet Draekrae.\nKraegoubein Gikial no longer lives in Goumougru.\n",
+    "zz-m1.md": "# Relocation of Deifiafa Neisteith\nYear: 15\n\nIn year 15, Deifiafa Neisteith moved from Vreivreth to Zazou.\nFrom year 15, Deifiafa Neisteith lives in Zazou on the planet Mofae.\nDeifiafa Neisteith no longer lives in Vreivreth.\n",
+    "zz-m2.md": "# Census of Zazou\nYear: 15\n\nDeifiafa Neisteith lives in Zazou on the planet Mofae.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nTuvubru Kiavouthon is also known as Yenvelzor Velyenzor.\n",
+    "zz-new.md": "# Broxvelzor Yenvellume\nYear: 17\n\nBroxvelzor Yenvellume is a pilot.\nBroxvelzor Yenvellume is a member of the Hovram Covenant.\nBroxvelzor Yenvellume lives in Faesei on the planet Stepar.\n",
+    "zz-x1.md": "# Report on Shudria Pouvidrur\nYear: 18\n\nFrom year 18, Shudria Pouvidrur lives in Noubriadax on the planet Seishiam.\n",
+    "zz-x2.md": "# Rumour about Shudria Pouvidrur\nYear: 18\n\nFrom year 18, Shudria Pouvidrur lives in Vreivreth on the planet Draekrae.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-004.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Kraegoubein Gikial live?",
+      "as_of": 14,
+      "subject": "Kraegoubein Gikial",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Kraegoubein Gikial live?",
+      "as_of": 15,
+      "subject": "Kraegoubein Gikial",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Kraegoubein Gikial live?",
+      "as_of": 16,
+      "subject": "Kraegoubein Gikial",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which star system is the settlement where Kraegoubein Gikial lives?",
+      "as_of": 16,
+      "subject": "Kraegoubein Gikial",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: Which faction controls the settlement where Kraegoubein Gikial lives?",
+      "as_of": 16,
+      "subject": "Kraegoubein Gikial",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Deifiafa Neisteith live?",
+      "as_of": 14,
+      "subject": "Deifiafa Neisteith",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which settlement does Deifiafa Neisteith live?",
+      "as_of": 15,
+      "subject": "Deifiafa Neisteith",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which star system is the settlement where Deifiafa Neisteith lives?",
+      "as_of": 15,
+      "subject": "Deifiafa Neisteith",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 14: In which settlement does Yenvelzor Velyenzor live?",
+      "as_of": 14,
+      "subject": "Tuvubru Kiavouthon",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 14: Which faction controls the settlement where Yenvelzor Velyenzor lives?",
+      "as_of": 14,
+      "subject": "Tuvubru Kiavouthon",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: In which settlement does Broxvelzor Yenvellume live?",
+      "as_of": 17,
+      "subject": "Broxvelzor Yenvellume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Broxvelzor Yenvellume live?",
+      "as_of": 16,
+      "subject": "Broxvelzor Yenvellume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: Which faction controls the settlement where Broxvelzor Yenvellume lives?",
+      "as_of": 17,
+      "subject": "Broxvelzor Yenvellume",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 18: In which settlement does Shudria Pouvidrur live?",
+      "as_of": 18,
+      "subject": "Shudria Pouvidrur",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Shudria Pouvidrur live?",
+      "as_of": 17,
+      "subject": "Shudria Pouvidrur",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 14: In which star system is the settlement where Gothasheir Shitros lives?",
+      "as_of": 14,
+      "subject": "Gothasheir Shitros",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 14: Which faction controls the settlement where Gothasheir Shitros lives?",
+      "as_of": 14,
+      "subject": "Gothasheir Shitros",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What type of star does the Greidougrex system orbit?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "As of year 14: In which settlement does Babein Sosaen live?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Zaenohum Peisoun?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What type of star does the Stevum system orbit?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Greidougrex system?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "As of year 14: Where does Babein Sosaen currently reside?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "What does Zaenohum Peisoun do for a living?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Stevum system?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Seishiam?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Paezil?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Paezil?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Keperith?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 14: In which star system is the settlement where Zakezouth Niagapith lives?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q021",
+      "scenario": "unrelated",
+      "question": "As of year 14: In which settlement does Zaetror Vrevrar live?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does Babein Sosaen live?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q024",
+      "scenario": "unrelated",
+      "question": "As of year 8: In which settlement does Tesaem Steigron live?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 14: Who leads the settlement Soupeshix?",
+      "as_of": 14,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 8: In which settlement does the leader of the Greidougrex system live?",
+      "as_of": 8,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 13: Which faction controls the Kobru system?",
+      "as_of": 13,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 13: In which settlement does the leader of the Giazer system live?",
+      "as_of": 13,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 5: Which faction controls the Kroumeim system?",
+      "as_of": 5,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "a5ea21affff81713cbd1d3fa89bb5a416ad436d3e8ad25ea0e30e5bb311544d3"
+}

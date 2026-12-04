@@ -1,0 +1,52 @@
+# rt-0007 role=evaluation worlds=5 size=100 mutations=4 config=5053f1482e524b4bad2e0c3524a6580fe34933e0718296f6c87984afe23f8d39
+
+## Complete-path recall: multi-hop | overall, by depth
+candidate                          mh@1   mh@3   mh@5   mh@8   mh@16  mh@32  | all@1   all@3   all@5   all@8   all@16  all@32 
+sqlite-bm25                        0.000  0.000  0.000  0.000  0.000  0.000  | 0.567   0.675   0.692   0.783   0.792   0.792  
+dense-minilm                       0.000  0.000  0.000  0.000  0.080  0.080  | 0.608   0.783   0.792   0.792   0.808   0.808  
+graph-h2                           0.000  0.000  0.000  0.560  0.560  1.000  | 0.475   0.767   0.767   0.908   0.908   1.000  
+adjacency-h2                       0.000  0.000  0.000  0.560  0.560  1.000  | 0.475   0.767   0.767   0.908   0.908   1.000  
+graph-h2+hop+path                  0.000  0.440  1.000  1.000  1.000  1.000  | 0.700   0.883   1.000   1.000   1.000   1.000  
+graph-h2+hash+path                 0.000  1.000  1.000  1.000  1.000  1.000  | 0.683   0.992   1.000   1.000   1.000   1.000  
+
+## Per category @8, precision@8, unanswerable_empty@8
+candidate                          direct     paraphrase reverse    multihop   correction   prec@8 unansE@8
+sqlite-bm25                        0.960      1.000      1.000      0.000      1.000         0.274    0.000
+dense-minilm                       1.000      1.000      1.000      0.000      1.000         0.196    0.000
+graph-h2                           1.000      1.000      1.000      0.560      1.000         0.308    0.000
+adjacency-h2                       1.000      1.000      1.000      0.560      1.000         0.312    0.000
+graph-h2+hop+path                  1.000      1.000      1.000      1.000      1.000         0.338    0.000
+graph-h2+hash+path                 1.000      1.000      1.000      1.000      1.000         0.340    0.000
+
+## Token budgets: path recall (mean lines)
+sqlite-bm25                        b32   0.675 (3.4) b64   0.775 (6.8) b128  0.792 (14.6) b256  0.792 (29.0) b512  0.792 (32.0)
+dense-minilm                       b32   0.783 (3.8) b64   0.792 (8.1) b128  0.808 (16.9) b256  0.808 (30.5) b512  0.808 (32.0)
+graph-h2                           b32   0.650 (2.6) b64   0.800 (6.1) b128  0.908 (13.4) b256  1.000 (28.2) b512  1.000 (31.4)
+adjacency-h2                       b32   0.650 (2.7) b64   0.842 (6.2) b128  0.908 (13.6) b256  0.967 (27.5) b512  1.000 (31.9)
+graph-h2+hop+path                  b32   0.883 (3.9) b64   1.000 (7.2) b128  1.000 (14.2) b256  1.000 (29.0) b512  1.000 (35.9)
+graph-h2+hash+path                 b32   1.000 (3.7) b64   1.000 (7.1) b128  1.000 (14.4) b256  1.000 (29.2) b512  1.000 (35.9)
+
+## Line oracle (overall): observed / oracle [discovery traversal budget selection]
+graph-h2+hop+path                  k1 0.700/0.792 [0 0 25 11]  k3 0.883/1.000 [0 0 0 14]  k5 1.000/1.000 [0 0 0 0]  k8 1.000/1.000 [0 0 0 0]  k16 1.000/1.000 [0 0 0 0]  k32 1.000/1.000 [0 0 0 0]
+graph-h2+hash+path                 k1 0.683/0.792 [0 0 25 13]  k3 0.992/1.000 [0 0 0 1]  k5 1.000/1.000 [0 0 0 0]  k8 1.000/1.000 [0 0 0 0]  k16 1.000/1.000 [0 0 0 0]  k32 1.000/1.000 [0 0 0 0]
+
+## Token oracle (overall): observed / oracle [discovery traversal budget selection]
+graph-h2+hop+path                  b32 0.883/1.000 [0 0 0 14]  b64 1.000/1.000 [0 0 0 0]  b128 1.000/1.000 [0 0 0 0]  b256 1.000/1.000 [0 0 0 0]  b512 1.000/1.000 [0 0 0 0]
+graph-h2+hash+path                 b32 1.000/1.000 [0 0 0 0]  b64 1.000/1.000 [0 0 0 0]  b128 1.000/1.000 [0 0 0 0]  b256 1.000/1.000 [0 0 0 0]  b512 1.000/1.000 [0 0 0 0]
+
+## Cost: ingest_ms cold_ms warm_p50 warm_p95 storage | stages p50 (explore rank select@8) | pool | paths@cap
+sqlite-bm25                             59.2      3.5     3.69     4.95   2199552 | 
+dense-minilm                          5097.8    108.6    33.84    96.83  55480320 | 
+graph-h2                                42.0    218.2   219.21   222.49         0 | 
+adjacency-h2                            29.6    647.1   511.95   520.72         0 | 
+graph-h2+hop+path                       42.2    297.2   306.87   344.97         0 | 248.05 0.54 5.204 | pool 35.2 | cap 0/145
+graph-h2+hash+path                      42.1    298.6   308.98   349.86         0 | 249.23 1.94 5.216 | pool 35.2 | cap 0/145
+
+## Minimum recovering depth (answerable questions): counts by depth, 'none' = not within 32
+sqlite-bm25                        1:68 3:13 5:2 8:11 16:1 32:0 none:25
+dense-minilm                       1:73 3:21 5:1 8:0 16:2 32:0 none:23
+graph-h2                           1:57 3:35 5:0 8:17 16:0 32:11 none:0
+adjacency-h2                       1:57 3:35 5:0 8:17 16:0 32:11 none:0
+graph-h2+hop+path                  1:84 3:22 5:14 8:0 16:0 32:0 none:0
+graph-h2+hash+path                 1:82 3:37 5:1 8:0 16:0 32:0 none:0
+

@@ -1,0 +1,41 @@
+## Scenario path recall (path@16), pooled over worlds
+retriever              move1 y1=B   move2 y2=A   del2 y2=B    del1 y1=A    move1 sys    move2 sys    2src E       drop1 E      drop2 A2     alias res    alias fac    new res      new fac      hub sys pre  hub sys post hub fac pre  hub fac post
+graph-h2               1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.00         1.00         0.00         0.00         0.00        
+adjacency-h2           1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.00         1.00         0.59         0.00         0.00        
+graph-h2+hop+top       1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.00         1.00         0.00         0.00         0.00        
+graph-h2+bm25+path     1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-h2+hop+path      1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-h2+hash+path     1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-id-h2+hop+top    1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.00         1.00         0.00         0.00         0.00        
+graph-id-h2+bm25+path  1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         1.00        
+graph-id-h2+hop+path   1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         1.00        
+adjacency-h2+bm25+path 1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.59         1.00         0.47        
+hybrid-graph-hash-h1+hop-bm25+adaptive 1.00         1.00         1.00         0.90         0.00         0.00         1.00         0.70         0.70         0.00         0.00         1.00         0.00         0.00         0.00         0.00         0.00        
+
+## Scenario path recall (path@all), pooled over worlds
+retriever              move1 y1=B   move2 y2=A   del2 y2=B    del1 y1=A    move1 sys    move2 sys    2src E       drop1 E      drop2 A2     alias res    alias fac    new res      new fac      hub sys pre  hub sys post hub fac pre  hub fac post
+graph-h2               1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+adjacency-h2           1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.59         1.00         0.47        
+graph-h2+hop+top       1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-h2+bm25+path     1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-h2+hop+path      1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-h2+hash+path     1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         0.41        
+graph-id-h2+hop+top    1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         1.00        
+graph-id-h2+bm25+path  1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         1.00        
+graph-id-h2+hop+path   1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.00         1.00         1.00        
+adjacency-h2+bm25+path 1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         1.00         0.59         1.00         0.47        
+hybrid-graph-hash-h1+hop-bm25+adaptive 1.00         1.00         1.00         0.90         0.00         0.00         1.00         0.70         0.70         0.00         0.00         1.00         0.00         0.00         0.00         0.00         0.00        
+
+## Historical probes (all steps) and contradiction visibility
+retriever               hist@16 hist@all conflict@8 conflict@16  stale16   urSame
+graph-h2                   1.00     1.00       1.00       1.00     0.00     0.99
+adjacency-h2               1.00     1.00       1.00       1.00     0.00     0.99
+graph-h2+hop+top           1.00     1.00       1.00       1.00     0.00     0.99
+graph-h2+bm25+path         1.00     1.00       1.00       1.00     0.00     0.98
+graph-h2+hop+path          1.00     1.00       1.00       1.00     0.00     0.99
+graph-h2+hash+path         1.00     1.00       1.00       1.00     0.00     0.98
+graph-id-h2+hop+top        1.00     1.00       1.00       1.00     0.00     0.99
+graph-id-h2+bm25+path      1.00     1.00       1.00       1.00     0.00     0.98
+graph-id-h2+hop+path       1.00     1.00       1.00       1.00     0.00     0.99
+adjacency-h2+bm25+path     1.00     1.00       1.00       1.00     0.00     0.98
+hybrid-graph-hash-h1+hop-bm25+adaptive     0.77     0.77       1.00       1.00     0.01     0.98

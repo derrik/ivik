@@ -1,0 +1,3450 @@
+{
+ "fixtures": {
+  "additive": {
+   "ann": [
+    "Ann Lee",
+    0,
+    "Ann Lee is a pilot.",
+    "Ann Lee is a member of the Night Club."
+   ],
+   "club": [
+    "Night Club",
+    0,
+    "The Night Club is a society."
+   ],
+   "league": [
+    "Star League",
+    0,
+    "The Star League is a society."
+   ],
+   "reg": [
+    "Register 2",
+    2,
+    "Ann Lee is a member of the Star League."
+   ]
+  },
+  "alias-ambiguity": {
+   "ann": [
+    "Ann Lee",
+    0,
+    "Ann Lee is also known as Red.",
+    "Ann Lee lives in Port Zed on the planet Kor."
+   ],
+   "ash": [
+    "Port Ash",
+    0,
+    "Port Ash is controlled by the Blue Guild."
+   ],
+   "blue": [
+    "Blue Guild",
+    0,
+    "The Blue Guild is a faction."
+   ],
+   "bob": [
+    "Bob Ray",
+    0,
+    "Bob Ray is also known as Red.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "cy": [
+    "Cy Moss",
+    0,
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor."
+   ],
+   "kor": [
+    "Kor",
+    0,
+    "Kor is cold."
+   ],
+   "port": [
+    "Port Zed",
+    0,
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "red": [
+    "Red Guild",
+    0,
+    "The Red Guild is a faction."
+   ]
+  },
+  "dated": {
+   "ann": [
+    "Ann Lee",
+    0,
+    "Ann Lee lives in Port Zed on the planet Kor."
+   ],
+   "blue": [
+    "Blue Guild",
+    0,
+    "The Blue Guild is a faction."
+   ],
+   "kor": [
+    "Kor",
+    0,
+    "Kor is cold."
+   ],
+   "port": [
+    "Port Zed",
+    0,
+    "Port Zed is controlled by the Red Guild.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "red": [
+    "Red Guild",
+    0,
+    "The Red Guild is a faction."
+   ]
+  },
+  "hub-deleted": {
+   "ann": [
+    "Ann Lee",
+    0,
+    "Ann Lee is a pilot.",
+    "Ann Lee lives in Port Zed on the planet Kor."
+   ],
+   "kor": [
+    "Kor",
+    0,
+    "Kor is cold."
+   ],
+   "red": [
+    "Red Guild",
+    0,
+    "The Red Guild is a faction.",
+    "Settlements controlled by the Red Guild: Port Zed."
+   ]
+  }
+ },
+ "probes": [
+  [
+   "alias-ambiguity",
+   "ambiguous-alias",
+   "Where does Red live?",
+   0,
+   [],
+   []
+  ],
+  [
+   "alias-ambiguity",
+   "unique-alias",
+   "Where does Zed live?",
+   0,
+   [
+    "Cy Moss lives in Port Ash on the planet Kor."
+   ],
+   []
+  ],
+  [
+   "additive",
+   "before-second-membership",
+   "Which organizations is Ann Lee a member of?",
+   1,
+   [
+    "Ann Lee is a member of the Night Club."
+   ],
+   [
+    "Ann Lee is a member of the Star League."
+   ]
+  ],
+  [
+   "additive",
+   "after-second-membership",
+   "Which organizations is Ann Lee a member of?",
+   3,
+   [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League."
+   ],
+   []
+  ],
+  [
+   "dated",
+   "before-date",
+   "Which faction controls the settlement where Ann Lee lives?",
+   2,
+   [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   [
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ]
+  ],
+  [
+   "dated",
+   "after-date",
+   "Which faction controls the settlement where Ann Lee lives?",
+   3,
+   [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   []
+  ],
+  [
+   "hub-deleted",
+   "hub-path",
+   "Which faction controls the settlement where Ann Lee lives?",
+   0,
+   [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Settlements controlled by the Red Guild: Port Zed."
+   ],
+   []
+  ]
+ ],
+ "results": [
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [],
+    "selected": [],
+    "stop": "pool-exhausted",
+    "sufficiency": "0/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": null,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "The Red Guild is a faction.",
+    "Port Zed is controlled by the Red Guild.",
+    "Ann Lee is also known as Red.",
+    "Bob Ray is also known as Red.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Cy Moss lives in Port Ash on the planet Kor."
+   ],
+   "probe": "ambiguous-alias",
+   "question": "Where does Red live?",
+   "refs": [
+    "red.md:4",
+    "port.md:4",
+    "ann.md:4",
+    "bob.md:4",
+    "ann.md:5",
+    "bob.md:5",
+    "ash.md:4",
+    "cy.md:5"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "The Red Guild is a faction.",
+    "Port Zed is controlled by the Red Guild.",
+    "Ann Lee is also known as Red.",
+    "Bob Ray is also known as Red.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Cy Moss lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [],
+    "pool": [
+     "red.md:4",
+     "ann.md:5",
+     "bob.md:5",
+     "port.md:4",
+     "ann.md:4",
+     "bob.md:4",
+     "ash.md:4",
+     "cy.md:5",
+     "kor.md:4"
+    ],
+    "selected": [
+     "red.md:4",
+     "port.md:4",
+     "ann.md:4",
+     "bob.md:4",
+     "ann.md:5",
+     "bob.md:5",
+     "ash.md:4",
+     "cy.md:5"
+    ],
+    "stop": "line-budget",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Kor is cold."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ann.md:5",
+    "ash.md:4",
+    "bob.md:5",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Kor is cold."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "bob.md:5",
+    "ash.md:4"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "bob.md:5",
+     "ash.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1",
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ash.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ash.md:4",
+     "bob.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Cy Moss is also known as Zed.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Kor is cold."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "cy.md:4",
+    "cy.md:5",
+    "ann.md:5",
+    "ash.md:4",
+    "bob.md:5",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Cy Moss is also known as Zed.",
+    "Cy Moss lives in Port Ash on the planet Kor.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Ash is controlled by the Blue Guild.",
+    "Bob Ray lives in Port Ash on the planet Kor.",
+    "Kor is cold."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "cy.md:4",
+     "cy.md:5",
+     "ann.md:5",
+     "ash.md:4",
+     "bob.md:5",
+     "kor.md:4"
+    ],
+    "selected": [
+     "cy.md:4",
+     "cy.md:5",
+     "ann.md:5",
+     "ash.md:4",
+     "bob.md:5",
+     "kor.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "alias-ambiguity",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Port Zed is controlled by the Red Guild.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Cy Moss is also known as Zed.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "probe": "unique-alias",
+   "question": "Where does Zed live?",
+   "refs": [
+    "port.md:4",
+    "ann.md:5",
+    "cy.md:4",
+    "bob.md:5"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Port Zed is controlled by the Red Guild.",
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Cy Moss is also known as Zed.",
+    "Bob Ray lives in Port Ash on the planet Kor."
+   ],
+   "trace": {
+    "ambiguous": [
+     "Red"
+    ],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Cy Moss"
+    ],
+    "pool": [
+     "ann.md:5",
+     "port.md:4",
+     "bob.md:5",
+     "cy.md:5",
+     "cy.md:4",
+     "ann.md:4",
+     "ash.md:4",
+     "bob.md:4",
+     "kor.md:4",
+     "red.md:4"
+    ],
+    "selected": [
+     "port.md:4",
+     "ann.md:5",
+     "cy.md:4",
+     "bob.md:5"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "2/2"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "club.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 1,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "league.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "ann.md:5"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Star League is a society.",
+    "The Night Club is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "reg.md:4",
+    "ann.md:5",
+    "ann.md:4",
+    "league.md:4",
+    "club.md:4"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a pilot.",
+    "The Star League is a society.",
+    "The Night Club is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "reg.md:4",
+     "ann.md:5",
+     "ann.md:4",
+     "league.md:4",
+     "club.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "ann.md:5",
+    "reg.md:4",
+    "ann.md:4",
+    "club.md:4",
+    "league.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Night Club.",
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a pilot.",
+    "The Night Club is a society.",
+    "The Star League is a society."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "reg.md:4",
+     "ann.md:4",
+     "club.md:4",
+     "league.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "additive",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-second-membership",
+   "question": "Which organizations is Ann Lee a member of?",
+   "refs": [
+    "reg.md:4",
+    "ann.md:5"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee is a member of the Star League.",
+    "Ann Lee is a member of the Night Club."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "reg.md:4",
+     "ann.md:5",
+     "ann.md:4",
+     "league.md:4",
+     "club.md:4"
+    ],
+    "selected": [
+     "reg.md:4",
+     "ann.md:5"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "3/4"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "identity": null,
+   "other_lines": [
+    "From year 3, Port Zed is controlled by the Blue Guild.",
+    "Kor is cold."
+   ],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4",
+    "port.md:5",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild.",
+    "From year 3, Port Zed is controlled by the Blue Guild.",
+    "Kor is cold."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Kor is cold."
+   ],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild.",
+    "Kor is cold."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 1,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4",
+     "kor.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 2,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "The Blue Guild is a faction.",
+    "The Red Guild is a faction."
+   ],
+   "probe": "before-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "blue.md:4",
+    "red.md:4",
+    "port.md:4"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "The Blue Guild is a faction.",
+    "The Red Guild is a faction.",
+    "Port Zed is controlled by the Red Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 1,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "blue.md:4",
+     "red.md:4",
+     "port.md:4",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "blue.md:4",
+     "red.md:4",
+     "port.md:4"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "5/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Port Zed is controlled by the Red Guild.",
+    "Kor is cold."
+   ],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4",
+    "port.md:5",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": true,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild.",
+    "From year 3, Port Zed is controlled by the Blue Guild.",
+    "Kor is cold."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0",
+   "other_lines": [],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:5"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Port Zed is controlled by the Red Guild.",
+    "Kor is cold."
+   ],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "port.md:4",
+    "port.md:5",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": true,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Port Zed is controlled by the Red Guild.",
+    "From year 3, Port Zed is controlled by the Blue Guild.",
+    "Kor is cold."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "port.md:4",
+     "port.md:5",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "port.md:4",
+     "port.md:5",
+     "kor.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "4/6"
+   }
+  },
+  {
+   "as_of": 3,
+   "complete": true,
+   "exit": 0,
+   "fixture": "dated",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "The Blue Guild is a faction.",
+    "The Red Guild is a faction."
+   ],
+   "probe": "after-date",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:4",
+    "blue.md:4",
+    "red.md:4",
+    "port.md:5"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": false,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "The Blue Guild is a faction.",
+    "The Red Guild is a faction.",
+    "From year 3, Port Zed is controlled by the Blue Guild."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:4",
+     "blue.md:4",
+     "red.md:4",
+     "port.md:5",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:4",
+     "blue.md:4",
+     "red.md:4",
+     "port.md:5"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "5/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "Kor is cold."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot.",
+    "Kor is cold."
+   ],
+   "trace": null
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-h2+hash+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "red.md:5"
+   ],
+   "retriever": "graph-id-h2+hop+top",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot.",
+    "Settlements controlled by the Red Guild: Port Zed."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "red.md:5"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "red.md:5"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "5/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "red.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-id-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Settlements controlled by the Red Guild: Port Zed.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "red.md:5"
+    ],
+    "selected": [
+     "ann.md:5",
+     "red.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "5/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": true,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": "IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0",
+   "other_lines": [
+    "Ann Lee is a pilot."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "red.md:5",
+    "ann.md:4"
+   ],
+   "retriever": "graph-id-h2+hop+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Settlements controlled by the Red Guild: Port Zed.",
+    "Ann Lee is a pilot."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "red.md:5"
+    ],
+    "selected": [
+     "ann.md:5",
+     "red.md:5",
+     "ann.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "5/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "Ann Lee is a pilot.",
+    "Kor is cold."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "ann.md:4",
+    "kor.md:4"
+   ],
+   "retriever": "adjacency-h2+bm25+path",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "Ann Lee is a pilot.",
+    "Kor is cold."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "ann.md:4",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "ann.md:4",
+     "kor.md:4"
+    ],
+    "stop": "pool-exhausted",
+    "sufficiency": "3/6"
+   }
+  },
+  {
+   "as_of": 0,
+   "complete": false,
+   "exit": 0,
+   "fixture": "hub-deleted",
+   "forbidden_returned": [],
+   "identity": null,
+   "other_lines": [
+    "The Red Guild is a faction."
+   ],
+   "probe": "hub-path",
+   "question": "Which faction controls the settlement where Ann Lee lives?",
+   "refs": [
+    "ann.md:5",
+    "red.md:4"
+   ],
+   "retriever": "hybrid-graph-hash-h1+hop-bm25+adaptive",
+   "stale_returned": null,
+   "stderr": "",
+   "texts": [
+    "Ann Lee lives in Port Zed on the planet Kor.",
+    "The Red Guild is a faction."
+   ],
+   "trace": {
+    "ambiguous": [],
+    "duplicates": 0,
+    "future_dated": 0,
+    "initial_entities": [
+     "Ann Lee"
+    ],
+    "pool": [
+     "ann.md:5",
+     "red.md:5",
+     "red.md:4",
+     "ann.md:4",
+     "kor.md:4"
+    ],
+    "selected": [
+     "ann.md:5",
+     "red.md:4"
+    ],
+    "stop": "low-marginal-value",
+    "sufficiency": "4/6"
+   }
+  }
+ ]
+}

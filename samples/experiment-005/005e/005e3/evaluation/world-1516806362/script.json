@@ -1,0 +1,398 @@
+{
+  "seed": 1516806362,
+  "entities": {
+    "last_event_year": 8,
+    "C1": "Kadu Fitrum",
+    "A": "Sukrel",
+    "B": "Trousei",
+    "C2": "Vriatri Vrulaen",
+    "A2": "Rousaem",
+    "E": "Taegrar",
+    "C3": "Piabaer Bogria",
+    "alias": "Yenzorbrox Lumelumevel",
+    "C4": "Loheil Zebrisis",
+    "X1": "Fouku",
+    "X2": "Troubal",
+    "newcomer": "Velyenyen Zorlumeopp",
+    "newcomer_home": "Rousaem",
+    "newcomer_faction": "Zukrosos Concord",
+    "hub": "Kavrou",
+    "hub_document": "set-001.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Kadu Fitrum\nYear: 9\n\nIn year 9, Kadu Fitrum moved from Sukrel to Trousei.\nFrom year 9, Kadu Fitrum lives in Trousei on the planet Drizudroux.\nKadu Fitrum no longer lives in Sukrel.\n",
+    "zz-r2.md": "# Relocation of Kadu Fitrum\nYear: 10\n\nIn year 10, Kadu Fitrum moved from Trousei to Sukrel.\nFrom year 10, Kadu Fitrum lives in Sukrel on the planet Zagral.\nKadu Fitrum no longer lives in Trousei.\n",
+    "zz-m1.md": "# Relocation of Vriatri Vrulaen\nYear: 9\n\nIn year 9, Vriatri Vrulaen moved from Rousaem to Taegrar.\nFrom year 9, Vriatri Vrulaen lives in Taegrar on the planet Ravrem.\nVriatri Vrulaen no longer lives in Rousaem.\n",
+    "zz-m2.md": "# Census of Taegrar\nYear: 9\n\nVriatri Vrulaen lives in Taegrar on the planet Ravrem.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nPiabaer Bogria is also known as Yenzorbrox Lumelumevel.\n",
+    "zz-new.md": "# Velyenyen Zorlumeopp\nYear: 11\n\nVelyenyen Zorlumeopp is a pilot.\nVelyenyen Zorlumeopp is a member of the Zukrosos Concord.\nVelyenyen Zorlumeopp lives in Rousaem on the planet Grogrizu.\n",
+    "zz-x1.md": "# Report on Loheil Zebrisis\nYear: 12\n\nFrom year 12, Loheil Zebrisis lives in Fouku on the planet Haedeirus.\n",
+    "zz-x2.md": "# Rumour about Loheil Zebrisis\nYear: 12\n\nFrom year 12, Loheil Zebrisis lives in Troubal on the planet Krathakul.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-001.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 8: In which settlement does Kadu Fitrum live?",
+      "as_of": 8,
+      "subject": "Kadu Fitrum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 9: In which settlement does Kadu Fitrum live?",
+      "as_of": 9,
+      "subject": "Kadu Fitrum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 10: In which settlement does Kadu Fitrum live?",
+      "as_of": 10,
+      "subject": "Kadu Fitrum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 10: In which star system is the settlement where Kadu Fitrum lives?",
+      "as_of": 10,
+      "subject": "Kadu Fitrum",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 10: Which faction controls the settlement where Kadu Fitrum lives?",
+      "as_of": 10,
+      "subject": "Kadu Fitrum",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 8: In which settlement does Vriatri Vrulaen live?",
+      "as_of": 8,
+      "subject": "Vriatri Vrulaen",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 9: In which settlement does Vriatri Vrulaen live?",
+      "as_of": 9,
+      "subject": "Vriatri Vrulaen",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 9: In which star system is the settlement where Vriatri Vrulaen lives?",
+      "as_of": 9,
+      "subject": "Vriatri Vrulaen",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 8: In which settlement does Yenzorbrox Lumelumevel live?",
+      "as_of": 8,
+      "subject": "Piabaer Bogria",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 8: Which faction controls the settlement where Yenzorbrox Lumelumevel lives?",
+      "as_of": 8,
+      "subject": "Piabaer Bogria",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 11: In which settlement does Velyenyen Zorlumeopp live?",
+      "as_of": 11,
+      "subject": "Velyenyen Zorlumeopp",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 10: In which settlement does Velyenyen Zorlumeopp live?",
+      "as_of": 10,
+      "subject": "Velyenyen Zorlumeopp",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 11: Which faction controls the settlement where Velyenyen Zorlumeopp lives?",
+      "as_of": 11,
+      "subject": "Velyenyen Zorlumeopp",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 12: In which settlement does Loheil Zebrisis live?",
+      "as_of": 12,
+      "subject": "Loheil Zebrisis",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 11: In which settlement does Loheil Zebrisis live?",
+      "as_of": 11,
+      "subject": "Loheil Zebrisis",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 8: In which star system is the settlement where Brivreigeis Biaras lives?",
+      "as_of": 8,
+      "subject": "Brivreigeis Biaras",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 8: Which faction controls the settlement where Brivreigeis Biaras lives?",
+      "as_of": 8,
+      "subject": "Brivreigeis Biaras",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 8: In which star system is the settlement where Vuzou Roubotaer lives?",
+      "as_of": 8,
+      "subject": "Vuzou Roubotaer",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 8: Which faction controls the settlement where Vuzou Roubotaer lives?",
+      "as_of": 8,
+      "subject": "Vuzou Roubotaer",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Taenae Brute?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What type of star does the Gouloumo system orbit?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "As of year 8: In which settlement does Troulou Kroumou live?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Taenae Brute do for a living?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Gouloumo system?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "As of year 8: Where does Troulou Kroumou currently reside?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Griathim?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Haedeirus?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Kreithudrei?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q022",
+      "scenario": "unrelated",
+      "question": "As of year 6: Who leads the Brakroun Assembly?",
+      "as_of": 6,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 6: In which settlement does the leader of the Leitraeth system live?",
+      "as_of": 6,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 6: In which settlement does the leader of the Stizouvrae system live?",
+      "as_of": 6,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 6: Which faction controls the Stizouvrae system?",
+      "as_of": 6,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 8: Which faction controls the Drihorian system?",
+      "as_of": 8,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "9892135c7c10d5afcb4edb0d5bcbd6aca4a28a4a540c66281fff39007b188491"
+}

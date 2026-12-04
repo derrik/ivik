@@ -1,0 +1,75 @@
+{
+ "baseline": {
+  "peak_rss_mib": 23.44921875
+ },
+ "candidates": {
+  "adjacency-h2": {
+   "ingest_s": 0.001031740102916956,
+   "mean_query_ms": 24.329325971033036,
+   "peak_rss_mib": 31.99609375,
+   "storage_bytes": 0
+  },
+  "dense-minilm": {
+   "ingest_s": 2.033398764906451,
+   "mean_query_ms": 8.296159208463184,
+   "peak_rss_mib": 514.0703125,
+   "storage_bytes": 2248704
+  },
+  "graph-h2": {
+   "ingest_s": 0.0036178110167384148,
+   "mean_query_ms": 11.01369855540066,
+   "peak_rss_mib": 25.36328125,
+   "storage_bytes": 0
+  },
+  "graph-h2+hash+path": {
+   "ingest_s": 0.0036035538651049137,
+   "mean_query_ms": 32.251827033429315,
+   "peak_rss_mib": 30.15625,
+   "storage_bytes": 0
+  },
+  "graph-h2+hop+path": {
+   "ingest_s": 0.0035651640500873327,
+   "mean_query_ms": 31.01513603830646,
+   "peak_rss_mib": 25.94140625,
+   "storage_bytes": 0
+  },
+  "sqlite-bm25": {
+   "ingest_s": 0.02599341096356511,
+   "mean_query_ms": 0.6246456218048416,
+   "peak_rss_mib": 25.546875,
+   "storage_bytes": 118784
+  }
+ },
+ "depths": [
+  1,
+  3,
+  5,
+  8,
+  16,
+  32
+ ],
+ "device": "cpu",
+ "documents": 194,
+ "load_after": [
+  1.1875,
+  0.61279296875,
+  0.2314453125
+ ],
+ "load_before": [
+  1.2041015625,
+  0.60595703125,
+  0.22705078125
+ ],
+ "measured_utc": "2026-12-04T23:37:31Z",
+ "questions": 29,
+ "seed": 334694127247608511,
+ "size": 20,
+ "token_budgets": [
+  32,
+  64,
+  128,
+  256,
+  512
+ ],
+ "vram_mib": 0
+}

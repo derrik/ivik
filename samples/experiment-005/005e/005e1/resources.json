@@ -1,0 +1,171 @@
+{
+ "baseline": {
+  "peak_rss_mib": 22.6953125
+ },
+ "candidates": {
+  "adjacency-h2": {
+   "ingest_s": 0.0002958010882139206,
+   "mean_query_ms": 2.2569346916058968,
+   "peak_rss_mib": 25.453125,
+   "storage_bytes": 0
+  },
+  "adjacency-h2+bm25+path": {
+   "ingest_s": 0.00028748507611453533,
+   "mean_query_ms": 16.827765619382262,
+   "peak_rss_mib": 26.7890625,
+   "storage_bytes": 0
+  },
+  "adjacency-h2+hop+path": {
+   "ingest_s": 0.00027418090030550957,
+   "mean_query_ms": 16.44266848773535,
+   "peak_rss_mib": 26.3046875,
+   "storage_bytes": 0
+  },
+  "dense-bge-small": {
+   "ingest_s": 1.7758647168520838,
+   "mean_query_ms": 5.194329038455054,
+   "peak_rss_mib": 538.3828125,
+   "storage_bytes": 580608
+  },
+  "dense-hash": {
+   "ingest_s": 0.007338611874729395,
+   "mean_query_ms": 1.0948661425761108,
+   "peak_rss_mib": 24.37109375,
+   "storage_bytes": 387072
+  },
+  "dense-minilm": {
+   "ingest_s": 1.5948364050127566,
+   "mean_query_ms": 3.151431760012076,
+   "peak_rss_mib": 506.671875,
+   "storage_bytes": 580608
+  },
+  "graph-h2": {
+   "ingest_s": 0.0009459001012146473,
+   "mean_query_ms": 1.099241239115082,
+   "peak_rss_mib": 23.8046875,
+   "storage_bytes": 0
+  },
+  "graph-h2+bm25+mmr": {
+   "ingest_s": 0.0009723089169710875,
+   "mean_query_ms": 4.072163141621599,
+   "peak_rss_mib": 24.21875,
+   "storage_bytes": 0
+  },
+  "graph-h2+bm25+path": {
+   "ingest_s": 0.0009805448353290558,
+   "mean_query_ms": 11.746928416963282,
+   "peak_rss_mib": 24.9296875,
+   "storage_bytes": 0
+  },
+  "graph-h2+bm25+top": {
+   "ingest_s": 0.0010101590305566788,
+   "mean_query_ms": 1.8599077513248756,
+   "peak_rss_mib": 24.3046875,
+   "storage_bytes": 0
+  },
+  "graph-h2+hash+path": {
+   "ingest_s": 0.0009860338177531958,
+   "mean_query_ms": 12.030775658786297,
+   "peak_rss_mib": 25.98828125,
+   "storage_bytes": 0
+  },
+  "graph-h2+hop+path": {
+   "ingest_s": 0.0009823581203818321,
+   "mean_query_ms": 11.316814210972396,
+   "peak_rss_mib": 24.59375,
+   "storage_bytes": 0
+  },
+  "graph-h2+hop+top": {
+   "ingest_s": 0.0009599460754543543,
+   "mean_query_ms": 1.5150859293624244,
+   "peak_rss_mib": 24.12109375,
+   "storage_bytes": 0
+  },
+  "graph-h2+minilm+path": {
+   "ingest_s": 0.0009680211078375578,
+   "mean_query_ms": 72.11232965747857,
+   "peak_rss_mib": 496.4296875,
+   "storage_bytes": 0
+  },
+  "graph-id-h2+hop+path": {
+   "ingest_s": 0.0009717680513858795,
+   "mean_query_ms": 11.516919415765281,
+   "peak_rss_mib": 24.83203125,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1": {
+   "ingest_s": 0.0009385559242218733,
+   "mean_query_ms": 2.5052428245544434,
+   "peak_rss_mib": 25.69140625,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1+bm25+mmr": {
+   "ingest_s": 0.0009734509512782097,
+   "mean_query_ms": 6.980205444490601,
+   "peak_rss_mib": 26.45703125,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1+bm25+top": {
+   "ingest_s": 0.0009970450773835182,
+   "mean_query_ms": 3.366051619101701,
+   "peak_rss_mib": 26.5859375,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1+hop+top": {
+   "ingest_s": 0.0009896219708025455,
+   "mean_query_ms": 2.9635355117377533,
+   "peak_rss_mib": 26.21484375,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1+hop-bm25+adaptive": {
+   "ingest_s": 0.000979401869699359,
+   "mean_query_ms": 3.853686001344488,
+   "peak_rss_mib": 26.53125,
+   "storage_bytes": 0
+  },
+  "hybrid-graph-hash-h1+hop-bm25+top": {
+   "ingest_s": 0.0009667391423135996,
+   "mean_query_ms": 3.3692970374149493,
+   "peak_rss_mib": 26.34765625,
+   "storage_bytes": 0
+  },
+  "sqlite-bm25": {
+   "ingest_s": 0.030492275953292847,
+   "mean_query_ms": 0.19704448540919814,
+   "peak_rss_mib": 24.41015625,
+   "storage_bytes": 49152
+  }
+ },
+ "depths": [
+  1,
+  3,
+  5,
+  8,
+  16,
+  32
+ ],
+ "device": "cpu",
+ "documents": 51,
+ "load_after": [
+  1.2041015625,
+  0.60595703125,
+  0.22705078125
+ ],
+ "load_before": [
+  1.26318359375,
+  0.5849609375,
+  0.2138671875
+ ],
+ "measured_utc": "2026-12-04T23:37:17Z",
+ "questions": 29,
+ "seed": 1928647848340931240,
+ "size": 5,
+ "token_budgets": [
+  32,
+  64,
+  128,
+  256,
+  512
+ ],
+ "vram_mib": 0
+}

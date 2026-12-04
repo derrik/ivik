@@ -1,0 +1,391 @@
+{
+  "seed": 1531274411,
+  "entities": {
+    "last_event_year": 10,
+    "C1": "Pouvroun Kroumiath",
+    "A": "Kriazath",
+    "B": "Gotir",
+    "C2": "Vrubruda Raetiteth",
+    "A2": "Gotir",
+    "E": "Farupum",
+    "C3": "Dreigiar Tipiakraes",
+    "alias": "Broxbroxvel Oppzorzor",
+    "C4": "Kraeshegri Gapo",
+    "X1": "Kriazath",
+    "X2": "Farupum",
+    "newcomer": "Oppthimlume Broxyenyen",
+    "newcomer_home": "Drikrusei",
+    "newcomer_faction": "Somux Assembly",
+    "hub": "Shabil",
+    "hub_document": "set-008.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Pouvroun Kroumiath\nYear: 11\n\nIn year 11, Pouvroun Kroumiath moved from Kriazath to Gotir.\nFrom year 11, Pouvroun Kroumiath lives in Gotir on the planet Shamon.\nPouvroun Kroumiath no longer lives in Kriazath.\n",
+    "zz-r2.md": "# Relocation of Pouvroun Kroumiath\nYear: 12\n\nIn year 12, Pouvroun Kroumiath moved from Gotir to Kriazath.\nFrom year 12, Pouvroun Kroumiath lives in Kriazath on the planet Greishae.\nPouvroun Kroumiath no longer lives in Gotir.\n",
+    "zz-m1.md": "# Relocation of Vrubruda Raetiteth\nYear: 11\n\nIn year 11, Vrubruda Raetiteth moved from Gotir to Farupum.\nFrom year 11, Vrubruda Raetiteth lives in Farupum on the planet Dutokias.\nVrubruda Raetiteth no longer lives in Gotir.\n",
+    "zz-m2.md": "# Census of Farupum\nYear: 11\n\nVrubruda Raetiteth lives in Farupum on the planet Dutokias.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nDreigiar Tipiakraes is also known as Broxbroxvel Oppzorzor.\n",
+    "zz-new.md": "# Oppthimlume Broxyenyen\nYear: 13\n\nOppthimlume Broxyenyen is a pilot.\nOppthimlume Broxyenyen is a member of the Somux Assembly.\nOppthimlume Broxyenyen lives in Drikrusei on the planet Mutaer.\n",
+    "zz-x1.md": "# Report on Kraeshegri Gapo\nYear: 14\n\nFrom year 14, Kraeshegri Gapo lives in Kriazath on the planet Greishae.\n",
+    "zz-x2.md": "# Rumour about Kraeshegri Gapo\nYear: 14\n\nFrom year 14, Kraeshegri Gapo lives in Farupum on the planet Dutokias.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-008.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 10: In which settlement does Pouvroun Kroumiath live?",
+      "as_of": 10,
+      "subject": "Pouvroun Kroumiath",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 11: In which settlement does Pouvroun Kroumiath live?",
+      "as_of": 11,
+      "subject": "Pouvroun Kroumiath",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Pouvroun Kroumiath live?",
+      "as_of": 12,
+      "subject": "Pouvroun Kroumiath",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: In which star system is the settlement where Pouvroun Kroumiath lives?",
+      "as_of": 12,
+      "subject": "Pouvroun Kroumiath",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: Which faction controls the settlement where Pouvroun Kroumiath lives?",
+      "as_of": 12,
+      "subject": "Pouvroun Kroumiath",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 10: In which settlement does Vrubruda Raetiteth live?",
+      "as_of": 10,
+      "subject": "Vrubruda Raetiteth",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 11: In which settlement does Vrubruda Raetiteth live?",
+      "as_of": 11,
+      "subject": "Vrubruda Raetiteth",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 11: In which star system is the settlement where Vrubruda Raetiteth lives?",
+      "as_of": 11,
+      "subject": "Vrubruda Raetiteth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 10: In which settlement does Broxbroxvel Oppzorzor live?",
+      "as_of": 10,
+      "subject": "Dreigiar Tipiakraes",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 10: Which faction controls the settlement where Broxbroxvel Oppzorzor lives?",
+      "as_of": 10,
+      "subject": "Dreigiar Tipiakraes",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 13: In which settlement does Oppthimlume Broxyenyen live?",
+      "as_of": 13,
+      "subject": "Oppthimlume Broxyenyen",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 12: In which settlement does Oppthimlume Broxyenyen live?",
+      "as_of": 12,
+      "subject": "Oppthimlume Broxyenyen",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 13: Which faction controls the settlement where Oppthimlume Broxyenyen lives?",
+      "as_of": 13,
+      "subject": "Oppthimlume Broxyenyen",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 14: In which settlement does Kraeshegri Gapo live?",
+      "as_of": 14,
+      "subject": "Kraeshegri Gapo",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 13: In which settlement does Kraeshegri Gapo live?",
+      "as_of": 13,
+      "subject": "Kraeshegri Gapo",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 10: In which star system is the settlement where Draetimes Gresem lives?",
+      "as_of": 10,
+      "subject": "Draetimes Gresem",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 10: Which faction controls the settlement where Draetimes Gresem lives?",
+      "as_of": 10,
+      "subject": "Draetimes Gresem",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 10: In which star system is the settlement where Geirom Druloben lives?",
+      "as_of": 10,
+      "subject": "Geirom Druloben",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 10: Which faction controls the settlement where Geirom Druloben lives?",
+      "as_of": 10,
+      "subject": "Geirom Druloben",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Niafei Veibruth?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction controls Krivreigo?",
+      "as_of": 1,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Niafei Veibruth do for a living?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction holds control of Krivreigo?",
+      "as_of": 1,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Shamon?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Riathaemeis?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Zalus?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Feifeivrous?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 10: Who leads the Traetru Union?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction controls the Luros system?",
+      "as_of": 1,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which settlement does the leader of the Shaethia system live?",
+      "as_of": 7,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which settlement does the leader of the Doubras system live?",
+      "as_of": 10,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction controls the Tikrer system?",
+      "as_of": 1,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "c0bd29567a99b02d5f8d47447673f7862519aa918cc097f9a05ecf794d996a66"
+}

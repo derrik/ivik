@@ -1,0 +1,77 @@
+alias-ambiguity  ambiguous-alias            graph-h2                                 as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            adjacency-h2                             as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            graph-h2+hop+top                         as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            graph-h2+bm25+path                       as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            graph-h2+hop+path                        as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            graph-h2+hash+path                       as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            graph-id-h2+hop+top                      as_of=0 complete=None forbidden=- stale=None hits=0 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  ambiguous-alias            graph-id-h2+bm25+path                    as_of=0 complete=None forbidden=- stale=None hits=0 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  ambiguous-alias            graph-id-h2+hop+path                     as_of=0 complete=None forbidden=- stale=None hits=0 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  ambiguous-alias            adjacency-h2+bm25+path                   as_of=0 complete=None forbidden=- stale=None hits=0 
+alias-ambiguity  ambiguous-alias            hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=0 complete=None forbidden=- stale=None hits=8 
+alias-ambiguity  unique-alias               graph-h2                                 as_of=0 complete=True forbidden=- stale=None hits=4 
+alias-ambiguity  unique-alias               adjacency-h2                             as_of=0 complete=True forbidden=- stale=None hits=6 
+alias-ambiguity  unique-alias               graph-h2+hop+top                         as_of=0 complete=True forbidden=- stale=None hits=4 
+alias-ambiguity  unique-alias               graph-h2+bm25+path                       as_of=0 complete=True forbidden=- stale=None hits=4 
+alias-ambiguity  unique-alias               graph-h2+hop+path                        as_of=0 complete=True forbidden=- stale=None hits=4 
+alias-ambiguity  unique-alias               graph-h2+hash+path                       as_of=0 complete=True forbidden=- stale=None hits=4 
+alias-ambiguity  unique-alias               graph-id-h2+hop+top                      as_of=0 complete=True forbidden=- stale=None hits=4 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  unique-alias               graph-id-h2+bm25+path                    as_of=0 complete=True forbidden=- stale=None hits=4 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  unique-alias               graph-id-h2+hop+path                     as_of=0 complete=True forbidden=- stale=None hits=4 IDENTITY entities=8 heading=8 assertion_only=0 ambiguous=1
+alias-ambiguity  unique-alias               adjacency-h2+bm25+path                   as_of=0 complete=True forbidden=- stale=None hits=6 
+alias-ambiguity  unique-alias               hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=0 complete=False forbidden=- stale=None hits=4 
+additive         before-second-membership   graph-h2                                 as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   adjacency-h2                             as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   graph-h2+hop+top                         as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   graph-h2+bm25+path                       as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   graph-h2+hop+path                        as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   graph-h2+hash+path                       as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   graph-id-h2+hop+top                      as_of=1 complete=True forbidden=- stale=None hits=3 IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0
+additive         before-second-membership   graph-id-h2+bm25+path                    as_of=1 complete=True forbidden=- stale=None hits=3 IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0
+additive         before-second-membership   graph-id-h2+hop+path                     as_of=1 complete=True forbidden=- stale=None hits=3 IDENTITY entities=3 heading=3 assertion_only=0 ambiguous=0
+additive         before-second-membership   adjacency-h2+bm25+path                   as_of=1 complete=True forbidden=- stale=None hits=3 
+additive         before-second-membership   hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=1 complete=True forbidden=- stale=None hits=1 
+additive         after-second-membership    graph-h2                                 as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    adjacency-h2                             as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    graph-h2+hop+top                         as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    graph-h2+bm25+path                       as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    graph-h2+hop+path                        as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    graph-h2+hash+path                       as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    graph-id-h2+hop+top                      as_of=3 complete=True forbidden=- stale=None hits=5 IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0
+additive         after-second-membership    graph-id-h2+bm25+path                    as_of=3 complete=True forbidden=- stale=None hits=5 IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0
+additive         after-second-membership    graph-id-h2+hop+path                     as_of=3 complete=True forbidden=- stale=None hits=5 IDENTITY entities=4 heading=4 assertion_only=0 ambiguous=0
+additive         after-second-membership    adjacency-h2+bm25+path                   as_of=3 complete=True forbidden=- stale=None hits=5 
+additive         after-second-membership    hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=3 complete=True forbidden=- stale=None hits=2 
+dated            before-date                graph-h2                                 as_of=2 complete=True forbidden=- stale=None hits=2 
+dated            before-date                adjacency-h2                             as_of=2 complete=True forbidden=['From year 3, Port Zed is controlled by the Blue Guild.'] stale=None hits=4 
+dated            before-date                graph-h2+hop+top                         as_of=2 complete=True forbidden=- stale=None hits=2 
+dated            before-date                graph-h2+bm25+path                       as_of=2 complete=True forbidden=- stale=None hits=2 
+dated            before-date                graph-h2+hop+path                        as_of=2 complete=True forbidden=- stale=None hits=2 
+dated            before-date                graph-h2+hash+path                       as_of=2 complete=True forbidden=- stale=None hits=2 
+dated            before-date                graph-id-h2+hop+top                      as_of=2 complete=True forbidden=- stale=None hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            before-date                graph-id-h2+bm25+path                    as_of=2 complete=True forbidden=- stale=None hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            before-date                graph-id-h2+hop+path                     as_of=2 complete=True forbidden=- stale=None hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            before-date                adjacency-h2+bm25+path                   as_of=2 complete=True forbidden=- stale=None hits=3 
+dated            before-date                hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=2 complete=True forbidden=- stale=None hits=4 
+dated            after-date                 graph-h2                                 as_of=3 complete=True forbidden=- stale=False hits=2 
+dated            after-date                 adjacency-h2                             as_of=3 complete=True forbidden=- stale=True hits=4 
+dated            after-date                 graph-h2+hop+top                         as_of=3 complete=True forbidden=- stale=False hits=2 
+dated            after-date                 graph-h2+bm25+path                       as_of=3 complete=True forbidden=- stale=False hits=2 
+dated            after-date                 graph-h2+hop+path                        as_of=3 complete=True forbidden=- stale=False hits=2 
+dated            after-date                 graph-h2+hash+path                       as_of=3 complete=True forbidden=- stale=False hits=2 
+dated            after-date                 graph-id-h2+hop+top                      as_of=3 complete=True forbidden=- stale=False hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            after-date                 graph-id-h2+bm25+path                    as_of=3 complete=True forbidden=- stale=False hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            after-date                 graph-id-h2+hop+path                     as_of=3 complete=True forbidden=- stale=False hits=2 IDENTITY entities=5 heading=5 assertion_only=0 ambiguous=0
+dated            after-date                 adjacency-h2+bm25+path                   as_of=3 complete=True forbidden=- stale=True hits=4 
+dated            after-date                 hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=3 complete=True forbidden=- stale=False hits=4 
+hub-deleted      hub-path                   graph-h2                                 as_of=0 complete=False forbidden=- stale=None hits=2 
+hub-deleted      hub-path                   adjacency-h2                             as_of=0 complete=False forbidden=- stale=None hits=3 
+hub-deleted      hub-path                   graph-h2+hop+top                         as_of=0 complete=False forbidden=- stale=None hits=2 
+hub-deleted      hub-path                   graph-h2+bm25+path                       as_of=0 complete=False forbidden=- stale=None hits=2 
+hub-deleted      hub-path                   graph-h2+hop+path                        as_of=0 complete=False forbidden=- stale=None hits=2 
+hub-deleted      hub-path                   graph-h2+hash+path                       as_of=0 complete=False forbidden=- stale=None hits=2 
+hub-deleted      hub-path                   graph-id-h2+hop+top                      as_of=0 complete=True forbidden=- stale=None hits=3 IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0
+hub-deleted      hub-path                   graph-id-h2+bm25+path                    as_of=0 complete=True forbidden=- stale=None hits=3 IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0
+hub-deleted      hub-path                   graph-id-h2+hop+path                     as_of=0 complete=True forbidden=- stale=None hits=3 IDENTITY entities=4 heading=3 assertion_only=1 ambiguous=0
+hub-deleted      hub-path                   adjacency-h2+bm25+path                   as_of=0 complete=False forbidden=- stale=None hits=3 
+hub-deleted      hub-path                   hybrid-graph-hash-h1+hop-bm25+adaptive   as_of=0 complete=False forbidden=- stale=None hits=2 

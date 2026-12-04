@@ -1,0 +1,361 @@
+{
+  "seed": 1522441078,
+  "entities": {
+    "last_event_year": 13,
+    "C1": "Hedar Veiluthux",
+    "A": "Shiagraepol",
+    "B": "Maestuth",
+    "C2": "Komeiniar Peihix",
+    "A2": "Maestuth",
+    "E": "Podox",
+    "C3": "Reihi Kaeni",
+    "alias": "Oppyenlume Broxbroxzor",
+    "C4": "Tibedux Shudri",
+    "X1": "Pouniazam",
+    "X2": "Nupux",
+    "newcomer": "Yenthimvel Oppvelbrox",
+    "newcomer_home": "Mobre",
+    "newcomer_faction": "Daesaex Collective",
+    "hub": "Zakrovax",
+    "hub_document": "set-005.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Hedar Veiluthux\nYear: 14\n\nIn year 14, Hedar Veiluthux moved from Shiagraepol to Maestuth.\nFrom year 14, Hedar Veiluthux lives in Maestuth on the planet Traetron.\nHedar Veiluthux no longer lives in Shiagraepol.\n",
+    "zz-r2.md": "# Relocation of Hedar Veiluthux\nYear: 15\n\nIn year 15, Hedar Veiluthux moved from Maestuth to Shiagraepol.\nFrom year 15, Hedar Veiluthux lives in Shiagraepol on the planet Puthon.\nHedar Veiluthux no longer lives in Maestuth.\n",
+    "zz-m1.md": "# Relocation of Komeiniar Peihix\nYear: 14\n\nIn year 14, Komeiniar Peihix moved from Maestuth to Podox.\nFrom year 14, Komeiniar Peihix lives in Podox on the planet Heivria.\nKomeiniar Peihix no longer lives in Maestuth.\n",
+    "zz-m2.md": "# Census of Podox\nYear: 14\n\nKomeiniar Peihix lives in Podox on the planet Heivria.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nReihi Kaeni is also known as Oppyenlume Broxbroxzor.\n",
+    "zz-new.md": "# Yenthimvel Oppvelbrox\nYear: 16\n\nYenthimvel Oppvelbrox is a pilot.\nYenthimvel Oppvelbrox is a member of the Daesaex Collective.\nYenthimvel Oppvelbrox lives in Mobre on the planet Thoutreis.\n",
+    "zz-x1.md": "# Report on Tibedux Shudri\nYear: 17\n\nFrom year 17, Tibedux Shudri lives in Pouniazam on the planet Sokriar.\n",
+    "zz-x2.md": "# Rumour about Tibedux Shudri\nYear: 17\n\nFrom year 17, Tibedux Shudri lives in Nupux on the planet Zeimeithor.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-005.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Hedar Veiluthux live?",
+      "as_of": 13,
+      "subject": "Hedar Veiluthux",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Hedar Veiluthux live?",
+      "as_of": 14,
+      "subject": "Hedar Veiluthux",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Hedar Veiluthux live?",
+      "as_of": 15,
+      "subject": "Hedar Veiluthux",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which star system is the settlement where Hedar Veiluthux lives?",
+      "as_of": 15,
+      "subject": "Hedar Veiluthux",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: Which faction controls the settlement where Hedar Veiluthux lives?",
+      "as_of": 15,
+      "subject": "Hedar Veiluthux",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Komeiniar Peihix live?",
+      "as_of": 13,
+      "subject": "Komeiniar Peihix",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Komeiniar Peihix live?",
+      "as_of": 14,
+      "subject": "Komeiniar Peihix",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which star system is the settlement where Komeiniar Peihix lives?",
+      "as_of": 14,
+      "subject": "Komeiniar Peihix",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 13: In which settlement does Oppyenlume Broxbroxzor live?",
+      "as_of": 13,
+      "subject": "Reihi Kaeni",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 13: Which faction controls the settlement where Oppyenlume Broxbroxzor lives?",
+      "as_of": 13,
+      "subject": "Reihi Kaeni",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Yenthimvel Oppvelbrox live?",
+      "as_of": 16,
+      "subject": "Yenthimvel Oppvelbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Yenthimvel Oppvelbrox live?",
+      "as_of": 15,
+      "subject": "Yenthimvel Oppvelbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: Which faction controls the settlement where Yenthimvel Oppvelbrox lives?",
+      "as_of": 16,
+      "subject": "Yenthimvel Oppvelbrox",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Tibedux Shudri live?",
+      "as_of": 17,
+      "subject": "Tibedux Shudri",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Tibedux Shudri live?",
+      "as_of": 16,
+      "subject": "Tibedux Shudri",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Bohiagrus Boku lives?",
+      "as_of": 13,
+      "subject": "Bohiagrus Boku",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Bohiagrus Boku lives?",
+      "as_of": 13,
+      "subject": "Bohiagrus Boku",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Leifeix Giarisa?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Leifeix Giarisa do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Zeimeithor?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Ristex?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Lazagres?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q018",
+      "scenario": "unrelated",
+      "question": "As of year 9: In which star system is the settlement where Zokrul Lebrus lives?",
+      "as_of": 9,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 7: Which faction controls the settlement where Brudreiteir Brugael lives?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q021",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which settlement does Brudreiteir Brugael live?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 13: Who leads the Brebrour Assembly?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 3: Who leads the settlement Veibor?",
+      "as_of": 3,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which settlement does the leader of the Roveir system live?",
+      "as_of": 7,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "e46a24df8471197ba43694399a9c8c33ae1cb94572ecedc42d06cf189971b11e"
+}

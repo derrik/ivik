@@ -1,0 +1,398 @@
+{
+  "seed": 1980607253,
+  "entities": {
+    "last_event_year": 16,
+    "C1": "Raemul Vreibum",
+    "A": "Broshe",
+    "B": "Groustul",
+    "C2": "Kraegox Pouveli",
+    "A2": "Napiagu",
+    "E": "Broshe",
+    "C3": "Riatroul Niteth",
+    "alias": "Thimzoropp Broxbroxyen",
+    "C4": "Shetous Diakre",
+    "X1": "Kreitraetrux",
+    "X2": "Paetrin",
+    "newcomer": "Velthimyen Thimzorzor",
+    "newcomer_home": "Napiagu",
+    "newcomer_faction": "Histial Directorate",
+    "hub": "Vubrax",
+    "hub_document": "set-005.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Raemul Vreibum\nYear: 17\n\nIn year 17, Raemul Vreibum moved from Broshe to Groustul.\nFrom year 17, Raemul Vreibum lives in Groustul on the planet Staedaen.\nRaemul Vreibum no longer lives in Broshe.\n",
+    "zz-r2.md": "# Relocation of Raemul Vreibum\nYear: 18\n\nIn year 18, Raemul Vreibum moved from Groustul to Broshe.\nFrom year 18, Raemul Vreibum lives in Broshe on the planet Vreitrae.\nRaemul Vreibum no longer lives in Groustul.\n",
+    "zz-m1.md": "# Relocation of Kraegox Pouveli\nYear: 17\n\nIn year 17, Kraegox Pouveli moved from Napiagu to Broshe.\nFrom year 17, Kraegox Pouveli lives in Broshe on the planet Vreitrae.\nKraegox Pouveli no longer lives in Napiagu.\n",
+    "zz-m2.md": "# Census of Broshe\nYear: 17\n\nKraegox Pouveli lives in Broshe on the planet Vreitrae.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nRiatroul Niteth is also known as Thimzoropp Broxbroxyen.\n",
+    "zz-new.md": "# Velthimyen Thimzorzor\nYear: 19\n\nVelthimyen Thimzorzor is a pilot.\nVelthimyen Thimzorzor is a member of the Histial Directorate.\nVelthimyen Thimzorzor lives in Napiagu on the planet Taesishith.\n",
+    "zz-x1.md": "# Report on Shetous Diakre\nYear: 20\n\nFrom year 20, Shetous Diakre lives in Kreitraetrux on the planet Gulebith.\n",
+    "zz-x2.md": "# Rumour about Shetous Diakre\nYear: 20\n\nFrom year 20, Shetous Diakre lives in Paetrin on the planet Mifidan.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-005.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Raemul Vreibum live?",
+      "as_of": 16,
+      "subject": "Raemul Vreibum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 17: In which settlement does Raemul Vreibum live?",
+      "as_of": 17,
+      "subject": "Raemul Vreibum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: In which settlement does Raemul Vreibum live?",
+      "as_of": 18,
+      "subject": "Raemul Vreibum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: In which star system is the settlement where Raemul Vreibum lives?",
+      "as_of": 18,
+      "subject": "Raemul Vreibum",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: Which faction controls the settlement where Raemul Vreibum lives?",
+      "as_of": 18,
+      "subject": "Raemul Vreibum",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 16: In which settlement does Kraegox Pouveli live?",
+      "as_of": 16,
+      "subject": "Kraegox Pouveli",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 17: In which settlement does Kraegox Pouveli live?",
+      "as_of": 17,
+      "subject": "Kraegox Pouveli",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 17: In which star system is the settlement where Kraegox Pouveli lives?",
+      "as_of": 17,
+      "subject": "Kraegox Pouveli",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 16: In which settlement does Thimzoropp Broxbroxyen live?",
+      "as_of": 16,
+      "subject": "Riatroul Niteth",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 16: Which faction controls the settlement where Thimzoropp Broxbroxyen lives?",
+      "as_of": 16,
+      "subject": "Riatroul Niteth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 19: In which settlement does Velthimyen Thimzorzor live?",
+      "as_of": 19,
+      "subject": "Velthimyen Thimzorzor",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 18: In which settlement does Velthimyen Thimzorzor live?",
+      "as_of": 18,
+      "subject": "Velthimyen Thimzorzor",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 19: Which faction controls the settlement where Velthimyen Thimzorzor lives?",
+      "as_of": 19,
+      "subject": "Velthimyen Thimzorzor",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 20: In which settlement does Shetous Diakre live?",
+      "as_of": 20,
+      "subject": "Shetous Diakre",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 19: In which settlement does Shetous Diakre live?",
+      "as_of": 19,
+      "subject": "Shetous Diakre",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 16: In which star system is the settlement where Koukro Tomein lives?",
+      "as_of": 16,
+      "subject": "Koukro Tomein",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 16: Which faction controls the settlement where Koukro Tomein lives?",
+      "as_of": 16,
+      "subject": "Koukro Tomein",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 16: In which star system is the settlement where Mousheil Danaebroth lives?",
+      "as_of": 16,
+      "subject": "Mousheil Danaebroth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 16: Which faction controls the settlement where Mousheil Danaebroth lives?",
+      "as_of": 16,
+      "subject": "Mousheil Danaebroth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the climate of Staedaen?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "As of year 16: In which settlement does Neli Bugaebux live?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the climate of Gulebith?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Staedaen have?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "As of year 16: Where does Neli Bugaebux currently reside?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Gulebith have?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Staedaen?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Nebrer?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Mifidan?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Gulebith?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q020",
+      "scenario": "unrelated",
+      "question": "As of year 4: Which faction controls the settlement where Baesupex Virutril lives?",
+      "as_of": 4,
+      "available": true
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 4: Who leads the settlement Breivol?",
+      "as_of": 4,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 16: Who leads the settlement Fetel?",
+      "as_of": 16,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which settlement does the leader of the Vrustom system live?",
+      "as_of": 7,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "73d6204b4768d3126316868c2b92fb7a3f1572e8506c3aeb1ccafa15d57331c3"
+}

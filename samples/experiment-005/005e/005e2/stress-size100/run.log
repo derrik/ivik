@@ -1,0 +1,105 @@
+RETRIEVAL rt-0007 role=evaluation worlds=5 questions=145
+WORLD seed=3871215679475024367 questions=29 world_hash=1babfa9d915a78033c430cd8e1d373d518ab8d3b4d906e8290fa5e650cff1e57 corpus_hash=6f7a948e9870f57cfcb39f2ed25ba68b9970310cceca6a15888494caafb54370 benchmark_hash=ed47a8f14801178c990c726735cf2d524b9380631cbae71db3060afac3c8acfd
+WORLD seed=4217086457675287980 questions=29 world_hash=dc73a8ad9e41317bab3fb84edcdb6c56df8dbb024cc75f3a952cce538fb2303b corpus_hash=e6adf489da425e0c09673e059f700f582b07bc6cfb5c65cf34ae9696c37c9585 benchmark_hash=d75ab2f4eba9a131b74f391edb0d8d9d9d064444a719649bc5daa1a4bff90474
+WORLD seed=4953975977441760295 questions=29 world_hash=c2f4e06731e626ce1b1ba9dc1e6b661ba31dbe0ab60844ac8e39eb27af3bd547 corpus_hash=1fe4974f547560cc9581efe98ac32e5592ed07c0e236c027e082ec3028d84c06 benchmark_hash=ac7223e7296d04d1de56ae5a2a63ede605d4e9a1e2f5638aaecbbff5c54d82a4
+WORLD seed=6085892559732259243 questions=29 world_hash=de34c68373903316dd4cb4a666072834e5884e50cc9120d2bfd781da073f83f2 corpus_hash=dec11d8e8ffb8eebb2383aa364b5bd76aff8771283449a3698b8111df1d89fb5 benchmark_hash=00597ab53f3e993bf42bcda03d625e67683ae27f8f29ee8d24e9579f6153e362
+WORLD seed=5457609188449151321 questions=29 world_hash=f2be1a295bf4f060558f341d285681a58f3ff02ed3a75aa39d00ad29dcf9933f corpus_hash=760bedb612d7c4d8b273b6b8eabfc37581cdcb4df2a599667c5e52d6126277db benchmark_hash=7f73fdceabec92f0d3efc423e770d3347e70df8a20f46860266736640a8b5b66
+DEPTH sqlite-bm25 k=1 recall=0.624 precision=0.658 path_recall=0.567 unanswerable_empty=0.000
+DEPTH sqlite-bm25 k=3 recall=0.799 precision=0.481 path_recall=0.675 unanswerable_empty=0.000
+DEPTH sqlite-bm25 k=5 recall=0.815 precision=0.353 path_recall=0.692 unanswerable_empty=0.000
+DEPTH sqlite-bm25 k=8 recall=0.907 precision=0.274 path_recall=0.783 unanswerable_empty=0.000
+DEPTH sqlite-bm25 k=16 recall=0.915 precision=0.148 path_recall=0.792 unanswerable_empty=0.000
+DEPTH sqlite-bm25 k=32 recall=0.915 precision=0.074 path_recall=0.792 unanswerable_empty=0.000
+BUDGET sqlite-bm25 tokens=32 recall=0.799 precision=0.433 path_recall=0.675 mean_lines=3.408
+BUDGET sqlite-bm25 tokens=64 recall=0.899 precision=0.304 path_recall=0.775 mean_lines=6.825
+BUDGET sqlite-bm25 tokens=128 recall=0.915 precision=0.166 path_recall=0.792 mean_lines=14.558
+BUDGET sqlite-bm25 tokens=256 recall=0.915 precision=0.082 path_recall=0.792 mean_lines=29.042
+BUDGET sqlite-bm25 tokens=512 recall=0.915 precision=0.074 path_recall=0.792 mean_lines=32.000
+COST sqlite-bm25 ingest_ms=59.197 cold_ms=3.515 warm_p50_ms=3.695 warm_p95_ms=4.946 storage_bytes=2199552
+DEPTH dense-minilm k=1 recall=0.694 precision=0.742 path_recall=0.608 unanswerable_empty=0.000
+DEPTH dense-minilm k=3 recall=0.903 precision=0.414 path_recall=0.783 unanswerable_empty=0.000
+DEPTH dense-minilm k=5 recall=0.915 precision=0.293 path_recall=0.792 unanswerable_empty=0.000
+DEPTH dense-minilm k=8 recall=0.915 precision=0.196 path_recall=0.792 unanswerable_empty=0.000
+DEPTH dense-minilm k=16 recall=0.922 precision=0.106 path_recall=0.808 unanswerable_empty=0.000
+DEPTH dense-minilm k=32 recall=0.922 precision=0.057 path_recall=0.808 unanswerable_empty=0.000
+BUDGET dense-minilm tokens=32 recall=0.903 precision=0.363 path_recall=0.783 mean_lines=3.767
+BUDGET dense-minilm tokens=64 recall=0.915 precision=0.203 path_recall=0.792 mean_lines=8.142
+BUDGET dense-minilm tokens=128 recall=0.922 precision=0.104 path_recall=0.808 mean_lines=16.908
+BUDGET dense-minilm tokens=256 recall=0.922 precision=0.061 path_recall=0.808 mean_lines=30.475
+BUDGET dense-minilm tokens=512 recall=0.922 precision=0.057 path_recall=0.808 mean_lines=32.000
+COST dense-minilm ingest_ms=5097.763 cold_ms=108.610 warm_p50_ms=33.844 warm_p95_ms=96.828 storage_bytes=55480320
+DEPTH graph-h2 k=1 recall=0.475 precision=0.475 path_recall=0.475 unanswerable_empty=0.000
+DEPTH graph-h2 k=3 recall=0.890 precision=0.514 path_recall=0.767 unanswerable_empty=0.000
+DEPTH graph-h2 k=5 recall=0.890 precision=0.402 path_recall=0.767 unanswerable_empty=0.000
+DEPTH graph-h2 k=8 recall=0.954 precision=0.308 path_recall=0.908 unanswerable_empty=0.000
+DEPTH graph-h2 k=16 recall=0.954 precision=0.172 path_recall=0.908 unanswerable_empty=0.000
+DEPTH graph-h2 k=32 recall=1.000 precision=0.099 path_recall=1.000 unanswerable_empty=0.000
+BUDGET graph-h2 tokens=32 recall=0.774 precision=0.545 path_recall=0.650 mean_lines=2.633
+BUDGET graph-h2 tokens=64 recall=0.918 precision=0.360 path_recall=0.800 mean_lines=6.142
+BUDGET graph-h2 tokens=128 recall=0.954 precision=0.198 path_recall=0.908 mean_lines=13.442
+BUDGET graph-h2 tokens=256 recall=1.000 precision=0.105 path_recall=1.000 mean_lines=28.242
+BUDGET graph-h2 tokens=512 recall=1.000 precision=0.099 path_recall=1.000 mean_lines=31.442
+COST graph-h2 ingest_ms=42.024 cold_ms=218.249 warm_p50_ms=219.210 warm_p95_ms=222.492 storage_bytes=0
+EXPLORE graph-h2 steps_mean=2.000 entities_mean=3.972
+DEPTH adjacency-h2 k=1 recall=0.475 precision=0.475 path_recall=0.475 unanswerable_empty=0.000
+DEPTH adjacency-h2 k=3 recall=0.890 precision=0.514 path_recall=0.767 unanswerable_empty=0.000
+DEPTH adjacency-h2 k=5 recall=0.890 precision=0.402 path_recall=0.767 unanswerable_empty=0.000
+DEPTH adjacency-h2 k=8 recall=0.954 precision=0.312 path_recall=0.908 unanswerable_empty=0.000
+DEPTH adjacency-h2 k=16 recall=0.954 precision=0.171 path_recall=0.908 unanswerable_empty=0.000
+DEPTH adjacency-h2 k=32 recall=1.000 precision=0.096 path_recall=1.000 unanswerable_empty=0.000
+BUDGET adjacency-h2 tokens=32 recall=0.774 precision=0.531 path_recall=0.650 mean_lines=2.675
+BUDGET adjacency-h2 tokens=64 recall=0.932 precision=0.362 path_recall=0.842 mean_lines=6.225
+BUDGET adjacency-h2 tokens=128 recall=0.954 precision=0.197 path_recall=0.908 mean_lines=13.617
+BUDGET adjacency-h2 tokens=256 recall=0.983 precision=0.109 path_recall=0.967 mean_lines=27.492
+BUDGET adjacency-h2 tokens=512 recall=1.000 precision=0.096 path_recall=1.000 mean_lines=31.850
+COST adjacency-h2 ingest_ms=29.558 cold_ms=647.085 warm_p50_ms=511.951 warm_p95_ms=520.722 storage_bytes=0
+EXPLORE adjacency-h2 steps_mean=2.000 entities_mean=8.041
+DEPTH graph-h2+hop+path k=1 recall=0.824 precision=0.908 path_recall=0.700 unanswerable_empty=0.000
+DEPTH graph-h2+hop+path k=3 recall=0.961 precision=0.561 path_recall=0.883 unanswerable_empty=0.000
+DEPTH graph-h2+hop+path k=5 recall=1.000 precision=0.448 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hop+path k=8 recall=1.000 precision=0.338 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hop+path k=16 recall=1.000 precision=0.200 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hop+path k=32 recall=1.000 precision=0.102 path_recall=1.000 unanswerable_empty=0.000
+BUDGET graph-h2+hop+path tokens=32 recall=0.961 precision=0.471 path_recall=0.883 mean_lines=3.917
+BUDGET graph-h2+hop+path tokens=64 recall=1.000 precision=0.362 path_recall=1.000 mean_lines=7.175
+BUDGET graph-h2+hop+path tokens=128 recall=1.000 precision=0.222 path_recall=1.000 mean_lines=14.208
+BUDGET graph-h2+hop+path tokens=256 recall=1.000 precision=0.111 path_recall=1.000 mean_lines=29.025
+BUDGET graph-h2+hop+path tokens=512 recall=1.000 precision=0.093 path_recall=1.000 mean_lines=35.908
+COST graph-h2+hop+path ingest_ms=42.240 cold_ms=297.233 warm_p50_ms=306.875 warm_p95_ms=344.967 storage_bytes=0
+PATHFIND graph-h2+hop+path pool_mean=35.172 duplicates_mean=0.000 explore_ms_p50=248.048 rank_ms_p50=0.543 select_ms_p50=57.388
+ORACLE graph-h2+hop+path k=1 observed=0.700 oracle=0.792 gap=0.092 discovery=0 traversal=0 budget=25 selection=11
+ORACLE graph-h2+hop+path k=3 observed=0.883 oracle=1.000 gap=0.117 discovery=0 traversal=0 budget=0 selection=14
+ORACLE graph-h2+hop+path k=5 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hop+path k=8 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hop+path k=16 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hop+path k=32 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hop+path b=32 observed=0.883 oracle=1.000 gap=0.117 discovery=0 traversal=0 budget=0 selection=14
+TOKEN-ORACLE graph-h2+hop+path b=64 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hop+path b=128 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hop+path b=256 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hop+path b=512 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+DEPTH graph-h2+hash+path k=1 recall=0.807 precision=0.892 path_recall=0.683 unanswerable_empty=0.000
+DEPTH graph-h2+hash+path k=3 recall=0.992 precision=0.589 path_recall=0.992 unanswerable_empty=0.000
+DEPTH graph-h2+hash+path k=5 recall=1.000 precision=0.452 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hash+path k=8 recall=1.000 precision=0.340 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hash+path k=16 recall=1.000 precision=0.200 path_recall=1.000 unanswerable_empty=0.000
+DEPTH graph-h2+hash+path k=32 recall=1.000 precision=0.102 path_recall=1.000 unanswerable_empty=0.000
+BUDGET graph-h2+hash+path tokens=32 recall=1.000 precision=0.506 path_recall=1.000 mean_lines=3.700
+BUDGET graph-h2+hash+path tokens=64 recall=1.000 precision=0.367 path_recall=1.000 mean_lines=7.117
+BUDGET graph-h2+hash+path tokens=128 recall=1.000 precision=0.221 path_recall=1.000 mean_lines=14.392
+BUDGET graph-h2+hash+path tokens=256 recall=1.000 precision=0.109 path_recall=1.000 mean_lines=29.175
+BUDGET graph-h2+hash+path tokens=512 recall=1.000 precision=0.093 path_recall=1.000 mean_lines=35.917
+COST graph-h2+hash+path ingest_ms=42.094 cold_ms=298.632 warm_p50_ms=308.983 warm_p95_ms=349.864 storage_bytes=0
+PATHFIND graph-h2+hash+path pool_mean=35.172 duplicates_mean=0.000 explore_ms_p50=249.235 rank_ms_p50=1.944 select_ms_p50=57.651
+ORACLE graph-h2+hash+path k=1 observed=0.683 oracle=0.792 gap=0.108 discovery=0 traversal=0 budget=25 selection=13
+ORACLE graph-h2+hash+path k=3 observed=0.992 oracle=1.000 gap=0.008 discovery=0 traversal=0 budget=0 selection=1
+ORACLE graph-h2+hash+path k=5 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hash+path k=8 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hash+path k=16 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+ORACLE graph-h2+hash+path k=32 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hash+path b=32 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hash+path b=64 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hash+path b=128 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hash+path b=256 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+TOKEN-ORACLE graph-h2+hash+path b=512 observed=1.000 oracle=1.000 gap=0.000 discovery=0 traversal=0 budget=0 selection=0
+REPORT /home/derrik/.local/share/ivik/exp005e/retrieval/rt-0007/report.json

@@ -1,0 +1,412 @@
+{
+  "seed": 901258037,
+  "entities": {
+    "last_event_year": 15,
+    "C1": "Fouthoux Griagraege",
+    "A": "Troushur",
+    "B": "Kaelix",
+    "C2": "Shaethouth Shuhiar",
+    "A2": "Houhotu",
+    "E": "Dreibos",
+    "C3": "Stohas Thaepemul",
+    "alias": "Velyenzor Lumebroxyen",
+    "C4": "Dratrir Boroux",
+    "X1": "Vabifoul",
+    "X2": "Dreibos",
+    "newcomer": "Lumeyenbrox Oppbroxopp",
+    "newcomer_home": "Vabifoul",
+    "newcomer_faction": "Hosun Syndicate",
+    "hub": "Treireigrein",
+    "hub_document": "set-010.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Fouthoux Griagraege\nYear: 16\n\nIn year 16, Fouthoux Griagraege moved from Troushur to Kaelix.\nFrom year 16, Fouthoux Griagraege lives in Kaelix on the planet Pipal.\nFouthoux Griagraege no longer lives in Troushur.\n",
+    "zz-r2.md": "# Relocation of Fouthoux Griagraege\nYear: 17\n\nIn year 17, Fouthoux Griagraege moved from Kaelix to Troushur.\nFrom year 17, Fouthoux Griagraege lives in Troushur on the planet Pizeim.\nFouthoux Griagraege no longer lives in Kaelix.\n",
+    "zz-m1.md": "# Relocation of Shaethouth Shuhiar\nYear: 16\n\nIn year 16, Shaethouth Shuhiar moved from Houhotu to Dreibos.\nFrom year 16, Shaethouth Shuhiar lives in Dreibos on the planet Grounaem.\nShaethouth Shuhiar no longer lives in Houhotu.\n",
+    "zz-m2.md": "# Census of Dreibos\nYear: 16\n\nShaethouth Shuhiar lives in Dreibos on the planet Grounaem.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nStohas Thaepemul is also known as Velyenzor Lumebroxyen.\n",
+    "zz-new.md": "# Lumeyenbrox Oppbroxopp\nYear: 18\n\nLumeyenbrox Oppbroxopp is a pilot.\nLumeyenbrox Oppbroxopp is a member of the Hosun Syndicate.\nLumeyenbrox Oppbroxopp lives in Vabifoul on the planet Bouthi.\n",
+    "zz-x1.md": "# Report on Dratrir Boroux\nYear: 19\n\nFrom year 19, Dratrir Boroux lives in Vabifoul on the planet Bouthi.\n",
+    "zz-x2.md": "# Rumour about Dratrir Boroux\nYear: 19\n\nFrom year 19, Dratrir Boroux lives in Dreibos on the planet Grounaem.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-010.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Fouthoux Griagraege live?",
+      "as_of": 15,
+      "subject": "Fouthoux Griagraege",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Fouthoux Griagraege live?",
+      "as_of": 16,
+      "subject": "Fouthoux Griagraege",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 17: In which settlement does Fouthoux Griagraege live?",
+      "as_of": 17,
+      "subject": "Fouthoux Griagraege",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 17: In which star system is the settlement where Fouthoux Griagraege lives?",
+      "as_of": 17,
+      "subject": "Fouthoux Griagraege",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 17: Which faction controls the settlement where Fouthoux Griagraege lives?",
+      "as_of": 17,
+      "subject": "Fouthoux Griagraege",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 15: In which settlement does Shaethouth Shuhiar live?",
+      "as_of": 15,
+      "subject": "Shaethouth Shuhiar",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 16: In which settlement does Shaethouth Shuhiar live?",
+      "as_of": 16,
+      "subject": "Shaethouth Shuhiar",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 16: In which star system is the settlement where Shaethouth Shuhiar lives?",
+      "as_of": 16,
+      "subject": "Shaethouth Shuhiar",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 15: In which settlement does Velyenzor Lumebroxyen live?",
+      "as_of": 15,
+      "subject": "Stohas Thaepemul",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 15: Which faction controls the settlement where Velyenzor Lumebroxyen lives?",
+      "as_of": 15,
+      "subject": "Stohas Thaepemul",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 18: In which settlement does Lumeyenbrox Oppbroxopp live?",
+      "as_of": 18,
+      "subject": "Lumeyenbrox Oppbroxopp",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 17: In which settlement does Lumeyenbrox Oppbroxopp live?",
+      "as_of": 17,
+      "subject": "Lumeyenbrox Oppbroxopp",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 18: Which faction controls the settlement where Lumeyenbrox Oppbroxopp lives?",
+      "as_of": 18,
+      "subject": "Lumeyenbrox Oppbroxopp",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 19: In which settlement does Dratrir Boroux live?",
+      "as_of": 19,
+      "subject": "Dratrir Boroux",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 18: In which settlement does Dratrir Boroux live?",
+      "as_of": 18,
+      "subject": "Dratrir Boroux",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 15: In which star system is the settlement where Gashia Treria lives?",
+      "as_of": 15,
+      "subject": "Gashia Treria",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 15: Which faction controls the settlement where Gashia Treria lives?",
+      "as_of": 15,
+      "subject": "Gashia Treria",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 15: In which star system is the settlement where Gripael Bifeith lives?",
+      "as_of": 15,
+      "subject": "Gripael Bifeith",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 15: Which faction controls the settlement where Gripael Bifeith lives?",
+      "as_of": 15,
+      "subject": "Gripael Bifeith",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Zeirux Miagel?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Zotrerael Pebrou?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "As of year 15: In which settlement does Voushouth Stounekrax live?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Zeirux Miagel do for a living?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Zotrerael Pebrou do for a living?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "As of year 15: Where does Voushouth Stounekrax currently reside?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Bouthi?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Grounaem?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Haevar?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Haevar?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Thihith?",
+      "as_of": 15,
+      "available": true
+    },
+    {
+      "label": "unrelated/q016",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which star system is the settlement where Regra Stegrum lives?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which star system is the settlement where Zevias Vraevrestiar lives?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 2: In which settlement does Siapiafol Trahoum live?",
+      "as_of": 2,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 10: Who leads the settlement Dekun?",
+      "as_of": 10,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does the leader of the Nivour system live?",
+      "as_of": 5,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "0a34cc5148e569af78bb9fb1000086ad53a219ba2c70b320e5d2e301eba5e156"
+}

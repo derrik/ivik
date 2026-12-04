@@ -1,0 +1,780 @@
+LIFECYCLE lc-0001 event=1 year=3 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0001/result.json
+EXIT seed=1 event=1 status=0
+LIFECYCLE lc-0002 event=2 year=4 type=control_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0002/result.json
+EXIT seed=1 event=2 status=0
+LIFECYCLE lc-0003 event=3 year=6 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0003/result.json
+EXIT seed=1 event=3 status=0
+LIFECYCLE lc-0004 event=4 year=8 type=control_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0004/result.json
+EXIT seed=1 event=4 status=0
+LIFECYCLE lc-0005 event=1 year=2 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0005/result.json
+EXIT seed=2 event=1 status=0
+LIFECYCLE lc-0006 event=2 year=5 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0006/result.json
+EXIT seed=2 event=2 status=0
+LIFECYCLE lc-0007 event=3 year=9 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0007/result.json
+EXIT seed=2 event=3 status=0
+LIFECYCLE lc-0008 event=4 year=11 type=control_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0008/result.json
+EXIT seed=2 event=4 status=0
+LIFECYCLE lc-0009 event=1 year=4 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0009/result.json
+EXIT seed=3 event=1 status=0
+LIFECYCLE lc-0010 event=2 year=5 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0010/result.json
+EXIT seed=3 event=2 status=0
+LIFECYCLE lc-0011 event=3 year=8 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0011/result.json
+EXIT seed=3 event=3 status=0
+LIFECYCLE lc-0012 event=4 year=9 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0012/result.json
+EXIT seed=3 event=4 status=0
+LIFECYCLE lc-0013 event=1 year=2 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0013/result.json
+EXIT seed=4 event=1 status=0
+LIFECYCLE lc-0014 event=2 year=7 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0014/result.json
+EXIT seed=4 event=2 status=0
+LIFECYCLE lc-0015 event=3 year=10 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0015/result.json
+EXIT seed=4 event=3 status=0
+LIFECYCLE lc-0016 event=4 year=14 type=control_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0016/result.json
+EXIT seed=4 event=4 status=0
+LIFECYCLE lc-0017 event=1 year=4 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0017/result.json
+EXIT seed=5 event=1 status=0
+LIFECYCLE lc-0018 event=2 year=7 type=leader_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0018/result.json
+EXIT seed=5 event=2 status=0
+LIFECYCLE lc-0019 event=3 year=8 type=control_change
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0019/result.json
+EXIT seed=5 event=3 status=0
+LIFECYCLE lc-0020 event=4 year=10 type=relocation
+PHASE before candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+top historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+top historical=fail current=fail
+CLASSIFY graph-h2+hop+top stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+top full=1 incremental=2
+REBUILD graph-h2+hop+top match=yes
+PHASE before candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+bm25+path full=1 incremental=2
+REBUILD graph-h2+bm25+path match=yes
+PHASE before candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-update candidate=graph-id-h2+bm25+path historical=fail current=fail
+PHASE after-delete candidate=graph-id-h2+bm25+path historical=fail current=fail
+CLASSIFY graph-id-h2+bm25+path stale_before=no correction=fail deletion=fail
+INGEST graph-id-h2+bm25+path full=1 incremental=2
+REBUILD graph-id-h2+bm25+path match=yes
+PHASE before candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-update candidate=adjacency-h2+hash+mmr historical=fail current=fail
+PHASE after-delete candidate=adjacency-h2+hash+mmr historical=fail current=fail
+CLASSIFY adjacency-h2+hash+mmr stale_before=no correction=fail deletion=fail
+INGEST adjacency-h2+hash+mmr full=1 incremental=2
+REBUILD adjacency-h2+hash+mmr match=yes
+PHASE before candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hop+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hop+path historical=fail current=fail
+CLASSIFY graph-h2+hop+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hop+path full=1 incremental=2
+REBUILD graph-h2+hop+path match=yes
+PHASE before candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-update candidate=graph-h2+hash+path historical=fail current=fail
+PHASE after-delete candidate=graph-h2+hash+path historical=fail current=fail
+CLASSIFY graph-h2+hash+path stale_before=no correction=fail deletion=fail
+INGEST graph-h2+hash+path full=1 incremental=2
+REBUILD graph-h2+hash+path match=yes
+RESULT /home/derrik/.local/share/ivik/exp005e/lifecycle/lc-0020/result.json
+EXIT seed=5 event=4 status=0

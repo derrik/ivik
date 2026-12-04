@@ -1,0 +1,433 @@
+{
+  "seed": 1342347747,
+  "entities": {
+    "last_event_year": 12,
+    "C1": "Krustus Saepe",
+    "A": "Shistetaen",
+    "B": "Liakaes",
+    "C2": "Stobrex Kastishou",
+    "A2": "Shulei",
+    "E": "Lazouviar",
+    "C3": "Greivotoun Gukenoux",
+    "alias": "Broxbroxzor Broxvelthim",
+    "C4": "Vriafo Namom",
+    "X1": "Gratan",
+    "X2": "Shistetaen",
+    "newcomer": "Thimoppbrox Velzorzor",
+    "newcomer_home": "Gratan",
+    "newcomer_faction": "Tebith Assembly",
+    "hub": "Shiapovrour",
+    "hub_document": "set-008.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Krustus Saepe\nYear: 13\n\nIn year 13, Krustus Saepe moved from Shistetaen to Liakaes.\nFrom year 13, Krustus Saepe lives in Liakaes on the planet Briazeshael.\nKrustus Saepe no longer lives in Shistetaen.\n",
+    "zz-r2.md": "# Relocation of Krustus Saepe\nYear: 14\n\nIn year 14, Krustus Saepe moved from Liakaes to Shistetaen.\nFrom year 14, Krustus Saepe lives in Shistetaen on the planet Lodobom.\nKrustus Saepe no longer lives in Liakaes.\n",
+    "zz-m1.md": "# Relocation of Stobrex Kastishou\nYear: 13\n\nIn year 13, Stobrex Kastishou moved from Shulei to Lazouviar.\nFrom year 13, Stobrex Kastishou lives in Lazouviar on the planet Meheth.\nStobrex Kastishou no longer lives in Shulei.\n",
+    "zz-m2.md": "# Census of Lazouviar\nYear: 13\n\nStobrex Kastishou lives in Lazouviar on the planet Meheth.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nGreivotoun Gukenoux is also known as Broxbroxzor Broxvelthim.\n",
+    "zz-new.md": "# Thimoppbrox Velzorzor\nYear: 15\n\nThimoppbrox Velzorzor is a pilot.\nThimoppbrox Velzorzor is a member of the Tebith Assembly.\nThimoppbrox Velzorzor lives in Gratan on the planet Vrote.\n",
+    "zz-x1.md": "# Report on Vriafo Namom\nYear: 16\n\nFrom year 16, Vriafo Namom lives in Gratan on the planet Vrote.\n",
+    "zz-x2.md": "# Rumour about Vriafo Namom\nYear: 16\n\nFrom year 16, Vriafo Namom lives in Shistetaen on the planet Lodobom.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-008.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Krustus Saepe live?",
+      "as_of": 12,
+      "subject": "Krustus Saepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Krustus Saepe live?",
+      "as_of": 13,
+      "subject": "Krustus Saepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Krustus Saepe live?",
+      "as_of": 14,
+      "subject": "Krustus Saepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which star system is the settlement where Krustus Saepe lives?",
+      "as_of": 14,
+      "subject": "Krustus Saepe",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: Which faction controls the settlement where Krustus Saepe lives?",
+      "as_of": 14,
+      "subject": "Krustus Saepe",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 12: In which settlement does Stobrex Kastishou live?",
+      "as_of": 12,
+      "subject": "Stobrex Kastishou",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Stobrex Kastishou live?",
+      "as_of": 13,
+      "subject": "Stobrex Kastishou",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which star system is the settlement where Stobrex Kastishou lives?",
+      "as_of": 13,
+      "subject": "Stobrex Kastishou",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 12: In which settlement does Broxbroxzor Broxvelthim live?",
+      "as_of": 12,
+      "subject": "Greivotoun Gukenoux",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 12: Which faction controls the settlement where Broxbroxzor Broxvelthim lives?",
+      "as_of": 12,
+      "subject": "Greivotoun Gukenoux",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Thimoppbrox Velzorzor live?",
+      "as_of": 15,
+      "subject": "Thimoppbrox Velzorzor",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 14: In which settlement does Thimoppbrox Velzorzor live?",
+      "as_of": 14,
+      "subject": "Thimoppbrox Velzorzor",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: Which faction controls the settlement where Thimoppbrox Velzorzor lives?",
+      "as_of": 15,
+      "subject": "Thimoppbrox Velzorzor",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Vriafo Namom live?",
+      "as_of": 16,
+      "subject": "Vriafo Namom",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 15: In which settlement does Vriafo Namom live?",
+      "as_of": 15,
+      "subject": "Vriafo Namom",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Gathia Roliabian lives?",
+      "as_of": 12,
+      "subject": "Gathia Roliabian",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Gathia Roliabian lives?",
+      "as_of": 12,
+      "subject": "Gathia Roliabian",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Krima Brizeizaex lives?",
+      "as_of": 12,
+      "subject": "Krima Brizeizaex",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Krima Brizeizaex lives?",
+      "as_of": 12,
+      "subject": "Krima Brizeizaex",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "As of year 12: In which settlement does Moufer Zouvreilei live?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Moufer Zouvreilei?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Thethem Dreziax?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Robraegro Kutriavrir?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "As of year 12: Where does Moufer Zouvreilei currently reside?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Moufer Zouvreilei do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Thethem Dreziax do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "What does Robraegro Kutriavrir do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Nagreirim?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Krigro?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Kevrex?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Meheth?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q016",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which star system is the settlement where Draebeisten Shiatoutu lives?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q020",
+      "scenario": "unrelated",
+      "question": "As of year 6: Which faction controls the settlement where Moufer Zouvreilei lives?",
+      "as_of": 6,
+      "available": true
+    },
+    {
+      "label": "unrelated/q024",
+      "scenario": "unrelated",
+      "question": "As of year 6: Who leads the Liatha League?",
+      "as_of": 6,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 12: Which faction controls the Shishaes system?",
+      "as_of": 12,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 12: Who leads the settlement Fenoux?",
+      "as_of": 12,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 12: Which faction controls the Dale system?",
+      "as_of": 12,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 6: In which settlement does the leader of the Shevreisel system live?",
+      "as_of": 6,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "dd4a0a3be5d6c2c30a1bcb05485adeed71c30c51593ef4de19ff854d1e5700bf"
+}

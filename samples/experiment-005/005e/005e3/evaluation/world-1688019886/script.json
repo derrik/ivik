@@ -1,0 +1,382 @@
+{
+  "seed": 1688019886,
+  "entities": {
+    "last_event_year": 10,
+    "C1": "Groutraex Stepe",
+    "A": "Mousteimoux",
+    "B": "Bedem",
+    "C2": "Ziagre Koukias",
+    "A2": "Guhou",
+    "E": "Leirom",
+    "C3": "Honoum Nisha",
+    "alias": "Thimzorlume Thimoppzor",
+    "C4": "Thakour Hiases",
+    "X1": "Tidra",
+    "X2": "Vedax",
+    "newcomer": "Veloppyen Zoroppbrox",
+    "newcomer_home": "Guhou",
+    "newcomer_faction": "Mamougres Dominion",
+    "hub": "Restefaex",
+    "hub_document": "set-001.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Groutraex Stepe\nYear: 11\n\nIn year 11, Groutraex Stepe moved from Mousteimoux to Bedem.\nFrom year 11, Groutraex Stepe lives in Bedem on the planet Dreizuvro.\nGroutraex Stepe no longer lives in Mousteimoux.\n",
+    "zz-r2.md": "# Relocation of Groutraex Stepe\nYear: 12\n\nIn year 12, Groutraex Stepe moved from Bedem to Mousteimoux.\nFrom year 12, Groutraex Stepe lives in Mousteimoux on the planet Broukral.\nGroutraex Stepe no longer lives in Bedem.\n",
+    "zz-m1.md": "# Relocation of Ziagre Koukias\nYear: 11\n\nIn year 11, Ziagre Koukias moved from Guhou to Leirom.\nFrom year 11, Ziagre Koukias lives in Leirom on the planet Sounithoth.\nZiagre Koukias no longer lives in Guhou.\n",
+    "zz-m2.md": "# Census of Leirom\nYear: 11\n\nZiagre Koukias lives in Leirom on the planet Sounithoth.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nHonoum Nisha is also known as Thimzorlume Thimoppzor.\n",
+    "zz-new.md": "# Veloppyen Zoroppbrox\nYear: 13\n\nVeloppyen Zoroppbrox is a pilot.\nVeloppyen Zoroppbrox is a member of the Mamougres Dominion.\nVeloppyen Zoroppbrox lives in Guhou on the planet Thaefouth.\n",
+    "zz-x1.md": "# Report on Thakour Hiases\nYear: 14\n\nFrom year 14, Thakour Hiases lives in Tidra on the planet Pepan.\n",
+    "zz-x2.md": "# Rumour about Thakour Hiases\nYear: 14\n\nFrom year 14, Thakour Hiases lives in Vedax on the planet Biashia.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-001.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 10: In which settlement does Groutraex Stepe live?",
+      "as_of": 10,
+      "subject": "Groutraex Stepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 11: In which settlement does Groutraex Stepe live?",
+      "as_of": 11,
+      "subject": "Groutraex Stepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Groutraex Stepe live?",
+      "as_of": 12,
+      "subject": "Groutraex Stepe",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: In which star system is the settlement where Groutraex Stepe lives?",
+      "as_of": 12,
+      "subject": "Groutraex Stepe",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 12: Which faction controls the settlement where Groutraex Stepe lives?",
+      "as_of": 12,
+      "subject": "Groutraex Stepe",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 10: In which settlement does Ziagre Koukias live?",
+      "as_of": 10,
+      "subject": "Ziagre Koukias",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 11: In which settlement does Ziagre Koukias live?",
+      "as_of": 11,
+      "subject": "Ziagre Koukias",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 11: In which star system is the settlement where Ziagre Koukias lives?",
+      "as_of": 11,
+      "subject": "Ziagre Koukias",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 10: In which settlement does Thimzorlume Thimoppzor live?",
+      "as_of": 10,
+      "subject": "Honoum Nisha",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 10: Which faction controls the settlement where Thimzorlume Thimoppzor lives?",
+      "as_of": 10,
+      "subject": "Honoum Nisha",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 13: In which settlement does Veloppyen Zoroppbrox live?",
+      "as_of": 13,
+      "subject": "Veloppyen Zoroppbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 12: In which settlement does Veloppyen Zoroppbrox live?",
+      "as_of": 12,
+      "subject": "Veloppyen Zoroppbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 13: Which faction controls the settlement where Veloppyen Zoroppbrox lives?",
+      "as_of": 13,
+      "subject": "Veloppyen Zoroppbrox",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 14: In which settlement does Thakour Hiases live?",
+      "as_of": 14,
+      "subject": "Thakour Hiases",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 13: In which settlement does Thakour Hiases live?",
+      "as_of": 13,
+      "subject": "Thakour Hiases",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 10: In which star system is the settlement where Staegrux Baeraebix lives?",
+      "as_of": 10,
+      "subject": "Staegrux Baeraebix",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 10: Which faction controls the settlement where Staegrux Baeraebix lives?",
+      "as_of": 10,
+      "subject": "Staegrux Baeraebix",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the climate of Dreizuvro?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the climate of Sounithoth?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the climate of Thaefouth?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Dreizuvro have?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Sounithoth have?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Thaefouth have?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Tekrekia?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Pepan?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Dreizuvro?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Briabraeth?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Thaefouth?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 2: Which faction controls the Shetaer system?",
+      "as_of": 2,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 2: In which settlement does the leader of the Kreivrar system live?",
+      "as_of": 2,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 10: Which faction controls the Sothias system?",
+      "as_of": 10,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "84b7e50dfaf041125b732008f3cb225fdfa95d8ce5c05df24bd8ea4c0f0c2d09"
+}

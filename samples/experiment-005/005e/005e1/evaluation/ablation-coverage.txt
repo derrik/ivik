@@ -1,0 +1,15 @@
+graph-h2+hop+path          original       k1 mh 0.000 all 0.698  k3 mh 0.550 all 0.904  k5 mh 1.000 all 1.000  k8 mh 1.000 all 1.000  k16 mh 1.000 all 1.000
+graph-h2+hop+path          no_coverage    k1 mh 0.000 all 0.231  k3 mh 0.000 all 0.588  k5 mh 0.000 all 0.669  k8 mh 0.000 all 0.719  k16 mh 0.010 all 0.794
+graph-h2+hop+path          longest_first  k1 mh 0.000 all 0.231  k3 mh 0.000 all 0.588  k5 mh 0.000 all 0.669  k8 mh 0.000 all 0.719  k16 mh 0.010 all 0.794
+graph-h2+bm25+path         original       k1 mh 0.000 all 0.773  k3 mh 1.000 all 0.996  k5 mh 1.000 all 1.000  k8 mh 1.000 all 1.000  k16 mh 1.000 all 1.000
+graph-h2+bm25+path         no_coverage    k1 mh 0.000 all 0.577  k3 mh 0.000 all 0.708  k5 mh 0.000 all 0.787  k8 mh 0.150 all 0.823  k16 mh 0.610 all 0.919
+graph-h2+bm25+path         longest_first  k1 mh 0.000 all 0.577  k3 mh 0.000 all 0.742  k5 mh 0.000 all 0.783  k8 mh 0.150 all 0.823  k16 mh 0.610 all 0.919
+graph-h2+hash+path         original       k1 mh 0.000 all 0.713  k3 mh 1.000 all 0.992  k5 mh 1.000 all 1.000  k8 mh 1.000 all 1.000  k16 mh 1.000 all 1.000
+graph-h2+hash+path         no_coverage    k1 mh 0.000 all 0.635  k3 mh 0.000 all 0.767  k5 mh 0.000 all 0.785  k8 mh 0.420 all 0.879  k16 mh 0.820 all 0.963
+graph-h2+hash+path         longest_first  k1 mh 0.000 all 0.635  k3 mh 0.070 all 0.775  k5 mh 0.290 all 0.842  k8 mh 0.570 all 0.910  k16 mh 0.820 all 0.963
+adjacency-h2+hop+path      original       k1 mh 0.000 all 0.650  k3 mh 0.680 all 0.863  k5 mh 1.000 all 0.994  k8 mh 1.000 all 1.000  k16 mh 1.000 all 1.000
+adjacency-h2+hop+path      no_coverage    k1 mh 0.000 all 0.231  k3 mh 0.000 all 0.546  k5 mh 0.000 all 0.658  k8 mh 0.000 all 0.715  k16 mh 0.010 all 0.779
+adjacency-h2+hop+path      longest_first  k1 mh 0.000 all 0.231  k3 mh 0.000 all 0.546  k5 mh 0.000 all 0.658  k8 mh 0.000 all 0.715  k16 mh 0.010 all 0.779
+adjacency-h2+bm25+path     original       k1 mh 0.000 all 0.771  k3 mh 0.970 all 0.990  k5 mh 1.000 all 1.000  k8 mh 1.000 all 1.000  k16 mh 1.000 all 1.000
+adjacency-h2+bm25+path     no_coverage    k1 mh 0.000 all 0.575  k3 mh 0.000 all 0.708  k5 mh 0.000 all 0.779  k8 mh 0.120 all 0.817  k16 mh 0.560 all 0.908
+adjacency-h2+bm25+path     longest_first  k1 mh 0.000 all 0.575  k3 mh 0.000 all 0.750  k5 mh 0.000 all 0.779  k8 mh 0.120 all 0.817  k16 mh 0.560 all 0.908

@@ -1,0 +1,356 @@
+{
+  "seed": 785594870,
+  "entities": {
+    "last_event_year": 13,
+    "C1": "Thogia Taviamas",
+    "A": "Doukei",
+    "B": "Broukroul",
+    "C2": "Gaethaex Fouboul",
+    "A2": "Hetegeir",
+    "E": "Nunozour",
+    "C3": "Gritipel Krevrer",
+    "alias": "Lumeyenbrox Thimthimyen",
+    "C4": "Koudour Zaraex",
+    "X1": "Broukroul",
+    "X2": "Nunozour",
+    "newcomer": "Oppbroxopp Zorzorvel",
+    "newcomer_home": "Zigou",
+    "newcomer_faction": "Daesou League",
+    "hub": "Thogrus",
+    "hub_document": "set-010.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Thogia Taviamas\nYear: 14\n\nIn year 14, Thogia Taviamas moved from Doukei to Broukroul.\nFrom year 14, Thogia Taviamas lives in Broukroul on the planet Kouhu.\nThogia Taviamas no longer lives in Doukei.\n",
+    "zz-r2.md": "# Relocation of Thogia Taviamas\nYear: 15\n\nIn year 15, Thogia Taviamas moved from Broukroul to Doukei.\nFrom year 15, Thogia Taviamas lives in Doukei on the planet Thadrein.\nThogia Taviamas no longer lives in Broukroul.\n",
+    "zz-m1.md": "# Relocation of Gaethaex Fouboul\nYear: 14\n\nIn year 14, Gaethaex Fouboul moved from Hetegeir to Nunozour.\nFrom year 14, Gaethaex Fouboul lives in Nunozour on the planet Shaeshaen.\nGaethaex Fouboul no longer lives in Hetegeir.\n",
+    "zz-m2.md": "# Census of Nunozour\nYear: 14\n\nGaethaex Fouboul lives in Nunozour on the planet Shaeshaen.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nGritipel Krevrer is also known as Lumeyenbrox Thimthimyen.\n",
+    "zz-new.md": "# Oppbroxopp Zorzorvel\nYear: 16\n\nOppbroxopp Zorzorvel is a pilot.\nOppbroxopp Zorzorvel is a member of the Daesou League.\nOppbroxopp Zorzorvel lives in Zigou on the planet Trousae.\n",
+    "zz-x1.md": "# Report on Koudour Zaraex\nYear: 17\n\nFrom year 17, Koudour Zaraex lives in Broukroul on the planet Kouhu.\n",
+    "zz-x2.md": "# Rumour about Koudour Zaraex\nYear: 17\n\nFrom year 17, Koudour Zaraex lives in Nunozour on the planet Shaeshaen.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-010.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Thogia Taviamas live?",
+      "as_of": 13,
+      "subject": "Thogia Taviamas",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Thogia Taviamas live?",
+      "as_of": 14,
+      "subject": "Thogia Taviamas",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Thogia Taviamas live?",
+      "as_of": 15,
+      "subject": "Thogia Taviamas",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which star system is the settlement where Thogia Taviamas lives?",
+      "as_of": 15,
+      "subject": "Thogia Taviamas",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: Which faction controls the settlement where Thogia Taviamas lives?",
+      "as_of": 15,
+      "subject": "Thogia Taviamas",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Gaethaex Fouboul live?",
+      "as_of": 13,
+      "subject": "Gaethaex Fouboul",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Gaethaex Fouboul live?",
+      "as_of": 14,
+      "subject": "Gaethaex Fouboul",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which star system is the settlement where Gaethaex Fouboul lives?",
+      "as_of": 14,
+      "subject": "Gaethaex Fouboul",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 13: In which settlement does Lumeyenbrox Thimthimyen live?",
+      "as_of": 13,
+      "subject": "Gritipel Krevrer",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 13: Which faction controls the settlement where Lumeyenbrox Thimthimyen lives?",
+      "as_of": 13,
+      "subject": "Gritipel Krevrer",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Oppbroxopp Zorzorvel live?",
+      "as_of": 16,
+      "subject": "Oppbroxopp Zorzorvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Oppbroxopp Zorzorvel live?",
+      "as_of": 15,
+      "subject": "Oppbroxopp Zorzorvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: Which faction controls the settlement where Oppbroxopp Zorzorvel lives?",
+      "as_of": 16,
+      "subject": "Oppbroxopp Zorzorvel",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Koudour Zaraex live?",
+      "as_of": 17,
+      "subject": "Koudour Zaraex",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Koudour Zaraex live?",
+      "as_of": 16,
+      "subject": "Koudour Zaraex",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Brustu Masha lives?",
+      "as_of": 13,
+      "subject": "Brustu Masha",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Brustu Masha lives?",
+      "as_of": 13,
+      "subject": "Brustu Masha",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Shenane Kamon lives?",
+      "as_of": 13,
+      "subject": "Shenane Kamon",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Shenane Kamon lives?",
+      "as_of": 13,
+      "subject": "Shenane Kamon",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Dameis Theidas?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Dameis Theidas do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Sheine?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Sevae?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Thadrein?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Redex?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 1: In which settlement does the leader of the Lubeix system live?",
+      "as_of": 1,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 8: Which faction controls the Keivroul system?",
+      "as_of": 8,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "c777d025f86a6db09684177cbaab2c9af98758fb15c1106add6e498907f72347"
+}

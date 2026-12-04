@@ -1,0 +1,412 @@
+{
+  "seed": 299696668,
+  "entities": {
+    "last_event_year": 11,
+    "C1": "Greidiakroul Kaetheshum",
+    "A": "Thetounel",
+    "B": "Shageith",
+    "C2": "Vumeizeim Dredan",
+    "A2": "Shageith",
+    "E": "Gaenikror",
+    "C3": "Thegrorour Brouraeth",
+    "alias": "Broxbroxvel Velbroxopp",
+    "C4": "Fafigous Naezith",
+    "X1": "Drogoutheim",
+    "X2": "Bidour",
+    "newcomer": "Lumeoppvel Broxbroxyen",
+    "newcomer_home": "Bidour",
+    "newcomer_faction": "Patru Assembly",
+    "hub": "Trethestei",
+    "hub_document": "set-001.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Greidiakroul Kaetheshum\nYear: 12\n\nIn year 12, Greidiakroul Kaetheshum moved from Thetounel to Shageith.\nFrom year 12, Greidiakroul Kaetheshum lives in Shageith on the planet Zaevos.\nGreidiakroul Kaetheshum no longer lives in Thetounel.\n",
+    "zz-r2.md": "# Relocation of Greidiakroul Kaetheshum\nYear: 13\n\nIn year 13, Greidiakroul Kaetheshum moved from Shageith to Thetounel.\nFrom year 13, Greidiakroul Kaetheshum lives in Thetounel on the planet Vougremis.\nGreidiakroul Kaetheshum no longer lives in Shageith.\n",
+    "zz-m1.md": "# Relocation of Vumeizeim Dredan\nYear: 12\n\nIn year 12, Vumeizeim Dredan moved from Shageith to Gaenikror.\nFrom year 12, Vumeizeim Dredan lives in Gaenikror on the planet Ziadavi.\nVumeizeim Dredan no longer lives in Shageith.\n",
+    "zz-m2.md": "# Census of Gaenikror\nYear: 12\n\nVumeizeim Dredan lives in Gaenikror on the planet Ziadavi.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nThegrorour Brouraeth is also known as Broxbroxvel Velbroxopp.\n",
+    "zz-new.md": "# Lumeoppvel Broxbroxyen\nYear: 14\n\nLumeoppvel Broxbroxyen is a pilot.\nLumeoppvel Broxbroxyen is a member of the Patru Assembly.\nLumeoppvel Broxbroxyen lives in Bidour on the planet Mouzeix.\n",
+    "zz-x1.md": "# Report on Fafigous Naezith\nYear: 15\n\nFrom year 15, Fafigous Naezith lives in Drogoutheim on the planet Fopam.\n",
+    "zz-x2.md": "# Rumour about Fafigous Naezith\nYear: 15\n\nFrom year 15, Fafigous Naezith lives in Bidour on the planet Mouzeix.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-001.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 11: In which settlement does Greidiakroul Kaetheshum live?",
+      "as_of": 11,
+      "subject": "Greidiakroul Kaetheshum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Greidiakroul Kaetheshum live?",
+      "as_of": 12,
+      "subject": "Greidiakroul Kaetheshum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Greidiakroul Kaetheshum live?",
+      "as_of": 13,
+      "subject": "Greidiakroul Kaetheshum",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 13: In which star system is the settlement where Greidiakroul Kaetheshum lives?",
+      "as_of": 13,
+      "subject": "Greidiakroul Kaetheshum",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 13: Which faction controls the settlement where Greidiakroul Kaetheshum lives?",
+      "as_of": 13,
+      "subject": "Greidiakroul Kaetheshum",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 11: In which settlement does Vumeizeim Dredan live?",
+      "as_of": 11,
+      "subject": "Vumeizeim Dredan",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 12: In which settlement does Vumeizeim Dredan live?",
+      "as_of": 12,
+      "subject": "Vumeizeim Dredan",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 12: In which star system is the settlement where Vumeizeim Dredan lives?",
+      "as_of": 12,
+      "subject": "Vumeizeim Dredan",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 11: In which settlement does Broxbroxvel Velbroxopp live?",
+      "as_of": 11,
+      "subject": "Thegrorour Brouraeth",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 11: Which faction controls the settlement where Broxbroxvel Velbroxopp lives?",
+      "as_of": 11,
+      "subject": "Thegrorour Brouraeth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 14: In which settlement does Lumeoppvel Broxbroxyen live?",
+      "as_of": 14,
+      "subject": "Lumeoppvel Broxbroxyen",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 13: In which settlement does Lumeoppvel Broxbroxyen live?",
+      "as_of": 13,
+      "subject": "Lumeoppvel Broxbroxyen",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 14: Which faction controls the settlement where Lumeoppvel Broxbroxyen lives?",
+      "as_of": 14,
+      "subject": "Lumeoppvel Broxbroxyen",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 15: In which settlement does Fafigous Naezith live?",
+      "as_of": 15,
+      "subject": "Fafigous Naezith",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 14: In which settlement does Fafigous Naezith live?",
+      "as_of": 14,
+      "subject": "Fafigous Naezith",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 11: In which star system is the settlement where Vrouvael Stoutren lives?",
+      "as_of": 11,
+      "subject": "Vrouvael Stoutren",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 11: Which faction controls the settlement where Vrouvael Stoutren lives?",
+      "as_of": 11,
+      "subject": "Vrouvael Stoutren",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 11: In which star system is the settlement where Zagreix Zeshofein lives?",
+      "as_of": 11,
+      "subject": "Zagreix Zeshofein",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 11: Which faction controls the settlement where Zagreix Zeshofein lives?",
+      "as_of": 11,
+      "subject": "Zagreix Zeshofein",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Roudal Baeston?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Zuhekam Grodrur?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the climate of Bohiax?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "As of year 11: In which settlement does Meivro Drideim live?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Roudal Baeston do for a living?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Zuhekam Grodrur do for a living?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Bohiax have?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "As of year 11: Where does Meivro Drideim currently reside?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Bohiax?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Ziadavi?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Tristouth?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which star system is the settlement where Meivro Drideim lives?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 7: Which faction controls Dadreis?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 11: In which settlement does the leader of the Vetrakrux system live?",
+      "as_of": 11,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 11: In which settlement does the leader of the Badaem system live?",
+      "as_of": 11,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 3: Which faction controls the Zoupia system?",
+      "as_of": 3,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "fd8f016738e428cc6832a810592d4ecb1f55a90fd8c4a1dd4a3bb9b9a188ea0b"
+}
