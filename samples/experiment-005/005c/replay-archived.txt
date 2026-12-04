@@ -1,0 +1,233 @@
+# Offline replay of the archived runs (samples/experiment-005/005c/runs), 2026-12-04T08:02:17Z
+# IVIK_HOME=<tmp> with frontier -> samples/experiment-005/005c/runs; code revision 2b9f8e5472cb9db15970810707f97cd11e919434
+REPLAY fr-0001
+REPLAY fr-0001
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.931 factual=1.000 abstention=0.600 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=139565 output_tokens=463 cost_usd=0.425640
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.972 evidence_precision=0.255 path_recall=0.917 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14532 output_tokens=422 cost_usd=0.049926
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.889 evidence_precision=0.229 path_recall=0.792 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=15105 output_tokens=409 cost_usd=0.051450
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.690 factual=0.625 abstention=1.000 evidence_recall=0.743 evidence_precision=0.680 path_recall=0.625 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=11889 output_tokens=408 cost_usd=0.041787
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.868 evidence_precision=0.229 path_recall=0.833 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14475 output_tokens=415 cost_usd=0.049650
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.938 evidence_precision=0.281 path_recall=0.875 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=16296 output_tokens=421 cost_usd=0.055203
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.938 evidence_precision=0.281 path_recall=0.875 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=16219 output_tokens=415 cost_usd=0.054882
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.910 evidence_precision=0.260 path_recall=0.792 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=16203 output_tokens=428 cost_usd=0.055029
+MATCH yes
+REPLAY fr-0002
+REPLAY fr-0002
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.986 evidence_precision=0.336 path_recall=0.958 failures=1
+OUTCOMES llm-sqlite-fts ok=28 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=1 retrieval_error=0
+USAGE llm-sqlite-fts calls=78 tool_calls=49 input_tokens=58802 output_tokens=1303 cost_usd=0.195951
+MATCH yes
+REPLAY fr-0003
+REPLAY fr-0003
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.759 factual=0.750 abstention=0.800 evidence_recall=0.944 evidence_precision=0.295 path_recall=0.833 failures=3
+OUTCOMES llm-sqlite-fts ok=26 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=3 retrieval_error=0
+USAGE llm-sqlite-fts calls=79 tool_calls=50 input_tokens=59522 output_tokens=1311 cost_usd=0.198231
+MATCH yes
+REPLAY fr-0004
+REPLAY fr-0004
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=1.000 factual=1.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=134194 output_tokens=444 cost_usd=0.409242
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.944 evidence_precision=0.266 path_recall=0.833 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14230 output_tokens=410 cost_usd=0.048840
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.903 evidence_precision=0.234 path_recall=0.792 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=15205 output_tokens=403 cost_usd=0.051660
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.621 factual=0.542 abstention=1.000 evidence_recall=0.674 evidence_precision=0.718 path_recall=0.542 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=11769 output_tokens=409 cost_usd=0.041442
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.903 evidence_precision=0.219 path_recall=0.792 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14265 output_tokens=408 cost_usd=0.048915
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.938 evidence_precision=0.286 path_recall=0.833 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=16015 output_tokens=409 cost_usd=0.054180
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.951 evidence_precision=0.292 path_recall=0.875 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15947 output_tokens=411 cost_usd=0.054006
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.938 evidence_precision=0.260 path_recall=0.833 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=15758 output_tokens=411 cost_usd=0.053439
+MATCH yes
+REPLAY fr-0005
+REPLAY fr-0005
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.897 factual=0.958 abstention=0.600 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=136332 output_tokens=518 cost_usd=0.416766
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.944 evidence_precision=0.260 path_recall=0.875 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14673 output_tokens=457 cost_usd=0.050874
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.882 evidence_precision=0.245 path_recall=0.792 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=14535 output_tokens=458 cost_usd=0.050475
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.861 evidence_precision=0.641 path_recall=0.750 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=12378 output_tokens=439 cost_usd=0.043719
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.896 evidence_precision=0.240 path_recall=0.833 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14178 output_tokens=459 cost_usd=0.049419
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.903 evidence_precision=0.302 path_recall=0.792 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=15650 output_tokens=453 cost_usd=0.053745
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.903 evidence_precision=0.302 path_recall=0.792 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15608 output_tokens=453 cost_usd=0.053619
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.924 evidence_precision=0.292 path_recall=0.833 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=15404 output_tokens=465 cost_usd=0.053187
+MATCH yes
+REPLAY fr-0006
+REPLAY fr-0006
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.875 abstention=0.600 evidence_recall=0.979 evidence_precision=0.272 path_recall=0.958 failures=3
+OUTCOMES llm-sqlite-fts ok=26 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=3 retrieval_error=0
+USAGE llm-sqlite-fts calls=81 tool_calls=52 input_tokens=64156 output_tokens=1363 cost_usd=0.212913
+MATCH yes
+REPLAY fr-0007
+REPLAY fr-0007
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=1.000 factual=1.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=133659 output_tokens=477 cost_usd=0.408132
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.938 evidence_precision=0.286 path_recall=0.833 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14391 output_tokens=451 cost_usd=0.049938
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.958 evidence_precision=0.276 path_recall=0.875 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=14969 output_tokens=441 cost_usd=0.051522
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.875 evidence_precision=0.718 path_recall=0.750 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=12239 output_tokens=431 cost_usd=0.043182
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.889 evidence_precision=0.276 path_recall=0.833 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14263 output_tokens=440 cost_usd=0.049389
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.958 evidence_precision=0.328 path_recall=0.917 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=15722 output_tokens=440 cost_usd=0.053766
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.958 evidence_precision=0.328 path_recall=0.917 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15634 output_tokens=440 cost_usd=0.053502
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.986 evidence_precision=0.318 path_recall=0.958 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=15417 output_tokens=456 cost_usd=0.053091
+MATCH yes
+REPLAY fr-0008
+REPLAY fr-0008
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.724 factual=0.750 abstention=0.600 evidence_recall=0.951 evidence_precision=0.316 path_recall=0.875 failures=5
+OUTCOMES llm-sqlite-fts ok=24 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=5 retrieval_error=0
+USAGE llm-sqlite-fts calls=81 tool_calls=52 input_tokens=62857 output_tokens=1372 cost_usd=0.209151
+MATCH yes
+REPLAY fr-0009
+REPLAY fr-0009
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.972 evidence_precision=0.308 path_recall=0.917 failures=2
+OUTCOMES llm-sqlite-fts ok=27 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=2 retrieval_error=0
+USAGE llm-sqlite-fts calls=79 tool_calls=50 input_tokens=60205 output_tokens=1308 cost_usd=0.200235
+MATCH yes
+REPLAY fr-0010
+REPLAY fr-0010
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=1.000 factual=1.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=134590 output_tokens=457 cost_usd=0.410625
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.944 evidence_precision=0.234 path_recall=0.833 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14518 output_tokens=423 cost_usd=0.049899
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.924 evidence_precision=0.224 path_recall=0.792 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=15125 output_tokens=426 cost_usd=0.051765
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.586 factual=0.500 abstention=1.000 evidence_recall=0.632 evidence_precision=0.597 path_recall=0.500 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=11722 output_tokens=418 cost_usd=0.041436
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.793 factual=0.750 abstention=1.000 evidence_recall=0.868 evidence_precision=0.193 path_recall=0.792 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14180 output_tokens=425 cost_usd=0.048915
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.931 factual=0.917 abstention=1.000 evidence_recall=0.965 evidence_precision=0.292 path_recall=0.917 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=16107 output_tokens=424 cost_usd=0.054681
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.966 factual=0.958 abstention=1.000 evidence_recall=0.979 evidence_precision=0.302 path_recall=0.958 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=16242 output_tokens=433 cost_usd=0.055221
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.924 evidence_precision=0.234 path_recall=0.792 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=16040 output_tokens=442 cost_usd=0.054750
+MATCH yes
+REPLAY fr-0011
+REPLAY fr-0011
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.833 abstention=0.800 evidence_recall=0.958 evidence_precision=0.337 path_recall=0.917 failures=3
+OUTCOMES llm-sqlite-fts ok=26 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=3 retrieval_error=0
+USAGE llm-sqlite-fts calls=78 tool_calls=49 input_tokens=58975 output_tokens=1267 cost_usd=0.195930
+MATCH yes
+REPLAY fr-0012
+REPLAY fr-0012
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.862 factual=1.000 abstention=0.200 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=134486 output_tokens=468 cost_usd=0.410478
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.924 evidence_precision=0.240 path_recall=0.833 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14154 output_tokens=426 cost_usd=0.048852
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.724 factual=0.833 abstention=0.200 evidence_recall=0.917 evidence_precision=0.260 path_recall=0.833 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=15233 output_tokens=445 cost_usd=0.052374
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.586 factual=0.542 abstention=0.800 evidence_recall=0.653 evidence_precision=0.753 path_recall=0.542 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=11227 output_tokens=415 cost_usd=0.039906
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.759 factual=0.792 abstention=0.600 evidence_recall=0.868 evidence_precision=0.229 path_recall=0.792 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=14255 output_tokens=431 cost_usd=0.049230
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.903 evidence_precision=0.297 path_recall=0.792 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=16087 output_tokens=413 cost_usd=0.054456
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.903 evidence_precision=0.297 path_recall=0.792 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15940 output_tokens=413 cost_usd=0.054015
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.759 factual=0.792 abstention=0.600 evidence_recall=0.903 evidence_precision=0.271 path_recall=0.792 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=16007 output_tokens=429 cost_usd=0.054456
+MATCH yes
+REPLAY fr-0013
+REPLAY fr-0013
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=29 accuracy=0.966 factual=1.000 abstention=0.800 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=29 tool_calls=0 input_tokens=131818 output_tokens=462 cost_usd=0.402384
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.951 evidence_precision=0.255 path_recall=0.875 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14321 output_tokens=427 cost_usd=0.049368
+CANDIDATE llm-dense-hash mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.854 evidence_precision=0.250 path_recall=0.833 failures=0
+OUTCOMES llm-dense-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-hash calls=29 tool_calls=0 input_tokens=14867 output_tokens=416 cost_usd=0.050841
+CANDIDATE llm-gated-hash mode=one-shot trials=1 responses=29 accuracy=0.690 factual=0.625 abstention=1.000 evidence_recall=0.743 evidence_precision=0.766 path_recall=0.625 failures=0
+OUTCOMES llm-gated-hash ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-gated-hash calls=29 tool_calls=0 input_tokens=11707 output_tokens=414 cost_usd=0.041331
+CANDIDATE llm-explore-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.828 factual=0.792 abstention=1.000 evidence_recall=0.833 evidence_precision=0.203 path_recall=0.792 failures=0
+OUTCOMES llm-explore-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-explore-hash-h1 calls=29 tool_calls=0 input_tokens=13967 output_tokens=412 cost_usd=0.048081
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.944 evidence_precision=0.286 path_recall=0.875 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=15662 output_tokens=420 cost_usd=0.053286
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.897 factual=0.875 abstention=1.000 evidence_recall=0.944 evidence_precision=0.292 path_recall=0.875 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15660 output_tokens=420 cost_usd=0.053280
+CANDIDATE llm-hybrid-graph-hash-h1 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.931 evidence_precision=0.240 path_recall=0.833 failures=0
+OUTCOMES llm-hybrid-graph-hash-h1 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-hybrid-graph-hash-h1 calls=29 tool_calls=0 input_tokens=15533 output_tokens=420 cost_usd=0.052899
+MATCH yes
+REPLAY fr-0014
+REPLAY fr-0014
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.828 factual=0.833 abstention=0.800 evidence_recall=0.965 evidence_precision=0.308 path_recall=0.917 failures=3
+OUTCOMES llm-sqlite-fts ok=26 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=3 retrieval_error=0
+USAGE llm-sqlite-fts calls=78 tool_calls=49 input_tokens=59009 output_tokens=1273 cost_usd=0.196122
+MATCH yes

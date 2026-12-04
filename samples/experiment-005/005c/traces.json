@@ -1,0 +1,267 @@
+{
+  "corpus_correct_graph_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 19,
+    "expected": "Triafo Covenant",
+    "one-shot:llm-corpus": {
+      "answer": {
+        "status": "answer",
+        "value": "Triafo Covenant"
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 4652,
+          "latency_ms": 934.8,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Triafo Covenant\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Documents:\n# Sedae Vaevri\nYear: 0\n\nSedae Vaevri is a smuggler.\nSedae Vaevri is a member of the Shikroth Dominion.\nSedae Vaevri lives in Ruver on the planet Briasto.\n\n# Hiabraeth Peigraestol\nYear: 0\n\nHiabraeth Peigraestol is an engineer.\nHiabraeth Peigraestol is a member of the Triafo Covenant.\nHiabraeth Peigraestol lives in Vriakrianouth on the planet Zotroumia.\nHiabraeth Peigraestol is the leader of the Triafo Covenant.\n\n# Vreidobrux Raesel\nYear: 0\n\nVreidobrux Raesel is a physician.\nVreidobrux Raesel is a member of the Shikroth Dominion.\nVreidobrux Raesel lives in Losodei on the planet Krodan.\n\n# Peigrabaer Keimakres\nYear: 0\n\nPeigrabaer Keimakres is a scholar.\nPeigrabaer Keimakres is a member of the Triafo Covenant.\nPeigrabaer Keimakres lives in Bialeix on the planet Krithakrouth.\n\n# Greter Vudrouzu\nYear: 0\n\nGreter Vudrouzu is a diplomat.\nGreter Vudrouzu is a member of the Shikroth Dominion.\nGreter Vudrouzu lives in Krutouth on the planet Thiapiagron.\n\n# Krounegrom Viasa\nYear: 0\n\nKrounegrom Viasa is an archivist.\nKrounegrom Viasa is a member of the Triafo Covenant.\nKrounegrom Viasa lives in Peistaes on the planet Taesteix.\n\n# Dregraethath Feigrum\nYear: 0\n\nDregraethath Feigrum is a smuggler.\nDregraethath Feigrum is a member of the Shikroth Dominion.\nDregraethath Feigrum lives in Vriakrianouth on the planet Zotroumia.\n\n# Drudi Vekex\nYear: 0\n\nDrudi Vekex is a smuggler.\nDrudi Vekex is a member of the Triafo Covenant.\nDrudi Vekex lives in Losodei on the planet Krodan.\n\n# Routraedreith Niadror\nYear: 0\n\nRoutraedreith Niadror is a physician.\nRoutraedreith Niadror is a member of the Shikroth Dominion.\nRoutraedreith Niadror lives in Losodei on the planet Krodan.\n\n# Briha Stogufa\nYear: 0\n\nBriha Stogufa is a diplomat.\nBriha Stogufa is a member of the Triafo Covenant.\nBriha Stogufa lives in Tebrin on the planet Piavrax.\n\n# Poutrabres Bezeim\nYear: 0\n\nPoutrabres Bezeim is a scholar.\nPoutrabres Bezeim is a member of the Shikroth Dominion.\nPoutrabres Bezeim lives in Vriakrianouth on the planet Zotroumia.\n\n# Fohikria Fousiax\nYear: 0\n\nFohikria Fousiax is a diplomat.\nFohikria Fousiax is a member of the Triafo Covenant.\nFohikria Fousiax lives in Peistaes on the planet Taesteix.\n\n# Kaethaex Feivedrun\nYear: 0\n\nKaethaex Feivedrun is a pilot.\nKaethaex Feivedrun is a member of the Shikroth Dominion.\nKaethaex Feivedrun lives in Draevix on the planet Vrelu.\n\n# Diabris Boustutruth\nYear: 0\n\nDiabris Boustutruth is an engineer.\nDiabris Boustutruth is a member of the Triafo Covenant.\nDiabris Boustutruth lives in Losodei on the planet Krodan.\n\n# Fubri Voukor\nYear: 0\n\nFubri Voukor is a navigator.\nFubri Voukor is a member of the Shikroth Dominion.\nFubri Voukor lives in Peistaes on the planet Taesteix.\n\n# Noutrekrae Rovreire\nYear: 0\n\nNoutrekrae Rovreire is a merchant.\nNoutrekrae Rovreire is a member of the Triafo Covenant.\nNoutrekrae Rovreire lives in Tebrin on the planet Piavrax.\n\n# Thothin Sheisheil\nYear: 0\n\nThothin Sheisheil is an archivist.\nThothin Sheisheil is a member of the Shikroth Dominion.\nThothin Sheisheil lives in Krutouth on the planet Thiapiagron.\nThothin Sheisheil is the leader of the Shikroth Dominion.\n\n# Triasae Sheval\nYear: 0\n\nTriasae Sheval is a merchant.\nTriasae Sheval is a member of the Triafo Covenant.\nTriasae Sheval lives in Draevix on the planet Vrelu.\n\n# Grana Dumeis\nYear: 0\n\nGrana Dumeis is an archivist.\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\n\n# Raeroudeim Kraeboth\nYear: 0\n\nRaeroudeim Kraeboth is a navigator.\nRaeroudeim Kraeboth is a member of the Triafo Covenant.\nRaeroudeim Kraeboth lives in Bialeix on the planet Krithakrouth.\n\n# Relocation of Fubri Voukor\nYear: 5\n\nIn year 5, Fubri Voukor moved from Peistaes to Losodei.\nFrom year 5, Fubri Voukor lives in Losodei on the planet Krodan.\nFubri Voukor no longer lives in Peistaes.\n\n# Shikroth Dominion\nYear: 0\n\nThe Shikroth Dominion is a faction.\nThe Shikroth Dominion is led by Thothin Sheisheil.\nThe leader of the Shikroth Dominion is Thothin Sheisheil.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nSettlements controlled by the Shikroth Dominion: Tebrin, Hodrial, Triabral, Losodei and Ruver.\n\n# Triafo Covenant\nYear: 0\n\nThe Triafo Covenant is a faction.\nThe Triafo Covenant is led by Hiabraeth Peigraestol.\nThe leader of the Triafo Covenant is Hiabraeth Peigraestol.\nMembers of the Triafo Covenant: Hiabraeth Peigraestol, Peigrabaer Keimakres, Krounegrom Viasa, Drudi Vekex, Briha Stogufa, Fohikria Fousiax, Diabris Boustutruth, Noutrekrae Rovreire, Triasae Sheval and Raeroudeim Kraeboth.\nSettlements controlled by the Triafo Covenant: Draevix, Bialeix, Peistaes, Krutouth and Vriakrianouth.\n\n# Piavrax\nYear: 0\n\nPiavrax is a temperate planet in the Fiagraemoum system.\nThe planet Piavrax orbits within the Fiagraemoum system.\nThe climate of Piavrax is temperate.\nSettlements on Piavrax: Tebrin.\nPiavrax is controlled by the Shikroth Dominion.\n\n# Vrelu\nYear: 0\n\nVrelu is a volcanic planet in the Fiagraemoum system.\nThe planet Vrelu orbits within the Fiagraemoum system.\nThe climate of Vrelu is volcanic.\nSettlements on Vrelu: Draevix.\nVrelu is controlled by the Triafo Covenant.\n\n# Stakregil\nYear: 0\n\nStakregil is a jungle planet in the Lestathel system.\nThe planet Stakregil orbits within the Lestathel system.\nThe climate of Stakregil is jungle.\nSettlements on Stakregil: Hodrial.\nStakregil is controlled by the Shikroth Dominion.\n\n# Krithakrouth\nYear: 0\n\nKrithakrouth is an arid planet in the Lestathel system.\nThe planet Krithakrouth orbits within the Lestathel system.\nThe climate of Krithakrouth is arid.\nSettlements on Krithakrouth: Bialeix.\nKrithakrouth is controlled by the Triafo Covenant.\n\n# Dradeix\nYear: 0\n\nDradeix is a desert planet in the Vroubaesath system.\nThe planet Dradeix orbits within the Vroubaesath system.\nThe climate of Dradeix is desert.\nSettlements on Dradeix: Triabral.\nDradeix is controlled by the Shikroth Dominion.\n\n# Taesteix\nYear: 0\n\nTaesteix is a desert planet in the Vroubaesath system.\nThe planet Taesteix orbits within the Vroubaesath system.\nThe climate of Taesteix is desert.\nSettlements on Taesteix: Peistaes.\nTaesteix is controlled by the Triafo Covenant.\n\n# Krodan\nYear: 0\n\nKrodan is a jungle planet in the Nale system.\nThe planet Krodan orbits within the Nale system.\nThe climate of Krodan is jungle.\nSettlements on Krodan: Losodei.\nKrodan is controlled by the Shikroth Dominion.\n\n# Thiapiagron\nYear: 0\n\nThiapiagron is a tundra planet in the Nale system.\nThe planet Thiapiagron orbits within the Nale system.\nThe climate of Thiapiagron is tundra.\nSettlements on Thiapiagron: Krutouth.\nThiapiagron is controlled by the Triafo Covenant.\n\n# Briasto\nYear: 0\n\nBriasto is a tundra planet in the Miatheix system.\nThe planet Briasto orbits within the Miatheix system.\nThe climate of Briasto is tundra.\nSettlements on Briasto: Ruver.\nBriasto is controlled by the Shikroth Dominion.\n\n# Zotroumia\nYear: 0\n\nZotroumia is a tundra planet in the Miatheix system.\nThe planet Zotroumia orbits within the Miatheix system.\nThe climate of Zotroumia is tundra.\nSettlements on Zotroumia: Vriakrianouth.\nZotroumia is controlled by the Triafo Covenant.\n\n# Tebrin\nYear: 0\n\nTebrin is a port on the planet Piavrax in the Fiagraemoum system.\nTebrin is located on Piavrax.\nTebrin is controlled by the Shikroth Dominion.\nResidents of Tebrin: Briha Stogufa and Noutrekrae Rovreire.\n\n# Draevix\nYear: 0\n\nDraevix is a city on the planet Vrelu in the Fiagraemoum system.\nDraevix is located on Vrelu.\nDraevix is controlled by the Triafo Covenant.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\n\n# Hodrial\nYear: 0\n\nHodrial is a village on the planet Stakregil in the Lestathel system.\nHodrial is located on Stakregil.\nHodrial is controlled by the Shikroth Dominion.\nResidents of Hodrial: none.\n\n# Bialeix\nYear: 0\n\nBialeix is a port on the planet Krithakrouth in the Lestathel system.\nBialeix is located on Krithakrouth.\nBialeix is controlled by the Triafo Covenant.\nResidents of Bialeix: Peigrabaer Keimakres and Raeroudeim Kraeboth.\n\n# Triabral\nYear: 0\n\nTriabral is a port on the planet Dradeix in the Vroubaesath system.\nTriabral is located on Dradeix.\nTriabral is controlled by the Shikroth Dominion.\nResidents of Triabral: none.\n\n# Peistaes\nYear: 0\n\nPeistaes is an outpost on the planet Taesteix in the Vroubaesath system.\nPeistaes is located on Taesteix.\nPeistaes is controlled by the Triafo Covenant.\nResidents of Peistaes: Krounegrom Viasa, Fohikria Fousiax and Fubri Voukor.\n\n# Losodei\nYear: 0\n\nLosodei is a port on the planet Krodan in the Nale system.\nLosodei is located on Krodan.\nLosodei is controlled by the Shikroth Dominion.\nResidents of Losodei: Vreidobrux Raesel, Drudi Vekex, Routraedreith Niadror and Diabris Boustutruth.\n\n# Krutouth\nYear: 0\n\nKrutouth is a citadel on the planet Thiapiagron in the Nale system.\nKrutouth is located on Thiapiagron.\nKrutouth is controlled by the Triafo Covenant.\nResidents of Krutouth: Greter Vudrouzu and Thothin Sheisheil.\n\n# Ruver\nYear: 0\n\nRuver is a mining town on the planet Briasto in the Miatheix system.\nRuver is located on Briasto.\nRuver is controlled by the Shikroth Dominion.\nResidents of Ruver: Sedae Vaevri.\n\n# Vriakrianouth\nYear: 0\n\nVriakrianouth is an outpost on the planet Zotroumia in the Miatheix system.\nVriakrianouth is located on Zotroumia.\nVriakrianouth is controlled by the Triafo Covenant.\nResidents of Vriakrianouth: Hiabraeth Peigraestol, Dregraethath Feigrum and Poutrabres Bezeim.\n\n# Fiagraemoum system\nYear: 0\n\nFiagraemoum is a star system orbiting a neutron star.\nThe star of the Fiagraemoum system is a neutron star.\nThe planets of the Fiagraemoum system are Piavrax and Vrelu.\n\n# Lestathel system\nYear: 0\n\nLestathel is a star system orbiting a blue giant.\nThe star of the Lestathel system is a blue giant.\nThe planets of the Lestathel system are Stakregil and Krithakrouth.\n\n# Vroubaesath system\nYear: 0\n\nVroubaesath is a star system orbiting a red dwarf.\nThe star of the Vroubaesath system is a red dwarf.\nThe planets of the Vroubaesath system are Dradeix and Taesteix.\n\n# Nale system\nYear: 0\n\nNale is a star system orbiting a red giant.\nThe star of the Nale system is a red giant.\nThe planets of the Nale system are Krodan and Thiapiagron.\n\n# Miatheix system\nYear: 0\n\nMiatheix is a star system orbiting a yellow dwarf.\nThe star of the Miatheix system is a yellow dwarf.\nThe planets of the Miatheix system are Briasto and Zotroumia.\n\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 600,
+          "latency_ms": 1273.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nGrana Dumeis is an archivist.\nSedae Vaevri is a member of the Shikroth Dominion.\nVreidobrux Raesel is a member of the Shikroth Dominion.\nGreter Vudrouzu is a member of the Shikroth Dominion.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Grana Dumeis lives?",
+    "question_id": "q017",
+    "world": 1
+  },
+  "gated_abstains_correctly_hash_does_not": {
+    "category": "unanswerable",
+    "chosen": "first match in (world, question_id) order",
+    "count": 3,
+    "expected": "unknown",
+    "one-shot:llm-dense-hash": {
+      "answer": {
+        "status": "answer",
+        "value": "Thoumikreth Brouta"
+      },
+      "attribution": "hallucination:answered_unanswerable",
+      "complete_path": null,
+      "correct": false,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 521,
+          "latency_ms": 1073.0,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Thoumikreth Brouta\"}",
+          "output_tokens": 20,
+          "shown_to_model": "Documents:\nIn year 4, Thoumikreth Brouta replaced Tadal Vraesturix as leader of the Fogeis Dominion.\nSettlements on Dravraeth: Vraeriar.\nTadal Vraesturix is the leader of the Fogeis Dominion.\nThe leader of the Fogeis Dominion is Tadal Vraesturix.\nThe star of the Vruvaer system is a neutron star.\nSettlements controlled by the Fogeis Dominion: Sistae, Hakael, Domia, Siliath and Vraeriar.\nTadal Vraesturix is no longer the leader of the Fogeis Dominion.\nVraeriar is a citadel on the planet Dravraeth in the Naetheis system.\n\nAs of year: 4\nQuestion: As of year 4: Who leads the settlement Vraeriar?"
+        }
+      ]
+    },
+    "one-shot:llm-gated-hash": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 379,
+          "latency_ms": 1180.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nSettlements on Dravraeth: Vraeriar.\nSettlements controlled by the Fogeis Dominion: Sistae, Hakael, Domia, Siliath and Vraeriar.\n\nAs of year: 4\nQuestion: As of year 4: Who leads the settlement Vraeriar?"
+        }
+      ]
+    },
+    "question": "As of year 4: Who leads the settlement Vraeriar?",
+    "question_id": "q025",
+    "world": 6
+  },
+  "graph_correct_minilm_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 19,
+    "expected": "Fiagraemoum",
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.6666666666666666,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 525,
+          "latency_ms": 805.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nKaethaex Feivedrun lives in Draevix on the planet Vrelu.\nKaethaex Feivedrun is a member of the Shikroth Dominion.\nKaethaex Feivedrun is a pilot.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nSettlements on Krithakrouth: Bialeix.\nFohikria Fousiax lives in Peistaes on the planet Taesteix.\nMiatheix is a star system orbiting a yellow dwarf.\nPeigrabaer Keimakres lives in Bialeix on the planet Krithakrouth.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Kaethaex Feivedrun lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "answer",
+        "value": "Fiagraemoum"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.375,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 617,
+          "latency_ms": 1154.5,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Fiagraemoum\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Documents:\nKaethaex Feivedrun is a member of the Shikroth Dominion.\nKaethaex Feivedrun lives in Draevix on the planet Vrelu.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nKaethaex Feivedrun is a pilot.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nDraevix is a city on the planet Vrelu in the Fiagraemoum system.\nSedae Vaevri is a member of the Shikroth Dominion.\nVreidobrux Raesel is a member of the Shikroth Dominion.\n\nAs of year: 5\nQuestion: As of year 5: In which star system is the settlement where Kaethaex Feivedrun lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: In which star system is the settlement where Kaethaex Feivedrun lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "graph_multihop_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 20,
+    "expected": "Triafo Covenant",
+    "one-shot:llm-corpus": {
+      "answer": {
+        "status": "answer",
+        "value": "Triafo Covenant"
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 4652,
+          "latency_ms": 934.8,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Triafo Covenant\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Documents:\n# Sedae Vaevri\nYear: 0\n\nSedae Vaevri is a smuggler.\nSedae Vaevri is a member of the Shikroth Dominion.\nSedae Vaevri lives in Ruver on the planet Briasto.\n\n# Hiabraeth Peigraestol\nYear: 0\n\nHiabraeth Peigraestol is an engineer.\nHiabraeth Peigraestol is a member of the Triafo Covenant.\nHiabraeth Peigraestol lives in Vriakrianouth on the planet Zotroumia.\nHiabraeth Peigraestol is the leader of the Triafo Covenant.\n\n# Vreidobrux Raesel\nYear: 0\n\nVreidobrux Raesel is a physician.\nVreidobrux Raesel is a member of the Shikroth Dominion.\nVreidobrux Raesel lives in Losodei on the planet Krodan.\n\n# Peigrabaer Keimakres\nYear: 0\n\nPeigrabaer Keimakres is a scholar.\nPeigrabaer Keimakres is a member of the Triafo Covenant.\nPeigrabaer Keimakres lives in Bialeix on the planet Krithakrouth.\n\n# Greter Vudrouzu\nYear: 0\n\nGreter Vudrouzu is a diplomat.\nGreter Vudrouzu is a member of the Shikroth Dominion.\nGreter Vudrouzu lives in Krutouth on the planet Thiapiagron.\n\n# Krounegrom Viasa\nYear: 0\n\nKrounegrom Viasa is an archivist.\nKrounegrom Viasa is a member of the Triafo Covenant.\nKrounegrom Viasa lives in Peistaes on the planet Taesteix.\n\n# Dregraethath Feigrum\nYear: 0\n\nDregraethath Feigrum is a smuggler.\nDregraethath Feigrum is a member of the Shikroth Dominion.\nDregraethath Feigrum lives in Vriakrianouth on the planet Zotroumia.\n\n# Drudi Vekex\nYear: 0\n\nDrudi Vekex is a smuggler.\nDrudi Vekex is a member of the Triafo Covenant.\nDrudi Vekex lives in Losodei on the planet Krodan.\n\n# Routraedreith Niadror\nYear: 0\n\nRoutraedreith Niadror is a physician.\nRoutraedreith Niadror is a member of the Shikroth Dominion.\nRoutraedreith Niadror lives in Losodei on the planet Krodan.\n\n# Briha Stogufa\nYear: 0\n\nBriha Stogufa is a diplomat.\nBriha Stogufa is a member of the Triafo Covenant.\nBriha Stogufa lives in Tebrin on the planet Piavrax.\n\n# Poutrabres Bezeim\nYear: 0\n\nPoutrabres Bezeim is a scholar.\nPoutrabres Bezeim is a member of the Shikroth Dominion.\nPoutrabres Bezeim lives in Vriakrianouth on the planet Zotroumia.\n\n# Fohikria Fousiax\nYear: 0\n\nFohikria Fousiax is a diplomat.\nFohikria Fousiax is a member of the Triafo Covenant.\nFohikria Fousiax lives in Peistaes on the planet Taesteix.\n\n# Kaethaex Feivedrun\nYear: 0\n\nKaethaex Feivedrun is a pilot.\nKaethaex Feivedrun is a member of the Shikroth Dominion.\nKaethaex Feivedrun lives in Draevix on the planet Vrelu.\n\n# Diabris Boustutruth\nYear: 0\n\nDiabris Boustutruth is an engineer.\nDiabris Boustutruth is a member of the Triafo Covenant.\nDiabris Boustutruth lives in Losodei on the planet Krodan.\n\n# Fubri Voukor\nYear: 0\n\nFubri Voukor is a navigator.\nFubri Voukor is a member of the Shikroth Dominion.\nFubri Voukor lives in Peistaes on the planet Taesteix.\n\n# Noutrekrae Rovreire\nYear: 0\n\nNoutrekrae Rovreire is a merchant.\nNoutrekrae Rovreire is a member of the Triafo Covenant.\nNoutrekrae Rovreire lives in Tebrin on the planet Piavrax.\n\n# Thothin Sheisheil\nYear: 0\n\nThothin Sheisheil is an archivist.\nThothin Sheisheil is a member of the Shikroth Dominion.\nThothin Sheisheil lives in Krutouth on the planet Thiapiagron.\nThothin Sheisheil is the leader of the Shikroth Dominion.\n\n# Triasae Sheval\nYear: 0\n\nTriasae Sheval is a merchant.\nTriasae Sheval is a member of the Triafo Covenant.\nTriasae Sheval lives in Draevix on the planet Vrelu.\n\n# Grana Dumeis\nYear: 0\n\nGrana Dumeis is an archivist.\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\n\n# Raeroudeim Kraeboth\nYear: 0\n\nRaeroudeim Kraeboth is a navigator.\nRaeroudeim Kraeboth is a member of the Triafo Covenant.\nRaeroudeim Kraeboth lives in Bialeix on the planet Krithakrouth.\n\n# Relocation of Fubri Voukor\nYear: 5\n\nIn year 5, Fubri Voukor moved from Peistaes to Losodei.\nFrom year 5, Fubri Voukor lives in Losodei on the planet Krodan.\nFubri Voukor no longer lives in Peistaes.\n\n# Shikroth Dominion\nYear: 0\n\nThe Shikroth Dominion is a faction.\nThe Shikroth Dominion is led by Thothin Sheisheil.\nThe leader of the Shikroth Dominion is Thothin Sheisheil.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nSettlements controlled by the Shikroth Dominion: Tebrin, Hodrial, Triabral, Losodei and Ruver.\n\n# Triafo Covenant\nYear: 0\n\nThe Triafo Covenant is a faction.\nThe Triafo Covenant is led by Hiabraeth Peigraestol.\nThe leader of the Triafo Covenant is Hiabraeth Peigraestol.\nMembers of the Triafo Covenant: Hiabraeth Peigraestol, Peigrabaer Keimakres, Krounegrom Viasa, Drudi Vekex, Briha Stogufa, Fohikria Fousiax, Diabris Boustutruth, Noutrekrae Rovreire, Triasae Sheval and Raeroudeim Kraeboth.\nSettlements controlled by the Triafo Covenant: Draevix, Bialeix, Peistaes, Krutouth and Vriakrianouth.\n\n# Piavrax\nYear: 0\n\nPiavrax is a temperate planet in the Fiagraemoum system.\nThe planet Piavrax orbits within the Fiagraemoum system.\nThe climate of Piavrax is temperate.\nSettlements on Piavrax: Tebrin.\nPiavrax is controlled by the Shikroth Dominion.\n\n# Vrelu\nYear: 0\n\nVrelu is a volcanic planet in the Fiagraemoum system.\nThe planet Vrelu orbits within the Fiagraemoum system.\nThe climate of Vrelu is volcanic.\nSettlements on Vrelu: Draevix.\nVrelu is controlled by the Triafo Covenant.\n\n# Stakregil\nYear: 0\n\nStakregil is a jungle planet in the Lestathel system.\nThe planet Stakregil orbits within the Lestathel system.\nThe climate of Stakregil is jungle.\nSettlements on Stakregil: Hodrial.\nStakregil is controlled by the Shikroth Dominion.\n\n# Krithakrouth\nYear: 0\n\nKrithakrouth is an arid planet in the Lestathel system.\nThe planet Krithakrouth orbits within the Lestathel system.\nThe climate of Krithakrouth is arid.\nSettlements on Krithakrouth: Bialeix.\nKrithakrouth is controlled by the Triafo Covenant.\n\n# Dradeix\nYear: 0\n\nDradeix is a desert planet in the Vroubaesath system.\nThe planet Dradeix orbits within the Vroubaesath system.\nThe climate of Dradeix is desert.\nSettlements on Dradeix: Triabral.\nDradeix is controlled by the Shikroth Dominion.\n\n# Taesteix\nYear: 0\n\nTaesteix is a desert planet in the Vroubaesath system.\nThe planet Taesteix orbits within the Vroubaesath system.\nThe climate of Taesteix is desert.\nSettlements on Taesteix: Peistaes.\nTaesteix is controlled by the Triafo Covenant.\n\n# Krodan\nYear: 0\n\nKrodan is a jungle planet in the Nale system.\nThe planet Krodan orbits within the Nale system.\nThe climate of Krodan is jungle.\nSettlements on Krodan: Losodei.\nKrodan is controlled by the Shikroth Dominion.\n\n# Thiapiagron\nYear: 0\n\nThiapiagron is a tundra planet in the Nale system.\nThe planet Thiapiagron orbits within the Nale system.\nThe climate of Thiapiagron is tundra.\nSettlements on Thiapiagron: Krutouth.\nThiapiagron is controlled by the Triafo Covenant.\n\n# Briasto\nYear: 0\n\nBriasto is a tundra planet in the Miatheix system.\nThe planet Briasto orbits within the Miatheix system.\nThe climate of Briasto is tundra.\nSettlements on Briasto: Ruver.\nBriasto is controlled by the Shikroth Dominion.\n\n# Zotroumia\nYear: 0\n\nZotroumia is a tundra planet in the Miatheix system.\nThe planet Zotroumia orbits within the Miatheix system.\nThe climate of Zotroumia is tundra.\nSettlements on Zotroumia: Vriakrianouth.\nZotroumia is controlled by the Triafo Covenant.\n\n# Tebrin\nYear: 0\n\nTebrin is a port on the planet Piavrax in the Fiagraemoum system.\nTebrin is located on Piavrax.\nTebrin is controlled by the Shikroth Dominion.\nResidents of Tebrin: Briha Stogufa and Noutrekrae Rovreire.\n\n# Draevix\nYear: 0\n\nDraevix is a city on the planet Vrelu in the Fiagraemoum system.\nDraevix is located on Vrelu.\nDraevix is controlled by the Triafo Covenant.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\n\n# Hodrial\nYear: 0\n\nHodrial is a village on the planet Stakregil in the Lestathel system.\nHodrial is located on Stakregil.\nHodrial is controlled by the Shikroth Dominion.\nResidents of Hodrial: none.\n\n# Bialeix\nYear: 0\n\nBialeix is a port on the planet Krithakrouth in the Lestathel system.\nBialeix is located on Krithakrouth.\nBialeix is controlled by the Triafo Covenant.\nResidents of Bialeix: Peigrabaer Keimakres and Raeroudeim Kraeboth.\n\n# Triabral\nYear: 0\n\nTriabral is a port on the planet Dradeix in the Vroubaesath system.\nTriabral is located on Dradeix.\nTriabral is controlled by the Shikroth Dominion.\nResidents of Triabral: none.\n\n# Peistaes\nYear: 0\n\nPeistaes is an outpost on the planet Taesteix in the Vroubaesath system.\nPeistaes is located on Taesteix.\nPeistaes is controlled by the Triafo Covenant.\nResidents of Peistaes: Krounegrom Viasa, Fohikria Fousiax and Fubri Voukor.\n\n# Losodei\nYear: 0\n\nLosodei is a port on the planet Krodan in the Nale system.\nLosodei is located on Krodan.\nLosodei is controlled by the Shikroth Dominion.\nResidents of Losodei: Vreidobrux Raesel, Drudi Vekex, Routraedreith Niadror and Diabris Boustutruth.\n\n# Krutouth\nYear: 0\n\nKrutouth is a citadel on the planet Thiapiagron in the Nale system.\nKrutouth is located on Thiapiagron.\nKrutouth is controlled by the Triafo Covenant.\nResidents of Krutouth: Greter Vudrouzu and Thothin Sheisheil.\n\n# Ruver\nYear: 0\n\nRuver is a mining town on the planet Briasto in the Miatheix system.\nRuver is located on Briasto.\nRuver is controlled by the Shikroth Dominion.\nResidents of Ruver: Sedae Vaevri.\n\n# Vriakrianouth\nYear: 0\n\nVriakrianouth is an outpost on the planet Zotroumia in the Miatheix system.\nVriakrianouth is located on Zotroumia.\nVriakrianouth is controlled by the Triafo Covenant.\nResidents of Vriakrianouth: Hiabraeth Peigraestol, Dregraethath Feigrum and Poutrabres Bezeim.\n\n# Fiagraemoum system\nYear: 0\n\nFiagraemoum is a star system orbiting a neutron star.\nThe star of the Fiagraemoum system is a neutron star.\nThe planets of the Fiagraemoum system are Piavrax and Vrelu.\n\n# Lestathel system\nYear: 0\n\nLestathel is a star system orbiting a blue giant.\nThe star of the Lestathel system is a blue giant.\nThe planets of the Lestathel system are Stakregil and Krithakrouth.\n\n# Vroubaesath system\nYear: 0\n\nVroubaesath is a star system orbiting a red dwarf.\nThe star of the Vroubaesath system is a red dwarf.\nThe planets of the Vroubaesath system are Dradeix and Taesteix.\n\n# Nale system\nYear: 0\n\nNale is a star system orbiting a red giant.\nThe star of the Nale system is a red giant.\nThe planets of the Nale system are Krodan and Thiapiagron.\n\n# Miatheix system\nYear: 0\n\nMiatheix is a star system orbiting a yellow dwarf.\nThe star of the Miatheix system is a yellow dwarf.\nThe planets of the Miatheix system are Briasto and Zotroumia.\n\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 600,
+          "latency_ms": 1273.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nGrana Dumeis is an archivist.\nSedae Vaevri is a member of the Shikroth Dominion.\nVreidobrux Raesel is a member of the Shikroth Dominion.\nGreter Vudrouzu is a member of the Shikroth Dominion.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Grana Dumeis lives?",
+    "question_id": "q017",
+    "world": 1
+  },
+  "minilm_correct_graph_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 11,
+    "expected": "Triafo Covenant",
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Triafo Covenant"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.375,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 532,
+          "latency_ms": 1148.8,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Triafo Covenant\"}",
+          "output_tokens": 17,
+          "shown_to_model": "Documents:\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\nGrana Dumeis is an archivist.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nSettlements on Dradeix: Triabral.\nSettlements controlled by the Triafo Covenant: Draevix, Bialeix, Peistaes, Krutouth and Vriakrianouth.\nSettlements controlled by the Shikroth Dominion: Tebrin, Hodrial, Triabral, Losodei and Ruver.\nSettlements on Taesteix: Peistaes.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 600,
+          "latency_ms": 1273.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nGrana Dumeis is a member of the Shikroth Dominion.\nGrana Dumeis lives in Draevix on the planet Vrelu.\nMembers of the Shikroth Dominion: Sedae Vaevri, Vreidobrux Raesel, Greter Vudrouzu, Dregraethath Feigrum, Routraedreith Niadror, Poutrabres Bezeim, Kaethaex Feivedrun, Fubri Voukor, Thothin Sheisheil and Grana Dumeis.\nResidents of Draevix: Kaethaex Feivedrun, Triasae Sheval and Grana Dumeis.\nGrana Dumeis is an archivist.\nSedae Vaevri is a member of the Shikroth Dominion.\nVreidobrux Raesel is a member of the Shikroth Dominion.\nGreter Vudrouzu is a member of the Shikroth Dominion.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Grana Dumeis lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Grana Dumeis lives?",
+    "question_id": "q017",
+    "world": 1
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "all_hashes_identical": true,
+  "all_worlds_complete": true,
+  "arms": {
+    "iterative:llm-sqlite-fts": 203,
+    "one-shot:llm-adjacency-h2": 203,
+    "one-shot:llm-corpus": 203,
+    "one-shot:llm-dense-hash": 203,
+    "one-shot:llm-dense-minilm": 203,
+    "one-shot:llm-explore-hash-h1": 203,
+    "one-shot:llm-gated-hash": 203,
+    "one-shot:llm-graph-h2": 203,
+    "one-shot:llm-hybrid-graph-hash-h1": 203
+  },
+  "broker_isolation_established": true,
+  "configs_match_frozen": true,
+  "frozen_config_sha256": {
+    "iterative": "5cbcd0db40e47bf59627a56af834acd309492f1ef3c4779185a224bbf2df513f",
+    "one-shot": "e9eb6746e77f0716fab788d219b73ab6026a8d468420006c544dcaefe4b2068c"
+  },
+  "frozen_source_hashes_identical": true,
+  "identical_question_sets_across_arms": true,
+  "no_budget_exhaustion": true,
+  "only_model_claude_sonnet_4_6": true,
+  "recomputed_correct_match_recorded": true,
+  "recomputed_metrics_match_recorded": true,
+  "replay": {
+    "fr-0001": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 1
+    },
+    "fr-0002": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 1
+    },
+    "fr-0003": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 2
+    },
+    "fr-0004": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 2
+    },
+    "fr-0005": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 3
+    },
+    "fr-0006": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 3
+    },
+    "fr-0007": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 4
+    },
+    "fr-0008": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 4
+    },
+    "fr-0009": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 5
+    },
+    "fr-0010": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 5
+    },
+    "fr-0011": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 6
+    },
+    "fr-0012": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 6
+    },
+    "fr-0013": {
+      "config": "one-shot",
+      "match": "MATCH yes",
+      "world": 7
+    },
+    "fr-0014": {
+      "config": "iterative",
+      "match": "MATCH yes",
+      "world": 7
+    }
+  },
+  "replay_all_match": true,
+  "runs": [
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0002",
+      "source_hashes_match_frozen": true,
+      "world": 1
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0001",
+      "source_hashes_match_frozen": true,
+      "world": 1
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0003",
+      "source_hashes_match_frozen": true,
+      "world": 2
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0004",
+      "source_hashes_match_frozen": true,
+      "world": 2
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0006",
+      "source_hashes_match_frozen": true,
+      "world": 3
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0005",
+      "source_hashes_match_frozen": true,
+      "world": 3
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0008",
+      "source_hashes_match_frozen": true,
+      "world": 4
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0007",
+      "source_hashes_match_frozen": true,
+      "world": 4
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0009",
+      "source_hashes_match_frozen": true,
+      "world": 5
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0010",
+      "source_hashes_match_frozen": true,
+      "world": 5
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0011",
+      "source_hashes_match_frozen": true,
+      "world": 6
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0012",
+      "source_hashes_match_frozen": true,
+      "world": 6
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "iterative",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0014",
+      "source_hashes_match_frozen": true,
+      "world": 7
+    },
+    {
+      "broker": {
+        "backend": "landlock",
+        "established": true,
+        "fail_closed": true
+      },
+      "code_revision": "2b9f8e5472cb9db15970810707f97cd11e919434",
+      "config": "one-shot",
+      "config_matches_frozen": true,
+      "dataset_role": "development",
+      "model": "claude-sonnet-4-6",
+      "response_models": [
+        "claude-sonnet-4-6"
+      ],
+      "run_id": "fr-0013",
+      "source_hashes_match_frozen": true,
+      "world": 7
+    }
+  ],
+  "single_code_revision": true,
+  "source_hashes_match_frozen": true,
+  "trials": [
+    1
+  ],
+  "worlds": [
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0002",
+        "one-shot": "fr-0001"
+      },
+      "seed": 614856501853090508,
+      "world": 1
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0003",
+        "one-shot": "fr-0004"
+      },
+      "seed": 2142282136522643460,
+      "world": 2
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0006",
+        "one-shot": "fr-0005"
+      },
+      "seed": 1027356929425741803,
+      "world": 3
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0008",
+        "one-shot": "fr-0007"
+      },
+      "seed": 1882471367422770634,
+      "world": 4
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0009",
+        "one-shot": "fr-0010"
+      },
+      "seed": 1065488578457956242,
+      "world": 5
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0011",
+        "one-shot": "fr-0012"
+      },
+      "seed": 921198044267633888,
+      "world": 6
+    },
+    {
+      "archived_files_identical": {
+        "corpus/": true,
+        "private/answers.json": true,
+        "private/supporting-facts.json": true,
+        "private/world.json": true,
+        "public/questions.json": true
+      },
+      "budget_exceeded": {
+        "iterative": 0,
+        "one-shot": 0
+      },
+      "complete": true,
+      "hashes_match_preregistered": true,
+      "runs": {
+        "iterative": "fr-0014",
+        "one-shot": "fr-0013"
+      },
+      "seed": 1513054919728042860,
+      "world": 7
+    }
+  ]
+}
