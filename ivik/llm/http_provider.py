@@ -173,6 +173,8 @@ class OpenAIChatProvider(HTTPProvider):
         return {'Authorization': 'Bearer %s' % self.api_key}
 
     def payload(self, request):
+        if request.get('output_schema') is not None:
+            raise ProviderError('output schemas are not supported by openai-chat')
         payload = {'model': request['model'],
                    'messages': [{'role': 'system', 'content': request['system']}]
                                + self._messages(request),
@@ -216,6 +218,10 @@ class AnthropicMessagesProvider(HTTPProvider):
                    'max_tokens': request['max_output_tokens']}
         if request.get('temperature') is not None:
             payload['temperature'] = request['temperature']
+        if request.get('output_schema') is not None:
+            # Structured outputs: constrained decoding to the answer schema.
+            payload['output_config'] = {'format': {
+                'type': 'json_schema', 'schema': request['output_schema']}}
         return payload
 
     def parse(self, status, body, request):

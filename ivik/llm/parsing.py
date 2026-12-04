@@ -3,6 +3,29 @@
 import json
 
 
+#: Experiment 005C format control (``--response-format json-schema``): the
+#: answer contract as a JSON schema for provider-side constrained decoding.
+#: It cannot express "value is null exactly when status is abstain", so the
+#: strict parser below still decides; scoring is unchanged.
+ANSWER_SCHEMA = {
+    'type': 'object',
+    'properties': {'status': {'type': 'string', 'enum': ['answer', 'abstain']},
+                   'value': {'type': ['string', 'null']}},
+    'required': ['status', 'value'],
+    'additionalProperties': False,
+}
+#: Iterative mode: a reply is either a search request or the answer object.
+SEARCH_SCHEMA = {
+    'type': 'object',
+    'properties': {'tool': {'type': 'string', 'enum': ['search']},
+                   'query': {'type': 'string'}},
+    'required': ['tool', 'query'],
+    'additionalProperties': False,
+}
+ITERATIVE_SCHEMA = {'anyOf': [ANSWER_SCHEMA, SEARCH_SCHEMA]}
+RESPONSE_FORMATS = ('free', 'json-schema')
+
+
 def _unique(pairs):
     result = dict(pairs)
     if len(result) != len(pairs):

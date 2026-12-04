@@ -607,7 +607,8 @@ def build_parser():
                  ("--input-price-per-mtok", dict(type=float)),
                  ("--output-price-per-mtok", dict(type=float)),
                  ("--retrieval-depth", dict(type=int)),
-                 ("--search-description", dict(choices=["literal", "accurate"]))):
+                 ("--search-description", dict(choices=["literal", "accurate"])),
+                 ("--response-format", dict(choices=["free", "json-schema"]))):
         kwargs = dict(spec[1])
         kwargs["default"] = _UNSET  # unset-ness is detectable for --config
         p.add_argument(*spec[:1], **kwargs)
@@ -641,6 +642,10 @@ def build_parser():
     p.add_argument("--retrieval-depth", type=int, default=8)
     p.add_argument("--search-description", choices=["literal", "accurate"],
                    default="literal")
+    p.add_argument("--response-format", choices=["free", "json-schema"],
+                   default="free",
+                   help="json-schema: provider-side constrained decoding to the "
+                        "answer contract (Experiment 005C)")
     p.set_defaults(func=_cmd_freeze_frontier)
 
     p = sub.add_parser("run-retrieval",

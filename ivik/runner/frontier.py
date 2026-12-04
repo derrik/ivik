@@ -24,7 +24,8 @@ from ivik.llm.client import Broker, BrokerError
 from ivik.llm.http_provider import ENDPOINTS, LIVE_PROVIDERS, validate_endpoint
 from ivik.llm.base import ProviderError
 from ivik.llm.mock import DEFAULT_MODEL, validate_script
-from ivik.llm.parsing import parse_answer, parse_search_request
+from ivik.llm.parsing import (ANSWER_SCHEMA, ITERATIVE_SCHEMA, RESPONSE_FORMATS,
+                               parse_answer, parse_search_request)
 from ivik.llm.prompt import (SYSTEM_PROMPT, retrieved_message, search_offer_message,
                              search_semantics, user_message)
 from ivik.retrieval import registry as retrieval_registry
@@ -68,6 +69,10 @@ DEFAULT_SETTINGS = {
     'max_cost_usd': None, 'input_price_per_mtok': None,
     'output_price_per_mtok': None,
     'retrieval_depth': 8, 'search_description': 'literal',
+    # Experiment 005C: 'json-schema' sends the answer contract as a provider
+    # output schema; 'free' (default) leaves every request byte-identical to
+    # earlier experiments.
+    'response_format': 'free',
 }
 #: ``result.json`` keys under which each artifact's sha256 is recorded.
 ARTIFACT_HASHES = (('responses.jsonl', 'responses_sha256'),
@@ -195,6 +200,11 @@ def _check_settings(config):  # noqa: C901 - one place for every option check
         raise FrontierError('--retrieval-depth must be at least 1')
     if config['search_description'] not in ('literal', 'accurate'):
         raise FrontierError('--search-description must be literal or accurate')
+    if config['response_format'] not in RESPONSE_FORMATS:
+        raise FrontierError('--response-format must be free or json-schema')
+    if config['response_format'] != 'free' and config['provider'] == 'openai-chat':
+        raise FrontierError('--response-format json-schema is supported only '
+                            'for anthropic-messages and mock')
     for key in ('temperature', 'input_price_per_mtok', 'output_price_per_mtok'):
         value = config[key]
         if value is not None and not (math.isfinite(value) and value >= 0):
@@ -233,7 +243,7 @@ def freeze_frontier(out, size=5, mutations=4, per_category=5, candidates=None,
                     max_context_chars=200000, max_tool_calls=3, max_calls=None,
                     max_cost_usd=None, input_price_per_mtok=None,
                     output_price_per_mtok=None, retrieval_depth=8,
-                    search_description='literal'):
+                    search_description='literal', response_format='free'):
     """Write a frozen run-frontier configuration; calls no provider, needs no key.
 
     The file records the settings (by option name with ``_`` for ``-``), the one
@@ -253,7 +263,8 @@ def freeze_frontier(out, size=5, mutations=4, per_category=5, candidates=None,
                      'input_price_per_mtok': input_price_per_mtok,
                      'output_price_per_mtok': output_price_per_mtok,
                      'retrieval_depth': retrieval_depth,
-                     'search_description': search_description})
+                     'search_description': search_description,
+                     'response_format': response_format})
     if settings['retrieval_mode'] not in RETRIEVAL_MODES:
         raise FrontierError('--retrieval-mode must be one-shot or iterative')
     if settings['provider'] != 'mock' and settings['provider'] not in LIVE_PROVIDERS:
@@ -429,6 +440,10 @@ def _ask(broker, config, messages, budget=None):
                'messages': [dict(message) for message in messages],
                'max_output_tokens': config['max_output_tokens'],
                'temperature': config['temperature']}
+    if config.get('response_format', 'free') == 'json-schema':
+        request['output_schema'] = (ITERATIVE_SCHEMA
+                                    if config['retrieval_mode'] == 'iterative'
+                                    else ANSWER_SCHEMA)
     reservation = None
     if budget is not None:
         allowed, reservation = budget.check(request)
@@ -621,7 +636,7 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
                  max_cost_usd=None,
                  input_price_per_mtok=None,
                  output_price_per_mtok=None, retrieval_depth=8,
-                 search_description='literal',
+                 search_description='literal', response_format='free',
                  mock_script=None, live=False, base=None,
                  config=None, fresh_worlds=None):
     """Run the evaluation, write its artifacts and return the stdout lines.
@@ -644,7 +659,8 @@ def run_frontier(seed=None, size=5, mutations=4, per_category=5,
                      'input_price_per_mtok': input_price_per_mtok,
                      'output_price_per_mtok': output_price_per_mtok,
                      'retrieval_depth': retrieval_depth,
-                     'search_description': search_description})
+                     'search_description': search_description,
+                     'response_format': response_format})
     system_prompt = SYSTEM_PROMPT
     config_sha256 = None
     if fresh_worlds is not None and config is None:
