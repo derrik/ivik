@@ -1,12 +1,12 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Experiment 004: ranked lexical, dense and hybrid retrieval",
-  "summary": "Add interchangeable retrieval candidates beside the unchanged exact-phrase sqlite-fts: ranked lexical BM25 (SQLite FTS5), dense exact-cosine retrieval with a stdlib reference embedding and optional pinned local models (MiniLM, BGE-small, Qwen3-Embedding-0.6B), and RRF hybrids; model acquisition/verification; a retrieval-only tournament command with frozen configurations and fresh worlds; frontier candidates for the new retrievers with configurable depth and accurate search descriptions; and the Experiment 004 archive and report.",
+  "title": "IVIK Experiment 005 (Nexus): local knowledge exploration retrievers",
+  "summary": "Adds the local, frontier-free candidate architectures of Experiment 005A/005B to IVIK as 17 new 'explorer' retrievers built only from the permitted corpus: gated semantic retrieval (C), recursive associative exploration (D), entity adjacency traversal (E), a typed temporal knowledge graph with aliases, provenance, supersession and conflict detection (F), and semantic-to-graph hybrid exploration (G), each at bounded hop depths 1-4 with explicit branching and evidence budgets. They are reachable through list-retrievers --all, search-corpus, run-retrieval/freeze-retrieval (with exploration and gate measurements), run-lifecycle (incremental updates and deletion) and run-frontier one-shot (llm-\u003cexplorer\u003e) so Experiments 005A-005C can be run. Existing retrievers, candidates and outputs are unchanged.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Floats %.3f; 'n/a' when no eligible value. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates (output unchanged), diagnose-retrieval, replay-frontier, list-runs, export-results.\n\nRETRIEVERS (one evidence unit = one content line: non-empty, not '# ' heading, not 'Year:'; only lines of documents with Year \u003c= as_of are candidates). Order: sqlite-fts, sqlite-bm25, dense-hash, dense-minilm, dense-bge-small, dense-qwen3-0.6b, hybrid-hash, hybrid-minilm, hybrid-bge-small, hybrid-qwen3-0.6b.\n sqlite-fts: existing exact phrase, unranked (document, line order), score n/a.\n sqlite-bm25: FTS5 unicode61; query = distinct lowercase [a-z0-9]+ tokens, each quoted, joined by OR (none =\u003e no hits); score = -bm25() (k1 1.2, b 0.75).\n dense-hash: stdlib reference. tok = lowercase [a-z0-9]+ tokens; features per text: each token 'w:'+tok and each char trigram of '#'+tok+'#' as 'c:'+tri; index int(sha256(feature utf-8).hexdigest(),16)%256, +1 each; L2-normalised; score = cosine (dot); lines with score \u003c= 0 excluded.\n dense-\u003cmodel\u003e: model from list-models, exact cosine over all candidate lines, L2-normalised vectors.\n hybrid-\u003cx\u003e: reciprocal rank fusion of sqlite-bm25 and dense-\u003cx\u003e, each top 100: score = sum 1/(60+rank), rank 1-based.\n Ranked retrievers sort by score desc, then document name asc, then line asc; return top K.\n Unavailable reason (dense/hybrid non-hash, first that applies): 'model artifacts missing: \u003ckey\u003e' | 'model artifacts do not match manifest: \u003ckey\u003e' | 'optional dependency missing: \u003cmodule\u003e'.\n\nNEW list-retrievers: per retriever in order: 'RETRIEVER \u003cname\u003e architecture=\u003cexact-phrase|bm25|dense|hybrid\u003e model=\u003ckey|-\u003e status=available' or '... status=unavailable: \u003creason\u003e'. Exit 0.\n\nNEW list-models: per model (hash, minilm, bge-small, qwen3-0.6b): 'MODEL \u003ckey\u003e repo=\u003crepo|-\u003e revision=\u003c40 lowercase hex|unpinned|-\u003e dim=\u003cn\u003e pooling=\u003chashing|mean|cls|last-token\u003e normalize=l2 query_prefix=\u003cyes|no\u003e files=\u003ccomma list|-\u003e status=\u003cbuiltin|missing|verified|mismatch\u003e'. hash: repo=- revision=- dim=256 pooling=hashing query_prefix=no files=- status=builtin. minilm: sentence-transformers/all-MiniLM-L6-v2, 384, mean, no. bge-small: BAAI/bge-small-en-v1.5, 384, cls, yes. qwen3-0.6b: Qwen/Qwen3-Embedding-0.6B, 1024, last-token, yes.\n\nNEW fetch-model --model KEY [--source DIR]: copies (from DIR, offline) or downloads (https://huggingface.co/\u003crepo\u003e/resolve/\u003crevision\u003e/\u003cfile\u003e) each listed file into $IVIK_MODEL_DIR/\u003ckey\u003e/files/ and writes $IVIK_MODEL_DIR/\u003ckey\u003e/manifest.json {model, repo, revision, source:'local'|'hub', files:{name: sha256}}. Stdout 'FETCHED \u003ckey\u003e files=\u003cn\u003e manifest=\u003csha256 of manifest.json\u003e'. Errors: 'unknown model: \u003ck\u003e'; 'model needs no artifacts: hash'; 'source missing file: \u003cname\u003e'; without --source: 'model revision not pinned: \u003ckey\u003e', 'cannot fetch model: \u003creason\u003e'. On error no manifest is written.\n\nNEW search-corpus --corpus DIR --retriever NAME --query TEXT --as-of INT [--depth INT=8]: runs the retriever in the isolated worker. Stdout 'SEARCH \u003cname\u003e hits=\u003cn\u003e' then per hit 'HIT \u003crank\u003e \u003cdocument\u003e:\u003cline\u003e score=\u003c%.6f|n/a\u003e \u003cline text\u003e' (sqlite-fts: first K in document,line order). Errors: 'unknown retriever: X'; 'corpus not found: DIR'; '--depth must be at least 1'; 'retriever unavailable: \u003cname\u003e: \u003creason\u003e'.\n\nCHANGED run-experiment, run-multiseed: --candidates also accepts sqlite-bm25, dense-*, hybrid-*; answer = top-8 line texts joined by ' ' ('unknown' if none), evidence_refs = those lines; unavailable =\u003e 'CANDIDATE \u003cname\u003e skipped: \u003creason\u003e'. Defaults and other output unchanged.\nCHANGED run-lifecycle: also accepts sqlite-bm25, dense-*, hybrid-* (incremental add/remove; INGEST \u003cname\u003e full=1 incremental=2). Unavailable: 'candidate unavailable: \u003cname\u003e: \u003creason\u003e'.\n\nNEW run-retrieval (--seeds LIST | --config FILE --fresh-worlds N) [--size 5] [--mutations 4] [--per-category 5] [--candidates LIST=sqlite-fts,sqlite-bm25,dense-hash,hybrid-hash] [--depths LIST=1,3,5,8,16] [--token-budgets LIST=32,64,128,256] [--bootstrap-replicates INT=5000]. Benchmark V3, no LLM. Each question text is the query, retrieved once at max depth; depth k = first k; budget b = longest prefix whose total tokens (whitespace words of line texts) \u003c= b. recall/precision/path_recall: means over answerable questions of the V3 evidence metrics on those refs. unanswerable_empty: fraction of unanswerable questions with zero lines. cold_ms: first query per world; warm: the others.\nStdout: 'RETRIEVAL rt-NNNN role=\u003cdevelopment|evaluation\u003e worlds=\u003cw\u003e questions=\u003ctotal\u003e'; per world 'WORLD seed=\u003cs\u003e questions=\u003cn\u003e world_hash=\u003chex\u003e corpus_hash=\u003chex\u003e benchmark_hash=\u003chex\u003e'; per candidate (list order): per depth 'DEPTH \u003cc\u003e k=\u003ck\u003e recall=\u003cx\u003e precision=\u003cx\u003e path_recall=\u003cx\u003e unanswerable_empty=\u003cx\u003e', per budget 'BUDGET \u003cc\u003e tokens=\u003cb\u003e recall=\u003cx\u003e precision=\u003cx\u003e path_recall=\u003cx\u003e mean_lines=\u003cx\u003e', then 'COST \u003cc\u003e ingest_ms=\u003cx\u003e cold_ms=\u003cx\u003e warm_p50_ms=\u003cx\u003e warm_p95_ms=\u003cx\u003e storage_bytes=\u003cn\u003e'; an unavailable candidate prints only 'SKIPPED \u003cc\u003e \u003creason\u003e'. Last 'REPORT \u003cpath\u003e' ($IVIK_HOME/retrieval/rt-NNNN/report.json).\nErrors: 'unknown candidate: X'; 'candidate names must be unique'; 'seeds must be distinct'; 'depths must be positive integers'; 'token budgets must be positive integers'; '--fresh-worlds requires --config'; '--config requires --fresh-worlds'; '--fresh-worlds must be between 1 and 100'; 'settings are fixed by --config'; 'implementation changed since configuration was frozen'; 'model artifacts changed since configuration was frozen'.\n\nNEW freeze-retrieval --out FILE [run-retrieval settings except --seeds/--config/--fresh-worlds]: stdout 'FROZEN \u003csha256 of FILE\u003e'.\n\nCHANGED run-frontier, freeze-frontier: candidates also llm-\u003cr\u003e for every retriever r except sqlite-fts (llm-sqlite-fts, llm-grep unchanged); valid in one-shot and iterative. New --retrieval-depth INT=8 (K for llm-\u003cnew\u003e one-shot evidence for the question text and per search; error '--retrieval-depth must be at least 1') and --search-description literal|accurate (default literal: all messages byte-identical to before). Iterative + accurate: the first user message gets, between the offer paragraph and the question, a paragraph 'Search semantics: \u003cS\u003e' where S is: llm-grep 'each search returns every line containing the query text as one contiguous case-insensitive substring; prefer a single name or short phrase.'; llm-sqlite-fts 'each search returns every line containing the query words as one contiguous phrase, in that order (case and punctuation ignored); prefer a single name or short phrase.'; bm25 'each search ranks lines by BM25 keyword relevance to any query word and returns at most K lines.'; dense 'each search ranks lines by semantic similarity to the query and returns at most K lines.'; hybrid 'each search fuses BM25 keyword and semantic rankings and returns at most K lines.' (K = --retrieval-depth). Unavailable: 'candidate unavailable: \u003cname\u003e: \u003creason\u003e'. llm-none/llm-corpus in iterative mode: 'iterative mode supports only retrieval candidates'. result.json settings and frozen configs record retrieval_depth and search_description.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Floats as before. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates, run-experiment, diagnose-retrieval, run-multiseed, replay-frontier, list-runs, export-results, list-models, fetch-model. The ten existing retrievers behave and print exactly as before.\n\nEXPLORERS (17 new retrievers, run in the existing isolated worker, local only, stdlib, deterministic), order: gated-hash; explore-hash-h1..h4; adjacency-h1..h4; graph-h1..h4; hybrid-graph-hash-h1..h4 (hN = N hops). Evidence unit, candidate lines (documents with Year \u003c= as_of) and HIT refs as for existing retrievers.\nLexicon (rebuilt from candidate documents): each document heading (text after '# ') with a trailing ' system' removed is an entity name. A content line '\u003cA\u003e is also known as \u003cB\u003e.' makes B an alias resolving to A. Mentions(text) = canonical names of all names/aliases occurring case-sensitively in text with no [A-Za-z0-9] immediately before or after. Query entities Q = Mentions(query). Overlap(line) = number of distinct query tokens (lowercase [a-z0-9]+) among the line's tokens.\nFrontier rule (applied only when another hop follows): new entities not yet visited, found in the lines added at that hop (graph: the other endpoints of the edges traversed at that hop), sorted by number of those lines mentioning them (graph: of those edges reaching them) desc then name asc; the first 8 (branching limit) become the next frontier and are marked visited; stop when the frontier is empty. Each line is returned at most once (first hop reaching it); visited entities are never expanded again.\nOutput order: hop asc; hop-0 lines in dense-hash rank; hops \u003e= 1 by overlap desc, document asc, line asc; first K (--depth). HIT score = hop as %.6f (0.000000 for hop 0).\nadjacency-hN (architecture adjacency, model -): frontier = Q (name asc); hop h=1..N adds all lines mentioning a frontier entity. Q empty =\u003e no hits.\nexplore-hash-hN (exploration, hash): hop 0 = top 4 dense-hash lines; first frontier from them by the frontier rule; hop h=1..N: per frontier entity, a sqlite-bm25 search with the entity name as query, top 4, adds unseen lines.\ngraph-hN (graph, -): typed edges extracted from candidate lines. A leading 'From year \u003cY\u003e, ' is stripped and sets valid_from=Y, else the document Year. \u003cX\u003e,\u003cY\u003e must be names/aliases (optional 'the ' before); \u003clist\u003e = items split on ', ' and ' and ', non-entity items skipped. Patterns (whole line): '\u003cX\u003e is a member of the \u003cY\u003e.' and 'Members of the \u003cY\u003e: \u003clist\u003e.' =\u003e member_of; '\u003cX\u003e lives in \u003cY\u003e on the planet \u003cZ\u003e.' =\u003e X lives_in Y and Y located_on Z; 'Residents of \u003cY\u003e: \u003clist\u003e.' =\u003e lives_in; '\u003cX\u003e is located on \u003cY\u003e.' and 'Settlements on \u003cY\u003e: \u003clist\u003e.' =\u003e located_on; '\u003cX\u003e is controlled by the \u003cY\u003e.' and 'Settlements controlled by the \u003cY\u003e: \u003clist\u003e.' =\u003e controlled_by; '\u003cX\u003e is led by \u003cY\u003e.' and 'The leader of the \u003cX\u003e is \u003cY\u003e.' =\u003e led_by; 'The planet \u003cX\u003e orbits within the \u003cY\u003e system.' and 'The planets of the \u003cY\u003e system are \u003clist\u003e.' =\u003e in_system. Endings: '\u003cX\u003e no longer lives in \u003cY\u003e.', 'The \u003cY\u003e no longer controls \u003cX\u003e.', '\u003cY\u003e is no longer the leader of the \u003cX\u003e.' end that edge from their valid_from. An edge (subject, predicate, object) keeps every source line (provenance) and exists while one remains; valid_from = min over sources. Functional predicates (all but member_of): per subject only objects with the greatest valid_from are current, others superseded; ended edges are not current; \u003e= 2 current objects = one conflict (all kept). Lines that are not pattern or ending lines are attribute lines of each entity they mention. Hop h=1..N: for each frontier entity add the source lines of its current edges (either direction) and its attribute lines; the next frontier comes from the other endpoints of those edges. Q empty =\u003e no hits.\nhybrid-graph-hash-hN (hybrid-graph, hash): hop 0 = top 4 dense-hash lines; first frontier = Q (name asc) followed by the frontier rule over hop-0 lines (entities not in Q), 8 in total; then as graph-hN.\ngated-hash (gated, hash): considers all dense-hash lines (score \u003e 0). Relation tokens R = query tokens minus tokens of matched mention strings, digit-only tokens and {a an the of in on at to for as by is are was what which who whom where when does do did year has have}. A line passes iff Q nonempty, it mentions an entity of Q, and (R empty or some line token equals an R token, or both have length \u003e= 4 and equal first 4 characters). Passing lines in dense-hash order, score = dense score, first K. Verdict: no-entity (Q empty), absent (no line passes), supported.\nExample graph corpus G (each file '# \u003cheading\u003e', 'Year: \u003cn\u003e', blank line, then the listed lines): All Year 0 unless stated: chr.md '# Ann Lee': 'Ann Lee is a pilot.','Ann Lee lives in Port Zed on the planet Kor.','Ann Lee is a member of the Red Guild.'; set.md '# Port Zed': 'Port Zed is located on Kor.','Port Zed is controlled by the Red Guild.','Residents of Port Zed: Ann Lee and Bo Ray.'; pla.md '# Kor': 'The climate of Kor is arid.','The planet Kor orbits within the Vex system.'; sys.md '# Vex system': 'The planets of the Vex system are Kor.'; fr.md '# Red Guild': 'The Red Guild is a faction.','Settlements controlled by the Red Guild: Port Zed.'; fb.md '# Blue Guild': 'The Blue Guild is a faction.'; evt.md '# Change of control over Port Zed' Year 3: 'From year 3, Port Zed is controlled by the Blue Guild.','The Red Guild no longer controls Port Zed.'.\n\nCHANGED list-retrievers [--all]: without --all output unchanged (10 lines). With --all the 10 lines then per explorer 'RETRIEVER \u003cname\u003e architecture=\u003cgated|exploration|adjacency|graph|hybrid-graph\u003e model=\u003chash|-\u003e status=available'. Exit 0.\n\nCHANGED search-corpus: --retriever also accepts every explorer. Output: 'SEARCH'/'HIT' lines as before, then for gated-hash 'GATE gated-hash query_entities=\u003c|Q|\u003e passed=\u003clines passing before K\u003e verdict=\u003csupported|absent|no-entity\u003e'; for the others 'EXPLORE \u003cname\u003e hops=\u003chops executed with a non-empty frontier\u003e steps=\u003cs\u003e entities=\u003cvisited count\u003e' (steps = hops executed; for explore-hash = sub-searches run), and for graph-hN/hybrid-graph-hash-hN then 'GRAPH entities=\u003ccanonical names\u003e edges=\u003cdistinct edges\u003e current=\u003ccurrent edges\u003e conflicts=\u003cn\u003e'. Q empty =\u003e 'EXPLORE \u003cname\u003e hops=0 steps=0 entities=0' (adjacency, graph).\n\nCHANGED run-retrieval, freeze-retrieval: --candidates also accept explorers (defaults unchanged). After the COST line: gated-hash prints 'GATE gated-hash answerable_supported=\u003cfraction of answerable questions with verdict supported\u003e unanswerable_absent=\u003cfraction of unanswerable questions with verdict absent\u003e'; other explorers print 'EXPLORE \u003cc\u003e steps_mean=\u003cx\u003e entities_mean=\u003cx\u003e' (means over all questions). Existing lines unchanged.\n\nCHANGED run-lifecycle: --candidates also accepts explorers; the explorer worker ingests once and applies add_document/remove_document incrementally (lexicon, adjacency and graph updated without full re-ingest); 'INGEST \u003cname\u003e full=1 incremental=2'.\n\nCHANGED run-frontier, freeze-frontier: candidates also llm-\u003cexplorer\u003e (one-shot evidence = explorer's top --retrieval-depth lines for the question text). With --retrieval-mode iterative: error 'exploration candidates support only one-shot mode: \u003cname\u003e', exit 2.",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -36,11 +36,11 @@
       },
       {
         "name": "IVIK_MODEL_DIR",
-        "purpose": "Directory holding fetched embedding model artifacts and their manifests (default $IVIK_HOME/models)."
+        "purpose": "Directory holding fetched embedding model artifacts and manifests (default $IVIK_HOME/models); unchanged."
       },
       {
         "name": "IVIK_EMBED_DEVICE",
-        "purpose": "Embedding inference device for optional models: cpu, cuda or auto (default auto: cuda if available else cpu); recorded in reports."
+        "purpose": "Embedding device for optional models: cpu, cuda or auto (default auto); unchanged."
       },
       {
         "name": "IVIK_LLM_API_KEY",
@@ -59,190 +59,119 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "Add a ranked lexical retriever sqlite-bm25 (SQLite FTS5, BM25) that accepts natural multi-word keyword queries, filters lines by Year \u003c= as_of, ranks by score with deterministic tie-breaking (document, then line) and supports incremental add/remove of documents. The existing sqlite-fts exact-phrase candidate stays byte-for-byte unchanged in behavior."
+      "text": "A registry of 17 explorer retrievers (gated-hash, explore-hash-h1..h4, adjacency-h1..h4, graph-h1..h4, hybrid-graph-hash-h1..h4) is listed by 'list-retrievers --all' while plain list-retrievers output stays unchanged."
     },
     {
       "id": "R2",
-      "text": "Add dense retrievers using exact cosine similarity over L2-normalised embeddings: a standard-library reference embedding dense-hash (exactly as defined in usage) and optional local models minilm, bge-small and qwen3-0.6b with pinned repo, revision, dimension, pooling, normalisation, precision, query instruction and preprocessing recorded in a model registry. No vector database or approximate index."
+      "text": "adjacency-hN traverses an entity-to-line adjacency index built from document headings and aliases, starting at the query's entities, for at most N hops with branching limit 8, cycle prevention, line deduplication, as_of filtering and the documented ordering and trailer line."
     },
     {
       "id": "R3",
-      "text": "Add hybrid retrievers hybrid-\u003cmodel\u003e that fuse sqlite-bm25 and dense-\u003cmodel\u003e rankings by reciprocal rank fusion (k=60, top 100 of each), with deterministic tie-breaking."
+      "text": "explore-hash-hN performs local recursive retrieval: dense-hash entry lines, then per discovered entity sqlite-bm25 sub-searches, for at most N hops with the documented budgets, without any frontier inference."
     },
     {
       "id": "R4",
-      "text": "Heavy dependencies (torch, transformers) are optional: when a model's artifacts are missing, do not match their manifest, or a dependency is missing, the retriever is reported unavailable with the documented reason and every historical command keeps working with the standard library only."
+      "text": "gated-hash returns only dense-hash lines that mention a query entity and lexically support the queried relation, and reports a verdict distinguishing an unlocatable query (no-entity) from a justified absence (absent)."
     },
     {
       "id": "R5",
-      "text": "fetch-model acquires model artifacts (from a local directory or the pinned hub revision) and records a sha256 manifest under IVIK_MODEL_DIR before any isolated execution; workers get read-only access to that model directory only and never network access."
+      "text": "graph-hN extracts typed, directed, temporally valid edges with provenance from the permitted corpus by the documented patterns, resolves aliases, supersedes and ends edges, detects conflicts, traverses current edges in both directions for at most N hops, and prints the GRAPH summary."
     },
     {
       "id": "R6",
-      "text": "list-retrievers and list-models report every retriever and embedding model with architecture, pinned configuration and availability status."
+      "text": "hybrid-graph-hash-hN uses dense-hash entry lines as additional graph entry points before graph traversal, so it can return evidence for queries naming no known entity."
     },
     {
       "id": "R7",
-      "text": "search-corpus runs a single retriever query over a corpus directory inside the isolated worker and prints the ranked hits with scores."
+      "text": "run-retrieval and freeze-retrieval accept explorers and run-retrieval reports per-explorer exploration (EXPLORE) or gate (GATE) measurements."
     },
     {
       "id": "R8",
-      "text": "run-experiment, run-multiseed and run-lifecycle accept the new retrievers as candidates (lifecycle with incremental insertion, correction and deletion)."
+      "text": "run-lifecycle accepts explorers and updates their lexicon, adjacency and graph incrementally on add and remove."
     },
     {
       "id": "R9",
-      "text": "run-retrieval performs retrieval-only evaluation (no LLM calls) over V3 worlds with identical corpus, questions and line granularity for all candidates, reporting evidence recall, precision, complete-path recall, unanswerable behaviour at each depth and token budget, ingestion and cold/warm query latency and storage."
-    },
-    {
-      "id": "R10",
-      "text": "run-retrieval writes a report with question-level ranked results, per-category results, per-world metrics and paired world-level comparisons with bootstrap 95% intervals; results are deterministic for the same seeds."
-    },
-    {
-      "id": "R11",
-      "text": "freeze-retrieval freezes run-retrieval settings, source hashes and model revisions/manifests; run-retrieval --config --fresh-worlds evaluates the frozen configuration on fresh entropy-seeded worlds and refuses to run if source or model artifacts changed."
-    },
-    {
-      "id": "R12",
-      "text": "run-frontier and freeze-frontier support llm-\u003cretriever\u003e candidates for the new retrievers in one-shot and iterative modes with a configurable --retrieval-depth; historical candidates, defaults and messages are unchanged."
-    },
-    {
-      "id": "R13",
-      "text": "run-frontier --search-description accurate gives the model, in iterative mode, an accurate one-sentence description of the candidate's search semantics (exact text in usage); literal keeps current messages."
-    },
-    {
-      "id": "R14",
-      "text": "Archive Experiment 004 (004A retrieval tournament, 004B frontier tournament within a $10 budget) under samples/experiment-004/ with configurations, logs, raw results, paired comparisons and a research report; record unexecuted parts honestly and never fabricate results."
+      "text": "run-frontier and freeze-frontier accept llm-\u003cexplorer\u003e candidates in one-shot mode and reject them in iterative mode with the documented error."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "Given a corpus directory with one document a.md whose lines are '# A', 'Year: 1', 'Zorvath commands the fleet.' (line 3) and 'The fleet sails north.' (line 4), when 'search-corpus --corpus DIR --retriever sqlite-bm25 --query \"who commands zorvath fleet\" --as-of 5' runs, then it exits 0, prints 'SEARCH sqlite-bm25 hits=2' first and the first HIT line is 'HIT 1 \u003cdoc\u003e:3 score=\u003cpositive %.6f\u003e Zorvath commands the fleet.'"
+      "text": "`list-retrievers --all` exits 0 and prints 27 lines: the first 10 equal plain `list-retrievers` output, line 11 is 'RETRIEVER gated-hash architecture=gated model=hash status=available', line 12 'RETRIEVER explore-hash-h1 architecture=exploration model=hash status=available', line 16 'RETRIEVER adjacency-h1 architecture=adjacency model=- status=available', line 20 'RETRIEVER graph-h1 architecture=graph model=- status=available' and line 27 'RETRIEVER hybrid-graph-hash-h4 architecture=hybrid-graph model=hash status=available'."
     },
     {
       "id": "AC2",
-      "requirement": "R1",
-      "text": "Given two documents a.md and b.md (Year: 1) each with the identical content line 'Kestrel Reach is a moon.', when search-corpus --retriever sqlite-bm25 --query 'kestrel' --as-of 1 runs, then the hits are ranked 1 a.md:3 and 2 b.md:3 with equal scores; and when a document's Year is greater than --as-of, none of its lines is returned."
+      "requirement": "R2",
+      "text": "Corpus (all Year 0): a.md '# Alpha' lines 'Alpha lives in Beta.','Alpha is tall.'; b.md '# Beta' lines 'Beta is controlled by the Gamma.','Beta is cold.'; c.md '# Gamma' lines 'Gamma is a faction.','Gamma is allied with Delta.'; d.md '# Delta' line 'Delta is old.'. `search-corpus --retriever adjacency-h1 --query 'Where does Alpha live?' --as-of 0 --depth 20` prints 'SEARCH adjacency-h1 hits=2', HIT 1 text 'Alpha lives in Beta.' and HIT 2 'Alpha is tall.' both score=1.000000, then 'EXPLORE adjacency-h1 hops=1 steps=1 entities=1'. With adjacency-h2 it prints hits=4, the two b.md lines last with score=2.000000, and 'EXPLORE adjacency-h2 hops=2 steps=2 entities=2'."
     },
     {
       "id": "AC3",
       "requirement": "R2",
-      "text": "Given a corpus line 'Orin Vale rules Tarsis.', when search-corpus --retriever dense-hash --query 'Orin Vale rules Tarsis.' runs, then that line is HIT 1 with score=1.000000 (normalised vectors, cosine 1), every printed score is \u003c= 1.000000, and a query without [a-z0-9] characters (e.g. '!!!') prints 'SEARCH dense-hash hits=0'."
+      "text": "On the AC2 corpus, adjacency-h4 with the same query prints 'SEARCH adjacency-h4 hits=7', every document:line once, scores in order 1,1,2,2,3,3,4 (as %.6f; the last hit text 'Delta is old.') and 'EXPLORE adjacency-h4 hops=4 steps=4 entities=4'; with --depth 3 it prints hits=3. Query 'Where does Omega live?' prints 'SEARCH adjacency-h2 hits=0' and 'EXPLORE adjacency-h2 hops=0 steps=0 entities=0'. Adding e.md '# Move', 'Year: 5', 'Alpha lives in Delta.': with --as-of 0 adjacency-h1 output is unchanged (no e.md hit); with --as-of 5 it includes 'Alpha lives in Delta.'."
     },
     {
       "id": "AC4",
       "requirement": "R3",
-      "text": "Given a corpus and query, when search-corpus --retriever hybrid-hash --depth 3 runs, then exactly min(3, number of fused lines) HIT lines are printed and each score equals, to 6 decimals, the sum over sqlite-bm25 and dense-hash of 1/(60+rank) of that line in their own search-corpus outputs at --depth 100 (a line absent from one list contributes 0), sorted by score desc then document then line."
+      "text": "On the AC2 corpus, `search-corpus --retriever explore-hash-h2 --query 'Alpha' --as-of 0 --depth 50` exits 0; no document:line repeats; scores are non-decreasing and only 0.000000, 1.000000 or 2.000000; at most 4 hits have score 0.000000; a hit with text 'Gamma is a faction.' is present; the last line starts with 'EXPLORE explore-hash-h2 hops=' and its steps value is between 1 and 16."
     },
     {
       "id": "AC5",
       "requirement": "R4",
-      "text": "Given an empty IVIK_MODEL_DIR, when list-retrievers runs, then it exits 0 and prints 10 RETRIEVER lines in the documented order including 'RETRIEVER sqlite-bm25 architecture=bm25 model=- status=available', 'RETRIEVER dense-hash architecture=dense model=hash status=available' and 'RETRIEVER dense-minilm architecture=dense model=minilm status=unavailable: model artifacts missing: minilm'."
+      "text": "On the AC2 corpus plus b.md line 'The climate of Beta is cold.': gated-hash query 'What is the climate of Beta?' (--as-of 0) prints 'SEARCH gated-hash hits=1' with HIT text 'The climate of Beta is cold.' and 'GATE gated-hash query_entities=1 passed=1 verdict=supported'; query 'What is the registration code of Beta?' prints hits=0 and 'GATE gated-hash query_entities=1 passed=0 verdict=absent'; query 'What is the climate of Omega?' prints hits=0 and 'GATE gated-hash query_entities=0 passed=0 verdict=no-entity'."
     },
     {
       "id": "AC6",
-      "requirement": "R4",
-      "text": "Given an empty IVIK_MODEL_DIR, when 'run-experiment --seed 1 --candidates sqlite-bm25,dense-minilm' runs, then it exits 0, prints 'CANDIDATE dense-minilm skipped: model artifacts missing: minilm' and a 'CANDIDATE sqlite-bm25 accuracy=' line; and 'search-corpus --retriever dense-minilm ...' exits 2 with stderr 'error: retriever unavailable: dense-minilm: model artifacts missing: minilm'."
+      "requirement": "R5",
+      "text": "On the example graph corpus G (usage), graph-h1 query 'Ann Lee' prints 'SEARCH graph-h1 hits=' and its last line is 'GRAPH entities=6 edges=5 current=5 conflicts=0' with --as-of 0 and 'GRAPH entities=7 edges=6 current=5 conflicts=0' with --as-of 3 (the Red Guild control edge is superseded and ended)."
     },
     {
       "id": "AC7",
       "requirement": "R5",
-      "text": "Given a source directory containing every file listed by list-models for minilm, when 'fetch-model --model minilm --source DIR' runs, then it exits 0, prints 'FETCHED minilm files=\u003ccount\u003e manifest=\u003csha256 of the written manifest.json\u003e', and $IVIK_MODEL_DIR/minilm/manifest.json maps every listed file to its sha256; after one copied file is modified, list-retrievers shows 'status=unavailable: model artifacts do not match manifest: minilm' for dense-minilm."
+      "text": "On corpus G, graph-h2 query 'Which faction controls the settlement where Ann Lee lives?' --depth 50: with --as-of 3 hits include 'From year 3, Port Zed is controlled by the Blue Guild.' with score=2.000000 and exclude 'Port Zed is controlled by the Red Guild.' and 'Settlements controlled by the Red Guild: Port Zed.'; with --as-of 0 hits include 'Port Zed is controlled by the Red Guild.' with score=2.000000. graph-h1 with the same query returns only score=1.000000 hits, including 'Ann Lee is a pilot.' and 'Ann Lee lives in Port Zed on the planet Kor.'."
     },
     {
       "id": "AC8",
       "requirement": "R5",
-      "text": "'fetch-model --model nope' exits 2 with 'error: unknown model: nope'; 'fetch-model --model hash' exits 2 with 'error: model needs no artifacts: hash'; 'fetch-model --model minilm --source DIR' with a listed file absent exits 2 with 'error: source missing file: \u003cname\u003e' and writes no manifest."
+      "text": "Adding the line 'Ann Lee is also known as Annie.' to chr.md of corpus G, graph-h1 query 'Where does Annie live?' --as-of 0 includes hit 'Ann Lee lives in Port Zed on the planet Kor.' and GRAPH entities=6. Adding instead rumor.md '# Rumor' Year 0 'Port Zed is controlled by the Blue Guild.', graph-h1 query 'Port Zed' --as-of 0 ends with 'GRAPH entities=7 edges=6 current=6 conflicts=1' and includes both 'controlled by' lines."
     },
     {
       "id": "AC9",
       "requirement": "R6",
-      "text": "When list-models runs, then it exits 0 with exactly four MODEL lines in order hash, minilm, bge-small, qwen3-0.6b; the hash line contains 'repo=- revision=- dim=256 pooling=hashing normalize=l2 query_prefix=no files=- status=builtin'; the minilm line contains 'repo=sentence-transformers/all-MiniLM-L6-v2', 'dim=384 pooling=mean' and 'query_prefix=no'; bge-small contains 'repo=BAAI/bge-small-en-v1.5', 'dim=384 pooling=cls', 'query_prefix=yes'; qwen3-0.6b contains 'repo=Qwen/Qwen3-Embedding-0.6B', 'dim=1024 pooling=last-token', 'query_prefix=yes'; revision is 40 lowercase hex or 'unpinned'."
+      "text": "On corpus G with --as-of 0 and query 'pilot': graph-h1 prints 'SEARCH graph-h1 hits=0'; hybrid-graph-hash-h1 prints hits \u003e= 1 with 1 to 4 hits of score 0.000000 listed first, a hit 'Ann Lee is a pilot.', a line starting 'EXPLORE hybrid-graph-hash-h1 hops=' and a line starting 'GRAPH entities=6 '."
     },
     {
       "id": "AC10",
       "requirement": "R7",
-      "text": "search-corpus exits 2 with 'error: unknown retriever: nope' for --retriever nope, 'error: --depth must be at least 1' for --depth 0 and 'error: corpus not found: \u003cDIR\u003e' for a missing directory; with --retriever sqlite-fts it prints matching lines in document,line order with score=n/a."
+      "text": "`run-retrieval --seeds 1 --candidates adjacency-h2,gated-hash --depths 8 --token-budgets 64 --bootstrap-replicates 100` exits 0, prints 'DEPTH adjacency-h2 k=8 ', 'COST adjacency-h2 ' and 'EXPLORE adjacency-h2 steps_mean=\u003cx\u003e entities_mean=\u003cx\u003e' lines (x %.3f) and 'GATE gated-hash answerable_supported=\u003cx\u003e unanswerable_absent=\u003cx\u003e' with values in [0,1]; the EXPLORE line follows that candidate's COST line."
     },
     {
       "id": "AC11",
-      "requirement": "R8",
-      "text": "When 'run-lifecycle --seed 2 --candidates sqlite-bm25,dense-hash,hybrid-hash' runs, then it exits 0 and prints 'INGEST sqlite-bm25 full=1 incremental=2', 'INGEST dense-hash full=1 incremental=2' and 'INGEST hybrid-hash full=1 incremental=2', with PHASE and CLASSIFY lines for each."
+      "requirement": "R7",
+      "text": "`freeze-retrieval --out FILE --candidates graph-h2,hybrid-graph-hash-h3` exits 0 and prints 'FROZEN \u003c64 lowercase hex\u003e' equal to the sha256 of FILE."
     },
     {
       "id": "AC12",
       "requirement": "R8",
-      "text": "When 'run-multiseed --seeds 1,2,3,4,5 --candidates sqlite-bm25' runs, then it exits 0 and prints a 'CANDIDATE sqlite-bm25 mean=' line; in run-experiment, traces for sqlite-bm25 carry at most 8 evidence refs per question."
+      "text": "`run-lifecycle --seed 1 --candidates adjacency-h2,graph-h2` exits 0, prints PHASE lines for both candidates and 'INGEST adjacency-h2 full=1 incremental=2' and 'INGEST graph-h2 full=1 incremental=2'."
     },
     {
       "id": "AC13",
       "requirement": "R9",
-      "text": "When 'run-retrieval --seeds 1,2' runs, then it exits 0; the first line is 'RETRIEVAL rt-0001 role=development worlds=2 questions=\u003ctotal\u003e', then two WORLD lines with 64-hex hashes, then for each of sqlite-fts, sqlite-bm25, dense-hash, hybrid-hash in order: five DEPTH lines (k=1,3,5,8,16), four BUDGET lines (tokens=32,64,128,256) and one COST line; the last line is 'REPORT \u003cpath\u003e' and that file exists."
-    },
-    {
-      "id": "AC14",
-      "requirement": "R9",
-      "text": "In 'run-retrieval --seeds 3' output, for every candidate recall and path_recall at k=16 are \u003e= those at k=1 (numerically, n/a excepted), mean_lines on BUDGET lines is non-decreasing in tokens, and the WORLD world_hash equals the hash printed by 'generate-world --seed 3 --size 5 --mutations 4' ('WORLD \u003chash\u003e')."
-    },
-    {
-      "id": "AC15",
-      "requirement": "R9",
-      "text": "run-retrieval exits 2 with 'error: unknown candidate: nope' (--candidates nope), 'error: candidate names must be unique', 'error: seeds must be distinct' (--seeds 1,1), 'error: depths must be positive integers' (--depths 0), 'error: token budgets must be positive integers' (--token-budgets x), '--fresh-worlds requires --config'; with an empty IVIK_MODEL_DIR and --candidates sqlite-bm25,dense-minilm it prints 'SKIPPED dense-minilm model artifacts missing: minilm' and exits 0."
-    },
-    {
-      "id": "AC16",
-      "requirement": "R10",
-      "text": "The run-retrieval report.json has 'questions' with one entry per world, candidate and question containing 'ranked' ([{document, line, score}], at most max depth) and 'category'; per candidate per-category path recall per depth; and 'paired' world-level comparisons with 'ci95' (non-null with \u003e= 2 worlds). Running the same command in a fresh IVIK_HOME gives identical 'ranked' lists and DEPTH/BUDGET lines."
-    },
-    {
-      "id": "AC17",
-      "requirement": "R11",
-      "text": "When 'freeze-retrieval --out F --size 4 --candidates sqlite-bm25,dense-hash' runs, it prints 'FROZEN \u003csha256 of F\u003e'; then 'run-retrieval --config F --fresh-worlds 2' exits 0 with header 'RETRIEVAL rt-NNNN role=evaluation worlds=2 ...' and report.json records config_sha256 equal to that hash and size 4; 'run-retrieval --config F --fresh-worlds 2 --size 5' exits 2 'error: settings are fixed by --config'; '--config F' alone exits 2 'error: --config requires --fresh-worlds'."
-    },
-    {
-      "id": "AC18",
-      "requirement": "R11",
-      "text": "Given a frozen retrieval config whose recorded source hashes were edited, run-retrieval --config F --fresh-worlds 1 exits 2 with 'error: implementation changed since configuration was frozen' and writes no report."
-    },
-    {
-      "id": "AC19",
-      "requirement": "R12",
-      "text": "When 'run-frontier --seed 1 --candidates llm-sqlite-bm25,llm-hybrid-hash --retrieval-depth 3' runs (mock provider), then it exits 0, prints CANDIDATE/OUTCOMES/USAGE lines for both, and every records.jsonl record of those candidates cites at most 3 evidence lines; result.json settings contain retrieval_depth 3 and search_description 'literal'. '--retrieval-depth 0' exits 2 with 'error: --retrieval-depth must be at least 1'."
-    },
-    {
-      "id": "AC20",
-      "requirement": "R12",
-      "text": "'run-frontier --seed 1 --retrieval-mode iterative --candidates llm-dense-hash' with a mock script whose first entry is a text entry holding the search request {\"tool\":\"search\",\"query\":\"fleet\"} exits 0 with tool_calls \u003e= 1 on its USAGE line; 'run-frontier --seed 1 --retrieval-mode iterative --candidates llm-none' exits 2 with 'error: iterative mode supports only retrieval candidates' (this changes the message asserted in tests/unit/test_frontier_retrieval.py)."
-    },
-    {
-      "id": "AC21",
-      "requirement": "R13",
-      "text": "With '--retrieval-mode iterative --search-description accurate --candidates llm-sqlite-fts', the first request's user message in responses.jsonl contains the paragraph 'Search semantics: each search returns every line containing the query words as one contiguous phrase, in that order (case and punctuation ignored); prefer a single name or short phrase.'; with --candidates llm-sqlite-bm25 --retrieval-depth 5 it contains 'Search semantics: each search ranks lines by BM25 keyword relevance to any query word and returns at most 5 lines.'; without the option no request contains 'Search semantics:'."
-    },
-    {
-      "id": "AC22",
-      "requirement": "R12",
-      "text": "'freeze-frontier --out F --candidates llm-sqlite-bm25 --retrieval-depth 5 --search-description accurate' prints 'FROZEN \u003csha\u003e' and F's settings include retrieval_depth 5 and search_description 'accurate'; 'run-frontier --config F --seed 1' exits 0 and its result.json settings match."
-    },
-    {
-      "id": "AC23",
-      "requirement": "R14",
-      "text": "samples/experiment-004/ contains REPORT.md and frozen retrieval configuration(s) whose sha256 matches the config_sha256 recorded in an archived run-retrieval report.json with role 'evaluation' and at least 20 worlds; README.md documents run-retrieval, search-corpus, list-retrievers, list-models and fetch-model."
+      "text": "`run-frontier --seed 1 --candidates llm-graph-h2,llm-gated-hash` (mock provider) exits 0 and prints lines starting 'CANDIDATE llm-graph-h2 mode=one-shot ' and 'CANDIDATE llm-gated-hash mode=one-shot '. `run-frontier --seed 1 --retrieval-mode iterative --candidates llm-adjacency-h2` exits 2 with stderr 'error: exploration candidates support only one-shot mode: llm-adjacency-h2'."
     }
   ],
   "constraints": [
-    "Python 3 standard library only for every code path exercised without optional extras; torch/transformers are optional, imported lazily, and pinned in requirements-embeddings.txt.",
-    "sqlite-fts, grep, llm-grep and llm-sqlite-fts behaviour, the default frontier prompts (--search-description literal) and replay of historical runs stay unchanged.",
-    "Retrievers run inside the existing Landlock/seccomp CandidateProcess worker; dense workers may additionally read only the verified model directory and the optional packages' install path; no network.",
-    "Evaluator data (answers, world, categories) never reaches a retrieval worker; only corpus, question text and as_of.",
-    "Exact vector search only (no vector database, no ANN); deterministic tie-breaking by document then line.",
-    "Existing tests in tests/anvil/p191463e, tests/anvil/pa1bf509, tests/public and tests/unit keep passing, except the iterative-mode error message changed by AC20.",
-    "Never fabricate experimental results; unexecuted parts (e.g. no model artifacts, no API key) are recorded as unexecuted."
+    "Python 3 standard library only for all explorers; no graph database, vector database or ANN index; SQLite or in-memory adjacency structures only.",
+    "Explorers learn only from the permitted corpus inside the isolated worker: no world state, entity ids, answers, benchmark paths or documents with Year \u003e as_of reach them.",
+    "Deterministic: identical corpus, query, as_of and depth give identical output; ties broken by name, document, then line.",
+    "Existing retrievers, candidates, default options, prompts, replay of historical runs and all existing output lines stay unchanged; existing tests in tests/anvil/p191463e, tests/anvil/p60ae0f0, tests/anvil/pa1bf509, tests/public and tests/unit keep passing.",
+    "Never fabricate experimental results."
   ],
   "non_goals": [
-    "Vector databases, approximate nearest-neighbour indexes, graph databases, neural memory overlays, activation injection, fine-tuning or production serving.",
-    "Changing list-candidates output, benchmark generation, scoring contracts or the existing sqlite-fts candidate.",
-    "Any dependency on Workbench; pushing to a remote."
+    "Running Experiments 005A-005D, live frontier evaluation, the $10 budget runs, archiving results, Pareto analyses or the executive summary (this change supplies the instruments only).",
+    "The diagnostic oracle using independent annotations, LLM-based extraction, threshold calibration sweeps for the gate, and the realistic-corpus benchmark track (005D); V3 benchmark unchanged.",
+    "Iterative frontier mode for explorer candidates; explorers in run-experiment or run-multiseed.",
+    "New CLI commands (the command set stays at 20); mutable neural weights, fine-tuning, production serving, Workbench integration, pushing to a remote."
   ]
 }
