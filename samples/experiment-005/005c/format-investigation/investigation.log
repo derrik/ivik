@@ -1,0 +1,29 @@
+# Experiment 005C format investigation, development seed 1, per-category 2, 2026-12-04T04:51:09Z, code 3a843ebc
+## A corpus free
+FRONTIER fr-0001 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+WORLD seed=1 questions=12
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=12 accuracy=0.750 factual=0.900 abstention=0.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=3
+OUTCOMES llm-corpus ok=9 malformed=3 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=12 tool_calls=0 input_tokens=55398 output_tokens=422 cost_usd=0.172524
+RESULT /home/derrik/.local/share/ivik/exp005c-format/frontier/fr-0001/result.json
+## B corpus json-schema
+FRONTIER fr-0002 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+WORLD seed=1 questions=12
+CANDIDATE llm-corpus mode=full-corpus trials=1 responses=12 accuracy=1.000 factual=1.000 abstention=1.000 evidence_recall=n/a evidence_precision=n/a path_recall=n/a failures=0
+OUTCOMES llm-corpus ok=12 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-corpus calls=12 tool_calls=0 input_tokens=57726 output_tokens=203 cost_usd=0.176223
+RESULT /home/derrik/.local/share/ivik/exp005c-format/frontier/fr-0002/result.json
+## C minilm json-schema
+FRONTIER fr-0003 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+WORLD seed=1 questions=12
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=12 accuracy=0.833 factual=0.800 abstention=1.000 evidence_recall=0.917 evidence_precision=0.275 path_recall=0.800 failures=0
+OUTCOMES llm-dense-minilm ok=12 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=12 tool_calls=0 input_tokens=5917 output_tokens=182 cost_usd=0.020481
+RESULT /home/derrik/.local/share/ivik/exp005c-format/frontier/fr-0003/result.json
+## D iterative fts accurate json-schema
+FRONTIER fr-0004 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+WORLD seed=1 questions=12
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=12 accuracy=0.833 factual=0.800 abstention=1.000 evidence_recall=0.917 evidence_precision=0.254 path_recall=0.800 failures=1
+OUTCOMES llm-sqlite-fts ok=11 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=1 retrieval_error=0
+USAGE llm-sqlite-fts calls=36 tool_calls=24 input_tokens=27624 output_tokens=579 cost_usd=0.091557
+RESULT /home/derrik/.local/share/ivik/exp005c-format/frontier/fr-0004/result.json
