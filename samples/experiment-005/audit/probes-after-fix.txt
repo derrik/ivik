@@ -1,0 +1,14 @@
+== 1. reactivation A->B->A (lives_in)
+ as_of 0 current residence edges: [('Ann Lee', 'lives_in', 'Port Zed')]
+ as_of 3 current residence edges: [('Ann Lee', 'lives_in', 'Bay')]
+ as_of 6 current residence edges: [('Ann Lee', 'lives_in', 'Port Zed')]
+== 2. future-dated line inside an early document
+  graph-h1 returns future line: False
+  adjacency-h1 returns future line: True
+  graph current at 3: [('Ann Lee', 'lives_in', 'Port Zed')]
+  sources of (Bay located_on Kor) at as_of 3: {('chr.md', 6): 9, ('y.md', 4): 0}
+== 3. alias collisions
+  alias Red -> None (two entities claim it; no ambiguity recorded)
+  graph-h1 "Where does Red live?" -> []
+  alias equal to an entity name: mentions("Kor is arid") -> ['Kor']
+  nested names: mentions("Port Zed North is cold.") -> ['Port Zed North']

@@ -5,7 +5,12 @@ heading (the text after ``# ``) with a trailing `` system`` removed is an
 entity name; a content line ``<A> is also known as <B>.`` makes ``B`` an
 alias resolving to ``A``. ``Mentions(text)`` returns the canonical names of
 all names/aliases occurring case-sensitively in ``text`` with no
-``[A-Za-z0-9]`` character immediately before or after. The frontier rule
+``[A-Za-z0-9]`` character immediately before or after; longer surfaces claim
+their characters first, so a name nested in a longer matched name ('Port Zed'
+in 'Port Zed North') is not also mentioned. An alias claimed for two
+different entities, or equal to another entity's name, is ambiguous: it is
+recorded in ``Lexicon.ambiguous`` and resolves to nothing (Experiment 005
+audit fix; V3 corpora contain no aliases and no nested names). The frontier rule
 orders newly discovered entities by the number of lines (or edges) that
 reach them, descending, then by name ascending, and keeps at most
 ``BRANCHING_LIMIT`` of them.
@@ -54,21 +59,28 @@ def canonical_name(heading):
     return name.strip()
 
 
-def _occurs_bounded(text, needle):
-    """True when ``needle`` occurs in ``text`` with no [A-Za-z0-9] adjacent."""
+def _bounded_spans(text, needle):
+    """(start, end) of every occurrence of ``needle`` in ``text`` with no
+    [A-Za-z0-9] immediately before or after."""
+    spans = []
     if not needle:
-        return False
+        return spans
     start = 0
     while True:
         i = text.find(needle, start)
         if i < 0:
-            return False
+            return spans
         end = i + len(needle)
         before_ok = i == 0 or text[i - 1] not in _ALNUM
         after_ok = end >= len(text) or text[end] not in _ALNUM
         if before_ok and after_ok:
-            return True
+            spans.append((i, end))
         start = i + 1
+
+
+def _occurs_bounded(text, needle):
+    """True when ``needle`` occurs in ``text`` with no [A-Za-z0-9] adjacent."""
+    return bool(_bounded_spans(text, needle))
 
 
 class Lexicon:
@@ -77,6 +89,7 @@ class Lexicon:
     def __init__(self):
         self.names = []          # canonical names, in discovery order
         self.aliases = {}        # alias surface -> canonical name
+        self.ambiguous = set()   # alias surfaces that resolve to nothing
         self._surfaces = []      # (surface, canonical), longest surface first
 
     def add_name(self, name):
@@ -86,7 +99,18 @@ class Lexicon:
             self._resort()
 
     def add_alias(self, alias, canonical):
-        if alias and canonical and alias not in self.aliases:
+        if not alias or not canonical or alias == canonical \
+                or alias in self.ambiguous:
+            return
+        if alias in self.names or (alias in self.aliases
+                                   and self.aliases[alias] != canonical):
+            # Claimed by two entities, or another entity's name: ambiguous.
+            self.ambiguous.add(alias)
+            self.aliases.pop(alias, None)
+            self._surfaces = [pair for pair in self._surfaces
+                              if pair[0] != alias or pair[1] == alias]
+            return
+        if alias not in self.aliases:
             self.aliases[alias] = canonical
             self._surfaces.append((alias, canonical))
             self._resort()
@@ -98,8 +122,12 @@ class Lexicon:
     def mention_details(self, text):
         """[(canonical, matched surface)] for every name/alias in ``text``."""
         found = []
-        for surface, canonical in self._surfaces:
-            if _occurs_bounded(text, surface):
+        claimed = []
+        for surface, canonical in self._surfaces:  # longest surface first
+            free = [(a, b) for a, b in _bounded_spans(text, surface)
+                    if not any(a < y and x < b for x, y in claimed)]
+            if free:
+                claimed.extend(free)
                 found.append((canonical, surface))
         return found
 

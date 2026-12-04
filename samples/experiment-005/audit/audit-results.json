@@ -1,0 +1,956 @@
+{
+  "budget_dev_seeds_1_5": {
+    "adjacency-h1": {
+      "all": {
+        "max_lines_unlimited": 34,
+        "median_lines_unlimited": 7,
+        "n": 120,
+        "path_recall_at_16": 0.7916666666666666,
+        "path_recall_at_8": 0.7916666666666666,
+        "path_recall_unlimited": 0.7916666666666666
+      },
+      "correction": {
+        "max_lines_unlimited": 34,
+        "median_lines_unlimited": 14,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 11,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 0.0,
+        "path_recall_at_8": 0.0,
+        "path_recall_unlimited": 0.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 10,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "adjacency-h2": {
+      "all": {
+        "max_lines_unlimited": 93,
+        "median_lines_unlimited": 58,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8583333333333333,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 93,
+        "median_lines_unlimited": 61,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 68,
+        "median_lines_unlimited": 58,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 65,
+        "median_lines_unlimited": 56,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.32,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 68,
+        "median_lines_unlimited": 58,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 67,
+        "median_lines_unlimited": 58,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "adjacency-h3": {
+      "all": {
+        "max_lines_unlimited": 120,
+        "median_lines_unlimited": 108,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8583333333333333,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 117,
+        "median_lines_unlimited": 107,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 120,
+        "median_lines_unlimited": 108,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 117,
+        "median_lines_unlimited": 111,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.32,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 120,
+        "median_lines_unlimited": 108,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 111,
+        "median_lines_unlimited": 100,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "adjacency-h4": {
+      "all": {
+        "max_lines_unlimited": 149,
+        "median_lines_unlimited": 135,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8583333333333333,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 149,
+        "median_lines_unlimited": 135,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 143,
+        "median_lines_unlimited": 136,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 145,
+        "median_lines_unlimited": 138,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.32,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 143,
+        "median_lines_unlimited": 136,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 137,
+        "median_lines_unlimited": 131,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "explore-hash-h1": {
+      "all": {
+        "max_lines_unlimited": 33,
+        "median_lines_unlimited": 21,
+        "n": 120,
+        "path_recall_at_16": 0.85,
+        "path_recall_at_8": 0.825,
+        "path_recall_unlimited": 0.9083333333333333
+      },
+      "correction": {
+        "max_lines_unlimited": 25,
+        "median_lines_unlimited": 17,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 33,
+        "median_lines_unlimited": 21,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 31,
+        "median_lines_unlimited": 24,
+        "n": 25,
+        "path_recall_at_16": 0.28,
+        "path_recall_at_8": 0.16,
+        "path_recall_unlimited": 0.56
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 33,
+        "median_lines_unlimited": 26,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 22,
+        "median_lines_unlimited": 16,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "explore-hash-h2": {
+      "all": {
+        "max_lines_unlimited": 56,
+        "median_lines_unlimited": 39,
+        "n": 120,
+        "path_recall_at_16": 0.85,
+        "path_recall_at_8": 0.825,
+        "path_recall_unlimited": 0.9333333333333333
+      },
+      "correction": {
+        "max_lines_unlimited": 44,
+        "median_lines_unlimited": 34,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 53,
+        "median_lines_unlimited": 45,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 56,
+        "median_lines_unlimited": 49,
+        "n": 25,
+        "path_recall_at_16": 0.28,
+        "path_recall_at_8": 0.16,
+        "path_recall_unlimited": 0.68
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 55,
+        "median_lines_unlimited": 47,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 39,
+        "median_lines_unlimited": 31,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "explore-hash-h3": {
+      "all": {
+        "max_lines_unlimited": 69,
+        "median_lines_unlimited": 52,
+        "n": 120,
+        "path_recall_at_16": 0.85,
+        "path_recall_at_8": 0.825,
+        "path_recall_unlimited": 0.9416666666666667
+      },
+      "correction": {
+        "max_lines_unlimited": 61,
+        "median_lines_unlimited": 44,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 63,
+        "median_lines_unlimited": 52,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 69,
+        "median_lines_unlimited": 63,
+        "n": 25,
+        "path_recall_at_16": 0.28,
+        "path_recall_at_8": 0.16,
+        "path_recall_unlimited": 0.72
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 69,
+        "median_lines_unlimited": 56,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 61,
+        "median_lines_unlimited": 47,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "explore-hash-h4": {
+      "all": {
+        "max_lines_unlimited": 92,
+        "median_lines_unlimited": 65,
+        "n": 120,
+        "path_recall_at_16": 0.85,
+        "path_recall_at_8": 0.825,
+        "path_recall_unlimited": 0.9416666666666667
+      },
+      "correction": {
+        "max_lines_unlimited": 79,
+        "median_lines_unlimited": 59,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 76,
+        "median_lines_unlimited": 65,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 92,
+        "median_lines_unlimited": 78,
+        "n": 25,
+        "path_recall_at_16": 0.28,
+        "path_recall_at_8": 0.16,
+        "path_recall_unlimited": 0.72
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 91,
+        "median_lines_unlimited": 64,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 78,
+        "median_lines_unlimited": 60,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "graph-h1": {
+      "all": {
+        "max_lines_unlimited": 29,
+        "median_lines_unlimited": 5,
+        "n": 120,
+        "path_recall_at_16": 0.7916666666666666,
+        "path_recall_at_8": 0.7916666666666666,
+        "path_recall_unlimited": 0.7916666666666666
+      },
+      "correction": {
+        "max_lines_unlimited": 29,
+        "median_lines_unlimited": 9,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 8,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 0.0,
+        "path_recall_at_8": 0.0,
+        "path_recall_unlimited": 0.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 5,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 13,
+        "median_lines_unlimited": 10,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "graph-h2": {
+      "all": {
+        "max_lines_unlimited": 70,
+        "median_lines_unlimited": 39,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8916666666666667,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 70,
+        "median_lines_unlimited": 47,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 45,
+        "median_lines_unlimited": 38,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 43,
+        "median_lines_unlimited": 36,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.48,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 45,
+        "median_lines_unlimited": 38,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 48,
+        "median_lines_unlimited": 43,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "graph-h3": {
+      "all": {
+        "max_lines_unlimited": 105,
+        "median_lines_unlimited": 72,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8916666666666667,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 99,
+        "median_lines_unlimited": 88,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 105,
+        "median_lines_unlimited": 70,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 83,
+        "median_lines_unlimited": 69,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.48,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 105,
+        "median_lines_unlimited": 70,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 90,
+        "median_lines_unlimited": 77,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "graph-h4": {
+      "all": {
+        "max_lines_unlimited": 134,
+        "median_lines_unlimited": 106,
+        "n": 120,
+        "path_recall_at_16": 0.9,
+        "path_recall_at_8": 0.8916666666666667,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 134,
+        "median_lines_unlimited": 122,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 131,
+        "median_lines_unlimited": 103,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 124,
+        "median_lines_unlimited": 103,
+        "n": 25,
+        "path_recall_at_16": 0.52,
+        "path_recall_at_8": 0.48,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 131,
+        "median_lines_unlimited": 103,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 126,
+        "median_lines_unlimited": 111,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "hybrid-graph-hash-h1": {
+      "all": {
+        "max_lines_unlimited": 91,
+        "median_lines_unlimited": 46,
+        "n": 120,
+        "path_recall_at_16": 0.8916666666666667,
+        "path_recall_at_8": 0.8333333333333334,
+        "path_recall_unlimited": 0.9833333333333333
+      },
+      "correction": {
+        "max_lines_unlimited": 65,
+        "median_lines_unlimited": 45,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 91,
+        "median_lines_unlimited": 51,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 89,
+        "median_lines_unlimited": 57,
+        "n": 25,
+        "path_recall_at_16": 0.48,
+        "path_recall_at_8": 0.2,
+        "path_recall_unlimited": 0.92
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 91,
+        "median_lines_unlimited": 48,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 38,
+        "median_lines_unlimited": 24,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "hybrid-graph-hash-h2": {
+      "all": {
+        "max_lines_unlimited": 120,
+        "median_lines_unlimited": 89,
+        "n": 120,
+        "path_recall_at_16": 0.8916666666666667,
+        "path_recall_at_8": 0.8333333333333334,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 95,
+        "median_lines_unlimited": 82,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 110,
+        "median_lines_unlimited": 94,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 120,
+        "median_lines_unlimited": 93,
+        "n": 25,
+        "path_recall_at_16": 0.48,
+        "path_recall_at_8": 0.2,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 114,
+        "median_lines_unlimited": 94,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 99,
+        "median_lines_unlimited": 76,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "hybrid-graph-hash-h3": {
+      "all": {
+        "max_lines_unlimited": 141,
+        "median_lines_unlimited": 117,
+        "n": 120,
+        "path_recall_at_16": 0.8916666666666667,
+        "path_recall_at_8": 0.8333333333333334,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 126,
+        "median_lines_unlimited": 116,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 141,
+        "median_lines_unlimited": 120,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 138,
+        "median_lines_unlimited": 121,
+        "n": 25,
+        "path_recall_at_16": 0.48,
+        "path_recall_at_8": 0.2,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 137,
+        "median_lines_unlimited": 123,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 128,
+        "median_lines_unlimited": 106,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    },
+    "hybrid-graph-hash-h4": {
+      "all": {
+        "max_lines_unlimited": 160,
+        "median_lines_unlimited": 137,
+        "n": 120,
+        "path_recall_at_16": 0.8916666666666667,
+        "path_recall_at_8": 0.8333333333333334,
+        "path_recall_unlimited": 1.0
+      },
+      "correction": {
+        "max_lines_unlimited": 145,
+        "median_lines_unlimited": 138,
+        "n": 20,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "direct": {
+        "max_lines_unlimited": 160,
+        "median_lines_unlimited": 135,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "multihop": {
+        "max_lines_unlimited": 152,
+        "median_lines_unlimited": 142,
+        "n": 25,
+        "path_recall_at_16": 0.48,
+        "path_recall_at_8": 0.2,
+        "path_recall_unlimited": 1.0
+      },
+      "paraphrase": {
+        "max_lines_unlimited": 160,
+        "median_lines_unlimited": 142,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      },
+      "reverse": {
+        "max_lines_unlimited": 149,
+        "median_lines_unlimited": 126,
+        "n": 25,
+        "path_recall_at_16": 1.0,
+        "path_recall_at_8": 1.0,
+        "path_recall_unlimited": 1.0
+      }
+    }
+  },
+  "extraction_worlds_1_60": {
+    "controlled_by": {
+      "correct": 3000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "in_system": {
+      "correct": 3000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "led_by": {
+      "correct": 600,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "lives_in": {
+      "correct": 6000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "located_on": {
+      "correct": 3000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "member_of": {
+      "correct": 6000,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "planet_controlled_by": {
+      "correct": 2814,
+      "incorrect": 186,
+      "missing": 186
+    }
+  },
+  "reactivation": {
+    "affected_worlds": [
+      10,
+      11,
+      20,
+      35,
+      43,
+      55,
+      58,
+      73,
+      75,
+      107,
+      113,
+      147,
+      158,
+      184,
+      193,
+      227,
+      235,
+      238,
+      243,
+      280,
+      282,
+      283,
+      285,
+      286,
+      295,
+      307,
+      313,
+      320,
+      337,
+      338,
+      339,
+      356,
+      371,
+      384,
+      389,
+      393,
+      411,
+      412,
+      431,
+      464,
+      486,
+      489,
+      499,
+      512,
+      517,
+      518,
+      526,
+      528,
+      532,
+      565,
+      567,
+      569,
+      574,
+      584,
+      586,
+      620,
+      621,
+      628,
+      664,
+      681,
+      708,
+      709,
+      710,
+      718,
+      721,
+      739,
+      747,
+      749,
+      750,
+      771,
+      775,
+      777,
+      786,
+      794,
+      808,
+      814,
+      816,
+      817,
+      819,
+      823,
+      824,
+      837,
+      838,
+      839,
+      851,
+      864,
+      865,
+      871,
+      878,
+      881,
+      887,
+      891,
+      897,
+      898,
+      903,
+      911,
+      913,
+      924,
+      926,
+      935,
+      942,
+      950,
+      964,
+      973,
+      984,
+      988,
+      989,
+      993,
+      994
+    ],
+    "events": 112,
+    "worlds": 1000
+  }
+}

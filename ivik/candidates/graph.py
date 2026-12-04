@@ -8,10 +8,15 @@ year does. An edge ``(subject, predicate, object)`` keeps every source line
 (provenance) and exists while one remains; its ``valid_from`` is the minimum
 over its sources.
 
-Currency: for functional predicates (all but ``member_of``) only the objects
-with the greatest ``valid_from`` per subject are current; ended edges are not
-current; two or more current objects are one conflict. A statement or ending
-dated after ``as_of`` is not yet in effect.
+Currency (Experiment 005 audit fix): an edge's assertion year is the latest
+``valid_from`` among its sources dated on or before ``as_of``, and an ending
+cancels it only if the ending is dated on or after that assertion, so a
+relation that returns to an earlier value (A -> B -> A) is current again. For
+functional predicates (all but ``member_of``) only the objects with the
+greatest assertion year per subject are current; two or more current objects
+are one conflict. A statement or ending dated after ``as_of`` is not yet in
+effect, and a source line dated after ``as_of`` is never returned as
+provenance.
 
 Lines that are neither pattern nor ending lines are attribute lines of every
 entity they mention. Documents can be added and removed one at a time; each
@@ -129,7 +134,7 @@ class Graph:
         """``parsed``: [(doc, lineno, text, parse_line result)]."""
         self.sources = {}     # edge -> {(doc, lineno): valid_from}
         self.attributes = {}  # entity -> [(doc, lineno)]
-        ended = set()
+        ended = {}            # edge -> latest ending year <= as_of
         for doc, lineno, text, (valid_from, matches, endings) in parsed:
             found = []
             for groups, edges in matches:
@@ -147,7 +152,8 @@ class Graph:
                 if subject is not None and obj is not None:
                     is_ending = True
                     if valid_from <= as_of:
-                        ended.add((subject, predicate, obj))
+                        edge = (subject, predicate, obj)
+                        ended[edge] = max(valid_from, ended.get(edge, valid_from))
             if not is_ending:
                 for entity in lexicon.mentions(text):
                     self.attributes.setdefault(entity, []).append(
@@ -162,21 +168,27 @@ class Graph:
                         "current": len(self.current),
                         "conflicts": self.conflicts}
 
+    def permitted_sources(self, edge, as_of):
+        """Source lines of ``edge`` dated on or before ``as_of``."""
+        return [key for key, year in self.sources.get(edge, {}).items()
+                if year <= as_of]
+
     def _currency(self, ended, as_of):
         """(current edges, number of conflicts)."""
-        valid_from = {edge: min(lines.values())
-                      for edge, lines in self.sources.items()}
-        valid_from = {edge: year for edge, year in valid_from.items()
-                      if year <= as_of}
+        asserted = {}
+        for edge, lines in self.sources.items():
+            years = [year for year in lines.values() if year <= as_of]
+            if years:
+                asserted[edge] = max(years)
         latest = {}
-        for (subject, predicate, _obj), year in valid_from.items():
+        for (subject, predicate, _obj), year in asserted.items():
             key = (subject, predicate)
             latest[key] = max(year, latest.get(key, year))
         current = set()
         objects = {}
-        for edge, year in valid_from.items():
+        for edge, year in asserted.items():
             subject, predicate, _obj = edge
-            if edge in ended:
+            if edge in ended and ended[edge] >= year:
                 continue
             if predicate not in MULTI_VALUED:
                 if year < latest[(subject, predicate)]:
@@ -243,7 +255,7 @@ class GraphCandidate(_ExplorerBase):
                 added.update(graph.attributes.get(entity, ()))
                 for edge in graph.incident.get(entity, ()):
                     traversed.add(edge)
-                    added.update(graph.sources[edge])
+                    added.update(graph.permitted_sources(edge, as_of))
             for key in sorted(added - seen):
                 doc, lineno = key
                 year, text = lines[key]
