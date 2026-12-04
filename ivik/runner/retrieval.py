@@ -46,7 +46,7 @@ from ivik.candidate_specs import CANDIDATES
 from ivik.evaluation.uncertainty import interval
 from ivik.render import write_corpus
 from ivik.retrieval.registry import BY_NAME as RETRIEVERS_BY_NAME
-from ivik.retrieval.registry import is_retriever, model_dir
+from ivik.retrieval.registry import model_dir
 
 from .frontier import build_world
 from .measurement import source_hashes
@@ -75,7 +75,8 @@ def parse_candidate_names(text):
     if not names:
         raise RetrievalError("at least one candidate is required")
     for name in names:
-        if not is_retriever(name):
+        # Pathfinder names are not accepted by studies yet.
+        if name not in RETRIEVERS_BY_NAME:
             raise RetrievalError("unknown candidate: %s" % name)
     if len(names) != len(set(names)):
         raise RetrievalError("candidate names must be unique")

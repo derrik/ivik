@@ -153,6 +153,11 @@ def _cmd_list_candidates(args):
 
 def _cmd_list_retrievers(args):
     from ivik.retrieval import registry
+    if getattr(args, "components", False):
+        return (["POOL %s architecture=%s" % (spec.name, spec.architecture)
+                 for spec in registry.POOLS]
+                + ["RANKER %s model=%s" % pair for pair in registry.RANKERS]
+                + ["SELECTOR %s" % name for name in registry.SELECTORS])
     specs = list(registry.RETRIEVERS)
     if getattr(args, "all", False):
         # --all additionally lists the seventeen explorer retrievers.
@@ -192,6 +197,17 @@ def _cmd_search_corpus(args):
         raise CLIError("unknown retriever: %s" % name)
     if args.depth < 1:
         raise CLIError("--depth must be at least 1")
+    pathfinder = registry.parse_pathfinder(name) is not None
+    options = (("--token-budget", args.token_budget),
+               ("--max-expansions", args.max_expansions),
+               ("--trace", args.trace))
+    for option, value in options:
+        if value is not None and not pathfinder:
+            raise CLIError("option requires a pathfinder retriever: %s"
+                           % option)
+    for option, value in options[:2]:
+        if value is not None and value < 1:
+            raise CLIError("%s must be at least 1" % option)
     if not os.path.isdir(args.corpus):
         raise CLIError("corpus not found: %s" % args.corpus)
     reason = registry.unavailable_reason(name, os.environ)
@@ -200,7 +216,10 @@ def _cmd_search_corpus(args):
     try:
         with CandidateProcess(name) as worker:
             worker.ingest(args.corpus, {})
-            hits = worker.search(args.query, args.as_of, depth=args.depth)
+            hits = worker.search(args.query, args.as_of, depth=args.depth,
+                                 token_budget=args.token_budget,
+                                 max_expansions=args.max_expansions,
+                                 trace=args.trace is not None)
     except (WorkerError, OSError) as exc:
         raise CLIError("cannot search corpus: %s" % exc)
     lines = ["SEARCH %s hits=%d" % (name, len(hits))]
@@ -209,8 +228,50 @@ def _cmd_search_corpus(args):
         lines.append("HIT %d %s:%d score=%s %s" % (
             rank, hit["document"], hit["line"],
             "n/a" if score is None else "%.6f" % score, hit["text"]))
-    lines.extend(_trailer_lines(name, worker.last_trailer()))
+    if args.trace is not None:
+        try:
+            with open(args.trace, "w", encoding="utf-8") as handle:
+                json.dump(worker.last_trace(), handle, indent=2,
+                          sort_keys=True)
+                handle.write("\n")
+        except OSError as exc:
+            raise CLIError("cannot write trace: %s" % exc)
+    if pathfinder:
+        lines.extend(_pathfinder_lines(name, worker.last_trailer()))
+    else:
+        lines.extend(_trailer_lines(name, worker.last_trailer()))
     return lines
+
+
+def _pathfinder_lines(name, trailer):
+    """PATHFIND / GRAPH / IDENTITY / LATENCY lines for search-corpus."""
+    lines = ["PATHFIND %s pool=%d duplicates=%d selected=%d rejected_budget=%d"
+             " paths=%d stop=%s sufficiency=%d/%d"
+             % (name, trailer["pool"], trailer["duplicates"],
+                trailer["selected"], trailer["rejected_budget"],
+                trailer["paths"], trailer["stop"], trailer["covered"],
+                trailer["concepts"])]
+    graph = trailer.get("graph")
+    if graph:
+        lines.append(_graph_line(graph))
+    identity = trailer.get("identity")
+    if identity:
+        lines.append("IDENTITY entities=%d heading=%d assertion_only=%d"
+                     " ambiguous=%d"
+                     % (identity["entities"], identity["heading"],
+                        identity["assertion_only"], identity["ambiguous"]))
+    latency = trailer["latency_ms"]
+    lines.append("LATENCY %s explore_ms=%.3f rank_ms=%.3f select_ms=%.3f"
+                 " total_ms=%.3f"
+                 % (name, latency["explore"], latency["rank"],
+                    latency["select"], latency["total"]))
+    return lines
+
+
+def _graph_line(graph):
+    return "GRAPH entities=%d edges=%d current=%d conflicts=%d" % (
+        graph["entities"], graph["edges"], graph["current"],
+        graph["conflicts"])
 
 
 def _trailer_lines(name, trailer):
@@ -228,9 +289,7 @@ def _trailer_lines(name, trailer):
                         trailer["entities"]))
     graph = trailer.get("graph")
     if graph:
-        lines.append("GRAPH entities=%d edges=%d current=%d conflicts=%d"
-                     % (graph["entities"], graph["edges"], graph["current"],
-                        graph["conflicts"]))
+        lines.append(_graph_line(graph))
     return lines
 
 
@@ -505,6 +564,8 @@ def build_parser():
                        help="list retrieval candidates and availability")
     p.add_argument("--all", action="store_true",
                    help="also list the explorer retrievers")
+    p.add_argument("--components", action="store_true",
+                   help="list pathfinder pools, rankers and selectors")
     p.set_defaults(func=_cmd_list_retrievers)
 
     p = sub.add_parser("list-models",
@@ -527,6 +588,11 @@ def build_parser():
     p.add_argument("--query", required=True)
     p.add_argument("--as-of", type=int, required=True)
     p.add_argument("--depth", type=int, default=8)
+    p.add_argument("--token-budget", type=int,
+                   help="pathfinders: maximum words of selected evidence")
+    p.add_argument("--max-expansions", type=int,
+                   help="pathfinders: maximum candidate paths generated")
+    p.add_argument("--trace", help="pathfinders: write the query record here")
     p.set_defaults(func=_cmd_search_corpus)
 
     p = sub.add_parser("run-experiment", help="run an experiment and record it")

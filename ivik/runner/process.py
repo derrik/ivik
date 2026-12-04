@@ -16,7 +16,7 @@ import sys
 import sysconfig
 import tempfile
 
-from ivik.candidate_specs import CANDIDATES
+from ivik.candidate_specs import spec_for
 
 
 class WorkerError(RuntimeError):
@@ -26,7 +26,7 @@ class WorkerError(RuntimeError):
 class CandidateProcess:
     def __init__(self, name, timeout=30):
         self.name = name
-        cls = CANDIDATES[name]
+        cls = spec_for(name)
         for field in ('version', 'model', 'role', 'competitive', 'instrumented',
                       'reports_tokens', 'supports_lifecycle'):
             setattr(self, field, getattr(cls, field))
@@ -37,6 +37,7 @@ class CandidateProcess:
         self.evidence = None
         self.evidence_refs = None
         self.trailer = None
+        self.trace = None
         self.blocked = 0
         self.temp = tempfile.TemporaryDirectory(prefix='ivik-worker-')
         self.root = Path(self.temp.name)
@@ -50,11 +51,10 @@ class CandidateProcess:
             shutil.copytree(source / 'candidates', package / 'candidates',
                             ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
             from ivik.retrieval import registry as _retrieval_registry
-            retriever_spec = _retrieval_registry.BY_NAME.get(name)
-            self.model_key = (retriever_spec.model
-                              if retriever_spec is not None
-                              and retriever_spec.model not in ('-', 'hash')
-                              else None)
+            if _retrieval_registry.parse_pathfinder(name) is not None:
+                shutil.copytree(source / 'pathfinder', package / 'pathfinder',
+                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            self.model_key = _retrieval_registry.model_key(name)
             if self.model_key is not None:
                 # Model-backed workers additionally see the trusted model
                 # registry metadata (pinned spec only, no evaluator data).
@@ -193,7 +193,8 @@ class CandidateProcess:
         self.evidence_refs = reply.get('evidence_refs')
         return reply['raw']
 
-    def search(self, term, as_of, depth=None):
+    def search(self, term, as_of, depth=None, token_budget=None,
+               max_expansions=None, trace=False):
         """One retrieval step over the ingested corpus.
 
         Returns [{'document': name, 'line': n, 'text': str, 'year': int}] and,
@@ -202,13 +203,28 @@ class CandidateProcess:
         None). The worker still applies its own ``Year <= as_of`` filter; the
         caller must validate the result against the permitted corpus before
         use.
+
+        Pathfinders also take a token budget and an expansion limit (``depth``
+        is their line budget) and, with ``trace``, keep the full query record
+        in :meth:`last_trace`.
         """
         message = {'term': str(term), 'as_of': int(as_of)}
         if depth is not None:
             message['depth'] = int(depth)
+        if token_budget is not None:
+            message['token_budget'] = int(token_budget)
+        if max_expansions is not None:
+            message['max_expansions'] = int(max_expansions)
+        if trace:
+            message['trace'] = True
         result = self.call('search', **message)
         self.trailer = result.get('trailer') if isinstance(result, dict) else None
+        self.trace = result.get('trace')
         return result['lines']
+
+    def last_trace(self):
+        """Pathfinder query record of the last traced search, else None."""
+        return self.trace
 
     def last_trailer(self):
         """Per-search exploration/gate measurements of the last search call."""

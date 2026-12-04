@@ -45,8 +45,24 @@ _IMPORTS = {
 }
 
 
+def _pathfinder_factory(name):
+    parts = name.split('+')
+    if len(parts) != 3 or not (parts[0] in _IMPORTS
+                               or parts[0].startswith('graph-id-h')):
+        raise KeyError(name)
+
+    def factory():
+        module = import_module('ivik.pathfinder.candidate')
+        return module.PathfinderCandidate(name)
+    return factory
+
+
 class _CandidateClasses(Mapping):
     def __getitem__(self, name):
+        if '+' in name:
+            # Pathfinder '<pool>+<ranker>+<selector>': a factory; not listed
+            # by iteration. Raises KeyError for unknown components.
+            return _pathfinder_factory(name)
         module, attribute = _IMPORTS[name]
         return getattr(import_module('.' + module, __name__), attribute)
 

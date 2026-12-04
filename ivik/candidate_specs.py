@@ -64,5 +64,22 @@ CANDIDATES = {
            supports_lifecycle=True) for _h in (1, 2, 3, 4)},
 }
 
+def spec_for(name):
+    """Spec of a candidate or pathfinder name (KeyError when unknown).
+
+    Pathfinders are composed names and deliberately not entries of
+    ``CANDIDATES``, so commands that do not support them keep rejecting them.
+    """
+    if name in CANDIDATES:
+        return CANDIDATES[name]
+    from ivik.retrieval.registry import parse_pathfinder
+    parts = parse_pathfinder(name)
+    if parts is None:
+        raise KeyError(name)
+    model = parts[1] if parts[1] in ('hash', 'minilm') else None
+    return CandidateSpec(name, model=model, instrumented=True,
+                         supports_lifecycle=True)
+
+
 LISTING = [('none', 'control'), ('grep', 'baseline'), ('sqlite-fts', 'baseline'),
            ('llm', 'optional'), ('oracle', 'validation')]

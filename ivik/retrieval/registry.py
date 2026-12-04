@@ -65,9 +65,49 @@ RETRIEVER_NAMES = tuple(spec.name for spec in RETRIEVERS)
 EXPLORER_NAMES = tuple(spec.name for spec in EXPLORERS)
 
 
+#: Pathfinder components (Experiment 005E), in listing order. A pathfinder
+#: name is '<pool>+<ranker>+<selector>'.
+POOLS = tuple(
+    RetrieverSpec("%s-h%d" % (prefix, h), architecture, model)
+    for prefix, architecture, model in (
+        ("explore-hash", "exploration", "hash"),
+        ("adjacency", "adjacency", "-"),
+        ("graph", "graph", "-"),
+        ("hybrid-graph-hash", "hybrid-graph", "hash"),
+        ("graph-id", "graph-id", "-"))
+    for h in (1, 2, 3, 4))
+#: (ranker, embedding model key)
+RANKERS = (("hop", "-"), ("bm25", "-"), ("hash", "hash"),
+           ("minilm", "minilm"), ("hop-bm25", "-"))
+SELECTORS = ("top", "mmr", "path", "adaptive")
+
+
+def parse_pathfinder(name):
+    """(pool, ranker, selector) of a pathfinder name, else None."""
+    parts = str(name).split("+")
+    if len(parts) != 3:
+        return None
+    pool, ranker, selector = parts
+    if pool not in {spec.name for spec in POOLS} \
+            or ranker not in dict(RANKERS) or selector not in SELECTORS:
+        return None
+    return pool, ranker, selector
+
+
+def model_key(name):
+    """Optional model a retriever or pathfinder needs, else None."""
+    parts = parse_pathfinder(name)
+    if parts is not None:
+        model = dict(RANKERS)[parts[1]]
+    else:
+        spec = BY_NAME.get(name)
+        model = "-" if spec is None else spec.model
+    return None if model in ("-", "hash") else model
+
+
 def is_retriever(name):
-    """True for the ten retrievers and for every explorer."""
-    return name in BY_NAME
+    """True for the ten retrievers, every explorer and every pathfinder."""
+    return name in BY_NAME or parse_pathfinder(name) is not None
 
 
 def model_dir(environ=None):
@@ -114,7 +154,7 @@ def unavailable_reason(name, environ=None):
     Names that are not registered retrievers (e.g. ``grep``, ``none``,
     ``oracle``) are not this registry's business and report no reason.
     """
-    spec = BY_NAME.get(name)
-    if spec is None or spec.model in ("-", "hash"):
+    key = model_key(name)
+    if key is None:
         return None
-    return verify_model_artifacts(spec.model, environ)
+    return verify_model_artifacts(key, environ)

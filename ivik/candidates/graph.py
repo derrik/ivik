@@ -245,6 +245,7 @@ class GraphCandidate(_ExplorerBase):
         seen = {(item[2], item[3]) for item in ordered}
         query_token_set = set(tokens(term))
         hops = 0
+        all_traversed = set()
         for hop in range(1, self.hops + 1):
             if not frontier:
                 break
@@ -256,6 +257,7 @@ class GraphCandidate(_ExplorerBase):
                 for edge in graph.incident.get(entity, ()):
                     traversed.add(edge)
                     added.update(graph.permitted_sources(edge, as_of))
+            all_traversed |= traversed
             for key in sorted(added - seen):
                 doc, lineno = key
                 year, text = lines[key]
@@ -264,6 +266,8 @@ class GraphCandidate(_ExplorerBase):
                 ordered.append((sortkey, year, doc, lineno, text, hop))
             if hop < self.hops:
                 frontier = self._next_frontier(traversed, visited)
+        #: Edges traversed by the last search (pathfinder traces).
+        self.last_traversed = sorted(all_traversed)
         self.trailer = {"kind": "explore", "hops": hops, "steps": hops,
                         "entities": len(visited), "graph": graph.summary}
         return self._emit(ordered, depth)

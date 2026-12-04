@@ -49,7 +49,12 @@ def main():
                     # fifth tuple element, the score; unranked candidates
                     # are truncated to the depth in their natural order.
                     depth = message.get('depth')
-                    if getattr(candidate, 'ranked', False):
+                    if getattr(candidate, 'pathfinder', False):
+                        hits = candidate.search(
+                            message['term'], message['as_of'], depth=depth,
+                            token_budget=message.get('token_budget'),
+                            max_expansions=message.get('max_expansions'))
+                    elif getattr(candidate, 'ranked', False):
                         hits = candidate.search(message['term'],
                                                 message['as_of'], depth=depth)
                     elif depth is None:
@@ -70,6 +75,8 @@ def main():
                     get_trailer = getattr(candidate, 'last_trailer', None)
                     if get_trailer is not None:
                         value['trailer'] = get_trailer()
+                    if message.get('trace'):
+                        value['trace'] = candidate.last_trace()
                 elif op == 'add':
                     candidate.add_document(message['name'], message['text'])
                     value = None
