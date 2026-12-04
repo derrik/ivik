@@ -1,0 +1,405 @@
+{
+  "seed": 1079224140,
+  "entities": {
+    "last_event_year": 14,
+    "C1": "Kathux Thase",
+    "A": "Driatun",
+    "B": "Doubral",
+    "C2": "Grekreir Dodrial",
+    "A2": "Dibol",
+    "E": "Droumiviax",
+    "C3": "Fahei Shousas",
+    "alias": "Broxlumebrox Zorlumeopp",
+    "C4": "Teisaer Numouloun",
+    "X1": "Droumiviax",
+    "X2": "Deifiath",
+    "newcomer": "Lumelumeyen Thimoppvel",
+    "newcomer_home": "Droumiviax",
+    "newcomer_faction": "Trazux Syndicate",
+    "hub": "Brestaer",
+    "hub_document": "set-006.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Kathux Thase\nYear: 15\n\nIn year 15, Kathux Thase moved from Driatun to Doubral.\nFrom year 15, Kathux Thase lives in Doubral on the planet Stegei.\nKathux Thase no longer lives in Driatun.\n",
+    "zz-r2.md": "# Relocation of Kathux Thase\nYear: 16\n\nIn year 16, Kathux Thase moved from Doubral to Driatun.\nFrom year 16, Kathux Thase lives in Driatun on the planet Stoudian.\nKathux Thase no longer lives in Doubral.\n",
+    "zz-m1.md": "# Relocation of Grekreir Dodrial\nYear: 15\n\nIn year 15, Grekreir Dodrial moved from Dibol to Droumiviax.\nFrom year 15, Grekreir Dodrial lives in Droumiviax on the planet Kikraetre.\nGrekreir Dodrial no longer lives in Dibol.\n",
+    "zz-m2.md": "# Census of Droumiviax\nYear: 15\n\nGrekreir Dodrial lives in Droumiviax on the planet Kikraetre.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nFahei Shousas is also known as Broxlumebrox Zorlumeopp.\n",
+    "zz-new.md": "# Lumelumeyen Thimoppvel\nYear: 17\n\nLumelumeyen Thimoppvel is a pilot.\nLumelumeyen Thimoppvel is a member of the Trazux Syndicate.\nLumelumeyen Thimoppvel lives in Droumiviax on the planet Kikraetre.\n",
+    "zz-x1.md": "# Report on Teisaer Numouloun\nYear: 18\n\nFrom year 18, Teisaer Numouloun lives in Droumiviax on the planet Kikraetre.\n",
+    "zz-x2.md": "# Rumour about Teisaer Numouloun\nYear: 18\n\nFrom year 18, Teisaer Numouloun lives in Deifiath on the planet Vrivrae.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-006.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Kathux Thase live?",
+      "as_of": 14,
+      "subject": "Kathux Thase",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Kathux Thase live?",
+      "as_of": 15,
+      "subject": "Kathux Thase",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Kathux Thase live?",
+      "as_of": 16,
+      "subject": "Kathux Thase",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which star system is the settlement where Kathux Thase lives?",
+      "as_of": 16,
+      "subject": "Kathux Thase",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: Which faction controls the settlement where Kathux Thase lives?",
+      "as_of": 16,
+      "subject": "Kathux Thase",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Grekreir Dodrial live?",
+      "as_of": 14,
+      "subject": "Grekreir Dodrial",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which settlement does Grekreir Dodrial live?",
+      "as_of": 15,
+      "subject": "Grekreir Dodrial",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which star system is the settlement where Grekreir Dodrial lives?",
+      "as_of": 15,
+      "subject": "Grekreir Dodrial",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 14: In which settlement does Broxlumebrox Zorlumeopp live?",
+      "as_of": 14,
+      "subject": "Fahei Shousas",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 14: Which faction controls the settlement where Broxlumebrox Zorlumeopp lives?",
+      "as_of": 14,
+      "subject": "Fahei Shousas",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: In which settlement does Lumelumeyen Thimoppvel live?",
+      "as_of": 17,
+      "subject": "Lumelumeyen Thimoppvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Lumelumeyen Thimoppvel live?",
+      "as_of": 16,
+      "subject": "Lumelumeyen Thimoppvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: Which faction controls the settlement where Lumelumeyen Thimoppvel lives?",
+      "as_of": 17,
+      "subject": "Lumelumeyen Thimoppvel",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 18: In which settlement does Teisaer Numouloun live?",
+      "as_of": 18,
+      "subject": "Teisaer Numouloun",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Teisaer Numouloun live?",
+      "as_of": 17,
+      "subject": "Teisaer Numouloun",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 14: In which star system is the settlement where Breidrias Gramur lives?",
+      "as_of": 14,
+      "subject": "Breidrias Gramur",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 14: Which faction controls the settlement where Breidrias Gramur lives?",
+      "as_of": 14,
+      "subject": "Breidrias Gramur",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 14: In which star system is the settlement where Thahei Lagro lives?",
+      "as_of": 14,
+      "subject": "Thahei Lagro",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 14: Which faction controls the settlement where Thahei Lagro lives?",
+      "as_of": 14,
+      "subject": "Thahei Lagro",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the climate of Stoudian?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Troshoun Vonoux?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Stoudian have?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Troshoun Vonoux do for a living?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Riazae?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Kikraetre?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Thoukrix?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Vrivrae?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Stegei?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q016",
+      "scenario": "unrelated",
+      "question": "As of year 5: Which faction controls the settlement where Vrastas Leishem lives?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q022",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does Vrastas Leishem live?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 10: Which faction controls the Ziatrithou system?",
+      "as_of": 10,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 5: Who leads the settlement Vrazaeroth?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 5: Who leads the settlement Puzom?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which settlement does the leader of the Dreisiax system live?",
+      "as_of": 10,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "d17848bd00937975364e5fe2a37b119060756cafac8f8ea9c92d628ce1a13d18"
+}

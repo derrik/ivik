@@ -1,0 +1,403 @@
+{
+  "seed": 783310034,
+  "entities": {
+    "last_event_year": 7,
+    "C1": "Stabegra Gileth",
+    "A": "Maekrae",
+    "B": "Faegam",
+    "C2": "Breilathian Voudaes",
+    "A2": "Krikeim",
+    "E": "Souzux",
+    "C3": "Ziara Paegi",
+    "alias": "Lumebroxbrox Zorbroxbrox",
+    "C4": "Pado Baepoun",
+    "X1": "Faegam",
+    "X2": "Dofae",
+    "newcomer": "Velzorvel Velthimlume",
+    "newcomer_home": "Zumukrir",
+    "newcomer_faction": "Brekreis Syndicate",
+    "hub": "Goutras",
+    "hub_document": "set-002.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Stabegra Gileth\nYear: 8\n\nIn year 8, Stabegra Gileth moved from Maekrae to Faegam.\nFrom year 8, Stabegra Gileth lives in Faegam on the planet Manefax.\nStabegra Gileth no longer lives in Maekrae.\n",
+    "zz-r2.md": "# Relocation of Stabegra Gileth\nYear: 9\n\nIn year 9, Stabegra Gileth moved from Faegam to Maekrae.\nFrom year 9, Stabegra Gileth lives in Maekrae on the planet Triahax.\nStabegra Gileth no longer lives in Faegam.\n",
+    "zz-m1.md": "# Relocation of Breilathian Voudaes\nYear: 8\n\nIn year 8, Breilathian Voudaes moved from Krikeim to Souzux.\nFrom year 8, Breilathian Voudaes lives in Souzux on the planet Theihaen.\nBreilathian Voudaes no longer lives in Krikeim.\n",
+    "zz-m2.md": "# Census of Souzux\nYear: 8\n\nBreilathian Voudaes lives in Souzux on the planet Theihaen.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nZiara Paegi is also known as Lumebroxbrox Zorbroxbrox.\n",
+    "zz-new.md": "# Velzorvel Velthimlume\nYear: 10\n\nVelzorvel Velthimlume is a pilot.\nVelzorvel Velthimlume is a member of the Brekreis Syndicate.\nVelzorvel Velthimlume lives in Zumukrir on the planet Meikiar.\n",
+    "zz-x1.md": "# Report on Pado Baepoun\nYear: 11\n\nFrom year 11, Pado Baepoun lives in Faegam on the planet Manefax.\n",
+    "zz-x2.md": "# Rumour about Pado Baepoun\nYear: 11\n\nFrom year 11, Pado Baepoun lives in Dofae on the planet Rodrudral.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-002.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 7: In which settlement does Stabegra Gileth live?",
+      "as_of": 7,
+      "subject": "Stabegra Gileth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 8: In which settlement does Stabegra Gileth live?",
+      "as_of": 8,
+      "subject": "Stabegra Gileth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 9: In which settlement does Stabegra Gileth live?",
+      "as_of": 9,
+      "subject": "Stabegra Gileth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 9: In which star system is the settlement where Stabegra Gileth lives?",
+      "as_of": 9,
+      "subject": "Stabegra Gileth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 9: Which faction controls the settlement where Stabegra Gileth lives?",
+      "as_of": 9,
+      "subject": "Stabegra Gileth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 7: In which settlement does Breilathian Voudaes live?",
+      "as_of": 7,
+      "subject": "Breilathian Voudaes",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 8: In which settlement does Breilathian Voudaes live?",
+      "as_of": 8,
+      "subject": "Breilathian Voudaes",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 8: In which star system is the settlement where Breilathian Voudaes lives?",
+      "as_of": 8,
+      "subject": "Breilathian Voudaes",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 7: In which settlement does Lumebroxbrox Zorbroxbrox live?",
+      "as_of": 7,
+      "subject": "Ziara Paegi",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 7: Which faction controls the settlement where Lumebroxbrox Zorbroxbrox lives?",
+      "as_of": 7,
+      "subject": "Ziara Paegi",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 10: In which settlement does Velzorvel Velthimlume live?",
+      "as_of": 10,
+      "subject": "Velzorvel Velthimlume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 9: In which settlement does Velzorvel Velthimlume live?",
+      "as_of": 9,
+      "subject": "Velzorvel Velthimlume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 10: Which faction controls the settlement where Velzorvel Velthimlume lives?",
+      "as_of": 10,
+      "subject": "Velzorvel Velthimlume",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 11: In which settlement does Pado Baepoun live?",
+      "as_of": 11,
+      "subject": "Pado Baepoun",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 10: In which settlement does Pado Baepoun live?",
+      "as_of": 10,
+      "subject": "Pado Baepoun",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 7: In which star system is the settlement where Dratix Treigrehix lives?",
+      "as_of": 7,
+      "subject": "Dratix Treigrehix",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 7: Which faction controls the settlement where Dratix Treigrehix lives?",
+      "as_of": 7,
+      "subject": "Dratix Treigrehix",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Naehafe Staenuthiar?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Lugre Boudor?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What type of star does the Riadrubrou system orbit?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Foreil Dregushia?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Naehafe Staenuthiar do for a living?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Lugre Boudor do for a living?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Riadrubrou system?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "What does Foreil Dregushia do for a living?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Loustugoul?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Theihaen?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Manefax?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 2: Who leads the Vigrial Assembly?",
+      "as_of": 2,
+      "available": true
+    },
+    {
+      "label": "unrelated/q024",
+      "scenario": "unrelated",
+      "question": "As of year 7: Who leads the Vigrial Assembly?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 1: In which settlement does the leader of the Shiamox system live?",
+      "as_of": 1,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction controls the Tiazithou system?",
+      "as_of": 1,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 2: Which faction controls the Dizun system?",
+      "as_of": 2,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which settlement does the leader of the Raebrin system live?",
+      "as_of": 7,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "68a1f39af0eb73f03278eb8cdfb482ea2d280ac1832ad78a65ee669f447ab273"
+}

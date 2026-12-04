@@ -1,0 +1,412 @@
+{
+  "seed": 431703014,
+  "entities": {
+    "last_event_year": 16,
+    "C1": "Shumous Budigrix",
+    "A": "Kroubrumas",
+    "B": "Fatha",
+    "C2": "Dougakeix Kivreigis",
+    "A2": "Kresur",
+    "E": "Thepaex",
+    "C3": "Thoupo Vreivian",
+    "alias": "Thimyenbrox Velbroxopp",
+    "C4": "Pulouth Futhe",
+    "X1": "Thepaex",
+    "X2": "Bovrein",
+    "newcomer": "Broxoppopp Oppoppbrox",
+    "newcomer_home": "Bovrein",
+    "newcomer_faction": "Niadex Collective",
+    "hub": "Stodoupin",
+    "hub_document": "set-002.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Shumous Budigrix\nYear: 17\n\nIn year 17, Shumous Budigrix moved from Kroubrumas to Fatha.\nFrom year 17, Shumous Budigrix lives in Fatha on the planet Teikae.\nShumous Budigrix no longer lives in Kroubrumas.\n",
+    "zz-r2.md": "# Relocation of Shumous Budigrix\nYear: 18\n\nIn year 18, Shumous Budigrix moved from Fatha to Kroubrumas.\nFrom year 18, Shumous Budigrix lives in Kroubrumas on the planet Lofo.\nShumous Budigrix no longer lives in Fatha.\n",
+    "zz-m1.md": "# Relocation of Dougakeix Kivreigis\nYear: 17\n\nIn year 17, Dougakeix Kivreigis moved from Kresur to Thepaex.\nFrom year 17, Dougakeix Kivreigis lives in Thepaex on the planet Thiave.\nDougakeix Kivreigis no longer lives in Kresur.\n",
+    "zz-m2.md": "# Census of Thepaex\nYear: 17\n\nDougakeix Kivreigis lives in Thepaex on the planet Thiave.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nThoupo Vreivian is also known as Thimyenbrox Velbroxopp.\n",
+    "zz-new.md": "# Broxoppopp Oppoppbrox\nYear: 19\n\nBroxoppopp Oppoppbrox is a pilot.\nBroxoppopp Oppoppbrox is a member of the Niadex Collective.\nBroxoppopp Oppoppbrox lives in Bovrein on the planet Zothiatreil.\n",
+    "zz-x1.md": "# Report on Pulouth Futhe\nYear: 20\n\nFrom year 20, Pulouth Futhe lives in Thepaex on the planet Thiave.\n",
+    "zz-x2.md": "# Rumour about Pulouth Futhe\nYear: 20\n\nFrom year 20, Pulouth Futhe lives in Bovrein on the planet Zothiatreil.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-002.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Shumous Budigrix live?",
+      "as_of": 16,
+      "subject": "Shumous Budigrix",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 17: In which settlement does Shumous Budigrix live?",
+      "as_of": 17,
+      "subject": "Shumous Budigrix",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: In which settlement does Shumous Budigrix live?",
+      "as_of": 18,
+      "subject": "Shumous Budigrix",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: In which star system is the settlement where Shumous Budigrix lives?",
+      "as_of": 18,
+      "subject": "Shumous Budigrix",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 18: Which faction controls the settlement where Shumous Budigrix lives?",
+      "as_of": 18,
+      "subject": "Shumous Budigrix",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 16: In which settlement does Dougakeix Kivreigis live?",
+      "as_of": 16,
+      "subject": "Dougakeix Kivreigis",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 17: In which settlement does Dougakeix Kivreigis live?",
+      "as_of": 17,
+      "subject": "Dougakeix Kivreigis",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 17: In which star system is the settlement where Dougakeix Kivreigis lives?",
+      "as_of": 17,
+      "subject": "Dougakeix Kivreigis",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 16: In which settlement does Thimyenbrox Velbroxopp live?",
+      "as_of": 16,
+      "subject": "Thoupo Vreivian",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 16: Which faction controls the settlement where Thimyenbrox Velbroxopp lives?",
+      "as_of": 16,
+      "subject": "Thoupo Vreivian",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 19: In which settlement does Broxoppopp Oppoppbrox live?",
+      "as_of": 19,
+      "subject": "Broxoppopp Oppoppbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 18: In which settlement does Broxoppopp Oppoppbrox live?",
+      "as_of": 18,
+      "subject": "Broxoppopp Oppoppbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 19: Which faction controls the settlement where Broxoppopp Oppoppbrox lives?",
+      "as_of": 19,
+      "subject": "Broxoppopp Oppoppbrox",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 20: In which settlement does Pulouth Futhe live?",
+      "as_of": 20,
+      "subject": "Pulouth Futhe",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 19: In which settlement does Pulouth Futhe live?",
+      "as_of": 19,
+      "subject": "Pulouth Futhe",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 16: In which star system is the settlement where Geizes Dinaemaeth lives?",
+      "as_of": 16,
+      "subject": "Geizes Dinaemaeth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 16: Which faction controls the settlement where Geizes Dinaemaeth lives?",
+      "as_of": 16,
+      "subject": "Geizes Dinaemaeth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 16: In which star system is the settlement where Kiafu Nistae lives?",
+      "as_of": 16,
+      "subject": "Kiafu Nistae",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 16: Which faction controls the settlement where Kiafu Nistae lives?",
+      "as_of": 16,
+      "subject": "Kiafu Nistae",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Histouth Riazouth?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Kiafu Nistae?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the climate of Teikae?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Histouth Riazouth do for a living?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Kiafu Nistae do for a living?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Teikae have?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Zaeveithum?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Giasteithi?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Drougeir?",
+      "as_of": 16,
+      "available": true
+    },
+    {
+      "label": "unrelated/q017",
+      "scenario": "unrelated",
+      "question": "As of year 12: In which star system is the settlement where Brougian Naebel lives?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 7: In which star system is the settlement where Briabaedro Sufedam lives?",
+      "as_of": 7,
+      "available": true
+    },
+    {
+      "label": "unrelated/q023",
+      "scenario": "unrelated",
+      "question": "As of year 12: Who leads the Hovrax League?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 4: Which faction controls the Nelubrir system?",
+      "as_of": 4,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 16: In which settlement does the leader of the Dreigrous system live?",
+      "as_of": 16,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 16: Who leads the settlement Seigrus?",
+      "as_of": 16,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 16: Who leads the settlement Drukeviam?",
+      "as_of": 16,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "22c1d73475b9271374e83b4c8e037ee8c69be986b391e5b8d58d9fc0ad7ab62c"
+}

@@ -1,0 +1,426 @@
+{
+  "seed": 1779392282,
+  "entities": {
+    "last_event_year": 12,
+    "C1": "Roufitra Gruthan",
+    "A": "Vromou",
+    "B": "Vivan",
+    "C2": "Trefe Soufihin",
+    "A2": "Lovroutis",
+    "E": "Pagravou",
+    "C3": "Reilaeth Tathial",
+    "alias": "Lumeoppthim Broxbroxbrox",
+    "C4": "Drevael Shaethaes",
+    "X1": "Trizoveir",
+    "X2": "Vromou",
+    "newcomer": "Lumeyenzor Broxlumelume",
+    "newcomer_home": "Vivan",
+    "newcomer_faction": "Graesaneth Concord",
+    "hub": "Dralador",
+    "hub_document": "set-005.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Roufitra Gruthan\nYear: 13\n\nIn year 13, Roufitra Gruthan moved from Vromou to Vivan.\nFrom year 13, Roufitra Gruthan lives in Vivan on the planet Troulux.\nRoufitra Gruthan no longer lives in Vromou.\n",
+    "zz-r2.md": "# Relocation of Roufitra Gruthan\nYear: 14\n\nIn year 14, Roufitra Gruthan moved from Vivan to Vromou.\nFrom year 14, Roufitra Gruthan lives in Vromou on the planet Livael.\nRoufitra Gruthan no longer lives in Vivan.\n",
+    "zz-m1.md": "# Relocation of Trefe Soufihin\nYear: 13\n\nIn year 13, Trefe Soufihin moved from Lovroutis to Pagravou.\nFrom year 13, Trefe Soufihin lives in Pagravou on the planet Theivor.\nTrefe Soufihin no longer lives in Lovroutis.\n",
+    "zz-m2.md": "# Census of Pagravou\nYear: 13\n\nTrefe Soufihin lives in Pagravou on the planet Theivor.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nReilaeth Tathial is also known as Lumeoppthim Broxbroxbrox.\n",
+    "zz-new.md": "# Lumeyenzor Broxlumelume\nYear: 15\n\nLumeyenzor Broxlumelume is a pilot.\nLumeyenzor Broxlumelume is a member of the Graesaneth Concord.\nLumeyenzor Broxlumelume lives in Vivan on the planet Troulux.\n",
+    "zz-x1.md": "# Report on Drevael Shaethaes\nYear: 16\n\nFrom year 16, Drevael Shaethaes lives in Trizoveir on the planet Sholiasath.\n",
+    "zz-x2.md": "# Rumour about Drevael Shaethaes\nYear: 16\n\nFrom year 16, Drevael Shaethaes lives in Vromou on the planet Livael.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-005.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Roufitra Gruthan live?",
+      "as_of": 12,
+      "subject": "Roufitra Gruthan",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Roufitra Gruthan live?",
+      "as_of": 13,
+      "subject": "Roufitra Gruthan",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Roufitra Gruthan live?",
+      "as_of": 14,
+      "subject": "Roufitra Gruthan",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which star system is the settlement where Roufitra Gruthan lives?",
+      "as_of": 14,
+      "subject": "Roufitra Gruthan",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: Which faction controls the settlement where Roufitra Gruthan lives?",
+      "as_of": 14,
+      "subject": "Roufitra Gruthan",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 12: In which settlement does Trefe Soufihin live?",
+      "as_of": 12,
+      "subject": "Trefe Soufihin",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Trefe Soufihin live?",
+      "as_of": 13,
+      "subject": "Trefe Soufihin",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which star system is the settlement where Trefe Soufihin lives?",
+      "as_of": 13,
+      "subject": "Trefe Soufihin",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 12: In which settlement does Lumeoppthim Broxbroxbrox live?",
+      "as_of": 12,
+      "subject": "Reilaeth Tathial",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 12: Which faction controls the settlement where Lumeoppthim Broxbroxbrox lives?",
+      "as_of": 12,
+      "subject": "Reilaeth Tathial",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Lumeyenzor Broxlumelume live?",
+      "as_of": 15,
+      "subject": "Lumeyenzor Broxlumelume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 14: In which settlement does Lumeyenzor Broxlumelume live?",
+      "as_of": 14,
+      "subject": "Lumeyenzor Broxlumelume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: Which faction controls the settlement where Lumeyenzor Broxlumelume lives?",
+      "as_of": 15,
+      "subject": "Lumeyenzor Broxlumelume",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Drevael Shaethaes live?",
+      "as_of": 16,
+      "subject": "Drevael Shaethaes",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 15: In which settlement does Drevael Shaethaes live?",
+      "as_of": 15,
+      "subject": "Drevael Shaethaes",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Diatror Befan lives?",
+      "as_of": 12,
+      "subject": "Diatror Befan",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Diatror Befan lives?",
+      "as_of": 12,
+      "subject": "Diatror Befan",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Ragri Troutaen lives?",
+      "as_of": 12,
+      "subject": "Ragri Troutaen",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Ragri Troutaen lives?",
+      "as_of": 12,
+      "subject": "Ragri Troutaen",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the climate of Breimeikis?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the climate of Fedras?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which settlement does Theititas Dilis live?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Fisil Shabrou?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Breimeikis have?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Fedras have?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "As of year 10: Where does Theititas Dilis currently reside?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "What does Fisil Shabrou do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Sutraer?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Fathugris?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Koususur?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q018",
+      "scenario": "unrelated",
+      "question": "As of year 5: Which faction controls the settlement where Theititas Dilis lives?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q019",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which star system is the settlement where Vrouliabreth Heshias lives?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q020",
+      "scenario": "unrelated",
+      "question": "As of year 11: In which star system is the settlement where Drakrehul Thougulous lives?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 5: Which faction controls the Pasou system?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 10: In which settlement does the leader of the Nasaen system live?",
+      "as_of": 10,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does the leader of the Loutihon system live?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 5: Who leads the settlement Heivishem?",
+      "as_of": 5,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "d1535c8009011f224d82caae056fe769e35bbfda9ec2f4254bedc23bff99fbfd"
+}

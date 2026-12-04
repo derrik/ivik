@@ -1,0 +1,382 @@
+{
+  "seed": 1827246586,
+  "entities": {
+    "last_event_year": 14,
+    "C1": "Trestus Ludouth",
+    "A": "Shufol",
+    "B": "Putel",
+    "C2": "Gade Rougrith",
+    "A2": "Shufol",
+    "E": "Nibabrun",
+    "C3": "Treigaerol Finizouth",
+    "alias": "Thimbroxyen Zoroppzor",
+    "C4": "Paetre Luhex",
+    "X1": "Zustiakus",
+    "X2": "Nibabrun",
+    "newcomer": "Lumebroxopp Yenyenbrox",
+    "newcomer_home": "Kaehugeth",
+    "newcomer_faction": "Shiagem Dominion",
+    "hub": "Siabefaen",
+    "hub_document": "set-007.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Trestus Ludouth\nYear: 15\n\nIn year 15, Trestus Ludouth moved from Shufol to Putel.\nFrom year 15, Trestus Ludouth lives in Putel on the planet Tredae.\nTrestus Ludouth no longer lives in Shufol.\n",
+    "zz-r2.md": "# Relocation of Trestus Ludouth\nYear: 16\n\nIn year 16, Trestus Ludouth moved from Putel to Shufol.\nFrom year 16, Trestus Ludouth lives in Shufol on the planet Drebrosuth.\nTrestus Ludouth no longer lives in Putel.\n",
+    "zz-m1.md": "# Relocation of Gade Rougrith\nYear: 15\n\nIn year 15, Gade Rougrith moved from Shufol to Nibabrun.\nFrom year 15, Gade Rougrith lives in Nibabrun on the planet Deivrur.\nGade Rougrith no longer lives in Shufol.\n",
+    "zz-m2.md": "# Census of Nibabrun\nYear: 15\n\nGade Rougrith lives in Nibabrun on the planet Deivrur.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nTreigaerol Finizouth is also known as Thimbroxyen Zoroppzor.\n",
+    "zz-new.md": "# Lumebroxopp Yenyenbrox\nYear: 17\n\nLumebroxopp Yenyenbrox is a pilot.\nLumebroxopp Yenyenbrox is a member of the Shiagem Dominion.\nLumebroxopp Yenyenbrox lives in Kaehugeth on the planet Gethis.\n",
+    "zz-x1.md": "# Report on Paetre Luhex\nYear: 18\n\nFrom year 18, Paetre Luhex lives in Zustiakus on the planet Milialum.\n",
+    "zz-x2.md": "# Rumour about Paetre Luhex\nYear: 18\n\nFrom year 18, Paetre Luhex lives in Nibabrun on the planet Deivrur.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-007.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Trestus Ludouth live?",
+      "as_of": 14,
+      "subject": "Trestus Ludouth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Trestus Ludouth live?",
+      "as_of": 15,
+      "subject": "Trestus Ludouth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which settlement does Trestus Ludouth live?",
+      "as_of": 16,
+      "subject": "Trestus Ludouth",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: In which star system is the settlement where Trestus Ludouth lives?",
+      "as_of": 16,
+      "subject": "Trestus Ludouth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 16: Which faction controls the settlement where Trestus Ludouth lives?",
+      "as_of": 16,
+      "subject": "Trestus Ludouth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Gade Rougrith live?",
+      "as_of": 14,
+      "subject": "Gade Rougrith",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which settlement does Gade Rougrith live?",
+      "as_of": 15,
+      "subject": "Gade Rougrith",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 15: In which star system is the settlement where Gade Rougrith lives?",
+      "as_of": 15,
+      "subject": "Gade Rougrith",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 14: In which settlement does Thimbroxyen Zoroppzor live?",
+      "as_of": 14,
+      "subject": "Treigaerol Finizouth",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 14: Which faction controls the settlement where Thimbroxyen Zoroppzor lives?",
+      "as_of": 14,
+      "subject": "Treigaerol Finizouth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: In which settlement does Lumebroxopp Yenyenbrox live?",
+      "as_of": 17,
+      "subject": "Lumebroxopp Yenyenbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Lumebroxopp Yenyenbrox live?",
+      "as_of": 16,
+      "subject": "Lumebroxopp Yenyenbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 17: Which faction controls the settlement where Lumebroxopp Yenyenbrox lives?",
+      "as_of": 17,
+      "subject": "Lumebroxopp Yenyenbrox",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 18: In which settlement does Paetre Luhex live?",
+      "as_of": 18,
+      "subject": "Paetre Luhex",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Paetre Luhex live?",
+      "as_of": 17,
+      "subject": "Paetre Luhex",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 14: In which star system is the settlement where Vusour Dusi lives?",
+      "as_of": 14,
+      "subject": "Vusour Dusi",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 14: Which faction controls the settlement where Vusour Dusi lives?",
+      "as_of": 14,
+      "subject": "Vusour Dusi",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the climate of Drebrosuth?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does Fozeitrax Legom live?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Daekrian Ridrianon?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Drebrosuth have?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "As of year 5: Where does Fozeitrax Legom currently reside?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "What does Daekrian Ridrianon do for a living?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Stistiath?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Drafe?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q016",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which star system is the settlement where Daekrian Ridrianon lives?",
+      "as_of": 5,
+      "available": true
+    },
+    {
+      "label": "unrelated/q021",
+      "scenario": "unrelated",
+      "question": "As of year 14: In which settlement does Shiagreir Giadei live?",
+      "as_of": 14,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 14: Who leads the settlement Kigreidras?",
+      "as_of": 14,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does the leader of the Reigath system live?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 5: In which settlement does the leader of the Peshem system live?",
+      "as_of": 5,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 1: Which faction controls the Biavrem system?",
+      "as_of": 1,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "4c8b7263dca7eddcaaaed3eb9601320114f90fa2e3bb0387a7966733bb40627e"
+}

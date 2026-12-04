@@ -1,0 +1,398 @@
+{
+  "seed": 1595345161,
+  "entities": {
+    "last_event_year": 13,
+    "C1": "Neistiakiax Lukrifeis",
+    "A": "Regol",
+    "B": "Vregrae",
+    "C2": "Meivru Grukaes",
+    "A2": "Madufiath",
+    "E": "Zaekrubran",
+    "C3": "Touvaer Thouno",
+    "alias": "Oppyenyen Opplumeopp",
+    "C4": "Zovraekrath Paramul",
+    "X1": "Butroux",
+    "X2": "Regol",
+    "newcomer": "Broxoppthim Thimyenbrox",
+    "newcomer_home": "Veizu",
+    "newcomer_faction": "Rastoufath Collective",
+    "hub": "Vrekrux",
+    "hub_document": "set-003.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Neistiakiax Lukrifeis\nYear: 14\n\nIn year 14, Neistiakiax Lukrifeis moved from Regol to Vregrae.\nFrom year 14, Neistiakiax Lukrifeis lives in Vregrae on the planet Driagoubro.\nNeistiakiax Lukrifeis no longer lives in Regol.\n",
+    "zz-r2.md": "# Relocation of Neistiakiax Lukrifeis\nYear: 15\n\nIn year 15, Neistiakiax Lukrifeis moved from Vregrae to Regol.\nFrom year 15, Neistiakiax Lukrifeis lives in Regol on the planet Kuthadoux.\nNeistiakiax Lukrifeis no longer lives in Vregrae.\n",
+    "zz-m1.md": "# Relocation of Meivru Grukaes\nYear: 14\n\nIn year 14, Meivru Grukaes moved from Madufiath to Zaekrubran.\nFrom year 14, Meivru Grukaes lives in Zaekrubran on the planet Zodrishour.\nMeivru Grukaes no longer lives in Madufiath.\n",
+    "zz-m2.md": "# Census of Zaekrubran\nYear: 14\n\nMeivru Grukaes lives in Zaekrubran on the planet Zodrishour.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nTouvaer Thouno is also known as Oppyenyen Opplumeopp.\n",
+    "zz-new.md": "# Broxoppthim Thimyenbrox\nYear: 16\n\nBroxoppthim Thimyenbrox is a pilot.\nBroxoppthim Thimyenbrox is a member of the Rastoufath Collective.\nBroxoppthim Thimyenbrox lives in Veizu on the planet Bogroux.\n",
+    "zz-x1.md": "# Report on Zovraekrath Paramul\nYear: 17\n\nFrom year 17, Zovraekrath Paramul lives in Butroux on the planet Bratroux.\n",
+    "zz-x2.md": "# Rumour about Zovraekrath Paramul\nYear: 17\n\nFrom year 17, Zovraekrath Paramul lives in Regol on the planet Kuthadoux.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-003.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Neistiakiax Lukrifeis live?",
+      "as_of": 13,
+      "subject": "Neistiakiax Lukrifeis",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Neistiakiax Lukrifeis live?",
+      "as_of": 14,
+      "subject": "Neistiakiax Lukrifeis",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Neistiakiax Lukrifeis live?",
+      "as_of": 15,
+      "subject": "Neistiakiax Lukrifeis",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which star system is the settlement where Neistiakiax Lukrifeis lives?",
+      "as_of": 15,
+      "subject": "Neistiakiax Lukrifeis",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: Which faction controls the settlement where Neistiakiax Lukrifeis lives?",
+      "as_of": 15,
+      "subject": "Neistiakiax Lukrifeis",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Meivru Grukaes live?",
+      "as_of": 13,
+      "subject": "Meivru Grukaes",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Meivru Grukaes live?",
+      "as_of": 14,
+      "subject": "Meivru Grukaes",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which star system is the settlement where Meivru Grukaes lives?",
+      "as_of": 14,
+      "subject": "Meivru Grukaes",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 13: In which settlement does Oppyenyen Opplumeopp live?",
+      "as_of": 13,
+      "subject": "Touvaer Thouno",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 13: Which faction controls the settlement where Oppyenyen Opplumeopp lives?",
+      "as_of": 13,
+      "subject": "Touvaer Thouno",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Broxoppthim Thimyenbrox live?",
+      "as_of": 16,
+      "subject": "Broxoppthim Thimyenbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Broxoppthim Thimyenbrox live?",
+      "as_of": 15,
+      "subject": "Broxoppthim Thimyenbrox",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: Which faction controls the settlement where Broxoppthim Thimyenbrox lives?",
+      "as_of": 16,
+      "subject": "Broxoppthim Thimyenbrox",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Zovraekrath Paramul live?",
+      "as_of": 17,
+      "subject": "Zovraekrath Paramul",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Zovraekrath Paramul live?",
+      "as_of": 16,
+      "subject": "Zovraekrath Paramul",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Kraelom Gretriar lives?",
+      "as_of": 13,
+      "subject": "Kraelom Gretriar",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Kraelom Gretriar lives?",
+      "as_of": 13,
+      "subject": "Kraelom Gretriar",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Krevoth Faemir lives?",
+      "as_of": 13,
+      "subject": "Krevoth Faemir",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Krevoth Faemir lives?",
+      "as_of": 13,
+      "subject": "Krevoth Faemir",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Roukre Dithex?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What type of star does the Sike system orbit?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Driagaebrian Vranor?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Roukre Dithex do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Sike system?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "What does Driagaebrian Vranor do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Kuthadoux?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Mithuroum?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Krukror?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Bogroux?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q022",
+      "scenario": "unrelated",
+      "question": "As of year 10: Which faction controls Feishoux?",
+      "as_of": 10,
+      "available": true
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 3: In which settlement does the leader of the Sike system live?",
+      "as_of": 3,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 3: In which settlement does the leader of the Deinia system live?",
+      "as_of": 3,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 10: Which faction controls the Brofuth system?",
+      "as_of": 10,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "8457da4b1311ab4edb2c0ec1acc20c377cbc2a2a862cb3d4bfe6be20c49b3523"
+}

@@ -1,0 +1,361 @@
+{
+  "seed": 1790991932,
+  "entities": {
+    "last_event_year": 13,
+    "C1": "Kraeriath Geigrohae",
+    "A": "Raebrex",
+    "B": "Treigougaen",
+    "C2": "Trokreidim Rostal",
+    "A2": "Treigougaen",
+    "E": "Lakru",
+    "C3": "Tralageix Stubrivo",
+    "alias": "Thimzorthim Thimvelvel",
+    "C4": "Sitom Vushimum",
+    "X1": "Lihin",
+    "X2": "Bragrou",
+    "newcomer": "Yenbroxyen Broxoppvel",
+    "newcomer_home": "Tikex",
+    "newcomer_faction": "Grimouth League",
+    "hub": "Trirael",
+    "hub_document": "set-001.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Kraeriath Geigrohae\nYear: 14\n\nIn year 14, Kraeriath Geigrohae moved from Raebrex to Treigougaen.\nFrom year 14, Kraeriath Geigrohae lives in Treigougaen on the planet Simezial.\nKraeriath Geigrohae no longer lives in Raebrex.\n",
+    "zz-r2.md": "# Relocation of Kraeriath Geigrohae\nYear: 15\n\nIn year 15, Kraeriath Geigrohae moved from Treigougaen to Raebrex.\nFrom year 15, Kraeriath Geigrohae lives in Raebrex on the planet Thovrun.\nKraeriath Geigrohae no longer lives in Treigougaen.\n",
+    "zz-m1.md": "# Relocation of Trokreidim Rostal\nYear: 14\n\nIn year 14, Trokreidim Rostal moved from Treigougaen to Lakru.\nFrom year 14, Trokreidim Rostal lives in Lakru on the planet Heisim.\nTrokreidim Rostal no longer lives in Treigougaen.\n",
+    "zz-m2.md": "# Census of Lakru\nYear: 14\n\nTrokreidim Rostal lives in Lakru on the planet Heisim.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nTralageix Stubrivo is also known as Thimzorthim Thimvelvel.\n",
+    "zz-new.md": "# Yenbroxyen Broxoppvel\nYear: 16\n\nYenbroxyen Broxoppvel is a pilot.\nYenbroxyen Broxoppvel is a member of the Grimouth League.\nYenbroxyen Broxoppvel lives in Tikex on the planet Zufous.\n",
+    "zz-x1.md": "# Report on Sitom Vushimum\nYear: 17\n\nFrom year 17, Sitom Vushimum lives in Lihin on the planet Huziath.\n",
+    "zz-x2.md": "# Rumour about Sitom Vushimum\nYear: 17\n\nFrom year 17, Sitom Vushimum lives in Bragrou on the planet Giabosha.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-001.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Kraeriath Geigrohae live?",
+      "as_of": 13,
+      "subject": "Kraeriath Geigrohae",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Kraeriath Geigrohae live?",
+      "as_of": 14,
+      "subject": "Kraeriath Geigrohae",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Kraeriath Geigrohae live?",
+      "as_of": 15,
+      "subject": "Kraeriath Geigrohae",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which star system is the settlement where Kraeriath Geigrohae lives?",
+      "as_of": 15,
+      "subject": "Kraeriath Geigrohae",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: Which faction controls the settlement where Kraeriath Geigrohae lives?",
+      "as_of": 15,
+      "subject": "Kraeriath Geigrohae",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Trokreidim Rostal live?",
+      "as_of": 13,
+      "subject": "Trokreidim Rostal",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Trokreidim Rostal live?",
+      "as_of": 14,
+      "subject": "Trokreidim Rostal",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which star system is the settlement where Trokreidim Rostal lives?",
+      "as_of": 14,
+      "subject": "Trokreidim Rostal",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 13: In which settlement does Thimzorthim Thimvelvel live?",
+      "as_of": 13,
+      "subject": "Tralageix Stubrivo",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 13: Which faction controls the settlement where Thimzorthim Thimvelvel lives?",
+      "as_of": 13,
+      "subject": "Tralageix Stubrivo",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Yenbroxyen Broxoppvel live?",
+      "as_of": 16,
+      "subject": "Yenbroxyen Broxoppvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Yenbroxyen Broxoppvel live?",
+      "as_of": 15,
+      "subject": "Yenbroxyen Broxoppvel",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: Which faction controls the settlement where Yenbroxyen Broxoppvel lives?",
+      "as_of": 16,
+      "subject": "Yenbroxyen Broxoppvel",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Sitom Vushimum live?",
+      "as_of": 17,
+      "subject": "Sitom Vushimum",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Sitom Vushimum live?",
+      "as_of": 16,
+      "subject": "Sitom Vushimum",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Grihae Vranuboux lives?",
+      "as_of": 13,
+      "subject": "Grihae Vranuboux",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Grihae Vranuboux lives?",
+      "as_of": 13,
+      "subject": "Grihae Vranuboux",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q004",
+      "scenario": "unrelated",
+      "question": "What is the climate of Simezial?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Triatral Kratheix?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q009",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Simezial have?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "What does Triatral Kratheix do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Vraefom?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Roumol?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q015",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Thovrun?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q024",
+      "scenario": "unrelated",
+      "question": "As of year 11: Who leads the Steishithaes Syndicate?",
+      "as_of": 11,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 8: Which faction controls the Gukrar system?",
+      "as_of": 8,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 13: Who leads the settlement Lothomeix?",
+      "as_of": 13,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 4: In which settlement does the leader of the Drafial system live?",
+      "as_of": 4,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "7d0af826d1c4931da02e591242d6896446a491c18f47d682898dfe2d625b8784"
+}

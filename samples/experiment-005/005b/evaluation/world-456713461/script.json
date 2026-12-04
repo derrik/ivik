@@ -1,0 +1,354 @@
+{
+  "seed": 456713461,
+  "entities": {
+    "last_event_year": 13,
+    "C1": "Neifeheis Traekrun",
+    "A": "Mouraemou",
+    "B": "Dreivria",
+    "C2": "Biato Beitrohian",
+    "A2": "Seitozos",
+    "E": "Thoukrukath",
+    "C3": "Diatra Kroudrein",
+    "alias": "Broxzorzor Lumethimzor",
+    "C4": "Vredreil Voutos",
+    "X1": "Makraes",
+    "X2": "Thoukrukath",
+    "newcomer": "Yenbroxbrox Vellumethim",
+    "newcomer_home": "Hidrun",
+    "newcomer_faction": "Niabo Union",
+    "hub": "Futhoth",
+    "hub_document": "set-005.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Neifeheis Traekrun\nYear: 14\n\nIn year 14, Neifeheis Traekrun moved from Mouraemou to Dreivria.\nFrom year 14, Neifeheis Traekrun lives in Dreivria on the planet Drilum.\nNeifeheis Traekrun no longer lives in Mouraemou.\n",
+    "zz-r2.md": "# Relocation of Neifeheis Traekrun\nYear: 15\n\nIn year 15, Neifeheis Traekrun moved from Dreivria to Mouraemou.\nFrom year 15, Neifeheis Traekrun lives in Mouraemou on the planet Sehil.\nNeifeheis Traekrun no longer lives in Dreivria.\n",
+    "zz-m1.md": "# Relocation of Biato Beitrohian\nYear: 14\n\nIn year 14, Biato Beitrohian moved from Seitozos to Thoukrukath.\nFrom year 14, Biato Beitrohian lives in Thoukrukath on the planet Teizi.\nBiato Beitrohian no longer lives in Seitozos.\n",
+    "zz-m2.md": "# Census of Thoukrukath\nYear: 14\n\nBiato Beitrohian lives in Thoukrukath on the planet Teizi.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nDiatra Kroudrein is also known as Broxzorzor Lumethimzor.\n",
+    "zz-new.md": "# Yenbroxbrox Vellumethim\nYear: 16\n\nYenbroxbrox Vellumethim is a pilot.\nYenbroxbrox Vellumethim is a member of the Niabo Union.\nYenbroxbrox Vellumethim lives in Hidrun on the planet Zifex.\n",
+    "zz-x1.md": "# Report on Vredreil Voutos\nYear: 17\n\nFrom year 17, Vredreil Voutos lives in Makraes on the planet Tenael.\n",
+    "zz-x2.md": "# Rumour about Vredreil Voutos\nYear: 17\n\nFrom year 17, Vredreil Voutos lives in Thoukrukath on the planet Teizi.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-005.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Neifeheis Traekrun live?",
+      "as_of": 13,
+      "subject": "Neifeheis Traekrun",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Neifeheis Traekrun live?",
+      "as_of": 14,
+      "subject": "Neifeheis Traekrun",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which settlement does Neifeheis Traekrun live?",
+      "as_of": 15,
+      "subject": "Neifeheis Traekrun",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: In which star system is the settlement where Neifeheis Traekrun lives?",
+      "as_of": 15,
+      "subject": "Neifeheis Traekrun",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 15: Which faction controls the settlement where Neifeheis Traekrun lives?",
+      "as_of": 15,
+      "subject": "Neifeheis Traekrun",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Biato Beitrohian live?",
+      "as_of": 13,
+      "subject": "Biato Beitrohian",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which settlement does Biato Beitrohian live?",
+      "as_of": 14,
+      "subject": "Biato Beitrohian",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 14: In which star system is the settlement where Biato Beitrohian lives?",
+      "as_of": 14,
+      "subject": "Biato Beitrohian",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 13: In which settlement does Broxzorzor Lumethimzor live?",
+      "as_of": 13,
+      "subject": "Diatra Kroudrein",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 13: Which faction controls the settlement where Broxzorzor Lumethimzor lives?",
+      "as_of": 13,
+      "subject": "Diatra Kroudrein",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: In which settlement does Yenbroxbrox Vellumethim live?",
+      "as_of": 16,
+      "subject": "Yenbroxbrox Vellumethim",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Yenbroxbrox Vellumethim live?",
+      "as_of": 15,
+      "subject": "Yenbroxbrox Vellumethim",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 16: Which faction controls the settlement where Yenbroxbrox Vellumethim lives?",
+      "as_of": 16,
+      "subject": "Yenbroxbrox Vellumethim",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 17: In which settlement does Vredreil Voutos live?",
+      "as_of": 17,
+      "subject": "Vredreil Voutos",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Vredreil Voutos live?",
+      "as_of": 16,
+      "subject": "Vredreil Voutos",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 13: In which star system is the settlement where Druristiath Krepogras lives?",
+      "as_of": 13,
+      "subject": "Druristiath Krepogras",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 13: Which faction controls the settlement where Druristiath Krepogras lives?",
+      "as_of": 13,
+      "subject": "Druristiath Krepogras",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Bugriath Dopei?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the climate of Tenael?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Bugriath Dopei do for a living?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Tenael have?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Keistu?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Dimur?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q018",
+      "scenario": "unrelated",
+      "question": "As of year 13: Which faction controls the settlement where Bromaenar Braegrol lives?",
+      "as_of": 13,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 8: In which settlement does the leader of the Thiadu system live?",
+      "as_of": 8,
+      "available": false
+    },
+    {
+      "label": "unrelated/q028",
+      "scenario": "unrelated",
+      "question": "As of year 3: Which faction controls the Draezipei system?",
+      "as_of": 3,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 4: In which settlement does the leader of the Brivukru system live?",
+      "as_of": 4,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "d441be1eefe5aabf119cfd77aef5ace2d7b9e15eb930a5718968f980a46f2563"
+}

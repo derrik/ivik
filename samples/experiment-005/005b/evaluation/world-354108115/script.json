@@ -1,0 +1,398 @@
+{
+  "seed": 354108115,
+  "entities": {
+    "last_event_year": 12,
+    "C1": "Zaepol Piatimo",
+    "A": "Roneisti",
+    "B": "Beisidrour",
+    "C2": "Vruruse Laegres",
+    "A2": "Keivreix",
+    "E": "Shati",
+    "C3": "Raehian Grudraem",
+    "alias": "Zorzorvel Zorvelthim",
+    "C4": "Fiavae Thashes",
+    "X1": "Vroshael",
+    "X2": "Roneisti",
+    "newcomer": "Yenthimthim Thimthimthim",
+    "newcomer_home": "Kotraem",
+    "newcomer_faction": "Baeshokour Dominion",
+    "hub": "Vrubour",
+    "hub_document": "set-008.md"
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Zaepol Piatimo\nYear: 13\n\nIn year 13, Zaepol Piatimo moved from Roneisti to Beisidrour.\nFrom year 13, Zaepol Piatimo lives in Beisidrour on the planet Kriahae.\nZaepol Piatimo no longer lives in Roneisti.\n",
+    "zz-r2.md": "# Relocation of Zaepol Piatimo\nYear: 14\n\nIn year 14, Zaepol Piatimo moved from Beisidrour to Roneisti.\nFrom year 14, Zaepol Piatimo lives in Roneisti on the planet Gukosou.\nZaepol Piatimo no longer lives in Beisidrour.\n",
+    "zz-m1.md": "# Relocation of Vruruse Laegres\nYear: 13\n\nIn year 13, Vruruse Laegres moved from Keivreix to Shati.\nFrom year 13, Vruruse Laegres lives in Shati on the planet Guki.\nVruruse Laegres no longer lives in Keivreix.\n",
+    "zz-m2.md": "# Census of Shati\nYear: 13\n\nVruruse Laegres lives in Shati on the planet Guki.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nRaehian Grudraem is also known as Zorzorvel Zorvelthim.\n",
+    "zz-new.md": "# Yenthimthim Thimthimthim\nYear: 15\n\nYenthimthim Thimthimthim is a pilot.\nYenthimthim Thimthimthim is a member of the Baeshokour Dominion.\nYenthimthim Thimthimthim lives in Kotraem on the planet Fakaegrel.\n",
+    "zz-x1.md": "# Report on Fiavae Thashes\nYear: 16\n\nFrom year 16, Fiavae Thashes lives in Vroshael on the planet Steror.\n",
+    "zz-x2.md": "# Rumour about Fiavae Thashes\nYear: 16\n\nFrom year 16, Fiavae Thashes lives in Roneisti on the planet Gukosou.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ],
+    [
+      "hub-delete",
+      [
+        [
+          "remove",
+          "set-008.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 12: In which settlement does Zaepol Piatimo live?",
+      "as_of": 12,
+      "subject": "Zaepol Piatimo",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 13: In which settlement does Zaepol Piatimo live?",
+      "as_of": 13,
+      "subject": "Zaepol Piatimo",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which settlement does Zaepol Piatimo live?",
+      "as_of": 14,
+      "subject": "Zaepol Piatimo",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: In which star system is the settlement where Zaepol Piatimo lives?",
+      "as_of": 14,
+      "subject": "Zaepol Piatimo",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 14: Which faction controls the settlement where Zaepol Piatimo lives?",
+      "as_of": 14,
+      "subject": "Zaepol Piatimo",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 12: In which settlement does Vruruse Laegres live?",
+      "as_of": 12,
+      "subject": "Vruruse Laegres",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which settlement does Vruruse Laegres live?",
+      "as_of": 13,
+      "subject": "Vruruse Laegres",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 13: In which star system is the settlement where Vruruse Laegres lives?",
+      "as_of": 13,
+      "subject": "Vruruse Laegres",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 12: In which settlement does Zorzorvel Zorvelthim live?",
+      "as_of": 12,
+      "subject": "Raehian Grudraem",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 12: Which faction controls the settlement where Zorzorvel Zorvelthim lives?",
+      "as_of": 12,
+      "subject": "Raehian Grudraem",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: In which settlement does Yenthimthim Thimthimthim live?",
+      "as_of": 15,
+      "subject": "Yenthimthim Thimthimthim",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 14: In which settlement does Yenthimthim Thimthimthim live?",
+      "as_of": 14,
+      "subject": "Yenthimthim Thimthimthim",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 15: Which faction controls the settlement where Yenthimthim Thimthimthim lives?",
+      "as_of": 15,
+      "subject": "Yenthimthim Thimthimthim",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 16: In which settlement does Fiavae Thashes live?",
+      "as_of": 16,
+      "subject": "Fiavae Thashes",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 15: In which settlement does Fiavae Thashes live?",
+      "as_of": 15,
+      "subject": "Fiavae Thashes",
+      "kind": "residence"
+    },
+    {
+      "label": "hub/system-0",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Gripaes Leishaebrel lives?",
+      "as_of": 12,
+      "subject": "Gripaes Leishaebrel",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-0",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Gripaes Leishaebrel lives?",
+      "as_of": 12,
+      "subject": "Gripaes Leishaebrel",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "hub/system-1",
+      "scenario": "hub",
+      "question": "As of year 12: In which star system is the settlement where Toubex Britroth lives?",
+      "as_of": 12,
+      "subject": "Toubex Britroth",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "hub/faction-1",
+      "scenario": "hub",
+      "question": "As of year 12: Which faction controls the settlement where Toubex Britroth lives?",
+      "as_of": 12,
+      "subject": "Toubex Britroth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Buvraex Krohoukor?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q002",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Gradri Deiso?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q003",
+      "scenario": "unrelated",
+      "question": "What is the occupation of Bagrous Stubol?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "What does Buvraex Krohoukor do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q007",
+      "scenario": "unrelated",
+      "question": "What does Gradri Deiso do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q008",
+      "scenario": "unrelated",
+      "question": "What does Bagrous Stubol do for a living?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Gukosou?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Siastezan?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q014",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Siastezan?",
+      "as_of": 12,
+      "available": true
+    },
+    {
+      "label": "unrelated/q024",
+      "scenario": "unrelated",
+      "question": "As of year 8: Who leads the Grouhuvriath Assembly?",
+      "as_of": 8,
+      "available": true
+    },
+    {
+      "label": "unrelated/q025",
+      "scenario": "unrelated",
+      "question": "As of year 11: Which faction controls the Keitral system?",
+      "as_of": 11,
+      "available": false
+    },
+    {
+      "label": "unrelated/q026",
+      "scenario": "unrelated",
+      "question": "As of year 12: Which faction controls the Poudramul system?",
+      "as_of": 12,
+      "available": false
+    },
+    {
+      "label": "unrelated/q027",
+      "scenario": "unrelated",
+      "question": "As of year 3: In which settlement does the leader of the Keitral system live?",
+      "as_of": 3,
+      "available": false
+    },
+    {
+      "label": "unrelated/q029",
+      "scenario": "unrelated",
+      "question": "As of year 12: In which settlement does the leader of the Liale system live?",
+      "as_of": 12,
+      "available": false
+    }
+  ],
+  "base_corpus_hash": "e23b4dbbe7701fbebafdea5ca3afe67a2adfada33fc3449478073d7c80dd81c4"
+}

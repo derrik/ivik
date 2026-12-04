@@ -1,0 +1,308 @@
+{
+  "seed": 239547297,
+  "entities": {
+    "last_event_year": 20,
+    "C1": "Vrazes Hifa",
+    "A": "Peigraes",
+    "B": "Vredoustae",
+    "C2": "Biabaheix Nanaemou",
+    "A2": "Stouhu",
+    "E": "Zethur",
+    "C3": "Grebrem Deikrouth",
+    "alias": "Velvelzor Lumevelbrox",
+    "C4": "Mastae Saden",
+    "X1": "Fathael",
+    "X2": "Peser",
+    "newcomer": "Yenzoropp Yenzorlume",
+    "newcomer_home": "Kriastiakru",
+    "newcomer_faction": "Grasufae Assembly",
+    "hub": null,
+    "hub_document": null
+  },
+  "documents": {
+    "zz-r1.md": "# Relocation of Vrazes Hifa\nYear: 21\n\nIn year 21, Vrazes Hifa moved from Peigraes to Vredoustae.\nFrom year 21, Vrazes Hifa lives in Vredoustae on the planet Diakren.\nVrazes Hifa no longer lives in Peigraes.\n",
+    "zz-r2.md": "# Relocation of Vrazes Hifa\nYear: 22\n\nIn year 22, Vrazes Hifa moved from Vredoustae to Peigraes.\nFrom year 22, Vrazes Hifa lives in Peigraes on the planet Treidrem.\nVrazes Hifa no longer lives in Vredoustae.\n",
+    "zz-m1.md": "# Relocation of Biabaheix Nanaemou\nYear: 21\n\nIn year 21, Biabaheix Nanaemou moved from Stouhu to Zethur.\nFrom year 21, Biabaheix Nanaemou lives in Zethur on the planet Theinour.\nBiabaheix Nanaemou no longer lives in Stouhu.\n",
+    "zz-m2.md": "# Census of Zethur\nYear: 21\n\nBiabaheix Nanaemou lives in Zethur on the planet Theinour.\n",
+    "zz-alias.md": "# Register of names\nYear: 0\n\nGrebrem Deikrouth is also known as Velvelzor Lumevelbrox.\n",
+    "zz-new.md": "# Yenzoropp Yenzorlume\nYear: 23\n\nYenzoropp Yenzorlume is a pilot.\nYenzoropp Yenzorlume is a member of the Grasufae Assembly.\nYenzoropp Yenzorlume lives in Kriastiakru on the planet Shaeger.\n",
+    "zz-x1.md": "# Report on Mastae Saden\nYear: 24\n\nFrom year 24, Mastae Saden lives in Fathael on the planet Theibi.\n",
+    "zz-x2.md": "# Rumour about Mastae Saden\nYear: 24\n\nFrom year 24, Mastae Saden lives in Peser on the planet Modras.\n"
+  },
+  "operations": [
+    [
+      "base",
+      []
+    ],
+    [
+      "move-1",
+      [
+        [
+          "add",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "move-2",
+      [
+        [
+          "add",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-2",
+      [
+        [
+          "remove",
+          "zz-r2.md"
+        ]
+      ]
+    ],
+    [
+      "delete-move-1",
+      [
+        [
+          "remove",
+          "zz-r1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-add",
+      [
+        [
+          "add",
+          "zz-m1.md"
+        ],
+        [
+          "add",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-1",
+      [
+        [
+          "remove",
+          "zz-m1.md"
+        ]
+      ]
+    ],
+    [
+      "sources-drop-2",
+      [
+        [
+          "remove",
+          "zz-m2.md"
+        ]
+      ]
+    ],
+    [
+      "alias",
+      [
+        [
+          "add",
+          "zz-alias.md"
+        ]
+      ]
+    ],
+    [
+      "new-entity",
+      [
+        [
+          "add",
+          "zz-new.md"
+        ]
+      ]
+    ],
+    [
+      "contradiction",
+      [
+        [
+          "add",
+          "zz-x1.md"
+        ],
+        [
+          "add",
+          "zz-x2.md"
+        ]
+      ]
+    ]
+  ],
+  "probes": [
+    {
+      "label": "repeat/residence-hist",
+      "scenario": "repeat",
+      "question": "As of year 20: In which settlement does Vrazes Hifa live?",
+      "as_of": 20,
+      "subject": "Vrazes Hifa",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y1",
+      "scenario": "repeat",
+      "question": "As of year 21: In which settlement does Vrazes Hifa live?",
+      "as_of": 21,
+      "subject": "Vrazes Hifa",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/residence-y2",
+      "scenario": "repeat",
+      "question": "As of year 22: In which settlement does Vrazes Hifa live?",
+      "as_of": 22,
+      "subject": "Vrazes Hifa",
+      "kind": "residence"
+    },
+    {
+      "label": "repeat/system-y2",
+      "scenario": "repeat",
+      "question": "As of year 22: In which star system is the settlement where Vrazes Hifa lives?",
+      "as_of": 22,
+      "subject": "Vrazes Hifa",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "repeat/faction-y2",
+      "scenario": "repeat",
+      "question": "As of year 22: Which faction controls the settlement where Vrazes Hifa lives?",
+      "as_of": 22,
+      "subject": "Vrazes Hifa",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "sources/residence-hist",
+      "scenario": "sources",
+      "question": "As of year 20: In which settlement does Biabaheix Nanaemou live?",
+      "as_of": 20,
+      "subject": "Biabaheix Nanaemou",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/residence-y1",
+      "scenario": "sources",
+      "question": "As of year 21: In which settlement does Biabaheix Nanaemou live?",
+      "as_of": 21,
+      "subject": "Biabaheix Nanaemou",
+      "kind": "residence"
+    },
+    {
+      "label": "sources/system-y1",
+      "scenario": "sources",
+      "question": "As of year 21: In which star system is the settlement where Biabaheix Nanaemou lives?",
+      "as_of": 21,
+      "subject": "Biabaheix Nanaemou",
+      "kind": "multihop_system"
+    },
+    {
+      "label": "alias/residence",
+      "scenario": "alias",
+      "question": "As of year 20: In which settlement does Velvelzor Lumevelbrox live?",
+      "as_of": 20,
+      "subject": "Grebrem Deikrouth",
+      "kind": "residence"
+    },
+    {
+      "label": "alias/faction",
+      "scenario": "alias",
+      "question": "As of year 20: Which faction controls the settlement where Velvelzor Lumevelbrox lives?",
+      "as_of": 20,
+      "subject": "Grebrem Deikrouth",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "new/residence-y3",
+      "scenario": "new-entity",
+      "question": "As of year 23: In which settlement does Yenzoropp Yenzorlume live?",
+      "as_of": 23,
+      "subject": "Yenzoropp Yenzorlume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/residence-before",
+      "scenario": "new-entity",
+      "question": "As of year 22: In which settlement does Yenzoropp Yenzorlume live?",
+      "as_of": 22,
+      "subject": "Yenzoropp Yenzorlume",
+      "kind": "residence"
+    },
+    {
+      "label": "new/faction-y3",
+      "scenario": "new-entity",
+      "question": "As of year 23: Which faction controls the settlement where Yenzoropp Yenzorlume lives?",
+      "as_of": 23,
+      "subject": "Yenzoropp Yenzorlume",
+      "kind": "multihop_faction"
+    },
+    {
+      "label": "conflict/residence-y4",
+      "scenario": "contradiction",
+      "question": "As of year 24: In which settlement does Mastae Saden live?",
+      "as_of": 24,
+      "subject": "Mastae Saden",
+      "kind": "residence"
+    },
+    {
+      "label": "conflict/residence-hist",
+      "scenario": "contradiction",
+      "question": "As of year 23: In which settlement does Mastae Saden live?",
+      "as_of": 23,
+      "subject": "Mastae Saden",
+      "kind": "residence"
+    },
+    {
+      "label": "unrelated/q001",
+      "scenario": "unrelated",
+      "question": "What type of star does the Loutostin system orbit?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q005",
+      "scenario": "unrelated",
+      "question": "What is the climate of Theibi?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q006",
+      "scenario": "unrelated",
+      "question": "Which kind of star is at the centre of the Loutostin system?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q010",
+      "scenario": "unrelated",
+      "question": "Which climate does the planet Theibi have?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q011",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Druregeth?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q012",
+      "scenario": "unrelated",
+      "question": "Which star system contains the planet Theibi?",
+      "as_of": 20,
+      "available": true
+    },
+    {
+      "label": "unrelated/q013",
+      "scenario": "unrelated",
+      "question": "Which settlement is located on the planet Stasoum?",
+      "as_of": 20,
+      "available": true
+    }
+  ],
+  "base_corpus_hash": "06e9f5300ef0ba77c0641e86172b8c698db72048e1d4f06f3ad909c0f21b8eef"
+}
