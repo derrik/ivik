@@ -64,8 +64,22 @@ def _inside(path, parent):
     return path == parent or path.startswith(parent.rstrip(os.sep) + os.sep)
 
 
+_LLM_OPTIONS = ("claims", "replay", "provider", "mock_script", "model",
+                "max_attempts", "input_price_per_mtok",
+                "output_price_per_mtok", "live", "audit_sample")
+
+
 def _cmd_render_corpus(args):
     from ivik.render import RenderError, get_renderer, write_corpus
+    if args.renderer == "llm":
+        return _render_llm(args)
+    missing = [_option(d) for d in ("world", "out") if getattr(args, d) is None]
+    if missing:
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
+    for dest in _LLM_OPTIONS:
+        if getattr(args, dest) not in (None, False):
+            raise CLIError("option requires --renderer llm: %s" % _option(dest))
     if args.renderer != "narrative":
         for dest in _NARRATIVE_OPTIONS:
             if getattr(args, dest, None) is not None:
@@ -87,6 +101,90 @@ def _cmd_render_corpus(args):
     except OSError as exc:
         raise CLIError("cannot write corpus: %s" % exc)
     return ["CORPUS %d %s" % (len(documents), digest)]
+
+
+def _render_llm(args):
+    from ivik.narrative import llm_render
+    provider = args.provider or "mock"
+    if provider not in llm_render.PROVIDERS:
+        raise CLIError("unknown provider: %s" % provider)
+    # Checked before anything else, so that nothing is read or written.
+    if provider != "mock" and not args.live:
+        raise CLIError("live provider requires --live")
+    if (args.claims is None) == (args.replay is None):
+        raise CLIError("one of --claims or --replay is required")
+    if args.world is not None:
+        raise CLIError("--world is not used with --renderer llm")
+    for dest in _NARRATIVE_OPTIONS:
+        if getattr(args, dest) is not None:
+            raise CLIError("option requires --renderer narrative: %s"
+                           % _option(dest))
+    if args.out is None:
+        raise CLIError("the following arguments are required: --out")
+    # Replaying an archive onto itself rewrites its own corpus.
+    in_place = (args.replay is not None and
+                os.path.realpath(args.replay) == os.path.realpath(args.out))
+    if not in_place and os.path.exists(args.out) and (
+            not os.path.isdir(args.out) or os.listdir(args.out)):
+        raise CLIError("--out must be empty or absent")
+    try:
+        if args.replay is not None:
+            return llm_render.replay(args.replay, args.out)
+        return _render_llm_claims(args, provider, llm_render)
+    except llm_render.LLMRenderError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write archive: %s" % exc)
+
+
+def _render_llm_claims(args, provider, llm_render):
+    max_attempts = 3 if args.max_attempts is None else args.max_attempts
+    sample = 5 if args.audit_sample is None else args.audit_sample
+    if max_attempts < 1:
+        raise CLIError("--max-attempts must be a positive integer")
+    if sample < 0:
+        raise CLIError("--audit-sample must not be negative")
+    prices = (args.input_price_per_mtok, args.output_price_per_mtok)
+    if any(p is not None and not 0 <= p < float("inf") for p in prices):
+        raise CLIError("prices must be non-negative numbers")
+    if provider == "mock" and not args.mock_script:
+        raise CLIError("mock provider requires --mock-script")
+    data = llm_render.load_claims(args.claims)
+    broker, attempts = None, []
+    if provider == "mock":
+        model = args.model or "mock-1"
+        complete = llm_render.mock_complete(
+            llm_render.load_mock_script(args.mock_script))
+    else:
+        from ivik.llm.client import Broker, BrokerError
+        model = args.model or os.environ.get("IVIK_LLM_MODEL")
+        key = os.environ.get("IVIK_LLM_API_KEY")
+        if not model:
+            raise CLIError("live provider requires --model or IVIK_LLM_MODEL")
+        if not key:
+            raise CLIError("live provider requires IVIK_LLM_API_KEY")
+        try:
+            broker = Broker(provider, api_key=key,
+                            endpoint=os.environ.get("IVIK_LLM_URL") or None)
+        except BrokerError as exc:
+            raise CLIError(str(exc))
+        complete = llm_render.live_complete(broker, model)
+    try:
+        admitted, outcomes = llm_render.render(
+            data, complete, provider, model, max_attempts, prices, attempts)
+    except Exception:
+        # Paid attempts are kept even when a later call fails.
+        if broker is not None and attempts:
+            os.makedirs(args.out, exist_ok=True)
+            with open(os.path.join(args.out, "attempts.jsonl"), "wb") as handle:
+                handle.write(llm_render.attempts_bytes(attempts))
+        raise
+    finally:
+        if broker is not None:
+            broker.close()
+    total = llm_render.totals(attempts, outcomes, prices)
+    llm_render.write_archive(args.out, admitted, outcomes, attempts, total, sample)
+    return llm_render.summary_lines(outcomes, total)
 
 
 def _render_narrative(args):
@@ -642,14 +740,21 @@ def build_parser():
     p.set_defaults(func=_cmd_generate_world)
 
     p = sub.add_parser("render-corpus", help="render a world to Markdown")
-    p.add_argument("--world", required=True)
-    p.add_argument("--out", required=True)
+    p.add_argument("--world")
+    p.add_argument("--out")
     p.add_argument("--renderer", default="template")
     p.add_argument("--annotations")
     p.add_argument("--families")
     p.add_argument("--doc-length")
     for level in _LEVEL_OPTIONS:
         p.add_argument(_option(level))
+    for name in ("--claims", "--replay", "--provider", "--mock-script", "--model"):
+        p.add_argument(name)
+    p.add_argument("--max-attempts", type=int)
+    p.add_argument("--input-price-per-mtok", type=float)
+    p.add_argument("--output-price-per-mtok", type=float)
+    p.add_argument("--live", action="store_true")
+    p.add_argument("--audit-sample", type=int)
     p.set_defaults(func=_cmd_render_corpus)
 
     p = sub.add_parser("generate-benchmark", help="generate questions and answers")
