@@ -132,8 +132,13 @@ def _render_narrative(args):
 
 def _cmd_generate_benchmark(args):
     from ivik.benchmark import BenchmarkError, build_benchmark, dump_json
-    world = load_world(args.world)
     version = getattr(args, "benchmark_version", 1)
+    if version == 4 and (getattr(args, "annotations", None) is None) != (
+            getattr(args, "corpus", None) is None):
+        raise CLIError("--annotations and --corpus are required for benchmark version 4")
+    if version == 4 and getattr(args, "annotations", None) is not None:
+        return _generate_v4(args)
+    world = load_world(args.world)
     if version not in (1, 2, 3):
         raise CLIError("benchmark version must be 1, 2 or 3")
     try:
@@ -160,6 +165,43 @@ def _cmd_generate_benchmark(args):
         lines.append("UNIQUE %d/%d" % (manifest["unique_total"],
                                        manifest["requested_total"]))
     return lines
+
+
+def _generate_v4(args):
+    from ivik.benchmark import dump_json
+    from ivik.narrative.benchmark import BenchmarkV4Error, generate_v4
+    style = args.question_style if args.question_style is not None else "natural"
+    if style not in ("v3", "natural"):
+        raise CLIError("--question-style must be v3 or natural")
+    max_hops = 4
+    if args.max_hops is not None:
+        try:
+            max_hops = int(args.max_hops)
+        except ValueError:
+            max_hops = 0
+        if not 2 <= max_hops <= 5:
+            raise CLIError("--max-hops must be between 2 and 5")
+    world = load_world(args.world)
+    try:
+        questions, answers, manifest = generate_v4(
+            world, args.annotations, args.corpus, args.per_category, style,
+            max_hops)
+    except BenchmarkV4Error as exc:
+        raise CLIError(str(exc))
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        raise CLIError("invalid annotations: %s" % exc)
+    data = dump_json(questions)
+    try:
+        os.makedirs(args.out, exist_ok=True)
+        for name, payload in (("questions.json", data),
+                              ("answers.json", dump_json(answers)),
+                              ("manifest.json", dump_json(manifest))):
+            with open(os.path.join(args.out, name), "wb") as handle:
+                handle.write(payload)
+    except OSError as exc:
+        raise CLIError("cannot write benchmark: %s" % exc)
+    return ["BENCHMARK %d %s" % (len(questions), hashlib.sha256(data).hexdigest()),
+            "UNIQUE %d/%d" % (manifest["unique_total"], manifest["requested_total"])]
 
 
 def _cmd_validate_benchmark(args):
@@ -615,6 +657,10 @@ def build_parser():
     p.add_argument("--out", required=True)
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--benchmark-version", type=int, default=1)
+    p.add_argument("--annotations")
+    p.add_argument("--corpus")
+    p.add_argument("--question-style")
+    p.add_argument("--max-hops")
     p.set_defaults(func=_cmd_generate_benchmark)
 
     p = sub.add_parser("validate-benchmark",
