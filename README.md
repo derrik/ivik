@@ -51,6 +51,19 @@ python3 ivik.py generate-benchmark --world DIR --out DIR [--per-category INT] [-
 - `--out`: Output directory for questions.json and answers.json
 - `--per-category`: Questions per category (1-20)
 
+##### Paired representation study (Experiment 005D)
+
+```bash
+python3 ivik.py generate-benchmark --paired --seed INT --out DIR
+```
+
+Builds its own world (no `--world`). Optional: `--size 5`, `--mutations 4`,
+`--per-category 5`, `--families`, `--doc-length` and the narrative level
+options. Writes `public/<cond>/{corpus/,questions.json}` for `control`, `A`,
+`B`, `C`, `v4`; `private/` (world, annotations, answers, `mapping.json`); and
+`study.json`. Prints one `CONDITION` line each and `PAIRS <n>`. `--out` must be
+empty or absent. See `docs/experiment-005d.md`.
+
 #### `list-candidates`
 List available candidate systems.
 
@@ -411,6 +424,20 @@ include `unknown candidate: X`, `candidate names must be unique`,
 100`, `settings are fixed by --config`,
 `implementation changed since configuration was frozen` and
 `model artifacts changed since configuration was frozen`.
+
+##### Narrative study mode
+
+```bash
+python3 ivik.py run-retrieval --study DIR [--candidates sqlite-fts,sqlite-bm25] [--depths 1,3,5,8,16]
+```
+
+Measures retrievers (including explorers and pathfinders) on a paired study in
+isolated workers that see only public data. Prints `NARRATIVE-STUDY nv-NNNN`,
+`RESULT` lines per candidate, condition and depth, `CATEGORY` lines for v4,
+`ATTRIBUTION` lines and `REPORT $IVIK_HOME/narrative/nv-NNNN/report.json`. A
+candidate whose model is unavailable prints `SKIPPED <c> <reason>`. No other
+`run-retrieval` option is accepted. Read the limits in
+`docs/experiment-005d.md` before interpreting B and C.
 
 #### `freeze-retrieval`
 Freeze the `run-retrieval` settings (everything except `--seeds`,

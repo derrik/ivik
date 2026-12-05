@@ -187,10 +187,9 @@ def _render_llm_claims(args, provider, llm_render):
     return llm_render.summary_lines(outcomes, total)
 
 
-def _render_narrative(args):
-    from ivik.narrative import (NarrativeSettings, render_narrative,
-                                write_annotations)
-    from ivik.render import RenderError, write_corpus
+def _narrative_settings(args):
+    """Validated NarrativeSettings from the narrative options."""
+    from ivik.narrative import NarrativeSettings
     levels = {}
     for dest in _LEVEL_OPTIONS:
         value = getattr(args, dest)
@@ -204,14 +203,20 @@ def _render_narrative(args):
         raise CLIError("--families must be dev, heldout or all")
     if args.doc_length is not None and args.doc_length not in ("standard", "long"):
         raise CLIError("--doc-length must be standard or long")
+    return NarrativeSettings(args.families or "dev",
+                             args.doc_length or "standard", **levels)
+
+
+def _render_narrative(args):
+    from ivik.narrative import render_narrative, write_annotations
+    from ivik.render import RenderError, write_corpus
+    settings = _narrative_settings(args)
     if not args.annotations:
         raise CLIError("--annotations is required with --renderer narrative")
     if _inside(args.annotations, args.out):
         raise CLIError("--annotations must be outside --out")
     world = load_world(args.world)
     try:
-        settings = NarrativeSettings(args.families or "dev",
-                                     args.doc_length or "standard", **levels)
         documents, annotations = render_narrative(world, settings)
     except RenderError as exc:
         raise CLIError(str(exc))
@@ -228,9 +233,59 @@ def _render_narrative(args):
                 len(annotations["entities.json"]))]
 
 
+# Options that only mean something with, or only without, --paired.
+_PAIRED_ONLY = ("seed", "size", "mutations", "families", "doc_length",
+                ) + _LEVEL_OPTIONS
+_UNPAIRED_ONLY = ("world", "annotations", "corpus",
+                  "question_style", "max_hops")
+
+
+def _generate_paired(args):
+    from ivik.benchmark import BenchmarkError
+    from ivik.narrative.benchmark import BenchmarkV4Error
+    from ivik.narrative.paired import PairedError, build_paired
+    from ivik.render import RenderError
+    from ivik.world import WorldError
+    for dest in _UNPAIRED_ONLY:
+        if getattr(args, dest) is not None:
+            raise CLIError("option is not used with --paired: %s" % _option(dest))
+    if args.benchmark_version != 1:  # the parser default
+        raise CLIError("option is not used with --paired: --benchmark-version")
+    missing = [_option(d) for d in ("seed", "out") if getattr(args, d) is None]
+    if missing:
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
+    settings = _narrative_settings(args)
+    if os.path.exists(args.out) and (
+            not os.path.isdir(args.out) or os.listdir(args.out)):
+        raise CLIError("--out must be empty or absent")
+    try:
+        summaries, pairs = build_paired(
+            args.out, args.seed, 5 if args.size is None else args.size,
+            4 if args.mutations is None else args.mutations,
+            args.per_category, settings)
+    except (BenchmarkError, BenchmarkV4Error, PairedError, RenderError,
+            WorldError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write study: %s" % exc)
+    return ["CONDITION %(condition)s documents=%(documents)d "
+            "questions=%(questions)d corpus=%(corpus)s benchmark=%(benchmark)s"
+            % summary for summary in summaries] + ["PAIRS %d" % pairs]
+
+
 def _cmd_generate_benchmark(args):
     from ivik.benchmark import BenchmarkError, build_benchmark, dump_json
-    version = getattr(args, "benchmark_version", 1)
+    if args.paired:
+        return _generate_paired(args)
+    missing = [_option(d) for d in ("world", "out") if getattr(args, d) is None]
+    if missing:
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
+    for dest in _PAIRED_ONLY:
+        if getattr(args, dest) is not None:
+            raise CLIError("option requires --paired: %s" % _option(dest))
+    version = args.benchmark_version
     if version == 4 and (getattr(args, "annotations", None) is None) != (
             getattr(args, "corpus", None) is None):
         raise CLIError("--annotations and --corpus are required for benchmark version 4")
@@ -632,6 +687,10 @@ def _cmd_run_retrieval(args):
               if k not in ('command', 'func') and v is not _UNSET}
     given = {name for name, value in vars(args).items()
              if value is not _UNSET} - {'command', 'func'}
+    if args.study is not None:
+        return _run_study_retrieval(args)
+    del values['study']
+    given.discard('study')
     if values.get('fresh_worlds') is not None and values.get('config') is None:
         raise CLIError('--fresh-worlds requires --config')
     if values.get('config') is not None:
@@ -648,6 +707,24 @@ def _cmd_run_retrieval(args):
     except OSError as exc:
         raise CLIError("cannot write retrieval study: %s" % exc)
     return lines
+
+
+def _run_study_retrieval(args):
+    from ivik.runner.narrative import run_narrative
+    from ivik.runner.retrieval import RetrievalError
+    options = {}
+    for dest, value in vars(args).items():
+        if dest in ('command', 'func', 'study') or value in (None, _UNSET):
+            continue
+        if dest not in ('candidates', 'depths'):
+            raise CLIError('settings are fixed by --study')
+        options[dest] = value
+    try:
+        return run_narrative(args.study, **options)
+    except RetrievalError as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write retrieval study: %s" % exc)
 
 
 def _cmd_freeze_retrieval(args):
@@ -769,10 +846,18 @@ def build_parser():
     p.set_defaults(func=_cmd_render_corpus)
 
     p = sub.add_parser("generate-benchmark", help="generate questions and answers")
-    p.add_argument("--world", required=True)
-    p.add_argument("--out", required=True)
+    p.add_argument("--world")
+    p.add_argument("--out")
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument("--benchmark-version", type=int, default=1)
+    p.add_argument("--paired", action="store_true",
+                   help="build a paired representation study from --seed")
+    for name in ("--seed", "--size", "--mutations"):
+        p.add_argument(name, type=int)
+    p.add_argument("--families")
+    p.add_argument("--doc-length")
+    for level in _LEVEL_OPTIONS:
+        p.add_argument(_option(level))
     p.add_argument("--annotations")
     p.add_argument("--corpus")
     p.add_argument("--question-style")
@@ -948,6 +1033,9 @@ def build_parser():
 
     p = sub.add_parser("run-retrieval",
                        help="retrieval-only tournament over V3 worlds")
+    p.add_argument("--study",
+                   help="a generate-benchmark --paired directory; only "
+                        "--candidates and --depths may accompany it")
     p.add_argument("--seeds",
                    help="comma separated distinct development seeds")
     p.add_argument("--config",
