@@ -336,6 +336,17 @@ def _cmd_validate_benchmark(args):
                 version = json.load(handle)['benchmark_version']
         except (OSError, ValueError, KeyError) as exc:
             raise CLIError('cannot read benchmark manifest: %s' % exc)
+    if version == 4:
+        if not args.annotations:
+            raise CLIError('--annotations is required for benchmark version 4')
+        from ivik.validation.narrative import (NarrativeValidationError,
+                                               validate_v4_dirs)
+        try:
+            lines, ok = validate_v4_dirs(questions, answers, documents,
+                                         args.annotations)
+        except NarrativeValidationError as exc:
+            raise CLIError(str(exc))
+        return lines, 0 if ok else 1
     if version == 3:
         from ivik.validation.facts import validate_paths
         issues, proofs = validate_paths(world, questions, answers, documents)
@@ -775,6 +786,7 @@ def build_parser():
     p.add_argument("--corpus", required=True)
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument('--benchmark-version', type=int)
+    p.add_argument("--annotations")
     p.set_defaults(func=_cmd_validate_benchmark)
 
     p = sub.add_parser("list-candidates", help="list candidates and roles")
