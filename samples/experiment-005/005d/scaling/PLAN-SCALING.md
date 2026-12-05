@@ -8,8 +8,8 @@ evaluation for CPU (latency is a secondary metric there).
 - the frozen Pathfinder collapsing on narrative documents;
 - the neural and BM25 retention.
 
-**Worlds.** Held-out families, `--publication matched`, mutations 6,
-`per_category` 5:
+**Worlds.** Held-out families, `--publication matched`, mutations 4,
+`per_category` 5 (the primary evaluation's settings, except size):
 - **5 worlds at size 10** and **5 at size 20**;
 - seeds `int(sha256("ivik-005d-scaling|<size>|<i>"), 16) % 2**31`, for
   i = 1–5.
@@ -28,6 +28,12 @@ evaluation for CPU (latency is a secondary metric there).
 **Reporting.** Descriptive, with world-bootstrap intervals over the 5 worlds
 per size. It is labelled a bounded follow-up and not part of the
 preregistered primary estimands.
+
+**Amendment (2026-12-05, before any scaling world was generated).** The
+first version said mutations 6. The primary evaluation used size 5 with
+mutations 4 (`study.json`), so mutations 6 would have confounded world size
+with mutation count. Changed to 4. Size 5 is the primary evaluation itself and
+serves as the reference point.
 
 **Out of scope here.**
 - **Narrative lifecycle:** V4 lifecycle support does not exist. Implementing
