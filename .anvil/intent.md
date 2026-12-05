@@ -1,355 +1,242 @@
-# IVIK — Experiment 005D: The Chronicle
+IVIK — Experiment 005D: Chronicle Completion
 
-## Research objective
+Objective
 
-Design and implement a substantially more realistic, independently validated knowledge benchmark to determine whether IVIK's successful retrieval and knowledge-composition architectures generalize beyond template-generated factual statements.
-
-IVIK is an independent, local-first, architecture-neutral, mutable knowledge engine intended to serve frontier intelligence.
-
-The objective is not to improve any particular retrieval architecture. It is to build a more demanding scientific instrument capable of exposing weaknesses in all architectures, including our current best-performing Pathfinder candidates and future neural memory systems.
+Complete the outstanding scientific studies for Experiment 005D, The Chronicle, using the existing V4 narrative benchmark, frozen candidate architectures, and preregistered experimental protocols.
 
 Repository: https://github.com/derrik/ivik
 
+Reference revision: 705b81933e632fc47dc4f17fd6f0beb1328c4e1d.
+
+Inspect the current repository state before beginning. Preserve and verify any additional experimental results committed after the reference revision rather than unnecessarily repeating completed studies.
+
+Research context
+
+The completed Chronicle representation tournament established that:
+
+* Frozen Pathfinder architectures achieve 100% complete-path recall on template documents but 0% on narrative documents.
+* Entity discovery is the principal failure mechanism.
+* Perfect entity-recognition projections recover substantial performance, but additional traversal and evidence-packaging limitations remain.
+* At a matched 256-token evidence budget, BGE-small achieves 74.8% complete-path recall, MiniLM achieves 70.2%, and BM25 achieves 69.2% on narrative documents with natural questions.
+* No competitive architecture achieves more than 13% multi-hop complete-path recall in that condition.
+* The evaluator establishes that sufficient evidence fits within the 256-token budget for every primary factorial question.
+
+These are retrieval measurements. We have not yet established their implications for end-to-end frontier intelligence.
+
+Required reading
+
 Review:
 
-- Experiment 005 executive summary.
-- `samples/experiment-005/005d/SCOPE.md`.
-- Experiment 005E executive summary and individual reports.
-- The existing V3 world generator, renderer, benchmark generator, validator, scoring contracts, candidate interfaces and isolation mechanisms.
+* samples/experiment-005/005d/RESULTS.md
+* samples/experiment-005/005d/PREREGISTRATION.md
+* samples/experiment-005/005d/audit/AUDIT.md
+* samples/experiment-005/005d/frontier/
+* samples/experiment-005/005d/scaling/
+* Experiment 005E reports and archived frontier configurations.
 
-Use commit `0e9ff7a4511ff84511af3eed6837102898f09624` as the historical Pathfinder reference.
+Use the existing preregistrations as the authoritative experimental protocols.
 
-## Motivation
+Task 1 — Experimental integrity and execution readiness
 
-Experiment 005E established that:
+Audit the prepared frontier and scaling harnesses.
 
-- Connected-path selection achieves 100% complete-path recall on the V3 benchmark within five evidence lines.
-- This performance persists in tested worlds containing up to 100 star systems.
-- The hash-ranked Pathfinder achieves 168/168 factual answers and 35/35 multi-hop answers with Claude Sonnet 4.6.
-- It matches full-corpus factual accuracy while consuming 8.6 times fewer input tokens.
-- Its success depends substantially on lexical concept coverage combined with connectivity.
-- Removing lexical coverage dramatically degrades multi-hop recall.
-- The graph extractor depends on recognizable relationship templates.
-- Entity identity and alias resolution remain limited.
-- More complete evidence increases unsupported inference on certain false-premise questions.
+Verify:
 
-These results are encouraging but limited to V3's synthetic linguistic conventions.
+* Frozen candidate source hashes and configurations.
+* Model artifact availability and integrity.
+* Evaluation-world manifests.
+* Equivalent information availability across matched representations.
+* Serialized evidence-token budgets.
+* Candidate isolation from private annotations and answer keys.
+* Structured-output compatibility.
+* Correct accounting of answerable, unanswerable and contradictory questions.
+* Reproducible dataset regeneration.
+* Safe handling of API credentials.
+* Budget enforcement and interruption recovery.
 
-We must now establish whether the mechanisms generalize.
+Identify existing completed studies and avoid duplicate execution.
 
-## Central research questions
+Use mock providers for implementation verification.
 
-1. Does connected-path selection retain its advantage when knowledge is expressed in realistic natural language?
-2. How much do current architectures depend on recurring document and question templates?
-3. Can knowledge be recovered when entities are referenced indirectly or ambiguously?
-4. Can architectures compose knowledge across documents, historical periods and linguistic styles?
-5. Can mutable knowledge remain accurate when corrections are expressed naturally rather than as standardized event statements?
-6. Which failures arise from extraction, entity resolution, retrieval, traversal, evidence composition or frontier reasoning?
-7. Does realistic prose change the relative advantages of symbolic, lexical and neural architectures?
+Correct any execution-blocking defects before scientific execution. Document corrections and deviations without silently modifying preregistered outcomes.
 
-## Part I — V4 narrative benchmark
+Task 2 — Complete the scaling study
 
-Introduce a separately versioned benchmark track, `V4-narrative`.
+Execute the existing preregistered Chronicle scaling study if it has not already completed.
 
-Preserve V3, all historical configurations, scoring contracts and experimental archives without modification.
+Preserve its world sizes, candidate configurations, seeds, mutation counts, linguistic families, evidence budgets and analysis procedures.
 
-Where practical, generate V3 and V4 representations of the same canonical world so differences can be attributed to information presentation rather than underlying world complexity.
+Investigate:
 
-### Canonical world
+* Whether BM25 remains competitive with learned embeddings as narrative corpora grow.
+* Whether narrative multi-hop retrieval deteriorates with corpus size.
+* Whether increased distractor volume changes architectural rankings.
+* How ingestion time, query latency, memory and storage scale.
+* Whether larger evidence budgets compensate for retrieval degradation.
 
-Retain the deterministic procedural science-fiction universe.
+Keep retrieval-quality scaling distinct from computational scaling.
 
-Extend it where necessary to support:
+Archive raw measurements, world manifests, resource measurements, analysis outputs and a scientific report.
 
-- Characters, settlements, planets, star systems and factions.
-- Political organizations and institutional roles.
-- Personal and institutional relationships.
-- Historical events and changing political control.
-- Scientific expeditions and discoveries.
-- Commercial and diplomatic relationships.
-- Migration, travel and changes of residence.
-- Multiple independent sources describing the same event.
-- Aliases, titles, epithets and alternative names.
-- Distinct entities with similar or overlapping names.
-- Relationships requiring three, four or more reasoning steps.
+Do not add new extraction mechanisms or optimize existing candidates during evaluation.
 
-Maintain stable internal entity identifiers independent of names and documents.
+Task 3 — Execute the frontier tournament
 
-Canonical simulator data is evaluator-only and must never be exposed to competitive retrieval candidates.
+Complete the existing preregistered Chronicle frontier tournament using Claude Sonnet 4.6.
 
-## Part II — Separate truth from information
+Use the frozen configuration, matched evaluation worlds, response contract, candidate shortlist and evidence budgets.
 
-Explicitly distinguish four layers:
+Authorized research expenditure: a maximum of $10 USD for live frontier inference, including all preflight calls and retries associated with this tournament.
 
-1. Canonical world state: what is objectively true in the simulated universe.
-2. Source claims: what a particular document asserts.
-3. Available knowledge: what can be established from the documents visible at a given time.
-4. Expected answer: what a justified reader should conclude given that available knowledge.
+Account for any expenditure already recorded for this study.
 
-These layers must not be conflated.
+Live execution is permitted only on the authorized research machine with appropriately configured credentials. An isolated implementation sandbox without those credentials must not attempt to bypass isolation or credential restrictions.
 
-A character may know something that has never been documented. A historical record may contain obsolete information. A witness may make an incorrect claim. Two sources may disagree.
+Before paid execution:
 
-Questions must be evaluated against the intended information-access contract, not automatically against omniscient simulator truth.
+* Complete a mock-provider pipeline check.
+* Verify the actual serialized context sizes.
+* Estimate worst-case expenditure.
+* Confirm the global budget guard.
+* Confirm that the experiment can resume without repeating completed paid calls.
+
+If the frozen protocol cannot fit within the authorized budget, stop before evaluation and report the blocker or produce a documented preregistration amendment before collecting new results.
+
+Do not silently reduce the number of worlds or candidate arms.
+
+Task 4 — Analyze retrieval versus intelligence
+
+Investigate the following research questions.
+
+H1 — Evidence completeness predicts answer correctness
+
+Measure factual accuracy conditional on complete, partial and absent supporting evidence.
+
+Determine whether the relationship observed in V3 persists with narrative documents.
+
+H2 — Readers can compensate for incomplete evidence
+
+Measure correct answers produced without complete annotated evidence.
 
 Distinguish:
 
-- Supported facts.
-- Unknown facts.
-- Contradictory claims.
-- Historical facts.
-- Superseded facts.
-- Incorrect premises.
-- Conclusions requiring unsupported assumptions.
+* Legitimate reasoning from partial information.
+* Alternative supporting evidence missing from evaluator annotations.
+* Unsupported guesses.
+* Scoring artifacts.
 
-Do not require candidates to know which source is objectively correct unless sufficient evidence or an explicit source-precedence rule permits that conclusion.
+Do not automatically classify every correct answer with incomplete annotated support as hallucination.
 
-## Part III — Narrative document generation
+H3 — BM25 remains competitive end to end
 
-Create a corpus renderer capable of expressing canonical facts in multiple document genres.
+Compare lexical and neural retrieval under matched conditions.
 
-Include representative document types such as:
+Determine whether BGE-small’s retrieval advantage translates into a meaningful factual-accuracy advantage over BM25.
 
-### Historical chronicles
+Report paired world-level uncertainty estimates.
 
-Accounts of political transitions, wars, discoveries, institutional changes and historical figures.
+Do not interpret a statistically insignificant difference as evidence of equivalence.
 
-### Biographies
+H4 — Narrative knowledge increases epistemic difficulty
 
-Personal histories, employment, affiliations, relocations and relationships.
+Measure unsupported answers, false-premise failures, abstention, contradictory evidence handling and temporal reasoning.
 
-### Correspondence
+Distinguish failures caused by missing knowledge from failures caused by incorrect interpretation of available knowledge.
 
-Letters, diplomatic communications, personal messages and institutional memoranda containing relevant information incidentally.
+Preserve the established scoring contract.
 
-### Administrative records
+Report any exploratory diagnostic scoring separately.
 
-Census reports, membership registries, appointments, settlement records and commercial documents.
+H5 — Context efficiency remains valuable
 
-### Travel logs
+Compare factual accuracy and overall correctness against:
 
-Expedition records, descriptions of places, encounters and routes.
+* Evidence-token consumption.
+* Total frontier input and output tokens.
+* Frontier inference calls.
+* Local retrieval latency.
+* End-to-end latency.
+* API expenditure.
+* Ingestion cost.
+* Peak local memory.
 
-### Scientific reports
+Produce accuracy-cost-latency Pareto comparisons where supported by the measured candidates.
 
-Research observations, discoveries, competing hypotheses and institutional affiliations.
+Task 5 — Reproducibility and reporting
 
-### Journalism and commentary
+Perform all applicable integrity checks:
 
-Reports containing background information, attributed claims, competing accounts and potentially incorrect assumptions.
+* Offline frontier replay.
+* Matched question-set verification.
+* Corpus and configuration hash verification.
+* Independent metric recomputation.
+* Candidate isolation verification.
+* Model identity verification.
+* Budget accounting.
+* Credential leakage checks.
+* Deterministic local-study regeneration.
 
-Documents should generally contain several facts rather than one standardized assertion per line.
+Archive results under:
 
-Support realistic document lengths, initially approximately 200–600 words, with longer documents as separately measured stress conditions.
+samples/experiment-005/005d/
 
-Avoid making every document heading correspond to a canonical entity.
+Update RESULTS.md and the relevant experiment documentation.
 
-An entity may appear only inside another entity's biography, correspondence or historical account.
+Produce a consolidated executive summary answering:
 
-### Rendering modes
+1. Which architectures perform best on narrative information?
+2. Does complete evidence remain sufficient for accurate frontier reasoning?
+3. How much does the frontier reader compensate for incomplete retrieval?
+4. Does BM25 remain competitive with neural embeddings?
+5. Which failures should the next knowledge-acquisition experiment address?
+6. Which conclusions from V3 survive V4?
+7. Which conclusions must be revised?
 
-Implement two separate rendering tracks.
+Clearly distinguish preregistered findings, exploratory observations, implementation tests and unresolved questions.
 
-#### Track A — Deterministic grammar
+Anvil execution requirements
 
-The primary benchmark must remain completely reproducible without external inference.
+Structure the mission into independently verifiable tasks with durable intermediate artifacts.
 
-Implement seeded narrative generation with multiple linguistic realizations of each relationship.
+Persist:
 
-Support:
+* Completed-world and completed-arm state.
+* Run identifiers.
+* Frozen configurations.
+* Partial measurements.
+* Actual API expenditure.
+* Remaining expenditure allowance.
+* Verification status.
+* Failure and interruption diagnostics.
 
-- Active and passive constructions.
-- Reordered clauses.
-- Synonymous predicates.
-- Embedded and subordinate clauses.
-- References through titles and aliases.
-- Pronouns and local coreference.
-- Facts stated across multiple sentences.
-- Distractor information.
-- Dates expressed in different natural forms.
-- References to historical rather than current conditions.
+Resume interrupted studies from verified checkpoints rather than restarting them.
 
-Example canonical relationship:
+Paid inference must be executed through an explicitly authorized operator workflow, not repeatedly triggered by implementation attempts or acceptance tests.
 
-`person_A lives_in settlement_B`
+Use inexpensive deterministic verification and local execution wherever practical.
 
-Possible narrative realizations:
+Acceptance tests must verify functionality, experimental integrity, resumability and reporting. They must not require a particular scientific hypothesis to be supported.
 
-- A currently resides in B.
-- Following her appointment, A established a permanent home in B.
-- B has been A's home since the end of the expedition.
-- After leaving C, A settled in B.
-- The expedition leader returned to B, where she has lived ever since.
+If Anvil cannot execute live inference from its sandbox, complete and verify the local tasks, provide an exact resumable operator command, and clearly mark the frontier study as awaiting authorized execution. Do not mark unexecuted experiments as completed.
 
-These examples are illustrative, not an exhaustive grammar or required extraction vocabulary.
+Scope boundaries
 
-Use multiple independently authored linguistic families.
+Do not implement:
 
-Hold out entire rendering families from development to test generalization beyond known templates.
+* New entity or relationship extractors.
+* New embedding architectures.
+* New graph or pathfinding algorithms.
+* A materialized graph index.
+* Experiment 005G Comprehension.
+* Experiment 005F Epistemics.
+* Experiment 006 Neural Memory.
+* LLM-generated narrative corpora.
+* Production serving or Workbench integration.
 
-#### Track B — Optional LLM-rendered narrative
+Do not silently modify historical V3 or V4 results.
 
-Implement an optional mechanism for rendering canonical source claims into more natural prose using a language model.
+Narrative lifecycle remains a separately staged study unless its existing implementation is already sufficient to execute a frozen protocol.
 
-LLM rendering is not required for the primary deterministic benchmark.
+Commit implementation changes and scientific artifacts locally. Do not push without authorization.
 
-Any generated document must undergo fidelity validation before admission.
-
-Archive:
-
-- Rendering prompts.
-- Model identifiers and settings.
-- Source claims supplied to the renderer.
-- Raw generated documents.
-- Validation results.
-- Rejection reasons.
-- Regeneration attempts.
-- Token consumption and financial cost.
-
-Once admitted, the exact rendered documents become immutable benchmark artifacts.
-
-Do not require live model calls to replay an archived benchmark.
-
-Do not execute paid rendering or inference automatically from the Anvil implementation environment.
-
-## Part IV — Information provenance and independent validation
-
-Implement evaluator-side evidence annotations that establish which textual passages support each claim.
-
-Annotations must identify:
-
-- Document identifier.
-- Text span or sentence range.
-- Canonical claim identifier.
-- Assertion polarity.
-- Source attribution.
-- Effective time or validity interval.
-- Publication or availability time.
-- Whether the claim is asserted, denied, quoted, hedged or disputed.
-
-Allow several passages to jointly support a single claim.
-
-Allow multiple alternative passages to independently support the same claim.
-
-Distinguish jointly required evidence from interchangeable supporting evidence.
-
-The evidence oracle must account for these distinctions.
-
-### Independent validation
-
-Do not treat the renderer's declared intent as proof that its output actually expresses the intended claims.
-
-For deterministic rendering:
-
-- Independently validate rendering rules using fixtures and automated tests.
-- Verify exact entity references and temporal semantics.
-- Include an independently authored validation corpus.
-- Test for accidental assertions introduced by distractors or linguistic composition.
-
-For LLM rendering:
-
-- Use an independent fidelity-verification procedure.
-- Detect omitted claims, added claims, incorrect names, dates and relationships.
-- Reject ambiguous passages when they cannot be reliably annotated.
-- Report validation and rejection rates.
-- Prepare a human-audit procedure for representative documents.
-
-An LLM verifier is fallible. Its agreement must not be described as a mathematical proof of semantic fidelity.
-
-Keep annotations, canonical identifiers, supporting paths and expected answers in the evaluator's private environment.
-
-Candidates receive only permitted corpus text, ordinary public document metadata and the query.
-
-No hidden claim identifiers, synthetic generator metadata, annotation maps or benchmark-specific answer hints may be supplied.
-
-## Part V — V4 question generation
-
-Retain the V3 question categories where applicable:
-
-- Direct recall.
-- Paraphrase.
-- Reverse lookup.
-- Correction.
-- Multi-hop.
-- Unanswerable.
-
-Add separately reported categories for:
-
-### Alias resolution
-
-Questions refer to an entity using a title, nickname, historical name or alternative spelling.
-
-### Entity disambiguation
-
-Multiple entities have similar names, and the question supplies contextual information identifying the intended one.
-
-Include genuinely ambiguous questions for which clarification or abstention is appropriate.
-
-### Indirect reference
-
-Questions identify entities through their roles, relationships or prior descriptions rather than their canonical names.
-
-### Long-distance evidence composition
-
-Questions require evidence from multiple documents and several relationships.
-
-Include two-, three-, four- and optional five-hop questions.
-
-### Temporal reasoning
-
-Questions ask about different historical states, repeated changes, corrections and current knowledge.
-
-### Cross-document coreference
-
-The necessary evidence refers to an entity differently across documents.
-
-### Contradictory evidence
-
-Sources disagree.
-
-Expected behavior must be explicitly defined by the benchmark's information-access and source-precedence contract.
-
-### False-premise and unsupported-inference questions
-
-Include plausible questions that cannot be justified by available evidence.
-
-Construct difficult near-miss cases where a plausible connected path exists but does not establish the requested relationship.
-
-For example, a faction controls a settlement and a person leads the faction, but nothing establishes that the person personally leads the settlement.
-
-Include both answerable and unanswerable examples with similar surface forms and relationship structures.
-
-Avoid letting a particular question template, entity type or vocabulary trivially reveal whether the question is answerable.
-
-The more extensive epistemic treatment of these cases belongs to a subsequent experiment, but V4 must provide the necessary benchmark foundations.
-
-## Part VI — Controlled difficulty and causal attribution
-
-Realism introduces many variables simultaneously. Do not change all of them and then attribute a performance difference vaguely to realism.
-
-Implement independently configurable difficulty dimensions:
-
-1. Linguistic variation in evidence.
-2. Linguistic variation in questions.
-3. Document length.
-4. Distractor density.
-5. Entity-name ambiguity.
-6. Alias and coreference frequency.
-7. Relationship depth.
-8. Historical complexity.
-9. Contradictory or incomplete information.
-
-Create a paired representation study using the same underlying worlds, facts and equivalent questions:
-
-| Condition | Documents | Questions |
-|---|---|---|
-| Control | V3-style factual statements | V3-style |
-| A | V3-style factual statements | Natural paraphrases |
-| B | Narrative documents | V3-style |
-| C | Narrative documents | Natural paraphrases |
-
-This factorial design is essential for distinguishing extraction failures from failures caused by question-language variation.
-
-Run additional ambiguity, distractor, relationship-depth and temporal stress conditions separately.
-
-Preserve an immutable mapping between corresponding questions across representations.
+The mission succeeds when it produces trustworthy, reproducible evidence, regardless of which architecture performs best.

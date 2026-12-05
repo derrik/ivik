@@ -1,12 +1,12 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Experiment 005D (The Chronicle): V4-narrative benchmark",
-  "summary": "Adds a separately versioned V4-narrative track: a deterministic narrative renderer over the same canonical worlds with evaluator-private claim/evidence annotations, V4 question generation and independent validation, a paired representation study (control/A/B/C plus v4), retrieval-only measurement of it, and an optional LLM renderer with fidelity checks and archives. V3 and all existing behavior stay unchanged.",
+  "title": "IVIK Experiment 005D completion: Chronicle frontier tournament harness, audit and analysis",
+  "summary": "Completes Experiment 005D operationally. The scaling study already finished (scaling/run.log FINISHED) and is summarized, not re-run. The preregistered frontier tournament (PREREGISTRATION-FRONTIER.md) becomes a frozen protocol file plus CLI modes: an integrity audit (validate-benchmark --chronicle), a resumable, budget-guarded, mock-verifiable tournament runner with a global live-spend ledger (run-frontier --chronicle), run status (list-runs --chronicle), offline replay verification (replay-frontier --chronicle), H1-H5 analysis with world-paired intervals (export-results --chronicle) and a computational/retrieval scaling summary from archives (export-results --chronicle-scaling). Paid inference runs only through an explicit operator command with --live; the sandbox marks the frontier study as awaiting authorized execution.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. New output is deterministic. V3 (template renderer, benchmark versions 1-3, files, scoring) is byte-identical. Unchanged:\ngenerate-world: unchanged.\nlist-candidates, run-experiment, run-lifecycle, diagnose-retrieval, run-multiseed: each unchanged.\nrun-frontier, freeze-frontier, replay-frontier, list-runs, export-results: each unchanged.\nlist-retrievers, list-models, fetch-model, search-corpus, freeze-retrieval: each unchanged.\nDocuments: '# \u003ctitle\u003e', 'Year: \u003cpublication year\u003e', '', then paragraph lines (from line 4, blanks allowed) of one or more sentences.\n\n1. render-corpus --world DIR --out DIR --renderer narrative --annotations DIR [--families dev|heldout|all (dev)] [--doc-length standard|long] [LEVELS], LEVELS = --variation --distractors --ambiguity --coreference --history --conflicts, each 0..2 (default 1).\nstdout 'CORPUS \u003cndocs\u003e \u003csha256\u003e' (as template), then 'ANNOTATIONS claims=\u003cn\u003e evidence=\u003cn\u003e entities=\u003cn\u003e'. --out gets only doc-NNNN.md. Errors: '--annotations is required with --renderer narrative'; '--annotations must be outside --out'; narrative-only option with template: 'option requires --renderer narrative: \u003c--option\u003e'; '\u003c--option\u003e must be 0, 1 or 2'.\nPrivate JSON files entities.json, claims.json, evidence.json, config.json in --annotations: exact keys in constraints 'FORMAT'.\nClaim content: constraint 'CONTENT'. Genres chronicle, biography, letter, record, travel-log, report, journalism are each used. Words after the Year line per document: standard 200-600, long 601-1500. Families, documents, ambiguity, conflicts: constraint 'RENDER'.\n\n2. generate-benchmark --world DIR --out DIR --benchmark-version 4 --annotations DIR --corpus DIR [--per-category N (5)] [--question-style v3|natural (natural)] [--max-hops 2..5 (4)]\nstdout 'BENCHMARK \u003cn\u003e \u003csha256 of questions.json\u003e', 'UNIQUE \u003cn\u003e/\u003c14*N\u003e'. Writes questions.json [{id:'q001'..,category,question,as_of}] (only these keys), answers.json, manifest.json {benchmark_version:4,track:'V4-narrative',...}. Categories (each present for size\u003e=4, mutations\u003e=4, N\u003e=3): direct, paraphrase, reverse, multihop, correction, unanswerable, alias, disambiguation, indirect, composition, temporal, coreference, contradiction, false_premise.\nanswers.json: [{id,category,expected:\u003cstring|'unknown'\u003e,accepted:[name and aliases; [] if unknown],available:bool,epistemic:supported|unknown|contradictory|historical|superseded|incorrect_premise|unsupported_inference,hops:int,proof:[claim_id]}]. available=false iff expected='unknown'. unanswerable and false_premise are unavailable; disambiguation has available items and (N\u003e=3, ambiguity\u003e=1) unavailable ones. composition has hops 2,3,4 (5 only with --max-hops 5), each proof's evidence spanning \u003e=2 documents.\nAccess contract: only documents with Year\u003c=as_of count; only asserted or denied evidence establishes/refutes; hedged/quoted/disputed alone gives 'unknown'; mutable relations: latest effective_from\u003c=as_of wins; two asserted different values with equal effective_from and nothing later: 'unknown', contradictory.\nErrors: version 4 with exactly one of --annotations/--corpus: '--annotations and --corpus are required for benchmark version 4'. Version 4 with neither, or any other invalid version: 'benchmark version must be 1, 2 or 3' (as now).\n\n3. validate-benchmark --world DIR --benchmark DIR --corpus DIR --annotations DIR (version from manifest or --benchmark-version 4); independent of renderer/generator code. stdout 'VALIDATION narrative-v1 checked=\u003cquestions\u003e issues=\u003cn\u003e', 'ISSUE \u003ccode\u003e \u003cid\u003e' lines, then 'VALID' (exit 0) or 'INVALID' (exit 1). Codes: span_mismatch \u003cdocument\u003e (span text differs or document missing); entity_missing \u003cclaim_id\u003e (a support group names the object by no name/alias); leaked_id \u003cdocument\u003e (entity/claim id in a document); proof_unsupported \u003cqid\u003e (a proof claim of an available question lacks a complete matching support group visible at as_of); answer_mismatch \u003cqid\u003e (expected/available disagree with the access contract). No --annotations: '--annotations is required for benchmark version 4'.\n\n4. NEW MODE generate-benchmark --paired --seed INT --out DIR (no --world) [--size (5)] [--mutations (4)] [--per-category (5)] [--families] [--doc-length] [LEVELS]\nWrites public/\u003ccond\u003e/corpus/*.md and public/\u003ccond\u003e/questions.json for cond control,A,B,C,v4; private/world.json, private/annotations/, private/\u003ccond\u003e/answers.json, private/mapping.json; study.json (settings). control = template corpus + version-3 questions; A = same corpus + natural paraphrases (every text differs); B = narrative corpus + control questions; C = narrative corpus + A's questions; v4 = narrative corpus + version-4 natural questions. Paired answers identical. mapping.json: [{pair_id,control,A,B,C}] (question ids).\nstdout 'CONDITION \u003ccond\u003e documents=\u003cn\u003e questions=\u003cn\u003e corpus=\u003csha256\u003e benchmark=\u003csha256\u003e' per condition in that order, then 'PAIRS \u003cn\u003e'. Error: '--out must be empty or absent'.\n\n5. NEW MODE run-retrieval --study DIR [--candidates (sqlite-fts,sqlite-bm25)] [--depths (1,3,5,8,16)]\nCandidates (names as search-corpus retrievers incl. explorers, pathfinders) run in isolated workers given only public corpus, question, as_of. stdout 'NARRATIVE-STUDY \u003cid\u003e' (nv-0001..); then per candidate, condition, depth: 'RESULT \u003cc\u003e condition=\u003ccond\u003e k=\u003ck\u003e n=\u003canswerable\u003e path_recall=\u003c%.3f|n/a\u003e none=\u003cn\u003e partial=\u003cn\u003e' (none: no proof hop covered in first k lines; partial: some, not all; a hop is covered by a whole support group, control/A by V3 fact evidence). Then 'CATEGORY \u003cc\u003e category=\u003ccat\u003e k=\u003ck\u003e n=\u003cn\u003e path_recall=\u003cx\u003e' for v4 categories with answerable questions; then per candidate and depth 'ATTRIBUTION \u003cc\u003e k=\u003ck\u003e question=\u003cA-control\u003e extraction=\u003cB-control\u003e combined=\u003cC-control\u003e interaction=\u003cC-A-B+control\u003e' (%+.3f); last 'REPORT \u003cpath\u003e' = $IVIK_HOME/narrative/\u003cid\u003e/report.json {track:'V4-narrative',study,candidates,depths,results,questions:[{candidate,condition,id,category,ranked:[{document,line}]}]}. Errors: 'study not found: \u003cpath\u003e', 'unknown candidate: \u003cname\u003e', 'depths must be positive integers', any other run-retrieval option with --study: 'settings are fixed by --study'. Without --study, run-retrieval is unchanged.\n\n6. NEW MODE render-corpus --renderer llm (--claims FILE | --replay ARCHIVE) --out DIR (no --world) [--provider mock|anthropic-messages|openai-chat (mock)] [--mock-script FILE] [--model M] [--max-attempts N (3)] [--input-price-per-mtok X --output-price-per-mtok Y] [--live] [--audit-sample N (5)]\nFILE format: constraint 'FORMAT llm FILE'. Mock script: JSON list of response strings, one consumed per attempt in document order. Rejection reasons, first that applies: omitted_claim (no sentence has both subject and object), wrong_date (a 'year \u003cn\u003e' is no claim's year, or a claim's year is absent), added_entity (a known entity that is no claim's subject/object appears), ambiguous (a claim's sentence has word not, never, may, might, perhaps, reportedly, allegedly or rumoured). Sentences end at . ! ?\nstdout per document 'DOCUMENT \u003cid\u003e admitted attempts=\u003cn\u003e' or 'DOCUMENT \u003cid\u003e rejected attempts=\u003cn\u003e reason=\u003clast reason\u003e', then 'RENDERED admitted=\u003cn\u003e rejected=\u003cn\u003e attempts=\u003cn\u003e rejection_rate=\u003crejected attempts/attempts %.3f\u003e input_tokens=\u003cn\u003e output_tokens=\u003cn\u003e cost_usd=\u003c%.6f|n/a\u003e' (n/a without both prices), exit 0. Mock tokens = whitespace words of prompt/response. DIR files: see constraints 'FORMAT llm'.\n--replay rewrites DIR/corpus from the archive with no model call: 'REPLAY documents=\u003cn\u003e corpus=\u003csha256\u003e'; tampered: 'archive does not match manifest: \u003cfile\u003e'.\nErrors: 'live provider requires --live' (checked first, nothing written); 'mock provider requires --mock-script'; 'mock script exhausted'; '--out must be empty or absent'; 'one of --claims or --replay is required'.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2, nothing written. Unchanged: generate-world, render-corpus, generate-benchmark, list-candidates, run-experiment, run-lifecycle, diagnose-retrieval, run-multiseed, freeze-frontier, run-retrieval, freeze-retrieval, list-retrievers, list-models, fetch-model, search-corpus; validate-benchmark, run-frontier, replay-frontier, list-runs, export-results without --chronicle/--chronicle-scaling.\n\nPROTOCOL = samples/experiment-005/005d/frontier/frozen-frontier.json (default --protocol; keys in constraint 'PROTOCOL'). Worlds rebuilt by generate-benchmark --paired --publication matched --families heldout --seed S. Packages = archived condition C selections (refs, else first n of deep) at the arm budget; evidence_tokens = archived 'tokens'. Evidence/prompt = existing scripts/frontier.py serialization with SYSTEM_PROMPT and user_message. Item order: non-corpus items by world, question id, arm; then corpus items (first corpus_worlds worlds). Stage preflight = world 1, pkg: arms, cap preflight_usd; main = protocol worlds/arms, cap main_usd. oracle@T256 needs the pinned Qwen3 tokenizer at $IVIK_MODEL_DIR/qwen3-0.6b/files/tokenizer.json or ~/.local/share/ivik/models/qwen3-0.6b/files/tokenizer.json.\n\n1. validate-benchmark --chronicle [--protocol FILE] [--worlds N]\nstdout one 'CHECK \u003cname\u003e pass|fail|skip \u003cdetail\u003e' per name in order protocol, candidate_sources, worlds, archives, budgets, isolation, accounting (detail 'answerable=\u003cn\u003e unanswerable=\u003cn\u003e contradictory=\u003cn\u003e'), tokenizer, credentials (meanings: constraint 'AUDIT'); then 'AUDIT pass' exit 0 if no fail, else 'AUDIT fail' exit 1. --worlds N (1..10) checks the first N worlds. Errors: '--worlds must be between 1 and \u003ck\u003e'; with --world/--benchmark/--corpus/--annotations: 'settings are fixed by --chronicle'.\n\n2. run-frontier --chronicle [--protocol FILE] [--stage preflight|main (main)] [--worlds N] [--arms LIST] [--provider mock|anthropic-messages (mock)] [--mock-script FILE] [--live] [--estimate] [--resume RUN] [--max-calls N] [--max-cost-usd X]\nRun dir $IVIK_HOME/chronicle/cf-NNNN/ (protocol.json, plan.json, calls.jsonl, state.json, studies/). --worlds/--arms (subset, protocol order kept) make the run 'modified', else 'preregistered'.\n--estimate (writes nothing): 'PLAN stage=\u003cs\u003e protocol=\u003cpreregistered|modified\u003e worlds=\u003cn\u003e arms=\u003cn\u003e calls=\u003cn\u003e'; 'QUESTIONS answerable=\u003cn\u003e unanswerable=\u003cn\u003e contradictory=\u003cn\u003e' (planned items); per arm 'ARM \u003carm\u003e calls=\u003cn\u003e evidence_tokens_max=\u003cn|n/a\u003e prompt_bytes_max=\u003cn\u003e estimated_usd=\u003c%.4f\u003e worst_case_usd=\u003c%.4f\u003e'; 'ESTIMATE estimated_usd=\u003c%.4f\u003e worst_case_usd=\u003c%.4f\u003e cap_usd=\u003c%.2f\u003e estimate_fits=yes|no worst_case_fits=yes|no'. Per call: estimated ((bytes/3.6+40)*in+30*out)/1e6, worst (bytes*in+256*out)/1e6, bytes = prompt bytes.\nRun: 'CHRONICLE \u003crun\u003e stage=\u003cs\u003e protocol=\u003cp\u003e provider=\u003cp\u003e planned=\u003cn\u003e', then 'PROGRESS completed=\u003cn\u003e/\u003cplanned\u003e calls=\u003cmade now\u003e spent_usd=\u003c%.6f\u003e remaining_usd=\u003c%.6f\u003e', then 'STATUS complete|partial|halted_budget'. Exit 0 (complete, partial) or 3 (halted_budget). Before each call: allowed iff run spent + worst-case reservation \u003c= cap (--max-cost-usd may only lower it) and, if live, ledger spent + prior_spent_usd + reservation \u003c= total_usd; the first refusal halts (no later call). --max-calls N stops after N calls (partial). Mock: reply for plan index i is script entry i mod len (default: abstain); costs simulated at protocol prices, not in the ledger. calls.jsonl: one flushed JSON line per call (fields: constraint 'RECORDS'). --resume RUN skips items with outcome ok|malformed|refusal, ignores an unparsable last line, retries the rest. Live spend is added to $IVIK_HOME/chronicle/ledger.json {\u003cprotocol sha256\u003e: {live_spent_usd, live_calls}} after each call. state.json: constraint 'RECORDS'.\nErrors in order: non-mock without --live 'live provider requires --live'; live and modified 'live execution requires the unmodified protocol'; live without IVIK_LLM_API_KEY 'IVIK_LLM_API_KEY is not set'; live without a complete preregistered mock run of the same protocol sha256 and stage 'live execution requires a completed mock pipeline check'. Also: other run-frontier options: 'option not allowed with --chronicle: \u003c--opt\u003e'; '--worlds must be between 1 and \u003ck\u003e'; 'unknown arm: \u003carm\u003e'; --worlds/--arms with --stage preflight: 'settings are fixed by --stage preflight'; --stage/--worlds/--arms/--protocol with --resume: 'settings are fixed by --resume'; 'run not found: \u003cRUN\u003e'; provider differs from the run: 'provider differs from run \u003cRUN\u003e'; '--max-cost-usd exceeds the protocol cap \u003c%.2f\u003e'; 'oracle arm requires the pinned tokenizer: \u003cpath\u003e'; 'study manifest mismatch: eval-\u003cseed\u003e'. The key is never written anywhere.\n\n3. list-runs --chronicle: per run (id order) 'CHRONICLE \u003crun\u003e stage=\u003cs\u003e protocol=\u003cp\u003e provider=\u003cp\u003e status=\u003cstatus\u003e completed=\u003cn\u003e/\u003cplanned\u003e spent_usd=\u003c%.6f\u003e verification=\u003cv\u003e'; then per protocol sha256 seen in runs or ledger (sorted) 'LEDGER \u003csha256\u003e live_spent_usd=\u003c%.6f\u003e remaining_usd=\u003c%.6f\u003e cap_usd=\u003c%.2f\u003e' (remaining = total - prior - live). Exit 0.\n\n4. replay-frontier --chronicle RUN: no provider call. Rebuilds prompts and re-parses/re-scores every completed record (strict.score_answer) and checks model == protocol model. stdout 'MISMATCH \u003ckey\u003e prompt|correct|answer|model' lines, then 'REPLAY \u003crun\u003e calls=\u003cn\u003e mismatches=\u003cn\u003e' and 'VERIFIED' (exit 0) or 'NOT VERIFIED' (exit 1); sets state verification. 'run not found: \u003cRUN\u003e'.\n\n5. export-results --chronicle RUN --out DIR: writes DIR/analysis.json and DIR/REPORT.md, deterministic. stdout: 'STATUS implementation-test' (mock) | 'partial' (live, not complete) | 'exploratory' (live complete modified) | 'preregistered'; per arm 'ARM \u003carm\u003e answerable=\u003cn\u003e unavailable=\u003cn\u003e factual=\u003cx\u003e abstention=\u003cx\u003e overall=\u003cx\u003e calls=\u003cn\u003e input_tokens=\u003cn\u003e output_tokens=\u003cn\u003e cost_usd=\u003c%.6f\u003e latency_ms_mean=\u003c%.1f\u003e'; per arm and class complete,partial,absent 'H1 \u003carm\u003e evidence=\u003cc\u003e n=\u003cn\u003e factual=\u003cx\u003e'; 'H2 \u003carm\u003e correct_incomplete=\u003cn\u003e answer_in_question=\u003cn\u003e answer_in_evidence=\u003cn\u003e answer_absent=\u003cn\u003e' (correct answerable items with partial/absent evidence, first match: expected in question text, in evidence text, else absent; case-insensitive); 'H4 \u003carm\u003e unavailable=\u003cn\u003e abstained=\u003cn\u003e unsupported=\u003cn\u003e temporal=\u003cc\u003e/\u003cn\u003e wrong_complete=\u003cn\u003e wrong_incomplete=\u003cn\u003e' (temporal = category correction); per protocol contrast and metric factual,overall with both arms present 'CONTRAST \u003ca\u003e - \u003cb\u003e metric=\u003cm\u003e class=\u003cpreregistered|exploratory\u003e diff=\u003c%+.3f\u003e ci=[\u003c%+.3f\u003e,\u003c%+.3f\u003e]|ci=n/a worlds=\u003cn\u003e verdict=difference|inconclusive' (world-paired uncertainty.interval, protocol bootstrap; difference iff CI excludes 0; \u003c2 worlds: n/a, inconclusive); 'PARETO \u003carm\u003e overall=\u003cx\u003e input_tokens_per_call=\u003c%.1f\u003e optimal=yes|no' (no other arm has overall \u003e= and tokens \u003c= with one strict); last 'ANALYSIS \u003cDIR\u003e/analysis.json'. x: %.3f|n/a. REPORT.md has headings '## Preregistered findings', '## Exploratory observations', '## Implementation tests', '## Unresolved questions'; unless STATUS preregistered the first says 'None: the frontier study awaits authorized execution.' Errors: 'run not found: \u003cRUN\u003e'; '--chronicle cannot be combined with --run'.\n\n6. export-results --chronicle-scaling [--out FILE]: from committed archives (size 5 evaluation/raw; 10, 20 scaling/raw), per size then candidate (sqlite-bm25, dense-minilm, dense-bge-small, graph-h2+hash+path, graph-h2+bm25+path, hybrid-graph-hash-h2+bm25+top, graph-id-h2+hop+top) 'SCALING size=\u003cn\u003e candidate=\u003cc\u003e worlds=\u003cn\u003e recall_c_t256=\u003c%.3f\u003e multihop_c_t256=\u003c%.3f\u003e ingest_ms=\u003c%.1f\u003e query_ms=\u003c%.3f\u003e peak_rss_kib=\u003cn\u003e corpus_tokens=\u003cn\u003e'; recall = mean over worlds of complete/answerable C records at budget 256 (multihop: hops\u003e=2); query_ms = query_ms_total/queries; resources = 'matched' means (peak = max). --out writes the same data as JSON. Exit 0.",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -32,23 +32,23 @@
     "environment": [
       {
         "name": "IVIK_HOME",
-        "purpose": "Directory for runs, registry, frontier, lifecycle and retrieval studies (default ./.ivik_home); unchanged."
+        "purpose": "Directory for all runs (default ./.ivik_home); Chronicle tournament runs live in $IVIK_HOME/chronicle/cf-NNNN/ and the live-spend ledger in $IVIK_HOME/chronicle/ledger.json."
       },
       {
         "name": "IVIK_MODEL_DIR",
-        "purpose": "Fetched embedding model artifacts and manifests (default $IVIK_HOME/models); the minilm ranker needs minilm artifacts here."
+        "purpose": "Model artifacts (default $IVIK_HOME/models); the oracle arm looks here first for qwen3-0.6b/files/tokenizer.json."
       },
       {
         "name": "IVIK_EMBED_DEVICE",
-        "purpose": "Embedding device for optional models: cpu, cuda or auto (default auto); unchanged."
+        "purpose": "Embedding device: cpu, cuda or auto (default auto); unchanged."
       },
       {
         "name": "IVIK_LLM_API_KEY",
-        "purpose": "API key for live frontier providers (unchanged)."
+        "purpose": "API key for live frontier providers; required by run-frontier --chronicle --live; never written to files or output."
       },
       {
         "name": "IVIK_LLM_MODEL",
-        "purpose": "Default model id for frontier providers (unchanged)."
+        "purpose": "Default model id for existing frontier runs (unchanged; the Chronicle protocol fixes its own model)."
       },
       {
         "name": "IVIK_LLM_URL",
@@ -59,181 +59,166 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "render-corpus offers a seeded deterministic narrative renderer producing multi-fact documents of several genres from the same canonical world, leaving V3 unchanged."
+      "text": "A committed frozen protocol file encodes the preregistered frontier tournament (model, prices, worlds, arms, caps, bootstrap, contrasts, candidate source hash), and validate-benchmark --chronicle audits protocol, sources, world manifests, archives, evidence budgets, isolation, question accounting, tokenizer and credential leakage."
     },
     {
       "id": "R2",
-      "text": "The renderer separates canonical truth, source claims and passage-level evidence in evaluator-private annotations, never leaked into the corpus."
+      "text": "run-frontier --chronicle --estimate reports the planned calls, question accounting, serialized evidence/prompt sizes and estimated and worst-case cost against the stage cap without writing anything."
     },
     {
       "id": "R3",
-      "text": "Linguistic families (with held-out ones) and difficulty dimensions are independently configurable."
+      "text": "run-frontier --chronicle executes the plan with the mock provider, persisting plan, per-call records and state durably under $IVIK_HOME, with the corpus arm last."
     },
     {
       "id": "R4",
-      "text": "generate-benchmark builds V4 questions in 14 categories whose expected answers follow the information-access contract."
+      "text": "Execution is resumable: --max-calls interrupts, --resume continues from the verified checkpoint without repeating completed calls, tolerating a truncated last record."
     },
     {
       "id": "R5",
-      "text": "validate-benchmark independently validates V4 annotations, evidence and answers."
+      "text": "A worst-case budget guard halts before any call that would exceed the stage cap (or the global live ledger for live runs)."
     },
     {
       "id": "R6",
-      "text": "generate-benchmark --paired creates the factorial paired representation study with an immutable question mapping."
+      "text": "Live paid execution is refused unless explicitly requested with --live, the protocol is unmodified, a credential is present and a complete mock pipeline check of the same protocol and stage exists; credentials never reach files or output."
     },
     {
       "id": "R7",
-      "text": "run-retrieval --study measures retrieval on the paired conditions with isolation, per-category and attribution reporting."
+      "text": "list-runs --chronicle reports run status, progress, spend, verification and the remaining global allowance."
     },
     {
       "id": "R8",
-      "text": "render-corpus --renderer llm offers optional LLM rendering with fidelity validation, archiving, replay and no automatic paid calls."
+      "text": "replay-frontier --chronicle re-verifies a run offline (prompts, parsing, scoring, model identity) and records the verification result."
+    },
+    {
+      "id": "R9",
+      "text": "export-results --chronicle produces the H1-H5 analysis with world-paired intervals, never claiming equivalence, and labels mock or incomplete runs as not preregistered findings."
+    },
+    {
+      "id": "R10",
+      "text": "export-results --chronicle-scaling summarizes retrieval-quality and computational scaling separately from the committed scaling and evaluation archives."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "Given a generated world, when render-corpus --renderer narrative --annotations runs twice, then it exits 0, prints CORPUS and ANNOTATIONS lines, and both runs yield byte-identical corpus and annotations; --out holds only doc-NNNN.md files."
+      "text": "validate-benchmark --chronicle --worlds 1 (no tokenizer, clean IVIK_HOME) prints CHECK lines for protocol, candidate_sources, worlds, archives, budgets, isolation, accounting, tokenizer, credentials in that order, the accounting detail 'answerable=24 unanswerable=5 contradictory=0', tokenizer skip, every other check pass, then 'AUDIT pass', exit 0."
     },
     {
       "id": "AC2",
       "requirement": "R1",
-      "text": "Standard documents have 200-600 body words and --doc-length long documents 601-1500; titles/ids per spec: no entity or claim id or family name in any document, and some character is named in no title."
+      "text": "With a copy of the protocol whose candidate_source_sha256 is altered, validate-benchmark --chronicle --protocol COPY --worlds 1 prints 'CHECK candidate_sources fail ...' and 'AUDIT fail', exit 1."
     },
     {
       "id": "AC3",
-      "requirement": "R2",
-      "text": "Annotation files have the specified keys; every evidence item satisfies line[start:end]==text; every base-world relation and event has asserted evidence; some true claim has documented=false and no evidence."
+      "requirement": "R1",
+      "text": "With IVIK_LLM_API_KEY=\u003csecret\u003e set and a file under $IVIK_HOME/chronicle containing \u003csecret\u003e, validate-benchmark --chronicle --worlds 1 prints 'CHECK credentials fail ...' and 'AUDIT fail', exit 1; the secret does not appear in stdout or stderr."
     },
     {
       "id": "AC4",
       "requirement": "R2",
-      "text": "Missing --annotations, an annotations dir inside --out, a narrative option with the template renderer and a level outside 0..2 each fail with the specified error and exit 2."
+      "text": "run-frontier --chronicle --estimate --worlds 1 --arms none,pkg:sqlite-bm25@T256 prints 'PLAN stage=main protocol=modified worlds=1 arms=2 calls=58', 'QUESTIONS answerable=48 unanswerable=10 contradictory=0', two ARM lines (pkg evidence_tokens_max \u003c= 256, none n/a) and an ESTIMATE line with cap_usd=9.00 and worst_case_usd \u003e= estimated_usd; exit 0 and $IVIK_HOME/chronicle holds no run."
     },
     {
       "id": "AC5",
-      "requirement": "R3",
-      "text": "--families dev yields only dev- family evidence and --families heldout only held-; the two corpora differ."
+      "requirement": "R2",
+      "text": "run-frontier --chronicle --estimate --stage preflight prints 'PLAN stage=preflight protocol=preregistered worlds=1 arms=6 calls=174' and cap_usd=0.50; --stage preflight --worlds 1 fails with 'error: settings are fixed by --stage preflight', exit 2; --arms none,bogus fails with 'error: unknown arm: bogus', exit 2."
     },
     {
       "id": "AC6",
       "requirement": "R3",
-      "text": "--ambiguity 0 adds no name-sharing characters while 2 does; --conflicts 0 yields no disputed evidence while 2 does; config.json records every setting."
+      "text": "run-frontier --chronicle --worlds 1 --arms none,pkg:sqlite-bm25@T256,pkg:dense-bge-small@T256 (mock) prints 'CHRONICLE cf-0001 stage=main protocol=modified provider=mock planned=87', 'PROGRESS completed=87/87 ...' and 'STATUS complete', exit 0; calls.jsonl has 87 records with unique keys, every pkg record has evidence complete|partial|absent for available items and n/a for unavailable, none records have evidence absent, billed false; state.json status complete."
     },
     {
       "id": "AC7",
-      "requirement": "R1",
-      "text": "The overlay predicates (alias, born_in, member_of_institution, holds_office, expedition_member, discovered, trades_with, diplomatic_relation) appear in claims, base entity ids and names match world.json, and some claim has multiple support_groups."
+      "requirement": "R3",
+      "text": "A mock run with --worlds 2 --arms none,corpus records every corpus item after every none item in calls.jsonl index order, and corpus records exist only for the first 2 worlds."
     },
     {
       "id": "AC8",
       "requirement": "R4",
-      "text": "generate-benchmark --benchmark-version 4 on a size-5 narrative corpus prints BENCHMARK and UNIQUE lines, writes questions with only id/category/question/as_of covering all 14 categories, deterministically."
+      "text": "A mock run with --max-calls 10 prints 'STATUS partial' with completed=10/\u003cplanned\u003e; --resume cf-0001 completes it (STATUS complete); calls.jsonl then has exactly \u003cplanned\u003e records with unique keys and the same answers as an uninterrupted run with the same mock script."
     },
     {
       "id": "AC9",
       "requirement": "R4",
-      "text": "answers.json has the specified fields; available is false exactly when expected is 'unknown'; false_premise and unanswerable are unavailable; disambiguation has both available and unavailable items."
+      "text": "After appending a truncated JSON fragment to a partial run's calls.jsonl, --resume completes with STATUS complete and planned unique completed keys; --resume cf-0099 fails with 'error: run not found: cf-0099'; --resume with --worlds fails with 'error: settings are fixed by --resume', exit 2."
     },
     {
       "id": "AC10",
-      "requirement": "R4",
-      "text": "composition answers include hops 2, 3 and 4, and each such proof's evidence spans at least two documents; each available answer's proof has a support group in documents with Year \u003c= as_of."
+      "requirement": "R5",
+      "text": "A mock run with --max-cost-usd 0.001 prints 'STATUS halted_budget' and exits 3, makes no call whose cumulative simulated spend exceeds 0.001, and records no item after the first refusal; --max-cost-usd 50 fails with 'error: --max-cost-usd exceeds the protocol cap 9.00', exit 2."
     },
     {
       "id": "AC11",
-      "requirement": "R4",
-      "text": "--question-style v3 and natural give different question texts; giving only one of --annotations/--corpus fails with the specified error; with neither, the existing version error is unchanged."
+      "requirement": "R6",
+      "text": "--provider anthropic-messages without --live fails with 'error: live provider requires --live'; with --live and --worlds 1 fails with 'error: live execution requires the unmodified protocol'; with --live and no IVIK_LLM_API_KEY fails with 'error: IVIK_LLM_API_KEY is not set'; each exit 2 and no run directory is created."
     },
     {
       "id": "AC12",
-      "requirement": "R5",
-      "text": "validate-benchmark on an untouched V4 benchmark prints 'VALIDATION narrative-v1 checked=\u003cn\u003e issues=0' and VALID, exit 0."
+      "requirement": "R6",
+      "text": "With IVIK_LLM_API_KEY set to a fake value and no completed mock run of the protocol, run-frontier --chronicle --provider anthropic-messages --live fails with 'error: live execution requires a completed mock pipeline check', exit 2, the fake key appears in no output and no run directory is created."
     },
     {
       "id": "AC13",
-      "requirement": "R5",
-      "text": "After editing a corpus passage that carries proof evidence, validation prints ISSUE span_mismatch and INVALID with exit 1; after inserting an entity id into a document it reports leaked_id."
+      "requirement": "R7",
+      "text": "After one complete and one partial mock run, list-runs --chronicle prints 'CHRONICLE cf-0001 ... status=complete completed=n/n ...' and 'CHRONICLE cf-0002 ... status=partial ...' with verification=unchecked, and a LEDGER line with live_spent_usd=0.000000 remaining_usd=10.000000 cap_usd=10.00; exit 0."
     },
     {
       "id": "AC14",
-      "requirement": "R5",
-      "text": "After changing an available answer's expected value in answers.json, validation reports ISSUE answer_mismatch \u003cqid\u003e and exits 1."
+      "requirement": "R8",
+      "text": "replay-frontier --chronicle on an untouched mock run prints 'REPLAY cf-0001 calls=\u003cn\u003e mismatches=0' and 'VERIFIED', exit 0, and list-runs --chronicle then shows verification=verified."
     },
     {
       "id": "AC15",
-      "requirement": "R6",
-      "text": "generate-benchmark --paired writes the specified layout, prints five CONDITION lines and PAIRS, and is byte-reproducible for the same arguments; a non-empty --out fails with the specified error."
+      "requirement": "R8",
+      "text": "After flipping the correct field of one record in calls.jsonl, replay-frontier --chronicle prints 'MISMATCH \u003ckey\u003e correct', 'NOT VERIFIED', exit 1, and list-runs shows verification=failed."
     },
     {
       "id": "AC16",
-      "requirement": "R6",
-      "text": "control and A share one corpus, B, C and v4 share another; control and B have identical question texts, A and C identical ones, every A text differs from control, and mapped questions have identical expected answers."
+      "requirement": "R9",
+      "text": "export-results --chronicle on a complete default-mock run prints 'STATUS implementation-test', ARM lines with factual=0.000 abstention=1.000 for each arm, H1/H2/H4/PARETO lines, ends with 'ANALYSIS \u003cDIR\u003e/analysis.json'; REPORT.md has the four headings and 'None: the frontier study awaits authorized execution.'; repeating the export gives byte-identical analysis.json."
     },
     {
       "id": "AC17",
-      "requirement": "R6",
-      "text": "No public/ file contains an entity or claim id, and no public question file contains keys other than id, category, question, as_of."
+      "requirement": "R9",
+      "text": "On a mock run with --worlds 2 over arms none,pkg:sqlite-bm25@T256,pkg:dense-bge-small@T256 whose script answers a name expected by some question, H1 n values per arm sum to the arm's answerable count and its factual equals correct answerable/answerable; H2 counts sum to correct_incomplete; a CONTRAST line pkg:dense-bge-small@T256 - pkg:sqlite-bm25@T256 with class=exploratory and worlds=2 is printed, whose verdict is inconclusive whenever its CI contains 0."
     },
     {
       "id": "AC18",
-      "requirement": "R7",
-      "text": "run-retrieval --study prints NARRATIVE-STUDY, one RESULT line per candidate, condition and depth, CATEGORY lines for v4 and REPORT, and the report.json has the specified keys; a second run gets the next id with identical RESULT lines."
+      "requirement": "R9",
+      "text": "export-results --chronicle cf-0042 --out DIR fails with 'error: run not found: cf-0042'; --chronicle with --run fails with 'error: --chronicle cannot be combined with --run'; each exit 2."
     },
     {
       "id": "AC19",
-      "requirement": "R7",
-      "text": "ATTRIBUTION values equal the differences of the printed condition path recalls (to rounding), and none+partial equals the number of incomplete questions implied by n and path_recall."
-    },
-    {
-      "id": "AC20",
-      "requirement": "R7",
-      "text": "run-retrieval --study accepts a pathfinder candidate (e.g. graph-id-h4+hop-bm25+path); unknown candidate, missing study and non-positive depth fail with the specified errors."
-    },
-    {
-      "id": "AC21",
-      "requirement": "R8",
-      "text": "With a mock script, render-corpus --renderer llm admits a faithful response, writes corpus, attempts.jsonl, manifest.json and audit.md, and prints DOCUMENT and RENDERED lines with token counts and cost."
-    },
-    {
-      "id": "AC22",
-      "requirement": "R8",
-      "text": "Unfaithful responses are rejected with omitted_claim, wrong_date, added_entity or ambiguous; regeneration is retried up to --max-attempts and every attempt is archived."
-    },
-    {
-      "id": "AC23",
-      "requirement": "R8",
-      "text": "render-corpus --renderer llm --replay reproduces the admitted corpus with no mock script or key and fails on a tampered archive file."
-    },
-    {
-      "id": "AC24",
-      "requirement": "R8",
-      "text": "A live provider without --live fails with 'live provider requires --live', exit 2, writing nothing; the other specified input errors also exit 2."
+      "requirement": "R10",
+      "text": "export-results --chronicle-scaling prints 21 SCALING lines (sizes 5, 10, 20 x 7 candidates) with worlds=20 for size 5 and 5 otherwise; dense-bge-small size 5 recall_c_t256=0.748 and sqlite-bm25 size 5 0.692, graph-h2+hash+path 0.000 at every size; --out FILE writes JSON with the same values; exit 0."
     }
   ],
   "constraints": [
-    "RENDER Family names start 'dev-' or 'held-' (dev uses only dev-, heldout only held-, all both); each predicate has \u003e=2 dev and \u003e=1 held families.",
-    "RENDER Documents contain no entity/claim id or family name; titles need not be entity names; at least one character is in no title. ambiguity\u003e=1 adds characters sharing a name word with another character; 0 adds none. conflicts 0: no 'disputed' evidence; \u003e=1: some.",
-    "FORMAT llm FILE: {\"known_entities\":[names],\"documents\":[{\"id\":\"d1\",\"genre\":\"letter\",\"year\":3,\"claims\":[{\"id\":\"c1\",\"subject\":\"Ana Vo\",\"predicate\":\"lives_in\",\"object\":\"Port Kel\",\"year\":2|null}]}]}.",
-    "CONTENT Every relation and event the template corpus states is a claim with asserted evidence. An overlay derived from the seed (world.json untouched) adds predicates alias, born_in, member_of_institution, holds_office, expedition_member, discovered, trades_with, diplomatic_relation. At least one claim has truth=true, documented=false (no evidence).",
-    "FORMAT entities.json: [{id,type,name,aliases:[str]}]; base entities keep world.json ids/names; types: character, settlement, planet, system, faction, institution, expedition.",
-    "FORMAT claims.json: [{claim_id,subject:\u003centity id\u003e,predicate,object:\u003cid or literal\u003e,valid_from:int,valid_to:int|null,truth:bool,documented:bool}].",
-    "FORMAT evidence.json: [{claim_id,document,line,start,end,text,polarity:positive|negative,modality:asserted|denied|quoted|hedged|disputed,source:str|null,effective_from,effective_to,published,support_group,family}]; line[start:end]==text. Same claim_id+support_group = jointly required; different support_groups = interchangeable.",
-    "FORMAT config.json: {track:'V4-narrative',renderer_version,seed,families,variation,doc_length,distractors,ambiguity,coreference,history,conflicts}.",
-    "FORMAT llm DIR: corpus/\u003cid\u003e.md ('# \u003cgenre\u003e \u003cid\u003e','Year: \u003cyear\u003e','',response; admitted only), attempts.jsonl {document,attempt,provider,model,settings,claims,prompt,response,valid,reason,input_tokens,output_tokens,cost_usd}",
-    "FORMAT llm DIR: manifest.json (sha256 per admitted file, totals), audit.md (human audit instructions, up to N admitted documents with claims as '- [ ]' items; says the check is not proof of fidelity).",
-    "Python 3 standard library only; no network or paid model calls in tests or by default.",
-    "V3 world generator, template renderer, benchmark versions 1-3, scoring contracts, configs and samples/ archives are not modified.",
-    "Candidates receive only public corpus text, document metadata, question and as_of.",
-    "Existing tests keep passing, including the 'benchmark version must be 1, 2 or 3' error text."
+    "AUDIT: protocol = file matches the PROTOCOL constraint; candidate_sources = sha256 of concatenated '\u003crelpath\u003e\\0\u003cfile sha256\u003e\\n' over sorted *.py in ivik/candidates, ivik/pathfinder, ivik/retrieval equals candidate_source_sha256; worlds = rebuilt study.json equals manifests/eval-\u003cseed\u003e/study.json;",
+    "AUDIT (cont.): archives = every pkg candidate has a C record per question with the arm budget; budgets = archived tokens \u003c= budget for every package.",
+    "AUDIT (cont.): isolation = no prompt contains an entity or claim id from the private annotations or a 'private/' path (oracle prompts only when the tokenizer is present); accounting = counts equal the answer keys (contradictory = epistemic contradictory); tokenizer = skip if absent, fail if sha256 differs from def76fb0...b50a;",
+    "AUDIT (cont.): credentials = fail if any file under $IVIK_HOME/chronicle contains the IVIK_LLM_API_KEY value or 'sk-ant-'.",
+    "PROTOCOL: schema 'ivik.chronicle-frontier/v1', model 'claude-sonnet-4-6', provider 'anthropic-messages', input_price_per_mtok 3.0, output_price_per_mtok 15.0, temperature 0, max_output_tokens 256, response_format 'json-schema', condition 'C', worlds (first 10 of evaluation/seeds.txt), corpus_worlds 2, arms, caps {total_usd 10.0, preflight_usd 0.5, main_usd 9.0},",
+    "PROTOCOL (cont.): prior_spent_usd 0.0, bootstrap {replicates 5000, seed 20261202}.",
+    "PROTOCOL (cont.): arms in order none, oracle@T256, pkg:graph-h2+hash+path@T256, pkg:hybrid-graph-hash-h2+bm25+top@T256, pkg:dense-bge-small@T256, pkg:sqlite-bm25@T256, pkg:dense-bge-small@T1024, pkg:graph-h2+hash+path@T1024, corpus; raw 'samples/experiment-005/005d/evaluation/raw'; manifests '.../evaluation/studies'; candidate_source_sha256;",
+    "PROTOCOL (cont.): contrasts [{a,b,class}] = preregistered ones plus exploratory bge@T256 - bm25@T256.",
+    "RECORDS calls.jsonl: key '\u003cseed\u003e/\u003carm\u003e/\u003cqid\u003e', index, world, arm, id, category, as_of, available, evidence (complete|partial|absent|n/a), evidence_tokens, outcome (ok|malformed|refusal|timeout|provider_error), text, answer, correct, expected, input_tokens, output_tokens, cost_usd, billed, latency_ms, model.",
+    "RECORDS state.json: run, stage, protocol (preregistered|modified), protocol_sha256, provider, model, status, planned, completed, completed_worlds, completed_arms, spent_usd, cap_usd, remaining_usd, verification (unchecked|verified|failed).",
+    "Python 3 standard library only; the pinned tokenizer (tokenizers package) and embedding models stay optional and are needed only for the oracle arm.",
+    "Acceptance tests use only the mock provider; no test or implementation attempt may make a paid call. Live calls happen only via an operator command with --live.",
+    "Historical V3/V4 results, archived raw measurements, study manifests and preregistration documents are not modified; corrections and deviations are documented in new files.",
+    "Plan, calls and state files are flushed after every call so an interrupted run resumes from its last durable record.",
+    "Existing tests in tests/anvil/*, tests/public and tests/unit keep passing.",
+    "Docs: frontier/STATUS.md (awaiting authorized execution, exact operator commands for preflight and main), RESULTS.md and docs/experiment-005d.md updated; nothing unexecuted is marked complete."
   ],
   "non_goals": [
-    "Executing any study, live LLM rendering or inference.",
-    "Improving or changing any retrieval architecture or extractor.",
-    "Frontier (LLM answer) evaluation or lifecycle studies on V4; V4 versions of run-experiment, run-retrieval or freeze commands.",
-    "Automatic stage attribution beyond the factorial differences and none/partial counts (entity resolution, traversal, reasoning).",
-    "LLM-based fidelity verifier; deeper epistemic treatment of false premises.",
-    "Pooling V3 and V4 results."
+    "Executing paid frontier inference from the sandbox, or bypassing credential isolation.",
+    "Re-running the completed scaling study or the primary evaluation.",
+    "New entity/relationship extractors, embedding architectures, graph or pathfinding algorithms, or a materialized graph index.",
+    "Experiments 005F, 005G, 006, LLM-generated corpora, narrative lifecycle, production serving or Workbench integration.",
+    "Optimizing or re-selecting candidates; packages come only from archived selections.",
+    "Writing the final scientific conclusions of the frontier study before authorized execution."
   ]
 }
