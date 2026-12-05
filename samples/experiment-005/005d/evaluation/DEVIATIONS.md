@@ -22,3 +22,9 @@
    **Seeds.** They depend only on the preregistration commit `a5790c8`, so
    the restarted run uses the same 20 seeds. The seed list was visible in
    the aborted run's file listing; that gives no information about results.
+
+2. **Presentation-only change to `scripts/tables.py` after the freeze**,
+   made before any evaluation result was read. It adds the S3 mechanism,
+   S5 v4-category and S7 resource tables. The metrics, estimands and
+   bootstrap settings are all computed by `analyze.py`, which is unchanged
+   since the freeze.
