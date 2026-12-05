@@ -1,0 +1,209 @@
+{
+ "item": "005D P1.4 access-contract audit",
+ "commit": "83e87afae6e0484866a7c8c1c92e7f6327ba7624",
+ "fixture_verdicts": {
+  "CONTRACT-GAP": 8,
+  "PASS": 19,
+  "DIVERGENCE": 1
+ },
+ "fixtures": {
+  "M1": {
+   "topic": "multi-valued",
+   "verdict": "CONTRACT-GAP",
+   "description": "two true institution memberships asserted with the same effective_from"
+  },
+  "M2": {
+   "topic": "multi-valued",
+   "verdict": "CONTRACT-GAP",
+   "description": "two true institution memberships joined at different times (both still held)"
+  },
+  "M3": {
+   "topic": "multi-valued",
+   "verdict": "CONTRACT-GAP",
+   "description": "settlement trades with two partners (trades_with is many-to-many)"
+  },
+  "K1": {
+   "topic": "conflict",
+   "verdict": "PASS",
+   "description": "two asserted different birthplaces, equal effective_from"
+  },
+  "K2": {
+   "topic": "conflict",
+   "verdict": "PASS",
+   "description": "equal-date conflict on a mutable relation, then a later asserted value"
+  },
+  "K3": {
+   "topic": "conflict",
+   "verdict": "CONTRACT-GAP",
+   "description": "conflicting birthplaces (non-mutable) with different effective_from: a later-dated false statement"
+  },
+  "K4": {
+   "topic": "conflict",
+   "verdict": "PASS",
+   "description": "asserted value plus a hedged rival"
+  },
+  "K5": {
+   "topic": "conflict",
+   "verdict": "PASS",
+   "description": "asserted value plus a disputed rival and a quoted rival"
+  },
+  "W1": {
+   "topic": "weak-modality",
+   "verdict": "PASS",
+   "description": "hedged only / quoted only / disputed only"
+  },
+  "D1": {
+   "topic": "dated-denial",
+   "verdict": "PASS",
+   "description": "assertion published year 1, denial published year 4"
+  },
+  "D2": {
+   "topic": "dated-denial",
+   "verdict": "CONTRACT-GAP",
+   "description": "denial (year 4) then the same claim reasserted in a later document (year 6)"
+  },
+  "D3": {
+   "topic": "dated-denial",
+   "verdict": "CONTRACT-GAP",
+   "description": "denial (year 4) then the same value reasserted under a NEW claim id (year 6)"
+  },
+  "D4": {
+   "topic": "dated-denial",
+   "verdict": "PASS",
+   "description": "denial of one value does not establish another; a rival asserted value wins"
+  },
+  "D5": {
+   "topic": "dated-denial",
+   "verdict": "DIVERGENCE",
+   "description": "denial group mixing a denied sentence (doc year 2) with a sentence in a later document (year 6)"
+  },
+  "R1": {
+   "topic": "reassertion",
+   "verdict": "PASS",
+   "description": "residence A -> B (y3) -> A (y6), distinct claims"
+  },
+  "R2": {
+   "topic": "reassertion",
+   "verdict": "PASS",
+   "description": "A -> B -> A where the return is annotated as a new group of the ORIGINAL claim"
+  },
+  "H1": {
+   "topic": "historical",
+   "verdict": "PASS",
+   "description": "change document not yet published: historical value"
+  },
+  "H2": {
+   "topic": "historical",
+   "verdict": "PASS",
+   "description": "forward-dated statement inside an early document ('From year 3, ...' in a year-0 document)"
+  },
+  "H3": {
+   "topic": "past-form",
+   "verdict": "CONTRACT-GAP",
+   "description": "only a 'past' statement is visible: 'Until year 5, Ana Vo lived in Port Kel.' (doc year 6); the replacing document is not visible"
+  },
+  "H4": {
+   "topic": "past-form",
+   "verdict": "PASS",
+   "description": "'past' statement visible together with the replacing statement"
+  },
+  "H5": {
+   "topic": "past-form",
+   "verdict": "PASS",
+   "description": "historical question answered only by a 'past' statement published later: invisible at as_of"
+  },
+  "H6": {
+   "topic": "undated-order",
+   "verdict": "CONTRACT-GAP",
+   "description": "two undated present-tense residences; the LATER-published document carries the EARLIER effective_from annotation"
+  },
+  "G1": {
+   "topic": "support-groups",
+   "verdict": "PASS",
+   "description": "jointly required group split over documents of years 1 and 4"
+  },
+  "G2": {
+   "topic": "support-groups",
+   "verdict": "PASS",
+   "description": "interchangeable groups: either suffices"
+  },
+  "G3": {
+   "topic": "support-groups",
+   "verdict": "PASS",
+   "description": "group mixing an asserted and a quoted item"
+  },
+  "G4": {
+   "topic": "support-groups",
+   "verdict": "PASS",
+   "description": "group whose items carry different effective_from (max is used)"
+  },
+  "G5": {
+   "topic": "support-groups",
+   "verdict": "PASS",
+   "description": "evidence in a document missing from the corpus"
+  },
+  "A1": {
+   "topic": "alias",
+   "verdict": "PASS",
+   "description": "alias claims resolve like any other relation; aliases are accepted answers"
+  }
+ },
+ "scan": {
+  "studies": 40,
+  "v4_answers": 2792,
+  "validator_valid_studies": 40,
+  "practical_frequency": {
+   "M1-M3 multi-valued predicates answered (proof uses a predicate with a concurrent true rival)": 0,
+   "multi-valued (subject,predicate) pairs present in corpora": {
+    "expedition_member": 12,
+    "trades_with": 32
+   },
+   "K3 non-mutable asserted conflicts with different effective_from (corpus pairs)": 42,
+   "K3 answers where a visible asserted rival is masked by resolve": 0,
+   "D2/D3 claims asserted and denied": 0,
+   "D5 denial groups with >1 item": 0,
+   "G mixed-modality groups": 0,
+   "G multi-document groups": 0,
+   "groups with past ('Until year E') form": 227,
+   "H3 answers relying only on past forms": 0,
+   "H3 answers whose value had ended by as_of": 0,
+   "H6 answers where latest present-tense publication disagrees with effective-order winner": 0,
+   "R reassertion A..B..A timelines": {
+    "controlled_by": 8,
+    "led_by": 2
+   },
+   "alias: answers whose accepted list includes an alias not documented by as_of": 757,
+   "alias: name words shared across entity types": 0,
+   "contradictory items / with a false claim / with two true claims": [
+    40,
+    40,
+    0
+   ]
+  },
+  "proof_predicates": {
+   "alias": 200,
+   "born_in": 289,
+   "climate": 24,
+   "controlled_by": 521,
+   "discovered": 47,
+   "holds_office": 28,
+   "in_system": 34,
+   "led_by": 363,
+   "lives_in": 768,
+   "located_in": 7,
+   "located_on": 506,
+   "member_of": 266,
+   "member_of_institution": 26,
+   "occupation": 61,
+   "settlement_kind": 192,
+   "sponsored_by": 46,
+   "star": 54
+  }
+ },
+ "files": [
+  "scripts/fixtures.py",
+  "scripts/scan.py",
+  "fixtures.json",
+  "scan.json"
+ ]
+}

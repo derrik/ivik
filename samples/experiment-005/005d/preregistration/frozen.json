@@ -1,0 +1,114 @@
+{
+  "experiment": "005D The Chronicle - corrected paired representation study",
+  "study_layout": "ivik/narrative/study.py STUDY_VERSION 005d-corrected-1 (generate-benchmark --paired --publication matched)",
+  "world": {
+    "size": 5,
+    "mutations": 4,
+    "per_category": 5
+  },
+  "narrative_settings": {
+    "families": "heldout",
+    "doc_length": "standard",
+    "variation": 1,
+    "distractors": 1,
+    "ambiguity": 1,
+    "coreference": 1,
+    "history": 1,
+    "conflicts": 1
+  },
+  "evaluation_worlds": 20,
+  "evaluation_seed_rule": "seed_i = int(sha256('ivik-005d-evaluation|<preregistration commit hash>|<i>').hexdigest(), 16) % 2**31 for i = 1..20; a collision with a development seed (1-40) is replaced by i+20, i+40, ...",
+  "development_worlds": "families dev, seeds 1-10 (measurement); seeds 1-40 used for audit builds",
+  "candidates": {
+    "controls": [
+      "sqlite-bm25",
+      "dense-hash",
+      "dense-minilm",
+      "dense-bge-small",
+      "adjacency-h2",
+      "graph-h2",
+      "graph-id-h2+hop+top",
+      "graph-h2+hop+top"
+    ],
+    "frozen_pathfinders": [
+      "graph-h2+hash+path",
+      "graph-h2+bm25+path",
+      "graph-h2+minilm+path",
+      "graph-h2+hop+path"
+    ],
+    "primary_pathfinder": "graph-h2+hash+path",
+    "primary_neural": [
+      "dense-minilm",
+      "dense-bge-small"
+    ],
+    "adapted": "hybrid-graph-hash-h2+bm25+top",
+    "adapted_label": "Pathfinder configuration selected on dev narrative (development/SELECTION-RULE.md); not the frozen V3 Pathfinder"
+  },
+  "candidate_source": "unchanged since 005E freeze; ivik/candidates, ivik/pathfinder, ivik/retrieval identical to tag 005d-anvil-original",
+  "embed_device": "cpu",
+  "token_accounting": {
+    "tokenizer": "Qwen/Qwen3-Embedding-0.6B@97b0c614 tokenizer.json",
+    "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "special_tokens": false,
+    "serialization": "per distinct document (first appearance): title line + Year line once; then each selected line; pieces tokenized separately and summed"
+  },
+  "token_budgets": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "primary_budget": 256,
+  "line_depths_diagnostic": [
+    1,
+    3,
+    5,
+    8,
+    16
+  ],
+  "deep_list": 300,
+  "pathfinder_native_ladder": [
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96,
+    128,
+    192,
+    256,
+    384,
+    512,
+    768,
+    1024,
+    1536,
+    2048
+  ],
+  "bootstrap": {
+    "utility": "ivik.evaluation.uncertainty.interval",
+    "replicates": 5000,
+    "seed": 20261202,
+    "unit": "world",
+    "level": 0.95
+  },
+  "scripts": [
+    "samples/experiment-005/005d/scripts/chronicle.py",
+    "samples/experiment-005/005d/scripts/measure.py",
+    "samples/experiment-005/005d/scripts/project.py",
+    "samples/experiment-005/005d/scripts/analyze.py",
+    "samples/experiment-005/005d/scripts/tables.py",
+    "samples/experiment-005/005d/scripts/run-evaluation.sh"
+  ],
+  "diagnostic_projections": [
+    "B-lex",
+    "C-lex",
+    "B-full",
+    "C-full"
+  ]
+}

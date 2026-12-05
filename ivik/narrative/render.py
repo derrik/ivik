@@ -22,19 +22,32 @@ LEVELS = ("variation", "distractors", "ambiguity", "coreference", "history",
 GENRES = ("chronicle", "biography", "letter", "record", "travel-log", "report",
           "journalism")
 LIMITS = {"standard": (200, 600), "long": (601, 1500)}
+# Publication timing (005D pre-freeze audit). "delayed" is the original
+# narrative-v1 behaviour: travel logs are dated to a seeded year and
+# biographies after the last event, so some timeless facts are published
+# later than in the template corpus. "matched" dates travel logs and
+# biographies at year 0 and describes the state at year 0 there, so every
+# fact the template corpus makes visible at year 0 is visible at year 0 in
+# the narrative corpus too (the paired factorial needs equal available
+# knowledge at each as_of).
+PUBLICATIONS = ("delayed", "matched")
 # (target low, target high, maximum words of fact sentences per document)
 TARGETS = {"standard": (215, 340, 380), "long": (680, 1100, 950)}
 _THE_TYPES = ("faction", "institution", "expedition")
 
 
 class NarrativeSettings:
-    def __init__(self, families="dev", doc_length="standard", **levels):
+    def __init__(self, families="dev", doc_length="standard",
+                 publication="delayed", **levels):
         if families not in ("dev", "heldout", "all"):
             raise RenderError("--families must be dev, heldout or all")
         if doc_length not in LIMITS:
             raise RenderError("--doc-length must be standard or long")
+        if publication not in PUBLICATIONS:
+            raise RenderError("--publication must be delayed or matched")
         self.families = families
         self.doc_length = doc_length
+        self.publication = publication
         self.levels = {}
         for level in LEVELS:
             value = levels.get(level, 1)
@@ -54,6 +67,10 @@ class NarrativeSettings:
                "variation": self.levels["variation"], "doc_length": self.doc_length}
         for level in ("distractors", "ambiguity", "coreference", "history", "conflicts"):
             out[level] = self.levels[level]
+        if self.publication != "delayed":
+            # Recorded only when it differs from narrative-v1's behaviour, so
+            # delayed (original) annotations stay byte-identical.
+            out["publication"] = self.publication
         return out
 
 
@@ -313,6 +330,7 @@ def _plan(ov, comp, settings, rng):
     docs = []
     final = ov.max_year + 1
     hist = settings.history
+    matched = settings.publication == "matched"
     world = ov.world
     claims = [c for c in ov.claims if c["truth"]]
 
@@ -352,6 +370,8 @@ def _plan(ov, comp, settings, rng):
     # Travel logs, one per system, at a seeded year.
     for system in world["systems"]:
         year = rng.randint(0, ov.max_year)
+        if matched:
+            year = 0
         units = [comp.fact(c, "state", year) for c in of(system["id"], "star")]
         planets = with_object("in_system", system["id"], year)
         if planets and rng.random() < 0.5:
@@ -390,25 +410,32 @@ def _plan(ov, comp, settings, rng):
 
     # Biographies (every character, including similar-name ones).
     every = [c["id"] for c in world["characters"]] + ov.similar
+    # Matched publication: a biography written at year 0 states only what
+    # holds at year 0; later claims reach the corpus through their own
+    # documents or the registry supplement.
+    bio = 0 if matched else final
+
+    def early(found):
+        return [c for c in found if c["valid_from"] <= bio] if matched else found
     for index, cid in enumerate(every):
         units = []
         for predicate in ("occupation", "member_of", "born_in", "alias"):
-            units += [comp.fact(c, "state", final) for c in of(cid, predicate)]
-        units += [comp.fact(c, "state", final) for c in of(cid, "lives_in", final)]
-        if hist >= 1:
+            units += [comp.fact(c, "state", bio) for c in early(of(cid, predicate))]
+        units += [comp.fact(c, "state", bio) for c in of(cid, "lives_in", bio)]
+        if hist >= 1 and not matched:
             ended = [c for c in of(cid, "lives_in") if c["valid_to"] is not None]
             units += [comp.fact(c, "past", final) for c in ended]
         for predicate in ("holds_office", "member_of_institution", "expedition_member"):
-            units += [comp.fact(c, "state", final) for c in of(cid, predicate)]
-        for claim in ov.claims_of(cid, "expedition_member"):
+            units += [comp.fact(c, "state", bio) for c in early(of(cid, predicate))]
+        for claim in early(ov.claims_of(cid, "expedition_member")):
             if ov.notes.get(claim["claim_id"]) == "hedged":
-                units.append(comp.fact(claim, "state", final, modality="hedged"))
+                units.append(comp.fact(claim, "state", bio, modality="hedged"))
         occupation = of(cid, "occupation")[0]["object"]
         if index < len(world["characters"]) and index % 3 == 0 and index != len(characters) - 1:
             heading = "The life of %s" % ov.name(cid)
         else:
             heading = title("biography", occupation=occupation)
-        docs.append(_Doc("biography", heading, final, units))
+        docs.append(_Doc("biography", heading, bio, units))
 
     # Scientific and institutional reports.
     for entity in [e for e in ov.entities if e["type"] == "expedition"]:
@@ -588,6 +615,8 @@ def render_narrative(world, settings=None):
     overlay = Overlay(world, settings.ambiguity, settings.conflicts)
     key = "%s:%s:%s:%s" % (world.get("seed", 0), settings.families, settings.doc_length,
                            ",".join(str(settings.levels[l]) for l in LEVELS))
+    if settings.publication != "delayed":
+        key += ":" + settings.publication
     rng = random.Random("ivik-narrative-render:" + key)
     comp = _Composer(overlay, settings, rng)
     final = overlay.max_year + 1

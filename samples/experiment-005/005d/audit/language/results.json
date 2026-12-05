@@ -1,0 +1,108 @@
+{
+ "studies": {
+  "built_with": "python3 ivik.py generate-benchmark --paired --publication matched --seed S --families F [--size 7 --mutations 6] --out DIR",
+  "dev": "seeds 1-10 (size 5, mutations 4) + 31,32 (size 7, mutations 6)",
+  "heldout": "same seeds",
+  "count": 24,
+  "working_tree": "uncommitted 005D corrections on top of 83e87af (ivik/narrative/study.py, render.py publication setting)"
+ },
+ "5a_claim_expression": {
+  "support_groups_checked": 14686,
+  "missing_subject": 0,
+  "missing_object": 0,
+  "predicate_cue_flags": 2856,
+  "predicate_cue_flags_explained_as_cue_list_gaps": 2856,
+  "modality_cue_flags": 67,
+  "modality_cue_flags_explained": 67,
+  "non_asserted_items": 309,
+  "non_asserted_items_with_wrapper": 309,
+  "asserted_items": 15440,
+  "asserted_items_with_hedge_quote_or_denial_cue": 0,
+  "pronoun_coreference_entities": 647,
+  "pronoun_gender_inconsistencies": 0,
+  "office_titles_unique_per_world": true,
+  "false_claims_with_asserted_evidence": "63 born_in items (by design: conflicts level, contradiction category)",
+  "manual_documents_read": 12
+ },
+ "5b_unannotated": {
+  "unannotated_sentences_naming_entity": 6230,
+  "skeletons": 8,
+  "skeletons_list": [
+   "The name <E> is written in a different hand at this point.",
+   "Someone has pencilled a question mark beside the name <E>.",
+   "The index of this volume lists <E> twice.",
+   "The copyist paused over the spelling of <E>.",
+   "A later reader underlined the name <E> in this copy.",
+   "An old catalogue card refers to <E> without further detail.",
+   "Dear <E>,",
+   "Yours, <E>"
+  ],
+  "accidental_claims": 0,
+  "unannotated_sentences_with_claim_literal": 0,
+  "similar_name_distractor_mentions": 106,
+  "titles_stating_occupation": 306,
+  "titles_occupation_correct": 306,
+  "titles_with_a_before_vowel": 71
+ },
+ "5c_dates": {
+  "evidence_items": 15749,
+  "dated_items": 1260,
+  "effective_from_after_document_year": 0,
+  "effective_to_after_document_year": 0,
+  "published_field_vs_year_line_mismatch": 0,
+  "text_date_vs_annotation_mismatch": 0,
+  "apparent_mismatches_explained": {
+   "office_title_prefix_items_carry_office_start_date": 58,
+   "before_year_N_end_forms": 19,
+   "number_word_parser_gap": 3
+  },
+  "text_years_after_document_year": 0
+ },
+ "6a_paraphrase": {
+  "pairs": 700,
+  "equivalent": 700,
+  "unparsed": 0,
+  "undated_pairs": 236,
+  "B_C_Bd_Cd_questions_byte_identical_to_control_A": true,
+  "type_constraint_loosened": {
+   "control: 'under whose control was X' (faction->whose)": 20,
+   "residence.control: 'who had control of ...' (faction->who)": 22,
+   "residence: 'where was X making a home' / 'where could X be found living' (settlement->where)": 72
+  }
+ },
+ "6b_family_separation": {
+  "claim_skeletons": {
+   "dev-narrative": 102,
+   "dev-plain": 92,
+   "held-archival": 61,
+   "held-gazette": 59
+  },
+  "claim_skeletons_shared_dev_heldout": 0,
+  "filler_distractor_framing": "shared pool, not family-specific (9335 identical unannotated sentences; only family-only sentence with count>=8 is random filler)",
+  "titles_shared": "40/40 identical title skeletons in dev and heldout",
+  "question_forms_shared": {
+   "control": "19/19",
+   "A": "69/69",
+   "v4": "310 shared (dev 391, heldout 383 distinct masked forms)"
+  }
+ },
+ "6c_isolation": {
+  "public_files_scanned": 9913,
+  "entity_or_claim_ids": 0,
+  "idlike_tokens": 0,
+  "family_labels_or_annotation_vocabulary": 0,
+  "public_question_keys": [
+   "as_of",
+   "category",
+   "id",
+   "question"
+  ],
+  "public_filenames": "doc-NNNN.md and questions.json only; numbering follows publication-year order",
+  "worker_copy": "CandidateProcess.ingest copies only corpus/*.md (symlinks rejected); search/answer send only question text (term) and as_of",
+  "B_vs_Bdelayed_identical_documents": 0,
+  "B_docs": 1424,
+  "Bdelayed_docs": 1427,
+  "evidence_items_same_claim_same_text": "2220 of 7495 matched (30%)",
+  "cause": "ivik/narrative/render.py:619 appends ':matched' to the RNG key, so the matched corpus is an independent realization"
+ }
+}

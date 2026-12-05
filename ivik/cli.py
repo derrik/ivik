@@ -235,7 +235,7 @@ def _render_narrative(args):
 
 # Options that only mean something with, or only without, --paired.
 _PAIRED_ONLY = ("seed", "size", "mutations", "families", "doc_length",
-                ) + _LEVEL_OPTIONS
+                "publication") + _LEVEL_OPTIONS
 _UNPAIRED_ONLY = ("world", "annotations", "corpus",
                   "question_style", "max_hops")
 
@@ -244,6 +244,7 @@ def _generate_paired(args):
     from ivik.benchmark import BenchmarkError
     from ivik.narrative.benchmark import BenchmarkV4Error
     from ivik.narrative.paired import PairedError, build_paired
+    from ivik.narrative.study import build_study
     from ivik.render import RenderError
     from ivik.world import WorldError
     for dest in _UNPAIRED_ONLY:
@@ -256,11 +257,18 @@ def _generate_paired(args):
         raise CLIError("the following arguments are required: %s"
                        % ", ".join(missing))
     settings = _narrative_settings(args)
+    # 005D audit: --publication matched builds the corrected study (matched
+    # factorial plus delayed realism conditions); without it the original
+    # five-condition layout is built unchanged.
+    if args.publication not in (None, "matched"):
+        raise CLIError("--publication must be matched (the original layout "
+                       "is built without it)")
+    builder = build_study if args.publication == "matched" else build_paired
     if os.path.exists(args.out) and (
             not os.path.isdir(args.out) or os.listdir(args.out)):
         raise CLIError("--out must be empty or absent")
     try:
-        summaries, pairs = build_paired(
+        summaries, pairs = builder(
             args.out, args.seed, 5 if args.size is None else args.size,
             4 if args.mutations is None else args.mutations,
             args.per_category, settings)
@@ -854,6 +862,9 @@ def build_parser():
                    help="build a paired representation study from --seed")
     for name in ("--seed", "--size", "--mutations"):
         p.add_argument(name, type=int)
+    p.add_argument("--publication",
+                   help="with --paired: 'matched' builds the corrected 005D "
+                        "study (matched factorial + delayed realism)")
     p.add_argument("--families")
     p.add_argument("--doc-length")
     for level in _LEVEL_OPTIONS:

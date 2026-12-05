@@ -1,0 +1,5720 @@
+{
+ "date_counts": {},
+ "dates": {},
+ "flag_reasons": {
+  "modality_cue:denied": 10,
+  "modality_cue:disputed": 47,
+  "modality_cue:hedged": 10,
+  "predicate_cue": 2856
+ },
+ "flagged_examples": {
+  "alias|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0139",
+     "documented": true,
+     "object": "Miyior",
+     "predicate": "alias",
+     "subject": "chr-011",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0010.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Miyior when they mean Rougun Drougraenix."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0140",
+     "documented": true,
+     "object": "Snuteepla",
+     "predicate": "alias",
+     "subject": "chr-013",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Snuteepla when they mean Rumae Tremobos."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0141",
+     "documented": true,
+     "object": "Noaje",
+     "predicate": "alias",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0027.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Noaje when they mean Hiru Shuhohei."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0135",
+     "documented": true,
+     "object": "Leeska",
+     "predicate": "alias",
+     "subject": "chr-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0029.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Leeska when they mean Tubilaem Rialu."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0145",
+     "documented": true,
+     "object": "Plaiglon",
+     "predicate": "alias",
+     "subject": "set-005",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0049.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Plaiglon when they mean Taevor."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0148",
+     "documented": true,
+     "object": "Yeskal",
+     "predicate": "alias",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0049.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Plenty of people simply say Yeskal when they mean the Traezamix Dominion."
+   }
+  ],
+  "born_in|dev-narrative|disputed": [
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "born_in",
+     "subject": "chr-001",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0049.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-1",
+    "text": "One account holds that Neyerk was the birthplace of Beidom Keidian; others firmly reject it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "born_in",
+     "subject": "chr-018",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0054.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-10",
+    "text": "One account holds that it was in Sifos that Stiafas Gritriadei was born; others firmly reject it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "born_in",
+     "subject": "chr-004",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0054.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-10",
+    "text": "One account holds that it was in Sifos that Zoukrou Draevriakiam was born; others firmly reject it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "born_in",
+     "subject": "chr-018",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0029.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-10",
+    "text": "One account holds that it was in Sifos that Stiafas Gritriadei was born; others firmly reject it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "born_in",
+     "subject": "chr-004",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0029.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-10",
+    "text": "One account holds that Sifos was the birthplace of Zoukrou Draevriakiam; others firmly reject it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "born_in",
+     "subject": "chr-019",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0049.md",
+    "problems": [
+     "modality_cue:disputed"
+    ],
+    "study": "lang-dev-2",
+    "text": "One account holds that it was in Kigoun that Naepaer Briasheshos was born; others firmly reject it."
+   }
+  ],
+  "born_in|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0180",
+     "documented": true,
+     "object": "set-004",
+     "predicate": "born_in",
+     "subject": "chr-005",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0001.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Cleephee first saw daylight in Nuzaethou."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0181",
+     "documented": true,
+     "object": "set-007",
+     "predicate": "born_in",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0002.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kreigae Fiahil first saw daylight in Tidith."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0186",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "born_in",
+     "subject": "chr-011",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0010.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Rougun Drougraenix first saw daylight in Meizoshas."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0177",
+     "documented": true,
+     "object": "set-007",
+     "predicate": "born_in",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0014.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kriakroth Griapeith first saw daylight in Tidith."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0194",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "born_in",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0016.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Fothakeil Brougromaeth first saw daylight in Taevor."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0184",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "born_in",
+     "subject": "chr-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0018.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Grokes Drudruth first saw daylight in Kaepekir."
+   }
+  ],
+  "born_in|held-gazette|disputed": [
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "born_in",
+     "subject": "chr-016",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Some folks insist that Drokuvei Stoneth first saw daylight in Feina, and a good many others call that nonsense."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "born_in",
+     "subject": "chr-001",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Some folks insist that Beidom Keidian first saw daylight in Meizoshas, and a good many others call that nonsense."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "born_in",
+     "subject": "chr-016",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0033.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Some folks insist that Drokuvei Stoneth first saw daylight in Feina, and a good many others call that nonsense."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "born_in",
+     "subject": "chr-019",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0049.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-2",
+    "text": "Some folks insist that Plimosk first saw daylight in Kigoun, and a good many others call that nonsense."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "born_in",
+     "subject": "chr-009",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0054.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-3",
+    "text": "Some folks insist that Mefloagloa first saw daylight in Tesni, and a good many others call that nonsense."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0207",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "born_in",
+     "subject": "chr-009",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:disputed"
+    ],
+    "study": "lang-heldout-3",
+    "text": "Some folks insist that Vehei Vriafidaeth first saw daylight in Trupia, and a good many others call that nonsense."
+   }
+  ],
+  "controlled_by|dev-narrative|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0066",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-009",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0039.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "When the year 4 came, the Siasax Collective lost Briaduho to the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0041",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "When the year 8 came, the Siasax Collective lost Feina to the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0041",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0026.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "When the year 8 came, the Siasax Collective lost Feina to the Yeskal."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0052",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-005",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0034.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-10",
+    "text": "When the year 1 came, the Kiathovreir Collective lost Veizaer to the Ciogloasnem."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0021",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-005",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0034.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-10",
+    "text": "When the year 1 came, the Kiathovreir Collective lost Taetri to the Ciogloasnem."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0061",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "set-008",
+     "truth": true,
+     "valid_from": 11,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-2",
+    "text": "When the year 11 came, the Bavral Directorate lost Kigoun to the Sima Syndicate."
+   }
+  ],
+  "controlled_by|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0041",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "In the eighth year, dominion over Feina was surrendered by the Siasax Collective and assumed by the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0009",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-001",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "In the eighth year, dominion over Maemozu was surrendered by the Siasax Collective and assumed by the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0040",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 8
+    },
+    "corpus": "matched",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Dominion over Feina lay with the Siasax Collective until the eighth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0066",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-009",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0014.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "In the fourth year, dominion over Briaduho was surrendered by the Siasax Collective and assumed by the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0033",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "pla-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 4
+    },
+    "corpus": "delayed",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Dominion over Drateiheix lay with the Siasax Collective until the fourth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0021",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-005",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0034.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "In the first year, dominion over Taetri was surrendered by the Kiathovreir Collective and assumed by the Troufith Union."
+   }
+  ],
+  "controlled_by|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0033",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "pla-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 4
+    },
+    "corpus": "matched",
+    "document": "doc-0007.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Siasax Collective runs Drateiheix."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0024",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-006",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0008.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Traezamix Dominion runs Thathar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0018",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-004",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0011.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Traezamix Dominion runs Doumiavil."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0030",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "pla-008",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0015.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Yeskal runs Shaekraeth."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0056",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-006",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Traezamix Dominion runs Vreilia."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0069",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-010",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0023.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "These days the Traezamix Dominion runs Fupis."
+   }
+  ],
+  "controlled_by|held-gazette|quoted": [
+   {
+    "claim": {
+     "claim_id": "clm-0066",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-009",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0040.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "\"These days the Traezamix Dominion runs Briaduho,\" Braeda Vraezial told us."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0052",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-005",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0009.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "\"These days the Troufith Union runs Veizaer,\" Stiafas Gritriadei told us."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0067",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "set-010",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-5",
+    "text": "\"These days the Steiful Directorate runs Nurim,\" Tresas Reihaem told us."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0063",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-007",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0040.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-8",
+    "text": "\"These days the Krepe Syndicate runs Thiasouman,\" Zomeilaeth Giafim told us."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0059",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "controlled_by",
+     "subject": "set-006",
+     "truth": true,
+     "valid_from": 11,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0048.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-8",
+    "text": "\"These days the Vohiakrous Assembly runs Goubrith,\" Serafil Matraen told us."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0063",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "controlled_by",
+     "subject": "set-007",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0017.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-8",
+    "text": "\"These days the Krepe Syndicate runs Thiasouman,\" Houdoum Truviakraem told us."
+   }
+  ],
+  "diplomatic_relation|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0035.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Loaliclisk and the Traezamix Dominion are on speaking terms."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0202",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0016.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "The Kiathovreir Collective and the Troufith Union are on speaking terms."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0041.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "The Glulucli and the Bavral Directorate are on speaking terms."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0017.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "The Sima Syndicate and the Bavral Directorate are on speaking terms."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "The Glulucli and the Bavral Directorate are on speaking terms."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "diplomatic_relation",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 8,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0044.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-3",
+    "text": "The Taflu and the Neipeil Concord are on speaking terms."
+   }
+  ],
+  "expedition_member|dev-plain|hedged": [
+   {
+    "claim": {
+     "claim_id": "clm-0153",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0027.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-1",
+    "text": "It is possible that Fothakeil Brougromaeth was a member of the Yeslio Expedition."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 9,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0048.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-2",
+    "text": "It is possible that Griager Grazas was a member of the Fliogle Expedition."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-016",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0049.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-3",
+    "text": "It is possible that Miavriveith Briahi was a member of the Bloaclum Expedition."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0155",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0042.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-8",
+    "text": "It is possible that Bogru Zougrum joined the Weeslu Expedition in year 3."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0043.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-9",
+    "text": "It is possible that Kribu Theigria was a member of the Clusnegliol Expedition."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0215",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-023",
+     "truth": true,
+     "valid_from": 9,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0048.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-dev-big32",
+    "text": "It is possible that Thougei Neimoun was a member of the Glamerur Expedition."
+   }
+  ],
+  "expedition_member|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0154",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-007",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0046.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The roster of the Yeslio Expedition lists Tekreimer Peigour."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0157",
+     "documented": true,
+     "object": "exp-002",
+     "predicate": "expedition_member",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The roster of the Wiwoalair Expedition lists Febapaeth Heshae, Tekreimer Peigour and Kriakroth Griapeith."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0158",
+     "documented": true,
+     "object": "exp-002",
+     "predicate": "expedition_member",
+     "subject": "chr-007",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The roster of the Wiwoalair Expedition lists Febapaeth Heshae, Tekreimer Peigour and Kriakroth Griapeith."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0159",
+     "documented": true,
+     "object": "exp-002",
+     "predicate": "expedition_member",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The roster of the Wiwoalair Expedition lists Febapaeth Heshae, Tekreimer Peigour and Kriakroth Griapeith."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0159",
+     "documented": true,
+     "object": "exp-002",
+     "predicate": "expedition_member",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0035.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kriakroth Griapeith is listed on the roster of the Wiwoalair Expedition."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0157",
+     "documented": true,
+     "object": "exp-002",
+     "predicate": "expedition_member",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Stiafas Gritriadei is listed on the roster of the Mijem Expedition."
+   }
+  ],
+  "expedition_member|held-archival|hedged": [
+   {
+    "claim": {
+     "claim_id": "clm-0153",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "It may be that Fothakeil Brougromaeth is listed on the roster of the Yeslio Expedition, though the record is uncertain."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0053.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "It may be that Gruzeis Greilum is listed on the roster of the Chiocaiyi Expedition, though the record is uncertain."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 9,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0030.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "It may be that Griager Grazas is listed on the roster of the Fliogle Expedition, though the record is uncertain."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-4",
+    "text": "It may be that Sleenior is listed on the roster of the Ploaflai Expedition, though the record is uncertain."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0047.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-6",
+    "text": "It may be that Phaphai is listed on the roster of the Toareem Expedition, though the record is uncertain."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-017",
+     "truth": true,
+     "valid_from": 13,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0027.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-7",
+    "text": "It may be that Kroustaefu Kiafuber is listed on the roster of the Nuskork Expedition, though the record is uncertain."
+   }
+  ],
+  "expedition_member|held-gazette|hedged": [
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-016",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0039.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-heldout-3",
+    "text": "Word on the street is that Miavriveith Briahi went along with the Bloaclum Expedition, but nobody will swear to it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0040.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-heldout-5",
+    "text": "Word on the street is that Dregria Devriam went along with the Nigloand Expedition, but nobody will swear to it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0034.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-heldout-9",
+    "text": "Word on the street is that Nilind went along with the Clusnegliol Expedition, but nobody will swear to it."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0214",
+     "documented": true,
+     "object": "exp-001",
+     "predicate": "expedition_member",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 20,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0043.md",
+    "problems": [
+     "modality_cue:hedged"
+    ],
+    "study": "lang-heldout-big31",
+    "text": "Word on the street is that Pohiazor Riarum went along with the Flujiquond Expedition, but nobody will swear to it."
+   }
+  ],
+  "holds_office|dev-narrative|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0163",
+     "documented": true,
+     "object": "First Surveyor",
+     "predicate": "holds_office",
+     "subject": "chr-013",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0029.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Snuteepla took up the post of First Surveyor."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0165",
+     "documented": true,
+     "object": "Senior Magistrate",
+     "predicate": "holds_office",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Beidom Keidian took up the post of Senior Magistrate."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0165",
+     "documented": true,
+     "object": "Senior Magistrate",
+     "predicate": "holds_office",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Beidom Keidian took up the post of Senior Magistrate."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0041.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Kreigae Fiahil took up the post of Chief Registrar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0164",
+     "documented": true,
+     "object": "Harbour Warden",
+     "predicate": "holds_office",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0041.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Daekrim Huniam took up the post of Harbour Warden."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0164",
+     "documented": true,
+     "object": "Harbour Warden",
+     "predicate": "holds_office",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0050.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Daekrim Huniam took up the post of Harbour Warden."
+   }
+  ],
+  "holds_office|dev-plain|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0161",
+     "documented": true,
+     "object": "Keeper of Charts",
+     "predicate": "holds_office",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0053.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Braeda Vraezial became Keeper of Charts in year 1."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0053.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Kreigae Fiahil became Chief Registrar in year 3."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0163",
+     "documented": true,
+     "object": "First Surveyor",
+     "predicate": "holds_office",
+     "subject": "chr-013",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0053.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Rumae Tremobos became First Surveyor in year 6."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0163",
+     "documented": true,
+     "object": "First Surveyor",
+     "predicate": "holds_office",
+     "subject": "chr-013",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0029.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Rumae Tremobos became First Surveyor in year 6."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Kreigae Fiahil became Chief Registrar in year 3."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Kreigae Fiahil became Chief Registrar in year 3."
+   }
+  ],
+  "holds_office|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0048.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kreigae Fiahil is the one wearing the chain of Chief Registrar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0165",
+     "documented": true,
+     "object": "Senior Magistrate",
+     "predicate": "holds_office",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0048.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Beidom Keidian is the one wearing the chain of Senior Magistrate."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0161",
+     "documented": true,
+     "object": "Keeper of Charts",
+     "predicate": "holds_office",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0030.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Braeda Vraezial is the one wearing the chain of Keeper of Charts."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kreigae Fiahil is the one wearing the chain of Chief Registrar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0161",
+     "documented": true,
+     "object": "Keeper of Charts",
+     "predicate": "holds_office",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Braeda Vraezial is the one wearing the chain of Keeper of Charts."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0162",
+     "documented": true,
+     "object": "Chief Registrar",
+     "predicate": "holds_office",
+     "subject": "chr-006",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kreigae Fiahil is the one wearing the chain of Chief Registrar."
+   }
+  ],
+  "led_by|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0132",
+     "documented": true,
+     "object": "chr-004",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": 6
+    },
+    "corpus": "matched",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Greithein Vrafi presided over the Traezamix Dominion until the sixth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0133",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0045.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Traezamix Dominion is presided over by Drokuvei Stoneth."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0131",
+     "documented": true,
+     "object": "chr-018",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 3
+    },
+    "corpus": "delayed",
+    "document": "doc-0005.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Traezamix Dominion is presided over by Daekrim Huniam."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0131",
+     "documented": true,
+     "object": "chr-018",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 3
+    },
+    "corpus": "delayed",
+    "document": "doc-0013.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Daekrim Huniam presided over the Yeskal until the third year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0133",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0023.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Yeskal is presided over by Drokuvei Stoneth."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0128",
+     "documented": true,
+     "object": "chr-019",
+     "predicate": "led_by",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 6
+    },
+    "corpus": "matched",
+    "document": "doc-0040.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Zouridiath Staegre presided over the Kiathovreir Collective until the sixth year."
+   }
+  ],
+  "led_by|held-archival|quoted": [
+   {
+    "claim": {
+     "claim_id": "clm-0133",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0045.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Thus wrote Fothakeil Brougromaeth: \"The Traezamix Dominion is presided over by Drokuvei Stoneth.\""
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0133",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0023.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Thus wrote Kreigae Fiahil: \"The Traezamix Dominion is presided over by Drokuvei Stoneth.\""
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0129",
+     "documented": true,
+     "object": "chr-015",
+     "predicate": "led_by",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": 10
+    },
+    "corpus": "matched",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-4",
+    "text": "Thus wrote Viluthei Kineis: \"The Maclair is presided over by Trahei Braetru.\""
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0132",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0041.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-4",
+    "text": "Thus wrote Gaeshias Zebrobruth: \"The Blilund is presided over by Broutre Fuha.\""
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0131",
+     "documented": true,
+     "object": "chr-005",
+     "predicate": "led_by",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0016.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-5",
+    "text": "Thus wrote Rusiviam Draezikiam: \"The Morol is presided over by Dravoul Grekron.\""
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0129",
+     "documented": true,
+     "object": "chr-005",
+     "predicate": "led_by",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0015.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-6",
+    "text": "Thus wrote Hozouzoux Thepaer: \"The Kraelux Union is presided over by Pishian Stivil.\""
+   }
+  ],
+  "led_by|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0132",
+     "documented": true,
+     "object": "chr-004",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": 6
+    },
+    "corpus": "matched",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Greithein Vrafi took over the Traezamix Dominion from Daekrim Huniam three years after the founding."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0131",
+     "documented": true,
+     "object": "chr-018",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 3
+    },
+    "corpus": "matched",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Daekrim Huniam ran the Traezamix Dominion right up until three years after the founding."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0132",
+     "documented": true,
+     "object": "chr-004",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": 6
+    },
+    "corpus": "delayed",
+    "document": "doc-0013.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Greithein Vrafi took over the Traezamix Dominion from Daekrim Huniam three years after the founding."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0133",
+     "documented": true,
+     "object": "chr-016",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0020.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Drokuvei Stoneth took over the Traezamix Dominion from Greithein Vrafi six years after the founding."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0132",
+     "documented": true,
+     "object": "chr-004",
+     "predicate": "led_by",
+     "subject": "fac-002",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": 6
+    },
+    "corpus": "delayed",
+    "document": "doc-0020.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Greithein Vrafi ran the Traezamix Dominion right up until six years after the founding."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0129",
+     "documented": true,
+     "object": "chr-001",
+     "predicate": "led_by",
+     "subject": "fac-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": 11
+    },
+    "corpus": "matched",
+    "document": "doc-0040.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Leme took over the Kiathovreir Collective from Zouridiath Staegre six years after the founding."
+   }
+  ],
+  "lives_in|dev-narrative|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0126",
+     "documented": true,
+     "object": "set-008",
+     "predicate": "lives_in",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0010.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Meizoshas were Fothakeil Brougromaeth."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0075",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "lives_in",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0024.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Feina were Kriakroth Griapeith and Maefu Faemiar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0105",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "lives_in",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0024.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Feina were Kriakroth Griapeith and Maefu Faemiar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0081",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "lives_in",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0027.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Kaepekir were Greithein Vrafi."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0102",
+     "documented": true,
+     "object": "set-004",
+     "predicate": "lives_in",
+     "subject": "chr-011",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0027.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Nuzaethou were Rougun Drougraenix."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0129",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "lives_in",
+     "subject": "chr-020",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0006.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Among those living in Taevor were Vaedrubro Shaekein."
+   }
+  ],
+  "lives_in|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0105",
+     "documented": true,
+     "object": "set-002",
+     "predicate": "lives_in",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": 5
+    },
+    "corpus": "matched",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "Vratria Shathus dwelt in Skaigla until the fifth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0097",
+     "documented": true,
+     "object": "set-006",
+     "predicate": "lives_in",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 9
+    },
+    "corpus": "matched",
+    "document": "doc-0044.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "Staezix Gidria dwelt in Shaehaer until the ninth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0104",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "lives_in",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 2
+    },
+    "corpus": "delayed",
+    "document": "doc-0009.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "Vratria Shathus dwelt in Bouheim until the second year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0095",
+     "documented": true,
+     "object": "set-007",
+     "predicate": "lives_in",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 5
+    },
+    "corpus": "delayed",
+    "document": "doc-0014.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-3",
+    "text": "Bratria Broustaes dwelt in Griabre until the fifth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0123",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "lives_in",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 8
+    },
+    "corpus": "delayed",
+    "document": "doc-0021.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-3",
+    "text": "Voustoth Breibouvres dwelt in Kraebiam until the eighth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0112",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "lives_in",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": 10
+    },
+    "corpus": "matched",
+    "document": "doc-0045.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-5",
+    "text": "Broupi Steithaex dwelt in Livris until the tenth year."
+   }
+  ],
+  "lives_in|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0129",
+     "documented": true,
+     "object": "set-005",
+     "predicate": "lives_in",
+     "subject": "chr-020",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Taevor include Vaedrubro Shaekein."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0072",
+     "documented": true,
+     "object": "set-006",
+     "predicate": "lives_in",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Vreilia include Beidom Keidian, Grokes Drudruth and Hiru Shuhohei."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0096",
+     "documented": true,
+     "object": "set-006",
+     "predicate": "lives_in",
+     "subject": "chr-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Vreilia include Beidom Keidian, Grokes Drudruth and Hiru Shuhohei."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0114",
+     "documented": true,
+     "object": "set-006",
+     "predicate": "lives_in",
+     "subject": "chr-015",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Vreilia include Beidom Keidian, Grokes Drudruth and Hiru Shuhohei."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0075",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "lives_in",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0031.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Feina include Kriakroth Griapeith and Maefu Faemiar."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0105",
+     "documented": true,
+     "object": "set-001",
+     "predicate": "lives_in",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0031.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The neighbours in Feina include Kriakroth Griapeith and Maefu Faemiar."
+   }
+  ],
+  "located_in|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0149",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "located_in",
+     "subject": "ins-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Head to Kaepekir if you want the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0150",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "located_in",
+     "subject": "ins-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0055.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Head to Fupis if you want the Lagleen Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0150",
+     "documented": true,
+     "object": "set-010",
+     "predicate": "located_in",
+     "subject": "ins-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0027.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Head to Fupis if you want the Lagleen Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0149",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "located_in",
+     "subject": "ins-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Head to Kaepekir if you want the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "located_in",
+     "subject": "ins-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0040.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Head to Kaepekir if you want the Snuclion Observatory."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0148",
+     "documented": true,
+     "object": "set-002",
+     "predicate": "located_in",
+     "subject": "ins-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Head to Stidrou if you want the Phula Academy."
+   }
+  ],
+  "member_of_institution|dev-narrative|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0166",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Kriakroth Griapeith was admitted to the Snuclion Observatory in the year 5."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0171",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Maefu Faemiar was admitted to the Snuclion Observatory in the year 4."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0172",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0055.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Febapaeth Heshae was admitted to the Yocand Academy in the year 1."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0167",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0033.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Greithein Vrafi was admitted to the Yocand Academy in the year 3."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0173",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-016",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Drokuvei Stoneth was admitted to the Snuclion Observatory in the year 5."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0174",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0050.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Daekrim Huniam took up the post of Harbour Warden. The Harbour Warden was admitted to the Yocand Academy in the year 2."
+   }
+  ],
+  "member_of_institution|dev-narrative|denied": [
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-001",
+     "truth": false,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0035.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-3",
+    "text": "Whatever the gossip, it was never the case that Hiapeinoul Vuviadia was admitted to the Roriosloan Archive in the year 2."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-006",
+     "truth": false,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0053.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-7",
+    "text": "Whatever the gossip, it was never the case that Bikrou Trougraeheix was admitted to the Jiolen Academy in the year 3."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-006",
+     "truth": false,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0031.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-7",
+    "text": "Whatever the gossip, it was never the case that Bikrou Trougraeheix was admitted to the Jiolen Academy in the year 3."
+   }
+  ],
+  "member_of_institution|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0166",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0035.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kriakroth Griapeith was received into the Snuclion Observatory in the fifth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0172",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0036.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Febapaeth Heshae was received into the Yocand Academy in the first year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0169",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-008",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0042.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Bafia Lokria was received into the Yocand Academy in the second year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0175",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Stiafas Gritriadei was received into the Phula Academy in the fourth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0173",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 12,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0055.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Trodru Kiastogeith bears the office of Chief Registrar. The Chief Registrar was received into the Flainiom Observatory in the twelfth year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0173",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 12,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0028.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Trodru Kiastogeith was received into the Flainiom Observatory in the twelfth year."
+   }
+  ],
+  "member_of_institution|held-archival|denied": [
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-008",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0051.md",
+    "problems": [
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The rolls refute the claim that Bafia Lokria is enrolled in the Snuclion Observatory."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": false,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0050.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-2",
+    "text": "The rolls refute the claim that Zigatom Togiadror was received into the Clucior Archive in the third year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-001",
+     "truth": false,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0054.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-3",
+    "text": "The rolls refute the claim that Hiapeinoul Vuviadia was received into the Roriosloan Archive in the second year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-001",
+     "truth": false,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-3",
+    "text": "The rolls refute the claim that Hiapeinoul Vuviadia was received into the Roriosloan Archive in the second year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-009",
+     "truth": false,
+     "valid_from": 11,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0049.md",
+    "problems": [
+     "predicate_cue",
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-4",
+    "text": "The rolls refute the claim that Batraedroum Shoutrous was received into the Clioskoaceem Academy in the eleventh year."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0206",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-020",
+     "truth": false,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0048.md",
+    "problems": [
+     "modality_cue:denied"
+    ],
+    "study": "lang-heldout-6",
+    "text": "The rolls refute the claim that Brathoul Buvres is enrolled in the Fleecleer Archive."
+   }
+  ],
+  "member_of_institution|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0166",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 5,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0050.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kriakroth Griapeith holds a card from the Snuclion Observatory."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0171",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0050.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Maefu Faemiar holds a card from the Snuclion Observatory."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0167",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-004",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Greithein Vrafi holds a card from the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0172",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": true,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Febapaeth Heshae holds a card from the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0174",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-018",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Daekrim Huniam holds a card from the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0170",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-010",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0055.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Braeda Vraezial holds a card from the Lagleen Archive."
+   }
+  ],
+  "member_of_institution|held-gazette|denied": [
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-003",
+     "predicate": "member_of_institution",
+     "subject": "chr-008",
+     "truth": false,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0033.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Forget the gossip: it is simply false that Bafia Lokria holds a card from the Snuclion Observatory."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0210",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-007",
+     "truth": false,
+     "valid_from": 10,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Forget the gossip: it is simply false that Gradaes Trikem holds a card from the Raiflark Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0210",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-007",
+     "truth": false,
+     "valid_from": 10,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0031.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Forget the gossip: it is simply false that Gradaes Trikem holds a card from the Raiflark Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "member_of_institution",
+     "subject": "chr-014",
+     "truth": false,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0049.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-2",
+    "text": "Forget the gossip: it is simply false that Zigatom Togiadror holds a card from the Clucior Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0209",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-009",
+     "truth": false,
+     "valid_from": 11,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-4",
+    "text": "Forget the gossip: it is simply false that Snaineeni holds a card from the Clioskoaceem Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0208",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "member_of_institution",
+     "subject": "chr-004",
+     "truth": false,
+     "valid_from": 1,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0052.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-5",
+    "text": "Forget the gossip: it is simply false that Kogribrath Kahel holds a card from the Snoabler Academy."
+   }
+  ],
+  "member_of|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0092",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "member_of",
+     "subject": "chr-008",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0012.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Bafia Lokria carries the colours of the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0074",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "member_of",
+     "subject": "chr-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0014.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Kriakroth Griapeith carries the colours of the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0125",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "member_of",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0016.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Fothakeil Brougromaeth carries the colours of the Siasax Collective."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0116",
+     "documented": true,
+     "object": "fac-002",
+     "predicate": "member_of",
+     "subject": "chr-016",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0017.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Drokuvei Stoneth carries the colours of the Traezamix Dominion."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0095",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "member_of",
+     "subject": "chr-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0018.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Grokes Drudruth carries the colours of the Siasax Collective."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0107",
+     "documented": true,
+     "object": "fac-001",
+     "predicate": "member_of",
+     "subject": "chr-013",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0019.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Rumae Tremobos carries the colours of the Siasax Collective."
+   }
+  ],
+  "occupation|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0082",
+     "documented": true,
+     "object": "smuggler",
+     "predicate": "occupation",
+     "subject": "chr-005",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0001.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Naetreir Raegun is entered in the rolls by the calling of smuggler."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0070",
+     "documented": true,
+     "object": "engineer",
+     "predicate": "occupation",
+     "subject": "chr-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0004.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Beidom Keidian is entered in the rolls by the calling of engineer."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0103",
+     "documented": true,
+     "object": "soldier",
+     "predicate": "occupation",
+     "subject": "chr-012",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0005.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Maefu Faemiar is entered in the rolls by the calling of soldier."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0091",
+     "documented": true,
+     "object": "smuggler",
+     "predicate": "occupation",
+     "subject": "chr-008",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0012.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Bafia Lokria is entered in the rolls by the calling of smuggler."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0124",
+     "documented": true,
+     "object": "merchant",
+     "predicate": "occupation",
+     "subject": "chr-019",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0016.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Fothakeil Brougromaeth is entered in the rolls by the calling of merchant."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0115",
+     "documented": true,
+     "object": "archivist",
+     "predicate": "occupation",
+     "subject": "chr-016",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0017.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Drokuvei Stoneth is entered in the rolls by the calling of archivist."
+   }
+  ],
+  "settlement_kind|dev-narrative|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0064",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0008.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Briaduho has long been a citadel."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0053",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-006",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0029.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-2",
+    "text": "Shaehaer has long been a citadel."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0043",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0004.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-3",
+    "text": "Thakragral has long been a citadel."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0062",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-009",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0023.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-5",
+    "text": "Sapaex has long been a citadel."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0064",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-010",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0001.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-9",
+    "text": "Those who know Dreitekeith describe it as a citadel."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0091",
+     "documented": true,
+     "object": "citadel",
+     "predicate": "settlement_kind",
+     "subject": "set-013",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0026.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-big31",
+    "text": "Those who know Daemouvi describe it as a citadel."
+   }
+  ],
+  "sponsored_by|held-archival|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0156",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "sponsored_by",
+     "subject": "exp-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0041.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Wiwoalair Expedition was furnished by the Lagleen Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "sponsored_by",
+     "subject": "exp-001",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0046.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Yeslio Expedition was furnished by the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0152",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "sponsored_by",
+     "subject": "exp-001",
+     "truth": true,
+     "valid_from": 7,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0022.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "The Yeslio Expedition was furnished by the Yocand Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "sponsored_by",
+     "subject": "exp-001",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0038.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "The Chiocaiyi Expedition was furnished by the Phula Academy."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0156",
+     "documented": true,
+     "object": "ins-002",
+     "predicate": "sponsored_by",
+     "subject": "exp-002",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0012.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "The Mijem Expedition was furnished by the Raiflark Archive."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0151",
+     "documented": true,
+     "object": "ins-001",
+     "predicate": "sponsored_by",
+     "subject": "exp-001",
+     "truth": true,
+     "valid_from": 3,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0014.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "The Chiocaiyi Expedition was furnished by the Phula Academy."
+   }
+  ],
+  "star|held-gazette|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0003",
+     "documented": true,
+     "object": "white dwarf",
+     "predicate": "star",
+     "subject": "sys-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0008.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Look up from Vastour and you will see a white dwarf."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0002",
+     "documented": true,
+     "object": "red dwarf",
+     "predicate": "star",
+     "subject": "sys-002",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0011.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Look up from Brialeth and you will see a red dwarf."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0004",
+     "documented": true,
+     "object": "binary pair",
+     "predicate": "star",
+     "subject": "sys-004",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0015.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Look up from Gaebabei and you will see a binary pair."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0003",
+     "documented": true,
+     "object": "white dwarf",
+     "predicate": "star",
+     "subject": "sys-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0011.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-1",
+    "text": "Look up from Vastour and you will see a white dwarf."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0003",
+     "documented": true,
+     "object": "binary pair",
+     "predicate": "star",
+     "subject": "sys-003",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0006.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Look up from Vitraes and you will see a binary pair."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0001",
+     "documented": true,
+     "object": "orange dwarf",
+     "predicate": "star",
+     "subject": "sys-001",
+     "truth": true,
+     "valid_from": 0,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0033.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-heldout-10",
+    "text": "Look up from Diathalouth and you will see an orange dwarf."
+   }
+  ],
+  "trades_with|dev-plain|asserted": [
+   {
+    "claim": {
+     "claim_id": "clm-0196",
+     "documented": true,
+     "object": "set-002",
+     "predicate": "trades_with",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 4,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0013.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Feina began trading with Zanor in year 4."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0200",
+     "documented": true,
+     "object": "set-009",
+     "predicate": "trades_with",
+     "subject": "set-004",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0018.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Nuzaethou began trading with Briaduho in year 6."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0199",
+     "documented": true,
+     "object": "set-003",
+     "predicate": "trades_with",
+     "subject": "set-002",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0023.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-1",
+    "text": "Yoapliochaim began trading with Kaepekir in year 6."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0201",
+     "documented": true,
+     "object": "set-009",
+     "predicate": "trades_with",
+     "subject": "set-008",
+     "truth": true,
+     "valid_from": 2,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0037.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-10",
+    "text": "Stufam began trading with Kouhaem in year 2."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0197",
+     "documented": true,
+     "object": "set-002",
+     "predicate": "trades_with",
+     "subject": "set-001",
+     "truth": true,
+     "valid_from": 6,
+     "valid_to": null
+    },
+    "corpus": "matched",
+    "document": "doc-0043.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-10",
+    "text": "Hiadraex began trading with Stidrou in year 6."
+   },
+   {
+    "claim": {
+     "claim_id": "clm-0200",
+     "documented": true,
+     "object": "set-009",
+     "predicate": "trades_with",
+     "subject": "set-007",
+     "truth": true,
+     "valid_from": 12,
+     "valid_to": null
+    },
+    "corpus": "delayed",
+    "document": "doc-0026.md",
+    "problems": [
+     "predicate_cue"
+    ],
+    "study": "lang-dev-10",
+    "text": "Dobrouber began trading with Kouhaem in year 12."
+   }
+  ]
+ },
+ "flagged_unique_texts": {
+  "alias|held-gazette|asserted": [
+   "Plenty of people simply say Blaiskel when they mean Zaesi Neizex.",
+   "Plenty of people simply say Bleglan when they mean Zishouth.",
+   "Plenty of people simply say Blicee when they mean Tivreil Meineth.",
+   "Plenty of people simply say Bliglaim when they mean Zariar Husaen.",
+   "Plenty of people simply say Blilund when they mean the Triral Concord.",
+   "Plenty of people simply say Bloajaiyoa when they mean Kroustaefu Kiafuber.",
+   "Plenty of people simply say Bloaslequail when they mean the Fivruth Compact.",
+   "Plenty of people simply say Ceenork when they mean Stebou Stoupaezil.",
+   "Plenty of people simply say Ceepluphem when they mean Fibror Gestur.",
+   "Plenty of people simply say Ceeslophond when they mean Faegrouth Braedir.",
+   "Plenty of people simply say Cenond when they mean Stufam.",
+   "Plenty of people simply say Chailu when they mean Thakrous.",
+   "Plenty of people simply say Chechebler when they mean Liale.",
+   "Plenty of people simply say Cheeslusnai when they mean Baezos Roukraetian.",
+   "Plenty of people simply say Chiclor when they mean Gegia Pibrasex.",
+   "Plenty of people simply say Chiojol when they mean Thibiath Shizo.",
+   "Plenty of people simply say Cijil when they mean Hupun.",
+   "Plenty of people simply say Ciliskind when they mean Gelam.",
+   "Plenty of people simply say Cioblaibloask when they mean Trugias Dralim.",
+   "Plenty of people simply say Ciochoawend when they mean Shoukrihun Kreirox.",
+   "Plenty of people simply say Cioglai when they mean Busho Nageis.",
+   "Plenty of people simply say Ciogloasnem when they mean the Troufith Union.",
+   "Plenty of people simply say Ciyail when they mean the Fubru Collective.",
+   "Plenty of people simply say Clecle when they mean Louloziath.",
+   "Plenty of people simply say Cleephee when they mean Naetreir Raegun.",
+   "Plenty of people simply say Cleeslork when they mean Zomeilaeth Giafim.",
+   "Plenty of people simply say Clisleejer when they mean the Haegeil League.",
+   "Plenty of people simply say Clomio when they mean Moteim Veibibe.",
+   "Plenty of people simply say Clunirk when they mean Vreshis Lanor.",
+   "Plenty of people simply say Clutoaskeer when they mean Shobrul Theno.",
+   "Plenty of people simply say Cluwapleesk when they mean the Fisevrex League.",
+   "Plenty of people simply say Coawasnum when they mean Mouthour.",
+   "Plenty of people simply say Comeel when they mean the Repimei Syndicate.",
+   "Plenty of people simply say Flaskil when they mean Rineith Solex.",
+   "Plenty of people simply say Flaslatum when they mean Shousa Thulaeth.",
+   "Plenty of people simply say Fleenaim when they mean Thusheix.",
+   "Plenty of people simply say Flejegleend when they mean Steini Stotaem.",
+   "Plenty of people simply say Flesnoclom when they mean Keiboshae Drashubrer.",
+   "Plenty of people simply say Fliphiol when they mean Kroumatrem Griave.",
+   "Plenty of people simply say Florecork when they mean Fobiriam."
+  ],
+  "born_in|dev-narrative|disputed": [
+   "One account holds that Draegobaex was the birthplace of Naegruth Stialias; others firmly reject it.",
+   "One account holds that Kraeheitrath was the birthplace of Foureim Luzeidroux; others firmly reject it.",
+   "One account holds that Moboum was the birthplace of Kudin Brushor; others firmly reject it.",
+   "One account holds that Neyerk was the birthplace of Beidom Keidian; others firmly reject it.",
+   "One account holds that Pitheir was the birthplace of Baezos Roukraetian; others firmly reject it.",
+   "One account holds that Sapaex was the birthplace of Rusiviam Draezikiam; others firmly reject it.",
+   "One account holds that Siashevreim was the birthplace of Mepiro Deivri; others firmly reject it.",
+   "One account holds that Sifos was the birthplace of Zoukrou Draevriakiam; others firmly reject it.",
+   "One account holds that Tesni was the birthplace of Rineith Solex; others firmly reject it.",
+   "One account holds that Trupia was the birthplace of Flaskil; others firmly reject it.",
+   "One account holds that Zeinim was the birthplace of Zito Troudrias; others firmly reject it.",
+   "One account holds that Ziaha was the birthplace of Ceeslophond; others firmly reject it.",
+   "One account holds that it was in Groushur that Fibror Gestur was born; others firmly reject it.",
+   "One account holds that it was in Habaem that Zasadriam Luthith was born; others firmly reject it.",
+   "One account holds that it was in Kaesum that Trahei Braetru was born; others firmly reject it.",
+   "One account holds that it was in Kigoun that Naepaer Briasheshos was born; others firmly reject it.",
+   "One account holds that it was in Pitheir that Baezos Roukraetian was born; others firmly reject it.",
+   "One account holds that it was in Sifos that Stiafas Gritriadei was born; others firmly reject it.",
+   "One account holds that it was in Sifos that Zoukrou Draevriakiam was born; others firmly reject it.",
+   "One account holds that it was in Tesni that Vehei Vriafidaeth was born; others firmly reject it.",
+   "One account holds that it was in Thorageir that Viluthei Kineis was born; others firmly reject it.",
+   "One account holds that it was in Toupourae that Hozouzoux Thepaer was born; others firmly reject it.",
+   "One account holds that it was in Vreipe that Kritou Sozin was born; others firmly reject it."
+  ],
+  "born_in|held-gazette|asserted": [
+   "Baezos Roukraetian first saw daylight in Nigi.",
+   "Bastol Stirus first saw daylight in Zotum.",
+   "Batraedroum Shoutrous first saw daylight in Kaesum.",
+   "Begriasa Trasiali first saw daylight in Zihamian.",
+   "Beidom Keidian first saw daylight in Nuzaethou.",
+   "Beivoun Reishezar first saw daylight in Quuquoam.",
+   "Bialaeteith Teidrin first saw daylight in Raimiphin.",
+   "Bogru Zougrum first saw daylight in Fobiriam.",
+   "Bouthour Thagraen first saw daylight in Daemouvi.",
+   "Braeda Vraezial first saw daylight in Vreilia.",
+   "Braliatrias Levedaer first saw daylight in Hiadraex.",
+   "Brathoul Buvres first saw daylight in Sigrom.",
+   "Brathoul Buvres is the one wearing the chain of First Surveyor. The First Surveyor first saw daylight in Sigrom.",
+   "Bratria Broustaes is the one wearing the chain of First Surveyor. The First Surveyor first saw daylight in Gripeimun.",
+   "Briari Roukan first saw daylight in Reishin.",
+   "Brirael Patrax first saw daylight in Vritrim.",
+   "Broupi Steithaex first saw daylight in Dribroul.",
+   "Brouseiren Trotiabral first saw daylight in Bouheim.",
+   "Broutre Fuha first saw daylight in Vritrim.",
+   "Busefeith Lutoth first saw daylight in Liale.",
+   "Busho Nageis first saw daylight in Nigi.",
+   "Ceesnioturk first saw daylight in Veizaer.",
+   "Chuwioploar first saw daylight in Lebragraem.",
+   "Cioblaibloask first saw daylight in Kaesum.",
+   "Cioglai first saw daylight in Nigi.",
+   "Cleephee first saw daylight in Nuzaethou.",
+   "Cleeslork first saw daylight in Trothou.",
+   "Daekrim Huniam first saw daylight in Taevor.",
+   "Daekrin Siavux first saw daylight in Coawasnum.",
+   "Daesheipeis Trunour first saw daylight in Peigax.",
+   "Dakro Goudre first saw daylight in Dethir.",
+   "Dazeireim Veshouth first saw daylight in Dethir.",
+   "Defel Vrazein first saw daylight in Ganei.",
+   "Deifes Baega first saw daylight in Brokrouno.",
+   "Drafone Baevriafiath first saw daylight in Nurim.",
+   "Dralol Heroutrian first saw daylight in Zotum.",
+   "Dravoul Grekron first saw daylight in Zishouth.",
+   "Dregria Devriam first saw daylight in Livris.",
+   "Drekroul Neiza first saw daylight in Phiopleejeesk.",
+   "Drethoux Shovul first saw daylight in Thorageir."
+  ],
+  "born_in|held-gazette|disputed": [
+   "Some folks insist that Baezos Roukraetian first saw daylight in Waiskaisnom, and a good many others call that nonsense.",
+   "Some folks insist that Beidom Keidian first saw daylight in Meizoshas, and a good many others call that nonsense.",
+   "Some folks insist that Cheeslusnai first saw daylight in Pitheir, and a good many others call that nonsense.",
+   "Some folks insist that Drokuvei Stoneth first saw daylight in Feina, and a good many others call that nonsense.",
+   "Some folks insist that Foureim Luzeidroux first saw daylight in Kraeheitrath, and a good many others call that nonsense.",
+   "Some folks insist that Hozouzoux Thepaer first saw daylight in Raimiphin, and a good many others call that nonsense.",
+   "Some folks insist that Kritou Sozin first saw daylight in Vreipe, and a good many others call that nonsense.",
+   "Some folks insist that Mefloagloa first saw daylight in Tesni, and a good many others call that nonsense.",
+   "Some folks insist that Mepiro Deivri first saw daylight in Siashevreim, and a good many others call that nonsense.",
+   "Some folks insist that Naegruth Stialias first saw daylight in Draegobaex, and a good many others call that nonsense.",
+   "Some folks insist that Naeshaeth Tosox first saw daylight in Zeinim, and a good many others call that nonsense.",
+   "Some folks insist that Plimosk first saw daylight in Kigoun, and a good many others call that nonsense.",
+   "Some folks insist that Rusiviam Draezikiam first saw daylight in Sapaex, and a good many others call that nonsense.",
+   "Some folks insist that Sleenior first saw daylight in Kaesum, and a good many others call that nonsense.",
+   "Some folks insist that Trahei Braetru first saw daylight in Kaesum, and a good many others call that nonsense.",
+   "Some folks insist that Vehei Vriafidaeth first saw daylight in Trupia, and a good many others call that nonsense.",
+   "Some folks insist that Viluthei Kineis first saw daylight in Thorageir, and a good many others call that nonsense.",
+   "Some folks insist that Zito Troudrias first saw daylight in Zeinim, and a good many others call that nonsense."
+  ],
+  "controlled_by|dev-narrative|asserted": [
+   "When the year 1 came, the Kiathovreir Collective lost Taetri to the Ciogloasnem.",
+   "When the year 1 came, the Kiathovreir Collective lost Veizaer to the Ciogloasnem.",
+   "When the year 11 came, the Bavral Directorate lost Kigoun to the Sima Syndicate.",
+   "When the year 11 came, the Bavral Directorate lost Vrale to the Sima Syndicate.",
+   "When the year 14 came, the Triral Concord lost Voumian to the Trozu Directorate.",
+   "When the year 17 came, the Stiakri Syndicate lost Latrae to the Vohotun Assembly.",
+   "When the year 17 came, the Stiakri Syndicate lost Mouthour to the Vohotun Assembly.",
+   "When the year 4 came, the Siasax Collective lost Briaduho to the Traezamix Dominion.",
+   "When the year 5 came, the Vohiakrous Assembly lost Steimaemar to the Krepe Syndicate.",
+   "When the year 5 came, the Zazabour Concord lost Bepipiax to the Fisevrex League.",
+   "When the year 6 came, the Vohotun Assembly lost Pogoun to the Platatail.",
+   "When the year 8 came, the Fivruth Compact lost Reitrae to the Morol.",
+   "When the year 8 came, the Siasax Collective lost Feina to the Traezamix Dominion.",
+   "When the year 8 came, the Siasax Collective lost Feina to the Yeskal.",
+   "When the year 9 came, the Vohiakrous Assembly lost Paeraeboun to the Krepe Syndicate."
+  ],
+  "controlled_by|held-archival|asserted": [
+   "Dominion over Breihour lay with the Repimei Syndicate until the eleventh year.",
+   "Dominion over Breihour lay with the Zazabour Concord until the second year.",
+   "Dominion over Dethir lay with the Vohotun Assembly until the sixth year.",
+   "Dominion over Drateiheix lay with the Siasax Collective until the fourth year.",
+   "Dominion over Feina lay with the Siasax Collective until the eighth year.",
+   "Dominion over Kigoun lay with the Bavral Directorate until the eleventh year.",
+   "Dominion over Liahul lay with the Ziadru Assembly until the fourth year.",
+   "Dominion over Mouthour lay with the Stiakri Syndicate until the seventeenth year.",
+   "Dominion over Nurim lay with the Fivruth Compact until the eighth year.",
+   "Dominion over Paeraeboun lay with the Vohiakrous Assembly until the ninth year.",
+   "Dominion over Pogoun lay with the Joaphion until the sixth year.",
+   "Dominion over Siashevreim lay with the Floapland until the first year.",
+   "Dominion over Veizaer lay with the Snaichor until the first year.",
+   "Dominion over Voumian lay with the Triral Concord until the fourteenth year.",
+   "In the eighth year, dominion over Feina was surrendered by the Siasax Collective and assumed by the Traezamix Dominion.",
+   "In the eighth year, dominion over Maemozu was surrendered by the Siasax Collective and assumed by the Traezamix Dominion.",
+   "In the eighth year, dominion over Nurim was surrendered by the Fivruth Compact and assumed by the Steiful Directorate.",
+   "In the eleventh year, dominion over Haeshux was surrendered by the Krepe Syndicate and assumed by the Vohiakrous Assembly.",
+   "In the eleventh year, dominion over Nadruhia was surrendered by the Repimei Syndicate and assumed by the Lachail.",
+   "In the eleventh year, dominion over Nadruhia was surrendered by the Repimei Syndicate and assumed by the Zazabour Concord.",
+   "In the eleventh year, dominion over Vrale was surrendered by the Bavral Directorate and assumed by the Sima Syndicate.",
+   "In the fifth year, dominion over Bepipiax was surrendered by the Zazabour Concord and assumed by the Cluwapleesk.",
+   "In the fifth year, dominion over Faevil was surrendered by the Zazabour Concord and assumed by the Fisevrex League.",
+   "In the fifth year, dominion over Steimaemar was surrendered by the Vohiakrous Assembly and assumed by the Krepe Syndicate.",
+   "In the fifth year, dominion over Steimaemar was surrendered by the Vohiakrous Assembly and assumed by the Slaichand.",
+   "In the first year, dominion over Siashevreim was surrendered by the Vohiakrous Assembly and assumed by the Krepe Syndicate.",
+   "In the first year, dominion over Taetri was surrendered by the Kiathovreir Collective and assumed by the Troufith Union.",
+   "In the fourth year, dominion over Briaduho was surrendered by the Siasax Collective and assumed by the Traezamix Dominion.",
+   "In the fourth year, dominion over Liahul was surrendered by the Ziadru Assembly and assumed by the Gliphoark.",
+   "In the fourth year, dominion over Liahul was surrendered by the Ziadru Assembly and assumed by the Vrotiath Syndicate.",
+   "In the ninth year, dominion over Doustohoum was surrendered by the Vohiakrous Assembly and assumed by the Krepe Syndicate.",
+   "In the ninth year, dominion over Paeraeboun was surrendered by the Vohiakrous Assembly and assumed by the Krepe Syndicate.",
+   "In the second year, dominion over Breihour was surrendered by the Zazabour Concord and assumed by the Repimei Syndicate.",
+   "In the seventeenth year, dominion over Latrae was surrendered by the Stiakri Syndicate and assumed by the Vohotun Assembly."
+  ],
+  "controlled_by|held-gazette|asserted": [
+   "The Bavral Directorate handed Kigoun over to the Sima Syndicate eleven years after the founding.",
+   "The Bavral Directorate ran Phiopleejeesk right up until eleven years after the founding.",
+   "The Bloaslequail ran Reitrae right up until eight years after the founding.",
+   "The Fivruth Compact handed Nurim over to the Steiful Directorate eight years after the founding.",
+   "The Fivruth Compact handed Reitrae over to the Steiful Directorate eight years after the founding.",
+   "The Fivruth Compact ran Nurim right up until eight years after the founding.",
+   "The Floapland ran Paeraeboun right up until nine years after the founding.",
+   "The Floapland ran Thiasouman right up until five years after the founding.",
+   "The Kiathovreir Collective handed Taetri over to the Troufith Union one year after the founding.",
+   "The Kiathovreir Collective handed Veizaer over to the Ciogloasnem one year after the founding.",
+   "The Kiathovreir Collective handed Veizaer over to the Troufith Union one year after the founding.",
+   "The Kiathovreir Collective ran Taetri right up until one year after the founding.",
+   "The Kiathovreir Collective ran Veizaer right up until one year after the founding.",
+   "The Krepe Syndicate handed Goubrith over to the Vohiakrous Assembly eleven years after the founding.",
+   "The Krepe Syndicate handed Haeshux over to the Vohiakrous Assembly eleven years after the founding.",
+   "The Krepe Syndicate ran Goubrith right up until eleven years after the founding.",
+   "The Loaliclisk ran Feina right up until eight years after the founding.",
+   "The Repimei Syndicate handed Breihour over to the Zazabour Concord eleven years after the founding.",
+   "The Siasax Collective handed Briaduho over to the Traezamix Dominion four years after the founding.",
+   "The Siasax Collective handed Drateiheix over to the Traezamix Dominion four years after the founding.",
+   "The Siasax Collective handed Feina over to the Yeskal eight years after the founding.",
+   "The Siasax Collective handed Maemozu over to the Yeskal eight years after the founding.",
+   "The Siasax Collective ran Briaduho right up until four years after the founding.",
+   "The Skojeejoark ran Liahul right up until four years after the founding.",
+   "The Stiakri Syndicate handed Latrae over to the Vohotun Assembly seventeen years after the founding.",
+   "The Stiakri Syndicate handed Mouthour over to the Joaphion seventeen years after the founding.",
+   "The Stiakri Syndicate handed Mouthour over to the Vohotun Assembly seventeen years after the founding.",
+   "The Triral Concord handed Kaevaex over to the Maclair fourteen years after the founding.",
+   "The Triral Concord handed Kaevaex over to the Trozu Directorate fourteen years after the founding.",
+   "The Triral Concord handed Voumian over to the Maclair fourteen years after the founding.",
+   "The Triral Concord handed Voumian over to the Trozu Directorate fourteen years after the founding.",
+   "The Triral Concord ran Voumian right up until fourteen years after the founding.",
+   "The Vohiakrous Assembly handed Doustohoum over to the Slaichand nine years after the founding.",
+   "The Vohiakrous Assembly handed Paeraeboun over to the Krepe Syndicate nine years after the founding.",
+   "The Vohiakrous Assembly handed Thiasouman over to the Krepe Syndicate five years after the founding.",
+   "The Vohiakrous Assembly handed Vigriagi over to the Krepe Syndicate one year after the founding.",
+   "The Vohiakrous Assembly ran Siashevreim right up until one year after the founding.",
+   "The Vohiakrous Assembly ran Thiasouman right up until five years after the founding.",
+   "The Vohiakrous Assembly ran Vigriagi right up until one year after the founding.",
+   "The Vohotun Assembly handed Dethir over to the Stiakri Syndicate six years after the founding."
+  ],
+  "controlled_by|held-gazette|quoted": [
+   "\"These days the Fisevrex League runs Bepipiax,\" Feizeth Fanaes told us.",
+   "\"These days the Krepe Syndicate runs Thiasouman,\" Houdoum Truviakraem told us.",
+   "\"These days the Krepe Syndicate runs Thiasouman,\" Zomeilaeth Giafim told us.",
+   "\"These days the Steiful Directorate runs Nurim,\" Tresas Reihaem told us.",
+   "\"These days the Traezamix Dominion runs Briaduho,\" Braeda Vraezial told us.",
+   "\"These days the Troufith Union runs Veizaer,\" Stiafas Gritriadei told us.",
+   "\"These days the Vohiakrous Assembly runs Goubrith,\" Serafil Matraen told us.",
+   "\"These days the Vohotun Assembly runs Mouthour,\" Sakrial Tovodou told us."
+  ],
+  "diplomatic_relation|held-gazette|asserted": [
+   "The Clisleejer and the Vohotun Assembly are on speaking terms.",
+   "The Cluwapleesk and the Repimei Syndicate are on speaking terms.",
+   "The Fisevrex League and the Repimei Syndicate are on speaking terms.",
+   "The Floapland and the Krepe Syndicate are on speaking terms.",
+   "The Floapland and the Slaichand are on speaking terms.",
+   "The Gliphoark and the Ziadru Assembly are on speaking terms.",
+   "The Glulucli and the Bavral Directorate are on speaking terms.",
+   "The Haegeil League and the Stiakri Syndicate are on speaking terms.",
+   "The Haegeil League and the Vohotun Assembly are on speaking terms.",
+   "The Kiathovreir Collective and the Troufith Union are on speaking terms.",
+   "The Kraelux Union and the Shuviam Union are on speaking terms.",
+   "The Lachail and the Repimei Syndicate are on speaking terms.",
+   "The Loaliclisk and the Traezamix Dominion are on speaking terms.",
+   "The Platatail and the Vohotun Assembly are on speaking terms.",
+   "The Sima Syndicate and the Bavral Directorate are on speaking terms.",
+   "The Stiakri Syndicate and the Vohotun Assembly are on speaking terms.",
+   "The Taflu and the Neipeil Concord are on speaking terms.",
+   "The Teigeinian Directorate and the Neipeil Concord are on speaking terms.",
+   "The Trozu Directorate and the Triral Concord are on speaking terms.",
+   "The Vohiakrous Assembly and the Krepe Syndicate are on speaking terms.",
+   "The Vohiakrous Assembly and the Slaichand are on speaking terms.",
+   "The Vrotiath Syndicate and the Ziadru Assembly are on speaking terms.",
+   "The Zazabour Concord and the Cluwapleesk are on speaking terms.",
+   "The Zazabour Concord and the Comeel are on speaking terms.",
+   "The Zazabour Concord and the Fisevrex League are on speaking terms."
+  ],
+  "expedition_member|dev-plain|hedged": [
+   "It is possible that Bogru Zougrum joined the Weeslu Expedition in year 3.",
+   "It is possible that Fothakeil Brougromaeth was a member of the Yeslio Expedition.",
+   "It is possible that Griager Grazas was a member of the Fliogle Expedition.",
+   "It is possible that Kribu Theigria was a member of the Clusnegliol Expedition.",
+   "It is possible that Miavriveith Briahi was a member of the Bloaclum Expedition.",
+   "It is possible that Thougei Neimoun was a member of the Glamerur Expedition."
+  ],
+  "expedition_member|held-archival|asserted": [
+   "Bikrou Trougraeheix is listed on the roster of the Nuskork Expedition.",
+   "Braliatrias Levedaer is listed on the roster of the Chiocaiyi Expedition.",
+   "Bratria Broustaes bears the office of First Surveyor. The First Surveyor is listed on the roster of the Bloaclum Expedition.",
+   "Brouseiren Trotiabral is listed on the roster of the Fliogle Expedition.",
+   "Doura Dedeth is listed on the roster of the Laphacu Expedition.",
+   "Drafone Baevriafiath is listed on the roster of the Ceequoan Expedition.",
+   "Dravoul Grekron is listed on the roster of the Ceequoan Expedition.",
+   "Fibror Gestur is listed on the roster of the Cliojai Expedition.",
+   "Fibror Gestur is listed on the roster of the Flujiquond Expedition.",
+   "Fothar Zonestam is listed on the roster of the Cliojai Expedition.",
+   "Gaestousoum Leishi bears the office of Keeper of Charts. The Keeper of Charts is listed on the roster of the Skaigle Expedition.",
+   "Gradaes Trikem is listed on the roster of the Mijem Expedition.",
+   "Haethidria Vemith is listed on the roster of the Meejir Expedition.",
+   "Kriakroth Griapeith is listed on the roster of the Wiwoalair Expedition.",
+   "Krulubuth Likraen is listed on the roster of the Laphacu Expedition.",
+   "Kusana Vreidrox is listed on the roster of the Pliofler Expedition.",
+   "Noache is listed on the roster of the Glamerur Expedition.",
+   "Sakrial Tovodou is listed on the roster of the Meetel Expedition.",
+   "Stiafas Gritriadei is listed on the roster of the Mijem Expedition.",
+   "The roster of the Bloaclum Expedition lists Bratria Broustaes and Rineith Solex.",
+   "The roster of the Ceequoan Expedition lists Drafone Baevriafiath, Dravoul Grekron and Voutous Vropoufu.",
+   "The roster of the Clusnegliol Expedition lists Zoutrouth Kaetal, Kritou Sozin and Bastol Stirus.",
+   "The roster of the Flujiquond Expedition lists Fibror Gestur.",
+   "The roster of the Glamerur Expedition lists Tolar Zaefa, Zokravron Deipiamoth and Hidiath Diarour.",
+   "The roster of the Laphacu Expedition lists Hiapeinoul Vuviadia, Krulubuth Likraen, Doura Dedeth and Nezevreis Gaekreigath.",
+   "The roster of the Meejir Expedition lists Haethidria Vemith, Zokravron Deipiamoth, Shofou Touvalu and Zodrugra Keitra.",
+   "The roster of the Nuskork Expedition lists Bikrou Trougraeheix and Memoun Loutrath.",
+   "The roster of the Pliofler Expedition lists Kusana Vreidrox and Grugil Nizo.",
+   "The roster of the Quoyeejior Expedition lists Zithour Fudu, Pakre Mifigour, Naebral Vogovox and Tolar Zaefa.",
+   "The roster of the Skoclarosk Expedition lists Stebou Stoupaezil, Faekei Fegra and Drekroul Neiza.",
+   "The roster of the Toareem Expedition lists Gashigim Thousheith.",
+   "The roster of the Wiwoalair Expedition lists Febapaeth Heshae, Tekreimer Peigour and Kriakroth Griapeith.",
+   "The roster of the Yeflisk Expedition lists Ritas Napi, Shobrul Theno and Kikroum Gibroun.",
+   "The roster of the Yeslio Expedition lists Tekreimer Peigour.",
+   "Tolar Zaefa is listed on the roster of the Quoyeejior Expedition.",
+   "Voutous Vropoufu is listed on the roster of the Ceequoan Expedition.",
+   "Vroutril Reishous is listed on the roster of the Mijem Expedition.",
+   "Zodrugra Keitra is listed on the roster of the Meejir Expedition.",
+   "Zokravron Deipiamoth is listed on the roster of the Meejir Expedition.",
+   "Zomeilaeth Giafim is listed on the roster of the Skaigle Expedition."
+  ],
+  "expedition_member|held-archival|hedged": [
+   "It may be that Bogru Zougrum is listed on the roster of the Weeslu Expedition, though the record is uncertain.",
+   "It may be that Fothakeil Brougromaeth is listed on the roster of the Yeslio Expedition, though the record is uncertain.",
+   "It may be that Griager Grazas is listed on the roster of the Fliogle Expedition, though the record is uncertain.",
+   "It may be that Gruzeis Greilum is listed on the roster of the Chiocaiyi Expedition, though the record is uncertain.",
+   "It may be that Kroustaefu Kiafuber is listed on the roster of the Nuskork Expedition, though the record is uncertain.",
+   "It may be that Phaphai is listed on the roster of the Toareem Expedition, though the record is uncertain.",
+   "It may be that Sleenior is listed on the roster of the Ploaflai Expedition, though the record is uncertain.",
+   "It may be that Thougei Neimoun is listed on the roster of the Glamerur Expedition, though the record is uncertain."
+  ],
+  "expedition_member|held-gazette|hedged": [
+   "Word on the street is that Dregria Devriam went along with the Nigloand Expedition, but nobody will swear to it.",
+   "Word on the street is that Miavriveith Briahi went along with the Bloaclum Expedition, but nobody will swear to it.",
+   "Word on the street is that Nilind went along with the Clusnegliol Expedition, but nobody will swear to it.",
+   "Word on the street is that Pohiazor Riarum went along with the Flujiquond Expedition, but nobody will swear to it."
+  ],
+  "holds_office|dev-narrative|asserted": [
+   "Beidom Keidian took up the post of Senior Magistrate.",
+   "Bogru Zougrum took up the post of First Surveyor.",
+   "Bratria Broustaes took up the post of First Surveyor.",
+   "Brouseiren Trotiabral took up the post of Chief Registrar.",
+   "Chiclor took up the post of Master of Coin.",
+   "Chuwioploar took up the post of Harbour Warden.",
+   "Daekrim Huniam took up the post of Harbour Warden.",
+   "Faesim Suhe took up the post of Senior Magistrate.",
+   "Feigaes Kutis took up the post of Harbour Warden.",
+   "Fiatro Tiahix took up the post of Senior Magistrate.",
+   "Gaestousoum Leishi took up the post of Keeper of Charts.",
+   "Gegia Pibrasex took up the post of Master of Coin.",
+   "Greteihouth Fifaesha took up the post of Keeper of Charts.",
+   "Grikro Drogriakro took up the post of Harbour Warden.",
+   "Hidiath Diarour took up the post of Senior Magistrate.",
+   "Kaekistil Rudra took up the post of Senior Magistrate.",
+   "Kesun Shishax took up the post of Harbour Warden.",
+   "Kitoul Kikria took up the post of First Surveyor.",
+   "Kreigae Fiahil took up the post of Chief Registrar.",
+   "Leshel Thousistiath took up the post of Chief Registrar.",
+   "Mara Ristex took up the post of Senior Magistrate.",
+   "Mevom Zatorox took up the post of Keeper of Charts.",
+   "Naepaer Briasheshos took up the post of First Surveyor.",
+   "Pedeisho Vredradraem took up the post of Harbour Warden.",
+   "Plaquoce took up the post of Harbour Warden.",
+   "Shazitra Houtrex took up the post of Senior Magistrate.",
+   "Shofou Touvalu took up the post of Master of Coin.",
+   "Shousa Thulaeth took up the post of Keeper of Charts.",
+   "Snuteepla took up the post of First Surveyor.",
+   "Sodreix Brotron took up the post of First Surveyor.",
+   "Tiakex Fogebin took up the post of Harbour Warden.",
+   "Trodru Kiastogeith took up the post of Chief Registrar.",
+   "Vreishae Zaedith took up the post of Senior Magistrate.",
+   "Yasleemeen took up the post of Harbour Warden.",
+   "Zariar Husaen took up the post of Chief Registrar.",
+   "Zevrizom Vriru took up the post of Harbour Warden.",
+   "Zithour Fudu took up the post of First Surveyor.",
+   "Zouridiath Staegre took up the post of Harbour Warden.",
+   "Zoutrouth Kaetal took up the post of Keeper of Charts."
+  ],
+  "holds_office|dev-plain|asserted": [
+   "Begriasa Trasiali became Chief Envoy in year 10.",
+   "Beidom Keidian became Senior Magistrate in year 2.",
+   "Braeda Vraezial became Keeper of Charts in year 1.",
+   "Brathoul Buvres became First Surveyor in year 13.",
+   "Brirael Patrax became Keeper of Charts in year 2.",
+   "Brouseiren Trotiabral became Chief Registrar in year 1.",
+   "Dravoul Grekron became Senior Magistrate in year 8.",
+   "Drozis Touren became Harbour Warden in year 4.",
+   "Feigaes Kutis became Harbour Warden in year 1.",
+   "Fiatro Tiahix became Senior Magistrate in year 1.",
+   "Flaslatum became Keeper of Charts in year 13.",
+   "Gaestousoum Leishi became Keeper of Charts in year 9.",
+   "Gegia Pibrasex became Master of Coin in year 11.",
+   "Genu Nivus became Chief Registrar in year 9.",
+   "Greteihouth Fifaesha became Keeper of Charts in year 4.",
+   "Grikro Drogriakro became Harbour Warden in year 3.",
+   "Hidiath Diarour became Senior Magistrate in year 11.",
+   "Kaekistil Rudra became Senior Magistrate in year 9.",
+   "Kefasoux Thasterel became First Surveyor in year 3.",
+   "Kitoul Kikria became First Surveyor in year 4.",
+   "Koziar Triaseis became Senior Magistrate in year 4.",
+   "Krebu Pemoun became Senior Magistrate in year 6.",
+   "Kreigae Fiahil became Chief Registrar in year 3.",
+   "Leshel Thousistiath became Chief Registrar in year 10.",
+   "Levroum Sifu became Keeper of Charts in year 17.",
+   "Mara Ristex became Senior Magistrate in year 14.",
+   "Meithem Fivrimaen became Senior Magistrate in year 10.",
+   "Nezevreis Gaekreigath became Keeper of Charts in year 5.",
+   "Rumae Tremobos became First Surveyor in year 6.",
+   "Shazitra Houtrex became Senior Magistrate in year 5.",
+   "Shofou Touvalu became Master of Coin in year 7.",
+   "Shousa Thulaeth became Keeper of Charts in year 13.",
+   "Sodreix Brotron became First Surveyor in year 2.",
+   "Thokreibra Kraetreimo became Chief Envoy in year 21.",
+   "Tiakex Fogebin became Harbour Warden in year 1.",
+   "Traerux Restox became First Surveyor in year 4.",
+   "Trahei Braetru became Harbour Warden in year 10.",
+   "Viluthei Kineis became Chief Registrar in year 1.",
+   "Voutous Vropoufu became Keeper of Charts in year 4.",
+   "Vreishae Zaedith became Senior Magistrate in year 12."
+  ],
+  "holds_office|held-gazette|asserted": [
+   "Begriasa Trasiali is the one wearing the chain of Chief Envoy.",
+   "Beidom Keidian is the one wearing the chain of Senior Magistrate.",
+   "Bleesniosk is the one wearing the chain of Chief Registrar.",
+   "Bogru Zougrum is the one wearing the chain of First Surveyor.",
+   "Braeda Vraezial is the one wearing the chain of Keeper of Charts.",
+   "Brathoul Buvres is the one wearing the chain of First Surveyor.",
+   "Bratria Broustaes is the one wearing the chain of First Surveyor.",
+   "Brirael Patrax is the one wearing the chain of Keeper of Charts.",
+   "Chiclor is the one wearing the chain of Master of Coin.",
+   "Daekrim Huniam is the one wearing the chain of Harbour Warden.",
+   "Dravoul Grekron is the one wearing the chain of Senior Magistrate.",
+   "Drozis Touren is the one wearing the chain of Harbour Warden.",
+   "Faesim Suhe is the one wearing the chain of Senior Magistrate.",
+   "Feigaes Kutis is the one wearing the chain of Harbour Warden.",
+   "Fiatro Tiahix is the one wearing the chain of Senior Magistrate.",
+   "Flaslatum is the one wearing the chain of Keeper of Charts.",
+   "Gaestousoum Leishi is the one wearing the chain of Keeper of Charts.",
+   "Gegia Pibrasex is the one wearing the chain of Master of Coin.",
+   "Greipeidror Dronux is the one wearing the chain of Chief Registrar.",
+   "Greteihouth Fifaesha is the one wearing the chain of Keeper of Charts.",
+   "Grikro Drogriakro is the one wearing the chain of Harbour Warden.",
+   "Hidiath Diarour is the one wearing the chain of Senior Magistrate.",
+   "Kaekistil Rudra is the one wearing the chain of Senior Magistrate.",
+   "Kefasoux Thasterel is the one wearing the chain of First Surveyor.",
+   "Kesun Shishax is the one wearing the chain of Harbour Warden.",
+   "Kitoul Kikria is the one wearing the chain of First Surveyor.",
+   "Krebu Pemoun is the one wearing the chain of Senior Magistrate.",
+   "Kreigae Fiahil is the one wearing the chain of Chief Registrar.",
+   "Leshel Thousistiath is the one wearing the chain of Chief Registrar.",
+   "Levroum Sifu is the one wearing the chain of Keeper of Charts.",
+   "Mara Ristex is the one wearing the chain of Senior Magistrate.",
+   "Meithem Fivrimaen is the one wearing the chain of Senior Magistrate.",
+   "Mepiro Deivri is the one wearing the chain of Chief Registrar.",
+   "Mevom Zatorox is the one wearing the chain of Keeper of Charts.",
+   "Nezevreis Gaekreigath is the one wearing the chain of Keeper of Charts.",
+   "Phaiwai is the one wearing the chain of Chief Envoy.",
+   "Pluchul is the one wearing the chain of Master of Coin.",
+   "Raibleem is the one wearing the chain of Chief Registrar.",
+   "Rasnioyerk is the one wearing the chain of Harbour Warden.",
+   "Roskee is the one wearing the chain of Keeper of Charts."
+  ],
+  "led_by|held-archival|asserted": [
+   "Bameistas Tufoun presided over the Vohotun Assembly until the eleventh year.",
+   "Daekrim Huniam presided over the Yeskal until the third year.",
+   "Greithein Vrafi presided over the Traezamix Dominion until the sixth year.",
+   "Gruzeis Greilum presided over the Kiathovreir Collective until the eleventh year.",
+   "Kroudrox Boubian presided over the Comeel until the sixth year.",
+   "Mara Ristex presided over the Fubru Collective until the sixth year.",
+   "Nakoum Vriato presided over the Triral Concord until the seventh year.",
+   "Niboum Dumum presided over the Neipeil Concord until the ninth year.",
+   "Queeflu presided over the Kraelux Union until the sixth year.",
+   "Reizou Reitrux presided over the Vrotiath Syndicate until the twelfth year.",
+   "Robrar Pakaes presided over the Biadriath Covenant until the fifteenth year.",
+   "Thazu Krumihiax presided over the Shuviam Union until the second year.",
+   "The Ciyail is presided over by Snoanoask.",
+   "The Comeel is presided over by Tolar Zaefa.",
+   "The Fivruth Compact is presided over by Drafone Baevriafiath.",
+   "The Fubru Collective is presided over by Kesun Shishax.",
+   "The Fubru Collective is presided over by Mara Ristex.",
+   "The Fubru Collective is presided over by Plaquoce.",
+   "The Gliphoark is presided over by Wula.",
+   "The Glulucli is presided over by Rocleskal.",
+   "The Kiathovreir Collective is presided over by Gruzeis Greilum.",
+   "The Kiathovreir Collective is presided over by Zouridiath Staegre.",
+   "The Kraelux Union is presided over by Pheflee.",
+   "The Kraelux Union is presided over by Pishian Stivil.",
+   "The Kraelux Union is presided over by Vravrirae Vrostial.",
+   "The Krepe Syndicate is presided over by Paepeloul Krulus.",
+   "The Neipeil Concord is presided over by Niboum Dumum.",
+   "The Repimei Syndicate is presided over by Yoglairk.",
+   "The Shuviam Union is presided over by Thazu Krumihiax.",
+   "The Sima Syndicate is presided over by Brouseiren Trotiabral.",
+   "The Slaichand is presided over by Paepeloul Krulus.",
+   "The Stiakri Syndicate is presided over by Kresteis Kraefuthaex.",
+   "The Taflu is presided over by Sleequinond.",
+   "The Traezamix Dominion is presided over by Daekrim Huniam.",
+   "The Traezamix Dominion is presided over by Drokuvei Stoneth.",
+   "The Triral Concord is presided over by Broutre Fuha.",
+   "The Triral Concord is presided over by Nakoum Vriato.",
+   "The Vohiakrous Assembly is presided over by Serafil Matraen.",
+   "The Vohotun Assembly is presided over by Bameistas Tufoun.",
+   "The Yeskal is presided over by Drokuvei Stoneth."
+  ],
+  "led_by|held-archival|quoted": [
+   "Thus wrote Dakro Goudre: \"The Vohotun Assembly is presided over by Daekrin Siavux.\"",
+   "Thus wrote Dustia Gerur: \"The Repimei Syndicate is presided over by Tolar Zaefa.\"",
+   "Thus wrote Fakriadrux Drebreipen: \"The Ciyail is presided over by Kesun Shishax.\"",
+   "Thus wrote Fakriadrux Drebreipen: \"The Fubru Collective is presided over by Kesun Shishax.\"",
+   "Thus wrote Fothakeil Brougromaeth: \"The Traezamix Dominion is presided over by Drokuvei Stoneth.\"",
+   "Thus wrote Gaeshias Zebrobruth: \"The Blilund is presided over by Broutre Fuha.\"",
+   "Thus wrote Hozouzoux Thepaer: \"The Kraelux Union is presided over by Pishian Stivil.\"",
+   "Thus wrote Kesun Shishax: \"The Biadriath Covenant is presided over by Defel Vrazein.\"",
+   "Thus wrote Kreigae Fiahil: \"The Traezamix Dominion is presided over by Drokuvei Stoneth.\"",
+   "Thus wrote Rusiviam Draezikiam: \"The Morol is presided over by Dravoul Grekron.\"",
+   "Thus wrote Shoutho Haevrax: \"The Biadriath Covenant is presided over by Defel Vrazein.\"",
+   "Thus wrote Viluthei Kineis: \"The Maclair is presided over by Trahei Braetru.\""
+  ],
+  "led_by|held-gazette|asserted": [
+   "Broutre Fuha took over the Triral Concord from Nakoum Vriato seven years after the founding.",
+   "Caicloaflem took over the Repimei Syndicate from Kroudrox Boubian six years after the founding.",
+   "Daekrim Huniam ran the Traezamix Dominion right up until three years after the founding.",
+   "Defel Vrazein took over the Biadriath Covenant from Robrar Pakaes fifteen years after the founding.",
+   "Defel Vrazein took over the Claifleeslond from Robrar Pakaes fifteen years after the founding.",
+   "Dravoul Grekron took over the Morol from Druruth Shaesul seven years after the founding.",
+   "Drokuvei Stoneth took over the Traezamix Dominion from Greithein Vrafi six years after the founding.",
+   "Fegrelael Vrokin took over the Florom from Thazu Krumihiax two years after the founding.",
+   "Greithein Vrafi ran the Traezamix Dominion right up until six years after the founding.",
+   "Greithein Vrafi took over the Traezamix Dominion from Daekrim Huniam three years after the founding.",
+   "Grugil Nizo ran the Vrotiath Syndicate right up until fifteen years after the founding.",
+   "Gruzeis Greilum took over the Kiathovreir Collective from Zouridiath Staegre six years after the founding.",
+   "Keiboshae Drashubrer took over the Vrotiath Syndicate from Grugil Nizo fifteen years after the founding.",
+   "Kesun Shishax took over the Fubru Collective from Mara Ristex six years after the founding.",
+   "Leme took over the Kiathovreir Collective from Zouridiath Staegre six years after the founding.",
+   "Mara Ristex ran the Fubru Collective right up until six years after the founding.",
+   "Modrum Vovi ran the Taflu right up until four years after the founding.",
+   "Nakoum Vriato ran the Triral Concord right up until seven years after the founding.",
+   "Niboum Dumum ran the Neipeil Concord right up until nine years after the founding.",
+   "Pedeisho Vredradraem took over the Neipeil Concord from Niboum Dumum nine years after the founding.",
+   "Pishian Stivil took over the Plawiojeer from Vravrirae Vrostial six years after the founding.",
+   "Reizou Reitrux ran the Vrotiath Syndicate right up until twelve years after the founding.",
+   "Robrar Pakaes ran the Biadriath Covenant right up until fifteen years after the founding.",
+   "Thazu Krumihiax ran the Shuviam Union right up until two years after the founding.",
+   "Vravrirae Vrostial ran the Plawiojeer right up until six years after the founding.",
+   "Vroutril Reishous took over the Kiathovreir Collective from Zouridiath Staegre twelve years after the founding.",
+   "Wioglar ran the Morol right up until seven years after the founding.",
+   "Wioglar took over the Morol from Tatheix Moudoth four years after the founding.",
+   "Yoglairk ran the Repimei Syndicate right up until six years after the founding.",
+   "Zouridiath Staegre ran the Kiathovreir Collective right up until six years after the founding.",
+   "Zouridiath Staegre ran the Kiathovreir Collective right up until twelve years after the founding."
+  ],
+  "lives_in|dev-narrative|asserted": [
+   "Among those living in Bouheim were Stebou Stoupaezil, Faekei Fegra and Vratria Shathus.",
+   "Among those living in Braezael were Rineith Solex and Koziar Triaseis.",
+   "Among those living in Brokrouno were Treivein Vrougreir and Niboum Dumum.",
+   "Among those living in Butur were Fothar Zonestam and Vrograem Staebur.",
+   "Among those living in Daemouvi were Tiadoux Zeshous and Kresteis Kraefuthaex.",
+   "Among those living in Danun were Shobrul Theno, Busefeith Lutoth, Gaeshias Zebrobruth, Tothopaen Reibreiziax and Broutre Fuha.",
+   "Among those living in Debidrel were Sodreix Brotron, Drozis Touren, Grugil Nizo and Sodreix Bloquoglel.",
+   "Among those living in Detreitan were Drafone Baevriafiath.",
+   "Among those living in Dikaevou were Niagupux Niamaen, Shipugrou Theidreir and Drulis Lebath.",
+   "Among those living in Dribroul were Druruth Shaesul, Tresas Reihaem and Voutous Vropoufu.",
+   "Among those living in Feina were Kriakroth Griapeith and Maefu Faemiar.",
+   "Among those living in Fimalith were Dralol Heroutrian and Beivoun Reishezar.",
+   "Among those living in Fobiriam were Shaegraegrian Sheifu, Bogru Zougrum, Feigaes Kutis, Hafizis Breseidael and Bavra Pubalael.",
+   "Among those living in Giabrathia were Dutri Vistedrae and Viluthei Kineis.",
+   "Among those living in Griabre were Bratria Broustaes.",
+   "Among those living in Grodros were Fibror Gestur and Kuheipiam Draetru.",
+   "Among those living in Grozi were Deifes Baega and Miavriveith Briahi.",
+   "Among those living in Heitir were Mara Ristex and Kridreth Rovrei.",
+   "Among those living in Hiadraex were Moteim Veibibe and Stiafas Gritriadei.",
+   "Among those living in Kaepekir were Greithein Vrafi.",
+   "Among those living in Kaesum were Kaekistil Rudra.",
+   "Among those living in Kouhaem were Kitoul Kikria and Temes Bruvrudrel.",
+   "Among those living in Kralir were Grouge Gragriar and Zevrizom Vriru.",
+   "Among those living in Laiskain were Grokiax Rialael, Reizou Reitrux and Kroustaefu Kiafuber.",
+   "Among those living in Lebragraem were Feizeth Fanaes, Shofou Touvalu, Kroudrox Boubian and Zokravron Deipiamoth.",
+   "Among those living in Liahul were Sheidrougei Ludex, Kudin Brushor and Kusana Vreidrox.",
+   "Among those living in Liale were Saehiafim Paelaem, Brirael Patrax and Treisteinax Kelal.",
+   "Among those living in Livris were Kogribrath Kahel, Broupi Steithaex, Dregria Devriam, Faegrouth Braedir and Greipeidror Dronux.",
+   "Among those living in Maeshiavrein were Paepeloul Krulus.",
+   "Among those living in Meizoshas were Fothakeil Brougromaeth.",
+   "Among those living in Mevogiax were Kefasoux Thasterel, Busho Nageis, Robrar Pakaes and Bastol Stirus.",
+   "Among those living in Modiagraer were Sakrial Tovodou, Steron Thaeshiavir and Miakoumim Vreinaedur.",
+   "Among those living in Moufu were Shouzux Togrovrias and Zasadriam Luthith.",
+   "Among those living in Nigi were Fakriadrux Drebreipen and Kreiheil Noriam.",
+   "Among those living in Nuthia were Dravoul Grekron.",
+   "Among those living in Nuzaethou were Rougun Drougraenix.",
+   "Among those living in Paeraeboun were Puzupiath Grethoul.",
+   "Among those living in Pahiax were Giastothis Revriazia, Bikrou Trougraeheix and Genu Nivus.",
+   "Among those living in Pegrian were Muneim Dozan and Naeshaeth Tosox.",
+   "Among those living in Peikrona were Tivreil Meineth, Daekrin Siavux and Thokreibra Kraetreimo."
+  ],
+  "lives_in|held-archival|asserted": [
+   "Bratria Broustaes dwelt in Griabre until the fifth year.",
+   "Broupi Steithaex dwelt in Livris until the tenth year.",
+   "Dakro Goudre dwelt in Nudrovaen until the sixteenth year.",
+   "Grouge Gragriar dwelt in Kralir until the fifteenth year.",
+   "Hozouzoux Thepaer dwelt in Shoufoun until the tenth year.",
+   "Muneim Dozan dwelt in Pegrian until the tenth year.",
+   "Staezix Gidria dwelt in Shaehaer until the ninth year.",
+   "Stouzath Vragrasoth dwelt in Zotum until the fourth year.",
+   "Tiadoux Zeshous dwelt in Daemouvi until the twenty-second year.",
+   "Traerux Restox dwelt in Draegobaex until the second year.",
+   "Voustoth Breibouvres dwelt in Kraebiam until the eighth year.",
+   "Vratria Shathus dwelt in Bouheim until the second year.",
+   "Vratria Shathus dwelt in Skaigla until the fifth year.",
+   "Vreshis Lanor dwelt in Gethouth until the ninth year.",
+   "Waiquusk dwelt in Draegobaex until the second year.",
+   "Zokravron Deipiamoth dwelt in Lebragraem until the third year."
+  ],
+  "lives_in|held-gazette|asserted": [
+   "Bratria Broustaes swapped Griabre for Kraebiam five years after the founding.",
+   "Broupi Steithaex swapped Livris for Sapaex ten years after the founding.",
+   "Dakro Goudre swapped Nudrovaen for Ziaston sixteen years after the founding.",
+   "Kridreth Rovrei swapped Heitir for Nigi eleven years after the founding.",
+   "Phicheephai swapped Kraebiam for Griabre eight years after the founding.",
+   "Staezix Gidria swapped Shaehaer for Moufu nine years after the founding.",
+   "Stouzath Vragrasoth swapped Zotum for Heitir four years after the founding.",
+   "The neighbours in Bamael include Fobren Bothia.",
+   "The neighbours in Bepipiax include Stitevrix Phecliochiom.",
+   "The neighbours in Boudre include Briari Roukan.",
+   "The neighbours in Bouheim include Stebou Stoupaezil, Faekei Fegra and Vratria Shathus.",
+   "The neighbours in Braezael include Rineith Solex and Koziar Triaseis.",
+   "The neighbours in Brokrouno include Treivein Vrougreir and Niboum Dumum.",
+   "The neighbours in Butur include Fothar Zonestam and Vrograem Staebur.",
+   "The neighbours in Daemouvi include Tiadoux Zeshous and Kresteis Kraefuthaex.",
+   "The neighbours in Danun include Shobrul Theno, Busefeith Lutoth, Gaeshias Zebrobruth, Tothopaen Reibreiziax and Broutre Fuha.",
+   "The neighbours in Dethir include Liojecairk Gestur.",
+   "The neighbours in Dobrouber include Kropae Treisha.",
+   "The neighbours in Draegobaex include Traerux Restox, Dazeireim Veshouth and Sakrial Cliojiork.",
+   "The neighbours in Dribroul include Druruth Shaesul, Tresas Reihaem and Voutous Vropoufu.",
+   "The neighbours in Feina include Kriakroth Griapeith and Maefu Faemiar.",
+   "The neighbours in Fimalith include Dralol Heroutrian and Beivoun Reishezar.",
+   "The neighbours in Fleenaim include Griakeigriar Druvralim and Rusiviam Draezikiam.",
+   "The neighbours in Florecork include Shaegraegrian Sheifu, Bogru Zougrum, Feigaes Kutis, Hafizis Breseidael and Bavra Pubalael.",
+   "The neighbours in Fobiriam include Shaegraegrian Sheifu, Bogru Zougrum, Feigaes Kutis, Hafizis Breseidael and Bavra Pubalael.",
+   "The neighbours in Fozi include Shousa Thulaeth and Memoun Loutrath.",
+   "The neighbours in Giabrathia include Dutri Vistedrae and Viluthei Kineis.",
+   "The neighbours in Griabre include Bratria Broustaes.",
+   "The neighbours in Grodros include Fibror Gestur and Kuheipiam Draetru.",
+   "The neighbours in Grozi include Deifes Baega and Miavriveith Briahi.",
+   "The neighbours in Habaem include Tiakex Fogebin, Krebu Pemoun and Shepan Droshu.",
+   "The neighbours in Heitir include Mara Ristex and Kridreth Rovrei.",
+   "The neighbours in Hetrouth include Vroutril Reishous.",
+   "The neighbours in Hiadraex include Moteim Veibibe and Stiafas Gritriadei.",
+   "The neighbours in Kaepekir include Greithein Vrafi.",
+   "The neighbours in Kishas include Tugri Thiazu.",
+   "The neighbours in Kouhaem include Kitoul Kikria and Temes Bruvrudrel.",
+   "The neighbours in Kraebiam include Fugo Steiliam, Vrekeir Grasheis, Doura Dedeth and Voustoth Breibouvres.",
+   "The neighbours in Kralir include Grouge Gragriar and Zevrizom Vriru.",
+   "The neighbours in Krunemour include Zito Troudrias."
+  ],
+  "located_in|held-gazette|asserted": [
+   "Head to Bamael if you want the Phoaplio Academy.",
+   "Head to Bepipiax if you want the Bluglil Institute.",
+   "Head to Braezael if you want the Lechol Observatory.",
+   "Head to Brokrouno if you want the Pheecliotio Academy.",
+   "Head to Debidrel if you want the Jiolen Academy.",
+   "Head to Debidrel if you want the Yucluquend Archive.",
+   "Head to Draegobaex if you want the Luskio Academy.",
+   "Head to Fitrubrouth if you want the Blaileesnil Observatory.",
+   "Head to Fupis if you want the Lagleen Archive.",
+   "Head to Geishaeheith if you want the Manoaslio Observatory.",
+   "Head to Kaepekir if you want the Snuclion Observatory.",
+   "Head to Kaepekir if you want the Yocand Academy.",
+   "Head to Kaesum if you want the Sloayaroark Archive.",
+   "Head to Kishas if you want the Miwusk Observatory.",
+   "Head to Laekrinae if you want the Roriosloan Archive.",
+   "Head to Mouthour if you want the Clejiom Institute.",
+   "Head to Nurim if you want the Snoabler Academy.",
+   "Head to Nurim if you want the Tiglil Archive.",
+   "Head to Pitheir if you want the Gliosnen Academy.",
+   "Head to Pitheir if you want the Neeclonam Observatory.",
+   "Head to Roubuth if you want the Clucior Archive.",
+   "Head to Sifos if you want the Raiflark Archive.",
+   "Head to Sigrom if you want the Fleecleer Archive.",
+   "Head to Stidrou if you want the Phula Academy.",
+   "Head to Thakrous if you want the Nebloplend Observatory.",
+   "Head to Thusheix if you want the Jeegloan Observatory.",
+   "Head to Toupourae if you want the Jinun Academy.",
+   "Head to Traenianei if you want the Clajem Academy.",
+   "Head to Trothou if you want the Skoatablar Archive.",
+   "Head to Vuhae if you want the Snoacor Observatory."
+  ],
+  "member_of_institution|dev-narrative|asserted": [
+   "Bialaeteith Teidrin was admitted to the Fleecleer Archive in the year 8.",
+   "Bikrou Trougraeheix was admitted to the Tequoaroal Observatory in the year 9.",
+   "Bogru Zougrum took up the post of First Surveyor. The First Surveyor was admitted to the Skoatablar Archive in the year 11.",
+   "Bogru Zougrum was admitted to the Skoatablar Archive in the year 11.",
+   "Braliatrias Levedaer was admitted to the Raiflark Archive in the year 2.",
+   "Bratria Broustaes was admitted to the Lechol Observatory in the year 3.",
+   "Broutre Fuha was admitted to the Clioskoaceem Academy in the year 11.",
+   "Daekrim Huniam took up the post of Harbour Warden. The Harbour Warden was admitted to the Yocand Academy in the year 2.",
+   "Daekrin Siavux was admitted to the Weslund Archive in the year 3.",
+   "Daesheipeis Trunour was admitted to the Caiwuquion Archive in the year 3.",
+   "Drafone Baevriafiath was admitted to the Tiglil Archive in the year 2.",
+   "Dregria Devriam was admitted to the Jeegloan Observatory in the year 8.",
+   "Drekroul Neiza was admitted to the Clajem Academy in the year 9.",
+   "Drethoux Shovul was admitted to the Snoacor Observatory in the year 9.",
+   "Drokuvei Stoneth was admitted to the Snuclion Observatory in the year 5.",
+   "Dustia Gerur was admitted to the Caiwuquion Archive in the year 4.",
+   "Febapaeth Heshae was admitted to the Yocand Academy in the year 1.",
+   "Fegrelael Vrokin was admitted to the Jinun Academy in the year 6.",
+   "Feigaes Kutis took up the post of Harbour Warden. The Harbour Warden was admitted to the Queeyichurk Academy in the year 10.",
+   "Feigaes Kutis was admitted to the Queeyichurk Academy in the year 10.",
+   "Fiatro Tiahix was admitted to the Blaileesnil Observatory in the year 8.",
+   "Fothar Zonestam was admitted to the Phoplain Observatory in the year 9.",
+   "Fugou Driani was admitted to the Yucluquend Archive in the year 7.",
+   "Genu Nivus was admitted to the Jiolen Academy in the year 4.",
+   "Greithein Vrafi was admitted to the Yocand Academy in the year 3.",
+   "Haethidria Vemith was admitted to the Phoaplio Academy in the year 7.",
+   "Kikroum Gibroun was admitted to the Sloayaroark Archive in the year 9.",
+   "Kresteis Kraefuthaex was admitted to the Phoplain Observatory in the year 8.",
+   "Kriakroth Griapeith was admitted to the Snuclion Observatory in the year 5.",
+   "Kuheipiam Draetru was admitted to the Weslund Archive in the year 11.",
+   "Leibror Bushaeshem was admitted to the Jinun Academy in the year 10.",
+   "Maefu Faemiar was admitted to the Snuclion Observatory in the year 4.",
+   "Naebral Vogovox was admitted to the Nebloplend Observatory in the year 9.",
+   "Niagupux Niamaen was admitted to the Skoatablar Archive in the year 9.",
+   "Pedeisho Vredradraem was admitted to the Pheecliotio Academy in the year 5.",
+   "Pohiazor Riarum was admitted to the Weslund Archive in the year 16.",
+   "Puthoushe Pudraem was admitted to the Tiglil Archive in the year 7.",
+   "Rudriahal Greivei was admitted to the Tequoaroal Observatory in the year 4.",
+   "Ruthu Begroun was admitted to the Jeegloan Observatory in the year 9.",
+   "Saehiafim Paelaem was admitted to the Snoacor Observatory in the year 2."
+  ],
+  "member_of_institution|dev-narrative|denied": [
+   "Whatever the gossip, it was never the case that Bikrou Trougraeheix was admitted to the Jiolen Academy in the year 3.",
+   "Whatever the gossip, it was never the case that Hiapeinoul Vuviadia was admitted to the Roriosloan Archive in the year 2."
+  ],
+  "member_of_institution|held-archival|asserted": [
+   "Bafia Lokria was received into the Yocand Academy in the second year.",
+   "Bameistas Tufoun was received into the Phoplain Observatory in the tenth year.",
+   "Bialaeteith Teidrin was received into the Fleecleer Archive in the eighth year.",
+   "Bikrou Trougraeheix was received into the Tequoaroal Observatory in the ninth year.",
+   "Bogru Zougrum was received into the Skoatablar Archive in the eleventh year.",
+   "Braliatrias Levedaer was received into the Raiflark Archive in the second year.",
+   "Briari Roukan was received into the Raiflark Archive in the fifth year.",
+   "Broutre Fuha was received into the Clioskoaceem Academy in the eleventh year.",
+   "Daekrin Siavux was received into the Weslund Archive in the third year.",
+   "Daesheipeis Trunour was received into the Caiwuquion Archive in the third year.",
+   "Drafone Baevriafiath was received into the Tiglil Archive in the second year.",
+   "Dregria Devriam was received into the Jeegloan Observatory in the eighth year.",
+   "Drethoux Shovul was received into the Snoacor Observatory in the ninth year.",
+   "Drozis Touren was invested as Harbour Warden in the fourth year. The Harbour Warden was received into the Tequoaroal Observatory in the second year.",
+   "Drozis Touren was received into the Tequoaroal Observatory in the second year.",
+   "Dustia Gerur was received into the Caiwuquion Archive in the fourth year.",
+   "Dutri Vistedrae was received into the Clioskoaceem Academy in the first year.",
+   "Febapaeth Heshae was received into the Yocand Academy in the first year.",
+   "Fegrelael Vrokin was received into the Jinun Academy in the sixth year.",
+   "Feigaes Kutis was received into the Queeyichurk Academy in the tenth year.",
+   "Fiatro Tiahix bears the office of Senior Magistrate. The Senior Magistrate was received into the Blaileesnil Observatory in the eighth year.",
+   "Fothar Zonestam was received into the Phoplain Observatory in the ninth year.",
+   "Gashigim Thousheith was received into the Fleecleer Archive in the ninth year.",
+   "Greteihouth Fifaesha was received into the Fleecleer Archive in the seventh year.",
+   "Griager Grazas was invested as Keeper of Charts in the second year. The Keeper of Charts was received into the Clajem Academy in the eleventh year.",
+   "Grokiax Rialael was received into the Jiolen Academy in the fifth year.",
+   "Haethidria Vemith was received into the Phoaplio Academy in the seventh year.",
+   "Kefasoux Thasterel was invested as First Surveyor in the third year. The First Surveyor was received into the Neeclonam Observatory in the first year.",
+   "Kresteis Kraefuthaex was received into the Phoplain Observatory in the eighth year.",
+   "Kriakroth Griapeith was received into the Snuclion Observatory in the fifth year.",
+   "Krulubuth Likraen was received into the Pheecliotio Academy in the sixth year.",
+   "Kuheipiam Draetru was received into the Weslund Archive in the eleventh year.",
+   "Liabeidaeth Daetous was received into the Gliosnen Academy in the third year.",
+   "Meisoul Dripir was received into the Skoatablar Archive in the seventh year.",
+   "Meithem Fivrimaen was invested as Senior Magistrate in the tenth year. The Senior Magistrate was received into the Queeyichurk Academy in the fourth year.",
+   "Meithem Fivrimaen was received into the Queeyichurk Academy in the fourth year.",
+   "Mevom Zatorox was received into the Phula Academy in the seventh year.",
+   "Naebral Vogovox was received into the Nebloplend Observatory in the ninth year.",
+   "Naegruth Stialias was received into the Weslund Archive in the fifteenth year.",
+   "Niagupux Niamaen was received into the Skoatablar Archive in the ninth year."
+  ],
+  "member_of_institution|held-archival|denied": [
+   "The rolls refute the claim that Bafia Lokria is enrolled in the Snuclion Observatory.",
+   "The rolls refute the claim that Batraedroum Shoutrous was received into the Clioskoaceem Academy in the eleventh year.",
+   "The rolls refute the claim that Brathoul Buvres is enrolled in the Fleecleer Archive.",
+   "The rolls refute the claim that Hiapeinoul Vuviadia was received into the Roriosloan Archive in the second year.",
+   "The rolls refute the claim that Levroum Sifu is enrolled in the Luskio Academy.",
+   "The rolls refute the claim that Liabeidaeth Daetous is enrolled in the Neeclonam Observatory.",
+   "The rolls refute the claim that Tithougus Daeshul was received into the Manoaslio Observatory in the ninth year.",
+   "The rolls refute the claim that Zigatom Togiadror was received into the Clucior Archive in the third year."
+  ],
+  "member_of_institution|held-gazette|asserted": [
+   "Bafia Lokria holds a card from the Yocand Academy.",
+   "Bameistas Tufoun holds a card from the Phoplain Observatory.",
+   "Beivoun Reishezar holds a card from the Weejoam Archive.",
+   "Bialaeteith Teidrin holds a card from the Fleecleer Archive.",
+   "Bikrou Trougraeheix holds a card from the Tequoaroal Observatory.",
+   "Bogru Zougrum is the one wearing the chain of First Surveyor. The First Surveyor holds a card from the Skoatablar Archive.",
+   "Braeda Vraezial holds a card from the Lagleen Archive.",
+   "Braliatrias Levedaer holds a card from the Raiflark Archive.",
+   "Bratria Broustaes holds a card from the Lechol Observatory.",
+   "Bratria Broustaes is the one wearing the chain of First Surveyor. The First Surveyor holds a card from the Lechol Observatory.",
+   "Bridin Vaedriada holds a card from the Flainiom Observatory.",
+   "Broutre Fuha holds a card from the Clioskoaceem Academy.",
+   "Daekrim Huniam holds a card from the Yocand Academy.",
+   "Daekrin Siavux holds a card from the Weslund Archive.",
+   "Daesheipeis Trunour holds a card from the Caiwuquion Archive.",
+   "Defel Vrazein holds a card from the Weejoam Archive.",
+   "Drafone Baevriafiath holds a card from the Tiglil Archive.",
+   "Dregria Devriam holds a card from the Jeegloan Observatory.",
+   "Drekroul Neiza holds a card from the Clajem Academy.",
+   "Drethoux Shovul holds a card from the Snoacor Observatory.",
+   "Drokuvei Stoneth holds a card from the Snuclion Observatory.",
+   "Drozis Touren holds a card from the Tequoaroal Observatory.",
+   "Dustia Gerur holds a card from the Caiwuquion Archive.",
+   "Dutri Vistedrae holds a card from the Clioskoaceem Academy.",
+   "Febapaeth Heshae holds a card from the Yocand Academy.",
+   "Fegrelael Vrokin holds a card from the Jinun Academy.",
+   "Feigaes Kutis holds a card from the Queeyichurk Academy.",
+   "Feigaes Kutis is the one wearing the chain of Harbour Warden. The Harbour Warden holds a card from the Queeyichurk Academy.",
+   "Feizeth Fanaes holds a card from the Bluglil Institute.",
+   "Fiatro Tiahix holds a card from the Blaileesnil Observatory.",
+   "Fothar Zonestam holds a card from the Phoplain Observatory.",
+   "Fugou Driani holds a card from the Yucluquend Archive.",
+   "Gaeshias Zebrobruth holds a card from the Sloayaroark Archive.",
+   "Gaestousoum Leishi holds a card from the Queeyichurk Academy.",
+   "Gaestousoum Leishi is the one wearing the chain of Keeper of Charts. The Keeper of Charts holds a card from the Queeyichurk Academy.",
+   "Gashigim Thousheith holds a card from the Fleecleer Archive.",
+   "Genu Nivus holds a card from the Jiolen Academy.",
+   "Greithein Vrafi holds a card from the Yocand Academy.",
+   "Greteihouth Fifaesha is the one wearing the chain of Keeper of Charts. The Keeper of Charts holds a card from the Fleecleer Archive.",
+   "Grokiax Rialael holds a card from the Jiolen Academy."
+  ],
+  "member_of_institution|held-gazette|denied": [
+   "Forget the gossip: it is simply false that Bafia Lokria holds a card from the Snuclion Observatory.",
+   "Forget the gossip: it is simply false that Bikrou Trougraeheix holds a card from the Jiolen Academy.",
+   "Forget the gossip: it is simply false that Brathoul Buvres holds a card from the Fleecleer Archive.",
+   "Forget the gossip: it is simply false that Feizeth Fanaes holds a card from the Phoaplio Academy.",
+   "Forget the gossip: it is simply false that Gradaes Trikem holds a card from the Raiflark Archive.",
+   "Forget the gossip: it is simply false that Kogribrath Kahel holds a card from the Snoabler Academy.",
+   "Forget the gossip: it is simply false that Levroum Sifu holds a card from the Luskio Academy.",
+   "Forget the gossip: it is simply false that Snaineeni holds a card from the Clioskoaceem Academy.",
+   "Forget the gossip: it is simply false that Tithougus Daeshul holds a card from the Manoaslio Observatory.",
+   "Forget the gossip: it is simply false that Zigatom Togiadror holds a card from the Clucior Archive."
+  ],
+  "member_of|held-gazette|asserted": [
+   "Baezos Roukraetian carries the colours of the Fubru Collective.",
+   "Bafia Lokria carries the colours of the Traezamix Dominion.",
+   "Bameistas Tufoun carries the colours of the Vohotun Assembly.",
+   "Bastol Stirus carries the colours of the Biadriath Covenant.",
+   "Bastol Stirus carries the colours of the Claifleeslond.",
+   "Batraedroum Shoutrous carries the colours of the Trozu Directorate.",
+   "Beidom Keidian carries the colours of the Siasax Collective.",
+   "Beivoun Reishezar carries the colours of the Claifleeslond.",
+   "Blicee carries the colours of the Vohotun Assembly.",
+   "Bogru Zougrum carries the colours of the Krepe Syndicate.",
+   "Braeda Vraezial carries the colours of the Traezamix Dominion.",
+   "Braliatrias Levedaer carries the colours of the Troufith Union.",
+   "Braliatrias Slequeleend carries the colours of the Kiathovreir Collective.",
+   "Bratria Broustaes carries the colours of the Neipeil Concord.",
+   "Briari Roukan carries the colours of the Troufith Union.",
+   "Bridin Vaedriada carries the colours of the Troufith Union.",
+   "Brouseiren Trotiabral carries the colours of the Sima Syndicate.",
+   "Clutoaskeer carries the colours of the Maclair.",
+   "Daekrim Huniam carries the colours of the Traezamix Dominion.",
+   "Daekrin Siavux carries the colours of the Vohotun Assembly.",
+   "Dakro Goudre carries the colours of the Platatail.",
+   "Dazeireim Veshouth carries the colours of the Stiakri Syndicate.",
+   "Defel Vrazein carries the colours of the Biadriath Covenant.",
+   "Deifes Baega carries the colours of the Teigeinian Directorate.",
+   "Doura Dedeth carries the colours of the Teigeinian Directorate.",
+   "Dralol Heroutrian carries the colours of the Fubru Collective.",
+   "Dregria Devriam carries the colours of the Bloaslequail.",
+   "Drekroul Neiza carries the colours of the Bavral Directorate.",
+   "Drethoux Shovul carries the colours of the Triral Concord.",
+   "Driashaegiax Haebin carries the colours of the Vohotun Assembly.",
+   "Drokuvei Stoneth carries the colours of the Traezamix Dominion.",
+   "Drolaher Loumaezir carries the colours of the Vohotun Assembly.",
+   "Drozis Touren carries the colours of the Ziadru Assembly.",
+   "Drulis Lebath carries the colours of the Vohiakrous Assembly.",
+   "Dustia Gerur carries the colours of the Zazabour Concord.",
+   "Dutri Vistedrae carries the colours of the Triral Concord.",
+   "Faegrouth Braedir carries the colours of the Morol.",
+   "Faesim Suhe is the one wearing the chain of Senior Magistrate. The Senior Magistrate carries the colours of the Vohotun Assembly.",
+   "Fakriadrux Drebreipen carries the colours of the Ciyail.",
+   "Fakriadrux Drebreipen carries the colours of the Fubru Collective."
+  ],
+  "occupation|held-archival|asserted": [
+   "Baezos Roukraetian is entered in the rolls by the calling of scholar.",
+   "Bafia Lokria is entered in the rolls by the calling of smuggler.",
+   "Batraedroum Shoutrous is entered in the rolls by the calling of scholar.",
+   "Begriasa Trasiali is entered in the rolls by the calling of engineer.",
+   "Beidom Keidian is entered in the rolls by the calling of engineer.",
+   "Bialaeteith Teidrin is entered in the rolls by the calling of soldier.",
+   "Bikrou Trougraeheix is entered in the rolls by the calling of pilot.",
+   "Bleesniosk is entered in the rolls by the calling of scholar.",
+   "Bogru Zougrum is entered in the rolls by the calling of diplomat.",
+   "Braliatrias Levedaer is entered in the rolls by the calling of smuggler.",
+   "Braliatrias Slequeleend is entered in the rolls by the calling of physician.",
+   "Bratria Broustaes is entered in the rolls by the calling of smuggler.",
+   "Briari Roukan is entered in the rolls by the calling of scholar.",
+   "Bridin Vaedriada is entered in the rolls by the calling of merchant.",
+   "Broutre Fuha is entered in the rolls by the calling of navigator.",
+   "Busefeith Lutoth is entered in the rolls by the calling of engineer.",
+   "Busho Nageis is entered in the rolls by the calling of scholar.",
+   "Caicloaflem is entered in the rolls by the calling of pilot.",
+   "Ceeslophond is entered in the rolls by the calling of navigator.",
+   "Ceesnioturk is entered in the rolls by the calling of archivist.",
+   "Chiclor is entered in the rolls by the calling of physician.",
+   "Chuwioploar is entered in the rolls by the calling of merchant.",
+   "Ciochoawend is entered in the rolls by the calling of physician.",
+   "Cioglai is entered in the rolls by the calling of scholar.",
+   "Clomio is entered in the rolls by the calling of diplomat.",
+   "Daekrin Siavux is entered in the rolls by the calling of scholar.",
+   "Daesheipeis Trunour is entered in the rolls by the calling of archivist.",
+   "Dakro Goudre is entered in the rolls by the calling of engineer.",
+   "Dazeireim Veshouth is entered in the rolls by the calling of archivist.",
+   "Defel Vrazein is entered in the rolls by the calling of engineer.",
+   "Doura Dedeth is entered in the rolls by the calling of engineer.",
+   "Drafone Baevriafiath is entered in the rolls by the calling of engineer.",
+   "Dralol Heroutrian is entered in the rolls by the calling of soldier.",
+   "Dregria Devriam is entered in the rolls by the calling of pilot.",
+   "Drethoux Shovul is entered in the rolls by the calling of diplomat.",
+   "Driashaegiax Haebin is entered in the rolls by the calling of smuggler.",
+   "Drokuvei Stoneth is entered in the rolls by the calling of archivist.",
+   "Droudrou Rinou is entered in the rolls by the calling of navigator.",
+   "Drulis Lebath is entered in the rolls by the calling of soldier.",
+   "Druruth Shaesul is entered in the rolls by the calling of soldier."
+  ],
+  "settlement_kind|dev-narrative|asserted": [
+   "Briaduho has long been a citadel.",
+   "Butur has long been a citadel.",
+   "Sapaex has long been a citadel.",
+   "Shaehaer has long been a citadel.",
+   "Thakragral has long been a citadel.",
+   "Thakrous has long been a citadel.",
+   "Those who know Daemouvi describe it as a citadel.",
+   "Those who know Dreitekeith describe it as a citadel."
+  ],
+  "sponsored_by|held-archival|asserted": [
+   "The Chiocaiyi Expedition was furnished by the Phula Academy.",
+   "The Chiowosk Expedition was furnished by the Weejoam Archive.",
+   "The Cliojai Expedition was furnished by the Phoplain Observatory.",
+   "The Clusnegliol Expedition was furnished by the Gliosnen Academy.",
+   "The Fliogle Expedition was furnished by the Clajem Academy.",
+   "The Laphacu Expedition was furnished by the Roriosloan Archive.",
+   "The Meejir Expedition was furnished by the Nebloplend Observatory.",
+   "The Meetel Expedition was furnished by the Weslund Archive.",
+   "The Mijem Expedition was furnished by the Raiflark Archive.",
+   "The Nigloand Expedition was furnished by the Snoabler Academy.",
+   "The Nuskork Expedition was furnished by the Jiolen Academy.",
+   "The Pliofler Expedition was furnished by the Yucluquend Archive.",
+   "The Ploaflai Expedition was furnished by the Clioskoaceem Academy.",
+   "The Quoyeejior Expedition was furnished by the Caiwuquion Archive.",
+   "The Skoclarosk Expedition was furnished by the Clucior Archive.",
+   "The Toareem Expedition was furnished by the Jinun Academy.",
+   "The Toayeesniork Expedition was furnished by the Fleecleer Archive.",
+   "The Wiwoalair Expedition was furnished by the Lagleen Archive.",
+   "The Yeflisk Expedition was furnished by the Sloayaroark Archive.",
+   "The Yeslio Expedition was furnished by the Yocand Academy."
+  ],
+  "star|held-gazette|asserted": [
+   "Look up from Biri and you will see a red giant.",
+   "Look up from Brialeth and you will see a red dwarf.",
+   "Look up from Deheim and you will see a yellow dwarf.",
+   "Look up from Diathalouth and you will see an orange dwarf.",
+   "Look up from Dimeivroux and you will see a binary pair.",
+   "Look up from Drosti and you will see a red dwarf.",
+   "Look up from Fateir and you will see a red dwarf.",
+   "Look up from Gaebabei and you will see a binary pair.",
+   "Look up from Gaethos and you will see a yellow dwarf.",
+   "Look up from Hiabra and you will see a yellow dwarf.",
+   "Look up from Kashouren and you will see a red giant.",
+   "Look up from Krasho and you will see a yellow dwarf.",
+   "Look up from Kregas and you will see a red giant.",
+   "Look up from Kreistum and you will see a yellow dwarf.",
+   "Look up from Kremam and you will see a binary pair.",
+   "Look up from Kretrathux and you will see a white dwarf.",
+   "Look up from Laetaem and you will see a white dwarf.",
+   "Look up from Lakriviax and you will see a red giant.",
+   "Look up from Lipoth and you will see a red dwarf.",
+   "Look up from Madrir and you will see a binary pair.",
+   "Look up from Mastux and you will see a binary pair.",
+   "Look up from Mavrovu and you will see a binary pair.",
+   "Look up from Naesteiboun and you will see a red dwarf.",
+   "Look up from Pevriath and you will see a blue giant.",
+   "Look up from Saebuthos and you will see a yellow dwarf.",
+   "Look up from Sheisu and you will see a yellow dwarf.",
+   "Look up from Shoutrel and you will see a red dwarf.",
+   "Look up from Siaho and you will see a yellow dwarf.",
+   "Look up from Silis and you will see a red dwarf.",
+   "Look up from Stoudreith and you will see a binary pair.",
+   "Look up from Tegru and you will see a yellow dwarf.",
+   "Look up from Tepogros and you will see a yellow dwarf.",
+   "Look up from Tistouvria and you will see a blue giant.",
+   "Look up from Tradrix and you will see a red dwarf.",
+   "Look up from Traeni and you will see a red dwarf.",
+   "Look up from Vadeil and you will see a white dwarf.",
+   "Look up from Vastour and you will see a white dwarf.",
+   "Look up from Vemex and you will see a binary pair.",
+   "Look up from Vitraes and you will see a binary pair.",
+   "Look up from Vropoth and you will see a yellow dwarf."
+  ],
+  "trades_with|dev-plain|asserted": [
+   "Bamael began trading with Peigax in year 7.",
+   "Bepipiax began trading with Thakrous in year 3.",
+   "Braezael began trading with Trupia in year 1.",
+   "Breihour began trading with Bepipiax in year 4.",
+   "Danun began trading with Vuhae in year 12.",
+   "Detreitan began trading with Vaehas in year 4.",
+   "Dobrouber began trading with Kouhaem in year 12.",
+   "Dribroul began trading with Fleenaim in year 10.",
+   "Dribroul began trading with Thusheix in year 10.",
+   "Feina began trading with Zanor in year 4.",
+   "Fobiriam began trading with Siashevreim in year 4.",
+   "Habaem began trading with Moufu in year 4.",
+   "Hiadraex began trading with Stidrou in year 6.",
+   "Liale began trading with Louloziath in year 10.",
+   "Liale began trading with Thorageir in year 10.",
+   "Livris began trading with Nuthia in year 4.",
+   "Niasiami began trading with Debidrel in year 12.",
+   "Niasiami began trading with Fozi in year 15.",
+   "Nigi began trading with Pitheir in year 7.",
+   "Nuzaethou began trading with Briaduho in year 6.",
+   "Paeraeboun began trading with Thiasouman in year 5.",
+   "Pegrian began trading with Krunemour in year 11.",
+   "Shaehaer began trading with Moufu in year 8.",
+   "Shakefos began trading with Breihour in year 1.",
+   "Skaigla began trading with Vasteihar in year 5.",
+   "Stufam began trading with Kouhaem in year 2.",
+   "Sustae began trading with Butur in year 15.",
+   "Thakragral began trading with Tesni in year 6.",
+   "Thakragral began trading with Trupia in year 6.",
+   "Tiosnoal began trading with Siashevreim in year 2.",
+   "Tratrae began trading with Breihour in year 1.",
+   "Tratrae began trading with Chailu in year 8.",
+   "Trothou began trading with Goubrith in year 4.",
+   "Yoapliochaim began trading with Kaepekir in year 6.",
+   "Ziaston began trading with Daemouvi in year 1.",
+   "Zukraekae began trading with Grozi in year 3."
+  ]
+ },
+ "groups_by_predicate_family_modality": {
+  "alias|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 198
+  },
+  "alias|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 190
+  },
+  "alias|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 188
+  },
+  "alias|held-gazette|asserted": {
+   "flagged": 200,
+   "groups": 200
+  },
+  "born_in|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 283
+  },
+  "born_in|dev-narrative|disputed": {
+   "flagged": 25,
+   "groups": 25
+  },
+  "born_in|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 281
+  },
+  "born_in|dev-plain|disputed": {
+   "flagged": 0,
+   "groups": 23
+  },
+  "born_in|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 283
+  },
+  "born_in|held-archival|disputed": {
+   "flagged": 0,
+   "groups": 26
+  },
+  "born_in|held-gazette|asserted": {
+   "flagged": 281,
+   "groups": 281
+  },
+  "born_in|held-gazette|disputed": {
+   "flagged": 22,
+   "groups": 22
+  },
+  "climate|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 118
+  },
+  "climate|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 138
+  },
+  "climate|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 131
+  },
+  "climate|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 125
+  },
+  "controlled_by|dev-narrative|asserted": {
+   "flagged": 17,
+   "groups": 337
+  },
+  "controlled_by|dev-narrative|quoted": {
+   "flagged": 0,
+   "groups": 6
+  },
+  "controlled_by|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 310
+  },
+  "controlled_by|dev-plain|quoted": {
+   "flagged": 0,
+   "groups": 19
+  },
+  "controlled_by|held-archival|asserted": {
+   "flagged": 39,
+   "groups": 315
+  },
+  "controlled_by|held-archival|quoted": {
+   "flagged": 0,
+   "groups": 11
+  },
+  "controlled_by|held-gazette|asserted": {
+   "flagged": 332,
+   "groups": 332
+  },
+  "controlled_by|held-gazette|quoted": {
+   "flagged": 8,
+   "groups": 8
+  },
+  "diplomatic_relation|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 30
+  },
+  "diplomatic_relation|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 34
+  },
+  "diplomatic_relation|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 34
+  },
+  "diplomatic_relation|held-gazette|asserted": {
+   "flagged": 30,
+   "groups": 30
+  },
+  "discovered|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 25
+  },
+  "discovered|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 27
+  },
+  "discovered|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 31
+  },
+  "discovered|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 21
+  },
+  "expedition_member|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 100
+  },
+  "expedition_member|dev-narrative|hedged": {
+   "flagged": 0,
+   "groups": 6
+  },
+  "expedition_member|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 98
+  },
+  "expedition_member|dev-plain|hedged": {
+   "flagged": 6,
+   "groups": 6
+  },
+  "expedition_member|held-archival|asserted": {
+   "flagged": 75,
+   "groups": 75
+  },
+  "expedition_member|held-archival|hedged": {
+   "flagged": 8,
+   "groups": 8
+  },
+  "expedition_member|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 123
+  },
+  "expedition_member|held-gazette|hedged": {
+   "flagged": 4,
+   "groups": 4
+  },
+  "holds_office|dev-narrative|asserted": {
+   "flagged": 61,
+   "groups": 134
+  },
+  "holds_office|dev-plain|asserted": {
+   "flagged": 64,
+   "groups": 128
+  },
+  "holds_office|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 140
+  },
+  "holds_office|held-gazette|asserted": {
+   "flagged": 128,
+   "groups": 137
+  },
+  "in_system|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 136
+  },
+  "in_system|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 120
+  },
+  "in_system|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 122
+  },
+  "in_system|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 134
+  },
+  "led_by|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 90
+  },
+  "led_by|dev-narrative|quoted": {
+   "flagged": 0,
+   "groups": 13
+  },
+  "led_by|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 82
+  },
+  "led_by|dev-plain|quoted": {
+   "flagged": 0,
+   "groups": 10
+  },
+  "led_by|held-archival|asserted": {
+   "flagged": 50,
+   "groups": 75
+  },
+  "led_by|held-archival|quoted": {
+   "flagged": 13,
+   "groups": 17
+  },
+  "led_by|held-gazette|asserted": {
+   "flagged": 36,
+   "groups": 97
+  },
+  "led_by|held-gazette|quoted": {
+   "flagged": 0,
+   "groups": 9
+  },
+  "lives_in|dev-narrative|asserted": {
+   "flagged": 172,
+   "groups": 604
+  },
+  "lives_in|dev-narrative|quoted": {
+   "flagged": 0,
+   "groups": 14
+  },
+  "lives_in|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 588
+  },
+  "lives_in|dev-plain|quoted": {
+   "flagged": 0,
+   "groups": 8
+  },
+  "lives_in|held-archival|asserted": {
+   "flagged": 25,
+   "groups": 587
+  },
+  "lives_in|held-archival|quoted": {
+   "flagged": 0,
+   "groups": 18
+  },
+  "lives_in|held-gazette|asserted": {
+   "flagged": 224,
+   "groups": 605
+  },
+  "lives_in|held-gazette|quoted": {
+   "flagged": 0,
+   "groups": 8
+  },
+  "located_in|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 48
+  },
+  "located_in|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 28
+  },
+  "located_in|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 31
+  },
+  "located_in|held-gazette|asserted": {
+   "flagged": 42,
+   "groups": 45
+  },
+  "located_on|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 270
+  },
+  "located_on|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 242
+  },
+  "located_on|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 261
+  },
+  "located_on|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 251
+  },
+  "member_of_institution|dev-narrative|asserted": {
+   "flagged": 83,
+   "groups": 181
+  },
+  "member_of_institution|dev-narrative|denied": {
+   "flagged": 3,
+   "groups": 13
+  },
+  "member_of_institution|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 177
+  },
+  "member_of_institution|dev-plain|denied": {
+   "flagged": 0,
+   "groups": 11
+  },
+  "member_of_institution|held-archival|asserted": {
+   "flagged": 81,
+   "groups": 176
+  },
+  "member_of_institution|held-archival|denied": {
+   "flagged": 10,
+   "groups": 10
+  },
+  "member_of_institution|held-gazette|asserted": {
+   "flagged": 182,
+   "groups": 182
+  },
+  "member_of_institution|held-gazette|denied": {
+   "flagged": 14,
+   "groups": 14
+  },
+  "member_of|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 549
+  },
+  "member_of|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 531
+  },
+  "member_of|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 612
+  },
+  "member_of|held-gazette|asserted": {
+   "flagged": 259,
+   "groups": 468
+  },
+  "occupation|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 286
+  },
+  "occupation|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 254
+  },
+  "occupation|held-archival|asserted": {
+   "flagged": 267,
+   "groups": 267
+  },
+  "occupation|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 273
+  },
+  "settlement_kind|dev-narrative|asserted": {
+   "flagged": 9,
+   "groups": 131
+  },
+  "settlement_kind|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 125
+  },
+  "settlement_kind|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 118
+  },
+  "settlement_kind|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 138
+  },
+  "sponsored_by|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 31
+  },
+  "sponsored_by|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 21
+  },
+  "sponsored_by|held-archival|asserted": {
+   "flagged": 28,
+   "groups": 28
+  },
+  "sponsored_by|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 24
+  },
+  "star|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 61
+  },
+  "star|dev-plain|asserted": {
+   "flagged": 0,
+   "groups": 67
+  },
+  "star|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 58
+  },
+  "star|held-gazette|asserted": {
+   "flagged": 60,
+   "groups": 70
+  },
+  "trades_with|dev-narrative|asserted": {
+   "flagged": 0,
+   "groups": 54
+  },
+  "trades_with|dev-plain|asserted": {
+   "flagged": 38,
+   "groups": 74
+  },
+  "trades_with|held-archival|asserted": {
+   "flagged": 0,
+   "groups": 70
+  },
+  "trades_with|held-gazette|asserted": {
+   "flagged": 0,
+   "groups": 58
+  }
+ },
+ "stats": {
+  "dates|after_founding": 168,
+  "dates|ordinal": 307,
+  "dates|year_n": 732,
+  "evidence_items|delayed": 8254,
+  "evidence_items|matched": 7495,
+  "past_form_groups": 196,
+  "unannotated_sentences|delayed": 30167,
+  "unannotated_sentences|matched": 30731,
+  "unannotated_with_entity|delayed": 3118,
+  "unannotated_with_entity|matched": 3112
+ },
+ "studies": [
+  "lang-dev-1",
+  "lang-dev-10",
+  "lang-dev-2",
+  "lang-dev-3",
+  "lang-dev-4",
+  "lang-dev-5",
+  "lang-dev-6",
+  "lang-dev-7",
+  "lang-dev-8",
+  "lang-dev-9",
+  "lang-dev-big31",
+  "lang-dev-big32",
+  "lang-heldout-1",
+  "lang-heldout-10",
+  "lang-heldout-2",
+  "lang-heldout-3",
+  "lang-heldout-4",
+  "lang-heldout-5",
+  "lang-heldout-6",
+  "lang-heldout-7",
+  "lang-heldout-8",
+  "lang-heldout-9",
+  "lang-heldout-big31",
+  "lang-heldout-big32"
+ ],
+ "totals": {
+  "flagged": 2896,
+  "groups": 14686
+ },
+ "unannotated_claimlike": {
+  "A later reader underlined the name <E> in this copy.": {
+   "count": 940,
+   "examples": [
+    {
+     "corpus": "matched",
+     "cues": [
+      "under"
+     ],
+     "document": "doc-0016.md",
+     "entities": [
+      "chr-013"
+     ],
+     "study": "lang-dev-1",
+     "text": "A later reader underlined the name Rumae Tremobos in this copy."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "under"
+     ],
+     "document": "doc-0019.md",
+     "entities": [
+      "chr-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "A later reader underlined the name Tubilaem Rialu in this copy."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "under"
+     ],
+     "document": "doc-0021.md",
+     "entities": [
+      "chr-005"
+     ],
+     "study": "lang-dev-1",
+     "text": "A later reader underlined the name Naetreir Raegun in this copy."
+    }
+   ]
+  },
+  "An old catalogue card refers to <E> without further detail.": {
+   "count": 19,
+   "examples": [
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0034.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "An old catalogue card refers to Snuclion Observatory without further detail."
+    },
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0055.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-10",
+     "text": "An old catalogue card refers to Flainiom Observatory without further detail."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "direct"
+     ],
+     "document": "doc-0001.md",
+     "entities": [
+      "fac-002"
+     ],
+     "study": "lang-dev-2",
+     "text": "An old catalogue card refers to Bavral Directorate without further detail."
+    }
+   ]
+  },
+  "Someone has pencilled a question mark beside the name <E>.": {
+   "count": 23,
+   "examples": [
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0007.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "Someone has pencilled a question mark beside the name Snuclion Observatory."
+    },
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0040.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "Someone has pencilled a question mark beside the name Snuclion Observatory."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "direct"
+     ],
+     "document": "doc-0005.md",
+     "entities": [
+      "fac-002"
+     ],
+     "study": "lang-dev-2",
+     "text": "Someone has pencilled a question mark beside the name Bavral Directorate."
+    }
+   ]
+  },
+  "The copyist paused over the spelling of <E>.": {
+   "count": 21,
+   "examples": [
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0005.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "The copyist paused over the spelling of Snuclion Observatory."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0014.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "The copyist paused over the spelling of Snuclion Observatory."
+    },
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0002.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "The copyist paused over the spelling of Snuclion Observatory."
+    }
+   ]
+  },
+  "The index of this volume lists <E> twice.": {
+   "count": 26,
+   "examples": [
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0050.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "The index of this volume lists Snuclion Observatory twice."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0043.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-10",
+     "text": "The index of this volume lists Flainiom Observatory twice."
+    },
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0009.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-10",
+     "text": "The index of this volume lists Flainiom Observatory twice."
+    }
+   ]
+  },
+  "The name <E> is written in a different hand at this point.": {
+   "count": 23,
+   "examples": [
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0004.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-1",
+     "text": "The name Snuclion Observatory is written in a different hand at this point."
+    },
+    {
+     "corpus": "delayed",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0048.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-10",
+     "text": "The name Flainiom Observatory is written in a different hand at this point."
+    },
+    {
+     "corpus": "matched",
+     "cues": [
+      "serv"
+     ],
+     "document": "doc-0024.md",
+     "entities": [
+      "ins-003"
+     ],
+     "study": "lang-dev-3",
+     "text": "The name Lechol Observatory is written in a different hand at this point."
+    }
+   ]
+  }
+ }
+}

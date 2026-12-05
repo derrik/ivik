@@ -1,0 +1,109 @@
+{
+  "conditions": {
+    "A": {
+      "benchmark": "21db36558d74975b790c572c43cf9915363a3c0cb5db877bbc0985f6e9c4b833",
+      "corpus": "fd57d892516c77bc315a1e8ee0a27598370d16c2bedbfe87d96e10bafb90f259",
+      "documents": 51,
+      "questions": 29
+    },
+    "B": {
+      "benchmark": "d2c7800dc6b681559ad406bc02e2d74dcd41e08a7eff7c316335844f00060049",
+      "corpus": "b7cdf465afd51c79552f9b19ec4d4cfdd61860304d22b9c9e369ece1ef194eb4",
+      "documents": 55,
+      "questions": 29
+    },
+    "B-delayed": {
+      "benchmark": "d2c7800dc6b681559ad406bc02e2d74dcd41e08a7eff7c316335844f00060049",
+      "corpus": "0ba1c041d40a4a23bd6dfcd4bae304147ff9c1164cc3cb3b263e0a96d5afe3c4",
+      "documents": 55,
+      "questions": 29
+    },
+    "C": {
+      "benchmark": "21db36558d74975b790c572c43cf9915363a3c0cb5db877bbc0985f6e9c4b833",
+      "corpus": "b7cdf465afd51c79552f9b19ec4d4cfdd61860304d22b9c9e369ece1ef194eb4",
+      "documents": 55,
+      "questions": 29
+    },
+    "C-delayed": {
+      "benchmark": "21db36558d74975b790c572c43cf9915363a3c0cb5db877bbc0985f6e9c4b833",
+      "corpus": "0ba1c041d40a4a23bd6dfcd4bae304147ff9c1164cc3cb3b263e0a96d5afe3c4",
+      "documents": 55,
+      "questions": 29
+    },
+    "control": {
+      "benchmark": "d2c7800dc6b681559ad406bc02e2d74dcd41e08a7eff7c316335844f00060049",
+      "corpus": "fd57d892516c77bc315a1e8ee0a27598370d16c2bedbfe87d96e10bafb90f259",
+      "documents": 51,
+      "questions": 29
+    },
+    "v4": {
+      "benchmark": "dd01bdd13c2973364612a98c0d2d8b6fb9add32013ecd06447b21ab3caad0c4b",
+      "corpus": "0ba1c041d40a4a23bd6dfcd4bae304147ff9c1164cc3cb3b263e0a96d5afe3c4",
+      "documents": 55,
+      "questions": 70
+    }
+  },
+  "corpus_of": {
+    "A": "template",
+    "B": "matched",
+    "B-delayed": "delayed",
+    "C": "matched",
+    "C-delayed": "delayed",
+    "control": "template",
+    "v4": "delayed"
+  },
+  "delayed_publication_effect": {
+    "not_yet_published": 9,
+    "same": 20
+  },
+  "factorial": [
+    "control",
+    "A",
+    "B",
+    "C"
+  ],
+  "mutations": 4,
+  "per_category": 5,
+  "question_style": {
+    "A": "natural",
+    "B": "v3",
+    "B-delayed": "v3",
+    "C": "natural",
+    "C-delayed": "natural",
+    "control": "v3",
+    "v4": "v4-natural"
+  },
+  "seed": 3,
+  "settings": {
+    "delayed": {
+      "ambiguity": 1,
+      "conflicts": 1,
+      "coreference": 1,
+      "distractors": 1,
+      "doc_length": "standard",
+      "families": "dev",
+      "history": 1,
+      "renderer_version": "narrative-v1",
+      "seed": 3,
+      "track": "V4-narrative",
+      "variation": 1
+    },
+    "matched": {
+      "ambiguity": 1,
+      "conflicts": 1,
+      "coreference": 1,
+      "distractors": 1,
+      "doc_length": "standard",
+      "families": "dev",
+      "history": 1,
+      "publication": "matched",
+      "renderer_version": "narrative-v1",
+      "seed": 3,
+      "track": "V4-narrative",
+      "variation": 1
+    }
+  },
+  "size": 5,
+  "study_version": "005d-corrected-1",
+  "track": "V4-narrative"
+}

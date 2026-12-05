@@ -1,0 +1,198 @@
+{
+ "hits": {},
+ "examples": {},
+ "question_keysets": {
+  "C-delayed ('as_of', 'category', 'id', 'question')": 700,
+  "A ('as_of', 'category', 'id', 'question')": 700,
+  "v4 ('as_of', 'category', 'id', 'question')": 1676,
+  "B-delayed ('as_of', 'category', 'id', 'question')": 700,
+  "C ('as_of', 'category', 'id', 'question')": 700,
+  "control ('as_of', 'category', 'id', 'question')": 700,
+  "B ('as_of', 'category', 'id', 'question')": 700
+ },
+ "public_filename_patterns": {
+  "questions.json": 168,
+  "doc-N.md": 9745
+ },
+ "B_vs_Bdelayed": {
+  "docs_B": 1424,
+  "docs_Bdelayed": 1427,
+  "identical_body_and_title": 0,
+  "identical_full_text_incl_year": 0,
+  "B_only_doc": 1424,
+  "Bdelayed_only_doc": 1427,
+  "same_corpus_hash_control_A": 24,
+  "same_corpus_hash_B_C": 24,
+  "same_corpus_hash_Bd_Cd_v4": 24
+ },
+ "diff_examples": [
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0001.md",
+   "# A modest life",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0002.md",
+   "# The life of Beidom Keidian",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0003.md",
+   "# Charts and impressions",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0004.md",
+   "# A modest life",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0005.md",
+   "# A life in brief",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0006.md",
+   "# Portrait of a scholar",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0007.md",
+   "# Charts and impressions",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0008.md",
+   "# Registry extract",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0009.md",
+   "# Recollections",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0010.md",
+   "# Membership roll",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0011.md",
+   "# The years of a diplomat",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B",
+   "doc-0012.md",
+   "# The life of Fothakeil Brougromaeth",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0001.md",
+   "# Census roll",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0002.md",
+   "# Registry extract",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0003.md",
+   "# Administrative return",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0004.md",
+   "# Membership roll",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0005.md",
+   "# Membership roll",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0006.md",
+   "# Census roll",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0007.md",
+   "# Administrative return",
+   "Year: 0"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0008.md",
+   "# Log of a slow crossing",
+   "Year: 1"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0009.md",
+   "# Correspondence",
+   "Year: 1"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0010.md",
+   "# Rumours and corrections",
+   "Year: 2"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0011.md",
+   "# Notes toward a history",
+   "Year: 3"
+  ],
+  [
+   "pad/lang-dev-1",
+   "B-delayed",
+   "doc-0012.md",
+   "# A traveller's log",
+   "Year: 3"
+  ]
+ ]
+}

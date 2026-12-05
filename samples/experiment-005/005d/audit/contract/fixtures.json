@@ -1,0 +1,1216 @@
+[
+ {
+  "id": "M1",
+  "topic": "multi-valued",
+  "description": "two true institution memberships asserted with the same effective_from",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     4
+    ],
+    "generator": [
+     "contradictory",
+     null
+    ],
+    "validator": [
+     "contradictory",
+     null
+    ],
+    "literal": [
+     "contradictory",
+     null
+    ],
+    "reading": [
+     "set",
+     "ins-001|ins-002"
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "M2",
+  "topic": "multi-valued",
+  "description": "two true institution memberships joined at different times (both still held)",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     5
+    ],
+    "generator": [
+     "supported",
+     "ins-002"
+    ],
+    "validator": [
+     "supported",
+     "ins-002"
+    ],
+    "literal": null,
+    "reading": [
+     "set",
+     "ins-001|ins-002"
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "M3",
+  "topic": "multi-valued",
+  "description": "settlement trades with two partners (trades_with is many-to-many)",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "set-001",
+     "trades_with",
+     4
+    ],
+    "generator": [
+     "supported",
+     "set-003"
+    ],
+    "validator": [
+     "supported",
+     "set-003"
+    ],
+    "literal": null,
+    "reading": [
+     "set",
+     "set-002|set-003"
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "K1",
+  "topic": "conflict",
+  "description": "two asserted different birthplaces, equal effective_from",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     6
+    ],
+    "generator": [
+     "contradictory",
+     null
+    ],
+    "validator": [
+     "contradictory",
+     null
+    ],
+    "literal": [
+     "contradictory",
+     null
+    ],
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "K2",
+  "topic": "conflict",
+  "description": "equal-date conflict on a mutable relation, then a later asserted value",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     3
+    ],
+    "generator": [
+     "contradictory",
+     null
+    ],
+    "validator": [
+     "contradictory",
+     null
+    ],
+    "literal": [
+     "contradictory",
+     null
+    ],
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     6
+    ],
+    "generator": [
+     "supported",
+     "set-003"
+    ],
+    "validator": [
+     "supported",
+     "set-003"
+    ],
+    "literal": [
+     "supported",
+     "set-003"
+    ],
+    "reading": [
+     "supported",
+     "set-003"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "K3",
+  "topic": "conflict",
+  "description": "conflicting birthplaces (non-mutable) with different effective_from: a later-dated false statement",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     5
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": null,
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "K4",
+  "topic": "conflict",
+  "description": "asserted value plus a hedged rival",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     2
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "K5",
+  "topic": "conflict",
+  "description": "asserted value plus a disputed rival and a quoted rival",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     2
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "W1",
+  "topic": "weak-modality",
+  "description": "hedged only / quoted only / disputed only",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     1
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-002",
+     "born_in",
+     1
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "occupation",
+     1
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "D1",
+  "topic": "dated-denial",
+  "description": "assertion published year 1, denial published year 4",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     3
+    ],
+    "generator": [
+     "supported",
+     "ins-001"
+    ],
+    "validator": [
+     "supported",
+     "ins-001"
+    ],
+    "literal": [
+     "supported",
+     "ins-001"
+    ],
+    "reading": [
+     "supported",
+     "ins-001"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     5
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "D2",
+  "topic": "dated-denial",
+  "description": "denial (year 4) then the same claim reasserted in a later document (year 6)",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     7
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": null,
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "D3",
+  "topic": "dated-denial",
+  "description": "denial (year 4) then the same value reasserted under a NEW claim id (year 6)",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "member_of_institution",
+     7
+    ],
+    "generator": [
+     "supported",
+     "ins-001"
+    ],
+    "validator": [
+     "supported",
+     "ins-001"
+    ],
+    "literal": null,
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "D4",
+  "topic": "dated-denial",
+  "description": "denial of one value does not establish another; a rival asserted value wins",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     3
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     1
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "D5",
+  "topic": "dated-denial",
+  "description": "denial group mixing a denied sentence (doc year 2) with a sentence in a later document (year 6)",
+  "verdict": "DIVERGENCE",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "born_in",
+     3
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": null,
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "DIVERGENCE"
+   }
+  ]
+ },
+ {
+  "id": "R1",
+  "topic": "reassertion",
+  "description": "residence A -> B (y3) -> A (y6), distinct claims",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     4
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     7
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "R2",
+  "topic": "reassertion",
+  "description": "A -> B -> A where the return is annotated as a new group of the ORIGINAL claim",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     7
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     4
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "H1",
+  "topic": "historical",
+  "description": "change document not yet published: historical value",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     4
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     5
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "H2",
+  "topic": "historical",
+  "description": "forward-dated statement inside an early document ('From year 3, ...' in a year-0 document)",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     3
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "H3",
+  "topic": "past-form",
+  "description": "only a 'past' statement is visible: 'Until year 5, Ana Vo lived in Port Kel.' (doc year 6); the replacing document is not visible",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     7
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "H4",
+  "topic": "past-form",
+  "description": "'past' statement visible together with the replacing statement",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     7
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "supported",
+     "set-002"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "H5",
+  "topic": "past-form",
+  "description": "historical question answered only by a 'past' statement published later: invisible at as_of",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     3
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "H6",
+  "topic": "undated-order",
+  "description": "two undated present-tense residences; the LATER-published document carries the EARLIER effective_from annotation",
+  "verdict": "CONTRACT-GAP",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     6
+    ],
+    "generator": [
+     "supported",
+     "set-002"
+    ],
+    "validator": [
+     "supported",
+     "set-002"
+    ],
+    "literal": [
+     "supported",
+     "set-002"
+    ],
+    "reading": [
+     "contradictory",
+     null
+    ],
+    "verdict": "CONTRACT-GAP"
+   }
+  ]
+ },
+ {
+  "id": "G1",
+  "topic": "support-groups",
+  "description": "jointly required group split over documents of years 1 and 4",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     4
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "G2",
+  "topic": "support-groups",
+  "description": "interchangeable groups: either suffices",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "G3",
+  "topic": "support-groups",
+  "description": "group mixing an asserted and a quoted item",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "G4",
+  "topic": "support-groups",
+  "description": "group whose items carry different effective_from (max is used)",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     2
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     3
+    ],
+    "generator": [
+     "supported",
+     "set-001"
+    ],
+    "validator": [
+     "supported",
+     "set-001"
+    ],
+    "literal": [
+     "supported",
+     "set-001"
+    ],
+    "reading": [
+     "supported",
+     "set-001"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "G5",
+  "topic": "support-groups",
+  "description": "evidence in a document missing from the corpus",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "lives_in",
+     5
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ },
+ {
+  "id": "A1",
+  "topic": "alias",
+  "description": "alias claims resolve like any other relation; aliases are accepted answers",
+  "verdict": "PASS",
+  "queries": [
+   {
+    "query": [
+     "chr-001",
+     "alias",
+     1
+    ],
+    "generator": [
+     "unknown",
+     null
+    ],
+    "validator": [
+     "unknown",
+     null
+    ],
+    "literal": [
+     "unknown",
+     null
+    ],
+    "reading": [
+     "unknown",
+     null
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "chr-001",
+     "alias",
+     2
+    ],
+    "generator": [
+     "supported",
+     "Red"
+    ],
+    "validator": [
+     "supported",
+     "Red"
+    ],
+    "literal": [
+     "supported",
+     "Red"
+    ],
+    "reading": [
+     "supported",
+     "Red"
+    ],
+    "verdict": "PASS"
+   },
+   {
+    "query": [
+     "fac-001",
+     "alias",
+     3
+    ],
+    "generator": [
+     "supported",
+     "Yeskal"
+    ],
+    "validator": [
+     "supported",
+     "Yeskal"
+    ],
+    "literal": [
+     "supported",
+     "Yeskal"
+    ],
+    "reading": [
+     "supported",
+     "Yeskal"
+    ],
+    "verdict": "PASS"
+   }
+  ]
+ }
+]
