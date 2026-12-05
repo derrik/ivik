@@ -1,0 +1,18 @@
+FRONTIER fr-0005 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=one-shot live=yes
+WORLD seed=1 questions=29
+CANDIDATE llm-dense-minilm mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.924 evidence_precision=0.255 path_recall=0.833 failures=0
+OUTCOMES llm-dense-minilm ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-dense-minilm calls=29 tool_calls=0 input_tokens=14458 output_tokens=435 cost_usd=0.049899
+CANDIDATE llm-graph-h2 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.938 evidence_precision=0.302 path_recall=0.875 failures=0
+OUTCOMES llm-graph-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2 calls=29 tool_calls=0 input_tokens=15480 output_tokens=441 cost_usd=0.053055
+CANDIDATE llm-adjacency-h2 mode=one-shot trials=1 responses=29 accuracy=0.862 factual=0.875 abstention=0.800 evidence_recall=0.938 evidence_precision=0.302 path_recall=0.875 failures=0
+OUTCOMES llm-adjacency-h2 ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-adjacency-h2 calls=29 tool_calls=0 input_tokens=15524 output_tokens=441 cost_usd=0.053187
+CANDIDATE llm-graph-h2+hop+path mode=one-shot trials=1 responses=29 accuracy=0.897 factual=1.000 abstention=0.400 evidence_recall=1.000 evidence_precision=0.328 path_recall=1.000 failures=0
+OUTCOMES llm-graph-h2+hop+path ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2+hop+path calls=29 tool_calls=0 input_tokens=15298 output_tokens=451 cost_usd=0.052659
+CANDIDATE llm-graph-h2+hash+path mode=one-shot trials=1 responses=29 accuracy=0.862 factual=1.000 abstention=0.200 evidence_recall=1.000 evidence_precision=0.349 path_recall=1.000 failures=0
+OUTCOMES llm-graph-h2+hash+path ok=29 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=0 retrieval_error=0
+USAGE llm-graph-h2+hash+path calls=29 tool_calls=0 input_tokens=15623 output_tokens=456 cost_usd=0.053709
+RESULT /home/derrik/.local/share/ivik/exp005e/frontier/fr-0005/result.json

@@ -55,7 +55,7 @@ def main(experiment, home):
             log.write(text + '\n')
             log.flush()
             print(text, flush=True)
-        say('%s START experiment-005c spent_before_usd=%.6f model_manifests=%s'
+        say('%s START experiment-005e4 spent_before_usd=%.6f model_manifests=%s'
             % (now(), spent, json.dumps(before, sort_keys=True)))
         for world in plan['worlds']:
             for name in world['order']:

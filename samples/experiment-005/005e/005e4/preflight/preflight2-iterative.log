@@ -1,0 +1,6 @@
+FRONTIER fr-0006 role=development provider=anthropic-messages model=claude-sonnet-4-6 mode=iterative live=yes
+WORLD seed=1 questions=29
+CANDIDATE llm-sqlite-fts mode=iterative trials=1 responses=29 accuracy=0.862 factual=0.833 abstention=1.000 evidence_recall=0.924 evidence_precision=0.263 path_recall=0.833 failures=4
+OUTCOMES llm-sqlite-fts ok=25 malformed=0 refusal=0 timeout=0 provider_error=0 context_exceeded=0 budget_exceeded=0 tool_limit=4 retrieval_error=0
+USAGE llm-sqlite-fts calls=84 tool_calls=55 input_tokens=64427 output_tokens=1357 cost_usd=0.213636
+RESULT /home/derrik/.local/share/ivik/exp005e/frontier/fr-0006/result.json
