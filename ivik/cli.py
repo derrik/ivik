@@ -48,8 +48,31 @@ def load_world(world_dir):
         raise CLIError("cannot read world: %s" % exc)
 
 
+_NARRATIVE_OPTIONS = ("annotations", "families", "doc_length", "variation",
+                      "distractors", "ambiguity", "coreference", "history",
+                      "conflicts")
+_LEVEL_OPTIONS = ("variation", "distractors", "ambiguity", "coreference",
+                  "history", "conflicts")
+
+
+def _option(dest):
+    return "--" + dest.replace("_", "-")
+
+
+def _inside(path, parent):
+    path, parent = os.path.realpath(path), os.path.realpath(parent)
+    return path == parent or path.startswith(parent.rstrip(os.sep) + os.sep)
+
+
 def _cmd_render_corpus(args):
     from ivik.render import RenderError, get_renderer, write_corpus
+    if args.renderer != "narrative":
+        for dest in _NARRATIVE_OPTIONS:
+            if getattr(args, dest, None) is not None:
+                raise CLIError("option requires --renderer narrative: %s"
+                               % _option(dest))
+    else:
+        return _render_narrative(args)
     try:
         renderer = get_renderer(args.renderer)
     except RenderError as exc:
@@ -64,6 +87,47 @@ def _cmd_render_corpus(args):
     except OSError as exc:
         raise CLIError("cannot write corpus: %s" % exc)
     return ["CORPUS %d %s" % (len(documents), digest)]
+
+
+def _render_narrative(args):
+    from ivik.narrative import (NarrativeSettings, render_narrative,
+                                write_annotations)
+    from ivik.render import RenderError, write_corpus
+    levels = {}
+    for dest in _LEVEL_OPTIONS:
+        value = getattr(args, dest)
+        if value is None:
+            levels[dest] = 1
+        elif value in ("0", "1", "2"):
+            levels[dest] = int(value)
+        else:
+            raise CLIError("%s must be 0, 1 or 2" % _option(dest))
+    if args.families is not None and args.families not in ("dev", "heldout", "all"):
+        raise CLIError("--families must be dev, heldout or all")
+    if args.doc_length is not None and args.doc_length not in ("standard", "long"):
+        raise CLIError("--doc-length must be standard or long")
+    if not args.annotations:
+        raise CLIError("--annotations is required with --renderer narrative")
+    if _inside(args.annotations, args.out):
+        raise CLIError("--annotations must be outside --out")
+    world = load_world(args.world)
+    try:
+        settings = NarrativeSettings(args.families or "dev",
+                                     args.doc_length or "standard", **levels)
+        documents, annotations = render_narrative(world, settings)
+    except RenderError as exc:
+        raise CLIError(str(exc))
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        raise CLIError("invalid world: %s" % exc)
+    try:
+        digest = write_corpus(documents, args.out)
+        write_annotations(annotations, args.annotations)
+    except OSError as exc:
+        raise CLIError("cannot write corpus: %s" % exc)
+    return ["CORPUS %d %s" % (len(documents), digest),
+            "ANNOTATIONS claims=%d evidence=%d entities=%d" % (
+                len(annotations["claims.json"]), len(annotations["evidence.json"]),
+                len(annotations["entities.json"]))]
 
 
 def _cmd_generate_benchmark(args):
@@ -539,6 +603,11 @@ def build_parser():
     p.add_argument("--world", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--renderer", default="template")
+    p.add_argument("--annotations")
+    p.add_argument("--families")
+    p.add_argument("--doc-length")
+    for level in _LEVEL_OPTIONS:
+        p.add_argument(_option(level))
     p.set_defaults(func=_cmd_render_corpus)
 
     p = sub.add_parser("generate-benchmark", help="generate questions and answers")

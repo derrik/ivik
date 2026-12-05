@@ -3,7 +3,14 @@
 from .base import RenderError, Renderer, corpus_hash, write_corpus
 from .template import TemplateRenderer
 
-RENDERERS = {"template": TemplateRenderer}
+
+def _narrative(*args, **kwargs):
+    # Imported lazily: ivik.narrative builds on ivik.render.base.
+    from ivik.narrative.render import NarrativeRenderer
+    return NarrativeRenderer(*args, **kwargs)
+
+
+RENDERERS = {"template": TemplateRenderer, "narrative": _narrative}
 
 
 def get_renderer(name):
