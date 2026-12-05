@@ -1,0 +1,270 @@
+{
+  "corpus_correct_graph_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 21,
+    "expected": "Thaetroushias Syndicate",
+    "one-shot:llm-corpus": {
+      "answer": {
+        "status": "answer",
+        "value": "Thaetroushias Syndicate"
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 4699,
+          "latency_ms": 1425.6,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Thaetroushias Syndicate\"}",
+          "output_tokens": 23,
+          "shown_to_model": "Documents:\n# Greikitex Brekivriath\nYear: 0\n\nGreikitex Brekivriath is a navigator.\nGreikitex Brekivriath is a member of the Shagoupeith Assembly.\nGreikitex Brekivriath lives in Houbia on the planet Dreilou.\n\n# Droubeitaen Zeigrimei\nYear: 0\n\nDroubeitaen Zeigrimei is a physician.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nDroubeitaen Zeigrimei lives in Foukou on the planet Krosheth.\n\n# Grutistiar Zibiatrer\nYear: 0\n\nGrutistiar Zibiatrer is a diplomat.\nGrutistiar Zibiatrer is a member of the Shagoupeith Assembly.\nGrutistiar Zibiatrer lives in Thibriathouth on the planet Miabreix.\nGrutistiar Zibiatrer is the leader of the Shagoupeith Assembly.\n\n# Naekis Stesirel\nYear: 0\n\nNaekis Stesirel is a pilot.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\nNaekis Stesirel lives in Nade on the planet Kakiasia.\n\n# Teiner Vrounu\nYear: 0\n\nTeiner Vrounu is a pilot.\nTeiner Vrounu is a member of the Shagoupeith Assembly.\nTeiner Vrounu lives in Kagiaza on the planet Heidol.\n\n# Trithouth Vraepibas\nYear: 0\n\nTrithouth Vraepibas is a diplomat.\nTrithouth Vraepibas is a member of the Thaetroushias Syndicate.\nTrithouth Vraepibas lives in Padriath on the planet Pougoum.\n\n# Maezul Krialiam\nYear: 0\n\nMaezul Krialiam is a smuggler.\nMaezul Krialiam is a member of the Shagoupeith Assembly.\nMaezul Krialiam lives in Padriath on the planet Pougoum.\n\n# Kratreim Robaekroun\nYear: 0\n\nKratreim Robaekroun is a soldier.\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\n\n# Gitreith Dravreis\nYear: 0\n\nGitreith Dravreis is a soldier.\nGitreith Dravreis is a member of the Shagoupeith Assembly.\nGitreith Dravreis lives in Foukou on the planet Krosheth.\n\n# Badi Veibem\nYear: 0\n\nBadi Veibem is an engineer.\nBadi Veibem is a member of the Thaetroushias Syndicate.\nBadi Veibem lives in Nade on the planet Kakiasia.\n\n# Tropaen Griadith\nYear: 0\n\nTropaen Griadith is a pilot.\nTropaen Griadith is a member of the Shagoupeith Assembly.\nTropaen Griadith lives in Thibriathouth on the planet Miabreix.\n\n# Gianubrer Gushia\nYear: 0\n\nGianubrer Gushia is a navigator.\nGianubrer Gushia is a member of the Thaetroushias Syndicate.\nGianubrer Gushia lives in Nade on the planet Kakiasia.\n\n# Shudraesta Sheivas\nYear: 0\n\nShudraesta Sheivas is a smuggler.\nShudraesta Sheivas is a member of the Shagoupeith Assembly.\nShudraesta Sheivas lives in Thibriathouth on the planet Miabreix.\n\n# Roraebein Shuseikrei\nYear: 0\n\nRoraebein Shuseikrei is a merchant.\nRoraebein Shuseikrei is a member of the Thaetroushias Syndicate.\nRoraebein Shuseikrei lives in Foukou on the planet Krosheth.\nRoraebein Shuseikrei is the leader of the Thaetroushias Syndicate.\n\n# Gubrous Kraevraeth\nYear: 0\n\nGubrous Kraevraeth is a physician.\nGubrous Kraevraeth is a member of the Shagoupeith Assembly.\nGubrous Kraevraeth lives in Houbia on the planet Dreilou.\n\n# Thiathestus Kifu\nYear: 0\n\nThiathestus Kifu is a diplomat.\nThiathestus Kifu is a member of the Thaetroushias Syndicate.\nThiathestus Kifu lives in Drialim on the planet Voutouthen.\n\n# Karimi Rezostus\nYear: 0\n\nKarimi Rezostus is a merchant.\nKarimi Rezostus is a member of the Shagoupeith Assembly.\nKarimi Rezostus lives in Padriath on the planet Pougoum.\n\n# Neiniath Drouliastae\nYear: 0\n\nNeiniath Drouliastae is a diplomat.\nNeiniath Drouliastae is a member of the Thaetroushias Syndicate.\nNeiniath Drouliastae lives in Padriath on the planet Pougoum.\n\n# Ridetiar Rugotem\nYear: 0\n\nRidetiar Rugotem is an archivist.\nRidetiar Rugotem is a member of the Shagoupeith Assembly.\nRidetiar Rugotem lives in Lovrom on the planet Shehumi.\n\n# Niadriam Doushaer\nYear: 0\n\nNiadriam Doushaer is a pilot.\nNiadriam Doushaer is a member of the Thaetroushias Syndicate.\nNiadriam Doushaer lives in Thibriathouth on the planet Miabreix.\n\n# Leadership change in the Shagoupeith Assembly\nYear: 5\n\nIn year 5, Karimi Rezostus replaced Grutistiar Zibiatrer as leader of the Shagoupeith Assembly.\nFrom year 5, the Shagoupeith Assembly is led by Karimi Rezostus.\nGrutistiar Zibiatrer is no longer the leader of the Shagoupeith Assembly.\n\n# Shagoupeith Assembly\nYear: 0\n\nThe Shagoupeith Assembly is a faction.\nThe Shagoupeith Assembly is led by Grutistiar Zibiatrer.\nThe leader of the Shagoupeith Assembly is Grutistiar Zibiatrer.\nMembers of the Shagoupeith Assembly: Greikitex Brekivriath, Grutistiar Zibiatrer, Teiner Vrounu, Maezul Krialiam, Gitreith Dravreis, Tropaen Griadith, Shudraesta Sheivas, Gubrous Kraevraeth, Karimi Rezostus and Ridetiar Rugotem.\nSettlements controlled by the Shagoupeith Assembly: Padriath, Nade, Kagiaza, Thibriathouth and Drialim.\n\n# Thaetroushias Syndicate\nYear: 0\n\nThe Thaetroushias Syndicate is a faction.\nThe Thaetroushias Syndicate is led by Roraebein Shuseikrei.\nThe leader of the Thaetroushias Syndicate is Roraebein Shuseikrei.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nSettlements controlled by the Thaetroushias Syndicate: Houbia, Lovrom, Meitugil, Laelu and Foukou.\n\n# Pougoum\nYear: 0\n\nPougoum is a temperate planet in the Thaehas system.\nThe planet Pougoum orbits within the Thaehas system.\nThe climate of Pougoum is temperate.\nSettlements on Pougoum: Padriath.\nPougoum is controlled by the Shagoupeith Assembly.\n\n# Dreilou\nYear: 0\n\nDreilou is an arid planet in the Thaehas system.\nThe planet Dreilou orbits within the Thaehas system.\nThe climate of Dreilou is arid.\nSettlements on Dreilou: Houbia.\nDreilou is controlled by the Thaetroushias Syndicate.\n\n# Kakiasia\nYear: 0\n\nKakiasia is a jungle planet in the Trehofes system.\nThe planet Kakiasia orbits within the Trehofes system.\nThe climate of Kakiasia is jungle.\nSettlements on Kakiasia: Nade.\nKakiasia is controlled by the Shagoupeith Assembly.\n\n# Shehumi\nYear: 0\n\nShehumi is a desert planet in the Trehofes system.\nThe planet Shehumi orbits within the Trehofes system.\nThe climate of Shehumi is desert.\nSettlements on Shehumi: Lovrom.\nShehumi is controlled by the Thaetroushias Syndicate.\n\n# Heidol\nYear: 0\n\nHeidol is a volcanic planet in the Laedousham system.\nThe planet Heidol orbits within the Laedousham system.\nThe climate of Heidol is volcanic.\nSettlements on Heidol: Kagiaza.\nHeidol is controlled by the Shagoupeith Assembly.\n\n# Krizou\nYear: 0\n\nKrizou is a desert planet in the Laedousham system.\nThe planet Krizou orbits within the Laedousham system.\nThe climate of Krizou is desert.\nSettlements on Krizou: Meitugil.\nKrizou is controlled by the Thaetroushias Syndicate.\n\n# Miabreix\nYear: 0\n\nMiabreix is a jungle planet in the Tregol system.\nThe planet Miabreix orbits within the Tregol system.\nThe climate of Miabreix is jungle.\nSettlements on Miabreix: Thibriathouth.\nMiabreix is controlled by the Shagoupeith Assembly.\n\n# Brite\nYear: 0\n\nBrite is a jungle planet in the Tregol system.\nThe planet Brite orbits within the Tregol system.\nThe climate of Brite is jungle.\nSettlements on Brite: Laelu.\nBrite is controlled by the Thaetroushias Syndicate.\n\n# Voutouthen\nYear: 0\n\nVoutouthen is a tundra planet in the Teihaem system.\nThe planet Voutouthen orbits within the Teihaem system.\nThe climate of Voutouthen is tundra.\nSettlements on Voutouthen: Drialim.\nVoutouthen is controlled by the Shagoupeith Assembly.\n\n# Krosheth\nYear: 0\n\nKrosheth is an arid planet in the Teihaem system.\nThe planet Krosheth orbits within the Teihaem system.\nThe climate of Krosheth is arid.\nSettlements on Krosheth: Foukou.\nKrosheth is controlled by the Thaetroushias Syndicate.\n\n# Padriath\nYear: 0\n\nPadriath is a port on the planet Pougoum in the Thaehas system.\nPadriath is located on Pougoum.\nPadriath is controlled by the Shagoupeith Assembly.\nResidents of Padriath: Trithouth Vraepibas, Maezul Krialiam, Karimi Rezostus and Neiniath Drouliastae.\n\n# Houbia\nYear: 0\n\nHoubia is a village on the planet Dreilou in the Thaehas system.\nHoubia is located on Dreilou.\nHoubia is controlled by the Thaetroushias Syndicate.\nResidents of Houbia: Greikitex Brekivriath and Gubrous Kraevraeth.\n\n# Nade\nYear: 0\n\nNade is a colony on the planet Kakiasia in the Trehofes system.\nNade is located on Kakiasia.\nNade is controlled by the Shagoupeith Assembly.\nResidents of Nade: Naekis Stesirel, Badi Veibem and Gianubrer Gushia.\n\n# Lovrom\nYear: 0\n\nLovrom is a village on the planet Shehumi in the Trehofes system.\nLovrom is located on Shehumi.\nLovrom is controlled by the Thaetroushias Syndicate.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\n\n# Kagiaza\nYear: 0\n\nKagiaza is a citadel on the planet Heidol in the Laedousham system.\nKagiaza is located on Heidol.\nKagiaza is controlled by the Shagoupeith Assembly.\nResidents of Kagiaza: Teiner Vrounu.\n\n# Meitugil\nYear: 0\n\nMeitugil is a village on the planet Krizou in the Laedousham system.\nMeitugil is located on Krizou.\nMeitugil is controlled by the Thaetroushias Syndicate.\nResidents of Meitugil: none.\n\n# Thibriathouth\nYear: 0\n\nThibriathouth is an outpost on the planet Miabreix in the Tregol system.\nThibriathouth is located on Miabreix.\nThibriathouth is controlled by the Shagoupeith Assembly.\nResidents of Thibriathouth: Grutistiar Zibiatrer, Tropaen Griadith, Shudraesta Sheivas and Niadriam Doushaer.\n\n# Laelu\nYear: 0\n\nLaelu is a port on the planet Brite in the Tregol system.\nLaelu is located on Brite.\nLaelu is controlled by the Thaetroushias Syndicate.\nResidents of Laelu: none.\n\n# Drialim\nYear: 0\n\nDrialim is a mining town on the planet Voutouthen in the Teihaem system.\nDrialim is located on Voutouthen.\nDrialim is controlled by the Shagoupeith Assembly.\nResidents of Drialim: Thiathestus Kifu.\n\n# Foukou\nYear: 0\n\nFoukou is a station on the planet Krosheth in the Teihaem system.\nFoukou is located on Krosheth.\nFoukou is controlled by the Thaetroushias Syndicate.\nResidents of Foukou: Droubeitaen Zeigrimei, Gitreith Dravreis and Roraebein Shuseikrei.\n\n# Thaehas system\nYear: 0\n\nThaehas is a star system orbiting a red giant.\nThe star of the Thaehas system is a red giant.\nThe planets of the Thaehas system are Pougoum and Dreilou.\n\n# Trehofes system\nYear: 0\n\nTrehofes is a star system orbiting a red dwarf.\nThe star of the Trehofes system is a red dwarf.\nThe planets of the Trehofes system are Kakiasia and Shehumi.\n\n# Laedousham system\nYear: 0\n\nLaedousham is a star system orbiting a blue giant.\nThe star of the Laedousham system is a blue giant.\nThe planets of the Laedousham system are Heidol and Krizou.\n\n# Tregol system\nYear: 0\n\nTregol is a star system orbiting a binary pair.\nThe star of the Tregol system is a binary pair.\nThe planets of the Tregol system are Miabreix and Brite.\n\n# Teihaem system\nYear: 0\n\nTeihaem is a star system orbiting a red dwarf.\nThe star of the Teihaem system is a red dwarf.\nThe planets of the Teihaem system are Voutouthen and Krosheth.\n\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 629,
+          "latency_ms": 776.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\nKratreim Robaekroun is a soldier.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\nTrithouth Vraepibas is a member of the Thaetroushias Syndicate.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "graph_correct_minilm_wrong": {
+    "category": "paraphrase",
+    "chosen": "first match in (world, question_id) order",
+    "count": 20,
+    "expected": "Foukou",
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Foukou on the planet Krosheth"
+      },
+      "attribution": "format:non_atomic_answer_starting_with_expected",
+      "complete_path": 1.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 533,
+          "latency_ms": 894.1,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Foukou on the planet Krosheth\"}",
+          "output_tokens": 21,
+          "shown_to_model": "Documents:\nDroubeitaen Zeigrimei is a physician.\nDroubeitaen Zeigrimei lives in Foukou on the planet Krosheth.\nResidents of Foukou: Droubeitaen Zeigrimei, Gitreith Dravreis and Roraebein Shuseikrei.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nGitreith Dravreis lives in Foukou on the planet Krosheth.\nNeiniath Drouliastae is a diplomat.\nNeiniath Drouliastae lives in Padriath on the planet Pougoum.\nRoraebein Shuseikrei lives in Foukou on the planet Krosheth.\n\nAs of year: 7\nQuestion: As of year 7: Where does Droubeitaen Zeigrimei currently reside?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "answer",
+        "value": "Foukou"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.25,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 645,
+          "latency_ms": 757.5,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Foukou\"}",
+          "output_tokens": 14,
+          "shown_to_model": "Documents:\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Foukou: Droubeitaen Zeigrimei, Gitreith Dravreis and Roraebein Shuseikrei.\nDroubeitaen Zeigrimei is a physician.\nDroubeitaen Zeigrimei lives in Foukou on the planet Krosheth.\nIn year 7, control of Foukou passed from the Thaetroushias Syndicate to the Shagoupeith Assembly.\nFrom year 7, Foukou is controlled by the Shagoupeith Assembly.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\n\nAs of year: 7\nQuestion: As of year 7: Where does Droubeitaen Zeigrimei currently reside?"
+        }
+      ]
+    },
+    "question": "As of year 7: Where does Droubeitaen Zeigrimei currently reside?",
+    "question_id": "q006",
+    "world": 1
+  },
+  "graph_multihop_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 19,
+    "expected": "Thaetroushias Syndicate",
+    "one-shot:llm-corpus": {
+      "answer": {
+        "status": "answer",
+        "value": "Thaetroushias Syndicate"
+      },
+      "attribution": "correct",
+      "complete_path": null,
+      "correct": true,
+      "evidence_precision": null,
+      "evidence_recall": null,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 4699,
+          "latency_ms": 1425.6,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Thaetroushias Syndicate\"}",
+          "output_tokens": 23,
+          "shown_to_model": "Documents:\n# Greikitex Brekivriath\nYear: 0\n\nGreikitex Brekivriath is a navigator.\nGreikitex Brekivriath is a member of the Shagoupeith Assembly.\nGreikitex Brekivriath lives in Houbia on the planet Dreilou.\n\n# Droubeitaen Zeigrimei\nYear: 0\n\nDroubeitaen Zeigrimei is a physician.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nDroubeitaen Zeigrimei lives in Foukou on the planet Krosheth.\n\n# Grutistiar Zibiatrer\nYear: 0\n\nGrutistiar Zibiatrer is a diplomat.\nGrutistiar Zibiatrer is a member of the Shagoupeith Assembly.\nGrutistiar Zibiatrer lives in Thibriathouth on the planet Miabreix.\nGrutistiar Zibiatrer is the leader of the Shagoupeith Assembly.\n\n# Naekis Stesirel\nYear: 0\n\nNaekis Stesirel is a pilot.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\nNaekis Stesirel lives in Nade on the planet Kakiasia.\n\n# Teiner Vrounu\nYear: 0\n\nTeiner Vrounu is a pilot.\nTeiner Vrounu is a member of the Shagoupeith Assembly.\nTeiner Vrounu lives in Kagiaza on the planet Heidol.\n\n# Trithouth Vraepibas\nYear: 0\n\nTrithouth Vraepibas is a diplomat.\nTrithouth Vraepibas is a member of the Thaetroushias Syndicate.\nTrithouth Vraepibas lives in Padriath on the planet Pougoum.\n\n# Maezul Krialiam\nYear: 0\n\nMaezul Krialiam is a smuggler.\nMaezul Krialiam is a member of the Shagoupeith Assembly.\nMaezul Krialiam lives in Padriath on the planet Pougoum.\n\n# Kratreim Robaekroun\nYear: 0\n\nKratreim Robaekroun is a soldier.\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\n\n# Gitreith Dravreis\nYear: 0\n\nGitreith Dravreis is a soldier.\nGitreith Dravreis is a member of the Shagoupeith Assembly.\nGitreith Dravreis lives in Foukou on the planet Krosheth.\n\n# Badi Veibem\nYear: 0\n\nBadi Veibem is an engineer.\nBadi Veibem is a member of the Thaetroushias Syndicate.\nBadi Veibem lives in Nade on the planet Kakiasia.\n\n# Tropaen Griadith\nYear: 0\n\nTropaen Griadith is a pilot.\nTropaen Griadith is a member of the Shagoupeith Assembly.\nTropaen Griadith lives in Thibriathouth on the planet Miabreix.\n\n# Gianubrer Gushia\nYear: 0\n\nGianubrer Gushia is a navigator.\nGianubrer Gushia is a member of the Thaetroushias Syndicate.\nGianubrer Gushia lives in Nade on the planet Kakiasia.\n\n# Shudraesta Sheivas\nYear: 0\n\nShudraesta Sheivas is a smuggler.\nShudraesta Sheivas is a member of the Shagoupeith Assembly.\nShudraesta Sheivas lives in Thibriathouth on the planet Miabreix.\n\n# Roraebein Shuseikrei\nYear: 0\n\nRoraebein Shuseikrei is a merchant.\nRoraebein Shuseikrei is a member of the Thaetroushias Syndicate.\nRoraebein Shuseikrei lives in Foukou on the planet Krosheth.\nRoraebein Shuseikrei is the leader of the Thaetroushias Syndicate.\n\n# Gubrous Kraevraeth\nYear: 0\n\nGubrous Kraevraeth is a physician.\nGubrous Kraevraeth is a member of the Shagoupeith Assembly.\nGubrous Kraevraeth lives in Houbia on the planet Dreilou.\n\n# Thiathestus Kifu\nYear: 0\n\nThiathestus Kifu is a diplomat.\nThiathestus Kifu is a member of the Thaetroushias Syndicate.\nThiathestus Kifu lives in Drialim on the planet Voutouthen.\n\n# Karimi Rezostus\nYear: 0\n\nKarimi Rezostus is a merchant.\nKarimi Rezostus is a member of the Shagoupeith Assembly.\nKarimi Rezostus lives in Padriath on the planet Pougoum.\n\n# Neiniath Drouliastae\nYear: 0\n\nNeiniath Drouliastae is a diplomat.\nNeiniath Drouliastae is a member of the Thaetroushias Syndicate.\nNeiniath Drouliastae lives in Padriath on the planet Pougoum.\n\n# Ridetiar Rugotem\nYear: 0\n\nRidetiar Rugotem is an archivist.\nRidetiar Rugotem is a member of the Shagoupeith Assembly.\nRidetiar Rugotem lives in Lovrom on the planet Shehumi.\n\n# Niadriam Doushaer\nYear: 0\n\nNiadriam Doushaer is a pilot.\nNiadriam Doushaer is a member of the Thaetroushias Syndicate.\nNiadriam Doushaer lives in Thibriathouth on the planet Miabreix.\n\n# Leadership change in the Shagoupeith Assembly\nYear: 5\n\nIn year 5, Karimi Rezostus replaced Grutistiar Zibiatrer as leader of the Shagoupeith Assembly.\nFrom year 5, the Shagoupeith Assembly is led by Karimi Rezostus.\nGrutistiar Zibiatrer is no longer the leader of the Shagoupeith Assembly.\n\n# Shagoupeith Assembly\nYear: 0\n\nThe Shagoupeith Assembly is a faction.\nThe Shagoupeith Assembly is led by Grutistiar Zibiatrer.\nThe leader of the Shagoupeith Assembly is Grutistiar Zibiatrer.\nMembers of the Shagoupeith Assembly: Greikitex Brekivriath, Grutistiar Zibiatrer, Teiner Vrounu, Maezul Krialiam, Gitreith Dravreis, Tropaen Griadith, Shudraesta Sheivas, Gubrous Kraevraeth, Karimi Rezostus and Ridetiar Rugotem.\nSettlements controlled by the Shagoupeith Assembly: Padriath, Nade, Kagiaza, Thibriathouth and Drialim.\n\n# Thaetroushias Syndicate\nYear: 0\n\nThe Thaetroushias Syndicate is a faction.\nThe Thaetroushias Syndicate is led by Roraebein Shuseikrei.\nThe leader of the Thaetroushias Syndicate is Roraebein Shuseikrei.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nSettlements controlled by the Thaetroushias Syndicate: Houbia, Lovrom, Meitugil, Laelu and Foukou.\n\n# Pougoum\nYear: 0\n\nPougoum is a temperate planet in the Thaehas system.\nThe planet Pougoum orbits within the Thaehas system.\nThe climate of Pougoum is temperate.\nSettlements on Pougoum: Padriath.\nPougoum is controlled by the Shagoupeith Assembly.\n\n# Dreilou\nYear: 0\n\nDreilou is an arid planet in the Thaehas system.\nThe planet Dreilou orbits within the Thaehas system.\nThe climate of Dreilou is arid.\nSettlements on Dreilou: Houbia.\nDreilou is controlled by the Thaetroushias Syndicate.\n\n# Kakiasia\nYear: 0\n\nKakiasia is a jungle planet in the Trehofes system.\nThe planet Kakiasia orbits within the Trehofes system.\nThe climate of Kakiasia is jungle.\nSettlements on Kakiasia: Nade.\nKakiasia is controlled by the Shagoupeith Assembly.\n\n# Shehumi\nYear: 0\n\nShehumi is a desert planet in the Trehofes system.\nThe planet Shehumi orbits within the Trehofes system.\nThe climate of Shehumi is desert.\nSettlements on Shehumi: Lovrom.\nShehumi is controlled by the Thaetroushias Syndicate.\n\n# Heidol\nYear: 0\n\nHeidol is a volcanic planet in the Laedousham system.\nThe planet Heidol orbits within the Laedousham system.\nThe climate of Heidol is volcanic.\nSettlements on Heidol: Kagiaza.\nHeidol is controlled by the Shagoupeith Assembly.\n\n# Krizou\nYear: 0\n\nKrizou is a desert planet in the Laedousham system.\nThe planet Krizou orbits within the Laedousham system.\nThe climate of Krizou is desert.\nSettlements on Krizou: Meitugil.\nKrizou is controlled by the Thaetroushias Syndicate.\n\n# Miabreix\nYear: 0\n\nMiabreix is a jungle planet in the Tregol system.\nThe planet Miabreix orbits within the Tregol system.\nThe climate of Miabreix is jungle.\nSettlements on Miabreix: Thibriathouth.\nMiabreix is controlled by the Shagoupeith Assembly.\n\n# Brite\nYear: 0\n\nBrite is a jungle planet in the Tregol system.\nThe planet Brite orbits within the Tregol system.\nThe climate of Brite is jungle.\nSettlements on Brite: Laelu.\nBrite is controlled by the Thaetroushias Syndicate.\n\n# Voutouthen\nYear: 0\n\nVoutouthen is a tundra planet in the Teihaem system.\nThe planet Voutouthen orbits within the Teihaem system.\nThe climate of Voutouthen is tundra.\nSettlements on Voutouthen: Drialim.\nVoutouthen is controlled by the Shagoupeith Assembly.\n\n# Krosheth\nYear: 0\n\nKrosheth is an arid planet in the Teihaem system.\nThe planet Krosheth orbits within the Teihaem system.\nThe climate of Krosheth is arid.\nSettlements on Krosheth: Foukou.\nKrosheth is controlled by the Thaetroushias Syndicate.\n\n# Padriath\nYear: 0\n\nPadriath is a port on the planet Pougoum in the Thaehas system.\nPadriath is located on Pougoum.\nPadriath is controlled by the Shagoupeith Assembly.\nResidents of Padriath: Trithouth Vraepibas, Maezul Krialiam, Karimi Rezostus and Neiniath Drouliastae.\n\n# Houbia\nYear: 0\n\nHoubia is a village on the planet Dreilou in the Thaehas system.\nHoubia is located on Dreilou.\nHoubia is controlled by the Thaetroushias Syndicate.\nResidents of Houbia: Greikitex Brekivriath and Gubrous Kraevraeth.\n\n# Nade\nYear: 0\n\nNade is a colony on the planet Kakiasia in the Trehofes system.\nNade is located on Kakiasia.\nNade is controlled by the Shagoupeith Assembly.\nResidents of Nade: Naekis Stesirel, Badi Veibem and Gianubrer Gushia.\n\n# Lovrom\nYear: 0\n\nLovrom is a village on the planet Shehumi in the Trehofes system.\nLovrom is located on Shehumi.\nLovrom is controlled by the Thaetroushias Syndicate.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\n\n# Kagiaza\nYear: 0\n\nKagiaza is a citadel on the planet Heidol in the Laedousham system.\nKagiaza is located on Heidol.\nKagiaza is controlled by the Shagoupeith Assembly.\nResidents of Kagiaza: Teiner Vrounu.\n\n# Meitugil\nYear: 0\n\nMeitugil is a village on the planet Krizou in the Laedousham system.\nMeitugil is located on Krizou.\nMeitugil is controlled by the Thaetroushias Syndicate.\nResidents of Meitugil: none.\n\n# Thibriathouth\nYear: 0\n\nThibriathouth is an outpost on the planet Miabreix in the Tregol system.\nThibriathouth is located on Miabreix.\nThibriathouth is controlled by the Shagoupeith Assembly.\nResidents of Thibriathouth: Grutistiar Zibiatrer, Tropaen Griadith, Shudraesta Sheivas and Niadriam Doushaer.\n\n# Laelu\nYear: 0\n\nLaelu is a port on the planet Brite in the Tregol system.\nLaelu is located on Brite.\nLaelu is controlled by the Thaetroushias Syndicate.\nResidents of Laelu: none.\n\n# Drialim\nYear: 0\n\nDrialim is a mining town on the planet Voutouthen in the Teihaem system.\nDrialim is located on Voutouthen.\nDrialim is controlled by the Shagoupeith Assembly.\nResidents of Drialim: Thiathestus Kifu.\n\n# Foukou\nYear: 0\n\nFoukou is a station on the planet Krosheth in the Teihaem system.\nFoukou is located on Krosheth.\nFoukou is controlled by the Thaetroushias Syndicate.\nResidents of Foukou: Droubeitaen Zeigrimei, Gitreith Dravreis and Roraebein Shuseikrei.\n\n# Thaehas system\nYear: 0\n\nThaehas is a star system orbiting a red giant.\nThe star of the Thaehas system is a red giant.\nThe planets of the Thaehas system are Pougoum and Dreilou.\n\n# Trehofes system\nYear: 0\n\nTrehofes is a star system orbiting a red dwarf.\nThe star of the Trehofes system is a red dwarf.\nThe planets of the Trehofes system are Kakiasia and Shehumi.\n\n# Laedousham system\nYear: 0\n\nLaedousham is a star system orbiting a blue giant.\nThe star of the Laedousham system is a blue giant.\nThe planets of the Laedousham system are Heidol and Krizou.\n\n# Tregol system\nYear: 0\n\nTregol is a star system orbiting a binary pair.\nThe star of the Tregol system is a binary pair.\nThe planets of the Tregol system are Miabreix and Brite.\n\n# Teihaem system\nYear: 0\n\nTeihaem is a star system orbiting a red dwarf.\nThe star of the Teihaem system is a red dwarf.\nThe planets of the Teihaem system are Voutouthen and Krosheth.\n\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 629,
+          "latency_ms": 776.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\nKratreim Robaekroun is a soldier.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\nTrithouth Vraepibas is a member of the Thaetroushias Syndicate.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "minilm_correct_graph_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 14,
+    "expected": "Shagoupeith Assembly",
+    "one-shot:llm-dense-minilm": {
+      "answer": {
+        "status": "answer",
+        "value": "Shagoupeith Assembly"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.25,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 531,
+          "latency_ms": 1093.0,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Shagoupeith Assembly\"}",
+          "output_tokens": 18,
+          "shown_to_model": "Documents:\nNiadriam Doushaer is a member of the Thaetroushias Syndicate.\nNiadriam Doushaer lives in Thibriathouth on the planet Miabreix.\nSettlements controlled by the Thaetroushias Syndicate: Houbia, Lovrom, Meitugil, Laelu and Foukou.\nSettlements on Miabreix: Thibriathouth.\nSettlements controlled by the Shagoupeith Assembly: Padriath, Nade, Kagiaza, Thibriathouth and Drialim.\nSettlements on Dreilou: Houbia.\nNiadriam Doushaer is a pilot.\nSettlements on Shehumi: Lovrom.\n\nAs of year: 7\nQuestion: As of year 7: Which faction controls the settlement where Niadriam Doushaer lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 667,
+          "latency_ms": 1024.8,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 15,
+          "shown_to_model": "Documents:\nNiadriam Doushaer is a member of the Thaetroushias Syndicate.\nNiadriam Doushaer lives in Thibriathouth on the planet Miabreix.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Thibriathouth: Grutistiar Zibiatrer, Tropaen Griadith, Shudraesta Sheivas and Niadriam Doushaer.\nNiadriam Doushaer is a pilot.\nIn year 7, control of Foukou passed from the Thaetroushias Syndicate to the Shagoupeith Assembly.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nGrutistiar Zibiatrer lives in Thibriathouth on the planet Miabreix.\n\nAs of year: 7\nQuestion: As of year 7: Which faction controls the settlement where Niadriam Doushaer lives?"
+        }
+      ]
+    },
+    "question": "As of year 7: Which faction controls the settlement where Niadriam Doushaer lives?",
+    "question_id": "q018",
+    "world": 1
+  },
+  "path_correct_graph_wrong": {
+    "category": "multihop",
+    "chosen": "first match in (world, question_id) order",
+    "count": 21,
+    "expected": "Thaetroushias Syndicate",
+    "one-shot:llm-graph-h2": {
+      "answer": {
+        "status": "abstain",
+        "value": null
+      },
+      "attribution": "retrieval:incomplete_path_abstained",
+      "complete_path": 0.0,
+      "correct": false,
+      "evidence_precision": 0.25,
+      "evidence_recall": 0.5,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 629,
+          "latency_ms": 776.1,
+          "model_reply": "{\"status\":\"abstain\",\"value\":null}",
+          "output_tokens": 13,
+          "shown_to_model": "Documents:\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\nKratreim Robaekroun is a soldier.\nDroubeitaen Zeigrimei is a member of the Thaetroushias Syndicate.\nNaekis Stesirel is a member of the Thaetroushias Syndicate.\nTrithouth Vraepibas is a member of the Thaetroushias Syndicate.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "one-shot:llm-graph-h2+hop+path": {
+      "answer": {
+        "status": "answer",
+        "value": "Thaetroushias Syndicate"
+      },
+      "attribution": "correct",
+      "complete_path": 1.0,
+      "correct": true,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "outcome": "ok",
+      "steps": [
+        {
+          "call": 1,
+          "input_tokens": 626,
+          "latency_ms": 882.6,
+          "model_reply": "{\"status\":\"answer\",\"value\":\"Thaetroushias Syndicate\"}",
+          "output_tokens": 21,
+          "shown_to_model": "Documents:\nKratreim Robaekroun lives in Lovrom on the planet Shehumi.\nSettlements controlled by the Thaetroushias Syndicate: Houbia, Lovrom, Meitugil, Laelu and Foukou.\nKratreim Robaekroun is a member of the Thaetroushias Syndicate.\nSettlements on Shehumi: Lovrom.\nShehumi is controlled by the Thaetroushias Syndicate.\nLovrom is controlled by the Thaetroushias Syndicate.\nMembers of the Thaetroushias Syndicate: Droubeitaen Zeigrimei, Naekis Stesirel, Trithouth Vraepibas, Kratreim Robaekroun, Badi Veibem, Gianubrer Gushia, Roraebein Shuseikrei, Thiathestus Kifu, Neiniath Drouliastae and Niadriam Doushaer.\nResidents of Lovrom: Kratreim Robaekroun and Ridetiar Rugotem.\n\nAs of year: 5\nQuestion: As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?"
+        }
+      ]
+    },
+    "question": "As of year 5: Which faction controls the settlement where Kratreim Robaekroun lives?",
+    "question_id": "q016",
+    "world": 1
+  },
+  "path_multihop_wrong": {
+    "count": 0
+  }
+}

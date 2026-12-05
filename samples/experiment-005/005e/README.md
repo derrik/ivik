@@ -23,7 +23,7 @@ correction. An interval excluding zero is called a difference; otherwise
 | 005E.1 | Evidence composition: 22 candidates, 20 fresh worlds, 580 questions | **done** | `005e1/REPORT.md` |
 | 005E.2 | Scaling: 6 representatives, 20 fresh worlds at each of sizes 5/10/20, plus stress at 50/100 (5 worlds each) | **done** | `005e2/REPORT.md` |
 | 005E.3 | Lifecycle: 11 retrievers, 10 fresh worlds, plus single-event and fixture checks | **done** | `005e3/REPORT.md` |
-| 005E.4 | Frontier (paid), 7 matched worlds | **blocked: account credit**, not executed | `005e4/OPERATOR.md` |
+| 005E.4 | Frontier (paid): Sonnet 4.6, 7 arms, 7 matched worlds, $7.09 in total | **done** (after credit was restored) | `005e4/REPORT.md` |
 
 The scope is the V3 synthetic benchmark (template corpus) throughout.
 Realistic prose (005D) is not covered.
@@ -88,20 +88,42 @@ Results at the primary outcome, multi-hop complete-path recall at depth 8,
      traversal failures.
    - Token oracle: bm25+path is at its ceiling from 32 words; hop+path
      .885 / 1.000 at 32 words.
-8. **Full-corpus accuracy at lower token cost?** **Unanswered.** This is
-   005E.4, which is blocked.
-   - Retrieval side only: a depth-8 path package is about 78 words, against
-     about 1,530 for the size-5 corpus.
-   - About 5 of its 8 lines are irrelevant, because the selector fills the
-     budget after the path.
-9. **Abstention under adaptive packages?** Reader side unanswered
-   (005E.4). Retrieval side:
-   - No candidate returns an empty package for any unanswerable question
-     (`unanswerable_empty` = 0).
-   - The adaptive selector stops early on answerable and unanswerable
-     questions alike.
-   - So **no retrieval-side signal separates unanswerable questions**.
-     Abstention stays with the reader.
+8. **Full-corpus accuracy at lower token cost?** **Yes, for factual
+   answers on V3** (005E.4, Sonnet 4.6, 7 worlds):
+   - `graph-h2+hash+path` answers 168/168 answerable questions, like the
+     full corpus, and 35/35 multi-hop questions.
+   - It uses 545 against 4,681 input tokens per question: **8.6× fewer
+     tokens, 7.5× lower cost, 25% lower median latency**.
+   - Rule 1 (`+hop+path`) scores .958 under the strict scorer. All 7 misses
+     are answers like "Foukou on the planet Krosheth" for "Foukou", with
+     complete evidence.
+   - Hop-ordered `graph-h2` answers 16/35 multi-hop questions and MiniLM
+     12/35.
+   - On overall correctness including abstention, neither path arm shows a
+     difference from the corpus (−.025 [−.049, .000]; −.030 [−.064,
+     .000]). `hash+path` beats `graph-h2` by +.034 [+.010, +.054].
+   - The packages are still not compact: about 78 words, about 5 of 8
+     lines irrelevant.
+9. **Abstention?** **Complete-path packages lower it.**
+   - `hash+path` abstains correctly on 19 of 35 unanswerable questions,
+     against 32 for `graph-h2` (−.37 [−.49, −.26]) and 24 for the corpus.
+   - Every extra error is the false-premise template "Who leads the
+     settlement X?" (settlements have no leaders):
+
+     | Arm | Correct abstentions (of 16) |
+     |---|---|
+     | `hash+path` | 0 |
+     | `hop+path` | 6 |
+     | corpus | 6 |
+     | `graph-h2` | 13 |
+
+   - The path package assembles settlement → controlling faction → leader,
+     and the reader answers with the faction's leader.
+   - Retrieval side: no candidate returns an empty package for an
+     unanswerable question, and the adaptive selector (not admitted to
+     005E.4) stops early on every kind of question. **No retrieval-side
+     signal separates unanswerable questions.** Hop-ordered packages
+     "abstain" only because they lack the leader line.
 10. **Simplest architecture on the accuracy–cost–latency frontier?** On
     V3 at sizes 5–20, `graph-h2+bm25+path` (or `+hash+path`):
     - standard library only, deterministic, no stored index;
@@ -109,6 +131,11 @@ Results at the primary outcome, multi-hop complete-path recall at depth 8,
       candidate;
     - multi-hop 1.00 from depth 3;
     - about 2.4–2.8 ms for one depth-8 package at size 5.
+    In 005E.4, `graph-h2+hash+path` is the only arm on both the
+    factual-accuracy/cost and the accuracy/latency fronts. The full corpus
+    is dominated on factual accuracy, but remains the most accurate on
+    overall correctness including abstention (.946 against .921, no
+    difference detected), at 7.5× the cost.
     The best accuracy–latency trade-off is not what rule 1 selected,
     because rule 1 broke a ceiling tie by sub-millisecond latency. Above
     about 20 systems, the per-query graph rebuild makes it slower than
@@ -145,19 +172,32 @@ Results at the primary outcome, multi-hop complete-path recall at depth 8,
    - They add about 0.5 GB and ingest time.
    - They lose multi-hop recall as the corpus grows.
    - Inside the path selector, they add nothing at depth 8.
-7. **Unknown until 005E.4 runs:** whether the reader's correctness and
-   abstention follow retrieval recall.
+7. **Reader correctness follows retrieval recall; abstention does not.**
+   - Complete paths give full-corpus factual accuracy at about one ninth
+     of the tokens (005E.4).
+   - The same completeness assembles plausible chains for false-premise
+     questions.
+   - Answerability needs its own mechanism. Candidates are a premise check
+     against the graph's schema (settlements have no `leader` edge) or a
+     reader instruction tested for it. A retrieval package cannot signal
+     it alone.
 
 ## Deviations, incomplete parts and blockers
 
-- **005E.4 not executed.**
-  - The paid preflight on development seed 1 found the API account's
-    credit exhausted: HTTP 400, `invalid_request_error: Your credit balance
-    is too low`.
-  - Spend so far: **$0.431412** of the $10 ceiling (preflight only).
-  - No evaluation world was drawn. Frozen configurations, budget and
-    commands are in `005e4/OPERATOR.md`.
-  - Restoring credit is the account owner's decision.
+- **005E.4 ran a day late.**
+  - The first paid preflight (2026-12-04) found the API account's credit
+    exhausted: HTTP 400, `invalid_request_error: Your credit balance is too
+    low`.
+  - After the owner restored credit, a second preflight ran on development
+    seed 1 ($0.476145). Its five non-corpus one-shot arms ran from flags
+    equal to the frozen settings rather than from the configuration file.
+  - The preflight was committed (`a2a3663f`) before the seven worlds were
+    drawn.
+  - Total spend **$7.089858** of $10.
+  - The runs record code revision `a2a3663f`. `ivik/` is unchanged since
+    the freeze, and the source hashes match the frozen configurations.
+  - A cosmetic log label in `execute.py` ("experiment-005c") was corrected
+    before execution.
 - **Change after the paid preflight.** `ivik/llm/http_provider.py` now
   records the provider's error type and message, which is how the blocker
   was diagnosed. All configurations were frozen after this change
@@ -184,6 +224,9 @@ Results at the primary outcome, multi-hop complete-path recall at depth 8,
   ran from the working tree after `62948c1a` and are committed with the
   results. They contain no configuration; the frozen configurations come
   from `62948c1a`.
+- **005E.4 scorer strictness.** Results use the strict scorer of the
+  scoring contract. The post-hoc lenient (prefix) diagnostic is reported
+  separately and is not used for any decision.
 - **Not preregistered and labelled exploratory:**
   - the coverage ablation (`005e1/evaluation/ablation-coverage.*`);
   - the h3 lifecycle (`005e3/exploratory-h3/`);

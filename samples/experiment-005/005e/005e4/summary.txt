@@ -1,0 +1,34 @@
+# 005E.4 summary (from comparison.json)
+
+arm                                 n overall [Wilson95]     fact   abst     mh   corr   path   ev_r in_tok/q      $/q  lat_ms outcomes != ok
+iterative:llm-sqlite-fts          203 0.887 [0.836, 0.923]   0.893  0.857  0.743  1.000  0.946  0.974     2108   0.0070    2713 {'tool_limit': 11}
+one-shot:llm-adjacency-h2         203 0.887 [0.836, 0.923]   0.875  0.943  0.429  1.000  0.851  0.929      547   0.0019     986 -
+one-shot:llm-corpus               203 0.946 [0.906, 0.969]   1.000  0.686  1.000  1.000      -      -     4681   0.0143    1303 -
+one-shot:llm-dense-minilm         203 0.857 [0.802, 0.899]   0.839  0.943  0.343  1.000  0.857  0.942      497   0.0017    1058 -
+one-shot:llm-graph-h2             203 0.887 [0.836, 0.923]   0.881  0.914  0.457  1.000  0.863  0.934      545   0.0019     950 -
+one-shot:llm-graph-h2+hash+path   203 0.921 [0.876, 0.951]   1.000  0.543  1.000  1.000  1.000  1.000      545   0.0019     940 -
+one-shot:llm-graph-h2+hop+path    203 0.916 [0.870, 0.947]   0.958  0.714  1.000  1.000  1.000  1.000      544   0.0019     960 -
+
+## Contrasts: first minus second; world-cluster bootstrap 95% over 7 worlds; pooled paired difference with exact McNemar p
+1 graph-h2+hash+path vs graph-h2         overall +0.034 [+0.010, +0.054] | pooled +0.034 (n=203, +20/-13, p=0.3) | factual +0.119 [+0.083, +0.155] | abstention -0.371 [-0.486, -0.257] | multihop pooled +0.543 (n=35, +19/-0, p=3.8e-06)
+1 graph-h2+hop+path vs graph-h2          overall +0.030 [-0.015, +0.069] | pooled +0.030 (n=203, +21/-15, p=0.41) | factual +0.077 [+0.042, +0.119] | abstention -0.200 [-0.314, -0.086] | multihop pooled +0.543 (n=35, +19/-0, p=3.8e-06)
+2 graph-h2+hash+path vs corpus           overall -0.025 [-0.049, +0.000] | pooled -0.025 (n=203, +1/-6, p=0.12) | factual +0.000 [+0.000, +0.000] | abstention -0.143 [-0.286, +0.000] | multihop pooled +0.000 (n=35, +0/-0, p=1)
+2 graph-h2+hop+path vs corpus            overall -0.030 [-0.064, -0.000] | pooled -0.030 (n=203, +6/-12, p=0.24) | factual -0.042 [-0.077, -0.012] | abstention +0.029 [-0.086, +0.143] | multihop pooled +0.000 (n=35, +0/-0, p=1)
+3 graph-h2+hash+path vs dense-minilm     overall +0.064 [+0.025, +0.094] | pooled +0.064 (n=203, +27/-14, p=0.06) | factual +0.161 [+0.113, +0.196] | abstention -0.400 [-0.514, -0.286] | multihop pooled +0.657 (n=35, +23/-0, p=2.4e-07)
+3 graph-h2+hop+path vs dense-minilm      overall +0.059 [+0.025, +0.094] | pooled +0.059 (n=203, +26/-14, p=0.081) | factual +0.119 [+0.083, +0.161] | abstention -0.229 [-0.314, -0.143] | multihop pooled +0.657 (n=35, +23/-0, p=2.4e-07)
+4 graph-h2+hash+path vs iterative fts    overall +0.034 [+0.000, +0.069] | pooled +0.034 (n=203, +21/-14, p=0.31) | factual +0.107 [+0.077, +0.137] | abstention -0.314 [-0.514, -0.086] | multihop pooled +0.257 (n=35, +9/-0, p=0.0039)
+4 graph-h2+hop+path vs iterative fts     overall +0.030 [-0.020, +0.079] | pooled +0.030 (n=203, +17/-11, p=0.34) | factual +0.065 [+0.018, +0.101] | abstention -0.143 [-0.343, +0.086] | multihop pooled +0.257 (n=35, +9/-0, p=0.0039)
+5 graph-h2+hop+path vs graph-h2+hash+path overall -0.005 [-0.025, +0.025] | pooled -0.005 (n=203, +6/-7, p=1) | factual -0.042 [-0.077, -0.012] | abstention +0.171 [+0.086, +0.257] | multihop pooled +0.000 (n=35, +0/-0, p=1)
+6 corpus vs graph-h2                     overall +0.059 [+0.010, +0.094] | pooled +0.059 (n=203, +21/-9, p=0.043) | factual +0.119 [+0.083, +0.155] | abstention -0.229 [-0.400, -0.056] | multihop pooled +0.543 (n=35, +19/-0, p=3.8e-06)
+6 graph-h2 vs adjacency-h2               overall +0.000 [-0.030, +0.025] | pooled +0.000 (n=203, +3/-3, p=1) | factual +0.006 [-0.018, +0.030] | abstention -0.029 [-0.086, +0.000] | multihop pooled +0.029 (n=35, +3/-2, p=1)
+
+## Pareto (factual accuracy against cost per question / mean latency)
+iterative:llm-sqlite-fts         cost_front=False latency_front=False
+one-shot:llm-adjacency-h2        cost_front=False latency_front=False
+one-shot:llm-corpus              cost_front=False latency_front=False
+one-shot:llm-dense-minilm        cost_front=True latency_front=False
+one-shot:llm-graph-h2            cost_front=True latency_front=False
+one-shot:llm-graph-h2+hash+path  cost_front=True latency_front=True
+one-shot:llm-graph-h2+hop+path   cost_front=True latency_front=False
+
+spend_usd {"before_execution": 0.907557, "runs": 6.182301, "total": 7.0898579999999995}

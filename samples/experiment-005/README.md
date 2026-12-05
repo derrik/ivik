@@ -19,7 +19,7 @@ tests are not used as measurements anywhere.
 | 005B | Knowledge lifecycle, 27 retrievers, 10 fresh worlds | done | `005b/REPORT.md` |
 | 005C | Frontier tournament, Sonnet 4.6, 9 arms, 7 fresh worlds | done | `005c/REPORT.md` |
 | 005D | Benchmark realism | **scoped, not executed** | `005d/SCOPE.md` |
-| 005E | Pathfinder: evidence composition, scaling, lifecycle (005E.1–3); frontier 005E.4 | 005E.1–3 done; **005E.4 blocked (account credit)** | `005e/README.md` |
+| 005E | Pathfinder: evidence composition, scaling, lifecycle (005E.1–3); frontier 005E.4 (Sonnet 4.6, 7 worlds, $7.09) | done | `005e/README.md` |
 
 ## Audit (before any freeze)
 

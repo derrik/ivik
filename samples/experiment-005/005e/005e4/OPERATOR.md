@@ -1,29 +1,19 @@
 # 005E.4 frontier tournament: status and operator commands
 
-## Status: blocked (environmental). Not executed.
+## Status: executed 2026-12-05 (see `REPORT.md`)
 
-**Frozen and preregistered** (`../PREREGISTRATION.md`):
-- `config-one-shot.json`, with six arms and a cap of $0.90 per world;
-- `config-iterative.json`, with `llm-sqlite-fts` (accurate description) and
-  a cap of $0.30 per world.
+The first paid preflight (2026-12-04, `fr-0002`..`fr-0004`) found the
+account's credit exhausted ($0.431412 spent). After credit was restored:
+- a second preflight ran on development seed 1 (`fr-0005`, `fr-0006`,
+  $0.476145; committed in `a2a3663f`);
+- seven worlds were drawn (`seeds.json`);
+- `execute.py` ran 14 runs (`fr-0007`..`fr-0020`).
 
-**What happened in the preflight** (`preflight/`, `budget.json`). The paid
-preflight on development seed 1 ran on 2026-12-04:
-- The full-corpus arm completed: 29 calls, $0.424902.
-- From the 5th MiniLM call on, every call returned HTTP 400.
-- A diagnostic run (`preflight/diagnostic-dense-minilm.log`, `fr-0004`)
-  recorded the provider's message after the error-reporting change:
-  `invalid_request_error: Your credit balance is too low to access the
-  Anthropic API.`
-- **Preflight spend: $0.431412.** Rejected calls are not billed.
-- The harness charges each failed call its worst-case reservation, so the
-  later preflight arms were recorded as `budget_exceeded`.
+**Total spend: $7.089858** of the $10 ceiling. All verification checks
+pass (`verification.json`). The original blocked-status text is in git
+history (`a0df9007`).
 
-**Consequence.** No evaluation world has been drawn, and no 005E.4
-measurement exists. Execution needs credit on the account. Restoring it is
-the account owner's decision and was not attempted here.
-
-## Commands, once credit is restored
+## Commands (as executed)
 
 Run from the repository root on Weaver. Never commit the key.
 

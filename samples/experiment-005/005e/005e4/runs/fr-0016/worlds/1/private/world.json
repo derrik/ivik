@@ -1,0 +1,392 @@
+{
+  "characters": [
+    {
+      "faction": "fac-001",
+      "id": "chr-001",
+      "name": "Laros Drege",
+      "occupation": "scholar",
+      "residence": "set-006"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-002",
+      "name": "Miasinan Gibrivrei",
+      "occupation": "scholar",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-003",
+      "name": "Drilo Sokrethian",
+      "occupation": "physician",
+      "residence": "set-003"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-004",
+      "name": "Naebras Dosto",
+      "occupation": "smuggler",
+      "residence": "set-004"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-005",
+      "name": "Stoha Steidivriath",
+      "occupation": "diplomat",
+      "residence": "set-004"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-006",
+      "name": "Kumul Trousiam",
+      "occupation": "engineer",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-007",
+      "name": "Tiakrouth Baevu",
+      "occupation": "smuggler",
+      "residence": "set-008"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-008",
+      "name": "Fobravo Shedrestoth",
+      "occupation": "navigator",
+      "residence": "set-004"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-009",
+      "name": "Shoubrisos Nouhe",
+      "occupation": "soldier",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-010",
+      "name": "Biadial Ziatratraes",
+      "occupation": "pilot",
+      "residence": "set-009"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-011",
+      "name": "Dreimavo Famou",
+      "occupation": "physician",
+      "residence": "set-009"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-012",
+      "name": "Poukreith Mialirein",
+      "occupation": "archivist",
+      "residence": "set-008"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-013",
+      "name": "Kefae Trusu",
+      "occupation": "physician",
+      "residence": "set-006"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-014",
+      "name": "Digrian Thoubruth",
+      "occupation": "merchant",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-015",
+      "name": "Stoukix Liabouth",
+      "occupation": "scholar",
+      "residence": "set-009"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-016",
+      "name": "Liakrei Bretrom",
+      "occupation": "merchant",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-017",
+      "name": "Truzil Testos",
+      "occupation": "navigator",
+      "residence": "set-010"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-018",
+      "name": "Drukoufaeth Puvur",
+      "occupation": "engineer",
+      "residence": "set-002"
+    },
+    {
+      "faction": "fac-001",
+      "id": "chr-019",
+      "name": "Bralis Thibrer",
+      "occupation": "engineer",
+      "residence": "set-009"
+    },
+    {
+      "faction": "fac-002",
+      "id": "chr-020",
+      "name": "Draeshos Braetrehos",
+      "occupation": "physician",
+      "residence": "set-004"
+    }
+  ],
+  "events": [
+    {
+      "character": "chr-005",
+      "from_settlement": "set-009",
+      "id": "evt-001",
+      "name": "evt-001",
+      "to_settlement": "set-004",
+      "type": "relocation",
+      "year": 4
+    },
+    {
+      "character": "chr-007",
+      "from_settlement": "set-007",
+      "id": "evt-002",
+      "name": "evt-002",
+      "to_settlement": "set-008",
+      "type": "relocation",
+      "year": 6
+    },
+    {
+      "from_faction": "fac-001",
+      "id": "evt-003",
+      "name": "evt-003",
+      "settlement": "set-009",
+      "to_faction": "fac-002",
+      "type": "control_change",
+      "year": 8
+    },
+    {
+      "from_faction": "fac-002",
+      "id": "evt-004",
+      "name": "evt-004",
+      "settlement": "set-004",
+      "to_faction": "fac-001",
+      "type": "control_change",
+      "year": 12
+    }
+  ],
+  "factions": [
+    {
+      "id": "fac-001",
+      "leader": "chr-011",
+      "members": [
+        "chr-001",
+        "chr-003",
+        "chr-005",
+        "chr-007",
+        "chr-009",
+        "chr-011",
+        "chr-013",
+        "chr-015",
+        "chr-017",
+        "chr-019"
+      ],
+      "name": "Duthel Compact"
+    },
+    {
+      "id": "fac-002",
+      "leader": "chr-018",
+      "members": [
+        "chr-002",
+        "chr-004",
+        "chr-006",
+        "chr-008",
+        "chr-010",
+        "chr-012",
+        "chr-014",
+        "chr-016",
+        "chr-018",
+        "chr-020"
+      ],
+      "name": "Reisteine League"
+    }
+  ],
+  "mutations": 4,
+  "planets": [
+    {
+      "climate": "oceanic",
+      "controlled_by": "fac-001",
+      "id": "pla-001",
+      "name": "Triazaeliax",
+      "system": "sys-001"
+    },
+    {
+      "climate": "desert",
+      "controlled_by": "fac-002",
+      "id": "pla-002",
+      "name": "Vrougru",
+      "system": "sys-001"
+    },
+    {
+      "climate": "oceanic",
+      "controlled_by": "fac-001",
+      "id": "pla-003",
+      "name": "Zovrouni",
+      "system": "sys-002"
+    },
+    {
+      "climate": "frozen",
+      "controlled_by": "fac-001",
+      "id": "pla-004",
+      "name": "Lukrael",
+      "system": "sys-002"
+    },
+    {
+      "climate": "arid",
+      "controlled_by": "fac-001",
+      "id": "pla-005",
+      "name": "Triava",
+      "system": "sys-003"
+    },
+    {
+      "climate": "temperate",
+      "controlled_by": "fac-002",
+      "id": "pla-006",
+      "name": "Braeziadaer",
+      "system": "sys-003"
+    },
+    {
+      "climate": "volcanic",
+      "controlled_by": "fac-001",
+      "id": "pla-007",
+      "name": "Troubiax",
+      "system": "sys-004"
+    },
+    {
+      "climate": "jungle",
+      "controlled_by": "fac-002",
+      "id": "pla-008",
+      "name": "Poulum",
+      "system": "sys-004"
+    },
+    {
+      "climate": "desert",
+      "controlled_by": "fac-002",
+      "id": "pla-009",
+      "name": "Dianar",
+      "system": "sys-005"
+    },
+    {
+      "climate": "tundra",
+      "controlled_by": "fac-002",
+      "id": "pla-010",
+      "name": "Daesten",
+      "system": "sys-005"
+    }
+  ],
+  "seed": 1972992240643407498,
+  "settlements": [
+    {
+      "controlled_by": "fac-001",
+      "id": "set-001",
+      "kind": "village",
+      "name": "Krovebiar",
+      "planet": "pla-001"
+    },
+    {
+      "controlled_by": "fac-002",
+      "id": "set-002",
+      "kind": "citadel",
+      "name": "Raebin",
+      "planet": "pla-002"
+    },
+    {
+      "controlled_by": "fac-001",
+      "id": "set-003",
+      "kind": "mining town",
+      "name": "Briavrou",
+      "planet": "pla-003"
+    },
+    {
+      "controlled_by": "fac-001",
+      "id": "set-004",
+      "kind": "citadel",
+      "name": "Haebasteix",
+      "planet": "pla-004"
+    },
+    {
+      "controlled_by": "fac-001",
+      "id": "set-005",
+      "kind": "mining town",
+      "name": "Gresheim",
+      "planet": "pla-005"
+    },
+    {
+      "controlled_by": "fac-002",
+      "id": "set-006",
+      "kind": "city",
+      "name": "Keikreifox",
+      "planet": "pla-006"
+    },
+    {
+      "controlled_by": "fac-001",
+      "id": "set-007",
+      "kind": "station",
+      "name": "Drinetheil",
+      "planet": "pla-007"
+    },
+    {
+      "controlled_by": "fac-002",
+      "id": "set-008",
+      "kind": "port",
+      "name": "Dravouth",
+      "planet": "pla-008"
+    },
+    {
+      "controlled_by": "fac-002",
+      "id": "set-009",
+      "kind": "station",
+      "name": "Trousta",
+      "planet": "pla-009"
+    },
+    {
+      "controlled_by": "fac-002",
+      "id": "set-010",
+      "kind": "station",
+      "name": "Hepiabraeth",
+      "planet": "pla-010"
+    }
+  ],
+  "size": 5,
+  "systems": [
+    {
+      "id": "sys-001",
+      "name": "Hethe",
+      "star": "binary pair"
+    },
+    {
+      "id": "sys-002",
+      "name": "Hamokraeth",
+      "star": "orange dwarf"
+    },
+    {
+      "id": "sys-003",
+      "name": "Kroudraes",
+      "star": "red giant"
+    },
+    {
+      "id": "sys-004",
+      "name": "Nolaeru",
+      "star": "neutron star"
+    },
+    {
+      "id": "sys-005",
+      "name": "Briamaer",
+      "star": "orange dwarf"
+    }
+  ]
+}
