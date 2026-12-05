@@ -1,395 +1,355 @@
-# IVIK — Experiment 005E: Pathfinder
+# IVIK — Experiment 005D: The Chronicle
 
 ## Research objective
 
-Investigate whether local knowledge-path selection can dramatically improve the completeness, relevance, and token efficiency of evidence delivered to frontier intelligence.
+Design and implement a substantially more realistic, independently validated knowledge benchmark to determine whether IVIK's successful retrieval and knowledge-composition architectures generalize beyond template-generated factual statements.
 
-IVIK is an independent, local-first, architecture-neutral, mutable knowledge engine. The objective is not to advocate for knowledge graphs, but to discover the most effective mechanisms for assembling sufficient knowledge from available information.
+IVIK is an independent, local-first, architecture-neutral, mutable knowledge engine intended to serve frontier intelligence.
+
+The objective is not to improve any particular retrieval architecture. It is to build a more demanding scientific instrument capable of exposing weaknesses in all architectures, including our current best-performing Pathfinder candidates and future neural memory systems.
 
 Repository: https://github.com/derrik/ivik
 
-Review the Experiment 005 research artifacts at commit `a8d5ad5da5ca088c36b7d90dff54ed4f6e162b96`, especially the executive summary, 005A, 005B, 005C, and the pre-freeze audit.
+Review:
+
+- Experiment 005 executive summary.
+- `samples/experiment-005/005d/SCOPE.md`.
+- Experiment 005E executive summary and individual reports.
+- The existing V3 world generator, renderer, benchmark generator, validator, scoring contracts, candidate interfaces and isolation mechanisms.
+
+Use commit `0e9ff7a4511ff84511af3eed6837102898f09624` as the historical Pathfinder reference.
 
 ## Motivation
 
-Experiment 005 established the following:
+Experiment 005E established that:
 
-- Typed graph and entity adjacency traversal reach 100% of complete multi-hop evidence paths at unlimited retrieval depth in the primary V3 evaluation.
-- At a budget of eight evidence lines, complete multi-hop path recall falls to 27% for typed graph traversal and 23% for adjacency.
-- At sixteen lines, both reach 46%.
-- Two-, three-, and four-hop configurations produce identical ranked lists within the tested evidence budgets because earlier-hop evidence consumes the available context.
-- Typed graph traversal produces a smaller unlimited evidence neighborhood than adjacency: median 39 versus 58 lines.
-- Exploratory scaling results suggest connected retrieval degrades less than similarity retrieval as corpus size increases.
-- Typed graph traversal achieved 90.1% overall frontier accuracy at 920 ms median end-to-end latency and $0.0019 per question.
-- Deleting an entity's primary document can destroy graph connectivity despite supporting evidence remaining elsewhere.
-- Simple lexical sufficiency gating failed, producing zero correct multi-hop answers in the frontier tournament.
+- Connected-path selection achieves 100% complete-path recall on the V3 benchmark within five evidence lines.
+- This performance persists in tested worlds containing up to 100 star systems.
+- The hash-ranked Pathfinder achieves 168/168 factual answers and 35/35 multi-hop answers with Claude Sonnet 4.6.
+- It matches full-corpus factual accuracy while consuming 8.6 times fewer input tokens.
+- Its success depends substantially on lexical concept coverage combined with connectivity.
+- Removing lexical coverage dramatically degrades multi-hop recall.
+- The graph extractor depends on recognizable relationship templates.
+- Entity identity and alias resolution remain limited.
+- More complete evidence increases unsupported inference on certain false-premise questions.
 
-These findings motivate the experiment. They are not acceptance criteria requiring favorable experimental outcomes.
+These results are encouraging but limited to V3's synthetic linguistic conventions.
 
-## Central research question
+We must now establish whether the mechanisms generalize.
 
-Can IVIK identify and return a compact, sufficient collection of connected evidence without requiring repeated frontier inference?
+## Central research questions
 
-Distinguish three independent problems:
+1. Does connected-path selection retain its advantage when knowledge is expressed in realistic natural language?
+2. How much do current architectures depend on recurring document and question templates?
+3. Can knowledge be recovered when entities are referenced indirectly or ambiguously?
+4. Can architectures compose knowledge across documents, historical periods and linguistic styles?
+5. Can mutable knowledge remain accurate when corrections are expressed naturally rather than as standardized event statements?
+6. Which failures arise from extraction, entity resolution, retrieval, traversal, evidence composition or frontier reasoning?
+7. Does realistic prose change the relative advantages of symbolic, lexical and neural architectures?
 
-1. Discovery: locating the relevant region of the knowledge store.
-2. Exploration: discovering potentially useful connected evidence.
-3. Composition: selecting a sufficient evidence package under a constrained budget.
+## Part I — V4 narrative benchmark
 
-Experiment 005E focuses primarily on composition.
+Introduce a separately versioned benchmark track, `V4-narrative`.
 
-## Hypotheses
+Preserve V3, all historical configurations, scoring contracts and experimental archives without modification.
 
-H1. Relevance-ranked evidence selection improves multi-hop complete-path recall relative to hop-ordered traversal.
+Where practical, generate V3 and V4 representations of the same canonical world so differences can be attributed to information presentation rather than underlying world complexity.
 
-H2. Ranking connected evidence paths or evidence sets outperforms independently ranking individual evidence units.
+### Canonical world
 
-H3. Preserving diversity and complementary evidence improves completeness more than maximizing individual relevance scores.
+Retain the deterministic procedural science-fiction universe.
 
-H4. Adaptive evidence budgets improve accuracy-efficiency tradeoffs relative to fixed retrieval depths.
+Extend it where necessary to support:
 
-H5. Connectivity provides increasing retrieval advantages as corpus size and distractor density increase.
+- Characters, settlements, planets, star systems and factions.
+- Political organizations and institutional roles.
+- Personal and institutional relationships.
+- Historical events and changing political control.
+- Scientific expeditions and discoveries.
+- Commercial and diplomatic relationships.
+- Migration, travel and changes of residence.
+- Multiple independent sources describing the same event.
+- Aliases, titles, epithets and alternative names.
+- Distinct entities with similar or overlapping names.
+- Relationships requiring three, four or more reasoning steps.
 
-H6. Entity identity derived from multiple supporting sources improves resilience to document deletion.
+Maintain stable internal entity identifiers independent of names and documents.
 
-H7. Simple deterministic algorithms can capture much of the benefit of intelligent evidence-path selection without requiring additional neural inference.
+Canonical simulator data is evaluator-only and must never be exposed to competitive retrieval candidates.
 
-All hypotheses are falsifiable. Negative results are valuable.
+## Part II — Separate truth from information
 
-## Part I — Implementation
+Explicitly distinguish four layers:
 
-Preserve every existing candidate, historical artifact, and benchmark version.
+1. Canonical world state: what is objectively true in the simulated universe.
+2. Source claims: what a particular document asserts.
+3. Available knowledge: what can be established from the documents visible at a given time.
+4. Expected answer: what a justified reader should conclude given that available knowledge.
 
-Introduce independently interchangeable exploration, evidence-ranking, and evidence-selection strategies where practical. Avoid duplicating entire retrieval implementations for every strategy.
+These layers must not be conflated.
 
-### A — Existing controls
+A character may know something that has never been documented. A historical record may contain obsolete information. A witness may make an incorrect claim. Two sources may disagree.
 
-Preserve:
+Questions must be evaluated against the intended information-access contract, not automatically against omniscient simulator truth.
 
-- dense-hash
-- dense-minilm
-- dense-bge-small
-- adjacency-h2
-- graph-h2
-- hybrid-graph-hash-h1
+Distinguish:
 
-The existing hop-ordered explorers must remain unchanged for comparison.
+- Supported facts.
+- Unknown facts.
+- Contradictory claims.
+- Historical facts.
+- Superseded facts.
+- Incorrect premises.
+- Conclusions requiring unsupported assumptions.
 
-### B — Global relevance ranking
+Do not require candidates to know which source is objectively correct unless sufficient evidence or an explicit source-precedence rule permits that conclusion.
 
-Explore the same evidence neighborhood as an existing graph or adjacency candidate, but rank the complete discovered evidence pool by relevance to the original question rather than hop distance.
+## Part III — Narrative document generation
 
-Evaluate independently:
+Create a corpus renderer capable of expressing canonical facts in multiple document genres.
 
-- BM25 or equivalent lexical relevance.
-- Dense hash similarity.
-- MiniLM semantic similarity.
-- A deterministic combination of relevance and graph distance.
+Include representative document types such as:
 
-Separate exploration from ranking so comparisons can use identical discovered evidence pools.
+### Historical chronicles
 
-### C — Diversity-aware selection
+Accounts of political transitions, wars, discoveries, institutional changes and historical figures.
 
-Implement evidence selection that balances relevance with informational diversity.
+### Biographies
 
-Investigate deterministic approaches such as maximal marginal relevance, redundancy penalties, and coverage of distinct entities and relationships.
+Personal histories, employment, affiliations, relocations and relationships.
 
-Avoid spending the context budget on multiple statements of the same fact when complementary evidence is available.
+### Correspondence
 
-Tune selection parameters using development worlds only.
+Letters, diplomatic communications, personal messages and institutional memoranda containing relevant information incidentally.
 
-### D — Connected path ranking
+### Administrative records
 
-Represent candidate knowledge paths as sequences of connected evidence-supported relationships.
+Census reports, membership registries, appointments, settlement records and commercial documents.
 
-Rank paths using configurable signals such as:
+### Travel logs
 
-- Relevance to the original question.
-- Relevance of individual relationships.
-- Entity alignment.
-- Path length.
-- Temporal validity.
-- Evidence provenance.
-- Redundancy.
-- Coverage of distinct query concepts.
-- Compatibility between consecutive relationships.
+Expedition records, descriptions of places, encounters and routes.
 
-Investigate deterministic beam search and best-first search as initial pathfinding algorithms.
+### Scientific reports
 
-Path scoring must not use expected answers, benchmark supporting-fact annotations, canonical simulator state, or hidden relationship paths.
+Research observations, discoveries, competing hypotheses and institutional affiliations.
 
-Do not implement a benchmark-category router or hard-coded question-template solver.
+### Journalism and commentary
 
-Return original evidence and provenance rather than unsupported synthesized facts.
+Reports containing background information, attributed claims, competing accounts and potentially incorrect assumptions.
 
-### E — Budget-aware evidence composition
+Documents should generally contain several facts rather than one standardized assertion per line.
 
-Select evidence as a collection rather than as independent ranked items.
+Support realistic document lengths, initially approximately 200–600 words, with longer documents as separately measured stress conditions.
 
-Investigate whether preserving connectivity and complementary relationships produces better evidence packages under a fixed budget.
+Avoid making every document heading correspond to a canonical entity.
 
-Compare simple greedy selection with at least one bounded path-based or set-based selection algorithm.
+An entity may appear only inside another entity's biography, correspondence or historical account.
 
-Respect both evidence-count and context-token budgets.
+### Rendering modes
 
-Measure the cost of exploration separately from the cost of evidence selection.
+Implement two separate rendering tracks.
 
-### F — Adaptive exploration and stopping
+#### Track A — Deterministic grammar
 
-Implement a bounded strategy that can stop exploring when additional evidence has low estimated marginal value.
+The primary benchmark must remain completely reproducible without external inference.
 
-Investigate:
+Implement seeded narrative generation with multiple linguistic realizations of each relationship.
 
-- Minimum and maximum evidence budgets.
-- Marginal relevance improvement.
-- Discovery of new entities and relationships.
-- Evidence redundancy.
-- Frontier exhaustion.
-- Estimated sufficiency.
+Support:
 
-Do not equate similarity, connectivity, or frontier exhaustion with proof that a question is answerable.
+- Active and passive constructions.
+- Reordered clauses.
+- Synonymous predicates.
+- Embedded and subordinate clauses.
+- References through titles and aliases.
+- Pronouns and local coreference.
+- Facts stated across multiple sentences.
+- Distractor information.
+- Dates expressed in different natural forms.
+- References to historical rather than current conditions.
 
-Distinguish budget exhaustion from evidence insufficiency.
+Example canonical relationship:
 
-### G — Source-independent entity identity
+`person_A lives_in settlement_B`
 
-Implement an independently selectable entity-resolution improvement that does not require an entity to possess its own primary document.
+Possible narrative realizations:
 
-Entities may be supported by multiple permitted documents, aliases, or extracted relationship assertions.
+- A currently resides in B.
+- Following her appointment, A established a permanent home in B.
+- B has been A's home since the end of the expedition.
+- After leaving C, A settled in B.
+- The expedition leader returned to B, where she has lived ever since.
 
-Removing one document must not erase an entity or relationship that remains supported elsewhere.
+These examples are illustrative, not an exhaustive grammar or required extraction vocabulary.
 
-Track the sources supporting entity existence separately from the sources supporting individual relationships.
+Use multiple independently authored linguistic families.
 
-Handle ambiguous aliases and overlapping names explicitly.
+Hold out entire rendering families from development to test generalization beyond known templates.
 
-Test this improvement independently of ranking changes so its contribution can be isolated.
+#### Track B — Optional LLM-rendered narrative
 
-### H — Diagnostic oracle
+Implement an optional mechanism for rendering canonical source claims into more natural prose using a language model.
 
-Implement a strictly evaluator-side evidence-selection oracle.
+LLM rendering is not required for the primary deterministic benchmark.
 
-Given the evidence pool discovered by a candidate and the evaluator's known supporting paths, calculate whether an optimal evidence selection could fit a complete path inside each budget.
+Any generated document must undergo fidelity validation before admission.
 
-This is a diagnostic ceiling, not a deployable candidate.
+Archive:
 
-Use it to distinguish:
+- Rendering prompts.
+- Model identifiers and settings.
+- Source claims supplied to the renderer.
+- Raw generated documents.
+- Validation results.
+- Rejection reasons.
+- Regeneration attempts.
+- Token consumption and financial cost.
 
-- Evidence that was never discovered.
-- Evidence that was discovered but poorly ranked.
-- Evidence that could not fit within the requested budget.
+Once admitted, the exact rendered documents become immutable benchmark artifacts.
 
-The oracle must not be accessible to competitive candidates.
+Do not require live model calls to replay an archived benchmark.
 
-## Part II — Experimental instrumentation
+Do not execute paid rendering or inference automatically from the Anvil implementation environment.
 
-For every exploration query, record:
+## Part IV — Information provenance and independent validation
 
-- Initial entities and evidence.
-- Discovered candidate evidence.
-- Traversed relationships.
-- Candidate paths considered.
-- Ranking and selection decisions.
-- Final evidence package.
-- Evidence rejected by budget constraints.
-- Duplicate and redundant evidence.
-- Exploration steps.
-- Termination reason.
-- Token and evidence-count budgets.
-- Exploration latency.
-- Ranking latency.
-- Selection latency.
-- Total query latency.
+Implement evaluator-side evidence annotations that establish which textual passages support each claim.
 
-The independent evaluator must classify incomplete-path failures as discovery failures, traversal failures, selection failures, or budget infeasibility where those distinctions can be established.
+Annotations must identify:
 
-Preserve candidate isolation, evaluator independence, frozen configuration checks, deterministic tie-breaking, and model artifact verification.
+- Document identifier.
+- Text span or sentence range.
+- Canonical claim identifier.
+- Assertion polarity.
+- Source attribution.
+- Effective time or validity interval.
+- Publication or availability time.
+- Whether the claim is asserted, denied, quoted, hedged or disputed.
 
-No network access or frontier inference is permitted during local exploration.
+Allow several passages to jointly support a single claim.
 
-## Part III — Experiment execution support
+Allow multiple alternative passages to independently support the same claim.
 
-Implement reproducible experiment drivers and analysis tooling for the following studies.
+Distinguish jointly required evidence from interchangeable supporting evidence.
 
-### 005E.1 — Evidence composition tournament
+The evidence oracle must account for these distinctions.
 
-Use the existing V3 benchmark to isolate improvements from changes in benchmark realism.
+### Independent validation
 
-Conduct development sweeps on seeds 1–5.
+Do not treat the renderer's declared intent as proof that its output actually expresses the intended claims.
 
-Evaluate evidence budgets of 1, 3, 5, 8, 16, and 32 lines, and token budgets of 32, 64, 128, 256, and 512.
+For deterministic rendering:
 
-Compare original hop ordering against relevance ranking, diversity-aware selection, connected path ranking, and budget-aware composition.
+- Independently validate rendering rules using fixtures and automated tests.
+- Verify exact entity references and temporal semantics.
+- Include an independently authored validation corpus.
+- Test for accidental assertions introduced by distractors or linguistic composition.
 
-Where possible, use identical discovered evidence pools to isolate ranking and selection effects.
+For LLM rendering:
 
-Freeze algorithms and parameters before drawing at least 20 fresh evaluation worlds.
+- Use an independent fidelity-verification procedure.
+- Detect omitted claims, added claims, incorrect names, dates and relationships.
+- Reject ambiguous passages when they cannot be reliably annotated.
+- Report validation and rejection rates.
+- Prepare a human-audit procedure for representative documents.
 
-Primary metric: multi-hop complete-path recall at depth 8.
+An LLM verifier is fallible. Its agreement must not be described as a mathematical proof of semantic fidelity.
 
-Secondary metrics:
+Keep annotations, canonical identifiers, supporting paths and expected answers in the evaluator's private environment.
 
-- Overall complete-path recall.
-- Multi-hop recall at other budgets.
-- Evidence precision and redundancy.
-- Minimum budget needed to recover complete evidence.
-- Oracle selection ceiling.
-- Gap between observed selection and oracle selection.
-- Local latency, memory, and storage.
-- Behavior on unanswerable questions.
+Candidates receive only permitted corpus text, ordinary public document metadata and the query.
 
-Report per-category results and paired world-cluster uncertainty estimates.
+No hidden claim identifiers, synthetic generator metadata, annotation maps or benchmark-specific answer hints may be supplied.
 
-### 005E.2 — Scaling tournament
+## Part V — V4 question generation
 
-Test whether the exploratory scaling advantage discovered in 005A reproduces.
+Retain the V3 question categories where applicable:
 
-Use at least 20 matched fresh worlds per primary world-size condition:
+- Direct recall.
+- Paraphrase.
+- Reverse lookup.
+- Correction.
+- Multi-hop.
+- Unanswerable.
 
-- 5 systems.
-- 10 systems.
-- 20 systems.
+Add separately reported categories for:
 
-If computationally feasible, add larger stress-test conditions, such as 50 and 100 systems, reported separately.
+### Alias resolution
 
-Also investigate increased relationship density independently of world size, using a separately identified benchmark condition if generator changes are needed.
+Questions refer to an entity using a title, nickname, historical name or alternative spelling.
 
-Compare frozen representatives of lexical retrieval, dense retrieval, original graph traversal, adjacency, and the strongest path-selection strategies.
+### Entity disambiguation
 
-Keep evidence budgets constant across world sizes.
+Multiple entities have similar names, and the question supplies contextual information identifying the intended one.
 
-Record corpus size, entity count, relationship count, average neighborhood size, graph density, ingestion costs, memory usage, and query costs.
+Include genuinely ambiguous questions for which clarification or abstention is appropriate.
 
-Distinguish retrieval-quality scaling from computational scaling.
+### Indirect reference
 
-Current graph candidates reconstruct their graph during each query. Do not describe them as materialized incremental graph indexes.
+Questions identify entities through their roles, relationships or prior descriptions rather than their canonical names.
 
-If implementing a materialized index, evaluate it separately and verify semantic equivalence with the original representation before using its performance measurements.
+### Long-distance evidence composition
 
-### 005E.3 — Knowledge lifecycle
+Questions require evidence from multiple documents and several relationships.
 
-Repeat relevant Experiment 005B lifecycle scenarios using the new path-selection and entity-identity candidates.
+Include two-, three-, four- and optional five-hop questions.
 
-Include:
+### Temporal reasoning
 
-- Relationship reactivation.
-- Supersession and historical queries.
-- Explicit deletion.
-- Multiple supporting sources.
-- Hub-document deletion.
-- Alias introduction and ambiguity.
-- Contradictory evidence.
-- Additive relationships between existing entities.
-- Unrelated knowledge preservation.
+Questions ask about different historical states, repeated changes, corrections and current knowledge.
 
-Verify incremental state against fresh rebuilds.
+### Cross-document coreference
 
-Measure whether evidence-path ranking introduces stale conclusions or whether source-independent identity preserves still-supported paths.
+The necessary evidence refers to an entity differently across documents.
 
-Include tests for dated statements within otherwise permitted documents.
+### Contradictory evidence
 
-### 005E.4 — Frontier tournament
+Sources disagree.
 
-Prepare a preregistered live comparison using Claude Sonnet 4.6 and the schema-constrained response protocol from 005C.
+Expected behavior must be explicitly defined by the benchmark's information-access and source-precedence contract.
 
-Include:
+### False-premise and unsupported-inference questions
 
-- Full corpus.
-- One-shot MiniLM.
-- Original graph-h2.
-- Original adjacency-h2.
-- Accurate iterative FTS.
-- The strongest new deterministic path-selection architecture.
-- The strongest new semantic or hybrid path-selection architecture.
-- An adaptive-budget candidate, if supported by development results.
+Include plausible questions that cannot be justified by available evidence.
 
-Select candidates using a documented rule before generating fresh frontier evaluation worlds.
+Construct difficult near-miss cases where a plausible connected path exists but does not establish the requested relationship.
 
-Use at least seven matched fresh worlds, subject to the total $10 frontier API budget, including preflight costs.
+For example, a faction controls a settlement and a person leads the faction, but nothing establishes that the person personally leads the settlement.
 
-Apply identical response contracts and model settings across arms.
+Include both answerable and unanswerable examples with similar surface forms and relationship structures.
 
-Preserve strict atomic-answer scoring. Report non-atomic answers separately without retroactively changing the scoring contract.
+Avoid letting a particular question template, entity type or vocabulary trivially reveal whether the question is answerable.
 
-Measure factual accuracy, overall accuracy, multi-hop accuracy, abstention, unsupported answers, complete-path recall, token consumption, frontier calls, latency distributions, and cost.
+The more extensive epistemic treatment of these cases belongs to a subsequent experiment, but V4 must provide the necessary benchmark foundations.
 
-The new local exploration candidates should ordinarily require only one frontier inference call per question.
+## Part VI — Controlled difficulty and causal attribution
 
-Do not automatically run paid inference from an isolated implementation environment. Provide the executable driver, budget estimate, and operator instructions for execution on the authorized research machine.
+Realism introduces many variables simultaneously. Do not change all of them and then attribute a performance difference vaguely to realism.
 
-## Part IV — Scientific analysis
+Implement independently configurable difficulty dimensions:
 
-Investigate:
+1. Linguistic variation in evidence.
+2. Linguistic variation in questions.
+3. Document length.
+4. Distractor density.
+5. Entity-name ambiguity.
+6. Alias and coreference frequency.
+7. Relationship depth.
+8. Historical complexity.
+9. Contradictory or incomplete information.
 
-1. How much of the graph's unlimited-depth recall survives intelligent evidence composition?
-2. Is path-level ranking better than individual relevance ranking?
-3. Does evidence diversity recover missing supporting facts?
-4. Can simple adjacency match a typed graph when both use better selection?
-5. Does the connectivity advantage grow with corpus size?
-6. Does source-independent entity identity solve the observed hub-deletion failure?
-7. How close are deployable candidates to the evaluator-side oracle?
-8. Can local pathfinding approach full-corpus factual accuracy without full-corpus token costs?
-9. Can adaptive evidence packages preserve abstention accuracy?
-10. What is the simplest architecture on the accuracy-cost-latency Pareto frontier?
+Create a paired representation study using the same underlying worlds, facts and equivalent questions:
 
-Use paired comparisons and world-level uncertainty estimates.
+| Condition | Documents | Questions |
+|---|---|---|
+| Control | V3-style factual statements | V3-style |
+| A | V3-style factual statements | Natural paraphrases |
+| B | Narrative documents | V3-style |
+| C | Narrative documents | Natural paraphrases |
 
-Do not claim equivalence merely because a difference is statistically insignificant.
+This factorial design is essential for distinguishing extraction failures from failures caused by question-language variation.
 
-Keep exploratory diagnostics separate from preregistered primary outcomes.
+Run additional ambiguity, distractor, relationship-depth and temporal stress conditions separately.
 
-## Acceptance and verification
-
-Acceptance criteria must verify functionality and experimental integrity, not require a particular architecture to win.
-
-Include independent tests demonstrating:
-
-- A necessary later-hop fact can survive a tight evidence budget.
-- Evidence-ranking strategies can operate on identical discovered pools.
-- Connected path construction preserves original evidence and provenance.
-- Evidence budgets are never exceeded.
-- Duplicate evidence is handled correctly.
-- Cyclic graphs terminate.
-- Search and branching budgets are enforced.
-- Temporal validity is respected.
-- Entity identity survives removal of one supporting document.
-- Ambiguous identity does not silently resolve to an arbitrary entity.
-- Incremental updates agree with fresh rebuilds.
-- Oracle information is inaccessible to competitive candidates.
-- Identical frozen inputs produce deterministic local results.
-- Existing historical candidates and experiments remain compatible.
-- Frontier integration works with a mock provider.
-
-Use synthetic fixtures independent of the V3 generator wherever practical.
-
-## Deliverables
-
-- Implemented candidate architectures and configuration registry.
-- Reusable pathfinding, ranking, and evidence-composition interfaces.
-- Independent automated tests.
-- Frozen configuration and experiment-driver support.
-- Reproducible analysis scripts.
-- Experiment documentation.
-- Proposed preregistration and execution instructions.
-- Experimental archives under `samples/experiment-005/005e/`.
-- An executive summary of actual measured findings, if experiments are executed.
-
-Clearly distinguish implemented capabilities, acceptance-test results, development diagnostics, and completed scientific experiments.
-
-If execution requires unavailable model artifacts, credentials, or compute resources, report the blocker and provide exact commands for execution on Weaver.
-
-Commit changes locally. Do not push without authorization.
-
-## Scope boundaries
-
-Do not implement Experiment 005D's full narrative benchmark in this mission. Preserve it as an independent robustness track.
-
-Do not implement neural memory, logit overlays, activation injection, model fine-tuning, production serving, or Workbench integration.
-
-Do not introduce a large framework or dedicated graph database without an experimentally justified requirement.
-
-Prefer simple deterministic algorithms first.
-
-Do not prematurely select IVIK's production architecture.
-
-The experiment succeeds when it produces trustworthy scientific evidence, irrespective of which architecture performs best.
+Preserve an immutable mapping between corresponding questions across representations.

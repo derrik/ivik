@@ -1,12 +1,12 @@
 {
   "schema": "anvil.spec/v1",
-  "title": "IVIK Experiment 005E (Pathfinder): evidence ranking, selection and path composition",
-  "summary": "Adds composable local 'pathfinder' retrievers \u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e that separate exploration (the unchanged Experiment 005 explorers plus a new source-independent identity graph pool graph-id-hN), ranking (hop, BM25, dense-hash, MiniLM, hop+BM25) and selection under line and token budgets (greedy top, MMR diversity, beam-searched connected paths, adaptive stopping), with full per-query instrumentation. They are usable in search-corpus (budgets, trace file), run-retrieval/freeze-retrieval (per-budget selection, evaluator-side oracle ceilings and failure classification, corpus statistics), run-lifecycle (fresh-rebuild check) and run-frontier one-shot, so Experiment 005E studies can be run. Existing candidates, explorers and outputs are unchanged.",
+  "title": "IVIK Experiment 005D (The Chronicle): V4-narrative benchmark",
+  "summary": "Adds a separately versioned V4-narrative track: a deterministic narrative renderer over the same canonical worlds with evaluator-private claim/evidence annotations, V4 question generation and independent validation, a paired representation study (control/A/B/C plus v4), retrieval-only measurement of it, and an optional LLM renderer with fidelity checks and archives. V3 and all existing behavior stay unchanged.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. Unchanged: generate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates, run-experiment, diagnose-retrieval, run-multiseed, replay-frontier, list-runs, export-results, list-models, fetch-model. Existing retrievers/explorers and their output are unchanged. Corpus fixtures in the criteria: each file is '# \u003cHeading\u003e', 'Year: \u003cY\u003e' (0 unless stated), '' then the listed lines (first listed line = line 4).\n\nPATHFINDER retrievers (Experiment 005E): name '\u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e', run in the isolated worker, local, stdlib, deterministic. Pools (20): explore-hash-hN, adjacency-hN, graph-hN, hybrid-graph-hash-hN, graph-id-hN (N=1..4). Rankers: hop, bm25, hash, minilm, hop-bm25. Selectors: top, mmr, path, adaptive. Unknown component =\u003e 'unknown retriever: \u003cname\u003e' (search-corpus) / 'unknown candidate: \u003cname\u003e' (run-retrieval, freeze-retrieval).\n1 Explore: pool = every line the pool explorer returns at unlimited depth, in its output order; a line whose token list (lowercase [a-z0-9]+) equals an earlier pool line's is dropped and counted in duplicates. Exploration runs once per query; its result does not depend on ranker or selector.\n2 Rank (higher score better; ties: explorer order): hop = 1/(1+hop) (so +hop+top reproduces explorer order); bm25 = Okapi BM25 (k1=1.2, b=0.75, idf ln(1+(N-n+0.5)/(n+0.5))) of the query against the line, statistics over all permitted content lines; hash = dense-hash score; minilm = dense-minilm score (needs artifacts, else unavailable as dense-minilm); hop-bm25 = 0.5*bm25/max pool bm25 (0 if max 0) + 0.5/(1+hop).\n3 Select under line budget L (--depth) and optional token budget T (whitespace words of the line texts): a line that does not fit T is skipped and counted in rejected_budget; lines left unselected because L was reached are also counted in rejected_budget. Never more than L lines or T tokens. Query concepts C = query tokens minus digit-only tokens and the gated-hash stop list; a line covers c if a token equals c or both have length \u003e= 4 and share the first 4 characters.\n top: rank order. mmr: repeatedly pick max 0.7*rel - 0.3*maxJaccard(token sets, selected lines), rel = score/max pool score (0 if max 0); ties rank order.\n path: candidate paths are sequences of 1..N distinct pool lines; line 1 mentions a query entity (Q empty: a hop-0 line), each next line mentions an entity mentioned by the previous line. Beam search by length: all starts, then only the best 8 paths of each length are extended. Each generated path counts toward paths; generation stops at --max-expansions (default 256). Path order: covered concepts desc, length asc, summed score desc, refs asc. Paths are taken in that order, adding a path's unselected lines when all fit L and T; then remaining pool lines fill in rank order.\n adaptive: rank order, at least 1 line; stops (stop=low-marginal-value) before a line that covers no concept uncovered so far and mentions no entity not yet mentioned by selected lines.\n stop (first that applies): line-budget (L lines selected while unselected pool lines remained), low-marginal-value (adaptive stopped), token-budget (a line was skipped for T), else pool-exhausted. sufficiency = covered/|C| over selected lines (a diagnostic, not a proof).\ngraph-id-hN = graph-hN plus source-independent identity: besides headings and aliases, the text of each entity slot of a relationship pattern (after optional 'the ') that starts with [A-Z] and is not an ambiguous alias is an entity, so an entity without its own document and its edges survive. Entity sources (heading, alias, assertion lines) are tracked separately from edge sources. Ambiguous aliases (lexicon rule) resolve to nothing and are counted.\n\nCHANGED list-retrievers: new flag --components prints 20 'POOL \u003cpool\u003e architecture=\u003cexplorer architecture; graph-id-hN: graph-id\u003e' lines (order above), then 'RANKER \u003cr\u003e model=\u003cm\u003e' for hop -, bm25 -, hash hash, minilm minilm, hop-bm25 - (in that order), then 'SELECTOR \u003cs\u003e' (top,mmr,path,adaptive); exit 0. Plain and --all output unchanged.\n\nCHANGED search-corpus: --retriever accepts pathfinders; new options --token-budget INT, --max-expansions INT, --trace FILE (pathfinders only, else 'option requires a pathfinder retriever: \u003c--option\u003e'); '--token-budget must be at least 1', '--max-expansions must be at least 1'. Pathfinder stdout: 'SEARCH \u003cname\u003e hits=\u003cn\u003e', HIT lines in selection order with score = ranker score %.6f and the unaltered original line text, then 'PATHFIND \u003cname\u003e pool=\u003cn\u003e duplicates=\u003cn\u003e selected=\u003cn\u003e rejected_budget=\u003cn\u003e paths=\u003cn\u003e stop=\u003cstop\u003e sufficiency=\u003ccovered\u003e/\u003cconcepts\u003e', for graph/graph-id pools 'GRAPH ...' (as before), for graph-id pools 'IDENTITY entities=\u003cn\u003e heading=\u003cn\u003e assertion_only=\u003cn\u003e ambiguous=\u003cn\u003e', finally 'LATENCY \u003cname\u003e explore_ms=\u003cx\u003e rank_ms=\u003cx\u003e select_ms=\u003cx\u003e total_ms=\u003cx\u003e' (%.3f). --trace writes one JSON object: retriever, query, as_of, budgets {lines, tokens|null}, initial_entities, initial_evidence, pool, duplicates, traversed_relationships, explore_steps, explore_stop (frontier-exhausted|hop-limit), paths [{refs, entities, concepts, score}], ranking [{ref, score}], selected, rejected_budget, stop, sufficiency, entity_sources (graph-id: entity -\u003e refs/'doc:heading'), ambiguous (sorted list), latency_ms {explore, rank, select, total}; refs are '\u003cdocument\u003e:\u003cline\u003e'.\n\nCHANGED run-retrieval, freeze-retrieval: --candidates accept pathfinders. For a pathfinder, exploration runs once per question; DEPTH k uses the selection with L=k, BUDGET b the selection with T=b and no line limit. After its COST line: 'PATHFIND \u003cc\u003e pool_mean=\u003cx\u003e duplicates_mean=\u003cx\u003e explore_ms_p50=\u003cx\u003e rank_ms_p50=\u003cx\u003e select_ms_p50=\u003cx\u003e' then per depth 'ORACLE \u003cc\u003e k=\u003ck\u003e observed=\u003cx\u003e oracle=\u003cx\u003e gap=\u003cx\u003e discovery=\u003cn\u003e traversal=\u003cn\u003e budget=\u003cn\u003e selection=\u003cn\u003e' (x %.3f). Evaluator-side only (the worker never receives answer keys): observed = DEPTH path_recall; oracle = same aggregation of 1/0 'pool contains a complete supporting path selectable within k lines' (minimum hitting set over hops); gap = oracle-observed. Each answerable question incomplete at k is one of: discovery (no evidence of the first hop in pool), traversal (first hop present, a later hop absent), budget (all hops in pool, minimum \u003e k), selection (otherwise). report.json: per question a 'pathfinder' object (pool, duplicates, stop, latency_ms, failure {k: class|null}); each world gains 'corpus_stats' {documents, lines, tokens, entities, relationships, mean_neighborhood, density} (graph-id extraction over the whole corpus). Other output unchanged.\n\nCHANGED run-lifecycle: --candidates accept pathfinders (incremental add/remove; 'INGEST \u003cc\u003e full=1 incremental=2'), followed by 'REBUILD \u003cc\u003e match=\u003cyes|no\u003e': yes iff each phase's hits equal those of a freshly ingested worker on the same documents.\n\nCHANGED run-frontier, freeze-frontier: candidates llm-\u003cpathfinder\u003e, one-shot only (evidence = the selection with L=--retrieval-depth); iterative =\u003e 'exploration candidates support only one-shot mode: \u003cname\u003e'.",
+    "usage": "Errors: stderr 'error: \u003cmsg\u003e', exit 2. New output is deterministic. V3 (template renderer, benchmark versions 1-3, files, scoring) is byte-identical. Unchanged:\ngenerate-world: unchanged.\nlist-candidates, run-experiment, run-lifecycle, diagnose-retrieval, run-multiseed: each unchanged.\nrun-frontier, freeze-frontier, replay-frontier, list-runs, export-results: each unchanged.\nlist-retrievers, list-models, fetch-model, search-corpus, freeze-retrieval: each unchanged.\nDocuments: '# \u003ctitle\u003e', 'Year: \u003cpublication year\u003e', '', then paragraph lines (from line 4, blanks allowed) of one or more sentences.\n\n1. render-corpus --world DIR --out DIR --renderer narrative --annotations DIR [--families dev|heldout|all (dev)] [--doc-length standard|long] [LEVELS], LEVELS = --variation --distractors --ambiguity --coreference --history --conflicts, each 0..2 (default 1).\nstdout 'CORPUS \u003cndocs\u003e \u003csha256\u003e' (as template), then 'ANNOTATIONS claims=\u003cn\u003e evidence=\u003cn\u003e entities=\u003cn\u003e'. --out gets only doc-NNNN.md. Errors: '--annotations is required with --renderer narrative'; '--annotations must be outside --out'; narrative-only option with template: 'option requires --renderer narrative: \u003c--option\u003e'; '\u003c--option\u003e must be 0, 1 or 2'.\nPrivate JSON files entities.json, claims.json, evidence.json, config.json in --annotations: exact keys in constraints 'FORMAT'.\nClaim content: constraint 'CONTENT'. Genres chronicle, biography, letter, record, travel-log, report, journalism are each used. Words after the Year line per document: standard 200-600, long 601-1500. Families, documents, ambiguity, conflicts: constraint 'RENDER'.\n\n2. generate-benchmark --world DIR --out DIR --benchmark-version 4 --annotations DIR --corpus DIR [--per-category N (5)] [--question-style v3|natural (natural)] [--max-hops 2..5 (4)]\nstdout 'BENCHMARK \u003cn\u003e \u003csha256 of questions.json\u003e', 'UNIQUE \u003cn\u003e/\u003c14*N\u003e'. Writes questions.json [{id:'q001'..,category,question,as_of}] (only these keys), answers.json, manifest.json {benchmark_version:4,track:'V4-narrative',...}. Categories (each present for size\u003e=4, mutations\u003e=4, N\u003e=3): direct, paraphrase, reverse, multihop, correction, unanswerable, alias, disambiguation, indirect, composition, temporal, coreference, contradiction, false_premise.\nanswers.json: [{id,category,expected:\u003cstring|'unknown'\u003e,accepted:[name and aliases; [] if unknown],available:bool,epistemic:supported|unknown|contradictory|historical|superseded|incorrect_premise|unsupported_inference,hops:int,proof:[claim_id]}]. available=false iff expected='unknown'. unanswerable and false_premise are unavailable; disambiguation has available items and (N\u003e=3, ambiguity\u003e=1) unavailable ones. composition has hops 2,3,4 (5 only with --max-hops 5), each proof's evidence spanning \u003e=2 documents.\nAccess contract: only documents with Year\u003c=as_of count; only asserted or denied evidence establishes/refutes; hedged/quoted/disputed alone gives 'unknown'; mutable relations: latest effective_from\u003c=as_of wins; two asserted different values with equal effective_from and nothing later: 'unknown', contradictory.\nErrors: version 4 with exactly one of --annotations/--corpus: '--annotations and --corpus are required for benchmark version 4'. Version 4 with neither, or any other invalid version: 'benchmark version must be 1, 2 or 3' (as now).\n\n3. validate-benchmark --world DIR --benchmark DIR --corpus DIR --annotations DIR (version from manifest or --benchmark-version 4); independent of renderer/generator code. stdout 'VALIDATION narrative-v1 checked=\u003cquestions\u003e issues=\u003cn\u003e', 'ISSUE \u003ccode\u003e \u003cid\u003e' lines, then 'VALID' (exit 0) or 'INVALID' (exit 1). Codes: span_mismatch \u003cdocument\u003e (span text differs or document missing); entity_missing \u003cclaim_id\u003e (a support group names the object by no name/alias); leaked_id \u003cdocument\u003e (entity/claim id in a document); proof_unsupported \u003cqid\u003e (a proof claim of an available question lacks a complete matching support group visible at as_of); answer_mismatch \u003cqid\u003e (expected/available disagree with the access contract). No --annotations: '--annotations is required for benchmark version 4'.\n\n4. NEW MODE generate-benchmark --paired --seed INT --out DIR (no --world) [--size (5)] [--mutations (4)] [--per-category (5)] [--families] [--doc-length] [LEVELS]\nWrites public/\u003ccond\u003e/corpus/*.md and public/\u003ccond\u003e/questions.json for cond control,A,B,C,v4; private/world.json, private/annotations/, private/\u003ccond\u003e/answers.json, private/mapping.json; study.json (settings). control = template corpus + version-3 questions; A = same corpus + natural paraphrases (every text differs); B = narrative corpus + control questions; C = narrative corpus + A's questions; v4 = narrative corpus + version-4 natural questions. Paired answers identical. mapping.json: [{pair_id,control,A,B,C}] (question ids).\nstdout 'CONDITION \u003ccond\u003e documents=\u003cn\u003e questions=\u003cn\u003e corpus=\u003csha256\u003e benchmark=\u003csha256\u003e' per condition in that order, then 'PAIRS \u003cn\u003e'. Error: '--out must be empty or absent'.\n\n5. NEW MODE run-retrieval --study DIR [--candidates (sqlite-fts,sqlite-bm25)] [--depths (1,3,5,8,16)]\nCandidates (names as search-corpus retrievers incl. explorers, pathfinders) run in isolated workers given only public corpus, question, as_of. stdout 'NARRATIVE-STUDY \u003cid\u003e' (nv-0001..); then per candidate, condition, depth: 'RESULT \u003cc\u003e condition=\u003ccond\u003e k=\u003ck\u003e n=\u003canswerable\u003e path_recall=\u003c%.3f|n/a\u003e none=\u003cn\u003e partial=\u003cn\u003e' (none: no proof hop covered in first k lines; partial: some, not all; a hop is covered by a whole support group, control/A by V3 fact evidence). Then 'CATEGORY \u003cc\u003e category=\u003ccat\u003e k=\u003ck\u003e n=\u003cn\u003e path_recall=\u003cx\u003e' for v4 categories with answerable questions; then per candidate and depth 'ATTRIBUTION \u003cc\u003e k=\u003ck\u003e question=\u003cA-control\u003e extraction=\u003cB-control\u003e combined=\u003cC-control\u003e interaction=\u003cC-A-B+control\u003e' (%+.3f); last 'REPORT \u003cpath\u003e' = $IVIK_HOME/narrative/\u003cid\u003e/report.json {track:'V4-narrative',study,candidates,depths,results,questions:[{candidate,condition,id,category,ranked:[{document,line}]}]}. Errors: 'study not found: \u003cpath\u003e', 'unknown candidate: \u003cname\u003e', 'depths must be positive integers', any other run-retrieval option with --study: 'settings are fixed by --study'. Without --study, run-retrieval is unchanged.\n\n6. NEW MODE render-corpus --renderer llm (--claims FILE | --replay ARCHIVE) --out DIR (no --world) [--provider mock|anthropic-messages|openai-chat (mock)] [--mock-script FILE] [--model M] [--max-attempts N (3)] [--input-price-per-mtok X --output-price-per-mtok Y] [--live] [--audit-sample N (5)]\nFILE format: constraint 'FORMAT llm FILE'. Mock script: JSON list of response strings, one consumed per attempt in document order. Rejection reasons, first that applies: omitted_claim (no sentence has both subject and object), wrong_date (a 'year \u003cn\u003e' is no claim's year, or a claim's year is absent), added_entity (a known entity that is no claim's subject/object appears), ambiguous (a claim's sentence has word not, never, may, might, perhaps, reportedly, allegedly or rumoured). Sentences end at . ! ?\nstdout per document 'DOCUMENT \u003cid\u003e admitted attempts=\u003cn\u003e' or 'DOCUMENT \u003cid\u003e rejected attempts=\u003cn\u003e reason=\u003clast reason\u003e', then 'RENDERED admitted=\u003cn\u003e rejected=\u003cn\u003e attempts=\u003cn\u003e rejection_rate=\u003crejected attempts/attempts %.3f\u003e input_tokens=\u003cn\u003e output_tokens=\u003cn\u003e cost_usd=\u003c%.6f|n/a\u003e' (n/a without both prices), exit 0. Mock tokens = whitespace words of prompt/response. DIR files: see constraints 'FORMAT llm'.\n--replay rewrites DIR/corpus from the archive with no model call: 'REPLAY documents=\u003cn\u003e corpus=\u003csha256\u003e'; tampered: 'archive does not match manifest: \u003cfile\u003e'.\nErrors: 'live provider requires --live' (checked first, nothing written); 'mock provider requires --mock-script'; 'mock script exhausted'; '--out must be empty or absent'; 'one of --claims or --replay is required'.",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -59,145 +59,181 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "Pathfinder retrievers named \u003cpool\u003e+\u003cranker\u003e+\u003cselector\u003e compose an unchanged explorer pool (20 pools incl. graph-id-hN), one of 5 rankers and one of 4 selectors; list-retrievers --components lists the components."
+      "text": "render-corpus offers a seeded deterministic narrative renderer producing multi-fact documents of several genres from the same canonical world, leaving V3 unchanged."
     },
     {
       "id": "R2",
-      "text": "Exploration is separated from ranking and selection: all rankers of one pool rank the identical deduplicated pool, and hop ranking with top selection reproduces the original hop-ordered explorer output."
+      "text": "The renderer separates canonical truth, source claims and passage-level evidence in evaluator-private annotations, never leaked into the corpus."
     },
     {
       "id": "R3",
-      "text": "Selectors respect the evidence-count (--depth) and token (--token-budget) budgets, handle duplicate evidence, and report selection decisions, budget rejections, stop reason and separate explore/rank/select latencies."
+      "text": "Linguistic families (with held-out ones) and difficulty dimensions are independently configurable."
     },
     {
       "id": "R4",
-      "text": "The path selector ranks connected evidence paths with bounded beam search (beam 8, --max-expansions), terminates on cyclic graphs, respects temporal validity and returns original evidence lines with provenance, so a necessary later-hop fact can survive a tight budget."
+      "text": "generate-benchmark builds V4 questions in 14 categories whose expected answers follow the information-access contract."
     },
     {
       "id": "R5",
-      "text": "The adaptive selector stops on low marginal value and distinguishes budget exhaustion from pool exhaustion."
+      "text": "validate-benchmark independently validates V4 annotations, evidence and answers."
     },
     {
       "id": "R6",
-      "text": "graph-id-hN derives entity identity from headings, aliases and relationship assertions, so entities and edges survive without a primary document; ambiguous aliases never resolve and are counted."
+      "text": "generate-benchmark --paired creates the factorial paired representation study with an immutable question mapping."
     },
     {
       "id": "R7",
-      "text": "search-corpus --trace writes a JSON record of the whole pathfinder query; results are deterministic for identical inputs apart from latency."
+      "text": "run-retrieval --study measures retrieval on the paired conditions with isolation, per-category and attribution reporting."
     },
     {
       "id": "R8",
-      "text": "run-retrieval and freeze-retrieval accept pathfinders, select per depth and token budget from one exploration, and report PATHFIND, evaluator-side ORACLE ceilings with failure classes, per-question pathfinder records and per-world corpus statistics."
-    },
-    {
-      "id": "R9",
-      "text": "run-lifecycle accepts pathfinders and verifies incremental state against fresh rebuilds (REBUILD line)."
-    },
-    {
-      "id": "R10",
-      "text": "run-frontier and freeze-frontier accept llm-\u003cpathfinder\u003e candidates in one-shot mode only."
+      "text": "render-corpus --renderer llm offers optional LLM rendering with fidelity validation, archiving, replay and no automatic paid calls."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "`list-retrievers --components` exits 0 and prints 29 lines: line 1 'POOL explore-hash-h1 architecture=exploration', line 5 'POOL adjacency-h1 architecture=adjacency', line 17 'POOL graph-id-h1 architecture=graph-id', line 20 'POOL graph-id-h4 architecture=graph-id', line 21 'RANKER hop model=-', line 23 'RANKER hash model=hash', line 24 'RANKER minilm model=minilm', line 26 'SELECTOR top', line 29 'SELECTOR adaptive'. `list-retrievers --all` still prints exactly 27 lines."
+      "text": "Given a generated world, when render-corpus --renderer narrative --annotations runs twice, then it exits 0, prints CORPUS and ANNOTATIONS lines, and both runs yield byte-identical corpus and annotations; --out holds only doc-NNNN.md files."
     },
     {
       "id": "AC2",
-      "requirement": "R2",
-      "text": "Corpus P: chr.md '# Ann Lee' lines 'Ann Lee is a pilot.','Ann Lee is tall.','Ann Lee lives in Port Zed on the planet Kor.','Ann Lee is a member of the Night Club.'; port.md '# Port Zed' 'Port Zed is controlled by the Red Guild.'; guild.md '# Red Guild' 'The Red Guild is a faction.'; kor.md '# Kor' 'Kor is cold.'; club.md '# Night Club' 'The Night Club is a society.'. QP = 'Which faction controls the settlement where Ann Lee lives?'. search-corpus QP --as-of 0 --depth 100 with graph-h2+hop+top, graph-h2+bm25+top, graph-h2+hash+top and graph-h2+hop-bm25+top each print 'SEARCH \u003cname\u003e hits=6' and PATHFIND with 'pool=6 duplicates=0'; the four sets of document:line refs are identical and equal the refs of graph-h2 at --depth 100; graph-h2+hop+top lists HIT texts in graph-h2's order."
+      "requirement": "R1",
+      "text": "Standard documents have 200-600 body words and --doc-length long documents 601-1500; titles/ids per spec: no entity or claim id or family name in any document, and some character is named in no title."
     },
     {
       "id": "AC3",
-      "requirement": "R3",
-      "text": "Corpus D: a.md '# Alpha' 'Alpha is tall.','Alpha knows Beta.'; b.md '# Beta' 'Alpha is tall.','Beta is old.'. search-corpus --retriever adjacency-h1+bm25+top --query 'Alpha' --as-of 0 --depth 10 prints 'SEARCH adjacency-h1+bm25+top hits=2', the text 'Alpha is tall.' in exactly one HIT (a.md:4), and a PATHFIND line containing 'pool=2 duplicates=1 selected=2 rejected_budget=0'."
+      "requirement": "R2",
+      "text": "Annotation files have the specified keys; every evidence item satisfies line[start:end]==text; every base-world relation and event has asserted evidence; some true claim has documented=false and no evidence."
     },
     {
       "id": "AC4",
-      "requirement": "R3",
-      "text": "On corpus P with QP --as-of 0, for each selector s in top,mmr,path,adaptive and retriever graph-h2+bm25+s: with --depth 2 at most 2 HIT lines; with --depth 50 --token-budget 12 the HIT texts total at most 12 whitespace words; every HIT text equals the corpus line at its document:line; for top, selected + rejected_budget = pool. graph-h2+bm25+top --depth 2 prints PATHFIND with 'stop=line-budget'. --token-budget 0 =\u003e exit 2 'error: --token-budget must be at least 1'; --token-budget 5 with --retriever graph-h2 =\u003e exit 2 'error: option requires a pathfinder retriever: --token-budget'."
+      "requirement": "R2",
+      "text": "Missing --annotations, an annotations dir inside --out, a narrative option with the template renderer and a level outside 0..2 each fail with the specified error and exit 2."
     },
     {
       "id": "AC5",
-      "requirement": "R4",
-      "text": "On corpus P with QP --as-of 0 --depth 2: graph-h2+bm25+path prints exactly two HITs, 'Ann Lee lives in Port Zed on the planet Kor.' and 'Port Zed is controlled by the Red Guild.' (a hop-2 fact), whereas graph-h2+hop+top prints 'Ann Lee lives in Port Zed on the planet Kor.' and 'Ann Lee is a member of the Night Club.'. With --trace FILE the JSON 'paths' contains an entry whose refs are ['chr.md:6','port.md:4'] and 'selected' equals ['chr.md:6','port.md:4']."
+      "requirement": "R3",
+      "text": "--families dev yields only dev- family evidence and --families heldout only held-; the two corpora differ."
     },
     {
       "id": "AC6",
-      "requirement": "R4",
-      "text": "Corpus T = corpus P plus news.md '# News' 'Year: 3' 'From year 3, Port Zed is controlled by the Blue Guild.' and blue.md '# Blue Guild' 'The Blue Guild is a faction.'. graph-h2+bm25+path QP --depth 2: --as-of 0 hits include 'Port Zed is controlled by the Red Guild.' and not the Blue Guild line; --as-of 3 hits include 'From year 3, Port Zed is controlled by the Blue Guild.' and no hit contains 'Red Guild'."
+      "requirement": "R3",
+      "text": "--ambiguity 0 adds no name-sharing characters while 2 does; --conflicts 0 yields no disputed evidence while 2 does; config.json records every setting."
     },
     {
       "id": "AC7",
-      "requirement": "R4",
-      "text": "Cyclic corpus C: a.md '# Alpha' 'Alpha is a member of the Beta.'; b.md '# Beta' 'Beta is a member of the Gamma.'; c.md '# Gamma' 'Gamma is a member of the Alpha.'. graph-h4+bm25+path and adjacency-h4+hash+path, query 'Alpha' --as-of 0 --depth 10, each exit 0 within 30 s with 'hits=3' and no repeated document:line; their PATHFIND paths value is \u003c= 256. On corpus P, graph-h2+bm25+path QP --max-expansions 3 prints 'paths=' with a value \u003c= 3 and the trace 'paths' list has at most 3 entries; --max-expansions 0 exits 2 with 'error: --max-expansions must be at least 1'."
+      "requirement": "R1",
+      "text": "The overlay predicates (alias, born_in, member_of_institution, holds_office, expedition_member, discovered, trades_with, diplomatic_relation) appear in claims, base entity ids and names match world.json, and some claim has multiple support_groups."
     },
     {
       "id": "AC8",
-      "requirement": "R5",
-      "text": "On corpus P with QP --as-of 0 --depth 50: graph-h2+bm25+adaptive prints a PATHFIND line whose stop is low-marginal-value or pool-exhausted and whose selected value is between 1 and 6; graph-h2+bm25+top --depth 50 prints 'stop=pool-exhausted' and 'sufficiency=\u003ca\u003e/6' with 0 \u003c= a \u003c= 6; graph-h2+bm25+top --depth 50 --token-budget 5 prints 'stop=token-budget'."
+      "requirement": "R4",
+      "text": "generate-benchmark --benchmark-version 4 on a size-5 narrative corpus prints BENCHMARK and UNIQUE lines, writes questions with only id/category/question/as_of covering all 14 categories, deterministically."
     },
     {
       "id": "AC9",
-      "requirement": "R6",
-      "text": "Corpus Q: chr.md '# Ann Lee' 'Ann Lee lives in Port Zed on the planet Kor.'; guild.md '# Red Guild' 'Settlements controlled by the Red Guild: Port Zed.' (no Port Zed or Kor document). Query 'Ann Lee' --as-of 0 --depth 10: graph-id-h2+hop+top prints hits=2 including 'Settlements controlled by the Red Guild: Port Zed.', 'GRAPH entities=4 edges=3 current=3 conflicts=0' and 'IDENTITY entities=4 heading=2 assertion_only=2 ambiguous=0'; graph-h2+hop+top prints hits=1."
+      "requirement": "R4",
+      "text": "answers.json has the specified fields; available is false exactly when expected is 'unknown'; false_premise and unanswerable are unavailable; disambiguation has both available and unavailable items."
     },
     {
       "id": "AC10",
-      "requirement": "R6",
-      "text": "Corpus A: chr.md '# Ann Lee' 'Ann Lee is also known as AL.','Ann Lee is a pilot.'; bob.md '# Bob Ray' 'Bob Ray is also known as AL.','Bob Ray is a cook.'. graph-id-h1+hop+top --query 'What does AL do?' --as-of 0 prints 'hits=0' and an IDENTITY line ending 'ambiguous=1'; with --trace the JSON 'ambiguous' is ['AL'] and 'initial_entities' is []."
+      "requirement": "R4",
+      "text": "composition answers include hops 2, 3 and 4, and each such proof's evidence spans at least two documents; each available answer's proof has a support group in documents with Year \u003c= as_of."
     },
     {
       "id": "AC11",
-      "requirement": "R7",
-      "text": "On corpus P, graph-id-h2+hop-bm25+mmr QP --as-of 0 --depth 3 --trace F run twice: stdout identical except the LATENCY line (format 'LATENCY \u003cname\u003e explore_ms=\u003cx\u003e rank_ms=\u003cx\u003e select_ms=\u003cx\u003e total_ms=\u003cx\u003e', all \u003e= 0), and both trace files identical except 'latency_ms'; the trace has every documented key, budgets == {'lines': 3, 'tokens': null}, 'initial_entities' == ['Ann Lee'] and every 'selected' ref is in 'pool'."
+      "requirement": "R4",
+      "text": "--question-style v3 and natural give different question texts; giving only one of --annotations/--corpus fails with the specified error; with neither, the existing version error is unchanged."
     },
     {
       "id": "AC12",
-      "requirement": "R1",
-      "text": "With an empty IVIK_MODEL_DIR, search-corpus --retriever graph-h2+minilm+top exits 2 with stderr 'error: retriever unavailable: graph-h2+minilm+top: model artifacts missing: minilm'; --retriever graph-h2+bm99+top exits 2 with 'error: unknown retriever: graph-h2+bm99+top'."
+      "requirement": "R5",
+      "text": "validate-benchmark on an untouched V4 benchmark prints 'VALIDATION narrative-v1 checked=\u003cn\u003e issues=0' and VALID, exit 0."
     },
     {
       "id": "AC13",
-      "requirement": "R8",
-      "text": "`run-retrieval --seeds 1 --candidates graph-h2+bm25+path,adjacency-h2+hop+top --depths 1,8 --token-budgets 64 --bootstrap-replicates 100` exits 0; for each candidate, right after its COST line a 'PATHFIND \u003cc\u003e pool_mean=' line, then 'ORACLE \u003cc\u003e k=1 ' and 'ORACLE \u003cc\u003e k=8 ' lines; in each ORACLE line oracle \u003e= observed, observed equals the path_recall of the DEPTH line with the same k, gap = oracle-observed (±0.001), and the four counts are non-negative integers."
+      "requirement": "R5",
+      "text": "After editing a corpus passage that carries proof evidence, validation prints ISSUE span_mismatch and INVALID with exit 1; after inserting an entity id into a document it reports leaked_id."
     },
     {
       "id": "AC14",
-      "requirement": "R8",
-      "text": "In the report.json of the AC13 run, every question row of a pathfinder candidate has a 'pathfinder' object with 'pool', 'stop', 'latency_ms' and 'failure' (keys '1','8'; values null or one of discovery, traversal, budget, selection), and report['worlds'][0]['corpus_stats'] has integer documents, lines, tokens, entities (\u003e= 1), relationships and numeric mean_neighborhood and density."
+      "requirement": "R5",
+      "text": "After changing an available answer's expected value in answers.json, validation reports ISSUE answer_mismatch \u003cqid\u003e and exits 1."
     },
     {
       "id": "AC15",
-      "requirement": "R8",
-      "text": "`freeze-retrieval --out FILE --candidates graph-id-h2+bm25+path,graph-h2+hop-bm25+adaptive` exits 0 and prints 'FROZEN \u003csha256 of FILE\u003e'; with --candidates graph-h2+bm99+top it exits 2 with 'error: unknown candidate: graph-h2+bm99+top'."
+      "requirement": "R6",
+      "text": "generate-benchmark --paired writes the specified layout, prints five CONDITION lines and PAIRS, and is byte-reproducible for the same arguments; a non-empty --out fails with the specified error."
     },
     {
       "id": "AC16",
-      "requirement": "R9",
-      "text": "`run-lifecycle --seed 1 --candidates graph-id-h2+bm25+path,adjacency-h2+hash+mmr` exits 0, prints PHASE lines for both, 'INGEST graph-id-h2+bm25+path full=1 incremental=2', 'REBUILD graph-id-h2+bm25+path match=yes', 'INGEST adjacency-h2+hash+mmr full=1 incremental=2' and 'REBUILD adjacency-h2+hash+mmr match=yes'."
+      "requirement": "R6",
+      "text": "control and A share one corpus, B, C and v4 share another; control and B have identical question texts, A and C identical ones, every A text differs from control, and mapped questions have identical expected answers."
     },
     {
       "id": "AC17",
-      "requirement": "R10",
-      "text": "`run-frontier --seed 1 --candidates llm-graph-id-h2+bm25+path` (mock provider) exits 0 and prints a line starting 'CANDIDATE llm-graph-id-h2+bm25+path mode=one-shot '; `run-frontier --seed 1 --retrieval-mode iterative --candidates llm-graph-h2+bm25+top` exits 2 with stderr 'error: exploration candidates support only one-shot mode: llm-graph-h2+bm25+top'; `freeze-frontier --out F --candidates llm-adjacency-h2+bm25+mmr` prints 'FROZEN \u003csha256\u003e'."
+      "requirement": "R6",
+      "text": "No public/ file contains an entity or claim id, and no public question file contains keys other than id, category, question, as_of."
+    },
+    {
+      "id": "AC18",
+      "requirement": "R7",
+      "text": "run-retrieval --study prints NARRATIVE-STUDY, one RESULT line per candidate, condition and depth, CATEGORY lines for v4 and REPORT, and the report.json has the specified keys; a second run gets the next id with identical RESULT lines."
+    },
+    {
+      "id": "AC19",
+      "requirement": "R7",
+      "text": "ATTRIBUTION values equal the differences of the printed condition path recalls (to rounding), and none+partial equals the number of incomplete questions implied by n and path_recall."
+    },
+    {
+      "id": "AC20",
+      "requirement": "R7",
+      "text": "run-retrieval --study accepts a pathfinder candidate (e.g. graph-id-h4+hop-bm25+path); unknown candidate, missing study and non-positive depth fail with the specified errors."
+    },
+    {
+      "id": "AC21",
+      "requirement": "R8",
+      "text": "With a mock script, render-corpus --renderer llm admits a faithful response, writes corpus, attempts.jsonl, manifest.json and audit.md, and prints DOCUMENT and RENDERED lines with token counts and cost."
+    },
+    {
+      "id": "AC22",
+      "requirement": "R8",
+      "text": "Unfaithful responses are rejected with omitted_claim, wrong_date, added_entity or ambiguous; regeneration is retried up to --max-attempts and every attempt is archived."
+    },
+    {
+      "id": "AC23",
+      "requirement": "R8",
+      "text": "render-corpus --renderer llm --replay reproduces the admitted corpus with no mock script or key and fails on a tampered archive file."
+    },
+    {
+      "id": "AC24",
+      "requirement": "R8",
+      "text": "A live provider without --live fails with 'live provider requires --live', exit 2, writing nothing; the other specified input errors also exit 2."
     }
   ],
   "constraints": [
-    "Python 3 standard library only; no graph database or large framework; no network access or frontier inference during local exploration.",
-    "Existing candidates (dense-hash, dense-minilm, dense-bge-small, adjacency-h2, graph-h2, hybrid-graph-hash-h1, all others) and the hop-ordered explorers keep their exact behavior and output; existing tests keep passing.",
-    "Pathfinder components reuse the existing explorer, dense and lexicon code rather than duplicating retrieval implementations.",
-    "Path scoring and selection never use expected answers, supporting-fact annotations, canonical world state or hidden paths; the oracle runs only in the trusted controller after the worker returns, and no benchmark-category router or question-template solver is implemented.",
-    "Deterministic tie-breaking everywhere; identical frozen inputs give identical results apart from latency fields; freeze configurations, source hashes and model-artifact checks cover the new modules.",
-    "Paid frontier inference is never run automatically; mock provider only in tests."
+    "RENDER Family names start 'dev-' or 'held-' (dev uses only dev-, heldout only held-, all both); each predicate has \u003e=2 dev and \u003e=1 held families.",
+    "RENDER Documents contain no entity/claim id or family name; titles need not be entity names; at least one character is in no title. ambiguity\u003e=1 adds characters sharing a name word with another character; 0 adds none. conflicts 0: no 'disputed' evidence; \u003e=1: some.",
+    "FORMAT llm FILE: {\"known_entities\":[names],\"documents\":[{\"id\":\"d1\",\"genre\":\"letter\",\"year\":3,\"claims\":[{\"id\":\"c1\",\"subject\":\"Ana Vo\",\"predicate\":\"lives_in\",\"object\":\"Port Kel\",\"year\":2|null}]}]}.",
+    "CONTENT Every relation and event the template corpus states is a claim with asserted evidence. An overlay derived from the seed (world.json untouched) adds predicates alias, born_in, member_of_institution, holds_office, expedition_member, discovered, trades_with, diplomatic_relation. At least one claim has truth=true, documented=false (no evidence).",
+    "FORMAT entities.json: [{id,type,name,aliases:[str]}]; base entities keep world.json ids/names; types: character, settlement, planet, system, faction, institution, expedition.",
+    "FORMAT claims.json: [{claim_id,subject:\u003centity id\u003e,predicate,object:\u003cid or literal\u003e,valid_from:int,valid_to:int|null,truth:bool,documented:bool}].",
+    "FORMAT evidence.json: [{claim_id,document,line,start,end,text,polarity:positive|negative,modality:asserted|denied|quoted|hedged|disputed,source:str|null,effective_from,effective_to,published,support_group,family}]; line[start:end]==text. Same claim_id+support_group = jointly required; different support_groups = interchangeable.",
+    "FORMAT config.json: {track:'V4-narrative',renderer_version,seed,families,variation,doc_length,distractors,ambiguity,coreference,history,conflicts}.",
+    "FORMAT llm DIR: corpus/\u003cid\u003e.md ('# \u003cgenre\u003e \u003cid\u003e','Year: \u003cyear\u003e','',response; admitted only), attempts.jsonl {document,attempt,provider,model,settings,claims,prompt,response,valid,reason,input_tokens,output_tokens,cost_usd}",
+    "FORMAT llm DIR: manifest.json (sha256 per admitted file, totals), audit.md (human audit instructions, up to N admitted documents with claims as '- [ ]' items; says the check is not proof of fidelity).",
+    "Python 3 standard library only; no network or paid model calls in tests or by default.",
+    "V3 world generator, template renderer, benchmark versions 1-3, scoring contracts, configs and samples/ archives are not modified.",
+    "Candidates receive only public corpus text, document metadata, question and as_of.",
+    "Existing tests keep passing, including the 'benchmark version must be 1, 2 or 3' error text."
   ],
   "non_goals": [
-    "Executing the 005E.1-005E.4 studies, drawing fresh evaluation worlds or live Claude calls (documented operator commands and a preregistration draft only).",
-    "Experiment 005D narrative benchmark, neural memory, logit overlays, activation injection, fine-tuning, production serving, Workbench integration.",
-    "A materialized incremental graph index; generator changes for relationship density.",
-    "New top-level commands; changes to world generation, benchmarks or scoring contracts.",
-    "Choosing IVIK's production architecture or requiring any strategy to win."
+    "Executing any study, live LLM rendering or inference.",
+    "Improving or changing any retrieval architecture or extractor.",
+    "Frontier (LLM answer) evaluation or lifecycle studies on V4; V4 versions of run-experiment, run-retrieval or freeze commands.",
+    "Automatic stage attribution beyond the factorial differences and none/partial counts (entity resolution, traversal, reasoning).",
+    "LLM-based fidelity verifier; deeper epistemic treatment of false premises.",
+    "Pooling V3 and V4 results."
   ]
 }
