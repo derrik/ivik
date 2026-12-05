@@ -85,7 +85,7 @@ but the advantage is not specific to neural semantics.**
 | v4 challenge track (S5) | **Completed, descriptive.** Validator caveats below. |
 | Exploratory contrasts: neural vs BM25 | **Exploratory**, not preregistered (`evaluation/analysis/exploratory.json`) |
 | Frontier reader study, Sonnet 4.6, $10 ceiling | **Prepared, not executed.** Preregistered (`frontier/`), harness tested on the mock provider only. Running it needs explicit authorization to spend. |
-| Bounded scaling check | Plan in `scaling/PLAN-SCALING.md`. Results, if run, are in `scaling/RESULTS-SCALING.md`. |
+| Bounded scaling check (sizes 10 and 20, 5 worlds each) | **Completed follow-up, descriptive** (`scaling/RESULTS-SCALING.md`). The primary pattern holds at 2× and 3.6× corpus size. The small BGE-over-BM25 lead is not detected. |
 | Narrative lifecycle study | **Deferred.** No V4 lifecycle support exists; it needs new renderer and runner code. |
 | LLM-rendered prose | **Not done.** Not authorized. |
 
