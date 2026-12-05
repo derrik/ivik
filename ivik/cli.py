@@ -366,6 +366,13 @@ def _generate_v4(args):
 
 
 def _cmd_validate_benchmark(args):
+    if getattr(args, "chronicle", False):
+        return _cmd_validate_chronicle(args)
+    missing = [_option(dest) for dest in ("world", "benchmark", "corpus")
+               if getattr(args, dest) is None]
+    if missing:
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
     from ivik.validation import validate_benchmark
     world = load_world(args.world)
     questions_path = os.path.join(args.benchmark, "questions.json")
@@ -422,6 +429,35 @@ def _cmd_validate_benchmark(args):
     lines, ok = validate_benchmark(world, questions, answers, list(documents.values()),
                                    args.per_category)
     return lines, 0 if ok else 1
+
+
+def _cmd_validate_chronicle(args):
+    """validate-benchmark --chronicle: audit the frozen frontier protocol."""
+    from ivik.runner.chronicle import DEFAULT_PROTOCOL, audit, ChronicleError
+    for dest in ("world", "benchmark", "corpus", "annotations"):
+        if getattr(args, dest) is not None:
+            raise CLIError("settings are fixed by --chronicle")
+    protocol = args.protocol or DEFAULT_PROTOCOL
+    if args.worlds is not None:
+        seeds = _protocol_world_count(protocol)
+        if not 1 <= args.worlds <= seeds:
+            raise CLIError("--worlds must be between 1 and %d" % seeds)
+    try:
+        lines, code = audit(protocol, args.worlds)
+    except ChronicleError as exc:
+        raise CLIError(str(exc))
+    return lines, code
+
+
+def _protocol_world_count(protocol_path):
+    import json as _json
+    from ivik.runner.chronicle import protocol_seeds
+    try:
+        with open(protocol_path, encoding="utf-8") as handle:
+            worlds = _json.load(handle)["worlds"]
+    except Exception:
+        return len(protocol_seeds(10))
+    return max(1, len(worlds))
 
 
 def _cmd_list_candidates(args):
@@ -877,12 +913,18 @@ def build_parser():
 
     p = sub.add_parser("validate-benchmark",
                        help="independently validate a benchmark")
-    p.add_argument("--world", required=True)
-    p.add_argument("--benchmark", required=True)
-    p.add_argument("--corpus", required=True)
+    p.add_argument("--world")
+    p.add_argument("--benchmark")
+    p.add_argument("--corpus")
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument('--benchmark-version', type=int)
     p.add_argument("--annotations")
+    p.add_argument("--chronicle", action="store_true",
+                   help="audit the frozen Chronicle frontier protocol")
+    p.add_argument("--protocol",
+                   help="with --chronicle: the frozen protocol file")
+    p.add_argument("--worlds", type=int,
+                   help="with --chronicle: check the first N worlds (1..10)")
     p.set_defaults(func=_cmd_validate_benchmark)
 
     p = sub.add_parser("list-candidates", help="list candidates and roles")
