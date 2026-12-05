@@ -28,10 +28,14 @@ need, so the runner, the audit and the analysis share one implementation:
   out) / 1e6``, worst case ``(bytes * in + 256 * out) / 1e6`` per call.
 """
 
+from contextlib import contextmanager
+from pathlib import Path
+
 import gzip
 import hashlib
 import itertools
 import json
+import math
 import os
 import re
 import shutil
@@ -511,7 +515,7 @@ def parse_arm(arm):
     raise ChronicleError("unknown arm: %s" % arm)
 
 
-def evidence_class(arm, available, entry=None, refs=None):
+def evidence_class(arm, available, entry=None):
     """``complete|partial|absent|n/a`` of one item (constraint AUDIT)."""
     if not available:
         return "n/a"
@@ -521,12 +525,8 @@ def evidence_class(arm, available, entry=None, refs=None):
     if kind in ("oracle", "corpus"):
         return "complete"
     # package arm: the archived coverage at the arm budget
-    if entry is not None and entry.get("cov") in ("complete", "partial"):
-        return entry["cov"]
-    if refs:
-        return "partial" if entry is None or entry.get("cov") != "complete" \
-            else "complete"
-    return "absent"
+    coverage = entry.get("cov") if entry is not None else None
+    return coverage if coverage in ("complete", "partial") else "absent"
 
 
 def build_items(studies, raw, arms, condition="C", count=None,
@@ -588,11 +588,11 @@ def build_items(studies, raw, arms, condition="C", count=None,
                         continue
                     refs = oracle_refs(corpus, hops, count)
                     documents = serialize(corpus.lines, refs) if refs else None
+                    evidence_tokens = corpus.cost(refs) if refs else 0
                 elif kind == "pkg":
                     entry_refs, entry = selections[candidate][seed][(condition, qid, budget)]
                     documents = serialize(corpus.lines, entry_refs) if entry_refs else None
-                    if documents is not None:
-                        evidence_tokens = entry.get("tokens")
+                    evidence_tokens = entry["tokens"]
                 content = user_message(question["question"], question["as_of"],
                                        documents)
                 text = SYSTEM_PROMPT + content
@@ -600,8 +600,7 @@ def build_items(studies, raw, arms, condition="C", count=None,
                     "seed": seed, "world": "eval-%s" % seed, "arm": arm,
                     "question": question, "answer": answer,
                     "content": content,
-                    "evidence": evidence_class(arm, answer["available"], entry,
-                                               entry_refs if kind == "pkg" else None),
+                    "evidence": evidence_class(arm, answer["available"], entry),
                     "evidence_tokens": evidence_tokens,
                     "prompt_bytes": len(text.encode("utf-8")),
                 })
@@ -620,8 +619,9 @@ def build_items(studies, raw, arms, condition="C", count=None,
                     "question": question,
                     "answer": study.answers[condition][question["id"]],
                     "content": content,
-                    "evidence": "complete",
-                    "evidence_tokens": None,
+                    "evidence": evidence_class(
+                        "corpus", study.answers[condition][question["id"]]["available"]),
+                    "evidence_tokens": corpus.tokens(documents),
                     "prompt_bytes": len(text.encode("utf-8")),
                 })
     return items
@@ -926,3 +926,452 @@ def ChronicleStudyQuestions(study_dir, condition):
     """Questions of one rebuilt study (used by the archives check)."""
     return read_json(os.path.join(study_dir, "public", condition,
                                   "questions.json"))
+
+
+COMPLETED_OUTCOMES = {"ok", "malformed", "refusal"}
+
+
+def chronicle_home():
+    from ivik.registry import home
+    return Path(home()).resolve() / "chronicle"
+
+
+def _run_dirs(base):
+    if not base.is_dir():
+        return []
+    return sorted(
+        (path for path in base.iterdir()
+         if path.is_dir() and re.fullmatch(r"cf-\d{4,}", path.name)),
+        key=lambda path: int(path.name[3:]))
+
+
+def _saved_runs(base):
+    for directory in _run_dirs(base):
+        if (directory / "state.json").is_file():
+            yield directory, read_json(directory / "state.json")
+
+
+def _ledger(base):
+    try:
+        return read_json(base / "ledger.json")
+    except FileNotFoundError:
+        return {}
+
+
+def list_runs():
+    base = chronicle_home()
+    ledger = _ledger(base)
+    protocols, lines = {}, []
+    for directory, state in _saved_runs(base):
+        protocols[state["protocol_sha256"]] = load_protocol(directory / "protocol.json")
+        lines.append(
+            "CHRONICLE {run} stage={stage} protocol={protocol} provider={provider} "
+            "status={status} completed={completed}/{planned} spent_usd={spent_usd:.6f} "
+            "verification={verification}".format(**state))
+    for digest in sorted(protocols.keys() | ledger.keys()):
+        protocol = protocols.get(digest, EXPECTED)
+        total = protocol["caps"]["total_usd"]
+        spent = ledger.get(digest, {}).get("live_spent_usd", 0)
+        remaining = total - protocol["prior_spent_usd"] - spent
+        lines.append(f"LEDGER {digest} live_spent_usd={spent:.6f} "
+                     f"remaining_usd={remaining:.6f} cap_usd={total:.2f}")
+    return lines
+
+
+def _estimate(stage, label, seeds, arms, items, protocol, cap):
+    lines = [f"PLAN stage={stage} protocol={label} worlds={len(seeds)} "
+             f"arms={len(arms)} calls={len(items)}"]
+    available = sum(item["answer"]["available"] for item in items)
+    contradictory = sum(item["answer"].get("epistemic") == "contradictory"
+                        or item["answer"].get("status") == "contradictory"
+                        for item in items)
+    lines.append(f"QUESTIONS answerable={available} unanswerable={len(items) - available} "
+                 f"contradictory={contradictory}")
+    figures = arm_figures(items, protocol["input_price_per_mtok"],
+                          protocol["output_price_per_mtok"])
+    for arm in arms:
+        row = figures.get(arm, dict(calls=0, evidence_tokens_max=None,
+                                   prompt_bytes_max=0, estimated_usd=0, worst_case_usd=0))
+        tokens = row["evidence_tokens_max"]
+        lines.append(
+            f"ARM {arm} calls={row['calls']} evidence_tokens_max="
+            f"{'n/a' if tokens is None else tokens} "
+            "prompt_bytes_max={prompt_bytes_max} estimated_usd={estimated_usd:.4f} "
+            "worst_case_usd={worst_case_usd:.4f}".format(**row))
+    estimated = sum(row["estimated_usd"] for row in figures.values())
+    worst = sum(row["worst_case_usd"] for row in figures.values())
+    lines.append(f"ESTIMATE estimated_usd={estimated:.4f} worst_case_usd={worst:.4f} "
+                 f"cap_usd={cap:.2f} estimate_fits={'yes' if estimated <= cap else 'no'} "
+                 f"worst_case_fits={'yes' if worst <= cap else 'no'}")
+    return lines, 0
+
+
+def _protocol_for_run(base, provider, live, label, stage, protocol_path, credential):
+    if provider != "mock":
+        if not live:
+            raise ChronicleError("live provider requires --live")
+        if label != "preregistered":
+            raise ChronicleError("live execution requires the unmodified protocol")
+        if not credential:
+            raise ChronicleError("IVIK_LLM_API_KEY is not set")
+
+    data = protocol_path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if provider != "mock" and not any(
+            state["provider"] == "mock" and state["status"] == "complete"
+            and state["completed"] == state["planned"]
+            and state["protocol"] == "preregistered"
+            and state["stage"] == stage and state["protocol_sha256"] == digest
+            for _, state in _saved_runs(base)):
+        raise ChronicleError("live execution requires a completed mock pipeline check")
+    return data, digest
+
+
+def _build_plan(studies_dir, protocol, seeds, arms, rebuild, credential):
+    from ivik.llm.prompt import SYSTEM_PROMPT
+
+    count = None
+    if "oracle@T256" in arms:
+        path = tokenizer_path()
+        if path is None:
+            raise ChronicleError("oracle arm requires the pinned tokenizer: %s"
+                                 % os.path.join(model_dir(), TOKENIZER_REL))
+        count = load_tokens(path)
+    studies, identifiers = {}, {}
+    for seed in seeds:
+        name = f"eval-{seed}"
+        directory = studies_dir / name
+        if rebuild:
+            rebuild_study(seed, directory)
+        manifest = Path(ROOT) / protocol["manifests"] / name / "study.json"
+        try:
+            matches = read_json(directory / "study.json") == read_json(manifest)
+        except (OSError, ValueError):
+            matches = False
+        if not matches:
+            raise ChronicleError(f"study manifest mismatch: {name}")
+        study = ChronicleStudy(directory, count)
+        studies[seed] = study
+        ids = study.annotation_ids()
+        if ids:
+            identifiers[seed] = re.compile("|".join(map(re.escape, sorted(ids))))
+    items = build_items(studies, os.path.join(ROOT, protocol["raw"]), arms,
+                        protocol["condition"], count, protocol["corpus_worlds"])
+    rows = []
+    for index, item in enumerate(items):
+        text = SYSTEM_PROMPT + item["content"]
+        seed, arm, qid = item["seed"], item["arm"], item["question"]["id"]
+        private = identifiers.get(seed)
+        if "private/" in text or (private and private.search(text)):
+            raise ChronicleError("prompt contains private study data")
+        if credential and credential in text:
+            raise ChronicleError("prompt contains credential material")
+        item.update(index=index, key=f"{seed}/{arm}/{qid}")
+        row = {field: item[field] for field in (
+            "index", "key", "seed", "world", "arm", "prompt_bytes", "evidence_tokens")}
+        row.update(id=qid, prompt_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest())
+        rows.append(row)
+    return items, rows
+
+
+def _atomic_json(path, data):
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(data, handle, sort_keys=True)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(path)
+
+
+@contextmanager
+def _lock(base):
+    import fcntl
+
+    base.mkdir(parents=True, exist_ok=True)
+    fd = os.open(base, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+def _checkpoint(path):
+    """Read durable calls and return the byte offset of any incomplete tail."""
+    records = []
+    with path.open("rb") as handle:
+        start = 0
+        newline = True
+        for line in handle:
+            try:
+                record = json.loads(line)
+            except (ValueError, RecursionError) as exc:
+                if handle.read(1):
+                    raise ChronicleError("invalid call record") from exc
+                return records, start, False
+            if not isinstance(record, dict):
+                raise ChronicleError("invalid call record")
+            records.append(record)
+            start += len(line)
+            newline = line.endswith(b"\n")
+    return records, start, not newline
+
+
+def _request(item, protocol):
+    from ivik.llm.parsing import ANSWER_SCHEMA
+    from ivik.llm.prompt import SYSTEM_PROMPT
+
+    return {"model": protocol["model"], "system": SYSTEM_PROMPT,
+            "messages": [{"role": "user", "content": item["content"]}],
+            "max_output_tokens": protocol["max_output_tokens"],
+            "temperature": protocol["temperature"], "output_schema": ANSWER_SCHEMA}
+
+
+def _call_record(item, reply, protocol, live, reservation):
+    from ivik.evaluation.strict import score_answer
+    from ivik.llm.parsing import parse_answer
+
+    response = reply["response"] or {}
+    text = response.get("text")
+    answer = None
+    if not response:
+        outcome = reply["outcome"]
+    elif response.get("refusal"):
+        outcome = "refusal"
+    else:
+        answer = parse_answer(text)
+        outcome = "ok" if answer is not None else "malformed"
+    input_tokens = response.get("input_tokens")
+    output_tokens = response.get("output_tokens")
+    if not live and output_tokens is not None:
+        output_tokens = min(output_tokens, protocol["max_output_tokens"])
+    cost = reservation
+    if input_tokens is not None and output_tokens is not None:
+        cost = (input_tokens * protocol["input_price_per_mtok"]
+                + output_tokens * protocol["output_price_per_mtok"]) / 1e6
+    expected = item["answer"]["expected"]
+    available = item["answer"]["available"]
+    return {
+        **{key: item[key] for key in ("key", "index", "world", "arm", "evidence_tokens")},
+        "evidence": "absent" if item["arm"] == "none" else item["evidence"],
+        **{key: item["question"][key] for key in ("id", "category", "as_of")},
+        "available": available, "expected": expected, "outcome": outcome,
+        "text": text, "answer": answer, "correct": score_answer(expected, available, answer),
+        "input_tokens": input_tokens, "output_tokens": output_tokens,
+        "cost_usd": cost, "billed": live, "latency_ms": reply["latency_ms"],
+        "model": response.get("model") or protocol["model"],
+    }
+
+
+def _progress(state, items, done, budget, status):
+    state.update(status=status, completed=len(done), spent_usd=budget.spent,
+                 cap_usd=budget.max_cost,
+                 remaining_usd=max(0.0, budget.max_cost - budget.spent))
+    for field in ("world", "arm"):
+        unfinished = {item[field] for item in items if item["key"] not in done}
+        state["completed_" + field + "s"] = [
+            name for name in dict.fromkeys(item[field] for item in items)
+            if name not in unfinished]
+
+
+def _execute(directory, items, pending, done, state, budget, broker, protocol,
+             ledger, tail):
+    calls_path = directory / "calls.jsonl"
+    state_path = directory / "state.json"
+    stage_status = "partial"
+    live = state["provider"] != "mock"
+    entry = ledger.setdefault(state["protocol_sha256"], dict(live_spent_usd=0.0, live_calls=0))
+    total = protocol["caps"]["total_usd"]
+    prior = protocol["prior_spent_usd"]
+
+    with calls_path.open("r+b") as handle:
+        offset, newline = tail
+        handle.seek(offset)
+        handle.truncate()
+        if newline:
+            handle.write(b"\n")
+        for item in pending:
+            if budget.max_calls is not None and budget.calls >= budget.max_calls:
+                break
+            request = _request(item, protocol)
+            allowed, reservation = budget.check(request)
+            if not allowed or (live and entry["live_spent_usd"] + prior + reservation > total):
+                stage_status = "halted_budget"
+                break
+            reply = broker.call(request, 60.0)
+            record = _call_record(item, reply, protocol, live, reservation)
+            budget.record(record["cost_usd"], reservation)
+            if live:
+                # Account before marking the call complete, so an interruption
+                # between files cannot cause paid usage to disappear.
+                entry["live_spent_usd"] += record["cost_usd"]
+                entry["live_calls"] += 1
+                _atomic_json(directory.parent / "ledger.json", ledger)
+            handle.write((json.dumps(record, sort_keys=True) + "\n").encode("utf-8"))
+            handle.flush()
+            os.fsync(handle.fileno())
+            if record["outcome"] in COMPLETED_OUTCOMES:
+                done.add(item["key"])
+            state["verification"] = "unchecked"
+            _progress(state, items, done, budget,
+                      "complete" if len(done) == len(items) else "partial")
+            _atomic_json(state_path, state)
+
+    status = "complete" if len(done) == len(items) else stage_status
+    _progress(state, items, done, budget, status)
+    _atomic_json(state_path, state)
+    return [
+        "CHRONICLE {run} stage={stage} protocol={protocol} provider={provider} "
+        "planned={planned}".format(**state),
+        "PROGRESS completed={completed}/{planned} calls={calls} spent_usd={spent_usd:.6f} "
+        "remaining_usd={remaining_usd:.6f}".format(calls=budget.calls, **state),
+        f"STATUS {status}",
+    ], 3 if status == "halted_budget" else 0
+
+
+def run_frontier(protocol=None, stage=None, worlds=None, arms=None, provider=None,
+                 mock_script=None, live=False, estimate=False, resume=None,
+                 max_calls=None, max_cost_usd=None):
+    from ivik.llm.client import Broker
+    from ivik.llm.mock import DEFAULT_SCRIPT
+    from ivik.runner.frontier import Budget, load_mock_script
+
+    base = chronicle_home()
+    directory = None
+    credential = os.environ.get("IVIK_LLM_API_KEY") or ""
+    if resume is not None:
+        if any(value is not None for value in (stage, worlds, arms, protocol)):
+            raise ChronicleError("settings are fixed by --resume")
+        directory = base / resume
+        if (not re.fullmatch(r"cf-\d{4,}", resume)
+                or not (directory / "state.json").is_file()):
+            raise ChronicleError(f"run not found: {resume}")
+        state = read_json(directory / "state.json")
+        if provider is not None and provider != state["provider"]:
+            raise ChronicleError(f"provider differs from run {resume}")
+        stage, provider, label = state["stage"], state["provider"], state["protocol"]
+        protocol_path = directory / "protocol.json"
+    else:
+        stage = stage or "main"
+        if stage == "preflight" and (worlds is not None or arms is not None):
+            raise ChronicleError("settings are fixed by --stage preflight")
+        provider = provider or "mock"
+        label = "modified" if worlds is not None or arms is not None else "preregistered"
+        protocol_path = Path(protocol or DEFAULT_PROTOCOL)
+    if provider not in ("mock", "anthropic-messages"):
+        raise ChronicleError(f"unknown provider: {provider}")
+    # Guards precede plan construction, including the optional oracle tokenizer.
+    protocol_bytes, digest = _protocol_for_run(
+        base, provider, live, label, stage, protocol_path, credential)
+    try:
+        frozen = json.loads(protocol_bytes)
+    except (ValueError, RecursionError) as exc:
+        raise ChronicleError("protocol is not valid JSON") from exc
+    if not isinstance(frozen, dict):
+        raise ChronicleError("protocol must be a JSON object")
+    if credential and (credential.encode() in protocol_bytes
+                       or credential in json.dumps(frozen, ensure_ascii=False)):
+        raise ChronicleError("protocol contains credential material")
+    if directory is not None and digest != state["protocol_sha256"]:
+        raise ChronicleError(f"protocol differs from run {resume}")
+
+    cap = frozen["caps"][stage + "_usd"]
+    if max_cost_usd is not None:
+        if not math.isfinite(max_cost_usd) or max_cost_usd < 0:
+            raise ChronicleError("--max-cost-usd must be a non-negative number")
+        if max_cost_usd > cap:
+            raise ChronicleError(f"--max-cost-usd exceeds the protocol cap {cap:.2f}")
+        cap = max_cost_usd
+    elif directory is not None:
+        cap = state["cap_usd"]
+    if max_calls is not None and max_calls < 0:
+        raise ChronicleError("--max-calls must not be negative")
+
+    script = None
+    if mock_script is not None:
+        if provider != "mock":
+            raise ChronicleError("invalid mock script")
+        script = load_mock_script(mock_script)
+
+    if directory is not None:
+        plan = read_json(directory / "plan.json")
+        seeds, selected = plan["worlds"], plan["arms"]
+        if script is None:
+            script = plan.get("mock_script")
+    else:
+        seeds = frozen["worlds"]
+        selected = frozen["arms"]
+        if stage == "preflight":
+            seeds = seeds[:1]
+            selected = [arm for arm in selected if arm.startswith("pkg:")]
+        else:
+            if worlds is not None:
+                if not 1 <= worlds <= len(seeds):
+                    raise ChronicleError(f"--worlds must be between 1 and {len(seeds)}")
+                seeds = seeds[:worlds]
+            if arms is not None:
+                requested = [arm.strip() for arm in arms.split(",")]
+                for arm in requested:
+                    if arm not in selected:
+                        raise ChronicleError(f"unknown arm: {arm}")
+                selected = [arm for arm in selected if arm in requested]
+
+    if credential and script and any(
+            credential in value for entry in script for value in entry.values()):
+        raise ChronicleError("mock script contains credential material")
+
+    with tempfile.TemporaryDirectory(prefix="ivik-chronicle-") as temporary:
+        studies_dir = (Path(temporary) if directory is None else directory) / "studies"
+        items, rows = _build_plan(studies_dir, frozen, seeds, selected,
+                                  directory is None, credential)
+        if directory is not None and rows != plan["items"]:
+            raise ChronicleError(f"plan differs from run {resume}")
+        if estimate:
+            return _estimate(stage, label, seeds, selected, items, frozen, cap)
+
+        budget = Budget(dict(frozen, max_calls=max_calls, max_cost_usd=cap))
+        with _lock(base):
+            ledger = _ledger(base)
+            done, tail = set(), (0, False)
+            if directory is not None:
+                state = read_json(directory / "state.json")
+                records, offset, newline = _checkpoint(directory / "calls.jsonl")
+                tail = offset, newline
+                done = {record["key"] for record in records
+                        if record["outcome"] in COMPLETED_OUTCOMES}
+                budget.spent = sum(record["cost_usd"] for record in records)
+                if state["completed"] != len(done) or state["spent_usd"] != budget.spent:
+                    state["verification"] = "unchecked"
+                if max_cost_usd is None:
+                    budget.max_cost = state["cap_usd"]
+            pending = [item for item in items if item["key"] not in done]
+            # Broker sees the remaining replies in order, selected by the
+            # original plan index even when completed items are interleaved.
+            replies = None
+            if provider == "mock":
+                entries = script or DEFAULT_SCRIPT
+                replies = [entries[item["index"] % len(entries)] for item in pending] or None
+            forbidden = [base, Path(ROOT) / frozen["raw"]]
+            forbidden.extend(studies_dir / f"eval-{seed}" / "private" for seed in seeds)
+            is_live = provider != "mock"
+            endpoint = os.environ.get("IVIK_LLM_URL") if is_live else None
+            with Broker(provider, replies, forbidden=forbidden,
+                        api_key=credential if is_live else None, endpoint=endpoint) as broker:
+                if directory is None:
+                    directories = _run_dirs(base)
+                    number = int(directories[-1].name[3:]) + 1 if directories else 1
+                    directory = base / f"cf-{number:04d}"
+                    directory.mkdir()
+                    (directory / "protocol.json").write_bytes(protocol_bytes)
+                    _atomic_json(directory / "plan.json", {
+                        "worlds": seeds, "arms": selected, "items": rows, "mock_script": script})
+                    shutil.copytree(studies_dir, directory / "studies")
+                    (directory / "calls.jsonl").touch()
+                    state = dict(run=directory.name, stage=stage, protocol=label,
+                                 protocol_sha256=digest, provider=provider, model=frozen["model"],
+                                 planned=len(items), verification="unchecked")
+                    _progress(state, items, done, budget, "partial")
+                    _atomic_json(directory / "state.json", state)
+                return _execute(directory, items, pending, done, state, budget, broker,
+                                frozen, ledger, tail)

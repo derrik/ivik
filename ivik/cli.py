@@ -692,9 +692,30 @@ def _cmd_run_multiseed(args):
 
 def _cmd_run_frontier(args):
     from ivik.runner.frontier import FrontierError, run_frontier
+    from ivik.llm.client import BrokerError
+
+    chronicle_only = ("protocol", "stage", "worlds", "arms", "estimate", "resume")
+    chronicle = ("provider", "mock_script", "live", "max_calls", "max_cost_usd") + chronicle_only
+    if args.chronicle:
+        from ivik.runner import chronicle as runner
+
+        for name, value in vars(args).items():
+            if (name not in (*chronicle, "command", "func", "chronicle")
+                    and value is not _UNSET and value is not None):
+                raise CLIError("option not allowed with --chronicle: --" + name.replace("_", "-"))
+        values = {name: getattr(args, name) for name in chronicle
+                  if getattr(args, name) is not _UNSET}
+        try:
+            return runner.run_frontier(**values)
+        except (runner.ChronicleError, FrontierError, BrokerError, OSError) as exc:
+            raise CLIError(str(exc))
+    for name in chronicle_only:
+        if getattr(args, name) is not None:
+            raise CLIError("unrecognized arguments: --" + name.replace("_", "-"))
     from ivik.benchmark import BenchmarkError
     from ivik.world import WorldError
-    values = {k: v for k, v in vars(args).items() if k not in ('command', 'func')}
+    values = {k: v for k, v in vars(args).items()
+              if k not in ('command', 'func', 'chronicle', *chronicle_only)}
     given = {name for name, value in values.items() if value is not _UNSET}
     values = {name: value for name, value in values.items() if value is not _UNSET}
     if values.get('fresh_worlds') is not None and values.get('config') is None:
@@ -793,6 +814,12 @@ def _cmd_replay_frontier(args):
 
 
 def _cmd_list_runs(args):
+    if args.chronicle:
+        from ivik.runner.chronicle import ChronicleError, list_runs
+        try:
+            return list_runs()
+        except (ChronicleError, OSError) as exc:
+            raise CLIError(str(exc))
     from ivik import registry
     base = registry.home()
     runs = registry.list_runs(base)
@@ -1051,6 +1078,13 @@ def build_parser():
     p.add_argument("--mock-script")
     p.add_argument("--live", action="store_true",
                    help="allow a live provider to be called")
+    p.add_argument("--chronicle", action="store_true")
+    p.add_argument("--protocol")
+    p.add_argument("--stage", choices=["preflight", "main"])
+    p.add_argument("--worlds", type=int)
+    p.add_argument("--arms")
+    p.add_argument("--estimate", action="store_true", default=None)
+    p.add_argument("--resume")
     p.set_defaults(func=_cmd_run_frontier)
 
     p = sub.add_parser("freeze-frontier",
@@ -1127,6 +1161,7 @@ def build_parser():
     p.set_defaults(func=_cmd_replay_frontier)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
+    p.add_argument("--chronicle", action="store_true")
     p.set_defaults(func=_cmd_list_runs)
 
     p = sub.add_parser("export-results", help="export run results")
