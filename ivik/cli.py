@@ -804,6 +804,22 @@ def _cmd_freeze_retrieval(args):
 
 
 def _cmd_replay_frontier(args):
+    if getattr(args, "chronicle", False):
+        from ivik.runner.chronicle import ChronicleError
+        from ivik.runner.chronicle_replay import replay_chronicle
+        run = getattr(args, "chronicle_run", None)
+        if not run:
+            raise CLIError("a chronicle run id is required with --chronicle")
+        try:
+            return replay_chronicle(run)
+        except ChronicleError as exc:
+            raise CLIError(str(exc))
+        except OSError as exc:
+            raise CLIError("cannot read chronicle run: %s" % exc)
+    if args.run is None:
+        raise CLIError("the following arguments are required: --run")
+    if getattr(args, "chronicle_run", None):
+        raise CLIError("unrecognized arguments: %s" % args.chronicle_run)
     from ivik.runner.frontier import FrontierError, replay_frontier
     try:
         return replay_frontier(args.run)
@@ -1157,7 +1173,11 @@ def build_parser():
 
     p = sub.add_parser("replay-frontier",
                        help="offline re-scoring of a recorded frontier run")
-    p.add_argument("--run", required=True)
+    p.add_argument("--run")
+    p.add_argument("--chronicle", action="store_true",
+                   help="offline replay verification of a Chronicle run")
+    p.add_argument("chronicle_run", nargs="?", metavar="RUN",
+                   help="Chronicle run id (with --chronicle)")
     p.set_defaults(func=_cmd_replay_frontier)
 
     p = sub.add_parser("list-runs", help="list saved experiment runs")
