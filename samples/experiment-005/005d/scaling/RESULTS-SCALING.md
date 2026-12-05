@@ -30,6 +30,40 @@
 | `sqlite-bm25` | 0.769 / 0.692 | 0.775 / 0.683 | 0.758 / 0.733 |
 | `hybrid-graph-hash-h2+bm25+top` (adapted) | 0.762 / 0.438 | 0.783 / 0.458 | 0.767 / 0.417 |
 
+## Computational scaling
+
+These measurements describe the matched narrative corpus. Ingest time and
+corpus tokens are world means. Query time is total query time divided by
+query count. Peak RSS is the maximum across worlds. Size 5 uses the 20
+primary evaluation worlds. Sizes 10 and 20 each use five scaling worlds.
+The size-10 timing caveat below applies to this table.
+
+`python3 ivik.py export-results --chronicle-scaling` reads the committed archives.
+
+| Size | Candidate | Ingest (ms) | Query (ms) | Peak RSS (KiB) | Corpus tokens |
+|---:|---|---:|---:|---:|---:|
+| 5 | `sqlite-bm25` | 43.2 | 1.008 | 15432 | 21443 |
+| 5 | `dense-minilm` | 2845.3 | 8.296 | 580796 | 21443 |
+| 5 | `dense-bge-small` | 3927.5 | 9.957 | 621840 | 21443 |
+| 5 | `graph-h2+hash+path` | 29.9 | 3.639 | 18576 | 21443 |
+| 5 | `graph-h2+bm25+path` | 30.1 | 5.800 | 19432 | 21443 |
+| 5 | `hybrid-graph-hash-h2+bm25+top` | 29.9 | 9.103 | 23740 | 21443 |
+| 5 | `graph-id-h2+hop+top` | 29.6 | 3.690 | 18620 | 21443 |
+| 10 | `sqlite-bm25` | 47.2 | 1.501 | 16024 | 41655 |
+| 10 | `dense-minilm` | 8412.8 | 67.091 | 594512 | 41655 |
+| 10 | `dense-bge-small` | 14651.6 | 150.011 | 644044 | 41655 |
+| 10 | `graph-h2+hash+path` | 35.8 | 9.479 | 18916 | 41655 |
+| 10 | `graph-h2+bm25+path` | 35.2 | 14.094 | 20752 | 41655 |
+| 10 | `hybrid-graph-hash-h2+bm25+top` | 35.5 | 20.539 | 30120 | 41655 |
+| 10 | `graph-id-h2+hop+top` | 35.3 | 9.577 | 18964 | 41655 |
+| 20 | `sqlite-bm25` | 49.0 | 2.455 | 17240 | 78687 |
+| 20 | `dense-minilm` | 6386.7 | 18.023 | 606396 | 78687 |
+| 20 | `dense-bge-small` | 9705.7 | 19.831 | 646240 | 78687 |
+| 20 | `graph-h2+hash+path` | 45.5 | 24.039 | 19492 | 78687 |
+| 20 | `graph-h2+bm25+path` | 45.2 | 33.257 | 24660 | 78687 |
+| 20 | `hybrid-graph-hash-h2+bm25+top` | 45.1 | 45.127 | 41220 | 78687 |
+| 20 | `graph-id-h2+hop+top` | 45.4 | 24.244 | 19488 | 78687 |
+
 ## Contrasts in C (95% world-bootstrap CI)
 
 | Contrast | size 10 | size 20 |

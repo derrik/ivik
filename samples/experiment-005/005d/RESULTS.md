@@ -5,7 +5,7 @@ Run on weaver, 2026-12-05.
 - **Evaluation driver fix:** commit `2601e85` (deviation 1).
 - **Follow-up plans:** commit `857cd7c`, written before any evaluation result was read.
 
-All numbers below come from `evaluation/analysis/evaluation.json`, produced by
+The primary evaluation numbers below come from `evaluation/analysis/evaluation.json`, produced by
 `scripts/analyze.py`, and are tabulated in `evaluation/analysis/tables-T256.md`.
 
 **Method.**
@@ -17,6 +17,41 @@ All numbers below come from `evaluation/analysis/evaluation.json`, produced by
   evidence budget of T = 256 tokens, using the pinned Qwen3 tokenizer.
 
 ## Executive summary
+
+The primary retrieval study and bounded scaling study are complete. The
+frontier reader tournament awaits authorized execution.
+
+### Preregistered findings
+
+On the 20 held-out evaluation worlds, frozen Pathfinder lost its template
+complete-path recall when moved to narrative documents. At T256 in condition C,
+BGE and MiniLM recovered 0.748 and 0.702 complete-path recall, respectively,
+while the frozen primary Pathfinder reached 0.000. No frontier reader findings
+are available yet.
+
+### Exploratory observations
+
+BM25 achieved 0.692 in condition C at size 5. The exploratory BGE minus BM25
+contrast was +0.056 [+0.023, +0.094]. At sizes 10 and 20, the intervals included
+zero in the five-world follow-up. Frozen Pathfinder's narrative recall stayed
+at 0.000. The [scaling report](scaling/RESULTS-SCALING.md) gives retrieval
+quality and measured computational resources.
+
+### Implementation tests
+
+The Chronicle harness checks the frozen protocol, supports mock execution and
+resume, verifies recorded calls by offline replay, and exports reader analysis.
+Mock exports are labeled `implementation-test`. The
+[frontier status](frontier/STATUS.md) lists the operator commands.
+
+### Unresolved questions
+
+How closely does frontier reader accuracy track evidence completeness? How much
+do larger evidence packages improve accuracy, and how close do retrieved
+packages come to the oracle and full-corpus arms? The authorized frontier
+tournament is needed to answer these questions.
+
+## Primary evaluation details
 
 **How much of Pathfinder's V3 performance survives? None, at any budget.**
 - **Template worlds (control):** every frozen Pathfinder with a path ranker
@@ -84,7 +119,7 @@ but the advantage is not specific to neural semantics.**
 | Perfect-extraction oracle projections | **Completed diagnostic** (S3, inside the evaluation) |
 | v4 challenge track (S5) | **Completed, descriptive.** Validator caveats below. |
 | Exploratory contrasts: neural vs BM25 | **Exploratory**, not preregistered (`evaluation/analysis/exploratory.json`) |
-| Frontier reader study, Sonnet 4.6, $10 ceiling | **Prepared, not executed.** Preregistered (`frontier/`), harness tested on the mock provider only. Running it needs explicit authorization to spend. |
+| Frontier reader study, Sonnet 4.6, $10 ceiling | **Awaiting authorized execution.** The preregistered harness has been exercised with the mock provider. |
 | Bounded scaling check (sizes 10 and 20, 5 worlds each) | **Completed follow-up, descriptive** (`scaling/RESULTS-SCALING.md`). The primary pattern holds at 2× and 3.6× corpus size. The small BGE-over-BM25 lead is not detected. |
 | Narrative lifecycle study | **Deferred.** No V4 lifecycle support exists; it needs new renderer and runner code. |
 | LLM-rendered prose | **Not done.** Not authorized. |

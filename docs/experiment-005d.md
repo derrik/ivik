@@ -1,7 +1,50 @@
 # Experiment 005D - The Chronicle: V4-narrative operator protocol
 
-**Status: nothing here has been executed as a study.** V4-narrative results
-are a separate track and are never pooled with V3 results.
+The primary retrieval study and bounded scaling study are complete. The
+frontier reader tournament awaits authorized execution.
+[Experiment results](../samples/experiment-005/005d/RESULTS.md)
+
+## Executive summary
+
+### Preregistered findings
+
+On 20 held-out evaluation worlds, the frozen primary Pathfinder's complete-path
+recall fell from 1.000 on the template control to 0.000 on matched narrative
+questions and documents at T256. BGE and MiniLM reached 0.748 and 0.702 in
+condition C. The frontier reader study awaits authorized execution.
+[Primary results](../samples/experiment-005/005d/RESULTS.md)
+
+### Exploratory observations
+
+The bounded scaling check used five held-out worlds each at sizes 10 and 20.
+Frozen Pathfinder stayed at 0.000 recall in condition C at all three sizes.
+The exploratory BGE minus BM25 intervals at sizes 10 and 20 included zero.
+The archived summary covers retrieval recall and multi-hop recall alongside
+ingestion time, query time, peak memory and corpus size.
+[Scaling results](../samples/experiment-005/005d/scaling/RESULTS-SCALING.md)
+
+### Implementation tests
+
+Mock execution exercises the tournament's recording, resume, offline replay and
+analysis. Its analysis status is `implementation-test`.
+[Frontier operator instructions](../samples/experiment-005/005d/frontier/STATUS.md)
+
+### Unresolved questions
+
+How does the reader perform with incomplete evidence, and how close do the
+archived retrieval packages come to oracle and full-corpus accuracy? The
+authorized tournament will measure these comparisons.
+
+## Export archived results
+
+From the repository root, export the completed scaling study to stdout and
+optionally a JSON file. For a recorded frontier run, export a structured
+analysis and a Markdown report to the specified directory.
+
+```bash
+python3 ivik.py export-results --chronicle-scaling --out scaling-summary.json
+python3 ivik.py export-results --chronicle cf-0001 --out frontier-report
+```
 
 ## Design
 
@@ -26,9 +69,9 @@ Per candidate and depth, with `path_recall` per condition:
 `none` and `partial` split the incomplete questions. Nothing attributes
 failures to finer stages (entity resolution, traversal, reasoning).
 
-## Protocol
+## Development protocol
 
-Run from the repository root.
+Run these development examples from the repository root. The held-out evaluation used matched publication.
 
 1. Fix seeds, settings, candidates and depths before looking at any result.
 2. Build one study per seed into an empty directory and keep the output:
@@ -56,7 +99,7 @@ commands do not enforce this.
 
 ## Reading the numbers
 
-- **Narrative publication dates limit B and C.** The version-3 questions keep
+- **Default publication dates limit B and C in the development examples.** The version-3 questions keep
   their `as_of`, but the narrative corpus publishes some facts only in later
   documents. Those hops cannot be covered at any depth, because only
   documents with `Year <= as_of` count. In a development check (seeds 1-39,

@@ -848,6 +848,18 @@ def _cmd_list_runs(args):
 
 
 def _cmd_export_results(args):
+    if args.chronicle is not None or args.chronicle_scaling:
+        from ivik.runner.chronicle import ChronicleError
+        from ivik.runner.chronicle_analysis import export_chronicle, export_scaling
+        try:
+            if args.chronicle is not None:
+                if args.run is not None:
+                    raise CLIError("--chronicle cannot be combined with --run")
+                return export_chronicle(args.chronicle, args.out)
+            return export_scaling(args.out)
+        except (ChronicleError, OSError) as exc:
+            raise CLIError(str(exc))
+
     from ivik import registry
     base = registry.home()
     runs = registry.list_runs(base)
@@ -1188,6 +1200,9 @@ def build_parser():
     p.add_argument("--format", choices=["json", "csv"], default="json")
     p.add_argument("--run")
     p.add_argument("--out")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--chronicle", metavar="RUN")
+    modes.add_argument("--chronicle-scaling", action="store_true")
     p.set_defaults(func=_cmd_export_results)
     return parser
 
