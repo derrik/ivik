@@ -5,9 +5,10 @@
 # candidate (normal and --oracle). Analysis is a separate step (analyze.py).
 set -euo pipefail
 COMMIT=$1
-OUT=$2
 cd "$(dirname "$0")/../../../.."
 source samples/experiment-005/005e/005e1/scripts/environment.sh
+# environment.sh exports OUT (the 005E directory); set ours after sourcing it.
+OUT=$2
 export IVIK_HOME=$HOME/.local/share/ivik/exp005d
 mkdir -p "$OUT/studies" "$OUT/raw"
 python3 - "$COMMIT" > "$OUT/seeds.txt" <<'EOF'
