@@ -76,26 +76,58 @@ _ACQUIRE_FOREIGN = ("world", "renderer", "families", "doc_length", "claims",
 
 def _render_acquire(args):
     from ivik.knowledge import KnowledgeError
-    from ivik.knowledge.store import MODALITIES, acquire
+    from ivik.knowledge import llm_extract
+    from ivik.knowledge.store import acquire
     for dest in _ACQUIRE_FOREIGN:
         if getattr(args, dest, None) not in (None, False):
             raise CLIError("option not allowed with --acquire: %s"
                            % _option(dest))
     extractor = args.extractor or "deterministic"
-    if args.corpus is None or (args.out is None and not args.estimate):
-        missing = [_option(d) for d in ("corpus", "out")
-                   if getattr(args, d) is None
-                   and not (d == "out" and args.estimate)]
-        raise CLIError("the following arguments are required: %s"
-                       % ", ".join(missing))
     if args.annotations is not None and extractor != "oracle":
         raise CLIError("option requires --extractor oracle: --annotations")
-    if extractor not in ("deterministic", "deterministic-noid"):
-        raise CLIError("extractor not supported: %s" % extractor)
+    source = None
+    if args.estimate:
+        if extractor != "frontier":
+            raise CLIError("--estimate requires --extractor frontier")
+        try:
+            return llm_extract.estimate(args.corpus, args.input_price_per_mtok,
+                                        args.output_price_per_mtok,
+                                        args.max_cost_usd)
+        except KnowledgeError as exc:
+            raise CLIError(str(exc))
+    if extractor in ("mock-llm", "local-llm", "frontier"):
+        # Extractor preconditions are checked before the required arguments,
+        # so a missing key, script or URL is reported even without --out.
+        try:
+            source = llm_extract.make_extractor(extractor, args)
+        except llm_extract.LLMExtractError as exc:
+            raise CLIError(str(exc))
     try:
+        if args.corpus is None or (args.out is None and not args.estimate):
+            missing = [_option(d) for d in ("corpus", "out")
+                       if getattr(args, d) is None
+                       and not (d == "out" and args.estimate)]
+            raise CLIError("the following arguments are required: %s"
+                           % ", ".join(missing))
+        if source is not None:
+            path, info = acquire(args.corpus, args.out, extractor,
+                                 extract=source.extract)
+            return _acquire_lines(extractor, info, path,
+                                  getattr(source, "malformed", 0),
+                                  getattr(source, "unprovenanced", 0))
+        if extractor not in ("deterministic", "deterministic-noid"):
+            raise CLIError("extractor not supported: %s" % extractor)
         path, info = acquire(args.corpus, args.out, extractor)
-    except (KnowledgeError, OSError) as exc:
+    except (KnowledgeError, OSError, llm_extract.LLMExtractError) as exc:
         raise CLIError(str(exc))
+    finally:
+        if source is not None:
+            source.close()
+    return _acquire_lines(extractor, info, path)
+
+
+def _acquire_lines(extractor, info, path, malformed=0, unprovenanced=0):
+    from ivik.knowledge.store import MODALITIES
     counts, update = info["modality"], info["update"]
     return ["ACQUIRE extractor=%s documents=%d claims=%d entities=%d" % (
                 extractor, info["documents"], info["claims"], info["entities"]),
@@ -105,7 +137,8 @@ def _render_acquire(args):
             "UPDATE added=%d changed=%d removed=%d unchanged=%d" % (
                 update["added"], update["changed"], update["removed"],
                 update["unchanged"]),
-            "REJECTED malformed=0 unprovenanced=0",
+            "REJECTED malformed=%d unprovenanced=%d" % (malformed,
+                                                        unprovenanced),
             "STORE %s" % path]
 
 

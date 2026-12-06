@@ -14,11 +14,18 @@ CLAIM_FIELDS = ("id", "subject", "predicate", "object", "literal", "modality",
 CACHE_SUBDIR = "cache"
 
 
-def acquire(corpus_dir, out_dir, extractor="deterministic"):
-    """Build the store; return (store, summary dict). Writes knowledge.json."""
-    if extractor not in ("deterministic", "deterministic-noid"):
+def acquire(corpus_dir, out_dir, extractor="deterministic", extract=None):
+    """Build the store; return (store, summary dict). Writes knowledge.json.
+
+    ``extract`` is an optional callable ``(document, index) -> (claims,
+    unresolved)`` used instead of the deterministic grammar (LLM extractors).
+    All extractions happen before anything is written, so a failing extractor
+    leaves the output directory untouched.
+    """
+    if extract is None and extractor not in ("deterministic",
+                                             "deterministic-noid"):
         raise KnowledgeError("extractor not supported: %s" % extractor)
-    noid = extractor == "deterministic-noid"
+    noid = extract is None and extractor == "deterministic-noid"
     documents = load_corpus(corpus_dir)
     path = os.path.join(out_dir, "knowledge.json")
     previous = None
@@ -31,14 +38,16 @@ def acquire(corpus_dir, out_dir, extractor="deterministic"):
     elif os.path.isdir(out_dir) and os.listdir(out_dir):
         raise KnowledgeError("output directory is not a knowledge store: %s"
                              % out_dir)
-    os.makedirs(out_dir, exist_ok=True)
     cache_dir = os.path.join(out_dir, CACHE_SUBDIR)
-    raw, unresolved, used = [], 0, set()
-    for document in documents:
+    raw, unresolved, pending = [], 0, []
+    for index, document in enumerate(documents):
         cached = _cache_load(cache_dir, document.sha256, extractor)
         if cached is None:
-            claims, count = grammar.extract(document, pronouns=not noid)
-            _cache_store(cache_dir, document.sha256, extractor, claims, count)
+            if extract is None:
+                claims, count = grammar.extract(document, pronouns=not noid)
+            else:
+                claims, count = extract(document, index)
+            pending.append((document, claims, count))
         else:
             claims, count = cached
             for c in claims:  # shared content: provenance must name this document
@@ -46,6 +55,13 @@ def acquire(corpus_dir, out_dir, extractor="deterministic"):
                     p["document"] = document.name
         raw.extend(claims)
         unresolved += count
+    # Everything was extracted: only now is anything written.
+    os.makedirs(out_dir, exist_ok=True)
+    used = set()
+    for document, claims, count in pending:
+        used.add(document.sha256)
+        _cache_store(cache_dir, document.sha256, extractor, claims, count)
+    for document in documents:
         used.add(document.sha256)
     _cache_prune(cache_dir, used)
     entities, claims, merged, ambiguous = identity.resolve(raw, merge=not noid)
