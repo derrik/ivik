@@ -11,6 +11,7 @@ SCHEMA = "ivik.knowledge/v1"
 MODALITIES = ("asserted", "hedged", "disputed", "denied", "quoted")
 CLAIM_FIELDS = ("id", "subject", "predicate", "object", "literal", "modality",
                 "polarity", "effective_from", "published", "provenance")
+CACHE_SUBDIR = "cache"
 
 
 def acquire(corpus_dir, out_dir, extractor="deterministic"):
@@ -30,11 +31,23 @@ def acquire(corpus_dir, out_dir, extractor="deterministic"):
     elif os.path.isdir(out_dir) and os.listdir(out_dir):
         raise KnowledgeError("output directory is not a knowledge store: %s"
                              % out_dir)
-    raw, unresolved = [], 0
+    os.makedirs(out_dir, exist_ok=True)
+    cache_dir = os.path.join(out_dir, CACHE_SUBDIR)
+    raw, unresolved, used = [], 0, set()
     for document in documents:
-        claims, count = grammar.extract(document, pronouns=not noid)
+        cached = _cache_load(cache_dir, document.sha256, extractor)
+        if cached is None:
+            claims, count = grammar.extract(document, pronouns=not noid)
+            _cache_store(cache_dir, document.sha256, extractor, claims, count)
+        else:
+            claims, count = cached
+            for c in claims:  # shared content: provenance must name this document
+                for p in c["provenance"]:
+                    p["document"] = document.name
         raw.extend(claims)
         unresolved += count
+        used.add(document.sha256)
+    _cache_prune(cache_dir, used)
     entities, claims, merged, ambiguous = identity.resolve(raw, merge=not noid)
     store = {
         "schema": SCHEMA, "extractor": extractor,
@@ -54,7 +67,6 @@ def acquire(corpus_dir, out_dir, extractor="deterministic"):
     counts = {m: 0 for m in MODALITIES}
     for c in claims:
         counts[c["modality"]] += 1
-    os.makedirs(out_dir, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(store, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
@@ -62,6 +74,49 @@ def acquire(corpus_dir, out_dir, extractor="deterministic"):
                   "entities": len(entities), "modality": counts,
                   "merged": merged, "ambiguous": ambiguous,
                   "unresolved": unresolved, "update": update}
+
+
+def _cache_path(cache_dir, sha256):
+    return os.path.join(cache_dir, sha256 + ".json")
+
+
+def _cache_load(cache_dir, sha256, extractor):
+    """Return (claims, unresolved) for a cached document, or None on a miss."""
+    path = _cache_path(cache_dir, sha256)
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as handle:
+            entry = json.load(handle)
+        if entry.get("extractor") != extractor:
+            return None
+        return entry["claims"], entry["unresolved"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None  # unreadable entry: fall back to re-extraction
+
+
+def _cache_store(cache_dir, sha256, extractor, claims, unresolved):
+    try:
+        os.makedirs(cache_dir, exist_ok=True)
+        with open(_cache_path(cache_dir, sha256), "w", encoding="utf-8") as h:
+            json.dump({"extractor": extractor, "claims": claims,
+                       "unresolved": unresolved}, h, ensure_ascii=False)
+            h.write("\n")
+    except OSError:
+        pass  # a missing cache entry only costs a re-extraction
+
+
+def _cache_prune(cache_dir, used):
+    """Drop cache entries for documents no longer in the corpus."""
+    if not os.path.isdir(cache_dir):
+        return
+    keep = {sha + ".json" for sha in used}
+    for entry in os.listdir(cache_dir):
+        if entry.endswith(".json") and entry not in keep:
+            try:
+                os.remove(os.path.join(cache_dir, entry))
+            except OSError:
+                pass
 
 
 def load_store(directory):
