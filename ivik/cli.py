@@ -102,6 +102,9 @@ def _render_acquire(args):
             source = llm_extract.make_extractor(extractor, args)
         except llm_extract.LLMExtractError as exc:
             raise CLIError(str(exc))
+    if extractor == "oracle" and args.annotations is None:
+        # Checked before the required arguments, like the LLM extractors.
+        raise CLIError("oracle extractor requires --annotations")
     try:
         if args.corpus is None or (args.out is None and not args.estimate):
             missing = [_option(d) for d in ("corpus", "out")
@@ -115,6 +118,11 @@ def _render_acquire(args):
             return _acquire_lines(extractor, info, path,
                                   getattr(source, "malformed", 0),
                                   getattr(source, "unprovenanced", 0))
+        if extractor == "oracle":
+            from ivik.knowledge.evaluate import oracle_acquire
+            path, info = oracle_acquire(args.corpus, args.annotations,
+                                        args.out)
+            return _acquire_lines(extractor, info, path)
         if extractor not in ("deterministic", "deterministic-noid"):
             raise CLIError("extractor not supported: %s" % extractor)
         path, info = acquire(args.corpus, args.out, extractor)
@@ -449,7 +457,27 @@ def _generate_v4(args):
             "UNIQUE %d/%d" % (manifest["unique_total"], manifest["requested_total"])]
 
 
+_VALIDATE_KNOWLEDGE_FOREIGN = ("world", "benchmark", "benchmark_version",
+                               "chronicle", "protocol", "worlds")
+
+
+def _cmd_validate_knowledge(args):
+    """validate-benchmark --knowledge: score a store against gold (E1-E3)."""
+    for dest in _VALIDATE_KNOWLEDGE_FOREIGN:
+        if getattr(args, dest) not in (None, False):
+            raise CLIError("option not allowed with --knowledge: %s"
+                           % _option(dest))
+    from ivik.knowledge import KnowledgeError
+    from ivik.knowledge.evaluate import validate
+    try:
+        return validate(args.knowledge, args.annotations, args.corpus)
+    except KnowledgeError as exc:
+        raise CLIError(str(exc))
+
+
 def _cmd_validate_benchmark(args):
+    if getattr(args, "knowledge", None) is not None:
+        return _cmd_validate_knowledge(args)
     if getattr(args, "chronicle", False):
         return _cmd_validate_chronicle(args)
     missing = [_option(dest) for dest in ("world", "benchmark", "corpus")
@@ -1097,6 +1125,9 @@ def build_parser():
     p.add_argument("--per-category", type=int, default=5)
     p.add_argument('--benchmark-version', type=int)
     p.add_argument("--annotations")
+    p.add_argument("--knowledge",
+                   help="score a knowledge store against gold annotations "
+                        "(requires --annotations and --corpus)")
     p.add_argument("--chronicle", action="store_true",
                    help="audit the frozen Chronicle frontier protocol")
     p.add_argument("--protocol",
