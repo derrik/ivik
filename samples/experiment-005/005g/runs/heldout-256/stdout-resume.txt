@@ -1,0 +1,33 @@
+COMPREHENSION cg-0003 families=heldout worlds=10 budget=256 protocol=frozen
+WORLD 218808021 documents=55 questions=56
+WORLD 1714410131 documents=55 questions=56
+WORLD 1755861864 documents=55 questions=56
+WORLD 810070569 documents=55 questions=56
+WORLD 411021634 documents=55 questions=56
+WORLD 2022607358 documents=55 questions=56
+EXTRACT deterministic precision=n/a recall=0.000 uncertain_as_fact=0 identity=n/a ingest_ms_per_doc=0.442
+EXTRACT deterministic-noid precision=n/a recall=0.000 uncertain_as_fact=0 identity=n/a ingest_ms_per_doc=0.444
+EXTRACT oracle precision=1.000 recall=1.000 uncertain_as_fact=0 identity=1.000 ingest_ms_per_doc=0.110
+ARM raw-bm25 questions=560 complete=0.693 interpretable=0.693 multihop_complete=0.311 mean_tokens=250.4
+ARM oracle-evidence questions=560 complete=1.000 interpretable=1.000 multihop_complete=1.000 mean_tokens=15.0
+ARM normalized-deterministic questions=560 complete=0.000 interpretable=0.000 multihop_complete=0.000 mean_tokens=0.0
+ARM normalized-deterministic-noid questions=560 complete=0.000 interpretable=0.000 multihop_complete=0.000 mean_tokens=0.0
+ARM normalized-oracle questions=560 complete=0.693 interpretable=0.693 multihop_complete=0.153 mean_tokens=246.1
+ARM connected-deterministic questions=560 complete=0.000 interpretable=0.000 multihop_complete=0.000 mean_tokens=0.0
+ARM connected-deterministic-noid questions=560 complete=0.000 interpretable=0.000 multihop_complete=0.000 mean_tokens=0.0
+ARM connected-oracle questions=560 complete=0.857 interpretable=0.857 multihop_complete=0.637 mean_tokens=231.2
+CONTRAST acquisition delta=-0.693 ci=-0.718,-0.670
+CONTRAST extraction_gap delta=+0.693 ci=+0.680,+0.705
+CONTRAST resolution delta=+0.000 ci=+0.000,+0.000
+CONTRAST connection delta=+0.000 ci=+0.000,+0.000
+CONTRAST interpretability delta=+0.000 ci=+0.000,+0.000
+COST raw-bm25 ingest_ms=72.0 query_ms=186.0 amortized_ms_per_query=0.461
+COST oracle-evidence ingest_ms=0.0 query_ms=2.1 amortized_ms_per_query=0.004
+COST normalized-deterministic ingest_ms=243.0 query_ms=2.3 amortized_ms_per_query=0.438
+COST normalized-deterministic-noid ingest_ms=244.0 query_ms=2.1 amortized_ms_per_query=0.440
+COST normalized-oracle ingest_ms=86.2 query_ms=21.7 amortized_ms_per_query=0.193
+COST connected-deterministic ingest_ms=242.9 query_ms=2.4 amortized_ms_per_query=0.438
+COST connected-deterministic-noid ingest_ms=244.0 query_ms=2.3 amortized_ms_per_query=0.440
+COST connected-oracle ingest_ms=60.3 query_ms=54.9 amortized_ms_per_query=0.206
+STATUS complete
+REPORT /tmp/arch005g/comprehension/cg-0003/report.json

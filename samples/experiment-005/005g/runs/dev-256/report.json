@@ -1,0 +1,315 @@
+{
+  "arms": [
+    {
+      "arm": "raw-bm25",
+      "complete": 0.7428571428571429,
+      "interpretable": 0.7428571428571429,
+      "mean_tokens": 250.50357142857143,
+      "multihop_complete": 0.3894736842105263,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "oracle-evidence",
+      "complete": 1.0,
+      "interpretable": 1.0,
+      "mean_tokens": 13.616071428571429,
+      "multihop_complete": 1.0,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "normalized-deterministic",
+      "complete": 0.4785714285714286,
+      "interpretable": 0.4785714285714286,
+      "mean_tokens": 246.54464285714286,
+      "multihop_complete": 0.07368421052631578,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "normalized-deterministic-noid",
+      "complete": 0.42142857142857143,
+      "interpretable": 0.42142857142857143,
+      "mean_tokens": 247.2,
+      "multihop_complete": 0.08947368421052632,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "normalized-oracle",
+      "complete": 0.6910714285714286,
+      "interpretable": 0.6910714285714286,
+      "mean_tokens": 245.39285714285714,
+      "multihop_complete": 0.18421052631578946,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "connected-deterministic",
+      "complete": 0.5607142857142857,
+      "interpretable": 0.5607142857142857,
+      "mean_tokens": 196.2375,
+      "multihop_complete": 0.3157894736842105,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "connected-deterministic-noid",
+      "complete": 0.4607142857142857,
+      "interpretable": 0.4607142857142857,
+      "mean_tokens": 180.4,
+      "multihop_complete": 0.20526315789473684,
+      "multihop_questions": 190,
+      "questions": 560
+    },
+    {
+      "arm": "connected-oracle",
+      "complete": 0.8321428571428572,
+      "interpretable": 0.8321428571428572,
+      "mean_tokens": 229.6107142857143,
+      "multihop_complete": 0.6,
+      "multihop_questions": 190,
+      "questions": 560
+    }
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261206,
+  "contrasts": [
+    {
+      "ci95": [
+        -0.3267857142857143,
+        -0.20714285714285716
+      ],
+      "delta": -0.2642857142857143,
+      "first": "normalized-deterministic",
+      "method": "pooled; 95% world-cluster percentile bootstrap",
+      "metric": "interpretable",
+      "name": "acquisition",
+      "second": "raw-bm25"
+    },
+    {
+      "ci95": [
+        0.16428571428571428,
+        0.26071428571428573
+      ],
+      "delta": 0.2125,
+      "first": "normalized-oracle",
+      "method": "pooled; 95% world-cluster percentile bootstrap",
+      "metric": "interpretable",
+      "name": "extraction_gap",
+      "second": "normalized-deterministic"
+    },
+    {
+      "ci95": [
+        0.060714285714285714,
+        0.1392857142857143
+      ],
+      "delta": 0.1,
+      "first": "connected-deterministic",
+      "method": "pooled; 95% world-cluster percentile bootstrap",
+      "metric": "interpretable",
+      "name": "resolution",
+      "second": "connected-deterministic-noid"
+    },
+    {
+      "ci95": [
+        0.055357142857142855,
+        0.10892857142857143
+      ],
+      "delta": 0.08214285714285714,
+      "first": "connected-deterministic",
+      "method": "pooled; 95% world-cluster percentile bootstrap",
+      "metric": "interpretable",
+      "name": "connection",
+      "second": "normalized-deterministic"
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "first": "oracle-evidence",
+      "method": "pooled; 95% world-cluster percentile bootstrap",
+      "metric": "interpretable",
+      "name": "interpretability",
+      "second": "oracle-evidence complete"
+    }
+  ],
+  "costs": [
+    {
+      "amortized_ms_per_query": 0.45042874999988874,
+      "arm": "raw-bm25",
+      "ingest_ms": 68.7284359999012,
+      "query_ms": 183.5116640000365
+    },
+    {
+      "amortized_ms_per_query": 0.0036894928573108893,
+      "arm": "oracle-evidence",
+      "ingest_ms": 0.008334000085596927,
+      "query_ms": 2.057782000008501
+    },
+    {
+      "amortized_ms_per_query": 0.5694945232144326,
+      "arm": "normalized-deterministic",
+      "ingest_ms": 305.4433979999658,
+      "query_ms": 13.473535000116499
+    },
+    {
+      "amortized_ms_per_query": 0.5430775464288574,
+      "arm": "normalized-deterministic-noid",
+      "ingest_ms": 291.1734610000849,
+      "query_ms": 12.94996500007528
+    },
+    {
+      "amortized_ms_per_query": 0.17726084642839218,
+      "arm": "normalized-oracle",
+      "ingest_ms": 78.08860300002607,
+      "query_ms": 21.17747099987355
+    },
+    {
+      "amortized_ms_per_query": 0.5852042892855585,
+      "arm": "connected-deterministic",
+      "ingest_ms": 287.60461299998497,
+      "query_ms": 40.10978899992779
+    },
+    {
+      "amortized_ms_per_query": 0.5701989999997588,
+      "arm": "connected-deterministic-noid",
+      "ingest_ms": 280.6484949999799,
+      "query_ms": 38.662944999884985
+    },
+    {
+      "amortized_ms_per_query": 0.20162308571402474,
+      "arm": "connected-oracle",
+      "ingest_ms": 59.82317299981332,
+      "query_ms": 53.085755000040535
+    }
+  ],
+  "extract": [
+    {
+      "documents": 550,
+      "extracted": 1571,
+      "extractor": "deterministic",
+      "false_merges": 0,
+      "gold": 2965,
+      "identity": 0.8473282442748091,
+      "identity_pairs": 131,
+      "identity_resolved": 111,
+      "ingest_ms": 287.58943600001885,
+      "ingest_ms_per_doc": 0.5228898836363979,
+      "matched": 1544,
+      "precision": 0.9828134945894335,
+      "provenance_claims": 1571,
+      "provenance_verified": 1571,
+      "recall": 0.5207419898819562,
+      "uncertain_as_fact": 0
+    },
+    {
+      "documents": 550,
+      "extracted": 1356,
+      "extractor": "deterministic-noid",
+      "false_merges": 0,
+      "gold": 2965,
+      "identity": 0.0,
+      "identity_pairs": 71,
+      "identity_resolved": 0,
+      "ingest_ms": 280.6335979999517,
+      "ingest_ms_per_doc": 0.5102429054544576,
+      "matched": 1329,
+      "precision": 0.9800884955752213,
+      "provenance_claims": 1356,
+      "provenance_verified": 1356,
+      "recall": 0.44822934232715006,
+      "uncertain_as_fact": 0
+    },
+    {
+      "documents": 550,
+      "extracted": 2965,
+      "extractor": "oracle",
+      "false_merges": 0,
+      "gold": 2965,
+      "identity": 1.0,
+      "identity_pairs": 150,
+      "identity_resolved": 150,
+      "ingest_ms": 59.808043999964866,
+      "ingest_ms_per_doc": 0.1087418981817543,
+      "matched": 2965,
+      "precision": 1.0,
+      "provenance_claims": 2965,
+      "provenance_verified": 2965,
+      "recall": 1.0,
+      "uncertain_as_fact": 0
+    }
+  ],
+  "families": "dev",
+  "protocol": "development",
+  "run": "cg-0001",
+  "schema": "ivik.comprehension-report/v1",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "token_budget": 256,
+  "worlds": [
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 1
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 2
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 3
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 4
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 5
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 6
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 7
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 8
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 9
+    },
+    {
+      "documents": 55,
+      "questions": 56,
+      "seed": 10
+    }
+  ]
+}

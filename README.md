@@ -439,6 +439,78 @@ candidate whose model is unavailable prints `SKIPPED <c> <reason>`. No other
 `run-retrieval` option is accepted. Read the limits in
 `docs/experiment-005d.md` before interpreting B and C.
 
+##### Comprehension study (Experiment 005G)
+
+```bash
+python3 ivik.py run-retrieval --comprehension --seeds LIST [--arms LIST] [--token-budget T=256] [--bootstrap-replicates N=5000] [--stop-after N]
+python3 ivik.py run-retrieval --comprehension --freeze FILE [--families dev|heldout] [--arms LIST] [--token-budget T] [--bootstrap-replicates N]
+python3 ivik.py run-retrieval --comprehension --config FILE --fresh-worlds N [--stop-after N]   # held-out: 1..50 fresh worlds
+python3 ivik.py run-retrieval --comprehension --resume cg-NNNN [--stop-after N]
+```
+
+This mode compares eight evidence-package arms on paired Chronicle worlds
+(`generate-benchmark --paired --publication matched`):
+- `raw-bm25`;
+- `oracle-evidence`;
+- `normalized-{deterministic,deterministic-noid,oracle}`;
+- `connected-{deterministic,deterministic-noid,oracle}`.
+
+Each package is packed by BM25 rank into `--token-budget` whitespace
+tokens. Held-out families are only reachable through a frozen config with
+fresh worlds.
+
+Output:
+- `COMPREHENSION`, then one `WORLD` line per world processed;
+- once every world is done: `EXTRACT` lines (extraction precision and
+  recall against gold), `ARM` lines (complete, interpretable,
+  multihop_complete, mean_tokens), `CONTRAST` lines (acquisition,
+  extraction_gap, resolution, connection, interpretability, with 95%
+  world-cluster bootstrap intervals), `COST` lines, `STATUS complete` and
+  `REPORT`;
+- `--stop-after` leaves a run at `STATUS partial`, and `--resume` finishes
+  it.
+
+`--freeze` prints `FROZEN <FILE> sha256=<hex>`. Runs live in
+`$IVIK_HOME/comprehension/cg-NNNN/`, which holds `config.json`,
+`state.json`, `worlds/` and `report.json`. See
+`samples/experiment-005/005g/`.
+
+#### Knowledge acquisition (Experiment 005G)
+
+The 005G modes turn a narrative corpus into a maintainable knowledge
+store. A store holds claims with modality, provenance and resolved
+identity.
+
+```bash
+python3 ivik.py render-corpus --acquire --corpus DIR --out DIR [--extractor deterministic|deterministic-noid|oracle|mock-llm|local-llm|frontier] [--annotations DIR] [--mock-script FILE] [--estimate] [--live] [--max-cost-usd X]
+python3 ivik.py search-corpus --knowledge DIR --entity NAME [--as-of N] [--via P1,P2,...] [--established-only]
+python3 ivik.py validate-benchmark --knowledge DIR --annotations DIR --corpus DIR
+```
+
+**`render-corpus --acquire`** writes `DIR/knowledge.json` and prints:
+- `ACQUIRE`, `MODALITY`, `IDENTITY` and `UPDATE`;
+- `REJECTED`;
+- `STORE`.
+
+Re-acquisition re-extracts only added or changed documents. The result is
+byte-identical to a fresh acquisition.
+
+Extractors:
+- `oracle` is evaluator-only and is built from gold annotations.
+- `frontier --estimate` prints an offline cost estimate.
+- Paid frontier extraction needs `--live`, `IVIK_LLM_API_KEY` and
+  `--max-cost-usd`.
+
+**`search-corpus --knowledge`** prints `ENTITY`, then:
+- `FACT` and `CONFLICT` lines for established values as of a year;
+- `NOTE` lines for hedged, disputed, denied and quoted claims;
+- `PATH` lines for multi-hop chains, with `--via`;
+- `AMBIGUOUS` for an alias that two entities claim.
+
+**`validate-benchmark --knowledge`** scores a store against gold
+annotations. It prints `EXTRACTION`, five `MODALITY` lines,
+`UNCERTAIN_AS_FACT`, `IDENTITY` and `PROVENANCE`.
+
 #### `freeze-retrieval`
 Freeze the `run-retrieval` settings (everything except `--seeds`,
 `--config` and `--fresh-worlds`), the implementation source hashes and the
@@ -553,6 +625,9 @@ python3 ivik.py export-results --format json|csv [--run RUN_ID] [--out FILE]
 - `IVIK_LLM_API_KEY`: API key for LLM candidate
 - `IVIK_LLM_MODEL`: Model identifier for LLM candidate
 - `IVIK_LLM_URL`: Optional endpoint URL for LLM candidate
+- `IVIK_LOCAL_LLM_URL`: OpenAI-compatible chat-completions URL for
+  `render-corpus --acquire --extractor local-llm`
+- `IVIK_LOCAL_LLM_MODEL`: Model name sent to the local server (default `local`)
 
 ## Output
 

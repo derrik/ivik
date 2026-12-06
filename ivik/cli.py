@@ -892,8 +892,45 @@ def _cmd_freeze_frontier(args):
         raise CLIError("cannot write configuration: %s" % exc)
 
 
+_COMPREHENSION_ONLY = ("families", "arms", "token_budget", "resume",
+                       "freeze", "stop_after")
+_COMPREHENSION_FOREIGN = ("study", "size", "mutations", "per_category",
+                          "candidates", "depths", "token_budgets")
+
+
+def _run_comprehension(args):
+    """run-retrieval --comprehension: the 005G study (usage 4)."""
+    from ivik.knowledge import KnowledgeError
+    from ivik.runner.comprehension import ComprehensionError, run_comprehension
+    for dest in _COMPREHENSION_FOREIGN:
+        if getattr(args, dest) not in (None, _UNSET):
+            raise CLIError("option not allowed with --comprehension: %s"
+                           % _option(dest))
+    replicates = args.bootstrap_replicates
+    try:
+        return run_comprehension(
+            seeds=args.seeds, config=args.config,
+            fresh_worlds=args.fresh_worlds, resume=args.resume,
+            freeze_path=args.freeze, families=args.families, arms=args.arms,
+            token_budget=args.token_budget,
+            bootstrap_replicates=None if replicates is _UNSET else replicates,
+            stop_after=args.stop_after)
+    except (ComprehensionError, KnowledgeError) as exc:
+        raise CLIError(str(exc))
+    except OSError as exc:
+        raise CLIError("cannot write comprehension run: %s" % exc)
+
+
 def _cmd_run_retrieval(args):
     from ivik.runner.retrieval import RetrievalError, run_retrieval
+    if args.comprehension:
+        return _run_comprehension(args)
+    for dest in _COMPREHENSION_ONLY:
+        if getattr(args, dest) is not None:
+            raise CLIError("option requires --comprehension: %s"
+                           % _option(dest))
+    for dest in ("comprehension",) + _COMPREHENSION_ONLY:
+        delattr(args, dest)
     values = {k: v for k, v in vars(args).items()
               if k not in ('command', 'func') and v is not _UNSET}
     given = {name for name, value in vars(args).items()
@@ -1326,6 +1363,17 @@ def build_parser():
         kwargs = dict(spec[1])
         kwargs["default"] = _UNSET  # unset-ness is detectable for --config
         p.add_argument(*spec[:1], **kwargs)
+    p.add_argument("--comprehension", action="store_true",
+                   help="the 005G comprehension study (raw, normalized and "
+                        "connected representations)")
+    p.add_argument("--families", help="with --comprehension: dev or heldout")
+    p.add_argument("--arms", help="with --comprehension: comma separated arms")
+    p.add_argument("--token-budget", type=int,
+                   help="with --comprehension: package budget (16..4096)")
+    p.add_argument("--resume", help="with --comprehension: finish run cg-NNNN")
+    p.add_argument("--freeze", help="with --comprehension: write a frozen config")
+    p.add_argument("--stop-after", type=int,
+                   help="with --comprehension: stop after N worlds")
     p.set_defaults(func=_cmd_run_retrieval)
 
     p = sub.add_parser("freeze-retrieval",

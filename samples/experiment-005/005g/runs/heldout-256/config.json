@@ -1,0 +1,33 @@
+{
+  "arms": [
+    "raw-bm25",
+    "oracle-evidence",
+    "normalized-deterministic",
+    "normalized-deterministic-noid",
+    "normalized-oracle",
+    "connected-deterministic",
+    "connected-deterministic-noid",
+    "connected-oracle"
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261206,
+  "config_sha256": "6e1a24d15f9c83168188c61bff5a9be2ecdf4821d81f0d15f03aa32fdc251b53",
+  "extractor_sha256": "7e302822f2020ea4c3d1a5457fa9885f194dcd148189d0243c78f0808a4195b5",
+  "families": "heldout",
+  "protocol": "frozen",
+  "run": "cg-0003",
+  "schema": "ivik.comprehension-run/v1",
+  "seeds": [
+    1581546674,
+    1934472814,
+    146897504,
+    2291571,
+    218808021,
+    1714410131,
+    1755861864,
+    810070569,
+    411021634,
+    2022607358
+  ],
+  "token_budget": 256
+}
