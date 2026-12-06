@@ -1,0 +1,12 @@
+PLAN stage=main protocol=preregistered worlds=10 arms=9 calls=2328
+QUESTIONS answerable=1968 unanswerable=360 contradictory=0
+ARM none calls=290 evidence_tokens_max=n/a prompt_bytes_max=574 estimated_usd=0.2942 worst_case_usd=1.5777
+ARM oracle@T256 calls=240 evidence_tokens_max=177 prompt_bytes_max=1184 estimated_usd=0.2925 worst_case_usd=1.4823
+ARM pkg:graph-h2+hash+path@T256 calls=290 evidence_tokens_max=0 prompt_bytes_max=574 estimated_usd=0.2942 worst_case_usd=1.5777
+ARM pkg:hybrid-graph-hash-h2+bm25+top@T256 calls=290 evidence_tokens_max=256 prompt_bytes_max=1710 estimated_usd=0.4852 worst_case_usd=2.2652
+ARM pkg:dense-bge-small@T256 calls=290 evidence_tokens_max=256 prompt_bytes_max=1534 estimated_usd=0.4905 worst_case_usd=2.2845
+ARM pkg:sqlite-bm25@T256 calls=290 evidence_tokens_max=256 prompt_bytes_max=1559 estimated_usd=0.4911 worst_case_usd=2.2865
+ARM pkg:dense-bge-small@T1024 calls=290 evidence_tokens_max=1024 prompt_bytes_max=4735 estimated_usd=1.1606 worst_case_usd=4.6967
+ARM pkg:graph-h2+hash+path@T1024 calls=290 evidence_tokens_max=0 prompt_bytes_max=574 estimated_usd=0.2942 worst_case_usd=1.5777
+ARM corpus calls=58 evidence_tokens_max=18677 prompt_bytes_max=83188 estimated_usd=3.6323 worst_case_usd=13.1798
+ESTIMATE estimated_usd=7.4349 worst_case_usd=30.9282 cap_usd=9.00 estimate_fits=yes worst_case_fits=no

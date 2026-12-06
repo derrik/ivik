@@ -18,38 +18,79 @@ The primary evaluation numbers below come from `evaluation/analysis/evaluation.j
 
 ## Executive summary
 
-The primary retrieval study and bounded scaling study are complete. The
-frontier reader tournament awaits authorized execution.
+**Chronicle (005D) is complete.** Three studies:
+- the primary retrieval study: 20 held-out worlds, preregistered;
+- the bounded scaling study: sizes 10 and 20, 5 worlds each, descriptive;
+- the frontier reader tournament: Claude Sonnet 4.6, 10 worlds,
+  preregistered. It cost $8.16 of its $10 ceiling, and every call was
+  independently verified (`frontier/RESULTS-FRONTIER.md`).
 
 ### Preregistered findings
 
-On the 20 held-out evaluation worlds, frozen Pathfinder lost its template
-complete-path recall when moved to narrative documents. At T256 in condition C,
-BGE and MiniLM recovered 0.748 and 0.702 complete-path recall, respectively,
-while the frozen primary Pathfinder reached 0.000. No frontier reader findings
-are available yet.
+**Retrieval** (20 worlds, recall@T256, condition C).
+- **The frozen Pathfinder lost all of its V3 performance:** 1.000 → 0.000,
+  at every budget.
+- **Cause:** a retrieval failure. Its entity lexicon is built from document
+  headings, and narrative documents do not carry entity names in their
+  titles.
+- **BGE and MiniLM retain 0.748 and 0.702.** They beat the Pathfinder by
+  +0.748 [+0.727, +0.769] and +0.702 [+0.665, +0.735]; "neural methods
+  regain an advantage".
+
+**Reading** (Sonnet 4.6, 10 worlds, condition C, strict scoring).
+
+| Contrast | Factual accuracy | Overall |
+|---|---|---|
+| BGE@T256 package − Pathfinder package | +0.692 [+0.658, +0.721] | +0.521 [+0.490, +0.555] |
+| BGE@T1024 − BGE@T256 | +0.117 [+0.079, +0.154] | +0.066 [+0.038, +0.093] |
+| BGE@T256 − perfect-evidence oracle (diagnostic) | −0.129 [−0.163, −0.104] | — |
+
+- **The Pathfinder's packages are empty,** so its prompts are identical to
+  closed book, and both score factual 0.000.
+- **The overall gain from T1024 is smaller than the factual gain** because
+  abstention falls from 0.70 to 0.52.
 
 ### Exploratory observations
 
-BM25 achieved 0.692 in condition C at size 5. The exploratory BGE minus BM25
-contrast was +0.056 [+0.023, +0.094]. At sizes 10 and 20, the intervals included
-zero in the five-world follow-up. Frozen Pathfinder's narrative recall stayed
-at 0.000. The [scaling report](scaling/RESULTS-SCALING.md) gives retrieval
-quality and measured computational resources.
+- **Recall predicts answering almost linearly.** Accuracy ≈ 0.94 × recall
+  (r = 0.985 over world × arm cells). Factual accuracy is 0.906 with
+  complete evidence, 0.149 with partial evidence and 0.008 with none. The
+  reader does not compensate for missing evidence.
+- **BGE vs BM25.** BGE's small retrieval lead over BM25 (+0.056
+  [+0.023, +0.094]) does not appear in answering: +0.029 [−0.017, +0.071],
+  no difference detected. That is not evidence of equivalence. The
+  retrieval lead was also not detected at world sizes 10 and 20.
+- **BGE@T1024 reaches the oracle's level:** −0.013 [−0.038, +0.012] from
+  the oracle. It sits 0.083 below the full corpus on 2 worlds, with no
+  difference detected, at about 13× fewer tokens.
+- **The oracle is a weak ceiling** (0.821). Minimal annotated paths omit the
+  alias and coreference links a reader needs. Complete annotated evidence is
+  not reader-sufficient evidence.
+- **More evidence produces more unsupported answers.** Abstention is 1.0
+  closed book, 0.70 at T256, 0.52 at T1024 and 0.50 for the corpus. Most
+  unsupported answers come from V3's false-premise "settlement leader"
+  template, where the controlling organization is named from the evidence.
+  This V3 finding survives.
+- **Scaling.** The retrieval pattern holds at 2× and 3.6× corpus size
+  (`scaling/RESULTS-SCALING.md`).
 
 ### Implementation tests
 
-The Chronicle harness checks the frozen protocol, supports mock execution and
-resume, verifies recorded calls by offline replay, and exports reader analysis.
-Mock exports are labeled `implementation-test`. The
-[frontier status](frontier/STATUS.md) lists the operator commands.
+- **Chronicle harness:** checks the frozen protocol, supports mock execution
+  and resume, verifies by offline replay and exports the analysis.
+- **Mock runs:** `cf-0001` and `cf-0002` are implementation tests, not
+  evidence.
+- **Harness fix:** one execution-blocking defect (missing default endpoint)
+  was fixed before any paid call, with a regression test
+  (`frontier/DEVIATIONS-FRONTIER.md` F1).
 
-### Unresolved questions
+### Next phase (005G — Comprehension)
 
-How closely does frontier reader accuracy track evidence completeness? How much
-do larger evidence packages improve accuracy, and how close do retrieved
-packages come to the oracle and full-corpus arms? The authorized frontier
-tournament is needed to answer these questions.
+1. Reader-sufficient evidence annotation, with alias and coreference hops.
+2. Narrative multi-hop assembly. Accuracy is 5/50 at T256 and 25/50 at T1024.
+3. Controlling abstention as evidence grows.
+4. Measurement hygiene: lenient-normalization secondary metric, more worlds,
+   more readers.
 
 ## Primary evaluation details
 
@@ -119,7 +160,7 @@ but the advantage is not specific to neural semantics.**
 | Perfect-extraction oracle projections | **Completed diagnostic** (S3, inside the evaluation) |
 | v4 challenge track (S5) | **Completed, descriptive.** Validator caveats below. |
 | Exploratory contrasts: neural vs BM25 | **Exploratory**, not preregistered (`evaluation/analysis/exploratory.json`) |
-| Frontier reader study, Sonnet 4.6, $10 ceiling | **Awaiting authorized execution.** The preregistered harness has been exercised with the mock provider. |
+| Frontier reader study, Sonnet 4.6, $10 ceiling | **Completed experiment** (`frontier/RESULTS-FRONTIER.md`). 2,502 live calls, all verified; $8.158677 spent. |
 | Bounded scaling check (sizes 10 and 20, 5 worlds each) | **Completed follow-up, descriptive** (`scaling/RESULTS-SCALING.md`). The primary pattern holds at 2× and 3.6× corpus size. The small BGE-over-BM25 lead is not detected. |
 | Narrative lifecycle study | **Deferred.** No V4 lifecycle support exists; it needs new renderer and runner code. |
 | LLM-rendered prose | **Not done.** Not authorized. |
@@ -301,8 +342,9 @@ duplicated `evaluation.json`.
   realization noise.
 - **One tokenizer.** The token budget is measured with a single pinned
   tokenizer (Qwen3). Claude-tokenizer costs differ.
-- **Retrieval only.** Recall measures retrieval, not answering. The
-  unexecuted frontier study would measure answering.
+- **Retrieval vs answering.** Recall measures retrieval, not answering.
+  Answering was measured afterwards in the frontier study (10 worlds, one
+  reader); see `frontier/RESULTS-FRONTIER.md` for its limitations.
 - **Scope of the Pathfinder verdict.** The P1 collapse comes from one design
   decision: heading-derived lexicons. It shows what the frozen V3
   Pathfinders depend on. It does not show that graph retrieval cannot work

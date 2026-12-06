@@ -931,6 +931,18 @@ def ChronicleStudyQuestions(study_dir, condition):
 COMPLETED_OUTCOMES = {"ok", "malformed", "refusal"}
 
 
+def live_endpoint(provider, environ=None):
+    """IVIK_LLM_URL when set, else the provider's public endpoint.
+
+    005D deviation 4: the harness passed IVIK_LLM_URL alone, so an unset
+    override reached the broker as None and every live run failed with
+    "insecure provider URL". This mirrors ivik/runner/frontier.py.
+    """
+    from ivik.llm.http_provider import ENDPOINTS
+    environ = os.environ if environ is None else environ
+    return environ.get("IVIK_LLM_URL") or ENDPOINTS[provider]
+
+
 def chronicle_home():
     from ivik.registry import home
     return Path(home()).resolve() / "chronicle"
@@ -1355,7 +1367,7 @@ def run_frontier(protocol=None, stage=None, worlds=None, arms=None, provider=Non
             forbidden = [base, Path(ROOT) / frozen["raw"]]
             forbidden.extend(studies_dir / f"eval-{seed}" / "private" for seed in seeds)
             is_live = provider != "mock"
-            endpoint = os.environ.get("IVIK_LLM_URL") if is_live else None
+            endpoint = live_endpoint(provider) if is_live else None
             with Broker(provider, replies, forbidden=forbidden,
                         api_key=credential if is_live else None, endpoint=endpoint) as broker:
                 if directory is None:

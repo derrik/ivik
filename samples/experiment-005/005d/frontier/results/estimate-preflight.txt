@@ -1,0 +1,9 @@
+PLAN stage=preflight protocol=preregistered worlds=1 arms=6 calls=174
+QUESTIONS answerable=144 unanswerable=30 contradictory=0
+ARM pkg:graph-h2+hash+path@T256 calls=29 evidence_tokens_max=0 prompt_bytes_max=573 estimated_usd=0.0295 worst_case_usd=0.1579
+ARM pkg:hybrid-graph-hash-h2+bm25+top@T256 calls=29 evidence_tokens_max=251 prompt_bytes_max=1628 estimated_usd=0.0491 worst_case_usd=0.2285
+ARM pkg:dense-bge-small@T256 calls=29 evidence_tokens_max=254 prompt_bytes_max=1534 estimated_usd=0.0494 worst_case_usd=0.2298
+ARM pkg:sqlite-bm25@T256 calls=29 evidence_tokens_max=256 prompt_bytes_max=1488 estimated_usd=0.0497 worst_case_usd=0.2306
+ARM pkg:dense-bge-small@T1024 calls=29 evidence_tokens_max=1020 prompt_bytes_max=4335 estimated_usd=0.1146 worst_case_usd=0.4643
+ARM pkg:graph-h2+hash+path@T1024 calls=29 evidence_tokens_max=0 prompt_bytes_max=573 estimated_usd=0.0295 worst_case_usd=0.1579
+ESTIMATE estimated_usd=0.3217 worst_case_usd=1.4691 cap_usd=0.50 estimate_fits=yes worst_case_fits=no

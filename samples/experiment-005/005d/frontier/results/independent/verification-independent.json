@@ -1,0 +1,78 @@
+{
+ "preflight": {
+  "run": "cf-0003",
+  "stage": "preflight",
+  "status": "complete",
+  "planned": 174,
+  "completed": 174,
+  "records": 174,
+  "retried_keys": 0,
+  "outcomes": {
+   "ok": 174
+  },
+  "models": {
+   "claude-sonnet-4-6": 174
+  },
+  "checks": {
+   "prompt_hash": 174,
+   "evidence_tokens_checked": 174,
+   "evidence_tokens": 174,
+   "rescored_agree": 174,
+   "key_agree": 174,
+   "evidence_agree": 144,
+   "evidence_checked": 144,
+   "model_ok": 174,
+   "cost_agree": 174
+  },
+  "problems": [],
+  "n_problems": 0,
+  "billed_usd_recomputed": 0.377916,
+  "state_spent_usd": 0.377916
+ },
+ "main": {
+  "run": "cf-0004",
+  "stage": "main",
+  "status": "complete",
+  "planned": 2328,
+  "completed": 2328,
+  "records": 2328,
+  "retried_keys": 0,
+  "outcomes": {
+   "ok": 2328
+  },
+  "models": {
+   "claude-sonnet-4-6": 2328
+  },
+  "checks": {
+   "prompt_hash": 2328,
+   "rescored_agree": 2328,
+   "key_agree": 2328,
+   "evidence_agree": 1968,
+   "evidence_checked": 1968,
+   "model_ok": 2328,
+   "cost_agree": 2328,
+   "evidence_tokens_checked": 1980,
+   "evidence_tokens": 1980
+  },
+  "problems": [],
+  "n_problems": 0,
+  "billed_usd_recomputed": 7.780761,
+  "state_spent_usd": 7.780761000000009
+ },
+ "ledger": {
+  "e17e3a15c8854af3c1f05cf5c891c8dbdda0fd16d57666e3a0d721f82dab721a": {
+   "live_calls": 2502,
+   "live_spent_usd": 8.158677000000012
+  }
+ },
+ "cumulative_recomputed_usd": 8.158677,
+ "determinism_preflight_vs_main": {
+  "pairs": 174,
+  "same_status": 174,
+  "same_status_and_value": 174,
+  "same_correctness": 174
+ },
+ "credential_hits": [
+  "samples/experiment-005/005d/frontier/scripts/verify_live.py"
+ ]
+}

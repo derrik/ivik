@@ -1,27 +1,31 @@
 # Chronicle frontier tournament status
 
-The frontier study is awaiting authorized execution. Run these commands from the
-repository root. Use the same `IVIK_HOME` for the mock checks and the live runs.
-The main stage requires the pinned Qwen3 tokenizer.
+**COMPLETE** (2026-12-05).
 
-Complete a mock pipeline check for each stage.
+| Run | Stage | Calls | Billed | Replay |
+|---|---|---|---|---|
+| `cf-0003` | live preflight | 174/174 | $0.377916 | verified |
+| `cf-0004` | live main | 2328/2328 | $7.780761 | verified |
+| **Total** | | | **$8.158677 of $10.00** | |
 
-```sh
-python3 ivik.py run-frontier --chronicle --stage preflight --provider mock
-python3 ivik.py run-frontier --chronicle --stage main --provider mock
-```
+- **Results:** `RESULTS-FRONTIER.md`.
+- **Deviations:** `DEVIATIONS-FRONTIER.md`. F1 is an execution-blocking
+  endpoint defect, fixed in `ivik/runner/chronicle.py` with a regression
+  test.
+- **Mock implementation tests:** `cf-0001` and `cf-0002`.
 
-With authorization and `IVIK_LLM_API_KEY` set in the operator's environment,
-run the preflight before proceeding to the main stage.
-
-```sh
-python3 ivik.py run-frontier --chronicle --stage preflight --provider anthropic-messages --live
-python3 ivik.py run-frontier --chronicle --stage main --provider anthropic-messages --live
-```
-
-To resume an interrupted live run, replace `cf-NNNN` with its ID from
-`python3 ivik.py list-runs --chronicle`.
+Commands, run from the repository root. Use the embeddings interpreter, because
+the system `python3` lacks `tokenizers`; see F2.
 
 ```sh
-python3 ivik.py run-frontier --chronicle --resume cf-NNNN --provider anthropic-messages --live
+export IVIK_HOME=~/.local/share/ivik/exp005d IVIK_MODEL_DIR=~/.local/share/ivik/models
+PY=~/.local/share/ivik/embeddings-venv/bin/python
+$PY ivik.py list-runs --chronicle
+$PY ivik.py replay-frontier --chronicle cf-0004
+$PY ivik.py export-results --chronicle cf-0004 --out samples/experiment-005/005d/frontier/results
+$PY samples/experiment-005/005d/frontier/scripts/verify_live.py --home "$IVIK_HOME/chronicle" \
+  --preflight cf-0003 --main cf-0004 --out samples/experiment-005/005d/frontier/results/independent
 ```
+
+Re-running a live stage spends money against the same ledger; it is not
+needed.

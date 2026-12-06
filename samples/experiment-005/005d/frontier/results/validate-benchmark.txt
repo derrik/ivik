@@ -1,0 +1,10 @@
+CHECK protocol pass schema=ivik.chronicle-frontier/v1 model=claude-sonnet-4-6 worlds=10 arms=9 contrasts=6
+CHECK candidate_sources pass sha256=f7387f9f5a46b943f8b477326035953516c6be863d99641b40ebbd7709e3d2b2
+CHECK worlds pass worlds=10
+CHECK archives pass candidates=4 worlds=10 records=1160
+CHECK budgets pass records=1740
+CHECK isolation pass prompts=2560
+CHECK accounting pass answerable=240 unanswerable=50 contradictory=0
+CHECK tokenizer pass sha256=def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a
+CHECK credentials pass files=8861
+AUDIT pass

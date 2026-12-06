@@ -1,0 +1,80 @@
+{
+  "schema": "ivik.chronicle-frontier/v1",
+  "model": "claude-sonnet-4-6",
+  "provider": "anthropic-messages",
+  "input_price_per_mtok": 3.0,
+  "output_price_per_mtok": 15.0,
+  "temperature": 0,
+  "max_output_tokens": 256,
+  "response_format": "json-schema",
+  "condition": "C",
+  "worlds": [
+    "943788608",
+    "1976834704",
+    "304542492",
+    "1555995017",
+    "857601939",
+    "1092458562",
+    "1233042291",
+    "211500229",
+    "915868640",
+    "342054916"
+  ],
+  "corpus_worlds": 2,
+  "arms": [
+    "none",
+    "oracle@T256",
+    "pkg:graph-h2+hash+path@T256",
+    "pkg:hybrid-graph-hash-h2+bm25+top@T256",
+    "pkg:dense-bge-small@T256",
+    "pkg:sqlite-bm25@T256",
+    "pkg:dense-bge-small@T1024",
+    "pkg:graph-h2+hash+path@T1024",
+    "corpus"
+  ],
+  "caps": {
+    "total_usd": 10.0,
+    "preflight_usd": 0.5,
+    "main_usd": 9.0
+  },
+  "prior_spent_usd": 0.0,
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20261202
+  },
+  "raw": "samples/experiment-005/005d/evaluation/raw",
+  "manifests": "samples/experiment-005/005d/evaluation/studies",
+  "candidate_source_sha256": "f7387f9f5a46b943f8b477326035953516c6be863d99641b40ebbd7709e3d2b2",
+  "contrasts": [
+    {
+      "a": "pkg:dense-bge-small@T256",
+      "b": "pkg:graph-h2+hash+path@T256",
+      "class": "preregistered"
+    },
+    {
+      "a": "pkg:dense-bge-small@T256",
+      "b": "oracle@T256",
+      "class": "preregistered"
+    },
+    {
+      "a": "pkg:graph-h2+hash+path@T256",
+      "b": "none",
+      "class": "preregistered"
+    },
+    {
+      "a": "pkg:dense-bge-small@T1024",
+      "b": "pkg:dense-bge-small@T256",
+      "class": "preregistered"
+    },
+    {
+      "a": "pkg:graph-h2+hash+path@T1024",
+      "b": "pkg:graph-h2+hash+path@T256",
+      "class": "preregistered"
+    },
+    {
+      "a": "pkg:dense-bge-small@T256",
+      "b": "pkg:sqlite-bm25@T256",
+      "class": "exploratory"
+    }
+  ]
+}

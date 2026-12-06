@@ -78,3 +78,16 @@ class ChronicleReplayTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class LiveEndpointTest(unittest.TestCase):
+    """Regression: an unset IVIK_LLM_URL must fall back to the public endpoint."""
+
+    def test_default_and_override(self):
+        from ivik.llm.http_provider import ENDPOINTS, validate_endpoint
+        from ivik.runner.chronicle import live_endpoint
+        url = live_endpoint("anthropic-messages", {})
+        self.assertEqual(url, ENDPOINTS["anthropic-messages"])
+        validate_endpoint(url)
+        self.assertEqual(live_endpoint("anthropic-messages",
+                                       {"IVIK_LLM_URL": "http://127.0.0.1:9/x"}),
+                         "http://127.0.0.1:9/x")
