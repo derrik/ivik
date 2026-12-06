@@ -69,8 +69,59 @@ _LLM_OPTIONS = ("claims", "replay", "provider", "mock_script", "model",
                 "output_price_per_mtok", "live", "audit_sample")
 
 
+_ACQUIRE_FOREIGN = ("world", "renderer", "families", "doc_length", "claims",
+                    "replay", "provider", "model", "max_attempts",
+                    "audit_sample") + _LEVEL_OPTIONS
+
+
+def _render_acquire(args):
+    from ivik.knowledge import KnowledgeError
+    from ivik.knowledge.store import MODALITIES, acquire
+    for dest in _ACQUIRE_FOREIGN:
+        if getattr(args, dest, None) not in (None, False):
+            raise CLIError("option not allowed with --acquire: %s"
+                           % _option(dest))
+    extractor = args.extractor or "deterministic"
+    if args.corpus is None or (args.out is None and not args.estimate):
+        missing = [_option(d) for d in ("corpus", "out")
+                   if getattr(args, d) is None
+                   and not (d == "out" and args.estimate)]
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
+    if args.annotations is not None and extractor != "oracle":
+        raise CLIError("option requires --extractor oracle: --annotations")
+    if extractor not in ("deterministic", "deterministic-noid"):
+        raise CLIError("extractor not supported: %s" % extractor)
+    try:
+        path, info = acquire(args.corpus, args.out, extractor)
+    except (KnowledgeError, OSError) as exc:
+        raise CLIError(str(exc))
+    counts, update = info["modality"], info["update"]
+    return ["ACQUIRE extractor=%s documents=%d claims=%d entities=%d" % (
+                extractor, info["documents"], info["claims"], info["entities"]),
+            "MODALITY " + " ".join("%s=%d" % (m, counts[m]) for m in MODALITIES),
+            "IDENTITY merged_aliases=%d ambiguous=%d unresolved_pronouns=%d" % (
+                info["merged"], info["ambiguous"], info["unresolved"]),
+            "UPDATE added=%d changed=%d removed=%d unchanged=%d" % (
+                update["added"], update["changed"], update["removed"],
+                update["unchanged"]),
+            "REJECTED malformed=0 unprovenanced=0",
+            "STORE %s" % path]
+
+
 def _cmd_render_corpus(args):
     from ivik.render import RenderError, get_renderer, write_corpus
+    if args.acquire:
+        return _render_acquire(args)
+    if args.extractor is not None or args.corpus is not None:
+        raise CLIError("option requires --acquire: %s"
+                       % ("--extractor" if args.extractor is not None
+                          else "--corpus"))
+    if args.estimate or args.max_cost_usd is not None:
+        raise CLIError("option requires --acquire: %s"
+                       % ("--estimate" if args.estimate else "--max-cost-usd"))
+    if args.renderer is None:
+        args.renderer = "template"
     if args.renderer == "llm":
         return _render_llm(args)
     missing = [_option(d) for d in ("world", "out") if getattr(args, d) is None]
@@ -503,8 +554,42 @@ def _cmd_fetch_model(args):
     return [line]
 
 
+def _search_knowledge(args):
+    from ivik.knowledge import KnowledgeError
+    from ivik.knowledge.store import search
+    for dest in ("corpus", "retriever", "query", "depth", "token_budget",
+                 "max_expansions", "trace"):
+        if getattr(args, dest) is not None:
+            raise CLIError("option not allowed with --knowledge: %s"
+                           % _option(dest))
+    if args.entity is None:
+        raise CLIError("the following arguments are required: --entity")
+    via = None
+    if args.via is not None:
+        via = args.via.split(",")
+    try:
+        return search(args.knowledge, args.entity, args.as_of, via,
+                      args.established_only)
+    except KnowledgeError as exc:
+        raise CLIError(str(exc))
+
+
 def _cmd_search_corpus(args):
     from ivik.retrieval import registry
+    if args.knowledge is not None:
+        return _search_knowledge(args)
+    for dest in ("entity", "via"):
+        if getattr(args, dest) is not None:
+            raise CLIError("option requires --knowledge: %s" % _option(dest))
+    if args.established_only:
+        raise CLIError("option requires --knowledge: --established-only")
+    missing = [_option(d) for d in ("corpus", "retriever", "query", "as_of")
+               if getattr(args, d) is None]
+    if missing:
+        raise CLIError("the following arguments are required: %s"
+                       % ", ".join(missing))
+    if args.depth is None:
+        args.depth = 8
     from ivik.runner.process import CandidateProcess, WorkerError
     name = args.retriever
     if not registry.is_retriever(name):
@@ -929,7 +1014,12 @@ def build_parser():
     p = sub.add_parser("render-corpus", help="render a world to Markdown")
     p.add_argument("--world")
     p.add_argument("--out")
-    p.add_argument("--renderer", default="template")
+    p.add_argument("--renderer")
+    p.add_argument("--acquire", action="store_true")
+    p.add_argument("--corpus")
+    p.add_argument("--extractor")
+    p.add_argument("--estimate", action="store_true")
+    p.add_argument("--max-cost-usd", type=float)
     p.add_argument("--annotations")
     p.add_argument("--families")
     p.add_argument("--doc-length")
@@ -1008,11 +1098,15 @@ def build_parser():
 
     p = sub.add_parser("search-corpus",
                        help="run one retriever query over a corpus directory")
-    p.add_argument("--corpus", required=True)
-    p.add_argument("--retriever", required=True)
-    p.add_argument("--query", required=True)
-    p.add_argument("--as-of", type=int, required=True)
-    p.add_argument("--depth", type=int, default=8)
+    p.add_argument("--corpus")
+    p.add_argument("--retriever")
+    p.add_argument("--query")
+    p.add_argument("--as-of", type=int)
+    p.add_argument("--depth", type=int)
+    p.add_argument("--knowledge")
+    p.add_argument("--entity")
+    p.add_argument("--via")
+    p.add_argument("--established-only", action="store_true")
     p.add_argument("--token-budget", type=int,
                    help="pathfinders: maximum words of selected evidence")
     p.add_argument("--max-expansions", type=int,
