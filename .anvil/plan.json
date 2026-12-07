@@ -3,7 +3,7 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Knowledge acquisition core: Unicode identity, hedging, queries and maintenance",
+      "title": "Frozen CPU study infrastructure",
       "tasks": [
         "T1",
         "T2"
@@ -11,134 +11,75 @@
     },
     {
       "id": "M2",
-      "title": "LLM-assisted extraction and gold-standard acquisition scoring",
+      "title": "Weaver comparison and findings",
       "tasks": [
-        "T3",
-        "T4"
-      ]
-    },
-    {
-      "id": "M3",
-      "title": "Comprehension study, findings and Anvil recovery design",
-      "tasks": [
-        "T5"
+        "T3"
       ]
     }
   ],
   "tasks": [
     {
       "id": "T1",
-      "title": "Knowledge store, deterministic Unicode/hedging extractor, render-corpus --acquire and search-corpus --knowledge",
+      "title": "Freeze the experiment protocol",
       "kind": "implement",
-      "description": "Create package ivik/knowledge/ (stdlib only): corpus.py (document/Year parsing and sentence spans per G1), grammar.py (NAME per G2 with Unicode categories and NFC/casefold keys, clause patterns G3-G5, modality detection G6, pronoun rule S1), identity.py (alias merging, canonical names, ambiguity per S1/S2, deterministic-noid variant), store.py (knowledge.json per S4/S5, deterministic ids, as-of resolution, FACT/CONFLICT/NOTE and --via PATH per S3). Wire render-corpus --acquire --corpus --out --extractor deterministic|deterministic-noid in ivik/cli.py (new options; reject foreign render-corpus options with 'option not allowed with --acquire: \u003copt\u003e'; ACQUIRE/MODALITY/IDENTITY/UPDATE/REJECTED/STORE lines; fresh build only, UPDATE added=\u003cn\u003e others 0) and search-corpus --knowledge --entity [--as-of] [--via] [--established-only], relaxing search-corpus's required options only in --knowledge mode. Write the extractor from the dev-family wording only; do not import ivik/narrative/families.py. Existing behaviour of both commands without the new modes is unchanged.",
+      "description": "Add the freeze-retrieval mode in ivik/cli.py. Require --out only for the legacy invocation and preserve its parser diagnostic. Create the mode settings, canonical config fingerprinting and digest-addressed config reader in ivik/runner/neural_config.py. Record the preregistered question strata, scoring, bounds and comparison protocol in docs/experiment-006.md.",
       "depends_on": [],
       "criteria": [
-        "AC1",
-        "AC2",
-        "AC3",
-        "AC4",
-        "AC5",
-        "AC6",
-        "AC7",
-        "AC8",
-        "AC9",
-        "AC10",
-        "AC11",
-        "AC12"
+        "AC1"
       ],
       "commands": [
-        "render-corpus",
-        "search-corpus"
+        "freeze-retrieval"
       ],
       "files": [
-        "ivik/knowledge/__init__.py",
-        "ivik/knowledge/corpus.py",
-        "ivik/knowledge/grammar.py",
-        "ivik/knowledge/identity.py",
-        "ivik/knowledge/store.py",
-        "ivik/cli.py"
+        "ivik/cli.py",
+        "ivik/runner/neural_config.py",
+        "docs/experiment-006.md"
       ]
     },
     {
       "id": "T2",
-      "title": "Incremental store maintenance (mutability)",
+      "title": "Build and verify the CPU comparison",
       "kind": "implement",
-      "description": "Extend render-corpus --acquire in ivik/knowledge/store.py and ivik/cli.py: keep a per-document extraction cache in the store directory keyed by sha256; on re-acquisition re-extract only added/changed documents, drop removed ones, rebuild identity and ids from the cache so knowledge.json is byte-identical to a fresh acquisition; print the real UPDATE counts; refuse a store built by another extractor ('store was built by extractor \u003cx\u003e') and a non-empty directory without knowledge.json ('output directory is not a knowledge store: \u003cDIR\u003e').",
+      "description": "Wire run-retrieval --neural-memory in ivik/cli.py using T1's frozen settings. Create ivik/runner/neural_memory.py for paired worlds, phase probes, scoring, resource instrumentation and reporting. Create ivik/candidates/neural_memory.py for sparse edits, frozen encoder output-weight updates and hybrid inference, and extend ivik/runner/worker.py for isolated phases and counters. Reuse Chronicle, acquisition, strict scoring and worker facilities. Verify all phases and archived artifacts on CPU.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC13",
-        "AC14"
-      ],
-      "files": [
-        "ivik/knowledge/store.py",
-        "ivik/cli.py"
-      ]
-    },
-    {
-      "id": "T3",
-      "title": "LLM-assisted extractors: mock, local, guarded frontier with offline estimate",
-      "kind": "implement",
-      "description": "Create ivik/knowledge/llm_extract.py: a fixed extraction instruction, reply parsing and validation per S5/S6 (malformed documents, unprovenanced claims), mock-llm script replay, local-llm over an OpenAI-compatible chat endpoint at IVIK_LOCAL_LLM_URL/IVIK_LOCAL_LLM_MODEL via urllib ('local model unreachable: \u003curl\u003e' on transport failure, nothing written), and frontier through the existing ivik.llm client only with --live, IVIK_LLM_API_KEY and --max-cost-usd (worst-case reservation before each call; key never written). Add --extractor mock-llm|local-llm|frontier, --mock-script, --estimate, --live, --max-cost-usd and the price options to render-corpus --acquire with the usage-1 errors and the ESTIMATE line (writes nothing, no network).",
-      "depends_on": [
-        "T1"
-      ],
-      "criteria": [
-        "AC15",
-        "AC16"
-      ],
-      "files": [
-        "ivik/knowledge/llm_extract.py",
-        "ivik/cli.py"
-      ]
-    },
-    {
-      "id": "T4",
-      "title": "Evaluator-only oracle extractor and validate-benchmark --knowledge scoring",
-      "kind": "implement",
-      "description": "Create ivik/knowledge/evaluate.py: gold units from annotations (E1), the oracle extractor building a store from them (render-corpus --acquire --extractor oracle --annotations; 'oracle extractor requires --annotations', 'option requires --extractor oracle: --annotations'), one-to-one matching and UNCERTAIN_AS_FACT (E2), identity pairs/false merges and provenance verification (E3). Wire validate-benchmark --knowledge DIR --annotations DIR --corpus DIR in ivik/cli.py with the EXTRACTION/MODALITY/UNCERTAIN_AS_FACT/IDENTITY/PROVENANCE lines and the corpus/annotation mismatch errors; validate-benchmark without --knowledge is unchanged.",
-      "depends_on": [
-        "T1"
-      ],
-      "criteria": [
-        "AC17",
-        "AC18"
-      ],
-      "commands": [
-        "validate-benchmark"
-      ],
-      "files": [
-        "ivik/knowledge/evaluate.py",
-        "ivik/cli.py"
-      ]
-    },
-    {
-      "id": "T5",
-      "title": "run-retrieval --comprehension study, 005G documentation and Anvil recovery design",
-      "kind": "implement",
-      "description": "Create ivik/runner/comprehension.py: world building (C1), the eight arms (C2) with BM25 and budget packaging (C3), completeness/interpretability/multihop metrics, EXTRACT aggregation via ivik/knowledge/evaluate.py, contrasts with world-cluster bootstrap (C4), timing-based COST lines, run dirs $IVIK_HOME/comprehension/cg-NNNN (config.json, state.json updated after each world, worlds/, report.json), --freeze (config with families, arms, token_budget, bootstrap_replicates, extractor_sha256 over ivik/knowledge sources), --config/--fresh-worlds, --resume, --stop-after and all usage-4 errors. Wire run-retrieval --comprehension in ivik/cli.py (other run-retrieval behaviour unchanged). Then run the inexpensive deterministic studies (dev seeds; frozen held-out fresh worlds) and write samples/experiment-005/005g/: README.md (design, operator commands, resumable commands), PREREGISTRATION.md, RESULTS.md (findings incl. negative results and limitations), COSTS.md (local Weaver estimates, frontier estimate within the $15 budget awaiting authorization) and ANVIL-RECOVERY.md (design: fingerprint failures; repeated identical failures across independent implementers trigger spec/test consistency adjudication instead of retries; adjudicator verdicts test-defect/spec-defect/implementation-defect/intent-ambiguity; versioned revisions; hidden tests never shown to implementers; ambiguity escalates to the human). Add the new modes to README.md.",
-      "depends_on": [
-        "T1",
-        "T4"
-      ],
-      "criteria": [
-        "AC19",
-        "AC20",
-        "AC21"
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5"
       ],
       "commands": [
         "run-retrieval"
       ],
       "files": [
-        "ivik/runner/comprehension.py",
         "ivik/cli.py",
-        "samples/experiment-005/005g/README.md",
-        "samples/experiment-005/005g/PREREGISTRATION.md",
-        "samples/experiment-005/005g/RESULTS.md",
-        "samples/experiment-005/005g/COSTS.md",
-        "samples/experiment-005/005g/ANVIL-RECOVERY.md",
-        "README.md"
+        "ivik/runner/neural_memory.py",
+        "ivik/candidates/neural_memory.py",
+        "ivik/runner/worker.py"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Add the Weaver comparison and publish the pilot",
+      "kind": "implement",
+      "description": "Extend the existing two modes with the Weaver profile. Add ivik/runner/neural_weaver.py for pinned-model preflight, bounded trusted loopback mediation and 005G.2 baseline and reader reuse. Hook it into neural_config.py and neural_memory.py and retain cache keys and replies for offline re-scoring. Add operator commands to README.md. Execute a development pilot and a feasible frozen study, prioritizing Weaver and recording actual hardware, successful runs or concrete blockers. Document interpretable tradeoffs, uncertainty, limitations, the preprint connection and next steps in docs/experiment-006.md with compact config/report artifacts under samples/experiment-006/.",
+      "depends_on": [
+        "T1",
+        "T2"
+      ],
+      "criteria": [
+        "AC6",
+        "AC7"
+      ],
+      "files": [
+        "ivik/runner/neural_weaver.py",
+        "ivik/runner/neural_config.py",
+        "ivik/runner/neural_memory.py",
+        "README.md",
+        "docs/experiment-006.md",
+        "samples/experiment-006/"
       ]
     }
   ]

@@ -1,31 +1,17 @@
-# IVIK — Experiment 005G: Comprehension
+# IVIK — Experiment 006: Neural Memory
 
-Investigate whether performing intelligent knowledge acquisition at ingestion time improves IVIK's ability to retrieve, compose and maintain knowledge from narrative information.
+Investigate whether mutable neural memory can provide a more effective knowledge mechanism than IVIK's existing external retrieval and acquired-knowledge architectures.
 
-Review the existing IVIK research, particularly Pathfinder (005E) and Chronicle (005D). Chronicle demonstrated that our connected retrieval architectures fail on narrative documents, primarily because of their entity-discovery assumptions. It also established that evidence completeness strongly predicts answering accuracy, and that identity and alias information are essential to making evidence interpretable.
+Revisit the research that originally inspired IVIK, particularly mutable inference-time memory and knowledge injection without conventional model retraining. Explore practical implementations suitable for our local hardware.
 
-Our central hypothesis is that spending intelligence once to understand information may be more effective and economical than repeatedly spending intelligence to interpret it at query time.
+Compare neural memory against our strongest raw retrieval and comprehended-knowledge baselines. Investigate factual recall, compositional reasoning, knowledge updates, deletion, interference, abstention, latency, memory consumption and computational cost.
 
-Explore deterministic extraction, local neural or LLM-assisted extraction, and optionally frontier-assisted extraction. Compare raw retrieval, normalized textual knowledge and connected knowledge representations. Determine how much benefit comes from acquisition, normalization, entity resolution and connected evidence composition independently.
+Determine whether neural memory is best understood as an alternative knowledge representation, a complementary mechanism, or an unsuitable architecture for IVIK's objectives.
 
-Investigate extraction accuracy, provenance, identity resolution, multi-hop retrieval, mutability, answering accuracy, computational requirements and amortized ingestion-versus-query costs. Include simple baselines and evaluator-only oracles to isolate failure mechanisms. Address Chronicle's finding that complete factual evidence is not necessarily interpretable evidence.
+Use our established scientific methodology, preserving reproducibility, independent evaluation, candidate isolation and architectural neutrality. Prioritize local experimentation on Weaver and keep the research bounded.
 
-Follow IVIK's established scientific methodology: reproducible experiments, independent validation, isolated candidates, development and held-out evaluation worlds, frozen configurations, matched budgets and transparent reporting of negative results.
+Design, implement and verify the appropriate experimental infrastructure. Execute feasible experiments and document findings, limitations and recommended next steps.
 
-Prioritize local execution on Weaver (RTX 4070 Ti SUPER, 16 GB VRAM, 64 GB RAM). Prepare cost estimates for optional paid experiments, targeting a combined $15 research budget, but require separate authorization before spending.
+The objective is discovery, not proving that neural memory works.
 
-Preserve historical experiments and architectural neutrality. Keep this investigation bounded so we can proceed to Neural Memory afterward.
-
-Design, implement and independently verify the experimental infrastructure. Execute inexpensive experiments where practical, prepare resumable commands for remaining experiments, and document findings, limitations and recommended next steps under `samples/experiment-005/005g/`.
-
-The objective is scientific discovery, not validating a predetermined architecture.
-
---- Appended update ---
-
-The tests are closer to our intent. Support Unicode entity names, and distinguish hedged claims from asserted facts. Preserve uncertain information where the representation supports it, but do not treat it as established knowledge.
-
-Reconcile the specification and acceptance tests accordingly, preserving the independence of verification. Resume the mission if possible; otherwise resubmit.
-
-Separately, investigate Anvil's failure-recovery mechanism. Repeated identical failures across independent implementers should trigger specification/test consistency adjudication rather than unconditional retries. Preserve hidden-test isolation, version all revisions, and escalate genuine intent ambiguities to the human.
-
-Design the appropriate mechanism rather than hardcoding a solution to these two failures.
+Please review ./docs/preprints202611.3172.v1.pdf for more context / inspiration
