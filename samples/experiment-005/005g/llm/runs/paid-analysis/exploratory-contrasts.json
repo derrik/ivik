@@ -1,0 +1,8 @@
+{"contrasts": [
+ {"name": "X_reader_bm25", "kind": "answer", "metric": "accuracy", "first": ["ga-0007", "raw-bm25"], "second": ["ga-0003", "raw-bm25"], "prediction": "two-sided"},
+ {"name": "X_reader_bge", "kind": "answer", "metric": "accuracy", "first": ["ga-0007", "raw-bge"], "second": ["ga-0003", "raw-bge"], "prediction": "two-sided"},
+ {"name": "X_reader_store", "kind": "answer", "metric": "accuracy", "first": ["ga-0007", "connected-local-llm"], "second": ["ga-0003", "connected-local-llm"], "prediction": "two-sided"},
+ {"name": "X_lenient_R1", "kind": "answer", "metric": "lenient", "first": ["ga-0007", "connected-local-llm"], "second": ["ga-0007", "raw-bm25"], "prediction": "two-sided"},
+ {"name": "X_lenient_R2", "kind": "answer", "metric": "lenient", "first": ["ga-0007", "connected-local-llm"], "second": ["ga-0007", "raw-bge"], "prediction": "two-sided"},
+ {"name": "X_best_vs_frontier_reader_bge", "kind": "answer", "metric": "accuracy", "first": ["ga-0006", "connected-frontier"], "second": ["ga-0007", "raw-bge"], "prediction": "two-sided"}
+]}

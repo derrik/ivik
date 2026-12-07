@@ -1,0 +1,9 @@
+ACQUISITION ga-0005 families=dev worlds=1 budget=256 reader=local protocol=development
+WORLD 4 documents=55 questions=70 answerable=56
+EXTRACT frontier precision=0.993 recall=0.976 recall_shared=0.983 uncertain_as_fact=0 identity=1.000 false_merges=0 provenance=290/290 unprovenanced=0 ungrounded=0 malformed=0 live_calls=55 out_tokens=19874 cost_usd=0.6408
+ARM normalized-frontier complete=0.518 factual=0.571 interpretable=0.571 multihop_factual=0.105 mean_tokens=224.0 accuracy=0.571 lenient=0.571 abstention=0.857 overall=0.629
+ARM connected-frontier complete=0.625 factual=0.679 interpretable=0.679 multihop_factual=0.368 mean_tokens=220.7 accuracy=0.661 lenient=0.661 abstention=0.857 overall=0.700
+PACKAGE T=1024 normalized-frontier complete=0.589 factual=0.643 interpretable=0.643 multihop_factual=0.158 mean_tokens=1001.6
+PACKAGE T=1024 connected-frontier complete=0.750 factual=0.804 interpretable=0.804 multihop_factual=0.632 mean_tokens=943.2
+STATUS complete
+REPORT /home/derrik/.local/share/ivik/exp005g2/acquisition/ga-0005/report.json

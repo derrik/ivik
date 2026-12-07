@@ -17,7 +17,9 @@ learned store then deliver the retrieval and answering gains that gold
   held-out world existed.
 
 Intervals are 95% world-cluster percentile bootstraps (5,000 replicates,
-seed 20261207). **No paid model was used. Spend: $0.**
+seed 20261207). The local study cost $0. The paid frontier arms (P0–P2,
+$11.47, authorized by the owner) are reported in
+[Paid frontier arms](#paid-frontier-arms-p0p2-authorized-1147) below.
 
 Dev-pilot results and prompt development are in `DEV-PILOT.md`. Deviations
 from the 005G.1 protocol are in `DEVIATIONS-LLM.md`.
@@ -49,6 +51,11 @@ In plain terms:
 4. **A residual gap to gold acquisition remains.** It is −7.0 points
    (H8). On the dev pilot the same contrast was −1.4 [−3.6, +1.4]. The gap
    appears on held-out wording, where extraction is weaker.
+5. **Paid arms (below) qualify both findings.**
+   - Frontier extraction nearly closes the residual gap: −1.6 points, an
+     inconclusive interval.
+   - A frontier reader shrinks the store's answer advantage over raw
+     retrieval to a non-significant +4.1 to +7.3 points.
 
 ## Extraction quality (held-out, pooled over 10 worlds)
 
@@ -281,10 +288,8 @@ presentation. It was not measured.
   The held-out families vary wording, not world structure. Nothing here
   establishes behaviour on natural text.
 - **The local model is also the reader.** The extractor and the reader
-  are the same model. Normalized statements may suit this reader in
-  particular. P2 in `COSTS-LLM.md` (frontier reader, awaiting
-  authorization) would test whether the presentation advantage survives
-  another reader.
+  are the same model. P2 tested a stronger reader: the store's answer
+  advantage shrank and lost significance (see the paid arms).
 - **The prompt was tuned on dev worlds.** Seeds 1–3, three revisions,
   disclosed in the preregistration. Held-out wording was never seen. The
   dev-to-held-out drop (about 5 points of recall) is the honest
@@ -305,6 +310,141 @@ presentation. It was not measured.
   harmless duplicates.
 - **Budget.** Readers saw T = 256 packages only. T = 1024 is
   package-level and exploratory.
-- **Frontier arms not run.** Every frontier comparison awaits the
-  owner's authorization (`COSTS-LLM.md`). The "frontier" rows of the
-  design are therefore empty, and nothing is claimed about them.
+- **Frontier arms are smaller.** P2 read only three arms. The frontier
+  reader was not run on the gold-store or frontier-store arms, so
+  extractor quality is compared only under the local reader.
+- **The frontier extractor used a prompt tuned for the local model.**
+  The prompt was not adapted to it. That gives it no advantage, but it
+  may understate it.
+
+## Paid frontier arms (P0–P2; authorized; $11.47)
+
+These were preregistered in `PREREGISTRATION-PAID.md` and frozen and
+committed (7c7018b70) before any held-out paid call.
+
+- **Model:** `claude-sonnet-4-6`, temperature 0, structured output.
+- **Prompt:** the same frozen v4 extraction prompt, and the same Chronicle
+  reader prompt.
+- **Worlds:** both held-out stages reuse the 10 worlds of ga-0003, so
+  every row is paired with the local run's row for the same question.
+- **Archives:** `runs/paid-p0-dev/`, `runs/paid-p1-extract/`,
+  `runs/paid-p2-read/`, `runs/paid-analysis/`.
+
+### P1: frontier extraction, read by the local reader (run ga-0006)
+
+| Extractor | Precision | Recall | Identity | False merges | UNCERTAIN_AS_FACT | Provenance | Name drift |
+|---|---|---|---|---|---|---|---|
+| local-llm (ga-0003) | 0.933 [0.923, 0.942] | 0.911 [0.895, 0.927] | 0.967 | 0 | 0 | 2,894/2,894 | 15 entities in 6 worlds |
+| **frontier** | **0.982** [0.978, 0.987] | **0.947** [0.936, 0.957] | 1.000 | 0 | 0 | 2,856/2,856 | none |
+
+| Arm (local reader) | Factual | Multi-hop factual | Accuracy | Lenient | Abstention | Overall |
+|---|---|---|---|---|---|---|
+| normalized-frontier | 0.602 | 0.079 | 0.595 | 0.598 | 0.864 | 0.649 |
+| **connected-frontier** | 0.714 | 0.395 | **0.679** | 0.682 | 0.850 | 0.713 |
+| connected-local-llm (ga-0003) | 0.698 | 0.411 | 0.625 | 0.650 | 0.900 | 0.680 |
+| connected-oracle (ga-0003) | 0.729 | 0.416 | 0.695 | 0.700 | 0.893 | 0.734 |
+
+| # | Contrast | Delta | 95% CI | Prediction | Verdict |
+|---|---|---|---|---|---|
+| F1 | recall, frontier − local-llm | +0.036 | +0.024, +0.049 | two-sided | Described: frontier higher |
+| F2 | precision, frontier − local-llm | +0.050 | +0.040, +0.059 | two-sided | Described: frontier higher |
+| F3 | accuracy, connected-frontier − connected-local-llm | +0.054 | +0.020, +0.096 | two-sided | Described: frontier higher |
+| F4 | accuracy, connected-frontier − connected-oracle | −0.016 | −0.037, +0.000 | two-sided | Inconclusive (not evidence of equivalence) |
+| F5 | accuracy, connected-frontier − raw-bge | +0.123 | +0.087, +0.159 | > 0 | **Supported** |
+
+**Extraction errors.** The frontier extractor fixed most of the local
+model's held-out errors:
+- no reversed aliases, so no name drift;
+- no reversed duplicates of symmetric relations (2 false `trades_with`
+  claims, against 66);
+- almost no `located_on`/`member_of` confusions.
+
+What remains:
+- `lives_in` (58 missed, 29 false) and `holds_office` (39 missed);
+- 30 claims labelled "denied" where gold has 10.
+
+No uncertain statement was stored as a fact. The local reader answered
+365 of 400 interpretable frontier packages correctly (0.913), against
+0.919 for the gold store.
+
+**Under the local reader, a frontier-extracted store comes within 1.6
+points of gold acquisition.** F4's interval reaches zero but does not
+cross it: it is not evidence that the two are equal. With local
+extraction the gap was 7.0 points.
+
+### P2: frontier reader on raw retrieval and the local store (run ga-0007)
+
+| Arm (frontier reader) | Factual | Accuracy | Lenient | Multi-hop accuracy | Abstention | Overall | Local reader accuracy (ga-0003) |
+|---|---|---|---|---|---|---|---|
+| raw-bm25 | 0.666 | 0.602 | 0.654 | 0.342 | 0.743 | 0.630 | 0.511 |
+| raw-bge | 0.723 | 0.634 | 0.686 | 0.374 | 0.629 | 0.633 | 0.555 |
+| connected-local-llm | 0.698 | **0.675** | 0.700 | 0.442 | 0.814 | 0.703 | 0.625 |
+
+| # | Contrast (frontier reader) | Delta | 95% CI | Prediction | Verdict |
+|---|---|---|---|---|---|
+| R1 | accuracy, connected-local-llm − raw-bm25 | +0.073 | −0.005, +0.152 | > 0 | **Not supported** |
+| R2 | accuracy, connected-local-llm − raw-bge | +0.041 | −0.021, +0.105 | two-sided | Inconclusive |
+
+**The learned store's answer advantage depends on the reader.** With the
+local reader it was +11.4 points over BM25 (H4) and +7.0 over BGE (H5),
+both clear of zero. With the frontier reader it is +7.3 and +4.1, and
+both intervals include zero. That is not evidence that the store and raw
+retrieval are equivalent under this reader: the intervals also allow
+gains of up to 15 and 10 points.
+
+Exploratory, matched rows (`runs/paid-analysis/`):
+
+| Reader effect (frontier − local), accuracy | Delta | 95% CI |
+|---|---|---|
+| raw-bm25 | +0.091 | +0.059, +0.125 |
+| raw-bge | +0.079 | +0.052, +0.100 |
+| connected-local-llm | +0.050 | +0.039, +0.061 |
+
+| Accuracy given interpretable evidence | Local reader | Frontier reader |
+|---|---|---|
+| raw-bm25 | 0.702 | 308/373 = 0.826 |
+| raw-bge | 0.723 | 333/405 = 0.822 |
+| connected-local-llm | 0.862 | 363/391 = 0.928 |
+
+- **The stronger reader gains more from raw sentences than from
+  normalized statements.** It resolves pronouns and distractors that the
+  local reader could not. The presentation advantage narrows from about
+  14 to about 10 points but does not vanish.
+- **The store's remaining weaknesses are in what it delivers.** Corrections
+  scored 23/50, against 44/50 for raw BGE, and composition 11/50 against
+  18/50. These do not improve with the reader.
+- **Both upgrades together still beat a stronger reader alone.** The
+  frontier-extracted store, read by the *local* model, against raw BGE
+  read by the *frontier* model: +0.045 [+0.005, +0.084] (exploratory,
+  cross-reader).
+
+### Paid cost against estimate
+
+| Stage | Calls | Estimate | Actual | Per unit |
+|---|---|---|---|---|
+| P0, dev world 4 extraction | 55 | $0.73 | $0.641 | $0.0117 per document |
+| P1, 10 held-out worlds extraction | 550 | $7.46 | $6.478 | $0.648 per world; 2,080 input and 369 output tokens per document; 4.35 s per document |
+| P2, 3 arms × 700 questions | 2,100 | $4.74 | $4.348 | $0.145 per arm-world; 614 input and 15 output tokens per call; 0.91 s per call |
+| **Total** | 2,705 | $12.93 | **$11.47** | ceiling $15.00, never approached |
+
+No call failed, was retried, was refused by the budget guard, or was
+truncated. All 2,100 reader replies parsed.
+
+### Paid-arm integrity
+
+- **Cache replays.** Each paid run was replayed from the cache with
+  `IVIK_LLM_API_KEY` removed from the environment (ga-0008, ga-0009,
+  ga-0010).
+  - Every result row and report line is identical. Only the live/cached
+    flags and wall times differ.
+  - The ledger was unchanged by the replays.
+- **Independent verifier.**
+  - P1: 1,400/1,400 rows and 2,856/2,856 frontier claims, each found in
+    its own cached reply.
+  - P2: 2,100/2,100 rows.
+  - 0 credential hits in the runs, the cache or the archive.
+- **Verifier fix.** The verifier first checked frontier claims against
+  the *local* model's cached replies, a bug in the script. 2,796 of the
+  2,856 claims happened to match. It now rebuilds each store's own
+  request. `archive_run.py` had the same gap and now archives frontier
+  extraction replies. The local runs re-verify unchanged.

@@ -1,0 +1,258 @@
+{
+  "arms": [
+    {
+      "abstention": 0.8642857142857143,
+      "accuracy": 0.5946428571428571,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          223,
+          19
+        ],
+        "interpretable": [
+          337,
+          314
+        ]
+      },
+      "accuracy_lenient": 0.5982142857142857,
+      "answerable": 560,
+      "arm": "normalized-frontier",
+      "complete": 0.5625,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.6625,
+          "factual": 0.6982142857142857,
+          "interpretable": 0.6982142857142857,
+          "mean_tokens": 997.2,
+          "multihop_factual": 0.22631578947368422
+        }
+      },
+      "factual": 0.6017857142857143,
+      "interpretable": 0.6017857142857143,
+      "malformed": 0,
+      "mean_tokens": 232.82142857142858,
+      "mean_tokens_all": 232.75714285714287,
+      "multihop_accuracy": 0.16842105263157894,
+      "multihop_complete": 0.07368421052631578,
+      "multihop_factual": 0.07894736842105263,
+      "multihop_interpretable": 0.07894736842105263,
+      "overall": 0.6485714285714286,
+      "package_ms_per_question": 0.1455765211306113,
+      "questions": 700,
+      "read_cost_usd": 0.0,
+      "read_input_tokens": 276033,
+      "read_latency_ms_mean": 693.5517142857143,
+      "read_output_tokens": 8660,
+      "setup_ms": 19.1426370292902,
+      "unavailable": 140
+    },
+    {
+      "abstention": 0.85,
+      "accuracy": 0.6785714285714286,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          160,
+          15
+        ],
+        "interpretable": [
+          400,
+          365
+        ]
+      },
+      "accuracy_lenient": 0.6821428571428572,
+      "answerable": 560,
+      "arm": "connected-frontier",
+      "complete": 0.675,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.8,
+          "factual": 0.8375,
+          "interpretable": 0.8375,
+          "mean_tokens": 919.6464285714286,
+          "multihop_factual": 0.6368421052631579
+        }
+      },
+      "factual": 0.7142857142857143,
+      "interpretable": 0.7142857142857143,
+      "malformed": 0,
+      "mean_tokens": 229.4232142857143,
+      "mean_tokens_all": 229.93,
+      "multihop_accuracy": 0.4473684210526316,
+      "multihop_complete": 0.3894736842105263,
+      "multihop_factual": 0.39473684210526316,
+      "multihop_interpretable": 0.39473684210526316,
+      "overall": 0.7128571428571429,
+      "package_ms_per_question": 0.10976974474033341,
+      "questions": 700,
+      "read_cost_usd": 0.0,
+      "read_input_tokens": 273811,
+      "read_latency_ms_mean": 694.316,
+      "read_output_tokens": 8689,
+      "setup_ms": 0.010329997166991234,
+      "unavailable": 140
+    }
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "contrasts": [],
+  "extraction": [
+    {
+      "calls_live": 550,
+      "claims": 2856,
+      "claims_proposed": 2865,
+      "cost_usd": 6.478353,
+      "documents": 550,
+      "entities": 532,
+      "extracted": 2856,
+      "extractor": "frontier",
+      "false_merges": 0,
+      "gold": 2963,
+      "gold_shared": 2315,
+      "identity": 1.0,
+      "identity_pairs": 150,
+      "identity_resolved": 150,
+      "input_tokens": 1144121,
+      "invalid": 0,
+      "latency_ms": 2389996.0889903307,
+      "malformed": 0,
+      "matched": 2806,
+      "matched_shared": 2209,
+      "modality_asserted": [
+        2903,
+        2783,
+        2754
+      ],
+      "modality_denied": [
+        10,
+        30,
+        10
+      ],
+      "modality_disputed": [
+        20,
+        20,
+        20
+      ],
+      "modality_hedged": [
+        10,
+        11,
+        10
+      ],
+      "modality_quoted": [
+        20,
+        12,
+        12
+      ],
+      "output_tokens": 203066,
+      "precision": 0.9824929971988795,
+      "precision_ci95": [
+        0.9781690140845071,
+        0.9868512110726644
+      ],
+      "provenance_claims": 2856,
+      "provenance_verified": 2856,
+      "recall": 0.9470131623354708,
+      "recall_ci95": [
+        0.9362778152393796,
+        0.9565070802427512
+      ],
+      "recall_shared_predicates": 0.9542116630669546,
+      "recall_shared_predicates_ci95": [
+        0.9407695633376567,
+        0.964935064935065
+      ],
+      "truncated": 0,
+      "uncertain_as_fact": 0,
+      "ungrounded": 0,
+      "unprovenanced": 9,
+      "wall_ms": 2390733.9580959817,
+      "worlds": 10
+    }
+  ],
+  "families": "heldout",
+  "protocol": "frozen",
+  "reader": "local",
+  "run": "ga-0006",
+  "schema": "ivik.acquisition-report/v1",
+  "seeds": [
+    929865224,
+    2034816713,
+    421324498,
+    1940913030,
+    891808010,
+    1412938565,
+    1388820620,
+    230438194,
+    749442915,
+    865765007
+  ],
+  "token_budget": 256,
+  "worlds": [
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 929865224
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 2034816713
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 421324498
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1940913030
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 891808010
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1412938565
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1388820620
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 230438194
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 749442915
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 865765007
+    }
+  ]
+}

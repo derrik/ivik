@@ -1,0 +1,253 @@
+{
+  "spec": {
+    "contrasts": [
+      {
+        "name": "F1",
+        "kind": "extraction",
+        "metric": "recall",
+        "first": [
+          "P1",
+          "frontier"
+        ],
+        "second": [
+          "ga-0003",
+          "local-llm"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "F2",
+        "kind": "extraction",
+        "metric": "precision",
+        "first": [
+          "P1",
+          "frontier"
+        ],
+        "second": [
+          "ga-0003",
+          "local-llm"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "F3",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "P1",
+          "connected-frontier"
+        ],
+        "second": [
+          "ga-0003",
+          "connected-local-llm"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "F4",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "P1",
+          "connected-frontier"
+        ],
+        "second": [
+          "ga-0003",
+          "connected-oracle"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "F5",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "P1",
+          "connected-frontier"
+        ],
+        "second": [
+          "ga-0003",
+          "raw-bge"
+        ],
+        "prediction": ">0"
+      },
+      {
+        "name": "R1",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "P2",
+          "connected-local-llm"
+        ],
+        "second": [
+          "P2",
+          "raw-bm25"
+        ],
+        "prediction": ">0"
+      },
+      {
+        "name": "R2",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "P2",
+          "connected-local-llm"
+        ],
+        "second": [
+          "P2",
+          "raw-bge"
+        ],
+        "prediction": "two-sided"
+      }
+    ]
+  },
+  "contrasts": [
+    {
+      "name": "F1",
+      "kind": "extraction",
+      "metric": "recall",
+      "first": [
+        "ga-0006",
+        "frontier"
+      ],
+      "second": [
+        "ga-0003",
+        "local-llm"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.03577455281808977,
+      "ci95": [
+        0.02434900236726412,
+        0.04919137466307277
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "F2",
+      "kind": "extraction",
+      "metric": "precision",
+      "first": [
+        "ga-0006",
+        "frontier"
+      ],
+      "second": [
+        "ga-0003",
+        "local-llm"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.049528242534055744,
+      "ci95": [
+        0.0395197292276569,
+        0.05924698961301589
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "F3",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0006",
+        "connected-frontier"
+      ],
+      "second": [
+        "ga-0003",
+        "connected-local-llm"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.05357142857142857,
+      "ci95": [
+        0.019642857142857142,
+        0.09642857142857143
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "F4",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0006",
+        "connected-frontier"
+      ],
+      "second": [
+        "ga-0003",
+        "connected-oracle"
+      ],
+      "prediction": "two-sided",
+      "delta": -0.01607142857142857,
+      "ci95": [
+        -0.0375,
+        0.0
+      ],
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "name": "F5",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0006",
+        "connected-frontier"
+      ],
+      "second": [
+        "ga-0003",
+        "raw-bge"
+      ],
+      "prediction": ">0",
+      "delta": 0.12321428571428572,
+      "ci95": [
+        0.0875,
+        0.15892857142857142
+      ],
+      "verdict": "supported",
+      "worlds": 10
+    },
+    {
+      "name": "R1",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0007",
+        "connected-local-llm"
+      ],
+      "second": [
+        "ga-0007",
+        "raw-bm25"
+      ],
+      "prediction": ">0",
+      "delta": 0.07321428571428572,
+      "ci95": [
+        -0.005357142857142857,
+        0.15178571428571427
+      ],
+      "verdict": "not supported",
+      "worlds": 10
+    },
+    {
+      "name": "R2",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0007",
+        "connected-local-llm"
+      ],
+      "second": [
+        "ga-0007",
+        "raw-bge"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.04107142857142857,
+      "ci95": [
+        -0.02142857142857143,
+        0.10535714285714286
+      ],
+      "verdict": "inconclusive",
+      "worlds": 10
+    }
+  ]
+}

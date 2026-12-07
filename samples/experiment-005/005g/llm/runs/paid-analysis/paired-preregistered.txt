@@ -1,0 +1,7 @@
+PAIRED F1 recall ga-0006:frontier - ga-0003:local-llm delta=+0.036 ci=+0.024,+0.049 worlds=10 first higher
+PAIRED F2 precision ga-0006:frontier - ga-0003:local-llm delta=+0.050 ci=+0.040,+0.059 worlds=10 first higher
+PAIRED F3 accuracy ga-0006:connected-frontier - ga-0003:connected-local-llm delta=+0.054 ci=+0.020,+0.096 worlds=10 first higher
+PAIRED F4 accuracy ga-0006:connected-frontier - ga-0003:connected-oracle delta=-0.016 ci=-0.037,+0.000 worlds=10 inconclusive
+PAIRED F5 accuracy ga-0006:connected-frontier - ga-0003:raw-bge delta=+0.123 ci=+0.087,+0.159 worlds=10 supported
+PAIRED R1 accuracy ga-0007:connected-local-llm - ga-0007:raw-bm25 delta=+0.073 ci=-0.005,+0.152 worlds=10 not supported
+PAIRED R2 accuracy ga-0007:connected-local-llm - ga-0007:raw-bge delta=+0.041 ci=-0.021,+0.105 worlds=10 inconclusive

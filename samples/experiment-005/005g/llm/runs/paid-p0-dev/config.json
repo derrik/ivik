@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "normalized-frontier",
+    "connected-frontier"
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "exploratory_budgets": [
+    1024
+  ],
+  "extract_prompt_sha256": "c5f72761db7697c171b4db0ab6f907a538c9776729b4f39b397e0b4c0b9a020a",
+  "extract_prompt_version": "005g2-extract-v4",
+  "families": "dev",
+  "local_model": {
+    "build": "b0-fac2b1567",
+    "model_bytes": 36007915136,
+    "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "model_sha256": "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea",
+    "n_ctx": 131072
+  },
+  "protocol": "development",
+  "reader": "local",
+  "run": "ga-0005",
+  "schema": "ivik.acquisition-run/v1",
+  "seeds": [
+    4
+  ],
+  "sources_sha256": "9dac5b2e5e5081de43a8a65e60f8dd1a2ae1328f89fadf3db533b6050f5b30b2",
+  "token_budget": 256,
+  "tokenizer_sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+}

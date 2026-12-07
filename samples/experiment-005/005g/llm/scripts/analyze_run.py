@@ -12,7 +12,7 @@ Writes OUT_DIR/analysis-<run>.json and prints Markdown tables:
   - extraction misses and false claims by predicate (local-llm);
   - descriptive paired contrasts with world-cluster intervals.
 
-Usage: analyze_run.py IVIK_HOME RUN_ID OUT_DIR
+Usage: analyze_run.py IVIK_HOME RUN_ID OUT_DIR [EXTRACTOR, default local-llm]
 """
 
 import collections
@@ -31,7 +31,7 @@ def load(path):
         return json.load(handle)
 
 
-def main(home, run_id, out_dir):
+def main(home, run_id, out_dir, extractor="local-llm"):
     from ivik.acquisition.study import bootstrap
     from ivik.knowledge.evaluate import (_match, _match_all, gold_units,
                                          compared_predicate, load_annotations)
@@ -68,7 +68,7 @@ def main(home, run_id, out_dir):
     misses, false = collections.Counter(), collections.Counter()
     for seed in config["seeds"]:
         world = os.path.join(run, "worlds", str(seed))
-        store_path = os.path.join(world, "store-local-llm", "knowledge.json")
+        store_path = os.path.join(world, "store-" + extractor, "knowledge.json")
         if not os.path.isfile(store_path):
             continue
         store = load(store_path)
@@ -115,7 +115,8 @@ def main(home, run_id, out_dir):
     out["predicates"] = {"misses": dict(misses.most_common()),
                          "false": dict(false.most_common())}
     # Descriptive paired contrasts (exploratory).
-    pairs = [("lenient", "connected-local-llm", "raw-bm25"),
+    pairs = [("strict", "connected-frontier", "normalized-frontier"),
+             ("lenient", "connected-local-llm", "raw-bm25"),
              ("lenient", "connected-local-llm", "raw-bge"),
              ("lenient", "connected-local-llm", "connected-oracle"),
              ("strict", "raw-bge", "raw-bm25"),
@@ -161,4 +162,4 @@ def main(home, run_id, out_dir):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

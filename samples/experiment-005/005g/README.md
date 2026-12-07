@@ -1,11 +1,17 @@
 # Experiment 005G — Comprehension: ingestion-time knowledge acquisition
 
-> **005G.2 status (local, $0).** A local LLM extractor (Qwen4-35B-A3B)
-> recovered 91% of held-out gold units with 0.93 precision, where the
-> grammar recovered none. Its connected store answered 11.4 points more
-> accurately than raw BM25 and 7.0 more than raw BGE, and 7.0 below the
-> gold store. See `llm/RESULTS-LLM.md`. Paid frontier arms await
-> authorization (`llm/COSTS-LLM.md`).
+> **005G.2 status.** On 10 fresh held-out worlds, where the grammar
+> extracted nothing:
+> - **Local extraction** (Qwen4-35B-A3B, $0) recovered 91% of gold units at
+>   0.93 precision.
+> - **Frontier extraction** (Sonnet 4.6) recovered 95% at 0.98 precision.
+> - **With the local reader**, connected learned stores beat raw BGE by 7.0
+>   points (local extraction) and 12.3 points (frontier extraction). The
+>   frontier store is within 1.6 points of the gold store.
+> - **With a frontier reader**, the local store's advantage over raw
+>   retrieval shrank and lost significance (+4.1 [−2.1, +10.5] over BGE).
+>
+> Paid spend: $11.47 of the authorized $15. See `llm/RESULTS-LLM.md`.
 
 **Question.** Does building a knowledge store once, at ingestion time,
 make evidence for questions more complete and more interpretable than
@@ -133,8 +139,10 @@ python3 ivik.py validate-benchmark --knowledge <store> --annotations <gold> --co
 
 Local extraction and reading run through `run-acquisition` against the
 owner's llama.cpp server. They are free; a held-out world takes about 10
-minutes. Paid frontier stages are estimated in `llm/COSTS-LLM.md` and need
-`--live`, `--max-cost-usd` and the owner's authorization.
+minutes. Paid frontier stages (estimated and actual costs in `llm/COSTS-LLM.md`)
+need `--live`, `--max-cost-usd` and the owner's authorization. They run on
+the local run's worlds with `--config llm/frozen-heldout-paid-*.json
+--worlds-of ga-0003`.
 
 ```bash
 export IVIK_LOCAL_LLM_URL=http://127.0.0.1:8082/v1/chat/completions

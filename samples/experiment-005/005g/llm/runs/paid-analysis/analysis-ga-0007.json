@@ -1,0 +1,372 @@
+{
+  "run": "ga-0007",
+  "categories": {
+    "raw-bm25": {
+      "alias": [
+        50,
+        14
+      ],
+      "composition": [
+        50,
+        15
+      ],
+      "contradiction": [
+        50,
+        30
+      ],
+      "coreference": [
+        50,
+        19
+      ],
+      "correction": [
+        50,
+        40
+      ],
+      "direct": [
+        50,
+        37
+      ],
+      "disambiguation": [
+        50,
+        33
+      ],
+      "false_premise": [
+        50,
+        43
+      ],
+      "indirect": [
+        50,
+        29
+      ],
+      "multihop": [
+        50,
+        15
+      ],
+      "paraphrase": [
+        50,
+        38
+      ],
+      "reverse": [
+        50,
+        45
+      ],
+      "temporal": [
+        50,
+        40
+      ],
+      "unanswerable": [
+        50,
+        43
+      ]
+    },
+    "raw-bge": {
+      "alias": [
+        50,
+        16
+      ],
+      "composition": [
+        50,
+        18
+      ],
+      "contradiction": [
+        50,
+        30
+      ],
+      "coreference": [
+        50,
+        25
+      ],
+      "correction": [
+        50,
+        44
+      ],
+      "direct": [
+        50,
+        37
+      ],
+      "disambiguation": [
+        50,
+        32
+      ],
+      "false_premise": [
+        50,
+        30
+      ],
+      "indirect": [
+        50,
+        26
+      ],
+      "multihop": [
+        50,
+        17
+      ],
+      "paraphrase": [
+        50,
+        39
+      ],
+      "reverse": [
+        50,
+        46
+      ],
+      "temporal": [
+        50,
+        40
+      ],
+      "unanswerable": [
+        50,
+        43
+      ]
+    },
+    "connected-local-llm": {
+      "alias": [
+        50,
+        29
+      ],
+      "composition": [
+        50,
+        11
+      ],
+      "contradiction": [
+        50,
+        35
+      ],
+      "coreference": [
+        50,
+        47
+      ],
+      "correction": [
+        50,
+        23
+      ],
+      "direct": [
+        50,
+        41
+      ],
+      "disambiguation": [
+        50,
+        39
+      ],
+      "false_premise": [
+        50,
+        46
+      ],
+      "indirect": [
+        50,
+        39
+      ],
+      "multihop": [
+        50,
+        15
+      ],
+      "paraphrase": [
+        50,
+        41
+      ],
+      "reverse": [
+        50,
+        48
+      ],
+      "temporal": [
+        50,
+        36
+      ],
+      "unanswerable": [
+        50,
+        42
+      ]
+    }
+  },
+  "evidence": {
+    "raw-bm25": {
+      "interpretable": [
+        373,
+        308
+      ],
+      "not_factual": [
+        187,
+        29
+      ]
+    },
+    "raw-bge": {
+      "interpretable": [
+        405,
+        333
+      ],
+      "not_factual": [
+        155,
+        22
+      ]
+    },
+    "connected-local-llm": {
+      "interpretable": [
+        391,
+        363
+      ],
+      "not_factual": [
+        169,
+        15
+      ]
+    }
+  },
+  "lenient_gap": {
+    "raw-bm25": 0.05178571428571429,
+    "raw-bge": 0.05178571428571429,
+    "connected-local-llm": 0.025
+  },
+  "drift": [
+    {
+      "world": 929865224,
+      "drifted_entities": [],
+      "store_entities": 54
+    },
+    {
+      "world": 2034816713,
+      "drifted_entities": [
+        "Slaiphoark",
+        "Yaicleen",
+        "Bleepleesk",
+        "Cliglom",
+        "Snequond"
+      ],
+      "store_entities": 53
+    },
+    {
+      "world": 421324498,
+      "drifted_entities": [
+        "Naskand"
+      ],
+      "store_entities": 53
+    },
+    {
+      "world": 1940913030,
+      "drifted_entities": [],
+      "store_entities": 54
+    },
+    {
+      "world": 891808010,
+      "drifted_entities": [
+        "Quuchai"
+      ],
+      "store_entities": 54
+    },
+    {
+      "world": 1412938565,
+      "drifted_entities": [
+        "Cleeyioland"
+      ],
+      "store_entities": 55
+    },
+    {
+      "world": 1388820620,
+      "drifted_entities": [
+        "Cluclior",
+        "Flosneerk",
+        "Niwere",
+        "Chequom",
+        "Wuplask"
+      ],
+      "store_entities": 61
+    },
+    {
+      "world": 230438194,
+      "drifted_entities": [
+        "Riocleerk"
+      ],
+      "store_entities": 55
+    },
+    {
+      "world": 749442915,
+      "drifted_entities": [],
+      "store_entities": 56
+    },
+    {
+      "world": 865765007,
+      "drifted_entities": [],
+      "store_entities": 54
+    }
+  ],
+  "symmetric": {
+    "matched": 2700,
+    "matched_symmetric": 2700,
+    "gold": 2963,
+    "recall": 0.911238609517381,
+    "recall_symmetric": 0.911238609517381
+  },
+  "predicates": {
+    "misses": {
+      "lives_in": 62,
+      "located_on": 36,
+      "holds_office": 35,
+      "member_of": 34,
+      "in_system": 25,
+      "led_by": 15,
+      "alias": 13,
+      "controlled_by": 11,
+      "star": 9,
+      "trades_with": 8,
+      "born_in": 6,
+      "located_in": 4,
+      "occupation": 3,
+      "discovered": 1,
+      "sponsored_by": 1
+    },
+    "false": {
+      "trades_with": 66,
+      "lives_in": 41,
+      "diplomatic_relation": 17,
+      "holds_office": 17,
+      "led_by": 10,
+      "alias": 10,
+      "in_system": 10,
+      "member_of": 9,
+      "located_on": 4,
+      "controlled_by": 4,
+      "born_in": 3,
+      "occupation": 1,
+      "discovered": 1,
+      "settlement_kind": 1
+    }
+  },
+  "contrasts": [
+    {
+      "metric": "lenient",
+      "first": "connected-local-llm",
+      "second": "raw-bm25",
+      "delta": 0.04642857142857143,
+      "ci95": [
+        -0.0125,
+        0.10357142857142858
+      ]
+    },
+    {
+      "metric": "lenient",
+      "first": "connected-local-llm",
+      "second": "raw-bge",
+      "delta": 0.014285714285714285,
+      "ci95": [
+        -0.0375,
+        0.06785714285714285
+      ]
+    },
+    {
+      "metric": "strict",
+      "first": "raw-bge",
+      "second": "raw-bm25",
+      "delta": 0.03214285714285714,
+      "ci95": [
+        -0.0017857142857142857,
+        0.06428571428571428
+      ]
+    },
+    {
+      "metric": "factual",
+      "first": "connected-local-llm",
+      "second": "raw-bge",
+      "delta": -0.025,
+      "ci95": [
+        -0.055357142857142855,
+        0.005357142857142857
+      ]
+    }
+  ]
+}

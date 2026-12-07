@@ -31,7 +31,8 @@ def load(path):
 
 def archive(home, run_id, dest, *logs):
     from ivik.acquisition import schema
-    from ivik.acquisition.clients import LocalClient, request_key
+    from ivik.acquisition.clients import AnthropicClient, LocalClient, request_key
+    from ivik.acquisition.study import FRONTIER_MODEL
     from ivik.knowledge.corpus import load_corpus
     root = os.path.join(home, "acquisition")
     run = os.path.join(root, run_id)
@@ -60,9 +61,17 @@ def archive(home, run_id, dest, *logs):
         for data in result["arms"].values():
             keys += [("read", r["request_key"]) for r in data["rows"]
                      if "request_key" in r]
+        clients = []
         if model and "local-llm" in result["extraction"]:
-            client = LocalClient(None, model)
-            corpus = os.path.join(world, "study", "public", "v4", "corpus")
+            clients.append(LocalClient(None, model))
+        if "frontier" in result["extraction"]:
+            class paid:
+                backend = "anthropic"
+                model = config.get("frontier_model", FRONTIER_MODEL)
+                request = AnthropicClient.request
+            clients.append(paid())
+        corpus = os.path.join(world, "study", "public", "v4", "corpus")
+        for client in clients:
             for document in load_corpus(corpus):
                 keys.append(("extract", request_key(client.request(
                     schema.INSTRUCTION, schema.user_content(document),

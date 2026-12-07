@@ -1,0 +1,195 @@
+{
+  "arms": [
+    {
+      "abstention": 0.8571428571428571,
+      "accuracy": 0.5714285714285714,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          24,
+          1
+        ],
+        "interpretable": [
+          32,
+          31
+        ]
+      },
+      "accuracy_lenient": 0.5714285714285714,
+      "answerable": 56,
+      "arm": "normalized-frontier",
+      "complete": 0.5178571428571429,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.5892857142857143,
+          "factual": 0.6428571428571429,
+          "interpretable": 0.6428571428571429,
+          "mean_tokens": 1001.625,
+          "multihop_factual": 0.15789473684210525
+        }
+      },
+      "factual": 0.5714285714285714,
+      "interpretable": 0.5714285714285714,
+      "malformed": 0,
+      "mean_tokens": 224.0,
+      "mean_tokens_all": 225.21428571428572,
+      "multihop_accuracy": 0.15789473684210525,
+      "multihop_complete": 0.10526315789473684,
+      "multihop_factual": 0.10526315789473684,
+      "multihop_interpretable": 0.10526315789473684,
+      "overall": 0.6285714285714286,
+      "package_ms_per_question": 0.13744628688852703,
+      "questions": 70,
+      "read_cost_usd": 0.0,
+      "read_input_tokens": 27255,
+      "read_latency_ms_mean": 678.5785714285714,
+      "read_output_tokens": 860,
+      "setup_ms": 1.9414089911151677,
+      "unavailable": 14
+    },
+    {
+      "abstention": 0.8571428571428571,
+      "accuracy": 0.6607142857142857,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          18,
+          1
+        ],
+        "interpretable": [
+          38,
+          36
+        ]
+      },
+      "accuracy_lenient": 0.6607142857142857,
+      "answerable": 56,
+      "arm": "connected-frontier",
+      "complete": 0.625,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.75,
+          "factual": 0.8035714285714286,
+          "interpretable": 0.8035714285714286,
+          "mean_tokens": 943.1785714285714,
+          "multihop_factual": 0.631578947368421
+        }
+      },
+      "factual": 0.6785714285714286,
+      "interpretable": 0.6785714285714286,
+      "malformed": 0,
+      "mean_tokens": 220.73214285714286,
+      "mean_tokens_all": 223.35714285714286,
+      "multihop_accuracy": 0.3684210526315789,
+      "multihop_complete": 0.3684210526315789,
+      "multihop_factual": 0.3684210526315789,
+      "multihop_interpretable": 0.3684210526315789,
+      "overall": 0.7,
+      "package_ms_per_question": 0.10073967278003693,
+      "questions": 70,
+      "read_cost_usd": 0.0,
+      "read_input_tokens": 27117,
+      "read_latency_ms_mean": 680.7585714285714,
+      "read_output_tokens": 862,
+      "setup_ms": 0.0010320218279957771,
+      "unavailable": 14
+    }
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "contrasts": [],
+  "extraction": [
+    {
+      "calls_live": 55,
+      "claims": 290,
+      "claims_proposed": 290,
+      "cost_usd": 0.640848,
+      "documents": 55,
+      "entities": 53,
+      "extracted": 290,
+      "extractor": "frontier",
+      "false_merges": 0,
+      "gold": 295,
+      "gold_shared": 233,
+      "identity": 1.0,
+      "identity_pairs": 15,
+      "identity_resolved": 15,
+      "input_tokens": 114246,
+      "invalid": 0,
+      "latency_ms": 239041.9957471022,
+      "malformed": 0,
+      "matched": 288,
+      "matched_shared": 229,
+      "modality_asserted": [
+        287,
+        282,
+        280
+      ],
+      "modality_denied": [
+        1,
+        1,
+        1
+      ],
+      "modality_disputed": [
+        2,
+        2,
+        2
+      ],
+      "modality_hedged": [
+        1,
+        1,
+        1
+      ],
+      "modality_quoted": [
+        4,
+        4,
+        4
+      ],
+      "output_tokens": 19874,
+      "precision": 0.993103448275862,
+      "precision_ci95": [
+        0.993103448275862,
+        0.993103448275862
+      ],
+      "provenance_claims": 290,
+      "provenance_verified": 290,
+      "recall": 0.976271186440678,
+      "recall_ci95": [
+        0.976271186440678,
+        0.976271186440678
+      ],
+      "recall_shared_predicates": 0.9828326180257511,
+      "recall_shared_predicates_ci95": [
+        0.9828326180257511,
+        0.9828326180257511
+      ],
+      "truncated": 0,
+      "uncertain_as_fact": 0,
+      "ungrounded": 0,
+      "unprovenanced": 0,
+      "wall_ms": 239103.44975697808,
+      "worlds": 1
+    }
+  ],
+  "families": "dev",
+  "protocol": "development",
+  "reader": "local",
+  "run": "ga-0005",
+  "schema": "ivik.acquisition-report/v1",
+  "seeds": [
+    4
+  ],
+  "token_budget": 256,
+  "worlds": [
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 4
+    }
+  ]
+}

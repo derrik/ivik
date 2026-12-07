@@ -1,0 +1,6 @@
+PAIRED X_reader_bm25 accuracy ga-0007:raw-bm25 - ga-0003:raw-bm25 delta=+0.091 ci=+0.059,+0.125 worlds=10 first higher
+PAIRED X_reader_bge accuracy ga-0007:raw-bge - ga-0003:raw-bge delta=+0.079 ci=+0.052,+0.100 worlds=10 first higher
+PAIRED X_reader_store accuracy ga-0007:connected-local-llm - ga-0003:connected-local-llm delta=+0.050 ci=+0.039,+0.061 worlds=10 first higher
+PAIRED X_lenient_R1 lenient ga-0007:connected-local-llm - ga-0007:raw-bm25 delta=+0.046 ci=-0.013,+0.104 worlds=10 inconclusive
+PAIRED X_lenient_R2 lenient ga-0007:connected-local-llm - ga-0007:raw-bge delta=+0.014 ci=-0.037,+0.068 worlds=10 inconclusive
+PAIRED X_best_vs_frontier_reader_bge accuracy ga-0006:connected-frontier - ga-0007:raw-bge delta=+0.045 ci=+0.005,+0.084 worlds=10 first higher

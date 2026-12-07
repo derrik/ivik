@@ -6,7 +6,9 @@ The paid arms run as separate frozen runs on the worlds of the local run
 and computes the contrasts declared in PREREGISTRATION-PAID.md with the
 study's world-cluster bootstrap (5,000 replicates, seed 20261207).
 
-Usage: paired_runs.py IVIK_HOME SPEC_JSON OUT_JSON
+Usage: paired_runs.py IVIK_HOME SPEC_JSON OUT_JSON [LABEL=RUN,...]
+
+The optional mapping binds the spec's stage labels (P1, P2) to run ids.
 
 SPEC_JSON: {"contrasts": [
    {"name", "kind": "extraction", "metric": "recall"|"precision",
@@ -86,10 +88,16 @@ def answer_worlds(home, spec, seeds):
     return out, stat
 
 
-def main(home, spec_path, out_path):
+def main(home, spec_path, out_path, mapping=""):
     spec = load(spec_path)
+    names = dict(m.split("=", 1) for m in mapping.split(",") if m)
     results = []
     for c in spec["contrasts"]:
+        c = dict(c, first=[names.get(c["first"][0], c["first"][0]), c["first"][1]],
+                 second=[names.get(c["second"][0], c["second"][0]), c["second"][1]])
+        if any(not os.path.isfile(os.path.join(home, "acquisition", r, "state.json"))
+               for r in (c["first"][0], c["second"][0])):
+            continue
         runs = {c["first"][0], c["second"][0]}
         done = set.intersection(*(completed(home, r) for r in runs))
         order = load(os.path.join(home, "acquisition", c["first"][0],
@@ -117,4 +125,4 @@ def main(home, spec_path, out_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

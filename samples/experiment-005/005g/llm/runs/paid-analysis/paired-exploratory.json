@@ -1,0 +1,218 @@
+{
+  "spec": {
+    "contrasts": [
+      {
+        "name": "X_reader_bm25",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "ga-0007",
+          "raw-bm25"
+        ],
+        "second": [
+          "ga-0003",
+          "raw-bm25"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "X_reader_bge",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "ga-0007",
+          "raw-bge"
+        ],
+        "second": [
+          "ga-0003",
+          "raw-bge"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "X_reader_store",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "ga-0007",
+          "connected-local-llm"
+        ],
+        "second": [
+          "ga-0003",
+          "connected-local-llm"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "X_lenient_R1",
+        "kind": "answer",
+        "metric": "lenient",
+        "first": [
+          "ga-0007",
+          "connected-local-llm"
+        ],
+        "second": [
+          "ga-0007",
+          "raw-bm25"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "X_lenient_R2",
+        "kind": "answer",
+        "metric": "lenient",
+        "first": [
+          "ga-0007",
+          "connected-local-llm"
+        ],
+        "second": [
+          "ga-0007",
+          "raw-bge"
+        ],
+        "prediction": "two-sided"
+      },
+      {
+        "name": "X_best_vs_frontier_reader_bge",
+        "kind": "answer",
+        "metric": "accuracy",
+        "first": [
+          "ga-0006",
+          "connected-frontier"
+        ],
+        "second": [
+          "ga-0007",
+          "raw-bge"
+        ],
+        "prediction": "two-sided"
+      }
+    ]
+  },
+  "contrasts": [
+    {
+      "name": "X_reader_bm25",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0007",
+        "raw-bm25"
+      ],
+      "second": [
+        "ga-0003",
+        "raw-bm25"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.09107142857142857,
+      "ci95": [
+        0.05892857142857143,
+        0.125
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "X_reader_bge",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0007",
+        "raw-bge"
+      ],
+      "second": [
+        "ga-0003",
+        "raw-bge"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.07857142857142857,
+      "ci95": [
+        0.05178571428571429,
+        0.1
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "X_reader_store",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0007",
+        "connected-local-llm"
+      ],
+      "second": [
+        "ga-0003",
+        "connected-local-llm"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.05,
+      "ci95": [
+        0.039285714285714285,
+        0.060714285714285714
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    },
+    {
+      "name": "X_lenient_R1",
+      "kind": "answer",
+      "metric": "lenient",
+      "first": [
+        "ga-0007",
+        "connected-local-llm"
+      ],
+      "second": [
+        "ga-0007",
+        "raw-bm25"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.04642857142857143,
+      "ci95": [
+        -0.0125,
+        0.10357142857142858
+      ],
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "name": "X_lenient_R2",
+      "kind": "answer",
+      "metric": "lenient",
+      "first": [
+        "ga-0007",
+        "connected-local-llm"
+      ],
+      "second": [
+        "ga-0007",
+        "raw-bge"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.014285714285714285,
+      "ci95": [
+        -0.0375,
+        0.06785714285714285
+      ],
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "name": "X_best_vs_frontier_reader_bge",
+      "kind": "answer",
+      "metric": "accuracy",
+      "first": [
+        "ga-0006",
+        "connected-frontier"
+      ],
+      "second": [
+        "ga-0007",
+        "raw-bge"
+      ],
+      "prediction": "two-sided",
+      "delta": 0.044642857142857144,
+      "ci95": [
+        0.005357142857142857,
+        0.08392857142857142
+      ],
+      "verdict": "first higher",
+      "worlds": 10
+    }
+  ]
+}

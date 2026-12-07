@@ -2,10 +2,19 @@
 
 ## Spent
 
-**$0.** Every 005G.2 call so far went to the local model (Qwen4-35B-A3B
-Q4_K_M on the owner's llama.cpp server). No paid API call has been made.
-The paid backend has been exercised only against a fake broker in unit
-tests.
+**$11.47 in total, all authorized by the owner on 2026-12-07** (ledger:
+`runs/paid-ledger.json`). The local study cost $0.
+
+| Stage | Calls | Estimate | Actual |
+|---|---|---|---|
+| P0, dev world 4 frontier extraction | 55 | $0.73 | $0.641 |
+| P1, 10 held-out worlds frontier extraction | 550 | $7.46 | $6.478 |
+| P2, frontier reader, 3 arms × 10 worlds | 2,100 | $4.74 | $4.348 |
+| **Total** | 2,705 | $12.93 | **$11.467** |
+
+The estimator ran 12% high for extraction and 8% high for reading. No
+call failed or was retried. The $15 ceiling was never approached. The
+"Proposed paid plan" below is kept as written before authorization.
 
 ## Measured local costs (dev pilot 5 worlds; held-out 10 worlds)
 
@@ -57,7 +66,7 @@ byte counted as a token, plus the maximum output (4,096 tokens for
 extraction, 256 for reading). Actual spend is far lower. The reservation
 decides only when a stage stops near its cap.
 
-## Proposed paid plan (awaiting authorization)
+## Proposed paid plan (as written before authorization; executed)
 
 All paid arms run under their own frozen configuration on **the same 10
 held-out worlds** as the local run (`--worlds-of`), so every comparison is
@@ -91,6 +100,5 @@ Cheaper alternatives:
 - **P1 on 6 worlds plus P2 on 6 worlds.** About $8.00 with the preflight. Intervals will be
   wider.
 
-**Status: not run.** Paid calls need `--live`, `IVIK_LLM_API_KEY` in the
-environment (it reaches only the isolated broker) and `--max-cost-usd`.
-They also need the owner's explicit authorization for this plan.
+**Status: executed** as planned, all three stages on all 10 worlds.
+Results are in `RESULTS-LLM.md`.

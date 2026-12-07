@@ -1,0 +1,18 @@
+ACQUISITION ga-0009 families=heldout worlds=10 budget=256 reader=local protocol=replay
+WORLD 929865224 documents=55 questions=70 answerable=56
+WORLD 2034816713 documents=55 questions=70 answerable=56
+WORLD 421324498 documents=55 questions=70 answerable=56
+WORLD 1940913030 documents=55 questions=70 answerable=56
+WORLD 891808010 documents=55 questions=70 answerable=56
+WORLD 1412938565 documents=55 questions=70 answerable=56
+WORLD 1388820620 documents=55 questions=70 answerable=56
+WORLD 230438194 documents=55 questions=70 answerable=56
+WORLD 749442915 documents=55 questions=70 answerable=56
+WORLD 865765007 documents=55 questions=70 answerable=56
+EXTRACT frontier precision=0.982 recall=0.947 recall_shared=0.954 uncertain_as_fact=0 identity=1.000 false_merges=0 provenance=2856/2856 unprovenanced=9 ungrounded=0 malformed=0 live_calls=0 out_tokens=203066 cost_usd=6.4784
+ARM normalized-frontier complete=0.562 factual=0.602 interpretable=0.602 multihop_factual=0.079 mean_tokens=232.8 accuracy=0.595 lenient=0.598 abstention=0.864 overall=0.649
+ARM connected-frontier complete=0.675 factual=0.714 interpretable=0.714 multihop_factual=0.395 mean_tokens=229.4 accuracy=0.679 lenient=0.682 abstention=0.850 overall=0.713
+PACKAGE T=1024 normalized-frontier complete=0.662 factual=0.698 interpretable=0.698 multihop_factual=0.226 mean_tokens=997.2
+PACKAGE T=1024 connected-frontier complete=0.800 factual=0.838 interpretable=0.838 multihop_factual=0.637 mean_tokens=919.6
+STATUS complete
+REPORT /home/derrik/.local/share/ivik/exp005g2/acquisition/ga-0009/report.json

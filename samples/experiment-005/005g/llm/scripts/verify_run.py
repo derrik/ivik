@@ -165,9 +165,19 @@ def main(home, run_id, out_dir):
                     lines[doc] = h.read().split("\n")
             cached_text = {}
             from ivik.acquisition import schema
-            from ivik.acquisition.clients import LocalClient, request_key
+            from ivik.acquisition.clients import (AnthropicClient,
+                                                  LocalClient, request_key)
+            from ivik.acquisition.study import FRONTIER_MODEL
             from ivik.knowledge.corpus import load_corpus
-            client = LocalClient(None, config["local_model"]["model_file"])
+            if name == "store-frontier":
+                # The paid client's request shape, without a broker or key.
+                class client:
+                    backend = "anthropic"
+                    model = config.get("frontier_model", FRONTIER_MODEL)
+                    request = AnthropicClient.request
+                client = client()
+            else:
+                client = LocalClient(None, config["local_model"]["model_file"])
             for document in load_corpus(corpus):
                 request = client.request(schema.INSTRUCTION,
                                          schema.user_content(document),

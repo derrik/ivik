@@ -1,0 +1,360 @@
+{
+  "arms": [
+    {
+      "abstention": 0.7428571428571429,
+      "accuracy": 0.6017857142857143,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          187,
+          29
+        ],
+        "interpretable": [
+          373,
+          308
+        ]
+      },
+      "accuracy_lenient": 0.6535714285714286,
+      "answerable": 560,
+      "arm": "raw-bm25",
+      "complete": 0.6660714285714285,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.7678571428571429,
+          "factual": 0.7678571428571429,
+          "interpretable": 0.7678571428571429,
+          "mean_tokens": 1013.5071428571429,
+          "multihop_factual": 0.4421052631578947
+        }
+      },
+      "factual": 0.6660714285714285,
+      "interpretable": 0.6660714285714285,
+      "malformed": 0,
+      "mean_tokens": 243.62857142857143,
+      "mean_tokens_all": 243.64142857142858,
+      "multihop_accuracy": 0.34210526315789475,
+      "multihop_complete": 0.23157894736842105,
+      "multihop_factual": 0.23157894736842105,
+      "multihop_interpretable": 0.23157894736842105,
+      "overall": 0.63,
+      "package_ms_per_question": 0.7283011927003307,
+      "questions": 700,
+      "read_cost_usd": 1.449882,
+      "read_input_tokens": 430989,
+      "read_latency_ms_mean": 902.9674084178571,
+      "read_output_tokens": 10461,
+      "setup_ms": 117.25753400241956,
+      "unavailable": 140
+    },
+    {
+      "abstention": 0.6285714285714286,
+      "accuracy": 0.6339285714285714,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          155,
+          22
+        ],
+        "interpretable": [
+          405,
+          333
+        ]
+      },
+      "accuracy_lenient": 0.6857142857142857,
+      "answerable": 560,
+      "arm": "raw-bge",
+      "complete": 0.7232142857142857,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.8607142857142858,
+          "factual": 0.8660714285714286,
+          "interpretable": 0.8660714285714286,
+          "mean_tokens": 1012.6285714285714,
+          "multihop_factual": 0.6631578947368421
+        }
+      },
+      "factual": 0.7232142857142857,
+      "interpretable": 0.7232142857142857,
+      "malformed": 0,
+      "mean_tokens": 243.06964285714287,
+      "mean_tokens_all": 242.57857142857142,
+      "multihop_accuracy": 0.3736842105263158,
+      "multihop_complete": 0.32105263157894737,
+      "multihop_factual": 0.32105263157894737,
+      "multihop_interpretable": 0.32105263157894737,
+      "overall": 0.6328571428571429,
+      "package_ms_per_question": 12.992446798598394,
+      "questions": 700,
+      "read_cost_usd": 1.460955,
+      "read_input_tokens": 432825,
+      "read_latency_ms_mean": 912.1618416158682,
+      "read_output_tokens": 10832,
+      "setup_ms": 20529.311625025002,
+      "unavailable": 140
+    },
+    {
+      "abstention": 0.8142857142857143,
+      "accuracy": 0.675,
+      "accuracy_by_evidence": {
+        "factual_only": [
+          0,
+          0
+        ],
+        "incomplete": [
+          169,
+          15
+        ],
+        "interpretable": [
+          391,
+          363
+        ]
+      },
+      "accuracy_lenient": 0.7,
+      "answerable": 560,
+      "arm": "connected-local-llm",
+      "complete": 0.6607142857142857,
+      "exploratory_budgets": {
+        "1024": {
+          "complete": 0.7928571428571428,
+          "factual": 0.8303571428571429,
+          "interpretable": 0.8303571428571429,
+          "mean_tokens": 911.6071428571429,
+          "multihop_factual": 0.6368421052631579
+        }
+      },
+      "factual": 0.6982142857142857,
+      "interpretable": 0.6982142857142857,
+      "malformed": 0,
+      "mean_tokens": 226.60535714285714,
+      "mean_tokens_all": 227.46428571428572,
+      "multihop_accuracy": 0.4421052631578947,
+      "multihop_complete": 0.4052631578947368,
+      "multihop_factual": 0.4105263157894737,
+      "multihop_interpretable": 0.4105263157894737,
+      "overall": 0.7028571428571428,
+      "package_ms_per_question": 0.2748188844582598,
+      "questions": 700,
+      "read_cost_usd": 1.436841,
+      "read_input_tokens": 426562,
+      "read_latency_ms_mean": 921.9519730260696,
+      "read_output_tokens": 10477,
+      "setup_ms": 33.53188800974749,
+      "unavailable": 140
+    }
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "contrasts": [
+    {
+      "ci95": [
+        -0.0035714285714285713,
+        0.06785714285714285
+      ],
+      "delta": 0.03214285714285714,
+      "first": "connected-local-llm",
+      "metric": "factual",
+      "name": "acquisition_factual",
+      "second": "raw-bm25",
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "ci95": [
+        -0.0035714285714285713,
+        0.06785714285714285
+      ],
+      "delta": 0.03214285714285714,
+      "first": "connected-local-llm",
+      "metric": "interpretable",
+      "name": "acquisition_interpretable",
+      "second": "raw-bm25",
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "ci95": [
+        -0.005357142857142857,
+        0.15178571428571427
+      ],
+      "delta": 0.07321428571428572,
+      "first": "connected-local-llm",
+      "metric": "accuracy",
+      "name": "acquisition_answer",
+      "second": "raw-bm25",
+      "verdict": "inconclusive",
+      "worlds": 10
+    },
+    {
+      "ci95": [
+        -0.02142857142857143,
+        0.10535714285714286
+      ],
+      "delta": 0.04107142857142857,
+      "first": "connected-local-llm",
+      "metric": "accuracy",
+      "name": "versus_dense_answer",
+      "second": "raw-bge",
+      "verdict": "inconclusive",
+      "worlds": 10
+    }
+  ],
+  "extraction": [
+    {
+      "calls_live": 0,
+      "claims": 2894,
+      "claims_proposed": 2916,
+      "cost_usd": 0.0,
+      "documents": 550,
+      "entities": 549,
+      "extracted": 2894,
+      "extractor": "local-llm",
+      "false_merges": 0,
+      "gold": 2963,
+      "gold_shared": 2315,
+      "identity": 0.9666666666666667,
+      "identity_pairs": 150,
+      "identity_resolved": 145,
+      "input_tokens": 833660,
+      "invalid": 0,
+      "latency_ms": 3043467.1000000006,
+      "malformed": 0,
+      "matched": 2700,
+      "matched_shared": 2135,
+      "modality_asserted": [
+        2903,
+        2821,
+        2651
+      ],
+      "modality_denied": [
+        10,
+        15,
+        10
+      ],
+      "modality_disputed": [
+        20,
+        20,
+        20
+      ],
+      "modality_hedged": [
+        10,
+        28,
+        10
+      ],
+      "modality_quoted": [
+        20,
+        10,
+        9
+      ],
+      "output_tokens": 177687,
+      "precision": 0.9329647546648238,
+      "precision_ci95": [
+        0.9227335164835165,
+        0.9417442261289211
+      ],
+      "provenance_claims": 2894,
+      "provenance_verified": 2894,
+      "recall": 0.911238609517381,
+      "recall_ci95": [
+        0.8946657663740716,
+        0.9270762997974341
+      ],
+      "recall_shared_predicates": 0.9222462203023758,
+      "recall_shared_predicates_ci95": [
+        0.9032397408207343,
+        0.9413034095813552
+      ],
+      "truncated": 0,
+      "uncertain_as_fact": 0,
+      "ungrounded": 15,
+      "unprovenanced": 7,
+      "wall_ms": 157.81154306023382,
+      "worlds": 10
+    }
+  ],
+  "families": "heldout",
+  "protocol": "frozen",
+  "reader": "frontier",
+  "run": "ga-0007",
+  "schema": "ivik.acquisition-report/v1",
+  "seeds": [
+    929865224,
+    2034816713,
+    421324498,
+    1940913030,
+    891808010,
+    1412938565,
+    1388820620,
+    230438194,
+    749442915,
+    865765007
+  ],
+  "token_budget": 256,
+  "worlds": [
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 929865224
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 2034816713
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 421324498
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1940913030
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 891808010
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1412938565
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 1388820620
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 230438194
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 749442915
+    },
+    {
+      "answerable": 56,
+      "documents": 55,
+      "questions": 70,
+      "seed": 865765007
+    }
+  ]
+}

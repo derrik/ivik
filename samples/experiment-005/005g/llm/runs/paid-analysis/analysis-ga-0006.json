@@ -1,0 +1,244 @@
+{
+  "run": "ga-0006",
+  "categories": {
+    "normalized-frontier": {
+      "alias": [
+        50,
+        2
+      ],
+      "composition": [
+        50,
+        13
+      ],
+      "contradiction": [
+        50,
+        33
+      ],
+      "coreference": [
+        50,
+        44
+      ],
+      "correction": [
+        50,
+        24
+      ],
+      "direct": [
+        50,
+        48
+      ],
+      "disambiguation": [
+        50,
+        43
+      ],
+      "false_premise": [
+        50,
+        42
+      ],
+      "indirect": [
+        50,
+        21
+      ],
+      "multihop": [
+        50,
+        6
+      ],
+      "paraphrase": [
+        50,
+        48
+      ],
+      "reverse": [
+        50,
+        47
+      ],
+      "temporal": [
+        50,
+        41
+      ],
+      "unanswerable": [
+        50,
+        42
+      ]
+    },
+    "connected-frontier": {
+      "alias": [
+        50,
+        34
+      ],
+      "composition": [
+        50,
+        14
+      ],
+      "contradiction": [
+        50,
+        33
+      ],
+      "coreference": [
+        50,
+        39
+      ],
+      "correction": [
+        50,
+        25
+      ],
+      "direct": [
+        50,
+        47
+      ],
+      "disambiguation": [
+        50,
+        42
+      ],
+      "false_premise": [
+        50,
+        40
+      ],
+      "indirect": [
+        50,
+        36
+      ],
+      "multihop": [
+        50,
+        11
+      ],
+      "paraphrase": [
+        50,
+        47
+      ],
+      "reverse": [
+        50,
+        48
+      ],
+      "temporal": [
+        50,
+        41
+      ],
+      "unanswerable": [
+        50,
+        42
+      ]
+    }
+  },
+  "evidence": {
+    "normalized-frontier": {
+      "interpretable": [
+        337,
+        314
+      ],
+      "not_factual": [
+        223,
+        19
+      ]
+    },
+    "connected-frontier": {
+      "interpretable": [
+        400,
+        365
+      ],
+      "not_factual": [
+        160,
+        15
+      ]
+    }
+  },
+  "lenient_gap": {
+    "normalized-frontier": 0.0035714285714285713,
+    "connected-frontier": 0.0035714285714285713
+  },
+  "drift": [
+    {
+      "world": 929865224,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 2034816713,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 421324498,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 1940913030,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 891808010,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 1412938565,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 1388820620,
+      "drifted_entities": [],
+      "store_entities": 54
+    },
+    {
+      "world": 230438194,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 749442915,
+      "drifted_entities": [],
+      "store_entities": 53
+    },
+    {
+      "world": 865765007,
+      "drifted_entities": [],
+      "store_entities": 54
+    }
+  ],
+  "symmetric": {
+    "matched": 2806,
+    "matched_symmetric": 2806,
+    "gold": 2963,
+    "recall": 0.9470131623354708,
+    "recall_symmetric": 0.9470131623354708
+  },
+  "predicates": {
+    "misses": {
+      "lives_in": 58,
+      "holds_office": 39,
+      "led_by": 15,
+      "controlled_by": 14,
+      "located_on": 14,
+      "in_system": 6,
+      "located_in": 4,
+      "member_of": 4,
+      "settlement_kind": 1,
+      "star": 1,
+      "occupation": 1
+    },
+    "false": {
+      "lives_in": 29,
+      "controlled_by": 6,
+      "led_by": 5,
+      "settlement_kind": 4,
+      "trades_with": 2,
+      "star": 1,
+      "alias": 1,
+      "occupation": 1,
+      "member_of": 1
+    }
+  },
+  "contrasts": [
+    {
+      "metric": "strict",
+      "first": "connected-frontier",
+      "second": "normalized-frontier",
+      "delta": 0.08392857142857142,
+      "ci95": [
+        0.05714285714285714,
+        0.10714285714285714
+      ]
+    }
+  ]
+}

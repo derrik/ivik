@@ -18,7 +18,17 @@ API.
 > store. All three contrasts have 95% intervals clear of zero. The
 > store's advantage comes from how evidence is presented, not from
 > delivering more of it. Its factual coverage was not significantly above
-> BM25's. Each world has 55 documents and 56 answerable questions, so 10 worlds
+> BM25's.
+>
+> The paid arms add three results:
+> - **Frontier extraction** reached precision 0.982 and recall 0.947. Its
+>   connected store, read by the local model, scored 0.679, within 1.6
+>   points of the gold store.
+> - **A frontier reader** raised raw retrieval more than it raised the
+>   store. The local store's lead over raw BGE fell to +0.041, with an
+>   interval that includes zero.
+> - **The store is reader-dependent.** The store's benefit is largest
+>   for weaker readers. It is not established for a strong one. Each world has 55 documents and 56 answerable questions, so 10 worlds
 give 560 questions per arm.
 
 ## Extraction quality (E1–E3, pooled)
