@@ -143,6 +143,38 @@ class PaidGuardTest(unittest.TestCase):
             self.assertAlmostEqual(PaidLedger(ledger.path, 15).spent,
                                    (10 * 3 + 5 * 15) / 1e6)
 
+    def test_transient_errors_retry_unbilled_and_timeouts_count_worst_case(self):
+        script = [{"response": None, "outcome": "provider_error",
+                   "error": "HTTP 529", "latency_ms": 1.0},
+                  {"response": None, "outcome": "timeout",
+                   "error": "deadline", "latency_ms": 1.0},
+                  {"response": {"text": "{}", "input_tokens": 10,
+                                "output_tokens": 5, "stop_reason": "end_turn"},
+                   "outcome": "ok", "latency_ms": 1.0}]
+
+        class Broker:
+            def call(self, request, timeout):
+                return script.pop(0)
+
+            def close(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = PaidLedger(os.path.join(tmp, "ledger.json"), 15.0)
+            client = AnthropicClient("m", (3.0, 15.0), 1.0, ledger, "t",
+                                     broker=Broker())
+            request = client.request("s" * 100, "u", {}, 256)
+            waits = []
+            reply = client.call(request, sleep=waits.append)
+            self.assertEqual(reply["outcome"], "ok")
+            self.assertEqual(reply["finish_reason"], "end_turn")
+            self.assertEqual(waits, [10, 30])
+            # The provider error is not billed; the timeout counts its
+            # worst-case reservation; the success its actual usage.
+            expected = client.reservation(request) + (10 * 3 + 5 * 15) / 1e6
+            self.assertAlmostEqual(client.spent, expected)
+            self.assertEqual(PaidLedger(ledger.path, 15).data["calls"], 3)
+
     def test_missing_key_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             ledger = PaidLedger(os.path.join(tmp, "l.json"), 15.0)

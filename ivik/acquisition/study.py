@@ -600,6 +600,12 @@ def run_world(run_dir, seed, config, clients, cache, count, environ=None):
             if reader is not None:
                 request = reader_request(reader, question, text)
                 reply, cached = cached_call(cache, "read", reader, request)
+                if reply.get("outcome") not in ("ok", "refusal"):
+                    # A failed or budget-refused call is not an answer: stop
+                    # before the world is recorded, so a resume retries it.
+                    raise AcquisitionError("reader call failed (%s) on %s %s"
+                                           % (reply.get("outcome"), arm,
+                                              question["id"]))
                 outcome, answer, strict, lenient = score_reply(question, reply)
                 row.update(outcome=outcome, answer=answer, strict=strict,
                            lenient=lenient, expected=question["expected"],

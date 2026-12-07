@@ -26,6 +26,9 @@ from ivik.acquisition import AcquisitionError
 
 LOCAL_TIMEOUT = 900
 PAID_TIMEOUT = 180
+#: Waits before re-trying a paid call that failed in transport or at the
+#: provider (rate limit, overload). Each attempt is reserved separately.
+PAID_RETRY_WAITS = (10, 30, 90)
 
 
 def request_key(request):
@@ -247,7 +250,16 @@ class AnthropicClient:
         return (size * self.prices[0]
                 + request["max_tokens"] * self.prices[1]) / 1e6
 
-    def call(self, request):
+    def call(self, request, waits=PAID_RETRY_WAITS, sleep=time.sleep):
+        reply = self._call_once(request)
+        for wait in waits:
+            if reply["outcome"] not in ("provider_error", "timeout"):
+                break
+            sleep(wait)
+            reply = self._call_once(request)
+        return reply
+
+    def _call_once(self, request):
         reservation = self.reservation(request)
         if self.spent + reservation > self.stage_cap + 1e-12 \
                 or not self.ledger.fits(reservation):
@@ -263,12 +275,19 @@ class AnthropicClient:
             "output_schema": request["schema"]}, PAID_TIMEOUT)
         response = reply.get("response") or {}
         tin, tout = response.get("input_tokens"), response.get("output_tokens")
-        cost = reservation
+        outcome = reply.get("outcome") or "ok"
         if tin is not None and tout is not None:
             cost = (tin * self.prices[0] + tout * self.prices[1]) / 1e6
+        elif response or outcome == "timeout":
+            # Usage unknown but the call may have been billed: count the
+            # worst case.
+            cost = reservation
+        else:
+            # Rejected by the provider before generation (rate limit,
+            # overload, bad request): not billed.
+            cost = 0.0
         self.spent += cost
         self.ledger.record(self.label, cost)
-        outcome = reply.get("outcome") or "ok"
         if response.get("refusal"):
             outcome = "refusal"
         return {"outcome": outcome if response else (outcome or "error"),
@@ -276,6 +295,8 @@ class AnthropicClient:
                     response.get("text"), str) else None,
                 "input_tokens": tin, "output_tokens": tout,
                 "latency_ms": reply.get("latency_ms"), "cost_usd": round(cost, 8),
+                "finish_reason": response.get("stop_reason"),
+                "error": reply.get("error"),
                 "model": response.get("model") or self.model}
 
     def close(self):

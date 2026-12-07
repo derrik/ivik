@@ -1,0 +1,9 @@
+{"contrasts": [
+ {"name": "F1", "kind": "extraction", "metric": "recall", "first": ["P1", "frontier"], "second": ["ga-0003", "local-llm"], "prediction": "two-sided"},
+ {"name": "F2", "kind": "extraction", "metric": "precision", "first": ["P1", "frontier"], "second": ["ga-0003", "local-llm"], "prediction": "two-sided"},
+ {"name": "F3", "kind": "answer", "metric": "accuracy", "first": ["P1", "connected-frontier"], "second": ["ga-0003", "connected-local-llm"], "prediction": "two-sided"},
+ {"name": "F4", "kind": "answer", "metric": "accuracy", "first": ["P1", "connected-frontier"], "second": ["ga-0003", "connected-oracle"], "prediction": "two-sided"},
+ {"name": "F5", "kind": "answer", "metric": "accuracy", "first": ["P1", "connected-frontier"], "second": ["ga-0003", "raw-bge"], "prediction": ">0"},
+ {"name": "R1", "kind": "answer", "metric": "accuracy", "first": ["P2", "connected-local-llm"], "second": ["P2", "raw-bm25"], "prediction": ">0"},
+ {"name": "R2", "kind": "answer", "metric": "accuracy", "first": ["P2", "connected-local-llm"], "second": ["P2", "raw-bge"], "prediction": "two-sided"}
+]}
