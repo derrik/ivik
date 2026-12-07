@@ -1,0 +1,873 @@
+{
+  "run": "ga-0003",
+  "categories": {
+    "none": {
+      "alias": [
+        50,
+        0
+      ],
+      "composition": [
+        50,
+        10
+      ],
+      "contradiction": [
+        50,
+        10
+      ],
+      "coreference": [
+        50,
+        0
+      ],
+      "correction": [
+        50,
+        0
+      ],
+      "direct": [
+        50,
+        0
+      ],
+      "disambiguation": [
+        50,
+        20
+      ],
+      "false_premise": [
+        50,
+        50
+      ],
+      "indirect": [
+        50,
+        0
+      ],
+      "multihop": [
+        50,
+        0
+      ],
+      "paraphrase": [
+        50,
+        0
+      ],
+      "reverse": [
+        50,
+        0
+      ],
+      "temporal": [
+        50,
+        0
+      ],
+      "unanswerable": [
+        50,
+        50
+      ]
+    },
+    "raw-bm25": {
+      "alias": [
+        50,
+        14
+      ],
+      "composition": [
+        50,
+        14
+      ],
+      "contradiction": [
+        50,
+        32
+      ],
+      "coreference": [
+        50,
+        17
+      ],
+      "correction": [
+        50,
+        36
+      ],
+      "direct": [
+        50,
+        33
+      ],
+      "disambiguation": [
+        50,
+        34
+      ],
+      "false_premise": [
+        50,
+        37
+      ],
+      "indirect": [
+        50,
+        21
+      ],
+      "multihop": [
+        50,
+        7
+      ],
+      "paraphrase": [
+        50,
+        32
+      ],
+      "reverse": [
+        50,
+        42
+      ],
+      "temporal": [
+        50,
+        30
+      ],
+      "unanswerable": [
+        50,
+        42
+      ]
+    },
+    "raw-bge": {
+      "alias": [
+        50,
+        15
+      ],
+      "composition": [
+        50,
+        16
+      ],
+      "contradiction": [
+        50,
+        25
+      ],
+      "coreference": [
+        50,
+        20
+      ],
+      "correction": [
+        50,
+        42
+      ],
+      "direct": [
+        50,
+        38
+      ],
+      "disambiguation": [
+        50,
+        30
+      ],
+      "false_premise": [
+        50,
+        32
+      ],
+      "indirect": [
+        50,
+        20
+      ],
+      "multihop": [
+        50,
+        14
+      ],
+      "paraphrase": [
+        50,
+        36
+      ],
+      "reverse": [
+        50,
+        41
+      ],
+      "temporal": [
+        50,
+        32
+      ],
+      "unanswerable": [
+        50,
+        42
+      ]
+    },
+    "oracle-evidence": {
+      "alias": [
+        50,
+        35
+      ],
+      "composition": [
+        50,
+        31
+      ],
+      "contradiction": [
+        50,
+        47
+      ],
+      "coreference": [
+        50,
+        25
+      ],
+      "correction": [
+        50,
+        28
+      ],
+      "direct": [
+        50,
+        22
+      ],
+      "disambiguation": [
+        50,
+        37
+      ],
+      "false_premise": [
+        50,
+        50
+      ],
+      "indirect": [
+        50,
+        29
+      ],
+      "multihop": [
+        50,
+        19
+      ],
+      "paraphrase": [
+        50,
+        20
+      ],
+      "reverse": [
+        50,
+        39
+      ],
+      "temporal": [
+        50,
+        20
+      ],
+      "unanswerable": [
+        50,
+        50
+      ]
+    },
+    "normalized-deterministic": {
+      "alias": [
+        50,
+        0
+      ],
+      "composition": [
+        50,
+        10
+      ],
+      "contradiction": [
+        50,
+        10
+      ],
+      "coreference": [
+        50,
+        0
+      ],
+      "correction": [
+        50,
+        0
+      ],
+      "direct": [
+        50,
+        0
+      ],
+      "disambiguation": [
+        50,
+        20
+      ],
+      "false_premise": [
+        50,
+        50
+      ],
+      "indirect": [
+        50,
+        0
+      ],
+      "multihop": [
+        50,
+        0
+      ],
+      "paraphrase": [
+        50,
+        0
+      ],
+      "reverse": [
+        50,
+        0
+      ],
+      "temporal": [
+        50,
+        0
+      ],
+      "unanswerable": [
+        50,
+        50
+      ]
+    },
+    "connected-deterministic": {
+      "alias": [
+        50,
+        0
+      ],
+      "composition": [
+        50,
+        10
+      ],
+      "contradiction": [
+        50,
+        10
+      ],
+      "coreference": [
+        50,
+        0
+      ],
+      "correction": [
+        50,
+        0
+      ],
+      "direct": [
+        50,
+        0
+      ],
+      "disambiguation": [
+        50,
+        20
+      ],
+      "false_premise": [
+        50,
+        50
+      ],
+      "indirect": [
+        50,
+        0
+      ],
+      "multihop": [
+        50,
+        0
+      ],
+      "paraphrase": [
+        50,
+        0
+      ],
+      "reverse": [
+        50,
+        0
+      ],
+      "temporal": [
+        50,
+        0
+      ],
+      "unanswerable": [
+        50,
+        50
+      ]
+    },
+    "normalized-local-llm": {
+      "alias": [
+        50,
+        4
+      ],
+      "composition": [
+        50,
+        11
+      ],
+      "contradiction": [
+        50,
+        32
+      ],
+      "coreference": [
+        50,
+        44
+      ],
+      "correction": [
+        50,
+        24
+      ],
+      "direct": [
+        50,
+        40
+      ],
+      "disambiguation": [
+        50,
+        42
+      ],
+      "false_premise": [
+        50,
+        45
+      ],
+      "indirect": [
+        50,
+        16
+      ],
+      "multihop": [
+        50,
+        5
+      ],
+      "paraphrase": [
+        50,
+        40
+      ],
+      "reverse": [
+        50,
+        48
+      ],
+      "temporal": [
+        50,
+        35
+      ],
+      "unanswerable": [
+        50,
+        43
+      ]
+    },
+    "connected-local-llm": {
+      "alias": [
+        50,
+        31
+      ],
+      "composition": [
+        50,
+        11
+      ],
+      "contradiction": [
+        50,
+        32
+      ],
+      "coreference": [
+        50,
+        38
+      ],
+      "correction": [
+        50,
+        23
+      ],
+      "direct": [
+        50,
+        40
+      ],
+      "disambiguation": [
+        50,
+        42
+      ],
+      "false_premise": [
+        50,
+        45
+      ],
+      "indirect": [
+        50,
+        38
+      ],
+      "multihop": [
+        50,
+        10
+      ],
+      "paraphrase": [
+        50,
+        40
+      ],
+      "reverse": [
+        50,
+        48
+      ],
+      "temporal": [
+        50,
+        34
+      ],
+      "unanswerable": [
+        50,
+        44
+      ]
+    },
+    "normalized-oracle": {
+      "alias": [
+        50,
+        2
+      ],
+      "composition": [
+        50,
+        14
+      ],
+      "contradiction": [
+        50,
+        33
+      ],
+      "coreference": [
+        50,
+        44
+      ],
+      "correction": [
+        50,
+        23
+      ],
+      "direct": [
+        50,
+        49
+      ],
+      "disambiguation": [
+        50,
+        44
+      ],
+      "false_premise": [
+        50,
+        43
+      ],
+      "indirect": [
+        50,
+        19
+      ],
+      "multihop": [
+        50,
+        8
+      ],
+      "paraphrase": [
+        50,
+        48
+      ],
+      "reverse": [
+        50,
+        47
+      ],
+      "temporal": [
+        50,
+        44
+      ],
+      "unanswerable": [
+        50,
+        43
+      ]
+    },
+    "connected-oracle": {
+      "alias": [
+        50,
+        34
+      ],
+      "composition": [
+        50,
+        14
+      ],
+      "contradiction": [
+        50,
+        33
+      ],
+      "coreference": [
+        50,
+        40
+      ],
+      "correction": [
+        50,
+        24
+      ],
+      "direct": [
+        50,
+        48
+      ],
+      "disambiguation": [
+        50,
+        45
+      ],
+      "false_premise": [
+        50,
+        43
+      ],
+      "indirect": [
+        50,
+        36
+      ],
+      "multihop": [
+        50,
+        13
+      ],
+      "paraphrase": [
+        50,
+        47
+      ],
+      "reverse": [
+        50,
+        48
+      ],
+      "temporal": [
+        50,
+        44
+      ],
+      "unanswerable": [
+        50,
+        45
+      ]
+    }
+  },
+  "evidence": {
+    "none": {
+      "not_factual": [
+        560,
+        0
+      ]
+    },
+    "raw-bm25": {
+      "interpretable": [
+        373,
+        262
+      ],
+      "not_factual": [
+        187,
+        24
+      ]
+    },
+    "raw-bge": {
+      "interpretable": [
+        405,
+        293
+      ],
+      "not_factual": [
+        155,
+        18
+      ]
+    },
+    "oracle-evidence": {
+      "interpretable": [
+        545,
+        312
+      ],
+      "factual_only": [
+        15,
+        0
+      ]
+    },
+    "normalized-deterministic": {
+      "not_factual": [
+        560,
+        0
+      ]
+    },
+    "connected-deterministic": {
+      "not_factual": [
+        560,
+        0
+      ]
+    },
+    "normalized-local-llm": {
+      "interpretable": [
+        329,
+        290
+      ],
+      "not_factual": [
+        231,
+        16
+      ]
+    },
+    "connected-local-llm": {
+      "interpretable": [
+        391,
+        337
+      ],
+      "not_factual": [
+        169,
+        13
+      ]
+    },
+    "normalized-oracle": {
+      "interpretable": [
+        341,
+        318
+      ],
+      "not_factual": [
+        219,
+        20
+      ]
+    },
+    "connected-oracle": {
+      "interpretable": [
+        408,
+        375
+      ],
+      "not_factual": [
+        152,
+        14
+      ]
+    }
+  },
+  "lenient_gap": {
+    "none": 0.0,
+    "raw-bm25": 0.04642857142857143,
+    "raw-bge": 0.04107142857142857,
+    "oracle-evidence": 0.039285714285714285,
+    "normalized-deterministic": 0.0,
+    "connected-deterministic": 0.0,
+    "normalized-local-llm": 0.023214285714285715,
+    "connected-local-llm": 0.025,
+    "normalized-oracle": 0.0035714285714285713,
+    "connected-oracle": 0.005357142857142857
+  },
+  "drift": [
+    {
+      "world": 929865224,
+      "drifted_entities": [],
+      "store_entities": 54
+    },
+    {
+      "world": 2034816713,
+      "drifted_entities": [
+        "Slaiphoark",
+        "Yaicleen",
+        "Bleepleesk",
+        "Cliglom",
+        "Snequond"
+      ],
+      "store_entities": 53
+    },
+    {
+      "world": 421324498,
+      "drifted_entities": [
+        "Naskand"
+      ],
+      "store_entities": 53
+    },
+    {
+      "world": 1940913030,
+      "drifted_entities": [],
+      "store_entities": 54
+    },
+    {
+      "world": 891808010,
+      "drifted_entities": [
+        "Quuchai"
+      ],
+      "store_entities": 54
+    },
+    {
+      "world": 1412938565,
+      "drifted_entities": [
+        "Cleeyioland"
+      ],
+      "store_entities": 55
+    },
+    {
+      "world": 1388820620,
+      "drifted_entities": [
+        "Cluclior",
+        "Flosneerk",
+        "Niwere",
+        "Chequom",
+        "Wuplask"
+      ],
+      "store_entities": 61
+    },
+    {
+      "world": 230438194,
+      "drifted_entities": [
+        "Riocleerk"
+      ],
+      "store_entities": 55
+    },
+    {
+      "world": 749442915,
+      "drifted_entities": [],
+      "store_entities": 56
+    },
+    {
+      "world": 865765007,
+      "drifted_entities": [],
+      "store_entities": 54
+    }
+  ],
+  "symmetric": {
+    "matched": 2700,
+    "matched_symmetric": 2700,
+    "gold": 2963,
+    "recall": 0.911238609517381,
+    "recall_symmetric": 0.911238609517381
+  },
+  "predicates": {
+    "misses": {
+      "lives_in": 62,
+      "located_on": 36,
+      "holds_office": 35,
+      "member_of": 34,
+      "in_system": 25,
+      "led_by": 15,
+      "alias": 13,
+      "controlled_by": 11,
+      "star": 9,
+      "trades_with": 8,
+      "born_in": 6,
+      "located_in": 4,
+      "occupation": 3,
+      "discovered": 1,
+      "sponsored_by": 1
+    },
+    "false": {
+      "trades_with": 66,
+      "lives_in": 41,
+      "diplomatic_relation": 17,
+      "holds_office": 17,
+      "led_by": 10,
+      "alias": 10,
+      "in_system": 10,
+      "member_of": 9,
+      "located_on": 4,
+      "controlled_by": 4,
+      "born_in": 3,
+      "occupation": 1,
+      "discovered": 1,
+      "settlement_kind": 1
+    }
+  },
+  "contrasts": [
+    {
+      "metric": "lenient",
+      "first": "connected-local-llm",
+      "second": "raw-bm25",
+      "delta": 0.09285714285714286,
+      "ci95": [
+        0.044642857142857144,
+        0.1392857142857143
+      ]
+    },
+    {
+      "metric": "lenient",
+      "first": "connected-local-llm",
+      "second": "raw-bge",
+      "delta": 0.05357142857142857,
+      "ci95": [
+        0.0125,
+        0.09642857142857143
+      ]
+    },
+    {
+      "metric": "lenient",
+      "first": "connected-local-llm",
+      "second": "connected-oracle",
+      "delta": -0.05,
+      "ci95": [
+        -0.08571428571428572,
+        -0.017857142857142856
+      ]
+    },
+    {
+      "metric": "strict",
+      "first": "raw-bge",
+      "second": "raw-bm25",
+      "delta": 0.044642857142857144,
+      "ci95": [
+        0.02142857142857143,
+        0.06785714285714285
+      ]
+    },
+    {
+      "metric": "strict",
+      "first": "normalized-local-llm",
+      "second": "raw-bm25",
+      "delta": 0.03571428571428571,
+      "ci95": [
+        -0.01607142857142857,
+        0.08392857142857142
+      ]
+    },
+    {
+      "metric": "strict",
+      "first": "oracle-evidence",
+      "second": "connected-oracle",
+      "delta": -0.1375,
+      "ci95": [
+        -0.1875,
+        -0.08392857142857142
+      ]
+    },
+    {
+      "metric": "factual",
+      "first": "connected-local-llm",
+      "second": "raw-bge",
+      "delta": -0.025,
+      "ci95": [
+        -0.055357142857142855,
+        0.005357142857142857
+      ]
+    }
+  ]
+}

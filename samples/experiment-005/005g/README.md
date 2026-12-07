@@ -1,5 +1,12 @@
 # Experiment 005G — Comprehension: ingestion-time knowledge acquisition
 
+> **005G.2 status (local, $0).** A local LLM extractor (Qwen4-35B-A3B)
+> recovered 91% of held-out gold units with 0.93 precision, where the
+> grammar recovered none. Its connected store answered 11.4 points more
+> accurately than raw BM25 and 7.0 more than raw BGE, and 7.0 below the
+> gold store. See `llm/RESULTS-LLM.md`. Paid frontier arms await
+> authorization (`llm/COSTS-LLM.md`).
+
 **Question.** Does building a knowledge store once, at ingestion time,
 make evidence for questions more complete and more interpretable than
 retrieving raw sentences?
@@ -20,6 +27,7 @@ identity. The study separates three sources of the effect:
 | `runs/dev-256/` | Development seeds 1–10, T = 256. |
 | `runs/dev-64/` | Development seeds 1–10, T = 64 (exploratory). |
 | `runs/heldout-256/` | Frozen held-out run: 10 fresh worlds, interrupted after 4 and resumed. |
+| `llm/` | **005G.2: LLM-assisted acquisition.** `PREREGISTRATION-LLM.md`, `DEVIATIONS-LLM.md`, `DEV-PILOT.md`, `RESULTS-LLM.md`, `COSTS-LLM.md`, the frozen config `frozen-heldout-local.json`, archived runs with every model reply, and verification scripts. |
 
 Each `runs/*/` directory contains:
 - `config.json`, which holds the seeds;
@@ -121,35 +129,20 @@ python3 ivik.py search-corpus --knowledge <store> --entity "<name>" [--as-of N] 
 python3 ivik.py validate-benchmark --knowledge <store> --annotations <gold> --corpus <corpus>
 ```
 
-### Awaiting authorization (not run)
+### LLM-assisted acquisition (005G.2)
 
-**Local LLM extraction on Weaver** is free, but needs the owner's
-llama-server. The estimate is about 20 min per world; see `COSTS.md`.
-
-```bash
-export IVIK_LOCAL_LLM_URL=http://127.0.0.1:8080/v1/chat/completions
-python3 ivik.py render-corpus --acquire --extractor local-llm --corpus <world>/study/public/v4/corpus --out <store>
-```
-
-**Frontier extraction** is paid. The recommended plan is 6 fresh held-out
-worlds: about $2.66 estimated and $12.44 worst case, inside the $15
-budget. Check the estimate first; it writes nothing and uses no network:
+Local extraction and reading run through `run-acquisition` against the
+owner's llama.cpp server. They are free; a held-out world takes about 10
+minutes. Paid frontier stages are estimated in `llm/COSTS-LLM.md` and need
+`--live`, `--max-cost-usd` and the owner's authorization.
 
 ```bash
-python3 ivik.py render-corpus --acquire --extractor frontier --estimate --corpus <corpus>
+export IVIK_LOCAL_LLM_URL=http://127.0.0.1:8082/v1/chat/completions
+python3 ivik.py run-acquisition --seeds 1,2,3,4,5                         # dev pilot (dev families)
+python3 ivik.py run-acquisition --config samples/experiment-005/005g/llm/frozen-heldout-local.json --fresh-worlds 10
+python3 ivik.py run-acquisition --replay ga-0003                           # from cache, no model calls
+python3 ivik.py run-acquisition --estimate-paid ga-0003                    # offline paid estimate
 ```
 
-The live run needs the key, and the guard refuses to exceed
-`--max-cost-usd`. Per corpus:
-
-```bash
-IVIK_LLM_API_KEY=... python3 ivik.py render-corpus --acquire --extractor frontier --live \
-    --max-cost-usd 2.10 --corpus <corpus> --out <store>
-```
-
-Re-running the same command resumes. The store is incremental: unchanged
-documents are taken from the per-document cache and are not paid for
-again.
-
-Answering accuracy with an LLM reader over these packages is the natural
-next step. It is not measured by this CLI.
+`llm/scripts/archive_run.py restore llm/runs/heldout <IVIK_HOME>` restores
+the archived replies, so a run can be replayed without the model.

@@ -1,0 +1,180 @@
+{
+  "run": "ga-0001",
+  "seed": 4,
+  "steps": [
+    {
+      "year": 0,
+      "documents": 8,
+      "extracted_now": 8,
+      "update": {
+        "added": 8,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 0
+      },
+      "claims": 83
+    },
+    {
+      "year": 1,
+      "documents": 9,
+      "extracted_now": 1,
+      "update": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 8
+      },
+      "claims": 87
+    },
+    {
+      "year": 2,
+      "documents": 11,
+      "extracted_now": 2,
+      "update": {
+        "added": 2,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 9
+      },
+      "claims": 90
+    },
+    {
+      "year": 3,
+      "documents": 14,
+      "extracted_now": 3,
+      "update": {
+        "added": 3,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 11
+      },
+      "claims": 102
+    },
+    {
+      "year": 4,
+      "documents": 15,
+      "extracted_now": 1,
+      "update": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 14
+      },
+      "claims": 104
+    },
+    {
+      "year": 7,
+      "documents": 19,
+      "extracted_now": 4,
+      "update": {
+        "added": 4,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 15
+      },
+      "claims": 132
+    },
+    {
+      "year": 8,
+      "documents": 20,
+      "extracted_now": 1,
+      "update": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 19
+      },
+      "claims": 134
+    },
+    {
+      "year": 10,
+      "documents": 22,
+      "extracted_now": 2,
+      "update": {
+        "added": 2,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 20
+      },
+      "claims": 138
+    },
+    {
+      "year": 11,
+      "documents": 23,
+      "extracted_now": 1,
+      "update": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 22
+      },
+      "claims": 140
+    },
+    {
+      "year": 12,
+      "documents": 24,
+      "extracted_now": 1,
+      "update": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 23
+      },
+      "claims": 141
+    },
+    {
+      "year": 14,
+      "documents": 26,
+      "extracted_now": 2,
+      "update": {
+        "added": 2,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 24
+      },
+      "claims": 148
+    },
+    {
+      "year": 15,
+      "documents": 55,
+      "extracted_now": 29,
+      "update": {
+        "added": 29,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 26
+      },
+      "claims": 290
+    }
+  ],
+  "stream_equals_batch": true,
+  "total_extracted_streaming": 55,
+  "edit": {
+    "document": "doc-0002.md",
+    "subject": "Kaekistil Rudra",
+    "old_object": "Kaesum",
+    "new_object": "Danun",
+    "old_sentence": "Among those living in Kaesum were Kaekistil Rudra.",
+    "new_sentence": "Among those living in Danun were Kaekistil Rudra.",
+    "update": {
+      "added": 0,
+      "changed": 1,
+      "removed": 0,
+      "unchanged": 54
+    },
+    "extracted_now": 1,
+    "live_calls": 0,
+    "latency_ms": 9864.1,
+    "claims_before": 290,
+    "claims_after": 290,
+    "lives_in_after": [
+      "Kaesum"
+    ],
+    "lives_in_conflicts": [],
+    "new_object_from_edited_doc": true,
+    "other_sources_for_old_object": [
+      "doc-0038.md:8"
+    ],
+    "old_object_still_from_edited_doc": false
+  }
+}

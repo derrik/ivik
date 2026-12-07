@@ -118,6 +118,18 @@ def main(home, run_id, seed, out_json):
             "claims_after": len(after["claims"]),
             "lives_in_after": [f[1] for f in found if f[0] == "lives_in"],
             "lives_in_conflicts": [c[1] for c in conflicts if c[0] == "lives_in"],
+            "new_object_from_edited_doc": any(
+                c["subject"] == claim["subject"] and c["predicate"] == "lives_in"
+                and c["object"] == other
+                and c["provenance"][0]["document"] == prov["document"]
+                for c in after["claims"]),
+            "other_sources_for_old_object": sorted({
+                "%s:%d" % (c["provenance"][0]["document"],
+                           c["provenance"][0]["line"])
+                for c in after["claims"]
+                if c["subject"] == claim["subject"]
+                and c["predicate"] == "lives_in"
+                and c["object"] == claim["object"]}),
             "old_object_still_from_edited_doc": any(
                 c["subject"] == claim["subject"] and c["predicate"] == "lives_in"
                 and c["object"] == claim["object"]

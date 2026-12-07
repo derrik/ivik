@@ -1,0 +1,92 @@
+[08:53:41] hashing local model file Qwen4-35B-A3B-Q4_K_M.gguf
+[08:54:17] world 1: start (1 of 5)
+[08:54:17] world 1: acquiring deterministic
+[08:54:17] world 1: deterministic matched=150/297 extracted=154 live_calls=0
+[08:54:17] world 1: acquiring local-llm
+[08:59:05] world 1: local-llm matched=285/297 extracted=287 live_calls=55
+[08:59:05] world 1: acquiring oracle
+[08:59:05] world 1: oracle matched=297/297 extracted=297 live_calls=0
+[08:59:41] world 1: read none accuracy=0.200
+[09:00:29] world 1: read raw-bm25 accuracy=0.414
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11508.67it/s]
+[09:01:22] world 1: read raw-bge accuracy=0.529
+[09:02:01] world 1: read oracle-evidence accuracy=0.714
+[09:02:49] world 1: read normalized-deterministic accuracy=0.571
+[09:03:25] world 1: read connected-deterministic accuracy=0.600
+[09:04:11] world 1: read normalized-local-llm accuracy=0.671
+[09:04:40] world 1: read connected-local-llm accuracy=0.800
+[09:05:00] world 1: read normalized-oracle accuracy=0.671
+[09:05:07] world 1: read connected-oracle accuracy=0.800
+[09:05:07] world 2: start (2 of 5)
+[09:05:07] world 2: acquiring deterministic
+[09:05:07] world 2: deterministic matched=158/301 extracted=163 live_calls=0
+[09:05:07] world 2: acquiring local-llm
+[09:09:54] world 2: local-llm matched=288/301 extracted=289 live_calls=55
+[09:09:54] world 2: acquiring oracle
+[09:09:54] world 2: oracle matched=301/301 extracted=301 live_calls=0
+[09:10:29] world 2: read none accuracy=0.188
+[09:11:16] world 2: read raw-bm25 accuracy=0.522
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 34657.91it/s]
+[09:12:06] world 2: read raw-bge accuracy=0.594
+[09:12:46] world 2: read oracle-evidence accuracy=0.768
+[09:13:33] world 2: read normalized-deterministic accuracy=0.638
+[09:14:06] world 2: read connected-deterministic accuracy=0.696
+[09:14:51] world 2: read normalized-local-llm accuracy=0.696
+[09:15:15] world 2: read connected-local-llm accuracy=0.768
+[09:15:41] world 2: read normalized-oracle accuracy=0.681
+[09:15:49] world 2: read connected-oracle accuracy=0.783
+[09:15:49] world 3: start (3 of 5)
+[09:15:49] world 3: acquiring deterministic
+[09:15:49] world 3: deterministic matched=146/296 extracted=148 live_calls=0
+[09:15:49] world 3: acquiring local-llm
+[09:20:35] world 3: local-llm matched=280/296 extracted=282 live_calls=55
+[09:20:35] world 3: acquiring oracle
+[09:20:35] world 3: oracle matched=296/296 extracted=296 live_calls=0
+[09:21:11] world 3: read none accuracy=0.200
+[09:21:59] world 3: read raw-bm25 accuracy=0.514
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33797.64it/s]
+[09:22:50] world 3: read raw-bge accuracy=0.557
+[09:23:30] world 3: read oracle-evidence accuracy=0.771
+[09:24:18] world 3: read normalized-deterministic accuracy=0.543
+[09:24:48] world 3: read connected-deterministic accuracy=0.600
+[09:25:32] world 3: read normalized-local-llm accuracy=0.643
+[09:25:54] world 3: read connected-local-llm accuracy=0.729
+[09:26:29] world 3: read normalized-oracle accuracy=0.629
+[09:26:35] world 3: read connected-oracle accuracy=0.700
+[09:26:35] world 4: start (4 of 5)
+[09:26:35] world 4: acquiring deterministic
+[09:26:35] world 4: deterministic matched=155/295 extracted=157 live_calls=0
+[09:26:35] world 4: acquiring local-llm
+[09:31:19] world 4: local-llm matched=284/295 extracted=290 live_calls=55
+[09:31:19] world 4: acquiring oracle
+[09:31:19] world 4: oracle matched=295/295 extracted=295 live_calls=0
+[09:31:55] world 4: read none accuracy=0.200
+[09:32:44] world 4: read raw-bm25 accuracy=0.500
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32210.34it/s]
+[09:33:34] world 4: read raw-bge accuracy=0.571
+[09:34:14] world 4: read oracle-evidence accuracy=0.643
+[09:35:01] world 4: read normalized-deterministic accuracy=0.471
+[09:35:19] world 4: read connected-deterministic accuracy=0.514
+[09:36:02] world 4: read normalized-local-llm accuracy=0.643
+[09:36:25] world 4: read connected-local-llm accuracy=0.686
+[09:36:51] world 4: read normalized-oracle accuracy=0.643
+[09:37:01] world 4: read connected-oracle accuracy=0.700
+[09:37:01] world 5: start (5 of 5)
+[09:37:01] world 5: acquiring deterministic
+[09:37:01] world 5: deterministic matched=167/291 extracted=168 live_calls=0
+[09:37:01] world 5: acquiring local-llm
+[09:41:44] world 5: local-llm matched=283/291 extracted=286 live_calls=55
+[09:41:44] world 5: acquiring oracle
+[09:41:44] world 5: oracle matched=291/291 extracted=291 live_calls=0
+[09:42:21] world 5: read none accuracy=0.200
+[09:43:09] world 5: read raw-bm25 accuracy=0.600
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32679.48it/s]
+[09:43:59] world 5: read raw-bge accuracy=0.643
+[09:44:39] world 5: read oracle-evidence accuracy=0.671
+[09:45:27] world 5: read normalized-deterministic accuracy=0.571
+[09:45:48] world 5: read connected-deterministic accuracy=0.614
+[09:46:30] world 5: read normalized-local-llm accuracy=0.671
+[09:46:53] world 5: read connected-local-llm accuracy=0.757
+[09:47:10] world 5: read normalized-oracle accuracy=0.686
+[09:47:20] world 5: read connected-oracle accuracy=0.786

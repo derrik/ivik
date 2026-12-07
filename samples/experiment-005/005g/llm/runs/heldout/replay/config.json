@@ -1,0 +1,50 @@
+{
+  "arms": [
+    "none",
+    "raw-bm25",
+    "raw-bge",
+    "oracle-evidence",
+    "normalized-deterministic",
+    "connected-deterministic",
+    "normalized-local-llm",
+    "connected-local-llm",
+    "normalized-oracle",
+    "connected-oracle"
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "config_sha256": "aa38f7a9bb63c3f5715820f2e35db109445ac7f538516f79f0a77cc89a36b300",
+  "exploratory_budgets": [
+    1024
+  ],
+  "extract_prompt_sha256": "c5f72761db7697c171b4db0ab6f907a538c9776729b4f39b397e0b4c0b9a020a",
+  "extract_prompt_version": "005g2-extract-v4",
+  "families": "heldout",
+  "local_model": {
+    "build": "b0-fac2b1567",
+    "model_bytes": 36007915136,
+    "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "model_sha256": "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea",
+    "n_ctx": 131072
+  },
+  "protocol": "replay",
+  "reader": "local",
+  "replay_of": "ga-0003",
+  "run": "ga-0004",
+  "schema": "ivik.acquisition-run/v1",
+  "seeds": [
+    929865224,
+    2034816713,
+    421324498,
+    1940913030,
+    891808010,
+    1412938565,
+    1388820620,
+    230438194,
+    749442915,
+    865765007
+  ],
+  "sources_sha256": "8c646f0017e1a7e1eb3a4633ba107b0c70c12693c973d28a4a62f697cffd2dec",
+  "token_budget": 256,
+  "tokenizer_sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+}

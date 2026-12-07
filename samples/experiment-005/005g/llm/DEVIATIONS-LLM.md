@@ -60,8 +60,10 @@ predicates. 005G.2 adds the following:
   a name-grounding check.
 - **Reply cache.** Every model call is stored under its request hash,
   together with tokens, latency and model identity. `--replay` re-runs a
-  finished run with live calls forbidden, and the replay of the dev pilot
-  reproduced its result rows exactly.
+  finished run with live calls forbidden, and the replays of the dev pilot
+  (ga-0002) and of the held-out run (ga-0004) reproduced every result
+  row and report line. Only the bookkeeping fields differ: live/cached
+  flags (`read_live`, `calls_live`) and wall times (`wall_ms`).
 - **Local backend.** The local llama.cpp server, with model identity
   pinned by the GGUF sha256.
 - **Paid backend.** Claude through the existing credential-isolating

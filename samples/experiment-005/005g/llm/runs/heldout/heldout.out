@@ -1,0 +1,43 @@
+ACQUISITION ga-0003 families=heldout worlds=10 budget=256 reader=local protocol=frozen
+WORLD 929865224 documents=55 questions=70 answerable=56
+WORLD 2034816713 documents=55 questions=70 answerable=56
+WORLD 421324498 documents=55 questions=70 answerable=56
+WORLD 1940913030 documents=55 questions=70 answerable=56
+WORLD 891808010 documents=55 questions=70 answerable=56
+WORLD 1412938565 documents=55 questions=70 answerable=56
+WORLD 1388820620 documents=55 questions=70 answerable=56
+WORLD 230438194 documents=55 questions=70 answerable=56
+WORLD 749442915 documents=55 questions=70 answerable=56
+WORLD 865765007 documents=55 questions=70 answerable=56
+EXTRACT deterministic precision=n/a recall=0.000 recall_shared=0.000 uncertain_as_fact=0 identity=n/a false_merges=0 provenance=0/0 unprovenanced=0 ungrounded=0 malformed=0 live_calls=0 out_tokens=0 cost_usd=0.0000
+EXTRACT local-llm precision=0.933 recall=0.911 recall_shared=0.922 uncertain_as_fact=0 identity=0.967 false_merges=0 provenance=2894/2894 unprovenanced=7 ungrounded=15 malformed=0 live_calls=550 out_tokens=177687 cost_usd=0.0000
+EXTRACT oracle precision=1.000 recall=1.000 recall_shared=1.000 uncertain_as_fact=0 identity=1.000 false_merges=0 provenance=2963/2963 unprovenanced=0 ungrounded=0 malformed=0 live_calls=0 out_tokens=0 cost_usd=0.0000
+ARM none complete=0.000 factual=0.000 interpretable=0.000 multihop_factual=0.000 mean_tokens=0.0 accuracy=0.000 lenient=0.000 abstention=1.000 overall=0.200
+ARM raw-bm25 complete=0.666 factual=0.666 interpretable=0.666 multihop_factual=0.232 mean_tokens=243.6 accuracy=0.511 lenient=0.557 abstention=0.750 overall=0.559
+ARM raw-bge complete=0.723 factual=0.723 interpretable=0.723 multihop_factual=0.321 mean_tokens=243.1 accuracy=0.555 lenient=0.596 abstention=0.657 overall=0.576
+ARM oracle-evidence complete=1.000 factual=1.000 interpretable=0.973 multihop_factual=1.000 mean_tokens=37.9 accuracy=0.557 lenient=0.596 abstention=1.000 overall=0.646
+ARM normalized-deterministic complete=0.000 factual=0.000 interpretable=0.000 multihop_factual=0.000 mean_tokens=0.0 accuracy=0.000 lenient=0.000 abstention=1.000 overall=0.200
+ARM connected-deterministic complete=0.000 factual=0.000 interpretable=0.000 multihop_factual=0.000 mean_tokens=0.0 accuracy=0.000 lenient=0.000 abstention=1.000 overall=0.200
+ARM normalized-local-llm complete=0.550 factual=0.588 interpretable=0.588 multihop_factual=0.095 mean_tokens=232.3 accuracy=0.546 lenient=0.570 abstention=0.879 overall=0.613
+ARM connected-local-llm complete=0.661 factual=0.698 interpretable=0.698 multihop_factual=0.411 mean_tokens=226.6 accuracy=0.625 lenient=0.650 abstention=0.900 overall=0.680
+ARM normalized-oracle complete=0.609 factual=0.609 interpretable=0.609 multihop_factual=0.079 mean_tokens=230.0 accuracy=0.604 lenient=0.607 abstention=0.879 overall=0.659
+ARM connected-oracle complete=0.729 factual=0.729 interpretable=0.729 multihop_factual=0.416 mean_tokens=229.1 accuracy=0.695 lenient=0.700 abstention=0.893 overall=0.734
+PACKAGE T=1024 raw-bm25 complete=0.768 factual=0.768 interpretable=0.768 multihop_factual=0.442 mean_tokens=1013.5
+PACKAGE T=1024 raw-bge complete=0.861 factual=0.866 interpretable=0.866 multihop_factual=0.663 mean_tokens=1012.6
+PACKAGE T=1024 oracle-evidence complete=1.000 factual=1.000 interpretable=0.973 multihop_factual=1.000 mean_tokens=37.9
+PACKAGE T=1024 normalized-deterministic complete=0.000 factual=0.000 interpretable=0.000 multihop_factual=0.000 mean_tokens=0.0
+PACKAGE T=1024 connected-deterministic complete=0.000 factual=0.000 interpretable=0.000 multihop_factual=0.000 mean_tokens=0.0
+PACKAGE T=1024 normalized-local-llm complete=0.668 factual=0.704 interpretable=0.704 multihop_factual=0.268 mean_tokens=998.4
+PACKAGE T=1024 connected-local-llm complete=0.793 factual=0.830 interpretable=0.830 multihop_factual=0.637 mean_tokens=911.6
+PACKAGE T=1024 normalized-oracle complete=0.711 factual=0.711 interpretable=0.711 multihop_factual=0.232 mean_tokens=997.8
+PACKAGE T=1024 connected-oracle complete=0.852 factual=0.852 interpretable=0.852 multihop_factual=0.647 mean_tokens=921.9
+CONTRAST extraction_recall recall local-llm - deterministic delta=+0.911 ci=+0.895,+0.927 first higher
+CONTRAST acquisition_factual factual connected-local-llm - raw-bm25 delta=+0.032 ci=-0.004,+0.068 inconclusive
+CONTRAST acquisition_interpretable interpretable connected-local-llm - raw-bm25 delta=+0.032 ci=-0.004,+0.068 inconclusive
+CONTRAST acquisition_answer accuracy connected-local-llm - raw-bm25 delta=+0.114 ci=+0.061,+0.170 first higher
+CONTRAST versus_dense_answer accuracy connected-local-llm - raw-bge delta=+0.070 ci=+0.021,+0.116 first higher
+CONTRAST connection_answer accuracy connected-local-llm - normalized-local-llm delta=+0.079 ci=+0.050,+0.105 first higher
+CONTRAST learned_vs_deterministic_answer accuracy connected-local-llm - connected-deterministic delta=+0.625 ci=+0.559,+0.673 first higher
+CONTRAST residual_gap_answer accuracy connected-local-llm - connected-oracle delta=-0.070 ci=-0.123,-0.025 first lower
+STATUS complete
+REPORT /home/derrik/.local/share/ivik/exp005g2/acquisition/ga-0003/report.json

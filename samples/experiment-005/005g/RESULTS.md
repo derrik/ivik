@@ -6,7 +6,19 @@ All numbers below come from the archived runs in `runs/`:
 - `config.json` holds the seeds.
 
 These are deterministic studies only. Nothing here used an LLM or a paid
-API. Each world has 55 documents and 56 answerable questions, so 10 worlds
+API.
+
+> **Follow-up, 005G.2 (`llm/RESULTS-LLM.md`).** Finding 1 below, the
+> grammar's failure to transfer, was the gap 005G.2 set out to close.
+> On 10 fresh held-out worlds, a local LLM extractor recovered 0.911 of
+> gold units (precision 0.933, no uncertain statement promoted to fact, no
+> false merges). The grammar recovered 0.000. Read by the same local
+> model, its connected store answered 0.625 of answerable questions,
+> against 0.511 for raw BM25, 0.555 for raw BGE and 0.695 for the gold
+> store. All three contrasts have 95% intervals clear of zero. The
+> store's advantage comes from how evidence is presented, not from
+> delivering more of it. Its factual coverage was not significantly above
+> BM25's. Each world has 55 documents and 56 answerable questions, so 10 worlds
 give 560 questions per arm.
 
 ## Extraction quality (E1–E3, pooled)
