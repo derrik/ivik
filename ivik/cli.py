@@ -921,6 +921,28 @@ def _run_comprehension(args):
         raise CLIError("cannot write comprehension run: %s" % exc)
 
 
+def _cmd_run_acquisition(args):
+    from ivik.acquisition import AcquisitionError
+    from ivik.acquisition.study import run_acquisition
+    from ivik.knowledge import KnowledgeError
+    if args.stop_after is not None and args.stop_after < 1:
+        raise CLIError("--stop-after must be at least 1")
+    try:
+        if args.estimate_paid:
+            from ivik.acquisition.estimate import estimate_paid
+            return estimate_paid(args.estimate_paid)
+        return run_acquisition(
+            seeds=args.seeds, config_path=args.config,
+            fresh_worlds=args.fresh_worlds, resume=args.resume,
+            freeze_path=args.freeze, families=args.families, arms=args.arms,
+            token_budget=args.token_budget, reader=args.reader,
+            replicates=args.bootstrap_replicates, stop_after=args.stop_after,
+            live=args.live, max_cost_usd=args.max_cost_usd,
+            replay=args.replay, worlds_of=args.worlds_of)
+    except (AcquisitionError, KnowledgeError) as exc:
+        raise CLIError(str(exc))
+
+
 def _cmd_run_retrieval(args):
     from ivik.runner.retrieval import RetrievalError, run_retrieval
     if args.comprehension:
@@ -1375,6 +1397,33 @@ def build_parser():
     p.add_argument("--stop-after", type=int,
                    help="with --comprehension: stop after N worlds")
     p.set_defaults(func=_cmd_run_retrieval)
+
+    p = sub.add_parser("run-acquisition",
+                       help="the 005G.2 LLM-assisted acquisition study")
+    p.add_argument("--seeds", help="comma separated development seeds")
+    p.add_argument("--config", help="a frozen file; requires --fresh-worlds")
+    p.add_argument("--fresh-worlds", type=int,
+                   help="with --config: 1..50 held-out worlds from system entropy")
+    p.add_argument("--resume", help="finish run ga-NNNN")
+    p.add_argument("--replay",
+                   help="re-run ga-NNNN from the reply cache only (no live calls)")
+    p.add_argument("--worlds-of",
+                   help="with --config: reuse the held-out worlds of frozen run ga-NNNN")
+    p.add_argument("--estimate-paid",
+                   help="offline paid extraction/reading estimate from ga-NNNN")
+    p.add_argument("--freeze", help="write a frozen configuration")
+    p.add_argument("--families", help="with --freeze: dev or heldout")
+    p.add_argument("--arms", help="comma separated arms")
+    p.add_argument("--token-budget", type=int,
+                   help="package budget in pinned Qwen3 tokens (16..4096)")
+    p.add_argument("--reader", help="none, local or frontier (default local)")
+    p.add_argument("--bootstrap-replicates", type=int)
+    p.add_argument("--stop-after", type=int, help="stop after N worlds")
+    p.add_argument("--live", action="store_true",
+                   help="allow paid frontier calls (needs IVIK_LLM_API_KEY)")
+    p.add_argument("--max-cost-usd", type=float,
+                   help="stage cap for paid calls")
+    p.set_defaults(func=_cmd_run_acquisition)
 
     p = sub.add_parser("freeze-retrieval",
                        help="freeze run-retrieval settings into a config file")
