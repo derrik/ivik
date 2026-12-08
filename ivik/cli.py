@@ -997,11 +997,50 @@ def _run_study_retrieval(args):
         raise CLIError("cannot write retrieval study: %s" % exc)
 
 
+# freeze-retrieval options that belong to the legacy --out invocation only;
+# supplying one with --neural-memory is rejected in argv order.
+_FREEZE_LEGACY_FLAGS = ("--out", "--size", "--mutations", "--per-category",
+                        "--candidates", "--depths", "--token-budgets",
+                        "--bootstrap-replicates")
+
+
+def _argv_flags():
+    """The '--option' tokens given on the command line, in argv order."""
+    flags = []
+    for token in sys.argv[1:]:
+        if token == "--":
+            break
+        if token.startswith("--"):
+            flags.append(token.split("=", 1)[0])
+    return flags
+
+
 def _cmd_freeze_retrieval(args):
+    if getattr(args, "neural_memory", False):
+        from ivik.runner.neural_config import NeuralConfigError, freeze
+        for flag in _argv_flags():
+            if flag in _FREEZE_LEGACY_FLAGS:
+                raise CLIError("option not allowed with --neural-memory: %s"
+                               % flag)
+        profile = args.profile if args.profile is not None else "cpu"
+        if profile not in ("cpu", "weaver"):
+            raise CLIError("--profile must be cpu or weaver")
+        try:
+            path, digest = freeze(profile)
+        except NeuralConfigError as exc:
+            raise CLIError(str(exc))
+        except OSError:
+            raise CLIError("cannot access neural memory state")
+        return ["FROZEN %s sha256=%s" % (path, digest)]
+    if args.profile is not None:
+        raise CLIError("--profile requires --neural-memory")
+    if args.out is None:
+        raise CLIError("the following arguments are required: --out")
     from ivik.runner.retrieval import RetrievalError, freeze_retrieval
     try:
         return freeze_retrieval(args.out, **{k: v for k, v in vars(args).items()
-                                             if k not in ('command', 'func', 'out')})
+                                             if k not in ('command', 'func', 'out',
+                                                           'neural_memory', 'profile')})
     except RetrievalError as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -1427,7 +1466,15 @@ def build_parser():
 
     p = sub.add_parser("freeze-retrieval",
                        help="freeze run-retrieval settings into a config file")
-    p.add_argument("--out", required=True)
+    # Required only for the legacy --out invocation; --neural-memory writes
+    # its config under $IVIK_HOME instead (the command checks this itself so
+    # the legacy argparse diagnostic is preserved).
+    p.add_argument("--out")
+    p.add_argument("--neural-memory", action="store_true",
+                   help="freeze the 006 neural-memory protocol config under "
+                        "$IVIK_HOME/neural-memory/configs")
+    p.add_argument("--profile", default=None,
+                   help="with --neural-memory: cpu (default) or weaver")
     p.add_argument("--size", type=int, default=5)
     p.add_argument("--mutations", type=int, default=4)
     p.add_argument("--per-category", type=int, default=5)
