@@ -1,17 +1,17 @@
-# IVIK — Experiment 006: Neural Memory
+IVIK — Experiment 006.2: Beyond Facts
 
-Investigate whether mutable neural memory can provide a more effective knowledge mechanism than IVIK's existing external retrieval and acquired-knowledge architectures.
+Investigate whether our existing benchmarks overlook classes of knowledge for which neural memory or neural knowledge delivery could offer meaningful advantages over conventional retrieval.
 
-Revisit the research that originally inspired IVIK, particularly mutable inference-time memory and knowledge injection without conventional model retraining. Explore practical implementations suitable for our local hardware.
+Review Experiment 006 and the preceding IVIK research. Our associative memory and logit injection experiments demonstrated feasibility but no architectural advantage. Our existing benchmarks predominantly evaluate discrete declarative knowledge, where symbolic storage is particularly strong.
 
-Compare neural memory against our strongest raw retrieval and comprehended-knowledge baselines. Investigate factual recall, compositional reasoning, knowledge updates, deletion, interference, abstention, latency, memory consumption and computational cost.
+Expand our experimental workloads to investigate procedural knowledge, conceptual generalization, implicit associations, counter-parametric belief revision, contextual disambiguation and reasoning under large amounts of relevant and distracting information.
 
-Determine whether neural memory is best understood as an alternative knowledge representation, a complementary mechanism, or an unsuitable architecture for IVIK's objectives.
+Establish strong conventional baselines and determine where existing text-based knowledge delivery succeeds or fails. Distinguish acquisition, storage, retrieval, consumption and reasoning failures.
 
-Use our established scientific methodology, preserving reproducibility, independent evaluation, candidate isolation and architectural neutrality. Prioritize local experimentation on Weaver and keep the research bounded.
+Review relevant research, particularly KBLaM, TokenMem, CacheBlend, MoNe, WISE and Parametric RAG. Investigate the hypothesis that conventional storage should remain authoritative while model-specific neural interfaces compile and deliver knowledge directly into inference.
 
-Design, implement and verify the appropriate experimental infrastructure. Execute feasible experiments and document findings, limitations and recommended next steps.
+Identify the most promising, falsifiable neural-interface experiments based on observed baseline limitations, rather than assuming a neural mechanism must be advantageous.
 
-The objective is discovery, not proving that neural memory works.
+Follow IVIK’s established scientific methodology. Preserve historical results, architectural neutrality and reproducibility. Prioritize local execution on Weaver and keep the investigation bounded.
 
-Please review ./docs/preprints202611.3172.v1.pdf for more context / inspiration
+The objective is to discover workloads and measurable capabilities that justify further neural-memory research.

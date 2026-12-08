@@ -3,16 +3,16 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Frozen CPU study infrastructure",
+      "title": "Workload suite and conventional baselines",
       "tasks": [
-        "T1",
-        "T2"
+        "T1"
       ]
     },
     {
       "id": "M2",
-      "title": "Weaver comparison and findings",
+      "title": "Frozen protocol, Weaver reader and findings",
       "tasks": [
+        "T2",
         "T3"
       ]
     }
@@ -20,66 +20,74 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Freeze the experiment protocol",
+      "title": "Build the workload suite, baselines and failure attribution",
       "kind": "implement",
-      "description": "Add the freeze-retrieval mode in ivik/cli.py. Require --out only for the legacy invocation and preserve its parser diagnostic. Create the mode settings, canonical config fingerprinting and digest-addressed config reader in ivik/runner/neural_config.py. Record the preregistered question strata, scoring, bounds and comparison protocol in docs/experiment-006.md.",
+      "description": "Add the run-retrieval --workloads development mode in ivik/cli.py (argument validation per the spec before any write, 'option not allowed with --workloads' using the argv flags like the --neural-memory mode, 'option requires --workloads: --reader' when --reader is used without it; add the --workloads and --reader options so existing modes are unaffected). Create ivik/workloads/generator.py: seeded construction of the seven workloads (6 questions each) on top of the V3 world, with gold supporting lines, prior answers for counter-parametric items, distractor levels and separate development/held-out template sets. Create ivik/workloads/arms.py: none, bm25, dense-hash, connected (reusing ivik/candidates bm25/dense/graph and ivik/knowledge store code in-process), full-context and gold-evidence with the evidence budgets, plus the deterministic reader. Create ivik/workloads/study.py: run ids bf-NNNN under $IVIK_HOME/beyond-facts, stage attribution, OPPORTUNITY ranking, report.json/config.json writing (no overwrite; report written last), bootstrap intervals (reuse ivik/evaluation/uncertainty.py) and the stdout lines.",
       "depends_on": [],
       "criteria": [
-        "AC1"
-      ],
-      "commands": [
-        "freeze-retrieval"
-      ],
-      "files": [
-        "ivik/cli.py",
-        "ivik/runner/neural_config.py",
-        "docs/experiment-006.md"
-      ]
-    },
-    {
-      "id": "T2",
-      "title": "Build and verify the CPU comparison",
-      "kind": "implement",
-      "description": "Wire run-retrieval --neural-memory in ivik/cli.py using T1's frozen settings. Create ivik/runner/neural_memory.py for paired worlds, phase probes, scoring, resource instrumentation and reporting. Create ivik/candidates/neural_memory.py for sparse edits, frozen encoder output-weight updates and hybrid inference, and extend ivik/runner/worker.py for isolated phases and counters. Reuse Chronicle, acquisition, strict scoring and worker facilities. Verify all phases and archived artifacts on CPU.",
-      "depends_on": [
-        "T1"
-      ],
-      "criteria": [
+        "AC1",
         "AC2",
         "AC3",
         "AC4",
-        "AC5"
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9"
       ],
       "commands": [
         "run-retrieval"
       ],
       "files": [
         "ivik/cli.py",
-        "ivik/runner/neural_memory.py",
-        "ivik/candidates/neural_memory.py",
-        "ivik/runner/worker.py"
+        "ivik/workloads/__init__.py",
+        "ivik/workloads/generator.py",
+        "ivik/workloads/arms.py",
+        "ivik/workloads/study.py"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Freeze the protocol and run held-out worlds",
+      "kind": "implement",
+      "description": "Add freeze-retrieval --workloads [--reader] in ivik/cli.py (no --out required in this mode; legacy --out diagnostic preserved otherwise). Create ivik/workloads/config.py for the canonical config (schema ivik.beyond-facts-config/v1, sorted keys, trailing LF, code fingerprint over ivik/workloads and the reused modules), digest-addressed storage under $IVIK_HOME/beyond-facts/configs, and loading/verification. Extend run-retrieval --workloads with --config DIGEST --fresh-worlds N: entropy seeds in 6..2147483647 recorded in config.json before world generation, held-out templates, reader taken from the config, and the config error messages.",
+      "depends_on": [
+        "T1"
+      ],
+      "criteria": [
+        "AC10",
+        "AC11",
+        "AC12"
+      ],
+      "commands": [
+        "freeze-retrieval"
+      ],
+      "files": [
+        "ivik/cli.py",
+        "ivik/workloads/config.py",
+        "ivik/workloads/study.py"
       ]
     },
     {
       "id": "T3",
-      "title": "Add the Weaver comparison and publish the pilot",
+      "title": "Weaver local reader, literature review and findings",
       "kind": "implement",
-      "description": "Extend the existing two modes with the Weaver profile. Add ivik/runner/neural_weaver.py for pinned-model preflight, bounded trusted loopback mediation and 005G.2 baseline and reader reuse. Hook it into neural_config.py and neural_memory.py and retain cache keys and replies for offline re-scoring. Add operator commands to README.md. Execute a development pilot and a feasible frozen study, prioritizing Weaver and recording actual hardware, successful runs or concrete blockers. Document interpretable tradeoffs, uncertainty, limitations, the preprint connection and next steps in docs/experiment-006.md with compact config/report artifacts under samples/experiment-006/.",
+      "description": "Add ivik/workloads/local_reader.py: --reader local sends each arm's evidence, question and as-of year to the loopback OpenAI-compatible endpoint in IVIK_LOCAL_LLM_URL (reuse ivik/llm http provider and the 006 loopback checks), greedy decoding, exact request/reply cache under the run directory, preflight that fails closed with 'local reader unavailable' before any report. Wire it into study.py and config.py (freeze records reader 'local'). Write docs/experiment-006.2.md: review of 006 and earlier IVIK results, KBLaM, TokenMem, CacheBlend, MoNe, WISE and Parametric RAG, the authoritative-storage plus compiled-neural-interface hypothesis, the workload protocol, baseline results from a development pilot and a frozen run executed locally (Weaver when available, actual hardware recorded), failure-stage analysis, and a ranked list of falsifiable neural-interface experiments justified by observed baseline limitations (or an explicit statement that none are justified). Add compact configs/reports under samples/experiment-006.2/ and a README.md section; do not modify earlier experiment artifacts.",
       "depends_on": [
         "T1",
         "T2"
       ],
       "criteria": [
-        "AC6",
-        "AC7"
+        "AC13",
+        "AC14"
       ],
       "files": [
-        "ivik/runner/neural_weaver.py",
-        "ivik/runner/neural_config.py",
-        "ivik/runner/neural_memory.py",
-        "README.md",
-        "docs/experiment-006.md",
-        "samples/experiment-006/"
+        "ivik/workloads/local_reader.py",
+        "ivik/workloads/study.py",
+        "ivik/workloads/config.py",
+        "docs/experiment-006.2.md",
+        "samples/experiment-006.2/README.md",
+        "README.md"
       ]
     }
   ]
