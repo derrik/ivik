@@ -477,6 +477,20 @@ Output:
 
 #### Neural memory comparison (Experiment 006)
 
+The completed [continuation study](docs/experiment-006-continuation.md)
+compares architectures over identical archived 005G.2 knowledge, runs genuine
+BGE/Qwen inference on Weaver, and tests a mutable logit layer inside an actual
+language model. Neither tested memory approach demonstrates an advantage over
+the strong sparse and connected controls. See the
+[audit](docs/experiment-006-audit.md) and
+[reproduction commands and artifacts](samples/experiment-006/continuation/README.md).
+
+The commands below retain the historical CPU experiment. The old `weaver`
+profile is a wiring rehearsal and now requires
+`IVIK_ALLOW_NEURAL_REHEARSAL=1`; it always discloses hash embeddings and mixed
+readers. For real measurements use `python -m ivik.runner.memory_weaver` as
+documented in the continuation, with the local embedding environment.
+
 ```bash
 python3 ivik.py freeze-retrieval --neural-memory [--profile cpu|weaver]
 python3 ivik.py run-retrieval --neural-memory (--seeds LIST [--profile cpu|weaver] | --config DIGEST --fresh-worlds N)

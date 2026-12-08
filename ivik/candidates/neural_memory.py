@@ -108,6 +108,8 @@ class MutableWeights:
 
     def edit(self, name, claims=None):
         adding = claims is not None
+        if adding and name in self.ledger:
+            self.edit(name)
         if adding:
             entries = sorted({(c["predicate"], c["effective_from"], c["published"],
                                key(c["subject"]), c["object"]) for c in claims})
@@ -265,6 +267,8 @@ class MemoryCandidate(Candidate):
         self._insert_claims(document.name, document_claims(document))
 
     def _insert_claims(self, name, claims):
+        if name in self.claims or (self.weights is not None and name in self.weights.ledger):
+            self.remove_document(name)
         if self.weights is not None:
             self.weights.edit(name, claims)
         if self.arm != "neural-memory":
@@ -436,12 +440,12 @@ class MemoryCandidate(Candidate):
         return " | ".join(" ".join(part["text"] for part in claim["provenance"])
                           for claim in package)
 
-    def _weaver_answer(self, subject, chain, as_of):
+    def _weaver_answer(self, subject, chain, as_of, question):
         if self.arm == "raw-bge":
             package = self._bge_package(subject, chain, as_of)
         else:
             package = self._claim_package(subject, chain, as_of)
-        return self._llm_read(subject, as_of, package)
+        return self._llm_read(question, as_of, package)
 
     def weaver_stats(self):
         return dict(self.weaver_cost)
@@ -457,7 +461,7 @@ class MemoryCandidate(Candidate):
                     continue
                 subject = found[1]
                 if self.arm in WEAVER_ARMS:
-                    return self._weaver_answer(subject, chain, as_of)
+                    return self._weaver_answer(subject, chain, as_of, text)
                 if self.weights is not None:
                     # The gate selects one evidence route. The fallback has its
                     # own package when the neural route yields no answer.

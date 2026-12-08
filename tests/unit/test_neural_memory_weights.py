@@ -11,6 +11,15 @@ def claim(subject, value, year):
 
 
 class MutableWeightsTests(unittest.TestCase):
+    def test_replacing_document_does_not_leave_old_contributions(self):
+        memory = MutableWeights(Encoder(seed=66, dim=64), confidence=0.55, margin=0.25)
+        memory.edit("a", [claim("Ada", "Morrow", 0)])
+        memory.edit("a", [claim("Ada", "West", 0)])
+        self.assertEqual(memory.lookup("Ada", "lives_in", 0, 256)[0], "West")
+        self.assertNotIn((0, "Morrow"), memory.vocabulary)
+        memory.edit("a")
+        self.assertEqual(memory.matrices, {})
+
     def test_write_and_delete_restore_shared_matrix_and_decoding(self):
         memory = MutableWeights(Encoder(seed=66, dim=64), confidence=0.55, margin=0.25)
         memory.edit("initial.md", [claim("Ada", "Morrow", 0)])

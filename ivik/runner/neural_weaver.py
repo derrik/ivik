@@ -1,10 +1,11 @@
-"""Weaver profile: pinned-model preflight and trusted loopback mediation.
+"""Historical Weaver rehearsal: trusted loopback mediation.
 
-The Weaver profile (experiment 006) extends the CPU comparison with the two
-strongest practical local baselines from 005G.2: ``raw-bge`` (dense
-retrieval over the pinned BGE-small artifact) and ``connected-local-llm``
-(acquisition plus reading through the pinned local model). This module is
-controller-side trusted code:
+Real Experiment 006B measurements live in ``memory_weaver.py``. This v1
+path requires explicit IVIK_ALLOW_NEURAL_REHEARSAL=1 and never claims to
+execute BGE. It remains available solely to reproduce wiring rehearsals.
+
+The historical arm names ``raw-bge`` and ``connected-local-llm`` are retained
+only for rehearsal compatibility. This is controller-side trusted code:
 
 - :func:`preflight` fails closed with ``weaver profile unavailable`` when
   the pinned BGE artifact is not installed (registry-verified) or no
@@ -15,16 +16,10 @@ controller-side trusted code:
   ``$IVIK_HOME/neural-memory/replies`` so a study replays offline. Candidate
   workers get no sockets; they reach the model only through a reverse
   channel to this mediator (:mod:`ivik.runner.worker` bridge).
-- :class:`BgeStyleEmbedder` is the deterministic standard-library stand-in
-  used for the pinned BGE artifact when no torch/transformers inference
-  runtime is installed. It applies the registry's query instruction and
-  pooling rules (frozen sign projection, L2-normalised) and is disclosed as
-  such in every report.
+- The candidate's ``BgeStyleEmbedder`` is always a hash projection, even
+  when torch is installed. It never executes the pinned BGE artifact.
 """
 
-import hashlib
-import importlib.util
-import json
 import os
 import time
 
@@ -40,14 +35,6 @@ UNAVAILABLE = "weaver profile unavailable"
 REQUEST_TIMEOUT = 300
 #: 005G.2 greedy reader settings.
 READ_MAX_TOKENS = 256
-
-
-def torch_available():
-    """True when a torch inference runtime is importable on this host."""
-    try:
-        return importlib.util.find_spec("torch") is not None
-    except (ImportError, ValueError):
-        return False
 
 
 def preflight(environ=None):
@@ -82,14 +69,8 @@ class _WeaverClient:
                 "max_tokens": max_tokens, "temperature": 0, "seed": 0}
 
     def call(self, request):
-        import ivik.acquisition.clients as clients
         from ivik.acquisition.clients import LocalClient
-        saved = clients.LOCAL_TIMEOUT
-        clients.LOCAL_TIMEOUT = min(saved, REQUEST_TIMEOUT)
-        try:
-            return LocalClient(self.url, self.model).call(request)
-        finally:
-            clients.LOCAL_TIMEOUT = saved
+        return LocalClient(self.url, self.model, timeout=REQUEST_TIMEOUT).call(request)
 
 
 class Mediator:
@@ -123,7 +104,9 @@ class Mediator:
     def _new_stats():
         return {"calls_live": 0, "calls_cached": 0, "calls_failed": 0,
                 "input_tokens": 0, "output_tokens": 0, "latency_ms": 0.0,
-                "cost_usd": 0.0}
+                "cost_usd": 0.0, "wall_ms": 0.0,
+                "cached_original_latency_ms": 0.0,
+                "replayed_input_tokens": 0, "replayed_output_tokens": 0}
 
     def __call__(self, request):
         """Worker bridge entry point: one cached, bounded local-model call."""
@@ -139,10 +122,12 @@ class Mediator:
             return {"outcome": "unreachable", "text": None, "cost_usd": 0.0,
                     "model": self.model}
         stats["calls_cached" if cached else "calls_live"] += 1
-        stats["latency_ms"] += float(reply.get("latency_ms") or 0.0)
-        stats["input_tokens"] += reply.get("input_tokens") or 0
-        stats["output_tokens"] += reply.get("output_tokens") or 0
-        stats["cost_usd"] += float(reply.get("cost_usd") or 0.0)
+        stats["wall_ms"] += (time.perf_counter() - began) * 1000
+        stats["cached_original_latency_ms" if cached else "latency_ms"] += float(reply.get("latency_ms") or 0.0)
+        stats["replayed_input_tokens" if cached else "input_tokens"] += reply.get("input_tokens") or 0
+        stats["replayed_output_tokens" if cached else "output_tokens"] += reply.get("output_tokens") or 0
+        if not cached:
+            stats["cost_usd"] += float(reply.get("cost_usd") or 0.0)
         return reply
 
     def entries(self):

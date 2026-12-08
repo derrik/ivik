@@ -1,0 +1,25 @@
+{
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "device_policy": "BGE and Qwen2.5 on CPU; existing Qwen4 llama.cpp server uses GPU offload",
+  "gpu_inventory": "NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB, 580.196.07",
+  "hostname": "weaver",
+  "note": "Recorded after runs; packages were not modified during execution. Per-run model/server identities and source snapshots are in config.json.",
+  "packages": {
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.1"
+  },
+  "python": "3.12.3",
+  "thread_settings": {
+    "mechanism_capacity_runtime": {
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "weaver_lm_poc": {
+      "OPENBLAS_NUM_THREADS": 1,
+      "torch_num_threads": 2
+    }
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "artifacts": {
+    "calls.json.gz": "5ae4665de25c3d76d399f178e7ce63024eea2c279599b02563f0ac024b39c68d",
+    "memory-local-llm-2034816713.json.gz": "aea23bf64ddcef46eaab04748df16571505c80024692c1d9be3763b67d33fda3",
+    "memory-local-llm-929865224.json.gz": "592f0bf5a927721c30f2462aca58f3957d1b97d9d6f22593b15d0e7a48c06942",
+    "memory-oracle-2034816713.json.gz": "01ded83d307b971c0735d8efe0f1ad1f6d111021627cd5e65b4e63b1a0e8c42d",
+    "memory-oracle-929865224.json.gz": "d435e619eac3d3163d8e18f150776f47f4ca362c95168a09d2d673429167c740",
+    "reference-2034816713.json.gz": "2b8f24f37b0fd8ee1422fdf05c1414a40d6a92e7dac2402902ead9e94d763679",
+    "reference-929865224.json.gz": "99ed5e4f3d5803307d9b48151ebdc9e5b78bc2c398bf8f65bdf993922e7c21bb"
+  },
+  "config_sha256": "f9f22a1c683ebfb56c6d292c12567d72ee43de139f0d3c513164a65e3e4028a3",
+  "cost_usd": 0,
+  "embedding": [
+    {
+      "device": "cpu",
+      "document_embedding_ms": 6408.047784003429,
+      "documents": 1429,
+      "dtype": "torch.float32",
+      "matrix_bytes_fp32": 2194944,
+      "queries": 70,
+      "query_embedding_ms": 719.2556598747615,
+      "runtime": "transformers-forward",
+      "seed": 929865224,
+      "vectors_sha256": "4a00c1f41c0fbbbfffceaee4e6fec950f2b175dcc1aa6717df5ffd15600aed8b"
+    },
+    {
+      "device": "cpu",
+      "document_embedding_ms": 6200.1296959933825,
+      "documents": 1439,
+      "dtype": "torch.float32",
+      "matrix_bytes_fp32": 2210304,
+      "queries": 70,
+      "query_embedding_ms": 778.2900589518249,
+      "runtime": "transformers-forward",
+      "seed": 2034816713,
+      "vectors_sha256": "7acdb2b8c923dc04eaedb1ca21df71ed0c1328f40744726ee309d1c3c9ec053e"
+    }
+  ],
+  "hardware": {
+    "hostname": "weaver",
+    "logical_cpus": 16,
+    "peak_process_rss_bytes": 604573696,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "process_cpu_seconds": 50.286273793,
+    "python": "3.12.3",
+    "server_cpu_seconds": null,
+    "server_peak_rss_bytes": null,
+    "server_vram_bytes": null
+  },
+  "inputs": [
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/929865224/store-local-llm.json.gz",
+      "archive_sha256": "3337ce7c08b1de80b2bd467132596f8f30177cc7c8c15237c06a5017e82c79a6",
+      "corpus_sha256": "61e79724b25543183fccfd434152ebc515692672b42a695e06398b716d941c29",
+      "oracle_sha256": "8fcef8c74c26a5fb9dd721bb822e7f0fafc564d0e788e1f09e13da643e683684",
+      "seed": 929865224,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/2034816713/store-local-llm.json.gz",
+      "archive_sha256": "c0161890da19de71fcd461310f121c86d728c07ebf87f6d82774d9baefc43c65",
+      "corpus_sha256": "ab589479e892eb5c3a1d8be88e1444b8ade92ccdb312bf2677644cf5be24507e",
+      "oracle_sha256": "d90e860ba5a9aaf58beb62c47fd2e46d9b9080137b24033ee2759473c79db9cb",
+      "seed": 2034816713,
+      "split": "heldout"
+    }
+  ],
+  "max_evidence_tokens": 256,
+  "memory": {
+    "local-llm": {
+      "connected": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "hybrid": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "matrix": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "sparse": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "oracle": {
+      "connected": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "hybrid": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "matrix": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "sparse": {
+        "absent": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "forget": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "rollback": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "paid_calls": 0,
+  "protocol": "retrospective two-world pilot",
+  "reader_costs": {
+    "cached_original_service_ms": 376394.3,
+    "calls_cached": 619,
+    "calls_live": 657,
+    "live_input_tokens": 250378,
+    "live_output_tokens": 8358,
+    "live_service_ms": 463166.4,
+    "replayed_input_tokens": 130252,
+    "replayed_output_tokens": 7924,
+    "wall_ms": 463548.2045856188
+  },
+  "reference": {
+    "connected-local": {
+      "abstention": {
+        "denominator": 28,
+        "numerator": 22,
+        "rate": 0.7857142857142857
+      },
+      "composition": {
+        "denominator": 38,
+        "numerator": 14,
+        "rate": 0.3684210526315789
+      },
+      "supported": {
+        "denominator": 112,
+        "numerator": 58,
+        "rate": 0.5178571428571429
+      }
+    },
+    "connected-oracle": {
+      "abstention": {
+        "denominator": 28,
+        "numerator": 21,
+        "rate": 0.75
+      },
+      "composition": {
+        "denominator": 38,
+        "numerator": 16,
+        "rate": 0.42105263157894735
+      },
+      "supported": {
+        "denominator": 112,
+        "numerator": 74,
+        "rate": 0.6607142857142857
+      }
+    },
+    "normalized-local": {
+      "abstention": {
+        "denominator": 28,
+        "numerator": 22,
+        "rate": 0.7857142857142857
+      },
+      "composition": {
+        "denominator": 38,
+        "numerator": 5,
+        "rate": 0.13157894736842105
+      },
+      "supported": {
+        "denominator": 112,
+        "numerator": 50,
+        "rate": 0.44642857142857145
+      }
+    },
+    "raw-bge": {
+      "abstention": {
+        "denominator": 28,
+        "numerator": 18,
+        "rate": 0.6428571428571429
+      },
+      "composition": {
+        "denominator": 38,
+        "numerator": 11,
+        "rate": 0.2894736842105263
+      },
+      "supported": {
+        "denominator": 112,
+        "numerator": 59,
+        "rate": 0.5267857142857143
+      }
+    },
+    "raw-bm25": {
+      "abstention": {
+        "denominator": 28,
+        "numerator": 20,
+        "rate": 0.7142857142857143
+      },
+      "composition": {
+        "denominator": 38,
+        "numerator": 11,
+        "rate": 0.2894736842105263
+      },
+      "supported": {
+        "denominator": 112,
+        "numerator": 58,
+        "rate": 0.5178571428571429
+      }
+    }
+  },
+  "schema": "ivik.memory-weaver-report/v1",
+  "wall_seconds": 518.088222085993
+}

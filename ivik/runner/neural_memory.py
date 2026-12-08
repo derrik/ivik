@@ -459,20 +459,20 @@ def _weaver_report(mediator, models, settings, outcomes, seeds):
         embedding["embeddings"] += row.get("embeddings", 0)
         embedding["embedding_ms"] += row.get("embedding_ms", 0.0)
     cost = mediator.costs()
-    reader = {"kind": "local-greedy", "shared": True,
+    reader = {"kind": "local-greedy", "shared": False,
+              "shared_arms": list(neural_weaver.WEAVER_ARMS),
+              "other_arms": "deterministic-reader",
               "budget_tokens": settings["evidence_token_budget"],
               "max_tokens": 256, "model": mediator.model,
               "temperature": 0, "seed": 0}
     cache = {"root": neural_config.replies_dir(), "entries": mediator.entries()}
-    section = {"status": "executed", "models": models,
+    section = {"status": "rehearsal", "scientific_measurement": False, "models": models,
                "endpoint": "loopback-only",
                "request_timeout_seconds": neural_weaver.REQUEST_TIMEOUT,
                "reader": reader, "embedder": {
                    "artifact": "bge-small",
-                   "runtime": ("torch" if neural_weaver.torch_available()
-                               else "stdlib-sign-projection-fallback"),
-                   "reason": None if neural_weaver.torch_available()
-                   else "no torch/transformers inference runtime on this host"},
+                   "runtime": "stdlib-sign-projection-fallback",
+                   "reason": "historical rehearsal always uses hash projection; no BGE forward pass"},
                "reply_cache": cache, "costs": cost, "embedding": embedding,
                "paid_calls": 0}
     probe_outcomes = {str(seed): {arm: [

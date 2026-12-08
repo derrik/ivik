@@ -1,0 +1,1293 @@
+{
+  "artifacts": {
+    "dev-pilot.json.gz": "c3919a4de3149ec1980c03897965831d7380dea3e7de5a24cbb22d63e1656ab4",
+    "heldout.json.gz": "bee03cd5c0bec403ffc54d3ee668984b2e8a00c810f471c06c22f5c4f7068cd1"
+  },
+  "config_sha256": "c54d4f3acd78dba615596cfc70f11f9cb8158d3713bfd8070c264a148713c233",
+  "forward_calls": 11203,
+  "gradient_steps": 0,
+  "hardware": {
+    "hostname": "weaver",
+    "logical_cpus": 16,
+    "peak_process_rss_bytes": 3422830592,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "process_cpu_seconds": 1438.269153153,
+    "python": "3.12.3",
+    "server_cpu_seconds": null,
+    "server_peak_rss_bytes": null,
+    "server_vram_bytes": null
+  },
+  "limitations": [
+    "Small base LM; no reproduction of pretrained table model or 10,000-edit benchmark.",
+    "Gate fixed from preprint, not calibrated for Qwen; QA adaptation uses no training.",
+    "Exact sparse control knows the declared paraphrase grammar.",
+    "Targets are acquired records, not a claim of end-to-end acquisition accuracy."
+  ],
+  "model_parameters_unchanged": true,
+  "paid_calls": 0,
+  "parameter_sha256_after": "17479b785cb1422775d089782910132f20b995ecef6ec3c4b4509eec7a5efd04",
+  "schema": "ivik.lm-edit-report/v1",
+  "summary": {
+    "dev-pilot": {
+      "base": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "forward_calls": 1840,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "wall_ms": 136641.0329398932,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      },
+      "connected-context": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 2,
+            "rate": 0.25
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 1167,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 15,
+            "rate": 0.9375
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 2,
+            "rate": 0.6666666666666666
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 90230.80918480991,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      },
+      "hidden-logit": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 976,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 76176.85125791468,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 7,
+            "rate": 0.875
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          }
+        }
+      },
+      "sparse-logit": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 1306,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 99280.0576829759,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      }
+    },
+    "heldout": {
+      "base": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "forward_calls": 1943,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "wall_ms": 125742.58544499753,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      },
+      "connected-context": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 5,
+            "rate": 0.625
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 1276,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 90198.30074414494,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      },
+      "hidden-logit": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 2,
+            "rate": 0.25
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 1091,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 75081.98238810292,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "sparse-logit": {
+        "composition": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "delete": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          }
+        },
+        "exact": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "forward_calls": 1472,
+        "near_name": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "paraphrase": {
+          "accuracy": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "trigger_rate": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "unchanged_from_base": {
+            "denominator": 16,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "rollback": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "unrelated": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "update": {
+          "accuracy": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "old_value_leak": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "wall_ms": 98165.51205568248,
+        "wrong_relation": {
+          "accuracy": {
+            "denominator": 8,
+            "numerator": 1,
+            "rate": 0.125
+          },
+          "trigger_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unchanged_from_base": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      }
+    }
+  },
+  "wall_seconds": 803.7415255329979
+}

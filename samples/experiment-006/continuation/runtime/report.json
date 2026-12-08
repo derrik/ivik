@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "timings.json.gz": "8f2c132dc4a86bc434202fa7c2900fdfcef4dba2a5c69708705fe809231b07ad"
+  },
+  "config_sha256": "69d6bbcb8cd0ea11efbb48ad0fd2d7c8371b7c1905ee9970e17b74f4f6dc4019",
+  "hardware": {
+    "hostname": "weaver",
+    "logical_cpus": 16,
+    "peak_process_rss_bytes": 272211968,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "process_cpu_seconds": 14.333410062,
+    "python": "3.12.3",
+    "server_cpu_seconds": null,
+    "server_peak_rss_bytes": null,
+    "server_vram_bytes": null
+  },
+  "inference_calls": 0,
+  "paid_calls": 0,
+  "schema": "ivik.memory-runtime-report/v1",
+  "summary": {
+    "local-llm": {
+      "connected": {
+        "mean_build_ms": 0.7638939045136794,
+        "mean_logical_state_bytes": 30859.3,
+        "median_query_ms": 0.0023040047381073236,
+        "p95_query_ms": 0.005490990588441491
+      },
+      "hybrid": {
+        "mean_build_ms": 4.451513398089446,
+        "mean_logical_state_bytes": 629070.9,
+        "median_query_ms": 0.04799049929715693,
+        "p95_query_ms": 0.10722098522819579
+      },
+      "matrix": {
+        "mean_build_ms": 5.868475601891987,
+        "mean_logical_state_bytes": 600293.4,
+        "median_query_ms": 0.04763998731505126,
+        "p95_query_ms": 0.10563901741988957
+      },
+      "sparse": {
+        "mean_build_ms": 0.7635113026481122,
+        "mean_logical_state_bytes": 30275.3,
+        "median_query_ms": 0.0022040039766579866,
+        "p95_query_ms": 0.003736990038305521
+      }
+    },
+    "oracle": {
+      "connected": {
+        "mean_build_ms": 0.8259044989245012,
+        "mean_logical_state_bytes": 33211.4,
+        "median_query_ms": 0.0025050248950719833,
+        "p95_query_ms": 0.005561014404520392
+      },
+      "hybrid": {
+        "mean_build_ms": 4.6102119027636945,
+        "mean_logical_state_bytes": 560822.2,
+        "median_query_ms": 0.044834494474343956,
+        "p95_query_ms": 0.09915698319673538
+      },
+      "matrix": {
+        "mean_build_ms": 4.0914875018643215,
+        "mean_logical_state_bytes": 529654.5,
+        "median_query_ms": 0.04466400423552841,
+        "p95_query_ms": 0.09903599857352674
+      },
+      "sparse": {
+        "mean_build_ms": 0.8677611040184274,
+        "mean_logical_state_bytes": 32449.2,
+        "median_query_ms": 0.002254004357382655,
+        "p95_query_ms": 0.0037869904190301895
+      }
+    }
+  },
+  "wall_seconds": 14.303809667995665
+}

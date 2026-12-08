@@ -1,5 +1,9 @@
 # Experiment 006 artifacts: mutable neural memory pilot
 
+These are preserved historical pilot/rehearsal artifacts. The completed
+[continuation](continuation/README.md) contains the matched-acquisition study,
+real Weaver measurements, and inference-integrated language-model experiment.
+
 Compact configuration and report artifacts from the Experiment 006
 development pilots and the feasible frozen studies, executed on the
 recording host: Linux 7.0.14 x86_64, 4 logical CPUs, Python 3.14.4, no GPU

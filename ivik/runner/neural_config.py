@@ -114,10 +114,14 @@ def _weaver_identities(environ=None):
     prerequisite is missing, so freeze writes nothing in that case.
     """
     try:
+        # v1 is a wiring rehearsal, not a scientific BGE/reader comparison.
+        # Real measurements use the separately versioned memory_weaver runner.
+        environ = os.environ if environ is None else environ
+        if environ.get("IVIK_ALLOW_NEURAL_REHEARSAL") != "1":
+            raise NeuralConfigError("weaver profile unavailable")
         from ivik.retrieval.models import BY_KEY, model_status
         if model_status("bge-small", environ) != "verified":
             raise NeuralConfigError("weaver profile unavailable")
-        environ = os.environ if environ is None else environ
         url = environ.get("IVIK_LOCAL_LLM_URL")
         from ivik.llm.http_provider import loopback
         if not url or not loopback(url):
@@ -143,7 +147,7 @@ def _weaver_identities(environ=None):
 def _pinned_local_model():
     """The 005G.2 pinned local model identity, when the file is present."""
     path = os.path.join(os.path.dirname(os.path.dirname(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        os.path.dirname(os.path.abspath(__file__)))),
         "samples", "experiment-005", "005g", "llm",
         "frozen-heldout-local.json")
     try:

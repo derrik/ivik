@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "arm": "base",
+      "category": "exact",
+      "forward_calls_now": 19,
+      "forward_calls_recorded_v1": 19,
+      "tokens_identical": true
+    },
+    {
+      "arm": "hidden-logit",
+      "category": "exact",
+      "forward_calls_now": 4,
+      "forward_calls_recorded_v1": 4,
+      "tokens_identical": true
+    },
+    {
+      "arm": "hidden-logit",
+      "category": "wrong_relation",
+      "forward_calls_now": 4,
+      "forward_calls_recorded_v1": 4,
+      "tokens_identical": true
+    },
+    {
+      "arm": "hidden-logit",
+      "category": "composition",
+      "forward_calls_now": 4,
+      "forward_calls_recorded_v1": 4,
+      "tokens_identical": true
+    },
+    {
+      "arm": "connected-context",
+      "category": "composition",
+      "forward_calls_now": 6,
+      "forward_calls_recorded_v1": 6,
+      "tokens_identical": true
+    }
+  ],
+  "model": "Qwen/Qwen2.5-0.5B",
+  "paid_calls": 0,
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "status": "pass"
+}

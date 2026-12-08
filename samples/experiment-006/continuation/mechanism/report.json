@@ -1,0 +1,1138 @@
+{
+  "artifacts": {
+    "local-llm-1388820620.json.gz": "eaa3d8430bc164348354e0002b8517e1dd7d2488be0b89d4bf96be492cf0fe53",
+    "local-llm-1412938565.json.gz": "13bc68641e2d89702aed2f513bff674200fc4587551cd6fe83056474227fb162",
+    "local-llm-1940913030.json.gz": "e0f601730e5d59ebde82b426fd7198391e73fc297271fc853820541d06428b35",
+    "local-llm-2034816713.json.gz": "83faa32b174de42b11bd3200a2a2e7c595cc4a27cb54ecc157116ac20f0f9d0f",
+    "local-llm-230438194.json.gz": "4f17dc8838a4457fd1013291a72b93c295dab68fe3741bdf0ec48b851d9be760",
+    "local-llm-421324498.json.gz": "c6ab16a3dae63614f5c7c77521044f10d2bfe0b5f07e97981a3eb961753b2433",
+    "local-llm-749442915.json.gz": "577298b5414597e04418af7fdcde2af4b30f75cff0db68482a9592ae2a09b529",
+    "local-llm-865765007.json.gz": "1d14bd0529f28855673c698bf4ab33b78c7e2e844d49d577ffef6b203e131f8e",
+    "local-llm-891808010.json.gz": "e53da03a3a599227b56c486eff4fd5626d8f3bbabc5158a6f82438711c5a65b2",
+    "local-llm-929865224.json.gz": "d013dac6ae5bf49ad6120349c918c76a40c7bd00dc11b71695af7fad69d91493",
+    "oracle-1388820620.json.gz": "3612113f6db2fab9031ba3679a971f650b971e570e47b6c972c039a2a7dcf9d4",
+    "oracle-1412938565.json.gz": "46b0ca3e1b365a49aa66fe23c6da88806e333d822b4648d78879706a1396e501",
+    "oracle-1940913030.json.gz": "ca3432d9d75966d7bc2b5adf2646a70875d6de21198c2226f7b3bc879d901062",
+    "oracle-2034816713.json.gz": "53b213e873196a746ea9cb8869520f4d83eea089190cb92ac5914b67eef5eeb0",
+    "oracle-230438194.json.gz": "e8430e562f1ea158fbce31619bd46cdd40d1b67d837e5e425b9611bddcf65e22",
+    "oracle-421324498.json.gz": "ebb94f7e54389a391ba582a28a0146e2a4c075c917a5373d7e9ace6a862364c1",
+    "oracle-749442915.json.gz": "3875cc8de9525420e4aeefb7e70b438318db1a6d8e0a7fdc6600e1ca54bd5f11",
+    "oracle-865765007.json.gz": "decb327eeb7fdf6f97c0695786ec647ec61840cf16a07aa74c057c2621197766",
+    "oracle-891808010.json.gz": "a332cd8391ffc46a5ec7ed7b5a84ea39fad5c4aac356835b855047b4779b2826",
+    "oracle-929865224.json.gz": "8e1e244fb32427b7c9854de0009e0549bc67c75109af232f621033799b199e85"
+  },
+  "capacity_cells": 0,
+  "config_sha256": "f2483bf8c1f5a13f117968babb668f6af152d26a4910f933f535f9d90849bb6b",
+  "hardware": {
+    "hostname": "weaver",
+    "logical_cpus": 16,
+    "peak_process_rss_bytes": 170958848,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "process_cpu_seconds": 2.920129721,
+    "python": "3.12.3",
+    "server_cpu_seconds": null,
+    "server_peak_rss_bytes": null,
+    "server_vram_bytes": null
+  },
+  "inputs": [
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/929865224/store-local-llm.json.gz",
+      "archive_sha256": "3337ce7c08b1de80b2bd467132596f8f30177cc7c8c15237c06a5017e82c79a6",
+      "corpus_sha256": "61e79724b25543183fccfd434152ebc515692672b42a695e06398b716d941c29",
+      "oracle_sha256": "8fcef8c74c26a5fb9dd721bb822e7f0fafc564d0e788e1f09e13da643e683684",
+      "seed": 929865224,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/2034816713/store-local-llm.json.gz",
+      "archive_sha256": "c0161890da19de71fcd461310f121c86d728c07ebf87f6d82774d9baefc43c65",
+      "corpus_sha256": "ab589479e892eb5c3a1d8be88e1444b8ade92ccdb312bf2677644cf5be24507e",
+      "oracle_sha256": "d90e860ba5a9aaf58beb62c47fd2e46d9b9080137b24033ee2759473c79db9cb",
+      "seed": 2034816713,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/421324498/store-local-llm.json.gz",
+      "archive_sha256": "3798e540f5bb0fd906129d6485d8f9641b72338fd0df8b7de929b04ee5afe5c7",
+      "corpus_sha256": "da4ad1cae4ee838e517c211b1297bea14fb443b36404ab89197091af36692954",
+      "oracle_sha256": "e6e89a58968c2b24d17086152c5b9da7506cf536450c3c8493a1711f12bff62b",
+      "seed": 421324498,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/1940913030/store-local-llm.json.gz",
+      "archive_sha256": "feefa48925f615f04e5f59e261d72fc56927417f6b5d6f66c2e2907b0f70b9bb",
+      "corpus_sha256": "04227a5903b1574a7dc6eae81613ee984db222b44c2b43462a9fad18307373d2",
+      "oracle_sha256": "979399cc8048bdc534ca3db3777291e2decfb7171c77e9d02d06897e839f3d11",
+      "seed": 1940913030,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/891808010/store-local-llm.json.gz",
+      "archive_sha256": "b7012b0fcd40234f6aae5fddc131c853916442dacf8879de1464b7e0b5079b4f",
+      "corpus_sha256": "0d73a3d2bff8a5142aafecd7ab81e14c3f392ef6844c5e4ac34847e71ebfc5bd",
+      "oracle_sha256": "b0c82363978eaaf9888077ace6e593d3d4622d758bb32529187c35ffc942c85c",
+      "seed": 891808010,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/1412938565/store-local-llm.json.gz",
+      "archive_sha256": "ee2c0a0b39f2650ac475e6bb77ac6abe820a2e16e8fc70427ca454cfee2ddcf5",
+      "corpus_sha256": "3c3ceaaeb4c9effb0223574b7262e058b17c42978a97a859669d60e1d16882f5",
+      "oracle_sha256": "2ed8ec5df440dede81b57a03c78c5fe3db492c9c13910ed0e73946c6c1c69e95",
+      "seed": 1412938565,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/1388820620/store-local-llm.json.gz",
+      "archive_sha256": "b70f133a7df5de03837e4bf09dc55f98aac90b6aa31cc3d78a3072ce6fb6b266",
+      "corpus_sha256": "10f0d8e958f8fe761eb5f08e2cb0713a452947eb9f8e32d9bca7ecf68c814e27",
+      "oracle_sha256": "e001dda8667a9fc1c6aed3d142e8c70eabb6c6560d20b9086b4c7046ee58e1df",
+      "seed": 1388820620,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/230438194/store-local-llm.json.gz",
+      "archive_sha256": "34d09d95887b3339258215a358110b52e918faa163efbd120be39790b364e301",
+      "corpus_sha256": "472ea4eef09879260812c90775059729961d4aa5360ff71b7935674e35158122",
+      "oracle_sha256": "347b9229793a4bfabb3d604e0257065d560da9df491d79a8c820d61535687ff1",
+      "seed": 230438194,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/749442915/store-local-llm.json.gz",
+      "archive_sha256": "682dd0c6c74bc09afda8263f8b55a48e7ffb739336a5623cacb5cc3e0c75182e",
+      "corpus_sha256": "1e00b0b4e1bf2768e455039631c4fee86486874df29dcb53654248cc1462c3c7",
+      "oracle_sha256": "2dbd98932200e05e1b11b539efb64a6ba5c5616bc35acdc9db4212edc8cd6b79",
+      "seed": 749442915,
+      "split": "heldout"
+    },
+    {
+      "archive": "samples/experiment-005/005g/llm/runs/heldout/worlds/865765007/store-local-llm.json.gz",
+      "archive_sha256": "c1a54fb8f8efd9d8d5463bac5188faef71115dc4093f8b066ab3549fa679e968",
+      "corpus_sha256": "ba09f40cdda058ef90577a28950e1c07528aa76112accea8440117979be9940d",
+      "oracle_sha256": "c40f0f0ad3a82656d07bd0b4580c5bc3f6cf42851de973942babde5fb13b1e48",
+      "seed": 865765007,
+      "split": "heldout"
+    }
+  ],
+  "paid_calls": 0,
+  "protocol": "retrospective exploratory",
+  "resource_scope": "trusted evaluator process; no worker/server attribution",
+  "schema": "ivik.memory-isolation-report/v1",
+  "summary": {
+    "local-llm": {
+      "arms": {
+        "connected": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 316,
+            "rate": 0.9294117647058824
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 643,
+            "rate": 0.7948084054388134
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 37,
+            "rate": 0.925
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1303,
+            "rate": 0.8623428193249504
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 9,
+            "rate": 0.9
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 436,
+            "rate": 0.9083333333333333
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "hybrid": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 238,
+            "rate": 0.7
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 643,
+            "rate": 0.7948084054388134
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 8,
+            "rate": 0.8
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 35,
+            "rate": 0.875
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1300,
+            "rate": 0.8603573792190602
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 9,
+            "rate": 0.9
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 436,
+            "rate": 0.9083333333333333
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "matrix": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 240,
+            "rate": 0.7058823529411765
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 612,
+            "rate": 0.7564894932014833
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 8,
+            "rate": 0.8
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 35,
+            "rate": 0.875
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 4,
+            "rate": 0.011111111111111112
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1263,
+            "rate": 0.8358702845797485
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 9,
+            "rate": 0.9
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 392,
+            "rate": 0.8166666666666667
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "sparse": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 316,
+            "rate": 0.9294117647058824
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 643,
+            "rate": 0.7948084054388134
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 37,
+            "rate": 0.925
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1303,
+            "rate": 0.8623428193249504
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 9,
+            "rate": 0.9
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 436,
+            "rate": 0.9083333333333333
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "paired_deltas": [
+        {
+          "first": "matrix",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.27083333333333326,
+                -0.17507418397626118
+              ],
+              "estimate": -0.22352941176470587,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.05707196029776673,
+                -0.021091811414392092
+              ],
+              "estimate": -0.03831891223733008,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.03333333333333333
+              ],
+              "estimate": 0.011111111111111112,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.04133858267716528,
+                -0.013531799729363914
+              ],
+              "estimate": -0.026472534745201837,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                -0.18333333333333335,
+                0.0
+              ],
+              "estimate": -0.09166666666666667,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "sparse"
+        },
+        {
+          "first": "matrix",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.27083333333333326,
+                -0.17507418397626118
+              ],
+              "estimate": -0.22352941176470587,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.05707196029776673,
+                -0.021091811414392092
+              ],
+              "estimate": -0.03831891223733008,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.03333333333333333
+              ],
+              "estimate": 0.011111111111111112,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.04133858267716528,
+                -0.013531799729363914
+              ],
+              "estimate": -0.026472534745201837,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                -0.18333333333333335,
+                0.0
+              ],
+              "estimate": -0.09166666666666667,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "connected"
+        },
+        {
+          "first": "hybrid",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.2738853503184714,
+                -0.18611111111111112
+              ],
+              "estimate": -0.22941176470588243,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.006211180124223614,
+                0.00988875154511748
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.003992015968063867,
+                0.0
+              ],
+              "estimate": -0.0019854401058901905,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "sparse"
+        },
+        {
+          "first": "hybrid",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.2738853503184714,
+                -0.18611111111111112
+              ],
+              "estimate": -0.22941176470588243,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.006211180124223614,
+                0.00988875154511748
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.003992015968063867,
+                0.0
+              ],
+              "estimate": -0.0019854401058901905,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "connected"
+        }
+      ]
+    },
+    "oracle": {
+      "arms": {
+        "connected": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 340,
+            "rate": 1.0
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 809,
+            "rate": 1.0
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1511,
+            "rate": 1.0
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 480,
+            "rate": 1.0
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "hybrid": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 251,
+            "rate": 0.7382352941176471
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 808,
+            "rate": 0.9987639060568603
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 8,
+            "rate": 0.8
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 38,
+            "rate": 0.95
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1510,
+            "rate": 0.99933818663137
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 480,
+            "rate": 1.0
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "matrix": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 251,
+            "rate": 0.7382352941176471
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 739,
+            "rate": 0.9134734239802225
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 8,
+            "rate": 0.8
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 38,
+            "rate": 0.95
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 7,
+            "rate": 0.019444444444444445
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1463,
+            "rate": 0.9682329583057577
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 411,
+            "rate": 0.85625
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "sparse": {
+          "abstention": {
+            "denominator": 340,
+            "numerator": 340,
+            "rate": 1.0
+          },
+          "composition": {
+            "denominator": 809,
+            "numerator": 809,
+            "rate": 1.0
+          },
+          "forget": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "history": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "interference": {
+            "denominator": 360,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recall": {
+            "denominator": 1511,
+            "numerator": 1511,
+            "rate": 1.0
+          },
+          "rollback": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "unrelated_correctness": {
+            "denominator": 480,
+            "numerator": 480,
+            "rate": 1.0
+          },
+          "update": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        }
+      },
+      "paired_deltas": [
+        {
+          "first": "matrix",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.3003194888178914,
+                -0.22972972972972971
+              ],
+              "estimate": -0.2617647058823529,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.15166461159062883,
+                -0.028642590286425906
+              ],
+              "estimate": -0.08652657601977753,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.04722222222222222
+              ],
+              "estimate": 0.019444444444444445,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.05321944809461232,
+                -0.012803234501347682
+              ],
+              "estimate": -0.03176704169424227,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                -0.23750000000000004,
+                -0.05208333333333337
+              ],
+              "estimate": -0.14375000000000004,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "sparse"
+        },
+        {
+          "first": "matrix",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.3003194888178914,
+                -0.22972972972972971
+              ],
+              "estimate": -0.2617647058823529,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.15166461159062883,
+                -0.028642590286425906
+              ],
+              "estimate": -0.08652657601977753,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.04722222222222222
+              ],
+              "estimate": 0.019444444444444445,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.05321944809461232,
+                -0.012803234501347682
+              ],
+              "estimate": -0.03176704169424227,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                -0.23750000000000004,
+                -0.05208333333333337
+              ],
+              "estimate": -0.14375000000000004,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "connected"
+        },
+        {
+          "first": "hybrid",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.3003194888178914,
+                -0.22972972972972971
+              ],
+              "estimate": -0.2617647058823529,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.003726708074534124,
+                0.0
+              ],
+              "estimate": -0.0012360939431397266,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.002012072434607659,
+                0.0
+              ],
+              "estimate": -0.0006618133686300265,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "sparse"
+        },
+        {
+          "first": "hybrid",
+          "metrics": {
+            "abstention": {
+              "ci95": [
+                -0.3003194888178914,
+                -0.22972972972972971
+              ],
+              "estimate": -0.2617647058823529,
+              "worlds": 10
+            },
+            "composition": {
+              "ci95": [
+                -0.003726708074534124,
+                0.0
+              ],
+              "estimate": -0.0012360939431397266,
+              "worlds": 10
+            },
+            "forget": {
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "estimate": -0.19999999999999996,
+              "worlds": 10
+            },
+            "history": {
+              "ci95": [
+                -0.125,
+                0.0
+              ],
+              "estimate": -0.050000000000000044,
+              "worlds": 10
+            },
+            "interference": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "recall": {
+              "ci95": [
+                -0.002012072434607659,
+                0.0
+              ],
+              "estimate": -0.0006618133686300265,
+              "worlds": 10
+            },
+            "rollback": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "unrelated_correctness": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            },
+            "update": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "worlds": 10
+            }
+          },
+          "second": "connected"
+        }
+      ]
+    }
+  },
+  "wall_seconds": 2.751344127987977
+}

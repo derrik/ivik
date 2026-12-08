@@ -86,7 +86,8 @@ class WeaverTests(unittest.TestCase):
     def environment(self, url=None):
         environment = dict(os.environ, IVIK_HOME=str(self.home),
                            IVIK_MODEL_DIR=str(self.home / "models"),
-                           IVIK_EMBED_DEVICE="cpu", IVIK_LOCAL_LLM_MODEL="local")
+                           IVIK_EMBED_DEVICE="cpu", IVIK_LOCAL_LLM_MODEL="local",
+                           IVIK_ALLOW_NEURAL_REHEARSAL="1")
         environment.pop("IVIK_LOCAL_LLM_URL", None)
         if url:
             environment["IVIK_LOCAL_LLM_URL"] = url
@@ -149,7 +150,10 @@ class WeaverTests(unittest.TestCase):
         self.assertEqual(report["identities"]["local_llm"]["model_file"],
                          PINNED_MODEL_FILE)
         # Shared local reader and budget.
-        self.assertEqual(report["reader"]["shared"], True)
+        self.assertEqual(report["reader"]["shared"], False)
+        self.assertFalse(report["weaver"]["scientific_measurement"])
+        self.assertEqual(report["weaver"]["embedder"]["runtime"],
+                         "stdlib-sign-projection-fallback")
         self.assertEqual(report["reader"]["budget_tokens"], 256)
         # Embedding, extraction and reader costs; zero paid cost.
         for section in ("embedding", "extraction", "reader"):

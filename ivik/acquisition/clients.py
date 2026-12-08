@@ -100,9 +100,10 @@ def local_identity(url):
 class LocalClient:
     backend = "local"
 
-    def __init__(self, url, model_file):
+    def __init__(self, url, model_file, timeout=None):
         self.url = url
         self.model = model_file
+        self.timeout = LOCAL_TIMEOUT if timeout is None else timeout
 
     def request(self, system, user, schema, max_tokens):
         """The canonical request (also the cache key material)."""
@@ -126,7 +127,7 @@ class LocalClient:
             headers={"Content-Type": "application/json"})
         began = time.perf_counter()
         try:
-            with urllib.request.urlopen(http, timeout=LOCAL_TIMEOUT) as reply:
+            with urllib.request.urlopen(http, timeout=self.timeout) as reply:
                 raw = reply.read()
             outcome = "ok"
         except urllib.error.HTTPError as exc:
@@ -137,6 +138,7 @@ class LocalClient:
                                    % (self.url, exc))
         latency = (time.perf_counter() - began) * 1000.0
         text = usage = finish = None
+        data = {}
         try:
             data = json.loads(raw.decode("utf-8", "replace"))
             choice = data["choices"][0]
@@ -152,7 +154,9 @@ class LocalClient:
                 "input_tokens": usage.get("prompt_tokens"),
                 "output_tokens": usage.get("completion_tokens"),
                 "latency_ms": round(latency, 1), "cost_usd": 0.0,
-                "model": self.model}
+                "model": self.model,
+                "served_model": data.get("model") if isinstance(data, dict) else None,
+                "server_timings": data.get("timings") if isinstance(data, dict) else None}
 
 
 # ---------------------------------------------------------------- mock

@@ -1,5 +1,12 @@
 # Experiment 006: Mutable Neural Memory — preregistered protocol
 
+> Historical protocol and pilot report for the initial implementation.
+> The [continuation results](experiment-006-continuation.md) isolate memory
+> from acquisition and include real Weaver and LM inference. The
+> [audit](experiment-006-audit.md) corrects implementation claims below,
+> including the original runtime and reader-parity claims. Original pilot
+> JSON artifacts remain unchanged.
+
 This document freezes the protocol that Experiment 006 measures against:
 a bounded CPU comparison of a training-free mutable neural memory with raw
 retrieval and acquired-knowledge baselines, plus a matched local Weaver
