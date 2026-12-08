@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 
 
@@ -943,7 +944,73 @@ def _cmd_run_acquisition(args):
         raise CLIError(str(exc))
 
 
+# run-retrieval options that may accompany --workloads.
+_WORKLOAD_FLAGS = ("--workloads", "--seeds", "--config", "--fresh-worlds",
+                   "--reader")
+_WORKLOAD_FOREIGN = ("--neural-memory", "--profile", "--study", "--size",
+                     "--mutations", "--per-category", "--candidates",
+                     "--depths", "--token-budgets", "--bootstrap-replicates",
+                     "--comprehension", "--families", "--arms",
+                     "--token-budget", "--resume", "--freeze", "--stop-after")
+
+
+def _workload_seeds(text):
+    parts = [part.strip() for part in text.split(",")]
+    if all(re.fullmatch(r"[0-9]{1,20}", part) for part in parts):
+        seeds = [int(part) for part in parts]
+        if (len(seeds) <= 5 and len(set(seeds)) == len(seeds)
+                and max(seeds) <= 2147483647):
+            return seeds
+    raise CLIError("--seeds must contain 1 to 5 distinct integers in "
+                   "0..2147483647")
+
+
+def _run_workloads(args):
+    """run-retrieval --workloads: everything is validated before any write."""
+    from ivik import registry
+    from ivik.workloads import WorkloadError
+    for flag in args.workload_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in _WORKLOAD_FLAGS + _WORKLOAD_FOREIGN
+                   if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved in _WORKLOAD_FOREIGN or (resolved == "--reader"
+                                             and args.config is not None):
+            raise CLIError("option not allowed with --workloads: %s"
+                           % resolved)
+    seeds = None if args.seeds is None else _workload_seeds(args.seeds)
+    frozen = (args.config is not None, args.fresh_worlds is not None)
+    if frozen != ((False, False) if seeds is not None else (True, True)):
+        raise CLIError("choose --seeds or --config with --fresh-worlds")
+    if seeds is None:
+        if not 1 <= args.fresh_worlds <= 10:
+            raise CLIError("--fresh-worlds must be between 1 and 10")
+        if not re.fullmatch(r"[0-9a-f]{64}", args.config):
+            raise CLIError("--config must be a SHA-256 digest")
+        # No workload config can be frozen yet, so none can be loaded.
+        path = os.path.join(registry.home(), "beyond-facts", "configs",
+                            args.config + ".json")
+        message = ("invalid workload config: %s" if os.path.exists(path)
+                   else "workload config not found: %s")
+        raise CLIError(message % args.config)
+    reader = "deterministic" if args.reader is None else args.reader
+    if reader not in ("deterministic", "local"):
+        raise CLIError("--reader must be deterministic or local")
+    from ivik.workloads.study import run_development
+    try:
+        return run_development(seeds, reader)
+    except WorkloadError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access workload state")
+
+
 def _cmd_run_retrieval(args):
+    if args.workloads:
+        return _run_workloads(args)
+    if args.reader is not None:
+        raise CLIError("option requires --workloads: --reader")
+    del args.workloads, args.reader
     if args.neural_memory:
         return _run_neural_memory(args)
     if args.profile is not None:
@@ -1434,6 +1501,11 @@ def build_parser():
 
     p = sub.add_parser("run-retrieval",
                        help="retrieval-only tournament over V3 worlds")
+    p.add_argument("--workloads", action="store_true",
+                   help="the 006.2 workload suite (--seeds, or --config with "
+                        "--fresh-worlds)")
+    p.add_argument("--reader",
+                   help="with --workloads: deterministic (default) or local")
     p.add_argument("--neural-memory", action="store_true",
                    help="run the 006 neural-memory comparison")
     p.add_argument("--profile", help="with --neural-memory: cpu (default) or weaver")
@@ -1550,6 +1622,8 @@ def main(argv=None):
             raise CLIError("a command is required")
         if getattr(args, "neural_memory", False):
             args.neural_flags = _argv_flags(argv)
+        if getattr(args, "workloads", False):
+            args.workload_flags = _argv_flags(argv)
         result = args.func(args)
         if isinstance(result, tuple):
             lines, code = result
