@@ -5,53 +5,26 @@ before any world is built and ``report.json`` last, so an incomplete run never
 has a report.
 """
 
-import hashlib
 import json
 import os
+import random
 import re
 import sqlite3
 import tempfile
 
-import ivik
 from ivik import registry
 from ivik.evaluation.uncertainty import interval
 from ivik.render.base import write_corpus
 
 from . import ARMS, QUESTIONS_PER_WORKLOAD, WORKLOADS, WorkloadError
 from .arms import ARM_CLASSES, read, words
+from .config import BOOTSTRAP_REPLICATES, BOOTSTRAP_SEED, code_fingerprint
 from .generator import build_world
 
 REPORT_SCHEMA = "ivik.beyond-facts-report/v1"
 STAGES = ("acquisition", "storage", "retrieval", "consumption", "reasoning")
-BOOTSTRAP_REPLICATES = 2000
-BOOTSTRAP_SEED = 20261208
 _COMPARED = ("bm25", "dense-hash", "connected", "full-context")
 _RUN_ID = re.compile(r"bf-(\d{4,})")
-_FINGERPRINTED = (
-    "workloads", "candidates/base.py", "candidates/bm25.py",
-    "candidates/common.py", "candidates/dense.py", "candidates/explore.py",
-    "candidates/graph.py", "candidates/lexicon.py", "evaluation/uncertainty.py",
-    "knowledge", "render/base.py", "render/template.py", "world/generator.py")
-
-
-def code_fingerprint():
-    """sha256 over the sources that determine a run's results."""
-    root = os.path.dirname(os.path.abspath(ivik.__file__))
-    names = []
-    for entry in _FINGERPRINTED:
-        if entry.endswith(".py"):
-            names.append(entry)
-        else:
-            names.extend("%s/%s" % (entry, name)
-                         for name in os.listdir(os.path.join(root, entry))
-                         if name.endswith(".py"))
-    digest = hashlib.sha256()
-    for name in sorted(names):
-        with open(os.path.join(root, name), "rb") as handle:
-            data = handle.read()
-        digest.update(("%s\0%d\0" % (name, len(data))).encode("utf-8"))
-        digest.update(data)
-    return digest.hexdigest()
 
 
 def _new_run():
@@ -193,18 +166,38 @@ def summary_lines(records, worlds):
     return lines + opportunities(records, worlds)
 
 
+def fresh_seeds(count):
+    """``count`` distinct seeds drawn from system entropy in 6..2147483647."""
+    entropy = random.SystemRandom()
+    drawn = set()
+    while len(drawn) < count:
+        drawn.add(entropy.randint(6, 2147483647))
+    return sorted(drawn)
+
+
 def run_development(seeds, reader):
     """Run the development protocol; return the stdout lines."""
+    return _run(seeds, reader, "development", None)
+
+
+def run_frozen(seeds, reader, digest):
+    """Run a frozen config on held-out worlds; return the stdout lines."""
+    return _run(seeds, reader, "frozen", digest)
+
+
+def _run(seeds, reader, protocol, digest):
+    """One workload run: config.json first, report.json last."""
     if reader != "deterministic":
         raise WorkloadError("local reader unavailable")
     run, directory = _new_run()
     _write_json(os.path.join(directory, "config.json"), {
-        "mode": "development", "seeds": seeds, "reader": reader,
-        "input_config_digest": None, "code_fingerprint": code_fingerprint()})
+        "mode": protocol, "seeds": seeds, "reader": reader,
+        "input_config_digest": digest,
+        "code_fingerprint": code_fingerprint()})
     records, world_lines = [], []
     try:
         for seed in seeds:
-            world = build_world(seed)
+            world = build_world(seed, heldout=protocol == "frozen")
             records.extend(evaluate_world(world))
             world_lines.append(
                 "WORLD %d questions=%d corpus_hash=%s benchmark_hash=%s" % (
@@ -214,13 +207,13 @@ def run_development(seeds, reader):
         raise WorkloadError("cannot access workload state")
     report = os.path.join(directory, "report.json")
     _write_json(report + ".tmp", {
-        "schema": REPORT_SCHEMA, "run": run, "protocol": "development",
+        "schema": REPORT_SCHEMA, "run": run, "protocol": protocol,
         "reader": reader, "seeds": seeds, "arms": list(ARMS),
         "workloads": list(WORKLOADS), "records": records,
         "intervals": intervals(records, seeds)})
     os.replace(report + ".tmp", report)
-    header = ("WORKLOADS %s protocol=development reader=%s worlds=%d "
-              "questions=%d" % (run, reader, len(seeds),
+    header = ("WORKLOADS %s protocol=%s reader=%s worlds=%d "
+              "questions=%d" % (run, protocol, reader, len(seeds),
                                 len(records) // len(ARMS)))
     return ([header] + world_lines + summary_lines(records, len(seeds))
             + ["REPORT %s" % report])

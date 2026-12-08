@@ -982,21 +982,29 @@ def _run_workloads(args):
     frozen = (args.config is not None, args.fresh_worlds is not None)
     if frozen != ((False, False) if seeds is not None else (True, True)):
         raise CLIError("choose --seeds or --config with --fresh-worlds")
+    from ivik.workloads.config import load
+    from ivik.workloads.study import (fresh_seeds, run_development, run_frozen)
     if seeds is None:
         if not 1 <= args.fresh_worlds <= 10:
             raise CLIError("--fresh-worlds must be between 1 and 10")
         if not re.fullmatch(r"[0-9a-f]{64}", args.config):
             raise CLIError("--config must be a SHA-256 digest")
-        # No workload config can be frozen yet, so none can be loaded.
-        path = os.path.join(registry.home(), "beyond-facts", "configs",
-                            args.config + ".json")
-        message = ("invalid workload config: %s" if os.path.exists(path)
-                   else "workload config not found: %s")
-        raise CLIError(message % args.config)
+        try:
+            config, digest = load(args.config)
+        except WorkloadError as exc:
+            raise CLIError(str(exc))
+        except OSError:
+            raise CLIError("cannot access workload state")
+        try:
+            return run_frozen(fresh_seeds(args.fresh_worlds), config["reader"],
+                              digest)
+        except WorkloadError as exc:
+            raise CLIError(str(exc))
+        except OSError:
+            raise CLIError("cannot access workload state")
     reader = "deterministic" if args.reader is None else args.reader
     if reader not in ("deterministic", "local"):
         raise CLIError("--reader must be deterministic or local")
-    from ivik.workloads.study import run_development
     try:
         return run_development(seeds, reader)
     except WorkloadError as exc:
@@ -1112,7 +1120,37 @@ def _argv_flags(argv=None):
     return flags
 
 
+# freeze-retrieval --workloads: only --reader may accompany --workloads.
+_FREEZE_WORKLOAD_FLAGS = ("--workloads", "--reader")
+
+
+def _freeze_workloads(args):
+    """freeze-retrieval --workloads [--reader]; returns the FROZEN line."""
+    allowed = _FREEZE_WORKLOAD_FLAGS + _FREEZE_LEGACY_FLAGS + ("--neural-memory",
+                                                              "--profile")
+    for flag in args.workload_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in allowed if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved not in _FREEZE_WORKLOAD_FLAGS:
+            raise CLIError("option not allowed with --workloads: %s" % resolved)
+    reader = args.reader if args.reader is not None else "deterministic"
+    if reader not in ("deterministic", "local"):
+        raise CLIError("--reader must be deterministic or local")
+    from ivik.workloads import WorkloadError
+    from ivik.workloads.config import freeze
+    try:
+        path, digest = freeze(reader)
+    except WorkloadError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access workload state")
+    return ["FROZEN %s sha256=%s" % (path, digest)]
+
+
 def _cmd_freeze_retrieval(args):
+    if getattr(args, "workloads", False):
+        return _freeze_workloads(args)
     if getattr(args, "neural_memory", False):
         from ivik.runner.neural_config import NeuralConfigError, freeze
         for flag in args.neural_flags:
@@ -1137,7 +1175,9 @@ def _cmd_freeze_retrieval(args):
     try:
         return freeze_retrieval(args.out, **{k: v for k, v in vars(args).items()
                                              if k not in ('command', 'func', 'out',
-                                                           'neural_memory', 'profile')})
+                                                           'neural_memory', 'profile',
+                                                           'workload_flags',
+                                                           'workloads', 'reader')})
     except RetrievalError as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -1575,6 +1615,11 @@ def build_parser():
     # its config under $IVIK_HOME instead (the command checks this itself so
     # the legacy argparse diagnostic is preserved).
     p.add_argument("--out")
+    p.add_argument("--workloads", action="store_true",
+                   help="freeze the 006.2 workload protocol under "
+                        "$IVIK_HOME/beyond-facts/configs (takes no --out)")
+    p.add_argument("--reader",
+                   help="with --workloads: deterministic (default) or local")
     p.add_argument("--neural-memory", action="store_true",
                    help="freeze the 006 neural-memory protocol config under "
                         "$IVIK_HOME/neural-memory/configs")
