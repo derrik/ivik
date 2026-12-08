@@ -77,6 +77,7 @@ class _Corpus(unittest.TestCase):
 
     def candidate(self, name):
         candidate = CANDIDATES[name]()
+        self.addCleanup(candidate.close)
         candidate.ingest(str(self.root), {})
         return candidate
 

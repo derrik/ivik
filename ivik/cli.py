@@ -1067,7 +1067,55 @@ def _run_workloads(args):
         raise CLIError("cannot access workload state")
 
 
+# run-retrieval options that may accompany --compiled (006.4).  --backend is
+# allowed only in the --seeds development mode, never with --config.
+_COMPILED_FLAGS = ("--compiled", "--seeds", "--config", "--fresh-worlds",
+                   "--backend")
+_COMPILED_FOREIGN = ("--workloads", "--application", "--reader",
+                     "--neural-memory", "--profile", "--study", "--size",
+                     "--mutations", "--per-category", "--candidates",
+                     "--depths", "--token-budgets", "--bootstrap-replicates",
+                     "--comprehension", "--families", "--arms",
+                     "--token-budget", "--resume", "--freeze", "--stop-after")
+
+
+def _run_compiled(args):
+    """run-retrieval --compiled: argv validated before any state is written."""
+    for flag in args.compiled_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in _COMPILED_FLAGS + _COMPILED_FOREIGN
+                   if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved in _COMPILED_FOREIGN or (
+                resolved == "--backend" and args.config is not None):
+            raise CLIError("option not allowed with --compiled: %s" % resolved)
+    backend = args.backend if args.backend is not None else "offline"
+    frozen = (args.config is not None, args.fresh_worlds is not None)
+    if frozen != ((False, False) if args.seeds is not None else (True, True)):
+        raise CLIError("choose --seeds or --config with --fresh-worlds")
+    if backend not in ("offline", "weaver"):
+        raise CLIError("--backend must be offline or weaver")
+    seeds = None if args.seeds is None else _workload_seeds(args.seeds)
+    from ivik.compiled import CompiledError
+    from ivik.compiled.study import run_development, run_frozen
+    try:
+        if seeds is not None:
+            return run_development(seeds, backend)
+        return run_frozen(args.config, args.fresh_worlds)
+    except CompiledError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access compiled state")
+
+
 def _cmd_run_retrieval(args):
+    if getattr(args, "compiled", False):
+        if args.workloads or args.application:
+            raise CLIError("choose only one of --workloads, --application "
+                           "or --compiled")
+        return _run_compiled(args)
+    if args.backend is not None:
+        raise CLIError("option requires --compiled: --backend")
     if getattr(args, "application", False) and args.workloads:
         raise CLIError("choose --workloads or --application")
     if getattr(args, "application", False):
@@ -1077,6 +1125,10 @@ def _cmd_run_retrieval(args):
     if args.reader is not None:
         raise CLIError("option requires --workloads: --reader")
     del args.workloads, args.reader
+    # The 006.4 flags never reach the legacy retrieval study.
+    for name in ("compiled", "backend"):
+        if hasattr(args, name):
+            delattr(args, name)
     if hasattr(args, "application"):
         del args.application  # never reaches the legacy retrieval study
     if args.neural_memory:
@@ -1230,7 +1282,39 @@ def _freeze_application(args):
     return ["FROZEN %s sha256=%s" % (path, digest)]
 
 
+def _freeze_compiled(args):
+    """freeze-retrieval --compiled [--backend]; writes the protocol config."""
+    allowed = ("--compiled", "--backend")
+    for flag in args.compiled_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in allowed + _COMPILED_FOREIGN +
+                   _FREEZE_LEGACY_FLAGS
+                   if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved not in allowed:
+            raise CLIError("option not allowed with --compiled: %s" % resolved)
+    backend = args.backend if args.backend is not None else "offline"
+    if backend not in ("offline", "weaver"):
+        raise CLIError("--backend must be offline or weaver")
+    from ivik.compiled import CompiledError
+    from ivik.compiled.study import freeze_config
+    try:
+        path, digest = freeze_config(backend)
+    except CompiledError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access compiled state")
+    return ["FROZEN %s sha256=%s" % (path, digest)]
+
+
 def _cmd_freeze_retrieval(args):
+    if getattr(args, "compiled", False):
+        if getattr(args, "application", False) or getattr(args, "workloads", False):
+            raise CLIError("choose only one of --workloads, --application "
+                           "or --compiled")
+        return _freeze_compiled(args)
+    if args.backend is not None:
+        raise CLIError("option requires --compiled: --backend")
     if getattr(args, "application", False) and getattr(args, "workloads", False):
         raise CLIError("choose --workloads or --application")
     if getattr(args, "workloads", False):
@@ -1265,7 +1349,9 @@ def _cmd_freeze_retrieval(args):
                                                            'workload_flags',
                                                            'workloads', 'reader',
                                                            'application',
-                                                           'app_flags')})
+                                                           'app_flags',
+                                                           'compiled', 'backend',
+                                                           'compiled_flags')})
     except RetrievalError as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -1635,6 +1721,11 @@ def build_parser():
     p.add_argument("--application", action="store_true",
                    help="the 006.3 application suite (--seeds, or --config "
                         "with --fresh-worlds)")
+    p.add_argument("--compiled", action="store_true",
+                   help="the 006.4 compiled-knowledge suite (--seeds, or "
+                        "--config with --fresh-worlds)")
+    p.add_argument("--backend",
+                   help="with --compiled: offline (default) or weaver")
     p.add_argument("--reader",
                    help="with --workloads or --application: deterministic "
                         "(default) or local")
@@ -1713,6 +1804,11 @@ def build_parser():
     p.add_argument("--application", action="store_true",
                    help="freeze the 006.3 application protocol under "
                         "$IVIK_HOME/applied/configs (takes no --out)")
+    p.add_argument("--compiled", action="store_true",
+                   help="freeze the 006.4 compiled protocol under "
+                        "$IVIK_HOME/compiled/configs (takes no --out)")
+    p.add_argument("--backend",
+                   help="with --compiled: offline (default) or weaver")
     p.add_argument("--reader",
                    help="with --workloads or --application: deterministic "
                         "(default) or local")
@@ -1767,6 +1863,8 @@ def main(argv=None):
             args.workload_flags = _argv_flags(argv)
         if getattr(args, "application", False):
             args.app_flags = _argv_flags(argv)
+        if getattr(args, "compiled", False):
+            args.compiled_flags = _argv_flags(argv)
         result = args.func(args)
         if isinstance(result, tuple):
             lines, code = result
