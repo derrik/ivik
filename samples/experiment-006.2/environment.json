@@ -1,0 +1,35 @@
+{
+  "experiment": "006.2",
+  "date": "2026-12-08",
+  "hardware": {
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC",
+    "cpus": 4,
+    "memory_gib": 3.9,
+    "os": "Linux 7.0.14",
+    "python": "3.14.4"
+  },
+  "execution": {
+    "location": "local, single machine",
+    "weaver_available": false,
+    "weaver_note": "IVIK_LOCAL_LLM_URL was unset in this environment, so both recorded runs used the deterministic reader. The --reader local path (loopback OpenAI-compatible endpoint, greedy decoding, exact request/reply cache under the run directory, fail-closed preflight) was verified against a loopback mock server in tests/unit/test_workloads_local_reader.py.",
+    "paid_inference_cost_usd": 0.0
+  },
+  "runs": {
+    "development_pilot": {
+      "run": "bf-0001",
+      "command": "run-retrieval --workloads --seeds 3,7",
+      "reader": "deterministic",
+      "worlds": 2,
+      "questions": 84
+    },
+    "frozen": {
+      "run": "bf-0003",
+      "command": "run-retrieval --workloads --config 8290652e0a3c275dc44e236a47b3859f74aa5304ba1738bcc9dc3d4510b2bff7 --fresh-worlds 5",
+      "reader": "deterministic",
+      "worlds": 5,
+      "questions": 210,
+      "input_config_digest": "8290652e0a3c275dc44e236a47b3859f74aa5304ba1738bcc9dc3d4510b2bff7"
+    }
+  }
+}

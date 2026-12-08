@@ -20,6 +20,7 @@ from . import ARMS, QUESTIONS_PER_WORKLOAD, WORKLOADS, WorkloadError
 from .arms import ARM_CLASSES, read, words
 from .config import BOOTSTRAP_REPLICATES, BOOTSTRAP_SEED, code_fingerprint
 from .generator import build_world
+from . import local_reader
 
 REPORT_SCHEMA = "ivik.beyond-facts-report/v1"
 STAGES = ("acquisition", "storage", "retrieval", "consumption", "reasoning")
@@ -60,7 +61,7 @@ def attribute(gold, ingested, indexed, delivered, answer):
     return "consumption" if answer is None else "reasoning"
 
 
-def evaluate_world(world):
+def evaluate_world(world, reader=None):
     """One record per arm per question for a built workload world."""
     records = []
     with tempfile.TemporaryDirectory() as scratch:
@@ -70,19 +71,25 @@ def evaluate_world(world):
             arm = ARM_CLASSES[name](corpus, os.path.join(scratch, "work"))
             try:
                 for question in world["questions"]:
-                    records.append(_record(world["seed"], name, arm, question))
+                    records.append(_record(world["seed"], name, arm, question,
+                                           reader))
             finally:
                 arm.close()
     return records
 
 
-def _record(seed, name, arm, question):
+def _record(seed, name, arm, question, reader=None):
     text, as_of = question["question"], question["as_of"]
     gold = {tuple(ref) for ref in question["gold"]}
     evidence = arm.deliver(
         text, as_of,
         gold=question["gold"] if name == "gold-evidence" else None)
-    answer = None if name == "none" else read(text, as_of, evidence)
+    if name == "none":
+        answer = None
+    elif reader is not None:
+        answer = reader.answer(text, as_of, evidence)
+    else:
+        answer = read(text, as_of, evidence)
     correct = answer == question["expected"]
     stage = None
     if not correct:
@@ -187,18 +194,25 @@ def run_frozen(seeds, reader, digest):
 
 def _run(seeds, reader, protocol, digest):
     """One workload run: config.json first, report.json last."""
-    if reader != "deterministic":
-        raise WorkloadError("local reader unavailable")
+    url = None
+    if reader == "local":
+        # Fail closed before any state under $IVIK_HOME/beyond-facts.
+        url = local_reader.preflight()
     run, directory = _new_run()
-    _write_json(os.path.join(directory, "config.json"), {
-        "mode": protocol, "seeds": seeds, "reader": reader,
-        "input_config_digest": digest,
-        "code_fingerprint": code_fingerprint()})
+    config = {"mode": protocol, "seeds": seeds, "reader": reader,
+              "input_config_digest": digest,
+              "code_fingerprint": code_fingerprint()}
+    if reader == "local":
+        config["model"] = local_reader.model_name()
+    _write_json(os.path.join(directory, "config.json"), config)
+    active = (None if url is None
+              else local_reader.LocalReader(url,
+                                            os.path.join(directory, "replies")))
     records, world_lines = [], []
     try:
         for seed in seeds:
             world = build_world(seed, heldout=protocol == "frozen")
-            records.extend(evaluate_world(world))
+            records.extend(evaluate_world(world, active))
             world_lines.append(
                 "WORLD %d questions=%d corpus_hash=%s benchmark_hash=%s" % (
                     seed, len(world["questions"]), world["corpus_hash"],

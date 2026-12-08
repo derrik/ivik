@@ -1,0 +1,20 @@
+WORKLOADS bf-0001 protocol=development reader=deterministic worlds=2 questions=84
+WORLD 3 questions=42 corpus_hash=cfb6968868c42f87b2e589eb3225a97c7c7f9f3729c69d9a5bfef2010cf18fc2 benchmark_hash=da193d1cdffc95bb86d38df8afde145e7f52168a45634df0c83b29d7fb2a6b8c
+WORLD 7 questions=42 corpus_hash=b6686c852df70c6b2931a6fc1473557f8c63aa69500517eafa4c2ce6e385e6f3 benchmark_hash=776e7c8d3396a324a0f4e8ce4f9e104b3563bf68bc1051325b7a7d3fc0000d2a
+ARM none declarative=0.000 procedural=0.000 conceptual=0.000 implicit=0.000 counter-parametric=0.000 disambiguation=0.000 distractor=0.000
+FAILURES none correct=0 acquisition=0 storage=0 retrieval=84 consumption=0 reasoning=0
+ARM bm25 declarative=1.000 procedural=0.000 conceptual=0.000 implicit=1.000 counter-parametric=1.000 disambiguation=0.000 distractor=0.667
+FAILURES bm25 correct=44 acquisition=0 storage=0 retrieval=40 consumption=0 reasoning=0
+ARM dense-hash declarative=1.000 procedural=0.083 conceptual=0.000 implicit=0.667 counter-parametric=1.000 disambiguation=0.000 distractor=0.500
+FAILURES dense-hash correct=39 acquisition=0 storage=0 retrieval=45 consumption=0 reasoning=0
+ARM connected declarative=1.000 procedural=0.000 conceptual=0.000 implicit=0.000 counter-parametric=1.000 disambiguation=0.000 distractor=0.750
+FAILURES connected correct=33 acquisition=0 storage=0 retrieval=51 consumption=0 reasoning=0
+ARM full-context declarative=0.500 procedural=0.083 conceptual=0.083 implicit=0.083 counter-parametric=0.250 disambiguation=0.333 distractor=0.167
+FAILURES full-context correct=18 acquisition=0 storage=0 retrieval=66 consumption=0 reasoning=0
+ARM gold-evidence declarative=1.000 procedural=1.000 conceptual=1.000 implicit=1.000 counter-parametric=1.000 disambiguation=1.000 distractor=1.000
+FAILURES gold-evidence correct=84 acquisition=0 storage=0 retrieval=0 consumption=0 reasoning=0
+OPPORTUNITY 1 workload=procedural best_arm=dense-hash best=0.083 gold=1.000 gap=0.917 dominant=retrieval
+OPPORTUNITY 2 workload=conceptual best_arm=full-context best=0.083 gold=1.000 gap=0.917 dominant=retrieval
+OPPORTUNITY 3 workload=disambiguation best_arm=full-context best=0.333 gold=1.000 gap=0.667 dominant=retrieval
+OPPORTUNITY 4 workload=distractor best_arm=connected best=0.750 gold=1.000 gap=0.250 dominant=retrieval
+REPORT /tmp/tmp.N0qNMWe3JE/beyond-facts/bf-0001/report.json

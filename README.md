@@ -525,6 +525,34 @@ Weaver arms call the model only through a trusted loopback-only mediator
 zero paid calls. Offline rehearsal tooling and pilot artifacts are in
 `samples/experiment-006/`; see `docs/experiment-006.md` for the protocol.
 
+#### Beyond Facts workloads (Experiment 006.2)
+
+`run-retrieval --workloads` runs a bounded seven-workload suite
+(declarative control plus procedural, conceptual, implicit,
+counter-parametric, disambiguation and distractor workloads) over six
+conventional arms (none, bm25, dense-hash, connected, full-context,
+gold-evidence), attributes every incorrect answer to exactly one failure
+stage (acquisition, storage, retrieval, consumption, reasoning) and ranks
+the workloads where the best conventional arm leaves ≥ 0.100 headroom for
+a neural-interface experiment. `--reader local` serves the evidence to the
+loopback Weaver endpoint (`IVIK_LOCAL_LLM_URL`), greedy decoding, exact
+request/reply cache under the run directory, failing closed with
+`error: local reader unavailable` before any report. See
+[docs/experiment-006.2.md](docs/experiment-006.2.md) for the literature
+review, baseline results and the ranked falsifiable experiments, and
+[samples/experiment-006.2/](samples/experiment-006.2/) for the compact
+configs and reports.
+
+```bash
+python3 ivik.py freeze-retrieval --workloads [--reader deterministic|local]
+python3 ivik.py run-retrieval --workloads (--seeds LIST [--reader deterministic|local] | --config DIGEST --fresh-worlds N)
+```
+
+Runs live in `$IVIK_HOME/beyond-facts/bf-NNNN/` (`config.json` first,
+`report.json` last, never overwritten); frozen configs are digest-addressed
+under `$IVIK_HOME/beyond-facts/configs/`. Without `--workloads` both
+commands behave exactly as before.
+
 #### Knowledge acquisition (Experiment 005G)
 
 The 005G modes turn a narrative corpus into a maintainable knowledge

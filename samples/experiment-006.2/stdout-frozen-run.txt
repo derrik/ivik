@@ -1,0 +1,24 @@
+WORKLOADS bf-0003 protocol=frozen reader=deterministic worlds=5 questions=210
+WORLD 39244148 questions=42 corpus_hash=a544c0628736b4e9e3d410e8001170aca2c2275a9d34831b635b48ddd998dd2a benchmark_hash=9b6380ab0fe2ea024a30aeba59a28e275a4c723ba23cca5ef199fc1ebaca5bff
+WORLD 196894376 questions=42 corpus_hash=a6cd58fe8286ae25e8000e62803ac90056dcb1f611c8db6f08048cf70d65cce8 benchmark_hash=4e7211bb8108a1533f5324aa6f3a4d7b4881e3ce033f063f682b6e0397210676
+WORLD 209761829 questions=42 corpus_hash=ad3acfa9bc93dc418675a82de85e9c7938a49d0f6ca72efa0a2a34128b7aba24 benchmark_hash=1a46b97f72eeae478f0b561f21a3ce2ed0df66a45ffda1123e1176086feff57b
+WORLD 394784644 questions=42 corpus_hash=3d7e71e4f982ed90357f42fdd0ffcf18553753c6016236f14362255f878aa73c benchmark_hash=1b1afcba5e9c28ffc7e9ceab526a0fe0c0c858cdce64449153c2b00935c6d8c1
+WORLD 450926481 questions=42 corpus_hash=d6447ee42de99ca3f6a5fdbceba3dbb65399cca6fc4871fd163633e81400b2e1 benchmark_hash=b856161ce6982bcb4a433fe9a4d404d8ad8fb42073103986d8e317e01d8b13e7
+ARM none declarative=0.000 procedural=0.000 conceptual=0.000 implicit=0.000 counter-parametric=0.000 disambiguation=0.000 distractor=0.000
+FAILURES none correct=0 acquisition=0 storage=0 retrieval=210 consumption=0 reasoning=0
+ARM bm25 declarative=0.967 procedural=0.000 conceptual=0.333 implicit=0.000 counter-parametric=1.000 disambiguation=0.000 distractor=0.667
+FAILURES bm25 correct=89 acquisition=0 storage=0 retrieval=121 consumption=0 reasoning=0
+ARM dense-hash declarative=0.733 procedural=0.000 conceptual=0.300 implicit=0.000 counter-parametric=0.800 disambiguation=0.000 distractor=0.367
+FAILURES dense-hash correct=66 acquisition=0 storage=0 retrieval=144 consumption=0 reasoning=0
+ARM connected declarative=1.000 procedural=0.000 conceptual=0.000 implicit=0.000 counter-parametric=1.000 disambiguation=0.000 distractor=0.667
+FAILURES connected correct=80 acquisition=0 storage=0 retrieval=130 consumption=0 reasoning=0
+ARM full-context declarative=0.567 procedural=0.133 conceptual=0.200 implicit=0.033 counter-parametric=0.500 disambiguation=0.167 distractor=0.200
+FAILURES full-context correct=54 acquisition=0 storage=0 retrieval=156 consumption=0 reasoning=0
+ARM gold-evidence declarative=1.000 procedural=1.000 conceptual=1.000 implicit=1.000 counter-parametric=1.000 disambiguation=1.000 distractor=1.000
+FAILURES gold-evidence correct=210 acquisition=0 storage=0 retrieval=0 consumption=0 reasoning=0
+OPPORTUNITY 1 workload=implicit best_arm=full-context best=0.033 gold=1.000 gap=0.967 dominant=retrieval
+OPPORTUNITY 2 workload=procedural best_arm=full-context best=0.133 gold=1.000 gap=0.867 dominant=retrieval
+OPPORTUNITY 3 workload=disambiguation best_arm=full-context best=0.167 gold=1.000 gap=0.833 dominant=retrieval
+OPPORTUNITY 4 workload=conceptual best_arm=bm25 best=0.333 gold=1.000 gap=0.667 dominant=retrieval
+OPPORTUNITY 5 workload=distractor best_arm=bm25 best=0.667 gold=1.000 gap=0.333 dominant=retrieval
+REPORT /tmp/tmp.N0qNMWe3JE/beyond-facts/bf-0003/report.json

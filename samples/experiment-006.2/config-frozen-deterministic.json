@@ -1,0 +1,38 @@
+{
+ "arms": [
+  "none",
+  "bm25",
+  "dense-hash",
+  "connected",
+  "full-context",
+  "gold-evidence"
+ ],
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 20261208
+ },
+ "budgets": {
+  "bm25": 256,
+  "connected": 256,
+  "dense-hash": 256,
+  "full-context": 4096,
+  "gold-evidence": -1,
+  "none": 0
+ },
+ "code_fingerprint": "56b21e82e11832114a426f435ed5ab31b0bfebf95f2d061c5c4448546df70d96",
+ "held_out": true,
+ "questions_per_workload": 6,
+ "reader": "deterministic",
+ "schema": "ivik.beyond-facts-config/v1",
+ "workloads": [
+  "declarative",
+  "procedural",
+  "conceptual",
+  "implicit",
+  "counter-parametric",
+  "disambiguation",
+  "distractor"
+ ],
+ "world_mutations": 4,
+ "world_size": 5
+}
