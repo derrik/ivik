@@ -1,17 +1,19 @@
-IVIK — Experiment 006.2: Beyond Facts
+IVIK — Beyond Facts continuation
 
-Investigate whether our existing benchmarks overlook classes of knowledge for which neural memory or neural knowledge delivery could offer meaningful advantages over conventional retrieval.
+Review Experiment 006.2 at commit 56798daaf7f1143bcc77e6d8110a997e795be559.
 
-Review Experiment 006 and the preceding IVIK research. Our associative memory and logit injection experiments demonstrated feasibility but no architectural advantage. Our existing benchmarks predominantly evaluate discrete declarative knowledge, where symbolic storage is particularly strong.
+The new workload suite is a useful foundation, but the current results primarily demonstrate retrieval failures over explicitly structured relationships using a deterministic reader. They do not yet establish where neural knowledge consumption might offer an advantage.
 
-Expand our experimental workloads to investigate procedural knowledge, conceptual generalization, implicit associations, counter-parametric belief revision, contextual disambiguation and reasoning under large amounts of relevant and distracting information.
+Execute real local LLM baselines on Weaver and strengthen the conventional controls using our previous research. Preserve the existing deterministic results.
 
-Establish strong conventional baselines and determine where existing text-based knowledge delivery succeeds or fails. Distinguish acquisition, storage, retrieval, consumption and reasoning failures.
+Extend the investigation beyond retrieving rules and relationships to applying newly acquired knowledge and generalizing from examples. Consider synthetic languages, procedural systems, unfamiliar rules, simulated environments and counter-parametric knowledge. Favor workloads with independently verifiable outcomes.
 
-Review relevant research, particularly KBLaM, TokenMem, CacheBlend, MoNe, WISE and Parametric RAG. Investigate the hypothesis that conventional storage should remain authoritative while model-specific neural interfaces compile and deliver knowledge directly into inference.
+Distinguish retrieval limitations from genuine consumption, reasoning and generalization limitations. Investigate both answer quality and the computational cost of repeatedly delivering acquired knowledge.
 
-Identify the most promising, falsifiable neural-interface experiments based on observed baseline limitations, rather than assuming a neural mechanism must be advantageous.
+Address experimental integrity, including genuine model identity verification, matched token accounting and independently evaluated outcomes.
 
-Follow IVIK’s established scientific methodology. Preserve historical results, architectural neutrality and reproducibility. Prioritize local execution on Weaver and keep the investigation bounded.
+Identify a small, compelling workload suitable for comparing text-based knowledge delivery against a neural interface such as KBLaM-style attention injection.
 
-The objective is to discover workloads and measurable capabilities that justify further neural-memory research.
+Keep the investigation bounded, preserve architectural neutrality, and prioritize local execution.
+
+Our objective is to identify what neural knowledge delivery might uniquely enable, rather than finding weaknesses in conventional retrieval that could be solved conventionally.

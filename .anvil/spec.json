@@ -1,13 +1,13 @@
 {
   "schema": "anvil.spec/v1",
-  "version": 2,
-  "title": "IVIK Experiment 006.2: Beyond Facts workload baselines",
-  "summary": "Experiment 006 showed that associative memory and logit injection work but give no architectural advantage on discrete declarative facts, where symbolic storage is strong. 006.2 adds a bounded, local, deterministic workload suite covering procedural knowledge, conceptual generalization, implicit associations, counter-parametric belief revision, contextual disambiguation and reasoning among many distractors, with declarative facts as the control. It runs strong conventional text-delivery baselines, attributes every failure to acquisition, storage, retrieval, consumption or reasoning, and ranks the workloads where conventional delivery leaves measurable headroom as candidates for falsifiable neural-interface experiments. Conventional storage stays authoritative; no neural arm is assumed to win. It follows IVIK's development/frozen protocol, never overwrites runs, and can use the local Weaver model as reader.",
+  "version": 1,
+  "title": "IVIK Experiment 006.3: applying acquired knowledge beyond retrieval",
+  "summary": "006.2 showed that its workload failures were retrieval failures over explicitly structured relationships read by a deterministic pattern reader. 006.3 keeps 006.2 and its deterministic results unchanged and adds an --application suite in which the knowledge must be applied, not just retrieved: unfamiliar rules, procedural execution, a synthetic language, a simulated grid environment, counter-parametric constants and induction from examples only. Every answer is computed by an independent generator-side simulator and pre-registered before any arm runs. Eight conventional arms (including the stronger hybrid, iterative multi-hop and whole-pack controls from earlier IVIK research) share one reader: a deterministic symbolic executor of stated rules, or Weaver through a loopback endpoint with verified model identity and server-reported token accounting. Failures are split into retrieval, consumption, reasoning and generalization; each workload is classified as retrieval-limited, consumption-limited or solved, and one workload is named as the candidate for comparing text delivery with a KBLaM-style neural interface, together with the cost of repeatedly delivering the same knowledge.",
   "language": "python",
   "interface": {
     "kind": "cli",
     "entrypoint": "ivik.py",
-    "usage": "Invoke with python3 ivik.py. Experiment 006.2 adds a --workloads mode to run-retrieval and freeze-retrieval. Without --workloads both commands behave exactly as before, except that run-retrieval also rejects --reader (see below). Each output line ends in LF. Success exits 0 with empty stderr. Mode failures exit 2 with empty stdout and exactly one stderr line 'error: \u003cmessage\u003e'. argparse syntax errors (e.g. a non-integer --fresh-worlds) keep the argparse diagnostic, exit 2.\n\nrun-retrieval --workloads (--seeds LIST [--reader deterministic|local] | --config DIGEST --fresh-worlds N)\nDevelopment: 1 to 5 distinct decimal seeds in 0..2147483647, comma separated, optional whitespace around each, run in input order. --reader defaults to deterministic. Frozen: reads $IVIK_HOME/beyond-facts/configs/\u003cDIGEST\u003e.json; draws N (1..10) distinct seeds from system entropy in 6..2147483647, records them before building worlds, uses the held-out question templates, and takes the reader from the config. Each world has exactly 42 questions: 6 in each workload, in this fixed order: declarative, procedural, conceptual, implicit, counter-parametric, disambiguation, distractor. Arms, fixed order: none, bm25, dense-hash, connected, full-context, gold-evidence. Run ids are bf-NNNN, from bf-0001 per IVIK_HOME, never reused or overwritten. stdout on success, in order:\nWORKLOADS \u003crun\u003e protocol=\u003cdevelopment|frozen\u003e reader=\u003cdeterministic|local\u003e worlds=\u003cw\u003e questions=\u003c42*w\u003e\nWORLD \u003cseed\u003e questions=42 corpus_hash=\u003c64 hex\u003e benchmark_hash=\u003c64 hex\u003e   (one per world, execution order)\nthen for each arm in arm order, two lines:\nARM \u003carm\u003e declarative=\u003cr\u003e procedural=\u003cr\u003e conceptual=\u003cr\u003e implicit=\u003cr\u003e counter-parametric=\u003cr\u003e disambiguation=\u003cr\u003e distractor=\u003cr\u003e\nFAILURES \u003carm\u003e correct=\u003cn\u003e acquisition=\u003cn\u003e storage=\u003cn\u003e retrieval=\u003cn\u003e consumption=\u003cn\u003e reasoning=\u003cn\u003e\nthen the OPPORTUNITY lines, then\nREPORT \u003cpath\u003e\n\u003cr\u003e is the arm's pooled accuracy on that workload over all worlds (correct/(6*w)) with exactly three decimals. FAILURES counts are over all questions of all worlds; the six counts sum to 42*w. Every incorrect answer gets exactly one stage, the first that applies: acquisition (a gold supporting fact is absent from what the arm ingested or extracted), storage (acquired but not present in its queryable index), retrieval (stored but a gold supporting line is not in the delivered evidence), consumption (all gold lines delivered but the reader abstained or gave no well-formed answer), reasoning (all gold lines delivered and a wrong answer given). The none arm delivers no evidence and always abstains; gold-evidence delivers exactly the gold supporting lines.\nOPPORTUNITY: for each workload except declarative, best = highest rate among bm25, dense-hash, connected, full-context (ties: earlier arm), gold = gold-evidence rate, gap = 1 - best. Workloads with gap \u003e= 0.100 are printed, sorted by gap descending then workload order, rank from 1:\nOPPORTUNITY \u003crank\u003e workload=\u003cw\u003e best_arm=\u003carm\u003e best=\u003cr\u003e gold=\u003cr\u003e gap=\u003cr\u003e dominant=\u003cstage\u003e\ndominant is the most frequent failure stage of best_arm on that workload (ties: stage order acquisition, storage, retrieval, consumption, reasoning). If no workload qualifies print exactly 'OPPORTUNITY none'.\nREPORT is $IVIK_HOME/beyond-facts/\u003crun\u003e/report.json. The same directory holds config.json, a JSON object with keys 'mode' ('development' or 'frozen'), 'seeds', 'reader', 'input_config_digest' (frozen: the --config digest; development: null) and 'code_fingerprint' (64 lowercase hex). report.json is UTF-8 JSON: schema 'ivik.beyond-facts-report/v1', run, protocol, reader, seeds, arms, workloads, records (one per arm per question: seed, workload, question_id, arm, expected, answer (null on abstention), correct, stage (null iff correct), evidence_lines, evidence_tokens, prior_answer (non-null only for counter-parametric), distractors (extra distractor lines, distractor workload only, else 0)), and intervals: per arm per workload a 95% world-cluster percentile bootstrap {low, high} with 2000 replicates and seed 20261208, stored as intervals[arm][workload] with low and high as unrounded numbers; the interval brackets the exact rate correct/(6*w) from records, not the printed three-decimal rate.\n\nfreeze-retrieval --workloads [--reader deterministic|local]\nTakes no --out. Writes $IVIK_HOME/beyond-facts/configs/\u003cdigest\u003e.json (digest = lowercase SHA-256 of the file bytes; UTF-8 JSON, sorted keys, trailing LF, schema 'ivik.beyond-facts-config/v1', reader, workloads, arms, budgets, bootstrap settings, 'code_fingerprint' (a string of 64 lowercase hex); no timestamps or host paths). Prints exactly: FROZEN \u003cpath\u003e sha256=\u003cdigest\u003e. Identical inputs and code print the same line. Freezing draws no seeds.\n\nErrors (first applicable; validate before any write under $IVIK_HOME/beyond-facts):\n'option not allowed with --workloads: \u003cflag\u003e' for any other existing flag of the command given with --workloads (first in argv order), and for --reader with --config.\n'--seeds must contain 1 to 5 distinct integers in 0..2147483647'\n'choose --seeds or --config with --fresh-worlds' (neither, both, or one of --config/--fresh-worlds alone)\n'--fresh-worlds must be between 1 and 10'\n'--config must be a SHA-256 digest' (not [0-9a-f]{64})\n'workload config not found: \u003cdigest\u003e'\n'invalid workload config: \u003cdigest\u003e' (unreadable, bad JSON, wrong schema, digest mismatch, 'code_fingerprint' missing or not 64 lowercase hex)\n'frozen workload inputs changed' (file otherwise valid but its 'code_fingerprint' differs from the current code's)\n'--reader must be deterministic or local'\n'local reader unavailable' (IVIK_LOCAL_LLM_URL unset, not http://127.0.0.1, http://localhost or http://[::1], or not answering)\n'cannot access workload state' (other I/O failure)\nrun-retrieval without --workloads given --reader: 'option requires --workloads: --reader'.\nAn incomplete run may keep config.json but never report.json.\n\ngenerate-world, render-corpus, generate-benchmark, validate-benchmark, list-candidates, run-experiment, run-lifecycle, diagnose-retrieval, run-multiseed, run-frontier, freeze-frontier, replay-frontier, list-runs, export-results, list-retrievers, list-models, fetch-model, search-corpus and run-acquisition are unchanged. run-retrieval and freeze-retrieval are unchanged without --workloads (including --neural-memory, --comprehension and --study).",
+    "usage": "Invoke with python3 ivik.py. Experiment 006.3 adds an --application mode to run-retrieval and freeze-retrieval. Each output line ends in LF. Success exits 0 with empty stderr. Mode failures exit 2 with empty stdout and exactly one stderr line 'error: \u003cmessage\u003e'. argparse syntax errors keep the argparse diagnostic, exit 2.\n\nrun-retrieval --application (--seeds LIST [--reader deterministic|local] | --config DIGEST --fresh-worlds N)\nDevelopment: 1 to 5 distinct decimal seeds in 0..2147483647, comma separated, optional whitespace around each, run in input order; --reader defaults to deterministic. Frozen: reads $IVIK_HOME/applied/configs/\u003cDIGEST\u003e.json, draws N (1..10) distinct seeds from system entropy in 6..2147483647, uses held-out question templates and takes the reader from the config. Each world has exactly 36 questions, 6 per workload in this order: rule-application, procedural-execution, synthetic-language, simulation, counter-parametric, induction. Arms, in order: none, bm25, dense-hash, hybrid, iterative, pack, full-context, gold-evidence. Run ids ap-NNNN from ap-0001 per IVIK_HOME, never reused or overwritten. stdout on success, in order:\nAPPLICATION \u003crun\u003e protocol=\u003cdevelopment|frozen\u003e reader=\u003cdeterministic|local\u003e worlds=\u003cw\u003e questions=\u003c36*w\u003e\nWORLD \u003cseed\u003e questions=36 corpus_hash=\u003c64 hex\u003e benchmark_hash=\u003c64 hex\u003e   (one per world, execution order)\nthen for each arm in arm order three lines:\nARM \u003carm\u003e rule-application=\u003cr\u003e procedural-execution=\u003cr\u003e synthetic-language=\u003cr\u003e simulation=\u003cr\u003e counter-parametric=\u003cr\u003e induction=\u003cr\u003e\nFAILURES \u003carm\u003e correct=\u003cn\u003e retrieval=\u003cn\u003e consumption=\u003cn\u003e reasoning=\u003cn\u003e generalization=\u003cn\u003e\nCOST \u003carm\u003e evidence_words=\u003cn\u003e prompt_tokens=\u003cn|-\u003e completion_tokens=\u003cn|-\u003e\nthen one DIAGNOSIS line per workload in workload order:\nDIAGNOSIS \u003cworkload\u003e class=\u003cconsumption-limited|retrieval-limited|solved\u003e best_arm=\u003carm\u003e best=\u003cr\u003e gold=\u003cr\u003e retrieval_gap=\u003cg\u003e consumption_gap=\u003cg\u003e pack_words=\u003cx\u003e repeat_factor=\u003cx\u003e\nthen 'CANDIDATE \u003cworkload\u003e class=\u003cclass\u003e' or 'CANDIDATE none', then 'REPORT \u003cpath\u003e'.\n\u003cr\u003e is correct/(6*w) pooled over worlds; every rate, gap and \u003cx\u003e has exactly three decimals. An answer is correct when, after stripping, collapsing whitespace, removing one trailing '.' and casefolding, it equals the expected answer so normalized. FAILURES counts cover all 36*w questions; every incorrect answer gets one stage: retrieval (a gold line is not in the delivered evidence), else generalization (induction workload), else consumption (abstained or empty answer), else reasoning (wrong answer). COST: evidence_words = total whitespace words of delivered evidence; prompt_tokens/completion_tokens = totals of the server-reported usage with --reader local, '-' with the deterministic reader.\nDIAGNOSIS: best = highest rate among bm25, dense-hash, hybrid, iterative, pack, full-context (ties: earlier arm); gold = gold-evidence rate; retrieval_gap = gold - best (may be negative); consumption_gap = 1 - gold; class = consumption-limited if consumption_gap \u003e= 0.100, else retrieval-limited if retrieval_gap \u003e= 0.100, else solved; pack_words = mean gold-line words per question; repeat_factor = total gold-line words over the workload's questions / words of its distinct gold lines (\u003e= 1). CANDIDATE: the consumption-limited workload with the largest consumption_gap; if none, the solved workload with the largest pack_words; if neither, none (ties: workload order).\nRun directory $IVIK_HOME/applied/\u003crun\u003e/: config.json (written first: mode, seeds, reader, input_config_digest (frozen digest or null), code_fingerprint (64 lowercase hex), model_identity (null for deterministic; for local {served_model, model_path, model_sha256, sha256_verified})); questions.json (UTF-8 JSON list, one object per question with exactly the keys seed, question_id, workload, question) and answer-key.json (list of {seed, question_id, expected, gold, prior_answer}), both written before any arm runs; report.json written last: schema 'ivik.application-report/v1', run, protocol, reader, seeds, arms, workloads, questions_sha256 and answer_key_sha256 (SHA-256 of those files' bytes), records (one per arm per question: seed, workload, question_id, arm, expected, answer (null on abstention), correct, stage (null iff correct), evidence_lines, evidence_words, prompt_tokens, completion_tokens (integers with local, null with deterministic), prior_answer (non-null only for counter-parametric)), and intervals[arm][workload] = {low, high}: 95% world-cluster percentile bootstrap, 2000 replicates, seed 20261208, bracketing the exact rate. An incomplete run never has report.json.\n--reader local: preflight before any state: IVIK_LOCAL_LLM_URL must be set, loopback (http://127.0.0.1, localhost or [::1]) and answering, else 'local reader unavailable'. Identity: GET \u003corigin\u003e/v1/models must list model ids in data[].id; the served model is IVIK_LOCAL_LLM_MODEL if set and listed, else the only listed id; otherwise 'local model identity unverified'. If IVIK_LOCAL_LLM_SHA256 is set, GET \u003corigin\u003e/props must give a model_path whose local file's SHA-256 equals it, else 'local model identity unverified'. Each question for every arm (none included, with empty evidence) is one POST to IVIK_LOCAL_LLM_URL in OpenAI chat format with model=\u003cserved model\u003e, temperature 0, seed 0, max_tokens 256; reply text 'ABSTAIN' (any case) or empty means abstention. Identical requests within a run are answered from a cache under the run directory (cached replies keep their usage). Mid-run failures (no report.json): reply 'model' differs from the served model -\u003e 'local model identity changed'; reply lacks integer usage.prompt_tokens and usage.completion_tokens -\u003e 'local reader token usage missing'; HTTP error, timeout or malformed reply -\u003e 'local reader call failed'.\n\nfreeze-retrieval --application [--reader deterministic|local]\nTakes no --out. Writes $IVIK_HOME/applied/configs/\u003cd\u003e.json (d = lowercase SHA-256 of the file bytes; UTF-8 JSON, sorted keys, trailing LF, schema 'ivik.application-config/v1', reader, workloads, arms, budgets, bootstrap settings, code_fingerprint; no timestamps or host paths) and prints 'FROZEN \u003cpath\u003e sha256=\u003cd\u003e'; rerunning prints the identical line.\n\nError messages (stderr 'error: \u003cmessage\u003e', exit 2, empty stdout, no $IVIK_HOME/applied state unless noted):\n'choose --workloads or --application' (both flags, either command)\n'choose --seeds or --config with --fresh-worlds'\n'--seeds must contain 1 to 5 distinct integers in 0..2147483647'\n'option not allowed with --application: \u003cflag\u003e' (any run-retrieval option other than --application, --seeds, --config, --fresh-worlds, --reader; --reader together with --config; for freeze-retrieval any option other than --application and --reader, e.g. --out)\n'--reader must be deterministic or local'\n'--fresh-worlds must be between 1 and 10'\n'--config must be a SHA-256 digest'\n'application config not found: \u003cdigest\u003e'\n'invalid application config: \u003cdigest\u003e' (unreadable, bad JSON, wrong schema, digest mismatch, bad code_fingerprint)\n'frozen application inputs changed' (valid file, code_fingerprint differs from current code)\n'local reader unavailable', 'local model identity unverified', 'local model identity changed', 'local reader token usage missing', 'local reader call failed' (as above)\n'cannot access application state' (other I/O failure)\n\nAll other commands are unchanged, and run-retrieval and freeze-retrieval are unchanged without --application (--workloads, --neural-memory, --comprehension, --study and legacy modes, including 'option requires --workloads: --reader' when --reader is given with neither mode flag).",
     "commands": [
       "generate-world",
       "render-corpus",
@@ -33,15 +33,19 @@
     "environment": [
       {
         "name": "IVIK_HOME",
-        "purpose": "Persistent root, default ./.ivik_home. Experiment 006.2 stores configs, runs, reports and reply caches under beyond-facts/."
+        "purpose": "Persistent root, default ./.ivik_home. Experiment 006.3 stores configs, runs, questions, answer keys, reports and reply caches under applied/; 006.2 keeps beyond-facts/."
       },
       {
         "name": "IVIK_LOCAL_LLM_URL",
-        "purpose": "Existing local OpenAI-compatible endpoint, unset by default. --reader local requires a loopback URL (Weaver) here."
+        "purpose": "Existing local OpenAI-compatible chat completions endpoint (Weaver), unset by default. --reader local requires a loopback URL here."
       },
       {
         "name": "IVIK_LOCAL_LLM_MODEL",
-        "purpose": "Existing local model request name, default local. Recorded in config.json for --reader local."
+        "purpose": "Existing local model request name, unset by default. With --application --reader local it must be one of the ids served at /v1/models; unset means the single served id."
+      },
+      {
+        "name": "IVIK_LOCAL_LLM_SHA256",
+        "purpose": "New, unset by default. With --application --reader local, the expected SHA-256 of the model file named by the server's /props model_path; a mismatch fails closed."
       },
       {
         "name": "IVIK_MODEL_DIR",
@@ -52,139 +56,152 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "run-retrieval --workloads --seeds runs a deterministic seven-workload suite (declarative control plus procedural, conceptual, implicit, counter-parametric, disambiguation and distractor) against six conventional arms and prints the specified summary."
+      "text": "run-retrieval --application --seeds runs a deterministic six-workload application suite (rule-application, procedural-execution, synthetic-language, simulation, counter-parametric, induction) against eight conventional arms and prints the specified summary."
     },
     {
       "id": "R2",
-      "text": "Every incorrect answer is attributed to exactly one of acquisition, storage, retrieval, consumption or reasoning, with the none and gold-evidence arms acting as floor and delivery ceiling."
+      "text": "Every incorrect answer is attributed to exactly one of retrieval, consumption, reasoning or generalization; the deterministic symbolic reader, given exactly the gold evidence, reproduces every independently computed answer of the rule-stated workloads and cannot answer induction."
     },
     {
       "id": "R3",
-      "text": "The run ranks non-declarative workloads where the best conventional arm leaves at least 0.100 headroom, naming the best arm, the gold-evidence rate and the dominant failure stage."
+      "text": "Each workload is classified as consumption-limited, retrieval-limited or solved with its retrieval and consumption gaps, pack size and repeated-delivery factor, and one workload is named as the candidate for a text-versus-neural-interface comparison."
     },
     {
       "id": "R4",
-      "text": "Each run writes an auditable report.json with per-question, per-arm records and world-cluster bootstrap intervals."
+      "text": "Each run pre-registers its questions (without answers) and answer key before any arm runs and writes an auditable report.json binding them by hash, with matched evidence budgets, per-question token accounting and world-cluster bootstrap intervals."
     },
     {
       "id": "R5",
-      "text": "Runs are reproducible from their seeds and never overwrite earlier runs."
+      "text": "Application runs are reproducible from their seeds and never overwrite earlier runs."
     },
     {
       "id": "R6",
-      "text": "Invalid --workloads invocations fail with the specified messages before writing state; non-workload behavior is unchanged."
+      "text": "Invalid --application invocations fail with the specified messages before writing state; 006.2 --workloads and all other existing behavior is unchanged."
     },
     {
       "id": "R7",
-      "text": "freeze-retrieval --workloads freezes a digest-addressed protocol, and run-retrieval --workloads --config --fresh-worlds evaluates it on held-out entropy-seeded worlds, refusing changed or invalid inputs."
+      "text": "freeze-retrieval --application freezes a digest-addressed protocol, and run-retrieval --application --config --fresh-worlds evaluates it on held-out entropy-seeded worlds, refusing changed or invalid inputs."
     },
     {
       "id": "R8",
-      "text": "--reader local delivers the same evidence to the local loopback LLM on Weaver and fails closed when it is unavailable."
+      "text": "--application --reader local runs the suite on Weaver through a loopback endpoint, verifies the served model identity (and optionally the model file SHA-256), records server-reported token usage, and fails closed on unavailability, identity mismatch, missing usage or failed calls."
     }
   ],
   "acceptance_criteria": [
     {
       "id": "AC1",
       "requirement": "R1",
-      "text": "Given a fresh IVIK_HOME, when 'run-retrieval --workloads --seeds 3' runs, then it exits 0 with empty stderr and stdout has 15+k lines (k \u003e= 1): 'WORKLOADS bf-0001 protocol=development reader=deterministic worlds=1 questions=42', 'WORLD 3 questions=42 corpus_hash=\u003c64 hex\u003e benchmark_hash=\u003c64 hex\u003e', ARM/FAILURES pairs for none, bm25, dense-hash, connected, full-context, gold-evidence in that order with the seven workload keys in spec order and three-decimal rates, k OPPORTUNITY lines, and last 'REPORT \u003cIVIK_HOME\u003e/beyond-facts/bf-0001/report.json', which exists."
+      "text": "Given a fresh IVIK_HOME, when 'run-retrieval --application --seeds 3' runs, then it exits 0 with empty stderr and stdout has exactly 34 lines: 'APPLICATION ap-0001 protocol=development reader=deterministic worlds=1 questions=36', 'WORLD 3 questions=36 corpus_hash=\u003c64 hex\u003e benchmark_hash=\u003c64 hex\u003e', ARM/FAILURES/COST triples for none, bm25, dense-hash, hybrid, iterative, pack, full-context, gold-evidence in that order (ARM keys in workload order, three-decimal rates), six DIAGNOSIS lines in workload order, one CANDIDATE line, and last 'REPORT \u003cIVIK_HOME\u003e/applied/ap-0001/report.json', which exists."
     },
     {
       "id": "AC2",
       "requirement": "R1",
-      "text": "Given 'run-retrieval --workloads --seeds 4, 9' in a fresh IVIK_HOME, then the header reads worlds=2 questions=84, WORLD lines appear for 4 then 9 with differing corpus_hash values, and every ARM rate is a multiple of 1/12 to within 0.0005."
+      "text": "Given 'run-retrieval --application --seeds 4, 9' in a fresh IVIK_HOME, then the header reads worlds=2 questions=72, WORLD lines appear for 4 then 9 with differing corpus_hash values, and every ARM rate is a multiple of 1/12 to within 0.0005."
     },
     {
       "id": "AC3",
       "requirement": "R2",
-      "text": "Given any successful --workloads run with w worlds, then for every arm the six FAILURES counts sum to 42*w, correct equals the sum over workloads of ARM rate*6*w (rounded), the none arm has correct=0 and all its failures counted as retrieval, and gold-evidence has acquisition=0, storage=0 and retrieval=0."
+      "text": "Given any successful deterministic --application run with w worlds, then for every arm the five FAILURES counts sum to 36*w and correct equals the sum over workloads of ARM rate*6*w (rounded); the none arm has correct=0, retrieval=36*w and evidence_words=0; gold-evidence has retrieval=0; every COST line has prompt_tokens=- and completion_tokens=-."
     },
     {
       "id": "AC4",
-      "requirement": "R3",
-      "text": "Given a successful --workloads run, then either the only OPPORTUNITY line is 'OPPORTUNITY none' or each line's workload is not declarative, best equals the maximum of the bm25, dense-hash, connected and full-context ARM rates for that workload with best_arm the earliest arm attaining it, gold equals the gold-evidence rate, gap equals 1-best within 0.001 and is \u003e= 0.100, ranks are 1..k, lines are ordered by gap descending, no qualifying workload is missing, and dominant is one of the five stage names."
+      "requirement": "R2",
+      "text": "Given 'run-retrieval --application --seeds 3,7' with the deterministic reader, then the gold-evidence ARM line reads rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000 and its FAILURES line reads 'FAILURES gold-evidence correct=60 retrieval=0 consumption=0 reasoning=0 generalization=12'."
     },
     {
       "id": "AC5",
-      "requirement": "R4",
-      "text": "Given a successful run with seed 3, then report.json has schema 'ivik.beyond-facts-report/v1', run 'bf-0001', seeds [3], 252 records each with the specified fields, stage null exactly when correct is true, per-arm stage counts equal the FAILURES line, every counter-parametric record has a non-null prior_answer different from expected, and intervals has intervals[arm][workload] = {low, high} with 0\u003c=low\u003c=rate\u003c=high\u003c=1 (1e-9 tolerance), rate being the exact correct/6 from records, not the printed value."
+      "requirement": "R3",
+      "text": "Given a successful --application run, then each DIAGNOSIS line's best equals the maximum of the bm25, dense-hash, hybrid, iterative, pack and full-context ARM rates for that workload with best_arm the earliest arm attaining it, gold equals the gold-evidence rate, retrieval_gap equals gold-best and consumption_gap equals 1-gold within 0.001, class follows the consumption-limited / retrieval-limited / solved rule with threshold 0.100, pack_words \u003e 0 and repeat_factor \u003e= 1.000; with the deterministic reader and seed 3, rule-application has repeat_factor=3.000."
     },
     {
       "id": "AC6",
-      "requirement": "R5",
-      "text": "Given 'run-retrieval --workloads --seeds 3,7' run in two different fresh IVIK_HOMEs, then both stdouts are identical except for the IVIK_HOME prefix of the REPORT path, and the records arrays of the two report.json files are equal."
+      "requirement": "R3",
+      "text": "Given 'run-retrieval --application --seeds 3' with the deterministic reader, then the induction line starts 'DIAGNOSIS induction class=consumption-limited' with gold=0.000 and consumption_gap=1.000, and the CANDIDATE line is exactly 'CANDIDATE induction class=consumption-limited'."
     },
     {
       "id": "AC7",
-      "requirement": "R5",
-      "text": "Given one completed --workloads run, when a second run is made in the same IVIK_HOME, then it prints run bf-0002 and REPORT .../bf-0002/report.json, and the bytes of bf-0001/report.json are unchanged."
+      "requirement": "R4",
+      "text": "Given a successful run with seed 3, then report.json has schema 'ivik.application-report/v1', run 'ap-0001', seeds [3], 288 records with the specified fields, stage null exactly when correct is true, per-arm stage counts and correct counts equal the FAILURES line, per-arm evidence_words sums equal the COST line, prompt_tokens and completion_tokens null, prior_answer non-null and different from expected exactly for counter-parametric records, and intervals[arm][workload] = {low, high} with 0\u003c=low\u003c=rate\u003c=high\u003c=1 (1e-9 tolerance) for the exact rate from records."
     },
     {
       "id": "AC8",
-      "requirement": "R6",
-      "text": "In a fresh IVIK_HOME, each of these exits 2 with empty stdout, the exact stderr line and no beyond-facts directory: '--workloads' alone -\u003e 'error: choose --seeds or --config with --fresh-worlds'; '--workloads --seeds 1,1' and '--seeds 1,2,3,4,5,6' and '--seeds -1' -\u003e 'error: --seeds must contain 1 to 5 distinct integers in 0..2147483647'; '--workloads --seeds 1 --size 5' -\u003e 'error: option not allowed with --workloads: --size'; '--workloads --seeds 1 --neural-memory' -\u003e 'error: option not allowed with --workloads: --neural-memory'; '--workloads --seeds 1 --reader gpt' -\u003e 'error: --reader must be deterministic or local'."
+      "requirement": "R4",
+      "text": "Given a successful run with seed 3, then the run directory holds questions.json and answer-key.json whose SHA-256 values equal report.json's questions_sha256 and answer_key_sha256; questions.json is a list of 36 objects each with exactly the keys seed, question_id, workload, question; answer-key.json has 36 entries whose expected values equal the expected of the matching report records."
     },
     {
       "id": "AC9",
-      "requirement": "R6",
-      "text": "Given 'run-retrieval --seeds 1 --reader deterministic' (no --workloads), then it exits 2 with empty stdout and stderr exactly 'error: option requires --workloads: --reader'."
+      "requirement": "R4",
+      "text": "Given a successful run with seeds 3,7, then in report.json every record of bm25, dense-hash, hybrid, iterative and pack has evidence_words \u003c= 256, every full-context record has evidence_words \u003c= 4096, and every none record has evidence_lines 0 and evidence_words 0."
     },
     {
       "id": "AC10",
-      "requirement": "R7",
-      "text": "Given a fresh IVIK_HOME, 'freeze-retrieval --workloads' exits 0 and prints one line 'FROZEN \u003cIVIK_HOME\u003e/beyond-facts/configs/\u003cd\u003e.json sha256=\u003cd\u003e' where d is 64 lowercase hex equal to the SHA-256 of that file, whose JSON has schema 'ivik.beyond-facts-config/v1' and reader 'deterministic'; running it again prints the identical line; 'freeze-retrieval --workloads --out x' fails with exit 2 and 'error: option not allowed with --workloads: --out'."
+      "requirement": "R5",
+      "text": "Given 'run-retrieval --application --seeds 3,7' run in two different fresh IVIK_HOMEs, then both stdouts are identical except for the IVIK_HOME prefix of the REPORT path, and the records arrays and the questions.json bytes of the two runs are equal."
     },
     {
       "id": "AC11",
-      "requirement": "R7",
-      "text": "Given a digest d from 'freeze-retrieval --workloads', when 'run-retrieval --workloads --config d --fresh-worlds 2' runs, then it exits 0, the header reads 'protocol=frozen reader=deterministic worlds=2 questions=84', the two WORLD seeds are distinct integers in 6..2147483647, and the run's config.json has 'input_config_digest' equal to d."
+      "requirement": "R5",
+      "text": "Given one completed --application run, when a second run is made in the same IVIK_HOME, then it prints run ap-0002 and REPORT .../applied/ap-0002/report.json, and the bytes of ap-0001/report.json are unchanged."
     },
     {
       "id": "AC12",
-      "requirement": "R7",
-      "text": "Each exits 2 with empty stdout and the exact stderr line: '--config abc --fresh-worlds 1' -\u003e '--config must be a SHA-256 digest'; an unknown 64-hex digest -\u003e 'workload config not found: \u003cdigest\u003e'; a frozen file edited after freezing -\u003e 'invalid workload config: \u003cdigest\u003e'; a copy with a different 64-hex 'code_fingerprint', saved under its own SHA-256 -\u003e 'frozen workload inputs changed'; a valid digest with '--fresh-worlds 0' or '11' -\u003e '--fresh-worlds must be between 1 and 10'; '--config d --fresh-worlds 1 --seeds 1' -\u003e 'choose --seeds or --config with --fresh-worlds'; '--config d --fresh-worlds 1 --reader local' -\u003e 'option not allowed with --workloads: --reader' (all prefixed 'error: ', all with --workloads)."
+      "requirement": "R6",
+      "text": "In a fresh IVIK_HOME each exits 2 with empty stdout, the exact stderr line and no applied directory: 'run-retrieval --application' -\u003e 'error: choose --seeds or --config with --fresh-worlds'; '--application --seeds 1,1', '--seeds 1,2,3,4,5,6' and '--seeds -1' -\u003e 'error: --seeds must contain 1 to 5 distinct integers in 0..2147483647'; '--application --seeds 1 --size 5' -\u003e 'error: option not allowed with --application: --size'; '--application --seeds 1 --reader gpt' -\u003e 'error: --reader must be deterministic or local'."
     },
     {
       "id": "AC13",
-      "requirement": "R8",
-      "text": "Given IVIK_LOCAL_LLM_URL unset, or set to http://example.com:8080/v1, or to a loopback port with nothing listening, when 'run-retrieval --workloads --seeds 1 --reader local' runs, then it exits 2 with empty stdout, stderr exactly 'error: local reader unavailable', and no report.json is written."
+      "requirement": "R6",
+      "text": "In a fresh IVIK_HOME, 'run-retrieval --workloads --application --seeds 1' and 'freeze-retrieval --workloads --application' each exit 2 with empty stdout, stderr exactly 'error: choose --workloads or --application', and neither an applied nor a beyond-facts directory is created."
     },
     {
       "id": "AC14",
+      "requirement": "R7",
+      "text": "Given a fresh IVIK_HOME, 'freeze-retrieval --application' exits 0 and prints one line 'FROZEN \u003cIVIK_HOME\u003e/applied/configs/\u003cd\u003e.json sha256=\u003cd\u003e' where d is the SHA-256 of that file, whose JSON has schema 'ivik.application-config/v1' and reader 'deterministic'; running it again prints the identical line; with '--reader local' the config has reader 'local' and a different digest; '--reader x' -\u003e 'error: --reader must be deterministic or local'; '--out x' -\u003e 'error: option not allowed with --application: --out' (exit 2)."
+    },
+    {
+      "id": "AC15",
+      "requirement": "R7",
+      "text": "Given a digest d from 'freeze-retrieval --application', when 'run-retrieval --application --config d --fresh-worlds 2' runs, then it exits 0, the header reads 'protocol=frozen reader=deterministic worlds=2 questions=72', the two WORLD seeds are distinct integers in 6..2147483647, and the run's config.json has input_config_digest equal to d."
+    },
+    {
+      "id": "AC16",
+      "requirement": "R7",
+      "text": "With --application each exits 2 with empty stdout and the exact stderr line: '--config abc --fresh-worlds 1' -\u003e '--config must be a SHA-256 digest'; an unknown 64-hex digest -\u003e 'application config not found: \u003cdigest\u003e'; a frozen file edited after freezing -\u003e 'invalid application config: \u003cdigest\u003e'; a copy with a different 64-hex code_fingerprint saved under its own SHA-256 -\u003e 'frozen application inputs changed'; a valid digest with '--fresh-worlds 0' or '11' -\u003e '--fresh-worlds must be between 1 and 10'; '--config d --fresh-worlds 1 --reader local' -\u003e 'option not allowed with --application: --reader' (all prefixed 'error: ')."
+    },
+    {
+      "id": "AC17",
       "requirement": "R8",
-      "text": "Given a fresh IVIK_HOME, 'freeze-retrieval --workloads --reader local' prints a FROZEN line whose config JSON has reader 'local' and a digest different from the deterministic freeze; 'freeze-retrieval --workloads --reader x' exits 2 with 'error: --reader must be deterministic or local'."
+      "text": "Given IVIK_LOCAL_LLM_URL unset, or http://example.com:8080/v1/chat/completions, or a loopback port with nothing listening, when 'run-retrieval --application --seeds 1 --reader local' runs, then it exits 2 with empty stdout, stderr exactly 'error: local reader unavailable', and no applied directory exists."
+    },
+    {
+      "id": "AC18",
+      "requirement": "R8",
+      "text": "Given a loopback mock serving /v1/models with the single id 'weaver-test' and answering every chat POST with content '42', model 'weaver-test' and usage prompt_tokens 100 / completion_tokens 2, when 'run-retrieval --application --seeds 3 --reader local' runs, then it exits 0, the header has reader=local, every POST body has model 'weaver-test' and temperature 0, all 288 records (none arm included) have answer '42', prompt_tokens 100 and completion_tokens 2, every COST line has prompt_tokens=3600 completion_tokens=72, and config.json model_identity.served_model is 'weaver-test'."
+    },
+    {
+      "id": "AC19",
+      "requirement": "R8",
+      "text": "With a loopback mock as in AC18, each exits 2 with empty stdout, stderr 'error: local model identity unverified' and no applied directory: /v1/models lists two ids and IVIK_LOCAL_LLM_MODEL is unset; IVIK_LOCAL_LLM_MODEL names an unlisted id; IVIK_LOCAL_LLM_SHA256 is set but /props model_path names a file with a different SHA-256. When IVIK_LOCAL_LLM_SHA256 matches that file, the run exits 0 and config.json model_identity has that model_sha256 and sha256_verified true."
+    },
+    {
+      "id": "AC20",
+      "requirement": "R8",
+      "text": "With a loopback mock as in AC18 except that chat replies carry model 'other-model', or omit usage, or return HTTP 500, 'run-retrieval --application --seeds 1 --reader local' exits 2 with empty stdout and stderr exactly 'error: local model identity changed', 'error: local reader token usage missing' or 'error: local reader call failed' respectively, and no report.json exists under $IVIK_HOME/applied."
     }
   ],
   "constraints": [
-    "Python 3 standard library only; the deterministic reader and all six arms run in-process on CPU without network access, models or OS isolation.",
-    "Workload worlds derive from the seed's V3 world (size 5, mutations 4) plus seeded workload documents; identical seeds and code give byte-identical corpora, questions and records.",
-    "bm25, dense-hash and connected deliver at most 256 whitespace words of evidence; full-context delivers all permitted lines in document order truncated at 4096 words; gold-evidence delivers exactly the gold supporting lines. All arms share one reader per run.",
-    "Distractor questions add 0, 0, 32, 32, 256 and 256 seeded near-duplicate or superseded distractor lines respectively.",
-    "Counter-parametric questions state corpus facts that contradict a recorded real-world prior; prior_answer stores that prior.",
-    "Candidates and readers never receive expected answers, gold labels or workload names beyond the question text and as-of year, except gold-evidence which receives the gold lines as evidence.",
-    "Development and frozen runs use disjoint question template sets; frozen runs verify the code fingerprint recorded at freeze time.",
-    "Existing results under samples/ and docs/ for earlier experiments are not modified; new artifacts go to samples/experiment-006.2/ and docs/experiment-006.2.md.",
-    "--reader local caches exact requests and replies under the run directory keyed by model name and decoding settings, uses greedy decoding, and counts a failed call as a failed run, never as abstention."
+    "Python 3 standard library only; the deterministic reader and all eight arms run in-process on CPU without network access or models.",
+    "Application worlds are generated from the seed alone; identical seeds and code give byte-identical corpora, questions, answer keys and records. Development and frozen runs use disjoint question template sets.",
+    "Each workload has two knowledge packs per world (separate documents, mutually confusable names and vocabulary), each queried by three questions (a rule-application question's gold is exactly its pack's single rule line); induction packs state only input/output examples, never the rule; counter-parametric packs state revised constants that contradict a recorded real-world prior.",
+    "Expected answers are computed by a generator-side simulator independent of the readers; readers never receive expected answers, gold labels or workload names, only the question text and delivered evidence (gold-evidence alone is delivered exactly the gold lines).",
+    "bm25, dense-hash, hybrid (reciprocal-rank fusion of bm25 and dense-hash, k=60), iterative (up to three bm25 rounds expanding the query with terms of lines already selected) and pack (whole documents in bm25 rank order) deliver at most 256 whitespace words; full-context all lines in document order truncated at 4096 words; all arms share one reader per run.",
+    "The 006.2 --workloads mode, its outputs, its local reader and the results under samples/experiment-006.2 and docs/experiment-006.2.md are not modified; new artifacts go to samples/experiment-006.3/ and docs/experiment-006.3.md.",
+    "Claims about Weaver in docs/experiment-006.3.md must cite an executed run's report and identity; if Weaver is unavailable where the work is done, the document says so and gives the exact reproduction commands instead of results."
   ],
   "non_goals": [
-    "Implementing or training any new neural memory, KV-cache injection or parametric adapter arm; 006.2 only proposes and ranks such experiments.",
-    "Paid or remote LLM inference.",
-    "Changing the --neural-memory, --comprehension, --study or legacy run-retrieval/freeze-retrieval modes or any other existing command.",
-    "Re-running or revising Experiment 006 and its continuation results.",
-    "Natural-language world rendering beyond deterministic templates; large-scale (\u003e10 world) studies."
-  ],
-  "clarifications": [
-    {
-      "id": "C1",
-      "version": 2,
-      "asked_by": "tests (test_author)",
-      "question": "For AC11, what exact JSON key in the run config.json records the input config digest? For AC5, should interval containment use the exact rate recomputed from records rather than the three-decimal ARM rate (a one-world bootstrap can yield low=high=1/6 while stdout prints 0.167)? Please also specify the exact JSON key for code fingerprint in frozen configs so AC12 coverage can construct a correctly rehashed config with a changed fingerprint.",
-      "decision": "(1) The run's config.json records the input config digest under the top-level key 'input_config_digest' (the 64-hex --config value for frozen runs, JSON null for development runs). Its other keys are 'mode' ('development' or 'frozen'), 'seeds', 'reader' and 'code_fingerprint'. (2) Yes: interval containment uses the exact pooled rate correct/(6*w) recomputed from report.json records, never the three-decimal ARM rate. intervals[arm][workload] = {low, high} holds unrounded numbers; compare with 1e-9 absolute tolerance. With one world every bootstrap replicate equals that rate, so low = high = rate; both are still required numbers (never null). (3) Frozen configs store the fingerprint under the top-level key 'code_fingerprint', a string of 64 lowercase hex; run config.json uses the same key. To test a changed fingerprint: load a frozen config, set 'code_fingerprint' to a different 64-hex string, serialize as UTF-8 JSON with sorted keys and trailing LF, write it to $IVIK_HOME/beyond-facts/configs/\u003cSHA-256 of those bytes\u003e.json and run with that digest: exit 2, 'error: frozen workload inputs changed'. A missing or malformed 'code_fingerprint' is 'invalid workload config: \u003cdigest\u003e'.",
-      "criteria": [
-        "AC5",
-        "AC11",
-        "AC12"
-      ]
-    }
+    "Implementing or training any neural interface (KBLaM-style attention injection, KV-cache fusion, adapters); 006.3 only selects and specifies the comparison workload.",
+    "Changing the 006.2 --workloads suite, its arms, scoring, outputs or recorded deterministic results, or any other existing command.",
+    "Paid or remote LLM inference, and model downloads.",
+    "Natural-language rendering beyond deterministic templates; studies larger than 10 worlds."
   ]
 }
