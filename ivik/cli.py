@@ -965,6 +965,43 @@ def _workload_seeds(text):
                    "0..2147483647")
 
 
+# run-retrieval options that may accompany --application (006.3).
+_APP_FLAGS = ("--application", "--seeds", "--config", "--fresh-worlds",
+              "--reader")
+_APP_FOREIGN = _WORKLOAD_FOREIGN + ("--workloads",)
+
+
+def _run_application(args):
+    """run-retrieval --application: validated before any state is written."""
+    from ivik.application import ApplicationError
+    for flag in args.app_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in _APP_FLAGS + _APP_FOREIGN
+                   if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved in _APP_FOREIGN or (resolved == "--reader"
+                                        and args.config is not None):
+            raise CLIError("option not allowed with --application: %s"
+                           % resolved)
+    seeds = None if args.seeds is None else _workload_seeds(args.seeds)
+    frozen = (args.config is not None, args.fresh_worlds is not None)
+    if frozen != ((False, False) if seeds is not None else (True, True)):
+        raise CLIError("choose --seeds or --config with --fresh-worlds")
+    if seeds is None:
+        # Frozen-protocol loading arrives with task T2; no config can exist.
+        raise CLIError("application config not found: %s" % args.config)
+    reader = "deterministic" if args.reader is None else args.reader
+    if reader not in ("deterministic", "local"):
+        raise CLIError("--reader must be deterministic or local")
+    from ivik.application.study import run_development
+    try:
+        return run_development(seeds, reader)
+    except ApplicationError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access application state")
+
+
 def _run_workloads(args):
     """run-retrieval --workloads: everything is validated before any write."""
     from ivik import registry
@@ -1014,11 +1051,17 @@ def _run_workloads(args):
 
 
 def _cmd_run_retrieval(args):
+    if getattr(args, "application", False) and args.workloads:
+        raise CLIError("choose --workloads or --application")
+    if getattr(args, "application", False):
+        return _run_application(args)
     if args.workloads:
         return _run_workloads(args)
     if args.reader is not None:
         raise CLIError("option requires --workloads: --reader")
     del args.workloads, args.reader
+    if hasattr(args, "application"):
+        del args.application  # never reaches the legacy retrieval study
     if args.neural_memory:
         return _run_neural_memory(args)
     if args.profile is not None:
@@ -1149,6 +1192,8 @@ def _freeze_workloads(args):
 
 
 def _cmd_freeze_retrieval(args):
+    if getattr(args, "application", False) and getattr(args, "workloads", False):
+        raise CLIError("choose --workloads or --application")
     if getattr(args, "workloads", False):
         return _freeze_workloads(args)
     if getattr(args, "neural_memory", False):
@@ -1177,7 +1222,9 @@ def _cmd_freeze_retrieval(args):
                                              if k not in ('command', 'func', 'out',
                                                            'neural_memory', 'profile',
                                                            'workload_flags',
-                                                           'workloads', 'reader')})
+                                                           'workloads', 'reader',
+                                                           'application',
+                                                           'app_flags')})
     except RetrievalError as exc:
         raise CLIError(str(exc))
     except OSError as exc:
@@ -1544,8 +1591,12 @@ def build_parser():
     p.add_argument("--workloads", action="store_true",
                    help="the 006.2 workload suite (--seeds, or --config with "
                         "--fresh-worlds)")
+    p.add_argument("--application", action="store_true",
+                   help="the 006.3 application suite (--seeds, or --config "
+                        "with --fresh-worlds)")
     p.add_argument("--reader",
-                   help="with --workloads: deterministic (default) or local")
+                   help="with --workloads or --application: deterministic "
+                        "(default) or local")
     p.add_argument("--neural-memory", action="store_true",
                    help="run the 006 neural-memory comparison")
     p.add_argument("--profile", help="with --neural-memory: cpu (default) or weaver")
@@ -1618,8 +1669,12 @@ def build_parser():
     p.add_argument("--workloads", action="store_true",
                    help="freeze the 006.2 workload protocol under "
                         "$IVIK_HOME/beyond-facts/configs (takes no --out)")
+    p.add_argument("--application", action="store_true",
+                   help="freeze the 006.3 application protocol under "
+                        "$IVIK_HOME/applied/configs (takes no --out)")
     p.add_argument("--reader",
-                   help="with --workloads: deterministic (default) or local")
+                   help="with --workloads or --application: deterministic "
+                        "(default) or local")
     p.add_argument("--neural-memory", action="store_true",
                    help="freeze the 006 neural-memory protocol config under "
                         "$IVIK_HOME/neural-memory/configs")
@@ -1669,6 +1724,8 @@ def main(argv=None):
             args.neural_flags = _argv_flags(argv)
         if getattr(args, "workloads", False):
             args.workload_flags = _argv_flags(argv)
+        if getattr(args, "application", False):
+            args.app_flags = _argv_flags(argv)
         result = args.func(args)
         if isinstance(result, tuple):
             lines, code = result
