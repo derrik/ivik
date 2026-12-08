@@ -1,52 +1,59 @@
-# Anvil report: IVIK Experiment 006: Mutable Neural Memory
+# Anvil report: IVIK Experiment 006.2: Beyond Facts workload baselines
 
-**Project:** p47bbd65 · **Status:** succeeded · **anvil/p47bbd65:** `d1b0b7f7ac70`
+**Project:** p87540e9 · **Status:** succeeded · **anvil/p87540e9:** `3a2f25fcc206`
 
 all tasks verified and final acceptance passed
 
-**Intent:** # IVIK — Experiment 006: Neural Memory
+**Intent:** IVIK — Experiment 006.2: Beyond Facts
 
-Investigate whether mutable neural memory can provide a more effective knowledge mechanism than IVIK's existing external retrieval and acquired-knowledge architectures.
+Investigate whether our existing benchmarks overlook classes of knowledge for which neural memory or neural knowledge delivery could offer meaningful advantages over conventional retrieval.
 
-Revisit the research that originally inspired IVIK, particularly mutable inference-time memory and knowledge injection without conventional model retraining. Explore practical implementations suitable for our local hardware.
+Review Experiment 006 and the preceding IVIK research. Our associative memory and logit injection experiments demonstrated feasibility but no architectural advantage. Our existing benchmarks predominantly evaluate discrete declarative knowledge, where symbolic storage is particularly strong.
 
-Compare neural memory against our strongest raw retrieval and comprehended-knowledge baselines. Investigate factual recall, compositional reasoning, knowledge updates, deletion, interference, abstention, latency, memory consumption and computational cost.
+Expand our experimental workloads to investigate procedural knowledge, conceptual generalization, implicit associations, counter-parametric belief revision, contextual disambiguation and reasoning under large amounts of relevant and distracting information.
 
-Determine whether neural memory is best understood as an alternative knowledge representation, a complementary mechanism, or an unsuitable architecture for IVIK's objectives.
+Establish strong conventional baselines and determine where existing text-based knowledge delivery succeeds or fails. Distinguish acquisition, storage, retrieval, consumption and reasoning failures.
 
-Use our established scientific methodology, preserving reproducibility, independent evaluation, candidate isolation and architectural neutrality. Prioritize local experimentation on Weaver and keep the research bounded.
+Review relevant research, particularly KBLaM, TokenMem, CacheBlend, MoNe, WISE and Parametric RAG. Investigate the hypothesis that conventional storage should remain authoritative while model-specific neural interfaces compile and deliver knowledge directly into inference.
 
-Design, implement and verify the appropriate experimental infrastructure. Execute feasible experiments and document findings, limitations and recommended next steps.
+Identify the most promising, falsifiable neural-interface experiments based on observed baseline limitations, rather than assuming a neural mechanism must be advantageous.
 
-The objective is discovery, not proving that neural memory works.
+Follow IVIK’s established scientific methodology. Preserve historical results, architectural neutrality and reproducibility. Prioritize local execution on Weaver and keep the investigation bounded.
 
-Please review ./docs/preprints202611.3172.v1.pdf for more context / inspiration
+The objective is to discover workloads and measurable capabilities that justify further neural-memory research.
 
-**Extends existing code** from `d3b0c8a198bd`: its tests that passed then (in tests/anvil/p191463e, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
+**Extends existing code** from `a1bdeca05228`: its tests that passed then (in tests/anvil/p191463e, tests/anvil/p47bbd65, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
 
 Run it: `python3 ivik.py ...` — see `docs/anvil/spec.md` for usage.
 
-Anvil fast-forwards `main` to this branch as the project finishes. If it could not (for example, `main` had new commits), `anvil status` says why; then merge it yourself: `git merge anvil/p47bbd65`.
+Anvil fast-forwards `main` to this branch as the project finishes. If it could not (for example, `main` had new commits), `anvil status` says why; then merge it yourself: `git merge anvil/p87540e9`.
 
 ## Tasks
 
 | Task | Title | State | Implementation attempts |
 |---|---|---|---|
-| T1 | Freeze the experiment protocol | verified | 1 |
-| T2 | Build and verify the CPU comparison | verified | 6 |
-| T3 | Add the Weaver comparison and publish the pilot | verified | 1 |
+| T1 | Build the workload suite, baselines and failure attribution | verified | 3 |
+| T2 | Freeze the protocol and run held-out worlds | verified | 1 |
+| T3 | Weaver local reader, literature review and findings | verified | 1 |
 
 ## Final acceptance (verdict: pass)
 
 | Criterion | Status | Checks | Failed | Text |
 |---|---|---|---|---|
-| AC1 | satisfied | 3 | 0 | In a fresh IVIK_HOME, freeze-retrieval --neural-memory twice exits 0 with identical FROZEN lines whose digest matches the written config bytes. The file declares the cpu profile and has no evaluation seeds. The same freeze in another IVIK_HOME produces the same digest and a path rooted there. |
-| AC2 | satisfied | 4 | 0 | Given run-retrieval --neural-memory --seeds 1,2 in an empty IVIK_HOME on a supported host, exit 0 prints development, profile=cpu, WORLD 1 then WORLD 2 and five ARM lines in the specified order. Every arm has the same nonempty set of probe IDs and positive denominators for recall, composition, update, deletion, interference and abstention. |
-| AC3 | satisfied | 1 | 0 | For a one-world CPU run, recorded probes cover the historical and current target and a fixed unrelated probe set at all three phases. Evaluator expectations for the current target are explicit abstention, new value, explicit abstention. On both neural arms the trace shows one initial fit/build, one incremental write and one incremental delete with zero gradient steps, and unchanged encoder fingerprints. A stale or unrelated value after deletion scores as failure. |
-| AC4 | satisfied | 1 | 0 | Run with the same one-world development seed under two empty IVIK_HOME roots. The stored seed, corpus and probe hashes, candidate outputs, scored outcomes and paired point estimates reproduce. The report exposes raw numerators and denominators and separate build, write, delete and query timing, CPU time, peak worker RSS and serialized state size per arm. |
-| AC5 | satisfied | 3 | 0 | After freezing a cpu config, run-retrieval --neural-memory --config DIGEST --fresh-worlds 1 reports protocol=frozen and records held-out families and one seed from the defined range. Change the stored file bytes under the original digest and rerun. The second invocation exits 2 with 'error: invalid neural memory config: <digest>' and empty stdout. |
-| AC6 | satisfied | 1 | 0 | With no reachable local endpoint or no installed pinned BGE artifact, freeze-retrieval --neural-memory --profile weaver exits 2, prints only 'error: weaver profile unavailable' on stderr and leaves an empty IVIK_HOME without a config or run. |
-| AC7 | satisfied | 1 | 0 | With Weaver prerequisites available, a --profile weaver development run prints profile=weaver and appends raw-bge and connected-local-llm ARM lines. Its report records BGE and local model identities, shared local reader and budget, paired probe outcomes, and the associated embedding, extraction and reader costs. It records zero paid calls and retains a replayable reply cache. |
+| AC1 | satisfied | 1 | 0 | Given a fresh IVIK_HOME, when 'run-retrieval --workloads --seeds 3' runs, then it exits 0 with empty stderr and stdout has 15+k lines (k >= 1): 'WORKLOADS bf-0001 protocol=development reader=deterministic worlds=1 questions=42', 'WORLD 3 questions=42 corpus_hash=<64 hex> benchmark_hash=<64 hex>', ARM/FAILURES pairs for none, bm25, dense-hash, connected, full-context, gold-evidence in that order with the seven workload keys in spec order and three-decimal rates, k OPPORTUNITY lines, and last 'REPORT <IVIK_HOME>/beyond-facts/bf-0001/report.json', which exists. |
+| AC2 | satisfied | 2 | 0 | Given 'run-retrieval --workloads --seeds 4, 9' in a fresh IVIK_HOME, then the header reads worlds=2 questions=84, WORLD lines appear for 4 then 9 with differing corpus_hash values, and every ARM rate is a multiple of 1/12 to within 0.0005. |
+| AC3 | satisfied | 1 | 0 | Given any successful --workloads run with w worlds, then for every arm the six FAILURES counts sum to 42*w, correct equals the sum over workloads of ARM rate*6*w (rounded), the none arm has correct=0 and all its failures counted as retrieval, and gold-evidence has acquisition=0, storage=0 and retrieval=0. |
+| AC4 | satisfied | 1 | 0 | Given a successful --workloads run, then either the only OPPORTUNITY line is 'OPPORTUNITY none' or each line's workload is not declarative, best equals the maximum of the bm25, dense-hash, connected and full-context ARM rates for that workload with best_arm the earliest arm attaining it, gold equals the gold-evidence rate, gap equals 1-best within 0.001 and is >= 0.100, ranks are 1..k, lines are ordered by gap descending, no qualifying workload is missing, and dominant is one of the five stage names. |
+| AC5 | satisfied | 1 | 0 | Given a successful run with seed 3, then report.json has schema 'ivik.beyond-facts-report/v1', run 'bf-0001', seeds [3], 252 records each with the specified fields, stage null exactly when correct is true, per-arm stage counts equal the FAILURES line, every counter-parametric record has a non-null prior_answer different from expected, and intervals has intervals[arm][workload] = {low, high} with 0<=low<=rate<=high<=1 (1e-9 tolerance), rate being the exact correct/6 from records, not the printed value. |
+| AC6 | satisfied | 1 | 0 | Given 'run-retrieval --workloads --seeds 3,7' run in two different fresh IVIK_HOMEs, then both stdouts are identical except for the IVIK_HOME prefix of the REPORT path, and the records arrays of the two report.json files are equal. |
+| AC7 | satisfied | 1 | 0 | Given one completed --workloads run, when a second run is made in the same IVIK_HOME, then it prints run bf-0002 and REPORT .../bf-0002/report.json, and the bytes of bf-0001/report.json are unchanged. |
+| AC8 | satisfied | 2 | 0 | In a fresh IVIK_HOME, each of these exits 2 with empty stdout, the exact stderr line and no beyond-facts directory: '--workloads' alone -> 'error: choose --seeds or --config with --fresh-worlds'; '--workloads --seeds 1,1' and '--seeds 1,2,3,4,5,6' and '--seeds -1' -> 'error: --seeds must contain 1 to 5 distinct integers in 0..2147483647'; '--workloads --seeds 1 --size 5' -> 'error: option not allowed with --workloads: --size'; '--workloads --seeds 1 --neural-memory' -> 'error: option not allowed with --workloads: --neural-memory'; '--workloads --seeds 1 --reader gpt' -> 'error: --reader must be deterministic or local'. |
+| AC9 | satisfied | 1 | 0 | Given 'run-retrieval --seeds 1 --reader deterministic' (no --workloads), then it exits 2 with empty stdout and stderr exactly 'error: option requires --workloads: --reader'. |
+| AC10 | satisfied | 2 | 0 | Given a fresh IVIK_HOME, 'freeze-retrieval --workloads' exits 0 and prints one line 'FROZEN <IVIK_HOME>/beyond-facts/configs/<d>.json sha256=<d>' where d is 64 lowercase hex equal to the SHA-256 of that file, whose JSON has schema 'ivik.beyond-facts-config/v1' and reader 'deterministic'; running it again prints the identical line; 'freeze-retrieval --workloads --out x' fails with exit 2 and 'error: option not allowed with --workloads: --out'. |
+| AC11 | satisfied | 1 | 0 | Given a digest d from 'freeze-retrieval --workloads', when 'run-retrieval --workloads --config d --fresh-worlds 2' runs, then it exits 0, the header reads 'protocol=frozen reader=deterministic worlds=2 questions=84', the two WORLD seeds are distinct integers in 6..2147483647, and the run's config.json has 'input_config_digest' equal to d. |
+| AC12 | satisfied | 6 | 0 | Each exits 2 with empty stdout and the exact stderr line: '--config abc --fresh-worlds 1' -> '--config must be a SHA-256 digest'; an unknown 64-hex digest -> 'workload config not found: <digest>'; a frozen file edited after freezing -> 'invalid workload config: <digest>'; a copy with a different 64-hex 'code_fingerprint', saved under its own SHA-256 -> 'frozen workload inputs changed'; a valid digest with '--fresh-worlds 0' or '11' -> '--fresh-worlds must be between 1 and 10'; '--config d --fresh-worlds 1 --seeds 1' -> 'choose --seeds or --config with --fresh-worlds'; '--config d --fresh-worlds 1 --reader local' -> 'option not allowed with --workloads: --reader' (all prefixed 'error: ', all with --workloads). |
+| AC13 | satisfied | 1 | 0 | Given IVIK_LOCAL_LLM_URL unset, or set to http://example.com:8080/v1, or to a loopback port with nothing listening, when 'run-retrieval --workloads --seeds 1 --reader local' runs, then it exits 2 with empty stdout, stderr exactly 'error: local reader unavailable', and no report.json is written. |
+| AC14 | satisfied | 2 | 0 | Given a fresh IVIK_HOME, 'freeze-retrieval --workloads --reader local' prints a FROZEN line whose config JSON has reader 'local' and a digest different from the deterministic freeze; 'freeze-retrieval --workloads --reader x' exits 2 with 'error: --reader must be deterministic or local'. |
 
 _Passing means the candidate behaved as the listed tests check, for the inputs they exercise, in an isolated sandbox. It is evidence, not proof of correctness; criteria without tests are not judged._
 
@@ -54,23 +61,16 @@ _Passing means the candidate behaved as the listed tests check, for the inputs t
 
 | Role | Harness | Model | Attempts | Succeeded | Input tokens | Output tokens | Reported cost | Time |
 |---|---|---|---|---|---|---|---|---|
-| architect | codex |  | 1 | 1 | 946439 | 7932 | $0.00 | 197s |
-| implementer | pi | qwen4-35b-a3b | 6 | 3 | 28155673 | 453430 | $0.00 | 9824s |
-| implementer | codex |  | 2 | 2 | 5856436 | 42811 | $0.00 | 1069s |
-| test_author | codex |  | 1 | 1 | 638885 | 10214 | $0.00 | 252s |
-| verifier | verifier |  | 7 | 7 | 0 | 0 | $0.00 | 1189s |
+| architect | claude |  | 2 | 2 | 1058666 | 27053 | $1.43 | 267s |
+| implementer | pi | qwen4-35b-a3b | 4 | 2 | 3926084 | 100033 | $0.00 | 2172s |
+| implementer | claude |  | 1 | 1 | 1560197 | 42146 | $1.21 | 453s |
+| test_author | codex |  | 2 | 1 | 429488 | 8280 | $0.00 | 231s |
+| verifier | verifier |  | 5 | 5 | 0 | 0 | $0.00 | 870s |
 
 ## Issues
 
-- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_neural_freeze.py
-- **worker_failed** T2 attempt 1 timed_out: agent exceeded 2700s; sandbox stopped
-- **verification_failed** T2 attempt 2 failed verification: 3 existing test(s) that passed when the project started no longer pass
-- **verification_failed** T2 attempt 3 failed verification: 4 acceptance criteria not satisfied
-- **worker_failed** T2 attempt 4 failed: implement task produced no commit
-- **worker_failed** T2 attempt 5 timed_out: agent exceeded 2700s; sandbox stopped
-- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_neural_memory_weights.py
-- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_neural_weaver.py
-
-## Human decisions
-
-- Task T2 failed: 3 attempts without passing verification; last: attempt 3 failed verification: 4 acceptance criteria not satisfied → **retry**
+- **worker_failed** T1 attempt 1 failed: implement task produced no commit
+- **worker_failed** T1 attempt 2 failed: implement task produced no commit
+- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_workloads.py
+- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_workload_frozen_config.py
+- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_workloads_local_reader.py
