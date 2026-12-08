@@ -944,6 +944,11 @@ def _cmd_run_acquisition(args):
 
 
 def _cmd_run_retrieval(args):
+    if args.neural_memory:
+        return _run_neural_memory(args)
+    if args.profile is not None:
+        raise CLIError("--profile requires --neural-memory")
+    del args.neural_memory, args.profile
     from ivik.runner.retrieval import RetrievalError, run_retrieval
     if args.comprehension:
         return _run_comprehension(args)
@@ -979,6 +984,31 @@ def _cmd_run_retrieval(args):
     return lines
 
 
+def _run_neural_memory(args):
+    from ivik.runner.neural_config import NeuralConfigError
+    from ivik.runner.neural_memory import run_study
+
+    forbidden = {"--study", "--size", "--mutations", "--per-category",
+                 "--candidates", "--depths", "--token-budgets",
+                 "--bootstrap-replicates", "--comprehension", "--families",
+                 "--arms", "--token-budget", "--resume", "--freeze", "--stop-after"}
+    selectors = {"--seeds", "--config", "--fresh-worlds", "--neural-memory", "--profile"}
+    if args.config is not None and args.seeds is None:
+        forbidden.add("--profile")
+    for flag in args.neural_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in forbidden | selectors if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved in forbidden:
+            raise CLIError("option not allowed with --neural-memory: %s" % resolved)
+    try:
+        return run_study(args.seeds, args.config, args.fresh_worlds, args.profile)
+    except NeuralConfigError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access neural memory state")
+
+
 def _run_study_retrieval(args):
     from ivik.runner.narrative import run_narrative
     from ivik.runner.retrieval import RetrievalError
@@ -1004,10 +1034,10 @@ _FREEZE_LEGACY_FLAGS = ("--out", "--size", "--mutations", "--per-category",
                         "--bootstrap-replicates")
 
 
-def _argv_flags():
+def _argv_flags(argv=None):
     """The '--option' tokens given on the command line, in argv order."""
     flags = []
-    for token in sys.argv[1:]:
+    for token in sys.argv[1:] if argv is None else argv:
         if token == "--":
             break
         if token.startswith("--"):
@@ -1018,7 +1048,7 @@ def _argv_flags():
 def _cmd_freeze_retrieval(args):
     if getattr(args, "neural_memory", False):
         from ivik.runner.neural_config import NeuralConfigError, freeze
-        for flag in _argv_flags():
+        for flag in args.neural_flags:
             if flag in _FREEZE_LEGACY_FLAGS:
                 raise CLIError("option not allowed with --neural-memory: %s"
                                % flag)
@@ -1404,6 +1434,9 @@ def build_parser():
 
     p = sub.add_parser("run-retrieval",
                        help="retrieval-only tournament over V3 worlds")
+    p.add_argument("--neural-memory", action="store_true",
+                   help="run the 006 neural-memory comparison")
+    p.add_argument("--profile", help="with --neural-memory: cpu (default) or weaver")
     p.add_argument("--study",
                    help="a generate-benchmark --paired directory; only "
                         "--candidates and --depths may accompany it")
@@ -1515,6 +1548,8 @@ def main(argv=None):
         args = parser.parse_args(argv)
         if not getattr(args, "func", None):
             raise CLIError("a command is required")
+        if getattr(args, "neural_memory", False):
+            args.neural_flags = _argv_flags(argv)
         result = args.func(args)
         if isinstance(result, tuple):
             lines, code = result

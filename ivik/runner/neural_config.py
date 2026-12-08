@@ -77,10 +77,18 @@ def protocol_settings():
         "max_hops": 2,
         "evidence_token_budget": 256,
         "bootstrap_replicates": 5000,
+        "bootstrap_seed": 20261206,
         "confidence_interval": 0.95,
         "encoder": {"algorithm": "frozen-nonlinear-text-encoder",
-                    "seed": 66, "dim": 64, "gate_margin": 0.25,
+                    "seed": 66, "dim": 64, "gate_confidence": 0.55,
+                    "gate_margin": 0.25,
                     "gradient_steps": 0},
+        "reserved_development_seeds": list(range(6)),
+        "contrasts": {"candidates": ["neural-memory", "hybrid-memory"],
+                      "baselines": ["raw-bm25", "connected-deterministic", "sparse-edit"]},
+        "snapshots": {"before": "documents published before the event",
+                      "after_update": "before plus the selected event document",
+                      "after_delete": "after_update minus the selected event document"},
         "worker": {"timeout_seconds": 300, "isolated": True},
     }
 
@@ -188,8 +196,10 @@ def read_config(digest, environ=None):
     try:
         with open(path, "rb") as handle:
             data = handle.read()
-    except OSError:
+    except FileNotFoundError:
         raise NeuralConfigError("neural memory config not found: %s" % digest)
+    except OSError:
+        raise NeuralConfigError("invalid neural memory config: %s" % digest)
     if hashlib.sha256(data).hexdigest() != digest:
         raise NeuralConfigError("invalid neural memory config: %s" % digest)
     try:

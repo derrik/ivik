@@ -26,9 +26,13 @@ def main():
     sys.path.insert(0, root)
     from os_sandbox import restrict
     setup = json.loads(sys.stdin.readline())
-    security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'],
-                        address_space_mb=setup.get('address_space_mb'),
-                        cpu_seconds=setup.get('cpu_seconds'))
+    try:
+        security = restrict(setup['read_paths'], setup['write_paths'], setup['executables'],
+                            address_space_mb=setup.get('address_space_mb'),
+                            cpu_seconds=setup.get('cpu_seconds'))
+    except (OSError, RuntimeError):
+        print(json.dumps({'ok': False, 'isolation_unavailable': True}), flush=True)
+        return
     if setup.get('model_dir'):
         # Model-backed retriever: the verified artifact directory and the
         # optional inference packages become visible inside this worker only.
@@ -37,8 +41,18 @@ def main():
         for path in setup.get('dep_paths') or []:
             if path not in sys.path:
                 sys.path.append(path)
-    module = importlib.import_module('ivik.candidates')
-    candidate = module.CANDIDATES[setup['candidate']]()
+    settings = setup.get('neural_settings')
+    if settings is None:
+        module = importlib.import_module('ivik.candidates')
+        candidate = module.CANDIDATES[setup['candidate']]()
+    else:
+        from ivik.candidates.neural_memory import MemoryCandidate
+        import resource
+        candidate = MemoryCandidate(setup['candidate'], settings)
+    counters = {'initial_builds': 0, 'incremental_writes': 0,
+                'incremental_deletes': 0, 'queries': 0}
+    counted = {'ingest': 'initial_builds', 'add': 'incremental_writes',
+               'remove': 'incremental_deletes', 'answer': 'queries'}
     print(json.dumps({'ok': True, 'security': security}), flush=True)
     for line in sys.stdin:
         message = json.loads(line)
@@ -113,6 +127,12 @@ def main():
                     value = None
                 elif op == 'storage':
                     value = candidate.storage_bytes()
+                elif op == 'neural_stats' and settings is not None:
+                    usage = resource.getrusage(resource.RUSAGE_SELF)
+                    value = {**counters, 'gradient_steps': 0,
+                             'encoder_fingerprint': candidate.encoder_fingerprint(),
+                             'worker_cpu_seconds': usage.ru_utime + usage.ru_stime,
+                             'peak_worker_rss_bytes': usage.ru_maxrss * 1024}
                 elif op == 'close':
                     candidate.close()
                     value = None
@@ -154,6 +174,8 @@ def main():
                              'parent_memory_denied': read == -1 and ctypes.get_errno() == 1}
                 else:
                     raise ValueError('unknown worker operation')
+            if op in counted:
+                counters[counted[op]] += 1
             print(json.dumps({'ok': True, 'value': value}), flush=True)
             if op == 'close':
                 break

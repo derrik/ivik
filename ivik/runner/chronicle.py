@@ -142,8 +142,9 @@ def candidate_source_sha256():
     """sha256 over '<relpath>\\0<file sha256>\\n' of the candidate sources.
 
     Concatenation order: sorted repository-root-relative paths of every
-    ``*.py`` under ``ivik/candidates``, ``ivik/pathfinder`` and
-    ``ivik/retrieval``.
+    ``*.py`` in the Chronicle worker bundle under ``ivik/candidates``,
+    ``ivik/pathfinder`` and ``ivik/retrieval``. Experiment 006 loads its
+    adapter separately, under its own frozen fingerprint.
     """
     files = []
     for directory in SOURCE_DIRS:
@@ -152,7 +153,9 @@ def candidate_source_sha256():
             for name in names:
                 if name.endswith(".py"):
                     path = os.path.join(root, name)
-                    files.append(os.path.relpath(path, ROOT))
+                    relpath = os.path.relpath(path, ROOT)
+                    if relpath != os.path.join("ivik", "candidates", "neural_memory.py"):
+                        files.append(relpath)
     digest = hashlib.sha256()
     for relpath in sorted(files):
         with open(os.path.join(ROOT, relpath), "rb") as handle:

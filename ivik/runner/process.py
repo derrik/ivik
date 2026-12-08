@@ -23,10 +23,15 @@ class WorkerError(RuntimeError):
     pass
 
 
+class WorkerIsolationError(WorkerError):
+    pass
+
+
 class CandidateProcess:
-    def __init__(self, name, timeout=30):
+    def __init__(self, name, timeout=30, *, neural_settings=None):
         self.name = name
-        cls = spec_for(name)
+        cls = (spec_for(name) if neural_settings is None else
+               spec_for('sqlite-bm25'))
         for field in ('version', 'model', 'role', 'competitive', 'instrumented',
                       'reports_tokens', 'supports_lifecycle'):
             setattr(self, field, getattr(cls, field))
@@ -48,8 +53,16 @@ class CandidateProcess:
             package.mkdir(parents=True)
             (package / '__init__.py').write_text('')
             source = Path(__file__).resolve().parents[1]
+            ignored = ['__pycache__', '*.pyc']
+            if neural_settings is None:
+                ignored.append('neural_memory.py')
             shutil.copytree(source / 'candidates', package / 'candidates',
-                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+                            ignore=shutil.ignore_patterns(*ignored))
+            if neural_settings is not None:
+                knowledge = package / 'knowledge'
+                knowledge.mkdir()
+                for filename in ('__init__.py', 'corpus.py', 'grammar.py'):
+                    shutil.copy2(source / 'knowledge' / filename, knowledge)
             from ivik.retrieval import registry as _retrieval_registry
             if _retrieval_registry.parse_pathfinder(name) is not None:
                 shutil.copytree(source / 'pathfinder', package / 'pathfinder',
@@ -114,9 +127,12 @@ class CandidateProcess:
                         'embed_device': os.environ.get('IVIK_EMBED_DEVICE', 'auto'),
                         'dep_paths': dep_paths,
                         'address_space_mb': address_space_mb,
-                        'cpu_seconds': cpu_seconds})
+                        'cpu_seconds': cpu_seconds,
+                        'neural_settings': neural_settings})
             reply = self._receive()
             if not reply.get('ok'):
+                if reply.get('isolation_unavailable'):
+                    raise WorkerIsolationError('OS isolation setup failed')
                 raise WorkerError('OS isolation setup failed')
             self.security = reply['security']
         except Exception:
