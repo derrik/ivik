@@ -1,19 +1,17 @@
-IVIK — Beyond Facts continuation
+IVIK — Experiment 006.4: Neural Knowledge Compilation
 
-Review Experiment 006.2 at commit 56798daaf7f1143bcc77e6d8110a997e795be559.
+Investigate whether knowledge can be compiled into reusable neural representations that participate directly in a frozen language model’s inference, providing advantages over conventional text-based knowledge delivery.
 
-The new workload suite is a useful foundation, but the current results primarily demonstrate retrieval failures over explicitly structured relationships using a deterministic reader. They do not yet establish where neural knowledge consumption might offer an advantage.
+Review Experiments 006 through 006.3 and the relevant KBLaM and KV-cache reuse research. Move beyond associative storage and output-logit injection toward intermediate-layer attention or continuous knowledge representations.
 
-Execute real local LLM baselines on Weaver and strengthen the conventional controls using our previous research. Preserve the existing deterministic results.
+Implement a bounded, genuine neural-interface proof of concept on Weaver. Compare it against text prompting, conventional prefix/KV caching, and appropriate symbolic controls using identical acquired knowledge and the same frozen model.
 
-Extend the investigation beyond retrieving rules and relationships to applying newly acquired knowledge and generalizing from examples. Consider synthetic languages, procedural systems, unfamiliar rules, simulated environments and counter-parametric knowledge. Favor workloads with independently verifiable outcomes.
+Use the existing application workloads where useful, but strengthen them to test genuine generalization: varying rules, unseen inputs, independent knowledge packs, revisions and conflicting information. Avoid invariant rules and repeated identical questions.
 
-Distinguish retrieval limitations from genuine consumption, reasoning and generalization limitations. Investigate both answer quality and the computational cost of repeatedly delivering acquired knowledge.
+Investigate accuracy, composition, generalization, compilation cost, inference latency, memory consumption, interference and knowledge invalidation.
 
-Address experimental integrity, including genuine model identity verification, matched token accounting and independently evaluated outcomes.
+Keep conventional storage authoritative during this experiment. Treat neural representations as disposable, reproducible compiled artifacts rather than a second source of truth.
 
-Identify a small, compelling workload suitable for comparing text-based knowledge delivery against a neural interface such as KBLaM-style attention injection.
+Preserve our scientific methodology, historical results and architectural neutrality. Execute real model inference on Weaver outside the implementation sandbox if necessary, without weakening isolation. Mock results are infrastructure tests only.
 
-Keep the investigation bounded, preserve architectural neutrality, and prioritize local execution.
-
-Our objective is to identify what neural knowledge delivery might uniquely enable, rather than finding weaknesses in conventional retrieval that could be solved conventionally.
+Keep the investigation bounded. The objective is to determine whether neural knowledge compilation offers a measurable capability or efficiency advantage.
