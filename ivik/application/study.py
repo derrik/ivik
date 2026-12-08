@@ -99,14 +99,19 @@ def stage_of(question, delivered, answer):
     return "reasoning"
 
 
-def _record(seed, name, arm, question):
+def _record(seed, name, arm, question, model=None):
     gold = ([[ref["document"], ref["line"]] for ref in question["gold"]]
             if name == "gold-evidence" else None)
     evidence = arm.deliver(question["question"], AS_OF, gold=gold)
-    if name == "none":
-        answer = None
+    if model is not None:
+        # --reader local: every question, none arm included, is one call.
+        answer, (prompt, completion) = model(
+            question["question"], [line[3] for line in evidence])
+    elif name == "none":
+        answer, prompt, completion = None, None, None
     else:
         answer = read(question["question"], [line[3] for line in evidence])
+        prompt = completion = None
     correct = answer is not None and normalize(answer) == normalize(
         question["expected"])
     stage = None if correct else stage_of(
@@ -117,11 +122,11 @@ def _record(seed, name, arm, question):
             "correct": correct, "stage": stage,
             "evidence_lines": len(evidence),
             "evidence_words": sum(words(line[3]) for line in evidence),
-            "prompt_tokens": None, "completion_tokens": None,
+            "prompt_tokens": prompt, "completion_tokens": completion,
             "prior_answer": question["prior_answer"]}
 
 
-def evaluate_world(world):
+def evaluate_world(world, model=None):
     """One record per arm per question for one built world."""
     records = []
     with tempfile.TemporaryDirectory() as scratch:
@@ -131,7 +136,8 @@ def evaluate_world(world):
             arm = ARM_CLASSES[name](corpus, os.path.join(scratch, "work"))
             try:
                 for question in world["questions"]:
-                    records.append(_record(world["seed"], name, arm, question))
+                    records.append(_record(world["seed"], name, arm,
+                                           question, model=model))
             finally:
                 arm.close()
     return records
@@ -187,10 +193,15 @@ def summary_lines(records, worlds, worlds_built):
                 "%s=%d" % (stage, stages.count(stage))
                 for stage in ("retrieval", "consumption", "reasoning",
                               "generalization"))))
-        lines.append("COST %s evidence_words=%d prompt_tokens=- "
-                     "completion_tokens=-" % (
-                         arm, sum(r["evidence_words"] for r in records
-                                  if r["arm"] == arm)))
+        arm_records = [r for r in records if r["arm"] == arm]
+        tokens = [(r["prompt_tokens"], r["completion_tokens"])
+                  for r in arm_records]
+        counted = tokens and tokens[0][0] is not None
+        lines.append("COST %s evidence_words=%d %s" % (
+            arm, sum(r["evidence_words"] for r in arm_records),
+            "prompt_tokens=%d completion_tokens=%d" % (
+                sum(t[0] for t in tokens), sum(t[1] for t in tokens))
+            if counted else "prompt_tokens=- completion_tokens=-"))
     # Gold-line repetition statistics from the answer keys.
     pack_words, repeat = {}, {}
     for workload in WORKLOADS:
@@ -268,15 +279,21 @@ def run_frozen(seeds, reader, digest):
 
 def _run(seeds, reader, protocol, digest):
     """One application run: config.json first, report.json last."""
+    identity = None
     if reader == "local":
-        # T3 adds the loopback preflight; until then no local run is possible.
-        raise ApplicationError("local reader unavailable")
+        from . import local_reader
+        # Fails closed before any run state exists.
+        identity = local_reader.preflight()
     run, directory = _new_run()
     config = {"mode": protocol, "seeds": seeds, "reader": reader,
               "input_config_digest": digest,
               "code_fingerprint": code_fingerprint(),
-              "model_identity": None}
+              "model_identity": identity}
     _write_json(os.path.join(directory, "config.json"), config)
+    model = None
+    if reader == "local":
+        from . import local_reader
+        model = local_reader.Reader(directory, identity)
     worlds_built = [build_world(seed, heldout=protocol == "frozen")
                     for seed in seeds]
     # Pre-registration: questions (without answers) and the answer key are
@@ -295,7 +312,7 @@ def _run(seeds, reader, protocol, digest):
     records, world_lines = [], []
     try:
         for world in worlds_built:
-            records.extend(evaluate_world(world))
+            records.extend(evaluate_world(world, model=model))
             world_lines.append(
                 "WORLD %d questions=%d corpus_hash=%s benchmark_hash=%s" % (
                     world["seed"], len(world["questions"]),

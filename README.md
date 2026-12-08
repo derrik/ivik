@@ -553,6 +553,43 @@ Runs live in `$IVIK_HOME/beyond-facts/bf-NNNN/` (`config.json` first,
 under `$IVIK_HOME/beyond-facts/configs/`. Without `--workloads` both
 commands behave exactly as before.
 
+#### Applying knowledge (Experiment 006.3)
+
+`run-retrieval --application` runs the application suite: six workloads
+(rule-application, procedural-execution, synthetic-language, simulation,
+counter-parametric, induction) in which acquired knowledge must be applied,
+not just retrieved, over eight conventional arms (none, bm25, dense-hash,
+hybrid, iterative, pack, full-context, gold-evidence). Every incorrect
+answer is attributed to exactly one stage (retrieval, consumption,
+reasoning or generalization); each workload is classified as
+consumption-limited, retrieval-limited or solved from its retrieval and
+consumption gaps, and one workload is named as the candidate for a
+KBLaM-style neural-interface comparison. Questions and answer keys are
+pre-registered before any arm runs; reports bind them by hash and carry
+world-cluster bootstrap intervals. `--reader local` serves every question
+to the loopback Weaver endpoint (`IVIK_LOCAL_LLM_URL`), verifying the
+served model via `/v1/models` (and optionally the model-file SHA-256 from
+`/props`), recording server-reported token usage per record, and failing
+closed (`error: local reader unavailable`, `local model identity
+unverified`, `local model identity changed`, `local reader token usage
+missing`, `local reader call failed`) before or during the run — an
+incomplete run never has a `report.json`. See
+[docs/experiment-006.3.md](docs/experiment-006.3.md) for the design,
+results and reproduction commands, and
+[samples/experiment-006.3/](samples/experiment-006.3/) for the compact
+configs, reports and the loopback mock used for the mechanism check.
+
+```bash
+python3 ivik.py freeze-retrieval --application [--reader deterministic|local]
+python3 ivik.py run-retrieval --application (--seeds LIST [--reader deterministic|local] | --config DIGEST --fresh-worlds N)
+```
+
+Runs live in `$IVIK_HOME/applied/ap-NNNN/` (`config.json` first,
+`questions.json` and `answer-key.json` before any arm runs, `report.json`
+last, never overwritten); frozen configs are digest-addressed under
+`$IVIK_HOME/applied/configs/`. Without `--application` both commands
+behave exactly as before.
+
 #### Knowledge acquisition (Experiment 005G)
 
 The 005G modes turn a narrative corpus into a maintainable knowledge

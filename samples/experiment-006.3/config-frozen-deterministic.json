@@ -1,0 +1,37 @@
+{
+ "arms": [
+  "none",
+  "bm25",
+  "dense-hash",
+  "hybrid",
+  "iterative",
+  "pack",
+  "full-context",
+  "gold-evidence"
+ ],
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 20261208
+ },
+ "budgets": {
+  "bm25": 256,
+  "dense-hash": 256,
+  "full-context": 4096,
+  "gold-evidence": -1,
+  "hybrid": 256,
+  "iterative": 256,
+  "none": 0,
+  "pack": 256
+ },
+ "code_fingerprint": "b1738e6f54d8bbb27054b9e39ce96f314eed95173a4ec3711add029992ee9a14",
+ "reader": "deterministic",
+ "schema": "ivik.application-config/v1",
+ "workloads": [
+  "rule-application",
+  "procedural-execution",
+  "synthetic-language",
+  "simulation",
+  "counter-parametric",
+  "induction"
+ ]
+}

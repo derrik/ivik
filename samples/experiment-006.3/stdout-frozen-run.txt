@@ -1,0 +1,38 @@
+APPLICATION ap-0002 protocol=frozen reader=deterministic worlds=5 questions=180
+WORLD 225132536 questions=36 corpus_hash=e44a987e755376c3e685a8f75337157ea723bf38ddaf22e3e252d8f66e9b3d97 benchmark_hash=56fac2e5898031f2a5ca3bd8209ce3f1a89496a54ecd2135911ff7292091708b
+WORLD 315134590 questions=36 corpus_hash=be69a78a6e2652e8d187429a963ac230f92eb1b92029e003173c44df2c5f5547 benchmark_hash=c74f020461b2a70420bcb3a70cd1c6ff0e3910290c06d9d295d9d27df3090ead
+WORLD 971553180 questions=36 corpus_hash=26a84cff9847ec44a7ca095842837bb64b38ee4428c5f5b00e40daed2f20f15c benchmark_hash=7fbe13b1bce15828d3175df47670e9a0e4a55300c5c69d27e56f2c29213a1050
+WORLD 1120686962 questions=36 corpus_hash=63a6ae5e8948f4889962959705848c9840a65d203fd0445a82ba1e46dbc28999 benchmark_hash=01859248195b4d4783abfda6fa29a81a634fbd7250f70ab834a05e58bb74238d
+WORLD 1725475179 questions=36 corpus_hash=3c40a9733fb0037235803fdd062f1c5d777742d33b55d8864dffa93bddb8c8c1 benchmark_hash=5c42bdeee226285c5a8fc2d867bf9965f81b884f1b3ee41c1c5e6df1f5ed34d0
+ARM none rule-application=0.000 procedural-execution=0.000 synthetic-language=0.000 simulation=0.000 counter-parametric=0.000 induction=0.000
+FAILURES none correct=0 retrieval=180 consumption=0 reasoning=0 generalization=0
+COST none evidence_words=0 prompt_tokens=- completion_tokens=-
+ARM bm25 rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES bm25 correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST bm25 evidence_words=33318 prompt_tokens=- completion_tokens=-
+ARM dense-hash rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES dense-hash correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST dense-hash evidence_words=41760 prompt_tokens=- completion_tokens=-
+ARM hybrid rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES hybrid correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST hybrid evidence_words=41760 prompt_tokens=- completion_tokens=-
+ARM iterative rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES iterative correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST iterative evidence_words=41760 prompt_tokens=- completion_tokens=-
+ARM pack rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES pack correct=150 retrieval=3 consumption=0 reasoning=0 generalization=27
+COST pack evidence_words=3480 prompt_tokens=- completion_tokens=-
+ARM full-context rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES full-context correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST full-context evidence_words=41760 prompt_tokens=- completion_tokens=-
+ARM gold-evidence rule-application=1.000 procedural-execution=1.000 synthetic-language=1.000 simulation=1.000 counter-parametric=1.000 induction=0.000
+FAILURES gold-evidence correct=150 retrieval=0 consumption=0 reasoning=0 generalization=30
+COST gold-evidence evidence_words=3480 prompt_tokens=- completion_tokens=-
+DIAGNOSIS rule-application class=solved best_arm=bm25 best=1.000 gold=1.000 retrieval_gap=0.000 consumption_gap=0.000 pack_words=13.000 repeat_factor=3.000
+DIAGNOSIS procedural-execution class=solved best_arm=bm25 best=1.000 gold=1.000 retrieval_gap=0.000 consumption_gap=0.000 pack_words=38.000 repeat_factor=3.000
+DIAGNOSIS synthetic-language class=solved best_arm=bm25 best=1.000 gold=1.000 retrieval_gap=0.000 consumption_gap=0.000 pack_words=14.000 repeat_factor=3.000
+DIAGNOSIS simulation class=solved best_arm=bm25 best=1.000 gold=1.000 retrieval_gap=0.000 consumption_gap=0.000 pack_words=21.000 repeat_factor=3.000
+DIAGNOSIS counter-parametric class=solved best_arm=bm25 best=1.000 gold=1.000 retrieval_gap=0.000 consumption_gap=0.000 pack_words=9.000 repeat_factor=3.000
+DIAGNOSIS induction class=consumption-limited best_arm=bm25 best=0.000 gold=0.000 retrieval_gap=0.000 consumption_gap=1.000 pack_words=21.000 repeat_factor=3.000
+CANDIDATE induction class=consumption-limited
+REPORT /tmp/art/home/applied/ap-0002/report.json

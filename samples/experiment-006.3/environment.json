@@ -1,0 +1,7 @@
+{
+  "machine": "x86_64 Linux (container)",
+  "platform": "Linux-7.0.14-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "weaver_available": false,
+  "note": "Weaver (the local LLM serving stack) was not available on the executing machine: IVIK_LOCAL_LLM_URL was unset and no loopback endpoint answered. All recorded result runs used the deterministic reader. The local reader (--reader local) was exercised end to end against an in-process loopback mock (mock_weaver.py), which verifies the mechanism (identity checks, greedy request bodies, reply cache, token accounting, fail-closed messages) but is not a model result; its answers are the fixed text '42' with fixed usage prompt_tokens=100/completion_tokens=2."
+}
