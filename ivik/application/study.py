@@ -12,6 +12,7 @@ the candidate for a text-versus-neural-interface comparison.
 import hashlib
 import json
 import os
+import random
 import re
 import sqlite3
 import tempfile
@@ -246,9 +247,23 @@ def summary_lines(records, worlds, worlds_built):
     return lines
 
 
+def fresh_seeds(count):
+    """``count`` distinct seeds drawn from system entropy in 6..2147483647."""
+    entropy = random.SystemRandom()
+    drawn = set()
+    while len(drawn) < count:
+        drawn.add(entropy.randint(6, 2147483647))
+    return sorted(drawn)
+
+
 def run_development(seeds, reader):
     """Run the development protocol; return the stdout lines."""
     return _run(seeds, reader, "development", None)
+
+
+def run_frozen(seeds, reader, digest):
+    """Run a frozen config on held-out worlds; return the stdout lines."""
+    return _run(seeds, reader, "frozen", digest)
 
 
 def _run(seeds, reader, protocol, digest):

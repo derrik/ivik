@@ -988,8 +988,25 @@ def _run_application(args):
     if frozen != ((False, False) if seeds is not None else (True, True)):
         raise CLIError("choose --seeds or --config with --fresh-worlds")
     if seeds is None:
-        # Frozen-protocol loading arrives with task T2; no config can exist.
-        raise CLIError("application config not found: %s" % args.config)
+        if not re.fullmatch(r"[0-9a-f]{64}", args.config):
+            raise CLIError("--config must be a SHA-256 digest")
+        if not 1 <= args.fresh_worlds <= 10:
+            raise CLIError("--fresh-worlds must be between 1 and 10")
+        from ivik.application.config import load
+        from ivik.application.study import fresh_seeds, run_frozen
+        try:
+            config, digest = load(args.config)
+        except ApplicationError as exc:
+            raise CLIError(str(exc))
+        except OSError:
+            raise CLIError("cannot access application state")
+        try:
+            return run_frozen(fresh_seeds(args.fresh_worlds),
+                              config["reader"], digest)
+        except ApplicationError as exc:
+            raise CLIError(str(exc))
+        except OSError:
+            raise CLIError("cannot access application state")
     reader = "deterministic" if args.reader is None else args.reader
     if reader not in ("deterministic", "local"):
         raise CLIError("--reader must be deterministic or local")
@@ -1191,11 +1208,35 @@ def _freeze_workloads(args):
     return ["FROZEN %s sha256=%s" % (path, digest)]
 
 
+def _freeze_application(args):
+    """freeze-retrieval --application: only --reader may accompany it."""
+    from ivik.application import ApplicationError
+    for flag in args.app_flags:
+        # argparse permits unambiguous option abbreviations.
+        options = [option for option in _APP_FLAGS + _APP_FOREIGN
+                   if option.startswith(flag)]
+        resolved = flag if flag in options or len(options) != 1 else options[0]
+        if resolved not in ("--application", "--reader"):
+            raise CLIError("option not allowed with --application: %s"
+                           % resolved)
+    reader = args.reader if args.reader is not None else "deterministic"
+    from ivik.application.config import freeze
+    try:
+        path, digest = freeze(reader)
+    except ApplicationError as exc:
+        raise CLIError(str(exc))
+    except OSError:
+        raise CLIError("cannot access application state")
+    return ["FROZEN %s sha256=%s" % (path, digest)]
+
+
 def _cmd_freeze_retrieval(args):
     if getattr(args, "application", False) and getattr(args, "workloads", False):
         raise CLIError("choose --workloads or --application")
     if getattr(args, "workloads", False):
         return _freeze_workloads(args)
+    if getattr(args, "application", False):
+        return _freeze_application(args)
     if getattr(args, "neural_memory", False):
         from ivik.runner.neural_config import NeuralConfigError, freeze
         for flag in args.neural_flags:
