@@ -1,0 +1,3504 @@
+{
+  "arms": [
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 3,
+          "rate": 0.6
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 9,
+          "rate": 0.42857142857142855
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "raw-bm25",
+      "resources": {
+        "build_ms": 4.25794800003132,
+        "delete_ms": 0.5554300000767398,
+        "median_query_ms": 0.6959620000088762,
+        "p95_query_ms": 0.8437589000095613,
+        "peak_worker_rss_bytes": 30904320,
+        "query_ms": 20.699965000630982,
+        "serialized_state_bytes": 131072,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.048581,
+        "write_ms": 0.6501459999981307
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 3,
+          "rate": 0.6
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 18,
+          "rate": 0.8571428571428571
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "connected-deterministic",
+      "resources": {
+        "build_ms": 12.764095999955316,
+        "delete_ms": 0.052117999985057395,
+        "median_query_ms": 0.07338249997701496,
+        "p95_query_ms": 0.08968854997419838,
+        "peak_worker_rss_bytes": 31035392,
+        "query_ms": 2.2248730001592776,
+        "serialized_state_bytes": 20207,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.043989999999999994,
+        "write_ms": 0.36832000000686094
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 3,
+          "rate": 0.6
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 18,
+          "rate": 0.8571428571428571
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "sparse-edit",
+      "resources": {
+        "build_ms": 12.47258100011095,
+        "delete_ms": 0.05859999987478659,
+        "median_query_ms": 0.0684379999711382,
+        "p95_query_ms": 0.07982264995689548,
+        "peak_worker_rss_bytes": 31035392,
+        "query_ms": 2.0466839994242036,
+        "serialized_state_bytes": 20207,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.038296,
+        "write_ms": 0.3765439998915099
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 3,
+          "rate": 0.6
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 18,
+          "rate": 0.8571428571428571
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "neural-memory",
+      "resources": {
+        "build_ms": 23.95056000000295,
+        "delete_ms": 0.05193700008021551,
+        "median_query_ms": 0.5467984999540931,
+        "p95_query_ms": 0.9983922999481365,
+        "peak_worker_rss_bytes": 31035392,
+        "query_ms": 19.539404999022736,
+        "serialized_state_bytes": 35600,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.067292,
+        "write_ms": 0.3623590000643162
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 3,
+          "rate": 0.6
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 18,
+          "rate": 0.8571428571428571
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "hybrid-memory",
+      "resources": {
+        "build_ms": 24.48198499996579,
+        "delete_ms": 0.05763800004388031,
+        "median_query_ms": 0.5454810001310761,
+        "p95_query_ms": 0.9959215999401749,
+        "peak_worker_rss_bytes": 31035392,
+        "query_ms": 19.71772999991117,
+        "serialized_state_bytes": 55779,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.079689,
+        "write_ms": 0.38755500008846866
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "raw-bge",
+      "resources": {
+        "build_ms": 130.8628619999581,
+        "delete_ms": 0.07342799995058158,
+        "median_query_ms": 3.4764159998985633,
+        "p95_query_ms": 6.647560250019069,
+        "peak_worker_rss_bytes": 31035392,
+        "query_ms": 132.53835499904199,
+        "serialized_state_bytes": 66149,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.286581,
+        "write_ms": 3.4570790000998386
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 3,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "deletion": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 14,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "unrelated_correctness": {
+          "denominator": 21,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "update": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "name": "connected-local-llm",
+      "resources": {
+        "build_ms": 11.151659000006475,
+        "delete_ms": 0.051285999916217406,
+        "median_query_ms": 0.17941049998171366,
+        "p95_query_ms": 0.20195305004335748,
+        "peak_worker_rss_bytes": 31211520,
+        "query_ms": 6.18904399971143,
+        "serialized_state_bytes": 622,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.033673,
+        "write_ms": 0.2500980001514108
+      }
+    }
+  ],
+  "bootstrap": {
+    "confidence_level": 0.95,
+    "estimand": "difference of pooled rates (first minus second)",
+    "method": "paired world-cluster percentile",
+    "replicates": 5000,
+    "seed": 20261206
+  },
+  "costs": {
+    "embedding": {
+      "embedding_ms": 132.53867500020533,
+      "embeddings": 386
+    },
+    "extraction": {
+      "calls_cached": 36,
+      "calls_failed": 0,
+      "calls_live": 0,
+      "cost_usd": 0.0,
+      "input_tokens": 288,
+      "latency_ms": 14.600000000000009,
+      "output_tokens": 144
+    },
+    "reader": {
+      "calls_cached": 60,
+      "calls_failed": 0,
+      "calls_live": 0,
+      "cost_usd": 0.0,
+      "input_tokens": 480,
+      "latency_ms": 24.29999999999998,
+      "output_tokens": 240
+    }
+  },
+  "families": "dev",
+  "family_names": [
+    "dev-narrative",
+    "dev-plain"
+  ],
+  "hardware": {
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.14-x86_64-with-glibc2.43",
+    "processor": null,
+    "python": "3.14.4"
+  },
+  "identities": {
+    "bge": {
+      "dim": 384,
+      "key": "bge-small",
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "local_llm": {
+      "build": "mock-006-pilot",
+      "model_bytes": null,
+      "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "n_ctx": 4096,
+      "server": "llama.cpp"
+    }
+  },
+  "limitations": [
+    "The frozen encoder and mutable output weights are a proxy and do not edit an LLM backbone.",
+    "Results depend on deterministic claim acquisition and the shared evidence reader.",
+    "The experiment measures fictional Chronicle worlds on the recorded CPU host."
+  ],
+  "models": {
+    "bge": {
+      "dim": 384,
+      "key": "bge-small",
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "local_llm": {
+      "build": "mock-006-pilot",
+      "model_bytes": null,
+      "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "n_ctx": 4096,
+      "server": "llama.cpp"
+    }
+  },
+  "paid_calls": 0,
+  "paired_deltas": [
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 1.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "raw-bm25"
+    },
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "connected-deterministic"
+    },
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "sparse-edit"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 1.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "raw-bm25"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "connected-deterministic"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "composition": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "deletion": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "interference": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "recall": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        },
+        "update": {
+          "ci95": null,
+          "estimate": 0.0,
+          "worlds": 1
+        }
+      },
+      "second": "sparse-edit"
+    }
+  ],
+  "probe_outcomes": {
+    "1": {
+      "connected-deterministic": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "connected-local-llm": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "hybrid-memory": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "neural-memory": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "raw-bge": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "raw-bm25": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ],
+      "sparse-edit": [
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "before",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "before",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "before",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "before",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "before",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "before",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "before",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "before",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_update",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Greithein Vrafi"
+          },
+          "phase": "after_update",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_update",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_update",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_update",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_update",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_update",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_update",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_update",
+          "probe": "p010"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Daekrim Huniam"
+          },
+          "phase": "after_delete",
+          "probe": "p001"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p002"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Vreilia"
+          },
+          "phase": "after_delete",
+          "probe": "p003"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Feina"
+          },
+          "phase": "after_delete",
+          "probe": "p004"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Tidith"
+          },
+          "phase": "after_delete",
+          "probe": "p005"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Traezamix Dominion"
+          },
+          "phase": "after_delete",
+          "probe": "p006"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p007"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "correct": true,
+          "expected": {
+            "status": "answer",
+            "value": "Siasax Collective"
+          },
+          "phase": "after_delete",
+          "probe": "p008"
+        },
+        {
+          "actual": {
+            "status": "answer",
+            "value": "Taiclioskam"
+          },
+          "correct": false,
+          "expected": {
+            "status": "answer",
+            "value": "Grokes Drudruth"
+          },
+          "phase": "after_delete",
+          "probe": "p009"
+        },
+        {
+          "actual": {
+            "status": "abstain",
+            "value": null
+          },
+          "correct": true,
+          "expected": {
+            "status": "abstain",
+            "value": null
+          },
+          "phase": "after_delete",
+          "probe": "p010"
+        }
+      ]
+    }
+  },
+  "profile": "weaver",
+  "protocol": "development",
+  "reader": {
+    "budget_tokens": 256,
+    "kind": "local-greedy",
+    "max_tokens": 256,
+    "model": "local",
+    "seed": 0,
+    "shared": true,
+    "temperature": 0
+  },
+  "reply_cache": {
+    "entries": 101,
+    "root": "/tmp/pilot/neural-memory/replies"
+  },
+  "run": "nm-0005",
+  "schema": "ivik.neural-memory-report/v1",
+  "seeds": [
+    1
+  ],
+  "weaver": {
+    "costs": {
+      "extract": {
+        "calls_cached": 36,
+        "calls_failed": 0,
+        "calls_live": 0,
+        "cost_usd": 0.0,
+        "input_tokens": 288,
+        "latency_ms": 14.600000000000009,
+        "output_tokens": 144
+      },
+      "read": {
+        "calls_cached": 60,
+        "calls_failed": 0,
+        "calls_live": 0,
+        "cost_usd": 0.0,
+        "input_tokens": 480,
+        "latency_ms": 24.29999999999998,
+        "output_tokens": 240
+      }
+    },
+    "embedder": {
+      "artifact": "bge-small",
+      "reason": "no torch/transformers inference runtime on this host",
+      "runtime": "stdlib-sign-projection-fallback"
+    },
+    "embedding": {
+      "embedding_ms": 132.53867500020533,
+      "embeddings": 386
+    },
+    "endpoint": "loopback-only",
+    "models": {
+      "bge": {
+        "dim": 384,
+        "key": "bge-small",
+        "repo": "BAAI/bge-small-en-v1.5",
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+      },
+      "local_llm": {
+        "build": "mock-006-pilot",
+        "model_bytes": null,
+        "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "n_ctx": 4096,
+        "server": "llama.cpp"
+      }
+    },
+    "paid_calls": 0,
+    "reader": {
+      "budget_tokens": 256,
+      "kind": "local-greedy",
+      "max_tokens": 256,
+      "model": "local",
+      "seed": 0,
+      "shared": true,
+      "temperature": 0
+    },
+    "reply_cache": {
+      "entries": 101,
+      "root": "/tmp/pilot/neural-memory/replies"
+    },
+    "request_timeout_seconds": 300,
+    "status": "executed"
+  },
+  "worlds": [
+    {
+      "corpus_sha256": "4ceaedf668c3698282c67c01227489f8033e44adfa7372e08d8cf4c14a31de5f",
+      "probe_sha256": "349a629850ba544b63de1d31268cf0f64f49450b6730c21b45d08ac5234dfeb6",
+      "seed": 1,
+      "trace": "worlds/1/trace.json"
+    }
+  ]
+}

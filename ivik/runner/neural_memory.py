@@ -19,7 +19,7 @@ from ivik.narrative.render import NarrativeSettings, render_narrative
 from ivik.narrative.study import contract_answer
 from ivik.render import corpus_hash, write_corpus
 from ivik.render.base import RenderError
-from ivik.runner import neural_config
+from ivik.runner import neural_config, neural_weaver
 from ivik.runner.process import CandidateProcess, WorkerError, WorkerIsolationError
 from ivik.validation.facts import derive_path
 from ivik.world import generate_world, index
@@ -226,13 +226,25 @@ def _metric(numerator, denominator):
             "rate": numerator / denominator if denominator else None}
 
 
-def _run_arm(name, settings, corpus, update, text, probes):
+def _run_arm(name, settings, corpus, update, text, probes, mediator=None):
     public_settings = {key: settings[key] for key in (
         "evidence_token_budget", "max_hops", "encoder")}
+    llm = None
+    if mediator is not None and name in neural_weaver.WEAVER_ARMS:
+        # Public model identities only; the model call itself stays behind
+        # the trusted loopback mediator (no sockets in the worker).
+        from ivik.retrieval.models import BY_KEY
+        spec = BY_KEY["bge-small"]
+        public_settings["weaver"] = {
+            "model": mediator.model,
+            "bge": {"dim": spec.dim, "seed": settings["encoder"]["seed"],
+                    "prefix": spec.query_prefix},
+        }
+        llm = mediator
     resources = {}
     observations, counters, latencies = [], {}, []
     with CandidateProcess(name, timeout=settings["worker"]["timeout_seconds"],
-                          neural_settings=public_settings) as worker:
+                          neural_settings=public_settings, llm=llm) as worker:
         for phase, action, time_key in zip(
                 settings["phases"],
                 (lambda: worker.ingest(corpus, {}),
@@ -266,11 +278,15 @@ def _run_arm(name, settings, corpus, update, text, probes):
                          serialized_state_bytes=final["serialized_state_bytes"],
                          vram_bytes=None)
         security = worker.security
-    return {"name": name, "metrics": _counts(observations), "resources": resources,
-            "security": security, "counters": counters, "probes": observations}
+    result = {"name": name, "metrics": _counts(observations), "resources": resources,
+              "security": security, "counters": counters, "probes": observations}
+    if llm is not None:
+        result["embedding"] = counters[settings["phases"][-1]].get("weaver") or {
+            "embeddings": 0, "embedding_ms": 0.0}
+    return result
 
 
-def _world(run, seed, settings, families, names):
+def _world(run, seed, settings, families, names, mediator=None):
     before, update, text, probes, event = _make_world(seed, settings, families)
     directory = run / "worlds" / str(seed)
     corpus = directory / "before"
@@ -286,7 +302,8 @@ def _world(run, seed, settings, families, names):
             {"corpus_sha256": updated_sha, "documents": sorted([*before, update])},
             {"corpus_sha256": before_sha, "documents": sorted(before)},
         ])),
-        "arms": [_run_arm(name, settings, corpus, update, text, probes) for name in names],
+        "arms": [_run_arm(name, settings, corpus, update, text, probes, mediator)
+                 for name in names],
     }
     path = directory / "trace.json"
     _write_json(path, trace)
@@ -369,8 +386,11 @@ def run_study(seeds=None, config=None, fresh_worlds=None, profile=None):
         lower, upper = settings["seed_ranges"]["frozen"]["range"]
         selected = None
         protocol, families = "frozen", "heldout"
-    if profile != "cpu":
-        raise neural_config.NeuralConfigError("weaver profile unavailable")
+    mediator = None
+    if profile == "weaver":
+        # Preflight: raises 'weaver profile unavailable' before any write
+        # when the pinned BGE artifact or the loopback endpoint is missing.
+        mediator = neural_weaver.Mediator()
     names = settings["arms"][profile]
     manifest = {"schema": "ivik.neural-memory-run/v1", "mode": protocol,
                 "protocol": protocol, "profile": profile, "families": families,
@@ -388,18 +408,23 @@ def run_study(seeds=None, config=None, fresh_worlds=None, profile=None):
         _write_json(run / "config.json", manifest)
         worlds, outcomes = [], []
         for seed in selected:
-            entry, arms = _world(run, seed, settings, families, names)
+            entry, arms = _world(run, seed, settings, families, names, mediator)
             worlds.append(entry)
             outcomes.append({arm["name"]: arm for arm in arms})
+        weaver_section, reader, costs, cache_info, probe_outcomes = _weaver_report(
+            mediator, models, settings, outcomes, selected)
         report = {
             "schema": "ivik.neural-memory-report/v1", "run": run.name,
             "profile": profile, "protocol": protocol, "seeds": selected,
             "worlds": worlds, "arms": [_summary(name, outcomes) for name in names],
-            "models": models, "families": families, "family_names": manifest["family_names"],
+            "models": models, "identities": models, "families": families,
+            "family_names": manifest["family_names"],
             "hardware": {"platform": platform.platform(), "machine": platform.machine(),
                          "processor": platform.processor() or None,
                          "logical_cpus": os.cpu_count(), "python": platform.python_version()},
-            "paid_calls": 0, "weaver": {"status": "skipped", "reason": "CPU profile"},
+            "paid_calls": 0, "weaver": weaver_section,
+            "reader": reader, "costs": costs, "reply_cache": cache_info,
+            "probe_outcomes": probe_outcomes,
             "limitations": [
                 "The frozen encoder and mutable output weights are a proxy and do not edit an LLM backbone.",
                 "Results depend on deterministic claim acquisition and the shared evidence reader.",
@@ -419,6 +444,46 @@ def run_study(seeds=None, config=None, fresh_worlds=None, profile=None):
     except (WorkerError, RenderError, ContractError) as exc:
         raise neural_config.NeuralConfigError(STUDY_ERROR) from exc
     return _lines(report, path)
+
+
+def _weaver_report(mediator, models, settings, outcomes, seeds):
+    """Report sections for the Weaver profile (None-valued on the cpu one)."""
+    if mediator is None:
+        return ({"status": "skipped", "reason": "CPU profile"}, None, None, None,
+                None)
+    from ivik.runner import neural_weaver
+    embedding = {"embeddings": 0, "embedding_ms": 0.0}
+    for world in outcomes:
+        block = world.get("raw-bge") or {}
+        row = block.get("embedding") or {}
+        embedding["embeddings"] += row.get("embeddings", 0)
+        embedding["embedding_ms"] += row.get("embedding_ms", 0.0)
+    cost = mediator.costs()
+    reader = {"kind": "local-greedy", "shared": True,
+              "budget_tokens": settings["evidence_token_budget"],
+              "max_tokens": 256, "model": mediator.model,
+              "temperature": 0, "seed": 0}
+    cache = {"root": neural_config.replies_dir(), "entries": mediator.entries()}
+    section = {"status": "executed", "models": models,
+               "endpoint": "loopback-only",
+               "request_timeout_seconds": neural_weaver.REQUEST_TIMEOUT,
+               "reader": reader, "embedder": {
+                   "artifact": "bge-small",
+                   "runtime": ("torch" if neural_weaver.torch_available()
+                               else "stdlib-sign-projection-fallback"),
+                   "reason": None if neural_weaver.torch_available()
+                   else "no torch/transformers inference runtime on this host"},
+               "reply_cache": cache, "costs": cost, "embedding": embedding,
+               "paid_calls": 0}
+    probe_outcomes = {str(seed): {arm: [
+        {"probe": row["id"], "phase": row["phase"], "expected": row["expected"],
+         "actual": row["actual"], "correct": row["correct"]}
+        for row in block["probes"]]
+        for arm, block in world.items()}
+        for seed, world in zip(seeds, outcomes)}
+    return section, reader, {"embedding": embedding,
+                             "extraction": cost["extract"],
+                             "reader": cost["read"]}, cache, probe_outcomes
 
 
 def _lines(report, path):

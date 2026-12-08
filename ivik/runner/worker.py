@@ -7,6 +7,31 @@ import os
 import sys
 
 
+class _MediatorBridge:
+    """Reverse channel to the trusted parent for one local-model reply.
+
+    Candidate workers keep no sockets: a model-backed arm writes the exact
+    request to the parent's pipe and waits for the cached reply. The parent
+    (``ivik.runner.neural_weaver.Mediator``) enforces loopback-only access,
+    the 300 s request bound and the reply cache.
+    """
+
+    def __init__(self, stream):
+        self._stream = stream
+
+    def __call__(self, request):
+        self._stream.write(json.dumps({'ok': True, 'llm_request': request}) + '\n')
+        self._stream.flush()
+        line = sys.stdin.readline()
+        if not line:
+            raise RuntimeError('mediator stream closed')
+        message = json.loads(line)
+        reply = message.get('llm_reply') if isinstance(message, dict) else None
+        if not isinstance(reply, dict):
+            return {'outcome': 'unavailable', 'text': None, 'cost_usd': 0.0}
+        return reply
+
+
 def _hit_entries(hits):
     """Worker hit tuples to the transported line records."""
     lines = []
@@ -48,7 +73,8 @@ def main():
     else:
         from ivik.candidates.neural_memory import MemoryCandidate
         import resource
-        candidate = MemoryCandidate(setup['candidate'], settings)
+        bridge = _MediatorBridge(sys.stdout) if setup.get('llm_mediator') else None
+        candidate = MemoryCandidate(setup['candidate'], settings, llm=bridge)
     counters = {'initial_builds': 0, 'incremental_writes': 0,
                 'incremental_deletes': 0, 'queries': 0}
     counted = {'ingest': 'initial_builds', 'add': 'incremental_writes',
@@ -133,6 +159,9 @@ def main():
                              'encoder_fingerprint': candidate.encoder_fingerprint(),
                              'worker_cpu_seconds': usage.ru_utime + usage.ru_stime,
                              'peak_worker_rss_bytes': usage.ru_maxrss * 1024}
+                    weaver = getattr(candidate, 'weaver_stats', None)
+                    if weaver is not None:
+                        value['weaver'] = weaver()
                 elif op == 'close':
                     candidate.close()
                     value = None

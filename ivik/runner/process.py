@@ -28,8 +28,11 @@ class WorkerIsolationError(WorkerError):
 
 
 class CandidateProcess:
-    def __init__(self, name, timeout=30, *, neural_settings=None):
+    def __init__(self, name, timeout=30, *, neural_settings=None, llm=None):
         self.name = name
+        #: Trusted mediator for model-backed arms: the worker has no sockets
+        #: and reaches the local model only through this reverse channel.
+        self.llm = llm
         cls = (spec_for(name) if neural_settings is None else
                spec_for('sqlite-bm25'))
         for field in ('version', 'model', 'role', 'competitive', 'instrumented',
@@ -59,10 +62,30 @@ class CandidateProcess:
             shutil.copytree(source / 'candidates', package / 'candidates',
                             ignore=shutil.ignore_patterns(*ignored))
             if neural_settings is not None:
-                knowledge = package / 'knowledge'
-                knowledge.mkdir()
-                for filename in ('__init__.py', 'corpus.py', 'grammar.py'):
-                    shutil.copy2(source / 'knowledge' / filename, knowledge)
+                if llm is not None:
+                    # Weaver arms need the full knowledge package (the
+                    # extraction schema validates against the store ontology).
+                    shutil.copytree(source / 'knowledge', package / 'knowledge',
+                                    ignore=shutil.ignore_patterns(
+                                        '__pycache__', '*.pyc'))
+                else:
+                    knowledge = package / 'knowledge'
+                    knowledge.mkdir()
+                    for filename in ('__init__.py', 'corpus.py', 'grammar.py'):
+                        shutil.copy2(source / 'knowledge' / filename, knowledge)
+                if llm is not None:
+                    # Weaver arms: the pinned 005G.2 prompts, schemas and the
+                    # strict parsers, copied into the worker bundle. They are
+                    # standard-library only and reach no network; the model
+                    # call itself stays with the trusted mediator.
+                    acquisition = package / 'acquisition'
+                    acquisition.mkdir()
+                    for filename in ('__init__.py', 'schema.py'):
+                        shutil.copy2(source / 'acquisition' / filename, acquisition)
+                    llm_package = package / 'llm'
+                    llm_package.mkdir()
+                    for filename in ('__init__.py', 'parsing.py', 'prompt.py'):
+                        shutil.copy2(source / 'llm' / filename, llm_package)
             from ivik.retrieval import registry as _retrieval_registry
             if _retrieval_registry.parse_pathfinder(name) is not None:
                 shutil.copytree(source / 'pathfinder', package / 'pathfinder',
@@ -128,7 +151,8 @@ class CandidateProcess:
                         'dep_paths': dep_paths,
                         'address_space_mb': address_space_mb,
                         'cpu_seconds': cpu_seconds,
-                        'neural_settings': neural_settings})
+                        'neural_settings': neural_settings,
+                        'llm_mediator': llm is not None})
             reply = self._receive()
             if not reply.get('ok'):
                 if reply.get('isolation_unavailable'):
@@ -152,28 +176,36 @@ class CandidateProcess:
     def _receive(self):
         import time
         deadline = time.monotonic() + self.timeout
-        with selectors.DefaultSelector() as selector:
-            selector.register(self.process.stdout, selectors.EVENT_READ)
-            while b'\n' not in self._buffer:
-                remaining = deadline - time.monotonic()
-                if remaining <= 0 or not selector.select(remaining):
-                    self._kill()
-                    raise WorkerError('candidate worker timed out')
-                chunk = os.read(self.process.stdout.fileno(), 65536)
-                if not chunk:
-                    raise WorkerError('candidate worker exited (OS isolation unavailable or worker failed)')
-                self._buffer += chunk
-                if len(self._buffer) > 1024**2:
-                    self._kill()
-                    raise WorkerError('worker response exceeds 1 MiB')
-        line, self._buffer = self._buffer.split(b'\n', 1)
-        try:
-            result = json.loads(line)
-        except ValueError as exc:
-            raise WorkerError('invalid worker response') from exc
-        if not isinstance(result, dict) or type(result.get('ok')) is not bool:
-            raise WorkerError('invalid worker response envelope')
-        return result
+        while True:
+            with selectors.DefaultSelector() as selector:
+                selector.register(self.process.stdout, selectors.EVENT_READ)
+                while b'\n' not in self._buffer:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0 or not selector.select(remaining):
+                        self._kill()
+                        raise WorkerError('candidate worker timed out')
+                    chunk = os.read(self.process.stdout.fileno(), 65536)
+                    if not chunk:
+                        raise WorkerError('candidate worker exited (OS isolation unavailable or worker failed)')
+                    self._buffer += chunk
+                    if len(self._buffer) > 1024**2:
+                        self._kill()
+                        raise WorkerError('worker response exceeds 1 MiB')
+            line, self._buffer = self._buffer.split(b'\n', 1)
+            try:
+                result = json.loads(line)
+            except ValueError as exc:
+                raise WorkerError('invalid worker response') from exc
+            if not isinstance(result, dict) or type(result.get('ok')) is not bool:
+                raise WorkerError('invalid worker response envelope')
+            if result.get('llm_request') is not None:
+                # A model-backed worker without sockets asked the trusted
+                # parent for one local-model reply; answer and keep waiting.
+                if self.llm is None:
+                    raise WorkerError('unexpected model request from worker')
+                self._send({'llm_reply': self.llm(result['llm_request'])})
+                continue
+            return result
 
     def call(self, op, **kwargs):
         self._send(dict(kwargs, op=op))

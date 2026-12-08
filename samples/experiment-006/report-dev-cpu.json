@@ -1,0 +1,647 @@
+{
+  "arms": [
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 10,
+          "numerator": 10,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 6,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "deletion": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 30,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 11,
+          "numerator": 6,
+          "rate": 0.5454545454545454
+        },
+        "unrelated_correctness": {
+          "denominator": 45,
+          "numerator": 18,
+          "rate": 0.4
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        }
+      },
+      "name": "raw-bm25",
+      "resources": {
+        "build_ms": 12.195391999966887,
+        "delete_ms": 1.1900479998985247,
+        "median_query_ms": 0.6925760001195158,
+        "p95_query_ms": 0.8704550000629752,
+        "peak_worker_rss_bytes": 25575424,
+        "query_ms": 43.48462400048447,
+        "serialized_state_bytes": 258048,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.11504600000000001,
+        "write_ms": 1.3711350002267864
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 10,
+          "numerator": 10,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 6,
+          "numerator": 4,
+          "rate": 0.6666666666666666
+        },
+        "deletion": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 30,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 11,
+          "numerator": 6,
+          "rate": 0.5454545454545454
+        },
+        "unrelated_correctness": {
+          "denominator": 45,
+          "numerator": 30,
+          "rate": 0.6666666666666666
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        }
+      },
+      "name": "connected-deterministic",
+      "resources": {
+        "build_ms": 25.125910000042495,
+        "delete_ms": 0.110145000007833,
+        "median_query_ms": 0.07433899986608594,
+        "p95_query_ms": 0.10626080004385585,
+        "peak_worker_rss_bytes": 25575424,
+        "query_ms": 4.901234999806547,
+        "serialized_state_bytes": 40386,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.082096,
+        "write_ms": 0.7909099999778846
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 10,
+          "numerator": 10,
+          "rate": 1.0
+        },
+        "composition": {
+          "denominator": 6,
+          "numerator": 4,
+          "rate": 0.6666666666666666
+        },
+        "deletion": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "interference": {
+          "denominator": 30,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 11,
+          "numerator": 6,
+          "rate": 0.5454545454545454
+        },
+        "unrelated_correctness": {
+          "denominator": 45,
+          "numerator": 30,
+          "rate": 0.6666666666666666
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        }
+      },
+      "name": "sparse-edit",
+      "resources": {
+        "build_ms": 24.89968700024292,
+        "delete_ms": 0.10878399984903808,
+        "median_query_ms": 0.06730499990226235,
+        "p95_query_ms": 0.09775820001323153,
+        "peak_worker_rss_bytes": 25575424,
+        "query_ms": 4.371147000028941,
+        "serialized_state_bytes": 40386,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.076289,
+        "write_ms": 0.7596210000428982
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 10,
+          "numerator": 8,
+          "rate": 0.8
+        },
+        "composition": {
+          "denominator": 6,
+          "numerator": 4,
+          "rate": 0.6666666666666666
+        },
+        "deletion": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "interference": {
+          "denominator": 30,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 11,
+          "numerator": 7,
+          "rate": 0.6363636363636364
+        },
+        "unrelated_correctness": {
+          "denominator": 45,
+          "numerator": 30,
+          "rate": 0.6666666666666666
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        }
+      },
+      "name": "neural-memory",
+      "resources": {
+        "build_ms": 47.75319399982436,
+        "delete_ms": 0.11975400025221461,
+        "median_query_ms": 0.5539060000501195,
+        "p95_query_ms": 1.0001167000609712,
+        "peak_worker_rss_bytes": 25575424,
+        "query_ms": 40.95686300252055,
+        "serialized_state_bytes": 71106,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.140643,
+        "write_ms": 0.9294390001741704
+      }
+    },
+    {
+      "metrics": {
+        "abstention": {
+          "denominator": 10,
+          "numerator": 8,
+          "rate": 0.8
+        },
+        "composition": {
+          "denominator": 6,
+          "numerator": 4,
+          "rate": 0.6666666666666666
+        },
+        "deletion": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        },
+        "interference": {
+          "denominator": 30,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall": {
+          "denominator": 11,
+          "numerator": 7,
+          "rate": 0.6363636363636364
+        },
+        "unrelated_correctness": {
+          "denominator": 45,
+          "numerator": 30,
+          "rate": 0.6666666666666666
+        },
+        "update": {
+          "denominator": 2,
+          "numerator": 1,
+          "rate": 0.5
+        }
+      },
+      "name": "hybrid-memory",
+      "resources": {
+        "build_ms": 47.83189099998708,
+        "delete_ms": 0.12362099982965447,
+        "median_query_ms": 0.5424949999905948,
+        "p95_query_ms": 0.9949421999181141,
+        "peak_worker_rss_bytes": 25575424,
+        "query_ms": 40.748462000465224,
+        "serialized_state_bytes": 111436,
+        "vram_bytes": null,
+        "worker_cpu_seconds": 0.144363,
+        "write_ms": 0.9400989999903686
+      }
+    }
+  ],
+  "bootstrap": {
+    "confidence_level": 0.95,
+    "estimand": "difference of pooled rates (first minus second)",
+    "method": "paired world-cluster percentile",
+    "replicates": 5000,
+    "seed": 20261206
+  },
+  "costs": null,
+  "families": "dev",
+  "family_names": [
+    "dev-narrative",
+    "dev-plain"
+  ],
+  "hardware": {
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.14-x86_64-with-glibc2.43",
+    "processor": null,
+    "python": "3.14.4"
+  },
+  "identities": {},
+  "limitations": [
+    "The frozen encoder and mutable output weights are a proxy and do not edit an LLM backbone.",
+    "Results depend on deterministic claim acquisition and the shared evidence reader.",
+    "The experiment measures fictional Chronicle worlds on the recorded CPU host."
+  ],
+  "models": {},
+  "paid_calls": 0,
+  "paired_deltas": [
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.3333333333333333,
+            1.0
+          ],
+          "estimate": 0.6666666666666666,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "raw-bm25"
+    },
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "connected-deterministic"
+    },
+    {
+      "first": "neural-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "sparse-edit"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.3333333333333333,
+            1.0
+          ],
+          "estimate": 0.6666666666666666,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "raw-bm25"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "connected-deterministic"
+    },
+    {
+      "first": "hybrid-memory",
+      "metrics": {
+        "abstention": {
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "estimate": -0.19999999999999996,
+          "worlds": 2
+        },
+        "composition": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "deletion": {
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "estimate": -0.5,
+          "worlds": 2
+        },
+        "interference": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        },
+        "recall": {
+          "ci95": [
+            0.0,
+            0.16666666666666663
+          ],
+          "estimate": 0.09090909090909094,
+          "worlds": 2
+        },
+        "update": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "worlds": 2
+        }
+      },
+      "second": "sparse-edit"
+    }
+  ],
+  "probe_outcomes": null,
+  "profile": "cpu",
+  "protocol": "development",
+  "reader": null,
+  "reply_cache": null,
+  "run": "nm-0001",
+  "schema": "ivik.neural-memory-report/v1",
+  "seeds": [
+    1,
+    2
+  ],
+  "weaver": {
+    "reason": "CPU profile",
+    "status": "skipped"
+  },
+  "worlds": [
+    {
+      "corpus_sha256": "4ceaedf668c3698282c67c01227489f8033e44adfa7372e08d8cf4c14a31de5f",
+      "probe_sha256": "349a629850ba544b63de1d31268cf0f64f49450b6730c21b45d08ac5234dfeb6",
+      "seed": 1,
+      "trace": "worlds/1/trace.json"
+    },
+    {
+      "corpus_sha256": "6b3cbae9e555c16597dea90de4482feafe90907ca1fc64e5f933bd8a42c810b5",
+      "probe_sha256": "29782624f9b88de02ad8f93d79da02eb6cb32cad94892e80eaf2f6e882f3fadc",
+      "seed": 2,
+      "trace": "worlds/2/trace.json"
+    }
+  ]
+}

@@ -46,6 +46,15 @@ def configs_dir(environ=None):
     return os.path.join(state_dir(environ), "configs")
 
 
+def replies_dir(environ=None):
+    """``$IVIK_HOME/neural-memory/replies``: the replayable reply cache.
+
+    Weaver caches every exact local-model request/reply pair here, so a
+    study replays offline and can be re-scored without new calls.
+    """
+    return os.path.join(state_dir(environ), "replies")
+
+
 def protocol_settings():
     """The preregistered protocol settings, frozen into every config.
 

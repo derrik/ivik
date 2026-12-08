@@ -475,6 +475,42 @@ Output:
 `state.json`, `worlds/` and `report.json`. See
 `samples/experiment-005/005g/`.
 
+#### Neural memory comparison (Experiment 006)
+
+```bash
+python3 ivik.py freeze-retrieval --neural-memory [--profile cpu|weaver]
+python3 ivik.py run-retrieval --neural-memory (--seeds LIST [--profile cpu|weaver] | --config DIGEST --fresh-worlds N)
+```
+
+`freeze-retrieval --neural-memory` writes the frozen protocol, code
+fingerprint and (on `weaver`) the pinned model identities to
+`$IVIK_HOME/neural-memory/configs/<digest>.json`; `--profile weaver`
+additionally requires the prerequisites below. `run-retrieval
+--neural-memory` runs the paired comparison in isolated workers and prints
+`NEURAL-MEMORY`, `WORLD`, one `ARM` line per arm and
+`REPORT $IVIK_HOME/neural-memory/nm-NNNN/report.json`. Runs retain
+per-world outcomes, paired bootstrap deltas and per-arm resource
+measurements; Weaver runs additionally retain the reply cache.
+
+Weaver profile prerequisites (checked before any write; when missing, the
+command exits 2 with stderr `error: weaver profile unavailable` and leaves
+`IVIK_HOME` untouched):
+
+- the pinned BGE-small artifact, installed with
+  `python3 ivik.py fetch-model --model bge-small [--source DIR]` into
+  `IVIK_MODEL_DIR` (default `$IVIK_HOME/models`);
+- a reachable local model on a loopback address, exported as
+  `IVIK_LOCAL_LLM_URL=http://127.0.0.1:PORT/v1/chat/completions` with
+  `IVIK_LOCAL_LLM_MODEL=local`; its `GET /props` identity must match the
+  served model frozen in
+  `samples/experiment-005/005g/llm/frozen-heldout-local.json`.
+
+Weaver arms call the model only through a trusted loopback-only mediator
+(no sockets inside workers), cache exact replies under
+`$IVIK_HOME/neural-memory/replies/` (replayed offline on rerun), and make
+zero paid calls. Offline rehearsal tooling and pilot artifacts are in
+`samples/experiment-006/`; see `docs/experiment-006.md` for the protocol.
+
 #### Knowledge acquisition (Experiment 005G)
 
 The 005G modes turn a narrative corpus into a maintainable knowledge

@@ -13,6 +13,10 @@ from .base import Candidate
 from .bm25 import SqliteBm25Candidate
 from .common import year_of_lines
 
+#: The two Weaver arms (005G.2 baselines). They reach the local model only
+#: through the trusted mediator bridge; the worker itself keeps no sockets.
+WEAVER_ARMS = ("raw-bge", "connected-local-llm")
+
 QUESTION_FORMS = {
     ("led_by",): "Who leads the {name}?",
     ("lives_in",): "In which settlement does {name} live?",
@@ -27,6 +31,9 @@ QUESTIONS = [
 ACQUIRED = {"led_by", "lives_in", "controlled_by"}
 ABSTAIN = {"status": "abstain", "value": None}
 TOKENS = re.compile(r"\w+")
+#: 005G.2 token bounds for the local model (extraction and greedy reader).
+EXTRACT_MAX_TOKENS = 4096
+READ_MAX_TOKENS = 256
 
 
 @dataclass(frozen=True)
@@ -163,10 +170,47 @@ class MutableWeights:
         }
 
 
+class BgeStyleEmbedder:
+    """Deterministic standard-library stand-in for the pinned BGE artifact.
+
+    This host has no torch/transformers inference runtime, so vectors use
+    the same frozen sign projection the CPU encoder uses (seed and
+    dimension from the protocol), the registry's BGE query instruction on
+    queries only, and L2 normalisation for cosine ranking. The report
+    discloses this runtime honestly.
+    """
+
+    def __init__(self, dim, seed, prefix):
+        self.dim = max(1, int(dim))
+        self.seed = int(seed)
+        self.prefix = prefix or ""
+
+    @property
+    def fingerprint(self):
+        data = ["bge-style-stdlib-sign-projection-v1", self.seed, self.dim,
+                self.prefix]
+        return hashlib.sha256(json.dumps(data).encode()).hexdigest()
+
+    def _signs(self, text):
+        text = key(text)
+        features = [text] * 3 + TOKENS.findall(text)
+        columns = [hashlib.shake_256(
+            f"{self.seed}|{feature}".encode()).digest(self.dim)
+            for feature in features]
+        return [1 if sum(1 if byte & 1 else -1 for byte in column) > 0 else -1
+                for column in zip(*columns)]
+
+    def vector(self, text, query=False):
+        import math
+        signs = self._signs(self.prefix + text if query else text)
+        norm = math.sqrt(len(signs)) or 1.0
+        return tuple(sign / norm for sign in signs)
+
+
 class MemoryCandidate(Candidate):
     supports_lifecycle = True
 
-    def __init__(self, arm, settings):
+    def __init__(self, arm, settings, llm=None):
         super().__init__()
         self.arm = arm
         self.budget = settings["evidence_token_budget"]
@@ -181,10 +225,28 @@ class MemoryCandidate(Candidate):
         self.claims = {}
         self.edits = defaultdict(dict)
         self.edges = defaultdict(dict)
+        # Weaver arms: the trusted mediator bridge (None only when the
+        # controller did not start one, which fails closed to abstention).
+        self.llm = llm
+        self.model = (settings.get("weaver") or {}).get("model")
+        self.embedder = None
+        self.lines = []
+        self.weaver_cost = {"embeddings": 0, "embedding_ms": 0.0}
+        if arm == "raw-bge":
+            config = (settings.get("weaver") or {}).get("bge") or {}
+            self.embedder = BgeStyleEmbedder(
+                config.get("dim", 384), settings["encoder"]["seed"],
+                config.get("prefix"))
 
     def ingest(self, corpus_dir, config):
         if self.raw is not None:
             self.raw.ingest(corpus_dir, config)
+        elif self.arm == "raw-bge":
+            for document in load_corpus(corpus_dir):
+                self._embed_document(document)
+        elif self.arm == "connected-local-llm":
+            for document in load_corpus(corpus_dir):
+                self._insert_claims(document.name, self._extract(document))
         else:
             for document in load_corpus(corpus_dir):
                 self._insert(document)
@@ -193,24 +255,36 @@ class MemoryCandidate(Candidate):
         subject = key(claim["subject"])
         if self.arm == "sparse-edit":
             yield self.edits, (subject, claim["predicate"])
-        if self.arm in ("connected-deterministic", "hybrid-memory"):
+        if self.arm in ("connected-deterministic", "hybrid-memory",
+                        "connected-local-llm"):
             yield self.edges, subject
             if key(claim["object"]) != subject:
                 yield self.edges, key(claim["object"])
 
     def _insert(self, document):
-        claims = document_claims(document)
+        self._insert_claims(document.name, document_claims(document))
+
+    def _insert_claims(self, name, claims):
         if self.weights is not None:
-            self.weights.edit(document.name, claims)
+            self.weights.edit(name, claims)
         if self.arm != "neural-memory":
-            self.claims[document.name] = claims
+            self.claims[name] = claims
             for number, claim in enumerate(claims):
                 for index, term in self._indices(claim):
-                    index[term][(document.name, number)] = claim
+                    index[term][(name, number)] = claim
 
     def add_document(self, name, text):
         if self.raw is not None:
             self.raw.add_document(name, text)
+        elif self.arm == "raw-bge":
+            self._embed_document(Document(
+                name, hashlib.sha256(text.encode()).hexdigest(),
+                year_of_lines(text.split("\n")), text.split("\n")))
+        elif self.arm == "connected-local-llm":
+            document = Document(name, hashlib.sha256(text.encode()).hexdigest(),
+                                year_of_lines(text.split("\n")),
+                                text.split("\n"))
+            self._insert_claims(name, self._extract(document))
         else:
             lines = text.split("\n")
             self._insert(Document(name, hashlib.sha256(text.encode()).hexdigest(),
@@ -219,6 +293,9 @@ class MemoryCandidate(Candidate):
     def remove_document(self, name):
         if self.raw is not None:
             self.raw.remove_document(name)
+            return
+        if self.arm == "raw-bge":
+            self.lines = [row for row in self.lines if row[0] != name]
             return
         if self.weights is not None:
             self.weights.edit(name)
@@ -268,6 +345,107 @@ class MemoryCandidate(Candidate):
                 return ABSTAIN.copy()
         return {"status": "answer", "value": subject}
 
+    # -- Weaver arms (005G.2 retrieval/acquisition, shared local reader) --
+
+    def _embed_document(self, document):
+        from time import perf_counter
+        began = perf_counter()
+        for number, text in enumerate(document.lines):
+            if not text.strip():
+                continue
+            vector = self.embedder.vector(text)
+            self.lines.append((document.name, document.year, number, text, vector))
+            self.weaver_cost["embeddings"] += 1
+        self.weaver_cost["embedding_ms"] += (perf_counter() - began) * 1000
+
+    def _extract(self, document):
+        """005G.2 acquisition through the trusted mediator; [] on failure."""
+        if self.llm is None:
+            return []
+        from ivik.acquisition import schema
+        request = {"role": "extract", "backend": "local", "model": self.model,
+                   "system": schema.INSTRUCTION, "user": schema.user_content(document),
+                   "schema": schema.CLAIMS_SCHEMA, "max_tokens": EXTRACT_MAX_TOKENS,
+                   "temperature": 0, "seed": 0}
+        reply = self.llm(request)
+        if not isinstance(reply, dict) or reply.get("outcome") != "ok":
+            return []
+        parsed = schema.parse_reply(reply.get("text"), document)
+        return [claim for claim in parsed.claims
+                if claim["predicate"] in ACQUIRED
+                and claim["modality"] == "asserted"
+                and claim["polarity"] == "positive"]
+
+    def _llm_read(self, subject, as_of, package):
+        """The one shared greedy local reader, 256-token evidence budget."""
+        if self.llm is None:
+            return ABSTAIN.copy()
+        from ivik.llm.parsing import ANSWER_SCHEMA, parse_answer
+        from ivik.llm.prompt import SYSTEM_PROMPT, user_message
+        request = {"role": "read", "backend": "local", "model": self.model,
+                   "system": SYSTEM_PROMPT,
+                   "user": user_message(subject, as_of, package or None),
+                   "schema": ANSWER_SCHEMA, "max_tokens": READ_MAX_TOKENS,
+                   "temperature": 0, "seed": 0}
+        reply = self.llm(request)
+        answer = (parse_answer(reply.get("text"))
+                  if isinstance(reply, dict) and reply.get("outcome") == "ok"
+                  else None)
+        return answer if answer is not None else ABSTAIN.copy()
+
+    def _bge_package(self, subject, chain, as_of):
+        """005G.2 raw-bge packing: BGE-ranked lines within the token budget."""
+        remaining = self.budget
+        picked = []
+        for predicate in chain:
+            query = self.embedder.vector(
+                f"{subject} {predicate.replace('_', ' ')}", query=True)
+            scored = sorted(
+                ((sum(a * b for a, b in zip(query, vector)), name, number, text)
+                 for name, year, number, text, vector in self.lines if year <= as_of),
+                key=lambda row: (-row[0], row[1], row[2]))
+            chosen = []
+            for _score, name, number, text in scored:
+                cost = len(text.split())
+                if cost > remaining:
+                    continue
+                remaining -= cost
+                chosen.append(text)
+            if chosen:
+                picked.append("\n".join(chosen))
+                claims = []
+                for text in chosen:
+                    claims.extend(document_claims(Document("x", "", as_of, [text])))
+                resolved = claim_value(claims, subject, predicate, as_of)
+                if resolved is not None:
+                    subject = resolved
+        return "\n\n".join(picked)
+
+    def _claim_package(self, subject, chain, as_of):
+        """Packed acquired claims for the connected-local-llm reader."""
+        rows = self.edges.get(key(subject), {}).values()
+        ranked = sorted((claim for claim in rows
+                         if max(claim["published"], claim["effective_from"]) <= as_of),
+                        key=lambda claim: (claim["predicate"] != chain[0],
+                                           -claim["effective_from"],
+                                           key(claim["subject"]) != key(subject),
+                                           claim["published"],
+                                           claim["provenance"][0]["document"],
+                                           claim["provenance"][0]["line"]))
+        package, _remaining = pack_claims(ranked, self.budget)
+        return " | ".join(" ".join(part["text"] for part in claim["provenance"])
+                          for claim in package)
+
+    def _weaver_answer(self, subject, chain, as_of):
+        if self.arm == "raw-bge":
+            package = self._bge_package(subject, chain, as_of)
+        else:
+            package = self._claim_package(subject, chain, as_of)
+        return self._llm_read(subject, as_of, package)
+
+    def weaver_stats(self):
+        return dict(self.weaver_cost)
+
     def answer(self, question):
         as_of = question["as_of"]
         prefix = f"As of year {as_of}: "
@@ -278,6 +456,8 @@ class MemoryCandidate(Candidate):
                 if not found or len(chain) > self.max_hops:
                     continue
                 subject = found[1]
+                if self.arm in WEAVER_ARMS:
+                    return self._weaver_answer(subject, chain, as_of)
                 if self.weights is not None:
                     # The gate selects one evidence route. The fallback has its
                     # own package when the neural route yields no answer.
@@ -294,6 +474,10 @@ class MemoryCandidate(Candidate):
     def storage_bytes(self):
         if self.raw is not None:
             return self.raw.storage_bytes()
+        if self.arm == "raw-bge":
+            state = {"lines": [[name, year, number, text]
+                               for name, year, number, text, _ in self.lines]}
+            return len(json.dumps(state, sort_keys=True, separators=(",", ":")).encode())
         # The adjacency and sparse indexes are derived from these records.
         state = {"claims": self.claims,
                  "weights": self.weights.state() if self.weights is not None else None}

@@ -115,3 +115,93 @@ stored code or model identity has changed since the freeze fails with
 their digest fails with `invalid neural memory config: <digest>`. An
 incomplete run may retain its config and diagnostic traces but must have no
 `report.json`.
+
+## Implementation status (T3)
+
+The Weaver profile is implemented in `ivik/runner/neural_weaver.py` and
+hooked into `neural_config.py`/`neural_memory.py`:
+
+- **Preflight, fail-closed.** `freeze-retrieval --neural-memory --profile
+  weaver` and `run-retrieval --neural-memory --profile weaver` both run a
+  preflight before any write: the pinned BGE artifact must be present in
+  `IVIK_MODEL_DIR` with matching manifest hashes (`fetch-model --model
+  bge-small [--source DIR]` installs it), and `IVIK_LOCAL_LLM_URL` must
+  point at a loopback host whose `GET /props` identity matches the frozen
+  served-model identity in
+  `samples/experiment-005/005g/llm/frozen-heldout-local.json` (with
+  `IVIK_LOCAL_LLM_MODEL=local`). Any missing prerequisite exits 2 with
+  stderr `error: weaver profile unavailable` and leaves `IVIK_HOME` empty.
+- **Bounded trusted mediation.** Workers get no sockets. The two Weaver
+  arms call back to the controller over a reverse channel; the controller
+  (`Mediator`) performs the only network I/O, only to loopback addresses,
+  with a 300 s request timeout, one shared reader, and exact-reply caching
+  keyed by role plus request bytes under
+  `$IVIK_HOME/neural-memory/replies/`. Cached replies replay offline;
+  every live and cached call is counted per role with tokens and latency.
+- **Embeddings.** With no torch/transformers runtime on this host, BGE
+  vectors come from the deterministic standard-library stand-in recorded
+  in each report as `weaver.embedder.runtime =
+  "stdlib-sign-projection-fallback"`; when a torch runtime exists the same
+  code path uses it and records `"torch"`. Either way the fingerprint and
+  dimension come from the verified artifact manifest, never from a guess.
+
+Operator commands are documented in `README.md` under "Neural memory
+comparison (Experiment 006)"; rehearsal tooling and pilot artifacts are in
+`samples/experiment-006/`.
+
+## Development pilots and feasible frozen study
+
+Executed on the recording host (Linux 7.0.14 x86_64, 4 logical CPUs,
+Python 3.14.4, no GPU, no torch). Because this host has no real local model
+or BGE runtime, the Weaver arms were rehearsed with
+`samples/experiment-006/mock_local_llm.py` and stand-in BGE artifacts;
+this is disclosed in `samples/experiment-006/README.md` and does not
+measure real BGE/local-LLM quality.
+
+- **CPU development pilot** (`report-dev-cpu.json`, seeds 1,2): paired
+  deltas of `neural-memory` versus `raw-bm25` are recall +0.091
+  (95% CI 0.000..0.167), composition +0.667 (0.333..1.000), abstention
+  -0.200 (-0.400..0.000), deletion -0.500 (-1.000..0.000). The CI width
+  from two worlds is the honest headline: only composition is clearly
+  separated from zero, everything else is inconclusive.
+- **Weaver development pilot** (`report-dev-weaver.json`, seed 1): all
+  seven arms execute; `raw-bge` and `connected-local-llm` append to the
+  report with identities, shared-reader/budget records, per-role costs and
+  zero paid calls. The mocked reader abstained everywhere, so both arms
+  score 0 on supported probes by construction; the run proves the
+  mediation, caching and accounting mechanism, not answer quality.
+- **Replay** (`report-replay-weaver.json`): the same development seed
+  reruns with `calls_live: 0` for both roles, i.e. the retained reply cache
+  replays exactly and needs no endpoint traffic beyond the preflight.
+- **Frozen CPU study** (`report-frozen-cpu.json`, `--fresh-worlds 2`,
+  held-out wording): all five CPU arms answer 0 on every supported probe
+  (recall 0.000), while abstention/deletion stay at 1.000. Held-out wording
+  defeats the deterministic decoder; this is recorded as a negative frozen
+  result, not tuned away.
+- **Frozen Weaver study** (`report-frozen-weaver.json`, `--fresh-worlds
+  1`): same pattern across all seven arms with the mock reader.
+
+## Trade-offs, uncertainty, limitations
+
+- **Trade-off.** Mutable arms pay embedding and reader costs (measured per
+  role in every Weaver report) and give up the raw-BM25 arm's lexical
+  exactness on held-out wording; the CPU pilot shows the recall gain is
+  within noise at two worlds while composition separates cleanly.
+- **Uncertainty.** 5,000-replicate world-cluster bootstrap intervals are
+  reported per paired delta; with fewer than two usable worlds they are
+  null, and the pilot CIs above straddle zero for most metrics.
+- **Limitations.** (1) No real local model or BGE runtime on this host, so
+  Weaver results are mechanism proofs against a mock; (2) the
+  `neural-memory`/`hybrid-memory` edit arms are a deterministic proxy, not
+  an LLM backbone edit, disclosed with every result; (3) the stand-in
+  embeddings are a sign-projection hash, not transformer semantics; (4)
+  world counts here (1–2) are pilots, not the powered frozen study.
+- **Relation to the preprint.** The preregistered protocol in this
+document is unchanged; T3 adds only the Weaver execution path and records
+  that its real-model measurement is still blocked on prerequisites this
+  host lacks. No metric, bound or scoring rule was loosened to pass.
+- **Next steps.** (1) Install the real pinned BGE artifact and serve the
+  pinned local model on loopback, then rerun the frozen Weaver config and
+  replace the mock-based artifacts; (2) raise the frozen world count to the
+  powered level; (3) add torch-backed embeddings when a runtime exists so
+  `weaver.embedder.runtime` becomes `"torch"` without protocol changes.
