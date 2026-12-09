@@ -1,0 +1,26 @@
+COMPILED nc-0001 protocol=development backend=weaver worlds=3 questions=108
+WORLD 3 questions=36 packs=15 revisions=1 corpus_hash=21bbcfae344e9a8e799efd247037612d34f8d24c2663148c538b53c00bb6b89a benchmark_hash=c4ce22e61429293cb1967a8f33f396ddb8779945849fa843ddf9137db11ecb84
+WORLD 7 questions=36 packs=15 revisions=1 corpus_hash=8e83f4b89e352cf26ec897632ec89609484a8226a2f41fbff1147aa7442d5bf7 benchmark_hash=e455c7f8d45c47d071b0d8e48120d19eadd035d0f3be4f3edea3fdba5a80e286
+WORLD 11 questions=36 packs=15 revisions=1 corpus_hash=2869a18e042f69048d4d68d5c6053aeb070128bd9cdf9b3b0ee978adb12798e0 benchmark_hash=93497a79d1062bd484ce8a019344bbf3e9a51ceda068fa2949d533b685c82726
+ARM none rule-application=0.111 procedural-execution=0.000 composition=0.000 revision=0.000 conflict=0.000 induction=0.000 overall=0.019
+FAILURES none correct=2 abstained=0 stale=0 interference=0 wrong=106
+COST none compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=9261 completion_tokens=3619 latency_ms=235198.695
+ARM text rule-application=0.944 procedural-execution=0.000 composition=0.000 revision=0.667 conflict=0.278 induction=0.000 overall=0.315
+FAILURES text correct=34 abstained=1 stale=0 interference=0 wrong=73
+COST text compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=16624 completion_tokens=3471 latency_ms=233413.591
+ARM prefix-cache rule-application=0.944 procedural-execution=0.000 composition=0.000 revision=0.667 conflict=0.278 induction=0.000 overall=0.315
+FAILURES prefix-cache correct=34 abstained=1 stale=0 interference=0 wrong=73
+COST prefix-cache compiles=27 invalidated=3 compile_ms=2964.162 peak_artifact_bytes=13000704 prompt_tokens=9261 completion_tokens=3471 latency_ms=227454.621
+ARM neural rule-application=0.111 procedural-execution=0.000 composition=0.000 revision=0.000 conflict=0.000 induction=0.000 overall=0.019
+FAILURES neural correct=2 abstained=1 stale=0 interference=0 wrong=105
+COST neural compiles=48 invalidated=3 compile_ms=3236.896 peak_artifact_bytes=2719744 prompt_tokens=9261 completion_tokens=3571 latency_ms=234373.556
+ARM symbolic rule-application=1.000 procedural-execution=1.000 composition=1.000 revision=1.000 conflict=1.000 induction=1.000 overall=1.000
+FAILURES symbolic correct=108 abstained=0 stale=0 interference=0 wrong=0
+COST symbolic compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=- completion_tokens=- latency_ms=-
+AGREEMENT prefix-cache text same_answer=108/108
+AGREEMENT neural text same_answer=36/108
+COMPARE neural text delta=-0.296 low=-0.361 high=-0.250 prompt_tokens_ratio=0.557 latency_ratio=1.018
+COMPARE neural prefix-cache delta=-0.296 low=-0.361 high=-0.250 prompt_tokens_ratio=1.000 latency_ratio=1.031
+VERDICT capability=no efficiency=no
+AUDIT parameter_sha256=1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda unchanged=yes peak_rss_bytes=3447242752
+REPORT /home/derrik/.local/share/ivik/exp0064/compiled/nc-0001/report.json

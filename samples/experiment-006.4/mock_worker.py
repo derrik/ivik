@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Loopback mock of the 006.4 neural worker protocol, for mechanism checks.
 
-Serves ``GET /v1/identity`` plus ``POST /v1/compile``, ``/v1/generate`` and
+Serves ``GET /v1/identity``, ``GET /v1/audit`` plus ``POST /v1/compile``, ``/v1/generate`` and
 ``/v1/release`` with fixed, configurable replies, so
 ``run-retrieval --compiled --backend weaver`` can be exercised end to end
 without a real model.  This is *not* a model result: the fixed reply is
@@ -33,7 +33,8 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-INTERFACE = "ivik.neural-worker/v1"
+INTERFACE = "ivik.neural-worker/v2"
+PARAMETERS = "fedcba9876543210" * 4
 METHODS = ("none", "text", "prefix-cache", "neural")
 
 
@@ -79,6 +80,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/v1/identity":
             self._send(200, self.server.state["identity"])
+        elif self.path == "/v1/audit":
+            state = self.server.state
+            self._send(200, {"model": state["reply_model"],
+                             "parameter_sha256": PARAMETERS})
         else:
             self._send(404, {"error": "not found"})
 
@@ -104,8 +109,9 @@ class Handler(BaseHTTPRequestHandler):
                      "latency_ms": state["latency_ms"]}
             if state["oracle"] and body.get("method") == "neural":
                 answers = oracle_answers(os.environ.get("IVIK_HOME", ""))
-                reply = dict(reply, text=answers.get(body.get("question"),
-                                                     "ABSTAIN"),
+                answer = answers.get(body.get("question"))
+                reply = dict(reply, text=("Answer: %s\n" % answer
+                                          if answer else "ABSTAIN"),
                              latency_ms=1)
             for name in state["omit"]:
                 reply.pop(name, None)
@@ -128,7 +134,7 @@ def main():
     parser.add_argument("--model-sha256", default="0123456789abcdef" * 4)
     parser.add_argument("--interface", default=INTERFACE)
     parser.add_argument("--methods", default=",".join(METHODS))
-    parser.add_argument("--reply", default="42")
+    parser.add_argument("--reply", default="Answer: 42\n")
     parser.add_argument("--reply-model", default=None,
                         help="model named in replies (defaults to --model; "
                              "set it to a different id to exercise "
@@ -148,6 +154,7 @@ def main():
     server = MockServer(("127.0.0.1", args.port), Handler)
     server.state = {
         "identity": {"model": args.model, "model_sha256": args.model_sha256,
+                     "parameter_sha256": PARAMETERS,
                      "interface": args.interface,
                      "methods": args.methods.split(",")},
         "reply_model": args.reply_model or args.model,

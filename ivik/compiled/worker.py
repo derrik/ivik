@@ -1,8 +1,10 @@
 """The neural worker client for ``--backend weaver`` (006.4).
 
 The worker is a loopback HTTP service (``IVIK_NEURAL_URL``) speaking a small
-JSON protocol: ``GET /v1/identity``, ``POST /v1/compile``, ``POST
-/v1/generate`` and ``POST /v1/release``.  Everything here fails closed:
+JSON protocol (``ivik.neural-worker/v2``): ``GET /v1/identity``, ``GET
+/v1/audit``, ``POST /v1/compile`` (one artifact from an ordered list of
+documents), ``POST /v1/generate`` and ``POST /v1/release``.  Everything here
+fails closed:
 
 * an unset, non-loopback or unreachable ``IVIK_NEURAL_URL`` (or a broken
   identity answer) raises ``neural worker unavailable``;
@@ -32,7 +34,10 @@ from . import CompiledError
 TIMEOUT = 300.0
 
 #: The interface string the worker must report.
-INTERFACE = "ivik.neural-worker/v1"
+INTERFACE = "ivik.neural-worker/v2"
+
+#: Generation settings sent with every generate call.
+MAX_TOKENS = 48
 
 #: The methods the worker must support.
 REQUIRED_METHODS = ("none", "text", "prefix-cache", "neural")
@@ -109,10 +114,14 @@ def verify_identity(url):
     if (not isinstance(methods, list)
             or not all(method in methods for method in REQUIRED_METHODS)):
         _unverified()
+    parameters = data.get("parameter_sha256")
+    if not isinstance(parameters, str) or not _SHA256.fullmatch(parameters):
+        _unverified()
     expected = os.environ.get("IVIK_NEURAL_SHA256")
     if expected is not None and expected != sha:
         _unverified()
     return {"model": model, "model_sha256": sha,
+            "parameter_sha256": parameters,
             "sha256_verified": expected is not None, "identity": data}
 
 
@@ -163,26 +172,55 @@ class NeuralWorker:
             _changed()
         return data
 
-    def compile(self, method, document, text):
-        """``POST /v1/compile``; returns the compiled artifact description."""
+    def compile(self, method, documents):
+        """``POST /v1/compile`` of ``[(name, text), ...]`` (in order); returns
+        the compiled artifact description."""
         data = self._post("/v1/compile", {
             "model": self.model, "method": method,
-            "document": document, "text": text})
+            "documents": [{"document": name, "text": text}
+                          for name, text in documents]})
         return {"artifact": _string(data, "artifact"),
                 "artifact_sha256": _string(data, "artifact_sha256"),
                 "bytes": _number(data, "bytes"),
                 "compile_ms": _number(data, "compile_ms")}
 
-    def generate(self, method, question, context, artifacts):
-        """``POST /v1/generate``; returns text and reported usage."""
+    def generate(self, method, question, context_documents, artifacts):
+        """``POST /v1/generate``; returns text and reported usage.
+
+        ``context_documents`` (text method only) are the delivered document
+        texts in delivery order; the worker lays them out exactly as it lays
+        out compiled knowledge.
+        """
         data = self._post("/v1/generate", {
             "model": self.model, "method": method, "question": question,
-            "context": context, "artifacts": list(artifacts),
-            "max_tokens": 64, "temperature": 0, "seed": 0})
+            "context_documents": list(context_documents),
+            "artifacts": list(artifacts),
+            "max_tokens": MAX_TOKENS, "temperature": 0, "seed": 0})
+        knowledge = data.get("knowledge_tokens", 0)
+        if isinstance(knowledge, bool) or not isinstance(knowledge,
+                                                         (int, float)):
+            _failed()
         return {"text": _string(data, "text"),
                 "prompt_tokens": _number(data, "prompt_tokens"),
                 "completion_tokens": _number(data, "completion_tokens"),
-                "latency_ms": _number(data, "latency_ms")}
+                "latency_ms": _number(data, "latency_ms"),
+                "knowledge_tokens": knowledge}
+
+    def audit(self):
+        """``GET /v1/audit``: the parameter digest recomputed now, memory.
+
+        A digest that differs from the one verified at start means the
+        backbone changed during the run: ``neural worker identity changed``.
+        """
+        data = _get(self.url + "/v1/audit")
+        if data.get("model") != self.model:
+            _changed()
+        digest = data.get("parameter_sha256")
+        if not isinstance(digest, str) or not _SHA256.fullmatch(digest):
+            _failed()
+        if digest != self.identity["parameter_sha256"]:
+            _changed()
+        return data
 
     def release(self, artifact):
         """``POST /v1/release``; the artifact must not be used afterwards.

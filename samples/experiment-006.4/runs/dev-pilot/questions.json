@@ -1,0 +1,758 @@
+[
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=23.",
+  "question_id": "q001",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=26.",
+  "question_id": "q002",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=29.",
+  "question_id": "q003",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=32.",
+  "question_id": "q004",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=35.",
+  "question_id": "q005",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=38.",
+  "question_id": "q006",
+  "seed": 3,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=28.",
+  "question_id": "q007",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=32.",
+  "question_id": "q008",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=36.",
+  "question_id": "q009",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=40.",
+  "question_id": "q010",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=44.",
+  "question_id": "q011",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=48.",
+  "question_id": "q012",
+  "seed": 3,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=20, then apply the rule where pack=y to that result.",
+  "question_id": "q013",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=22, then apply the rule where pack=y to that result.",
+  "question_id": "q014",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=24, then apply the rule where pack=y to that result.",
+  "question_id": "q015",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=26, then apply the rule where pack=y to that result.",
+  "question_id": "q016",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=28, then apply the rule where pack=y to that result.",
+  "question_id": "q017",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=30, then apply the rule where pack=y to that result.",
+  "question_id": "q018",
+  "seed": 3,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=33.",
+  "question_id": "q019",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=38.",
+  "question_id": "q020",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=43.",
+  "question_id": "q021",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=48.",
+  "question_id": "q022",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=53.",
+  "question_id": "q023",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=58.",
+  "question_id": "q024",
+  "seed": 3,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=25; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q025",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=28; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q026",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=31; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q027",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=34; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q028",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=37; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q029",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=40; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q030",
+  "seed": 3,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=43.",
+  "question_id": "q031",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=49.",
+  "question_id": "q032",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=55.",
+  "question_id": "q033",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=61.",
+  "question_id": "q034",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=67.",
+  "question_id": "q035",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=73.",
+  "question_id": "q036",
+  "seed": 3,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=27.",
+  "question_id": "q001",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=30.",
+  "question_id": "q002",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=33.",
+  "question_id": "q003",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=36.",
+  "question_id": "q004",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=39.",
+  "question_id": "q005",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=42.",
+  "question_id": "q006",
+  "seed": 7,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=32.",
+  "question_id": "q007",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=36.",
+  "question_id": "q008",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=40.",
+  "question_id": "q009",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=44.",
+  "question_id": "q010",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=48.",
+  "question_id": "q011",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=52.",
+  "question_id": "q012",
+  "seed": 7,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=24, then apply the rule where pack=y to that result.",
+  "question_id": "q013",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=26, then apply the rule where pack=y to that result.",
+  "question_id": "q014",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=28, then apply the rule where pack=y to that result.",
+  "question_id": "q015",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=30, then apply the rule where pack=y to that result.",
+  "question_id": "q016",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=32, then apply the rule where pack=y to that result.",
+  "question_id": "q017",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=34, then apply the rule where pack=y to that result.",
+  "question_id": "q018",
+  "seed": 7,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=37.",
+  "question_id": "q019",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=42.",
+  "question_id": "q020",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=47.",
+  "question_id": "q021",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=52.",
+  "question_id": "q022",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=57.",
+  "question_id": "q023",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=62.",
+  "question_id": "q024",
+  "seed": 7,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=29; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q025",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=32; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q026",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=35; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q027",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=38; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q028",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=41; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q029",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=44; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q030",
+  "seed": 7,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=47.",
+  "question_id": "q031",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=53.",
+  "question_id": "q032",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=59.",
+  "question_id": "q033",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=65.",
+  "question_id": "q034",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=71.",
+  "question_id": "q035",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=77.",
+  "question_id": "q036",
+  "seed": 7,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=31.",
+  "question_id": "q001",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=34.",
+  "question_id": "q002",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=37.",
+  "question_id": "q003",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=alpha to input=40.",
+  "question_id": "q004",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=beta to input=43.",
+  "question_id": "q005",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the stated rule where pack=gamma to input=46.",
+  "question_id": "q006",
+  "seed": 11,
+  "workload": "rule-application"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=36.",
+  "question_id": "q007",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=40.",
+  "question_id": "q008",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=44.",
+  "question_id": "q009",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=48.",
+  "question_id": "q010",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=52.",
+  "question_id": "q011",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Execute the stated procedure where pack=proc with input=56.",
+  "question_id": "q012",
+  "seed": 11,
+  "workload": "procedural-execution"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=28, then apply the rule where pack=y to that result.",
+  "question_id": "q013",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=30, then apply the rule where pack=y to that result.",
+  "question_id": "q014",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=32, then apply the rule where pack=y to that result.",
+  "question_id": "q015",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=34, then apply the rule where pack=y to that result.",
+  "question_id": "q016",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=36, then apply the rule where pack=y to that result.",
+  "question_id": "q017",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the rule where pack=x to input=38, then apply the rule where pack=y to that result.",
+  "question_id": "q018",
+  "seed": 11,
+  "workload": "composition"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=41.",
+  "question_id": "q019",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=46.",
+  "question_id": "q020",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Apply the current rule where pack=rev to input=51.",
+  "question_id": "q021",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=56.",
+  "question_id": "q022",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=61.",
+  "question_id": "q023",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "revised",
+  "question": "Apply the current rule where pack=rev to input=66.",
+  "question_id": "q024",
+  "seed": 11,
+  "workload": "revision"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=33; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q025",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=36; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q026",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=39; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q027",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=42; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q028",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=45; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q029",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "Sources disagree about input=48; apply the stated precedence between pack=register and pack=annex and give the deciding value.",
+  "question_id": "q030",
+  "seed": 11,
+  "workload": "conflict"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=51.",
+  "question_id": "q031",
+  "seed": 11,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=57.",
+  "question_id": "q032",
+  "seed": 11,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=63.",
+  "question_id": "q033",
+  "seed": 11,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=69.",
+  "question_id": "q034",
+  "seed": 11,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind follow a hidden rule; give the output for input=75.",
+  "question_id": "q035",
+  "seed": 11,
+  "workload": "induction"
+ },
+ {
+  "phase": "initial",
+  "question": "The examples where pack=ind2 follow a hidden rule; give the output for input=81.",
+  "question_id": "q036",
+  "seed": 11,
+  "workload": "induction"
+ }
+]

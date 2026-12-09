@@ -1,0 +1,24 @@
+{
+ "arms": [
+  "none",
+  "text",
+  "prefix-cache",
+  "neural",
+  "symbolic"
+ ],
+ "backend": "weaver",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 20261208
+ },
+ "code_fingerprint": "207476a2f7237835b5ed3c9f8a82c19329f752f68b8d73bdcac364f1f497ce12",
+ "schema": "ivik.compiled-config/v1",
+ "workloads": [
+  "rule-application",
+  "procedural-execution",
+  "composition",
+  "revision",
+  "conflict",
+  "induction"
+ ]
+}

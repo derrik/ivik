@@ -1,8 +1,12 @@
 """Per-arm compiled artifacts: compile once, reuse, invalidate, release.
 
 Neural and prefix-cache representations are disposable: each is keyed by
-``(method, document, source SHA-256)`` where the source SHA-256 is the hash
-of the document's *current* bytes in the authoritative run store.  An
+``(method, documents, source SHA-256s)`` where each source SHA-256 is the
+hash of a document's *current* bytes in the authoritative run store.  A
+``neural`` artifact holds one document (modular knowledge states); a
+``prefix-cache`` artifact holds the exact prefix of one ordered delivery
+bundle, because an exact prefix cache is a cache of a specific token
+sequence and cannot be assembled from independently cached documents.  An
 artifact is compiled on first use and reused across questions; when a
 document is revised mid-run its stale artifacts are released and marked
 invalidated (so the next use compiles the new version); at the end of the
@@ -32,21 +36,25 @@ class ArtifactManager:
         self.compile_ms = 0.0
         self.peak_bytes = 0
 
-    def get(self, store_directory, seed, document):
-        """The live artifact for ``document``'s current store bytes.
+    def get(self, store_directory, seed, documents):
+        """The live artifact for the ordered ``documents``' current bytes.
 
-        Compiles on first use (keyed by the source hash), reuses otherwise.
+        Compiles on first use (keyed by the source hashes), reuses
+        otherwise.
         """
         from . import store as store_io
-        sha = store_io.document_sha256(store_directory, document)
-        key = (self.method, document, sha)
+        documents = list(documents)
+        shas = [store_io.document_sha256(store_directory, name)
+                for name in documents]
+        key = (self.method, tuple(documents), tuple(shas))
         entry = self.live.get(key)
         if entry is not None:
             return entry
-        text = store_io.read_document(store_directory, document)
-        reply = self.worker.compile(self.method, document, text)
-        entry = {"seed": seed, "arm": self.arm, "document": document,
-                 "source_sha256": sha, "artifact": reply["artifact"],
+        texts = [(name, store_io.read_document(store_directory, name))
+                 for name in documents]
+        reply = self.worker.compile(self.method, texts)
+        entry = {"seed": seed, "arm": self.arm, "documents": documents,
+                 "source_sha256": shas, "artifact": reply["artifact"],
                  "artifact_sha256": reply["artifact_sha256"],
                  "bytes": reply["bytes"], "compile_ms": reply["compile_ms"],
                  "invalidated": False}
@@ -59,12 +67,13 @@ class ArtifactManager:
         return entry
 
     def invalidate(self, document):
-        """Release every live artifact of ``document`` after a revision.
+        """Release every live artifact containing ``document`` after a
+        revision.
 
         Each released artifact is released exactly once and marked
         invalidated; the next :meth:`get` compiles the new version.
         """
-        for key in [key for key in self.live if key[1] == document]:
+        for key in [key for key in self.live if document in key[1]]:
             entry = self.live.pop(key)
             entry["invalidated"] = True
             self.invalidated += 1

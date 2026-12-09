@@ -262,7 +262,8 @@ class WorldIsolationTests(unittest.TestCase):
             self.assertEqual(set(record), {
                 "seed", "question_id", "workload", "phase", "arm",
                 "expected", "answer", "correct", "stage", "artifacts",
-                "prompt_tokens", "completion_tokens", "latency_ms"})
+                "prompt_tokens", "completion_tokens", "latency_ms",
+                "knowledge_tokens", "reply"})
             self.assertEqual(record["stage"] is None, record["correct"])
             self.assertIsNone(record["prompt_tokens"])
             self.assertIsNone(record["completion_tokens"])

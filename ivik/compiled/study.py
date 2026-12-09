@@ -111,12 +111,15 @@ def _answer(arm, question, world_directory, entry):
     return symbolic.answer(question, documents)
 
 
+#: The answer line every worker reply is scored by (all model arms alike).
+_ANSWER = re.compile(r"Answer:\s*(-?\d+)")
+
+
 def _worker_answer(text):
-    """The record answer of a worker reply: ``None`` on abstention."""
-    normalized = normalize(text)
-    if normalized is None or normalized == "" or "abstain" in normalized:
-        return None
-    return text
+    """The record answer of a worker reply: the integer on its ``Answer:``
+    line, or ``None`` (abstention) when the reply has no such line."""
+    match = _ANSWER.search(text or "")
+    return match.group(1) if match else None
 
 
 def _weaver_answer(arm, question, entry, store_directory, seed, worker,
@@ -129,21 +132,27 @@ def _weaver_answer(arm, question, entry, store_directory, seed, worker,
     if arm == "symbolic":
         documents = store_io.delivered(store_directory, entry["delivery"])
         return symbolic.answer(question["question"], documents), None, []
+    ids = []
     if arm == "text":
         texts = store_io.delivered(store_directory, entry["delivery"])
-        context = "\n\n".join(texts[name] for name in entry["delivery"])
-        reply = worker.generate("text", question["question"], context, [])
+        reply = worker.generate("text", question["question"],
+                                [texts[name] for name in entry["delivery"]],
+                                [])
     elif arm == "none":
-        reply = worker.generate("none", question["question"], "", [])
+        reply = worker.generate("none", question["question"], [], [])
+    elif arm == "prefix-cache":
+        # Exact prefix caching: one artifact per ordered delivery bundle.
+        ids = [managers[arm].get(store_directory, seed,
+                                 entry["delivery"])["artifact"]]
+        reply = worker.generate(arm, question["question"], [], ids)
     else:
-        manager = managers[arm]
-        ids = [manager.get(store_directory, seed, name)["artifact"]
+        # Modular neural knowledge: one artifact per document.
+        ids = [managers[arm].get(store_directory, seed, [name])["artifact"]
                for name in entry["delivery"]]
-        reply = worker.generate(arm, question["question"], "", ids)
+        reply = worker.generate(arm, question["question"], [], ids)
     usage = (reply["prompt_tokens"], reply["completion_tokens"],
-             reply["latency_ms"])
-    return _worker_answer(reply["text"]), usage, [] if arm in (
-        "none", "text", "symbolic") else ids
+             reply["latency_ms"], reply["knowledge_tokens"], reply["text"])
+    return _worker_answer(reply["text"]), usage, ids
 
 
 def _stage(expected, answer, entry):
@@ -161,7 +170,8 @@ def _stage(expected, answer, entry):
 def _record(seed, arm, question, entry, answer, usage, artifacts):
     """One record row; ``usage`` is None when no worker was involved."""
     correct = normalize(answer) == normalize(entry["expected"])
-    prompt, completion, latency = usage if usage else (None, None, None)
+    prompt, completion, latency, knowledge, raw = (
+        usage if usage else (None, None, None, None, None))
     return {
         "seed": seed, "question_id": question["question_id"],
         "workload": question["workload"], "phase": question["phase"],
@@ -170,7 +180,8 @@ def _record(seed, arm, question, entry, answer, usage, artifacts):
         "stage": None if correct else _stage(entry["expected"], answer,
                                              entry),
         "artifacts": artifacts, "prompt_tokens": prompt,
-        "completion_tokens": completion, "latency_ms": latency}
+        "completion_tokens": completion, "latency_ms": latency,
+        "knowledge_tokens": knowledge, "reply": raw}
 
 
 def _run_world(directory, seed, world, arms, worker, managers):
@@ -354,6 +365,27 @@ def _compare_and_verdict(records, seeds, costs):
                    "capability": capability, "efficiency": efficiency}
 
 
+def _agreement(records):
+    """AGREEMENT lines: answers of each compiled arm equal to text's.
+
+    Exact prefix caching must reproduce text delivery; a disagreement is an
+    implementation defect of the control, not a finding.
+    """
+    by_key = {}
+    for record in records:
+        by_key[(record["seed"], record["question_id"], record["arm"])] = \
+            record["answer"]
+    lines = []
+    for arm in ("prefix-cache", "neural"):
+        keys = [(s, q) for (s, q, a) in by_key if a == arm
+                and (s, q, "text") in by_key]
+        same = sum(by_key[(s, q, arm)] == by_key[(s, q, "text")]
+                   for s, q in keys)
+        lines.append("AGREEMENT %s text same_answer=%d/%d" % (
+            arm, same, len(keys)))
+    return lines
+
+
 def _arm_costs(managers, records, arms):
     """Per-arm cost dicts for the COST lines (None where nothing is spent)."""
     costs = {}
@@ -438,10 +470,16 @@ def _run(seeds, backend, protocol, digest, heldout):
     with open(key_path, "rb") as handle:
         key_sha = hashlib.sha256(handle.read()).hexdigest()
     costs = _arm_costs(managers, records, arms)
-    comparison_lines, comparison = ([], None)
+    comparison_lines, comparison, audit = ([], None, None)
     if backend == "weaver":
+        # The backbone must be unchanged: the parameter digest recomputed
+        # now must equal the one verified before the run.
+        audit = worker.audit()
         comparison_lines, comparison = _compare_and_verdict(records, seeds,
                                                             costs)
+        comparison_lines = _agreement(records) + comparison_lines + [
+            "AUDIT parameter_sha256=%s unchanged=yes peak_rss_bytes=%s" % (
+                audit["parameter_sha256"], audit.get("peak_rss_bytes"))]
     _write_json(report + ".tmp", {
         "schema": REPORT_SCHEMA, "run": run, "protocol": protocol,
         "backend": backend, "seeds": seeds, "arms": arms,
@@ -449,7 +487,7 @@ def _run(seeds, backend, protocol, digest, heldout):
         "answer_key_sha256": key_sha, "model_identity": model_identity,
         "records": records, "artifacts": artifact_entries,
         "intervals": _intervals(records, arms, seeds),
-        "comparison": comparison})
+        "comparison": comparison, "audit": audit})
     os.replace(report + ".tmp", report)
     header = ("COMPILED %s protocol=%s backend=%s worlds=%d questions=%d"
               % (run, protocol, backend, len(seeds), len(records) // len(arms)))

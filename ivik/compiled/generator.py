@@ -173,6 +173,10 @@ def build_world(seed, heldout=False):
         world.ask(workload, index, phase, question, expected, gold,
                   delivery, stale, sibling)
 
+    # Question inputs: the seed shifts them, bounded so that fresh entropy
+    # seeds (up to 2**31) keep inputs in the two-digit range (seeds below
+    # 50 are unchanged from the first 006.4 implementation).
+    shift = seed % 50
     index = 0
 
     def next_index():
@@ -185,7 +189,7 @@ def build_world(seed, heldout=False):
              ("beta", mb, ab, "twin-beta.txt"),
              ("gamma", mg, ag, "rule-beta.txt")]
     for i in range(6):
-        n = 20 + 3 * i + seed
+        n = 20 + 3 * i + shift
         pack, mult, off, extra = packs[i % 3]
         expected = str(mult * n + off)
         if pack == "alpha":
@@ -202,7 +206,7 @@ def build_world(seed, heldout=False):
 
     # -- procedural-execution: q007..q012 -----------------------------------
     for i in range(6):
-        n = 25 + 4 * i + seed
+        n = 25 + 4 * i + shift
         expected = str((n + pa) * pb - pc)
         ask("procedural-execution", next_index(), "initial",
             templates["procedural-execution"].format(pack="proc", n=n),
@@ -212,7 +216,7 @@ def build_world(seed, heldout=False):
 
     # -- composition: q013..q018 (two packs, gold spans both) --------------
     for i in range(6):
-        n = 17 + 2 * i + seed
+        n = 17 + 2 * i + shift
         expected = str(my * (mx * n + ax) + ay)
         ask("composition", next_index(), "initial",
             templates["composition"].format(pack="x", other="y", n=n),
@@ -223,7 +227,7 @@ def build_world(seed, heldout=False):
 
     # -- revision: q019..q024 (three initial, store rewritten, three revised)
     for i in range(6):
-        n = 30 + 5 * i + seed
+        n = 30 + 5 * i + shift
         phase = "initial" if i < 3 else "revised"
         if phase == "initial":
             expected = str(mr * n + ar)
@@ -243,7 +247,7 @@ def build_world(seed, heldout=False):
 
     # -- conflict: q025..q030 (precedence decides; loser is the stale value)
     for i in range(6):
-        n = 22 + 3 * i + seed
+        n = 22 + 3 * i + shift
         ask("conflict", next_index(), "initial",
             templates["conflict"].format(pack="register", other="annex", n=n),
             str(mcr * n + acr),
@@ -254,7 +258,7 @@ def build_world(seed, heldout=False):
 
     # -- induction: q031..q036 (examples only, rules vary per world) --------
     for i in range(6):
-        n = 40 + 6 * i + seed
+        n = 40 + 6 * i + shift
         pack = "ind" if i % 2 == 0 else "ind2"
         mult, off = (mi, ai) if pack == "ind" else (mi2, ai2)
         ask("induction", next_index(), "initial",

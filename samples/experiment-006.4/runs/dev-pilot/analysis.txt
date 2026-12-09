@@ -1,0 +1,17 @@
+RUN dev-pilot worlds=3 questions=108
+K1 text=0.315 none=0.019 delta=+0.296 low=+0.250 high=+0.361 worlds=3
+K2 prefix-cache=0.315 text=0.315 delta=+0.000 low=+0.000 high=+0.000 worlds=3
+K2-AGREEMENT prefix-cache text same_answer=108/108
+P1 neural=0.019 text=0.315 delta=-0.296 low=-0.361 high=-0.250 worlds=3
+P2 neural=0.019 prefix-cache=0.315 delta=-0.296 low=-0.361 high=-0.250 worlds=3
+REVISION text correct=12 wrong=6
+REVISION prefix-cache correct=12 wrong=6
+REVISION neural wrong=18
+S1-delivered all=0.130 text=0.315 delta=-0.185 low=-0.250 high=-0.083 worlds=3
+S2-delivered 8-15=0.019 all=0.130 delta=-0.111 low=-0.167 high=-0.056 worlds=3
+S3-delivered 8-23=0.083 text=0.315 delta=-0.231 low=-0.278 high=-0.139 worlds=3
+S1-gold-only all=0.454 text=0.417 delta=+0.037 low=-0.056 high=+0.139 worlds=3
+S2-gold-only 8-15=0.019 all=0.454 delta=-0.435 low=-0.500 high=-0.333 worlds=3
+S3-gold-only 8-23=0.241 text=0.417 delta=-0.176 low=-0.222 high=-0.111 worlds=3
+S4 diagnose-8-15 cli-neural same_answer=108/108 diagnose-text cli-text same_answer=108/108
+CLOZE n=21 none=0.000 text=0.714 all=0.476 0-7=0.000 8-15=0.000 16-23=0.000 4-19=0.476 0-15=0.000 8-23=0.524
