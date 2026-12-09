@@ -166,6 +166,12 @@ The report separates, per arm:
 
 ## 7. Weaver status
 
+> **Update 2026-12-09: executed.** The text below is the original status
+> and is kept unchanged. The worker it describes (protocol v1) had never
+> run against the model. On audit, it could not have produced a valid
+> result. It was replaced by protocol v2, which ran on Weaver: see §9.
+
+
 Weaver was **not available** on the executing machine, so no real-model
 run is recorded. The protocol implementation was verified end to end
 against a loopback mock worker (see §8): identity verification and
@@ -216,3 +222,59 @@ With the mock answering the neural arm from the run's own answer key
 (`--oracle`, latency 1 ms) the verdict flips to
 `VERDICT capability=yes efficiency=yes`, confirming the verdict logic.
 Both are mechanism checks, not model results.
+
+## 9. Real-model execution on Weaver (2026-12-09)
+
+The full record is in
+[samples/experiment-006.4/](../samples/experiment-006.4/):
+- the audit and corrections: [AUDIT.md](../samples/experiment-006.4/AUDIT.md);
+- the plan, committed before the held-out run:
+  [PREREGISTRATION.md](../samples/experiment-006.4/PREREGISTRATION.md);
+- the results, limitations and a proposed follow-up:
+  [RESULTS.md](../samples/experiment-006.4/RESULTS.md);
+- the archived runs: `runs/`.
+
+**Audit.** The accepted worker had ten defects:
+- crashes in generation and in the injection einsum;
+- a separate softmax blended by a constant;
+- documents injected one per layer;
+- overlapping RoPE positions;
+- a "prefix cache" that captured 8 layers, and with current transformers
+  none at all;
+- no parameter audit.
+
+The suite also scored whole replies, and had every model arm at floor.
+
+Protocol v2 corrects all of these. Its correctness was verified against
+exact controls:
+- the prefix cache is bit-identical to text;
+- single-document all-layer injection is bit-identical to the prefix
+  cache;
+- re-rotated keys match jointly encoded keys to 1.5e-5.
+
+**Held-out result** (frozen config `e99718b8…`, 10 fresh worlds, 360
+questions, pinned Qwen2.5-0.5B, CPU):
+
+| Arm | none | text | prefix-cache | neural (8-15) | symbolic |
+|---|---|---|---|---|---|
+| overall | 0.000 | 0.342 | 0.342 | **0.006** | 1.000 |
+
+- Neural − text is −0.336 [−0.367, −0.308]; `VERDICT capability=no
+  efficiency=no`.
+- The prefix cache agreed with text 360/360.
+- The backbone parameter digest was unchanged.
+
+**Diagnosis.**
+- The same knowledge states that match text at all 24 layers (gold-only
+  0.461 vs 0.400) do nothing at layers 8-15 (0.006; cloze recall 1/70).
+- This is an architectural failure of *training-free* intermediate-layer
+  injection, not an implementation failure.
+- Modular per-document encoding adds a separate cost under confusable
+  distractors (−0.169).
+- The exact prefix cache is the efficient conventional baseline: same
+  answers, and a first token up to 41× faster than text at 4096 knowledge
+  tokens.
+
+RESULTS.md proposes one bounded learned-adapter follow-up, about 66k
+parameters on a frozen backbone. It is not run and requires approval.
+

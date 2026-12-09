@@ -1,0 +1,7442 @@
+[
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "423",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 6) + 9"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 56976049,
+  "sibling_answer": "425",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "504",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 56976049,
+  "sibling_answer": "507",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "390",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 5) + 15"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "477",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 6) + 9"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 56976049,
+  "sibling_answer": "479",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "567",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 56976049,
+  "sibling_answer": "570",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "435",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 5) + 15"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "224",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 56976049,
+  "sibling_answer": "446",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "236",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 56976049,
+  "sibling_answer": "470",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "248",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 56976049,
+  "sibling_answer": "494",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "260",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 56976049,
+  "sibling_answer": "518",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "272",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 56976049,
+  "sibling_answer": "542",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "284",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 2; step multiply 3; step subtract 4"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 56976049,
+  "sibling_answer": "566",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1595",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1643",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1691",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1739",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1787",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1835",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 1"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "246",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 9"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "261",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 9"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "276",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 9"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "389",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 13"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "291"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "409",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 13"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "306"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "429",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 13"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "321"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "498",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "571"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "519",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "595"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "540",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "619"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "561",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "643"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "582",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "667"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "603",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "691"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "267",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "765",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "303",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "861",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "339",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "957",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=12"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 56976049,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "305",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 304204773,
+  "sibling_answer": "307",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "280",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 4"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 304204773,
+  "sibling_answer": "283",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "347",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "368",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 304204773,
+  "sibling_answer": "370",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "334",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 4"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 304204773,
+  "sibling_answer": "337",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "410",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "151",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 304204773,
+  "sibling_answer": "246",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "163",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 304204773,
+  "sibling_answer": "266",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "175",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 304204773,
+  "sibling_answer": "286",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "187",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 304204773,
+  "sibling_answer": "306",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "199",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 304204773,
+  "sibling_answer": "326",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "211",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 4; step multiply 3; step subtract 5"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 304204773,
+  "sibling_answer": "346",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1226",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1286",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1346",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1406",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1466",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1526",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 3"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 8"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "162",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "177",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "192",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "279",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "207"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "299",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "222"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "319",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "237"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "275",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "322"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "293",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "343"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "311",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "364"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "329",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "385"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "347",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "406"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "365",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "427"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "317",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "484",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "377",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "568",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "437",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "652",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=22"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 304204773,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "487",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 630972599,
+  "sibling_answer": "489",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "511",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 630972599,
+  "sibling_answer": "514",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "687",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 9) + 12"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "550",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 630972599,
+  "sibling_answer": "552",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "574",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 630972599,
+  "sibling_answer": "577",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "768",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 9) + 12"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "395",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 630972599,
+  "sibling_answer": "519",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "415",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 630972599,
+  "sibling_answer": "547",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "435",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 630972599,
+  "sibling_answer": "575",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "455",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 630972599,
+  "sibling_answer": "603",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "475",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 630972599,
+  "sibling_answer": "631",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "495",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 6; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 630972599,
+  "sibling_answer": "659",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3216",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3312",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3408",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3504",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3600",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "3696",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 5"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 8"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "404",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 9"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "429",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 9"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "454",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 9"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "577",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 13"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "479"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "607",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 13"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "504"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "637",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 13"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "529"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "504",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "577"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "525",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "601"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "546",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "625"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "567",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "649"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "588",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "673"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "609",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 7"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "697"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "633",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "761",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "717",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "857",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "801",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "953",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=38"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 630972599,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "72",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 753973704,
+  "sibling_answer": "74",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "195",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 6"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 753973704,
+  "sibling_answer": "198",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "121",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 4) + 1"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "99",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 753973704,
+  "sibling_answer": "101",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "258",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 6"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 753973704,
+  "sibling_answer": "261",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "157",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 4) + 1"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "59",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 753973704,
+  "sibling_answer": "145",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "67",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 753973704,
+  "sibling_answer": "165",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "75",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 753973704,
+  "sibling_answer": "185",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "83",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 753973704,
+  "sibling_answer": "205",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "91",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 753973704,
+  "sibling_answer": "225",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "99",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 753973704,
+  "sibling_answer": "245",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "378",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "414",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "450",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "486",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "522",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "558",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 0"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "72",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "82",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "92",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "155",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "102"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "170",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "112"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "185",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "122"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "182",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "210"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "203",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "234"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "224",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "258"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "245",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "282"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "266",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "306"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "287",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 0"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "330"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "91",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "400",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "115",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "496",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "139",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "592",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=11"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 753973704,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "449",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1192515644,
+  "sibling_answer": "451",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "472",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 3"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1192515644,
+  "sibling_answer": "475",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "423",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 6) + 3"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "512",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1192515644,
+  "sibling_answer": "514",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "535",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 7) + 3"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1192515644,
+  "sibling_answer": "538",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "477",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 6) + 3"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "139",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1192515644,
+  "sibling_answer": "487",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "147",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1192515644,
+  "sibling_answer": "515",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "155",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1192515644,
+  "sibling_answer": "543",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "163",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1192515644,
+  "sibling_answer": "571",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "171",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1192515644,
+  "sibling_answer": "599",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "179",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 3; step multiply 2; step subtract 5"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1192515644,
+  "sibling_answer": "627",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1842",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1902",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1962",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2022",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2082",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2142",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 6) + 2"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "152",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "162",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "172",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 4"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "275",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "182"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "290",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "192"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "305",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 8"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "202"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "466",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "534"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "487",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "558"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "508",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "582"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "529",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "606"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "550",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "630"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "571",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 7) + 4"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "654"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "344",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "723",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "392",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "819",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "440",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "915",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=24"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1192515644,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "321",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 6"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1259349075,
+  "sibling_answer": "323",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "151",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 3) + 7"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1259349075,
+  "sibling_answer": "154",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "358",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "384",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 7) + 6"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1259349075,
+  "sibling_answer": "386",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "178",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 3) + 7"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1259349075,
+  "sibling_answer": "181",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "421",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 1"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "250",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1259349075,
+  "sibling_answer": "250",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "270",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1259349075,
+  "sibling_answer": "270",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "290",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1259349075,
+  "sibling_answer": "290",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "310",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1259349075,
+  "sibling_answer": "310",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "330",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1259349075,
+  "sibling_answer": "330",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "350",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 5; step subtract 5"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1259349075,
+  "sibling_answer": "350",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "505",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "529",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "553",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "577",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "601",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "625",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 2) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "280",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 5"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "305",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 5"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "330",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 5"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "429",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 9"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "355"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "459",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 9"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "380"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "489",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 9"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "405"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "144",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "193"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "153",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "205"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "162",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "217"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "171",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "229"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "180",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "241"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "189",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "253"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "335",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "291",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "395",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "339",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "455",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "387",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=30"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1259349075,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "95",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 2) + 9"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1445829273,
+  "sibling_answer": "97",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "286",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 10"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1445829273,
+  "sibling_answer": "289",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "348",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 5"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "113",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 2) + 9"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1445829273,
+  "sibling_answer": "115",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "340",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 10"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1445829273,
+  "sibling_answer": "343",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "411",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 7) + 5"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "147",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1445829273,
+  "sibling_answer": "240",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "159",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1445829273,
+  "sibling_answer": "260",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "171",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1445829273,
+  "sibling_answer": "280",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "183",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1445829273,
+  "sibling_answer": "300",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "195",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1445829273,
+  "sibling_answer": "320",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "207",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 3; step subtract 0"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1445829273,
+  "sibling_answer": "340",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1207",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1267",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1327",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1387",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1447",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "1507",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "162",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "177",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "192",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 3"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "279",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "207"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "299",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "222"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "319",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 7"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "237"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "271",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "318"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "289",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "339"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "307",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "360"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "325",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "381"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "343",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "402"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "361",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 1"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "423"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "320",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "488",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "380",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "572",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "440",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "656",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=25"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1445829273,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "195",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 4) + 3"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1477026378,
+  "sibling_answer": "197",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "311",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1477026378,
+  "sibling_answer": "314",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "229",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 4) + 13"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "231",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 4) + 3"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1477026378,
+  "sibling_answer": "233",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "365",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1477026378,
+  "sibling_answer": "368",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "265",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 4) + 13"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "214",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1477026378,
+  "sibling_answer": "265",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "230",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1477026378,
+  "sibling_answer": "285",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "246",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1477026378,
+  "sibling_answer": "305",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "262",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1477026378,
+  "sibling_answer": "325",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "278",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1477026378,
+  "sibling_answer": "345",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "294",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 1; step multiply 4; step subtract 2"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1477026378,
+  "sibling_answer": "365",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "681",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "711",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "741",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "771",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "801",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "831",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 0"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "240",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 8"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "260",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 8"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "280",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 4) + 8"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "377",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 12"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "300"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "402",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 12"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "320"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "427",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 12"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "340"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "302",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "354"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "320",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "375"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "338",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "396"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "356",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "417"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "374",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "438"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "392",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 2"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "459"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "145",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "527",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "169",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "611",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "193",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "695",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=17"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1477026378,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "97",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 3) + 1"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1736576612,
+  "sibling_answer": "99",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "183",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 5) + 8"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1736576612,
+  "sibling_answer": "186",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "232",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 6) + 4"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "124",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 3) + 1"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1736576612,
+  "sibling_answer": "126",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "228",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 5) + 8"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1736576612,
+  "sibling_answer": "231",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "286",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 6) + 4"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "91",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1736576612,
+  "sibling_answer": "266",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "99",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1736576612,
+  "sibling_answer": "294",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "107",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1736576612,
+  "sibling_answer": "322",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "115",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1736576612,
+  "sibling_answer": "350",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "123",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1736576612,
+  "sibling_answer": "378",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "131",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 2; step subtract 1"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1736576612,
+  "sibling_answer": "406",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "622",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "662",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "702",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "742",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "782",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "822",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 4) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 5) + 2"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "86",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 2"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "96",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 2"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "106",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 2) + 2"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "177",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "116"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "192",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "126"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "207",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 3) + 6"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "136"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "174",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "210"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "189",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "228"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "204",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "246"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "219",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "264"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "234",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "282"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "249",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 5) + 4"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "300"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "212",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "351",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "260",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "423",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "308",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "495",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=20"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1736576612,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "272",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 5) + 7"
+   }
+  ],
+  "question_id": "q001",
+  "seed": 1941526583,
+  "sibling_answer": "274",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "341",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q002",
+  "seed": 1941526583,
+  "sibling_answer": "344",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "534",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 9) + 3"
+   }
+  ],
+  "question_id": "q003",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-alpha.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "317",
+  "gold": [
+   {
+    "document": "rule-alpha.txt",
+    "line": 1,
+    "text": "RULE pack=alpha: result = (input * 5) + 7"
+   }
+  ],
+  "question_id": "q004",
+  "seed": 1941526583,
+  "sibling_answer": "319",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-beta.txt",
+   "twin-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "395",
+  "gold": [
+   {
+    "document": "rule-beta.txt",
+    "line": 1,
+    "text": "RULE pack=beta: result = (input * 6) + 5"
+   }
+  ],
+  "question_id": "q005",
+  "seed": 1941526583,
+  "sibling_answer": "398",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "rule-gamma.txt",
+   "rule-beta.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "615",
+  "gold": [
+   {
+    "document": "rule-gamma.txt",
+    "line": 1,
+    "text": "RULE pack=gamma: result = (input * 9) + 3"
+   }
+  ],
+  "question_id": "q006",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "332",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q007",
+  "seed": 1941526583,
+  "sibling_answer": "413",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "352",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q008",
+  "seed": 1941526583,
+  "sibling_answer": "441",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "372",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q009",
+  "seed": 1941526583,
+  "sibling_answer": "469",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "392",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q010",
+  "seed": 1941526583,
+  "sibling_answer": "497",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "412",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q011",
+  "seed": 1941526583,
+  "sibling_answer": "525",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "proc-steps.txt",
+   "proc-reference.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "432",
+  "gold": [
+   {
+    "document": "proc-steps.txt",
+    "line": 1,
+    "text": "PROCEDURE pack=proc: step add 9; step multiply 5; step subtract 3"
+   }
+  ],
+  "question_id": "q012",
+  "seed": 1941526583,
+  "sibling_answer": "553",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2067",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q013",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2147",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q014",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2227",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q015",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2307",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q016",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2387",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q017",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "comp-pack-x.txt",
+   "comp-pack-y.txt",
+   "rule-alpha.txt"
+  ],
+  "expected": "2467",
+  "gold": [
+   {
+    "document": "comp-pack-x.txt",
+    "line": 1,
+    "text": "RULE pack=x: result = (input * 5) + 8"
+   },
+   {
+    "document": "comp-pack-y.txt",
+    "line": 1,
+    "text": "RULE pack=y: result = (input * 8) + 3"
+   }
+  ],
+  "question_id": "q018",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "318",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 3"
+   }
+  ],
+  "question_id": "q019",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "343",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 3"
+   }
+  ],
+  "question_id": "q020",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "368",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 5) + 3"
+   }
+  ],
+  "question_id": "q021",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "475",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q022",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "393"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "505",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q023",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "418"
+ },
+ {
+  "delivery": [
+   "revision-source.txt",
+   "twin-alpha.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "535",
+  "gold": [
+   {
+    "document": "revision-source.txt",
+    "line": 1,
+    "text": "RULE pack=rev: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q024",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "443"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "337",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q025",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "394"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "355",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q026",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "415"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "373",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q027",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "436"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "391",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q028",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "457"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "409",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q029",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "478"
+ },
+ {
+  "delivery": [
+   "conflict-register.txt",
+   "conflict-annex.txt",
+   "precedence.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "427",
+  "gold": [
+   {
+    "document": "precedence.txt",
+    "line": 1,
+    "text": "PRECEDENCE: register over annex; when the two sources conflict, the register decides."
+   },
+   {
+    "document": "conflict-register.txt",
+    "line": 1,
+    "text": "RULE pack=register: result = (input * 6) + 7"
+   }
+  ],
+  "question_id": "q030",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": "499"
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "520",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q031",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "563",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q032",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "604",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q033",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "647",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q034",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "688",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q035",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ },
+ {
+  "delivery": [
+   "induction-examples.txt",
+   "memo-notes.txt"
+  ],
+  "expected": "731",
+  "gold": [
+   {
+    "document": "induction-examples.txt",
+    "line": 1,
+    "text": "example pack=ind input=4 output=37"
+   }
+  ],
+  "question_id": "q036",
+  "seed": 1941526583,
+  "sibling_answer": "UNKNOWN",
+  "stale_answer": null
+ }
+]

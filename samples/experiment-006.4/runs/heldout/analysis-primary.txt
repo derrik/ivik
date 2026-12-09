@@ -1,0 +1,9 @@
+RUN heldout worlds=10 questions=360
+K1 text=0.342 none=0.000 delta=+0.342 low=+0.314 high=+0.369 worlds=10
+K2 prefix-cache=0.342 text=0.342 delta=+0.000 low=+0.000 high=+0.000 worlds=10
+K2-AGREEMENT prefix-cache text same_answer=360/360
+P1 neural=0.006 text=0.342 delta=-0.336 low=-0.367 high=-0.308 worlds=10
+P2 neural=0.006 prefix-cache=0.342 delta=-0.336 low=-0.367 high=-0.308 worlds=10
+REVISION text correct=53 wrong=7
+REVISION prefix-cache correct=53 wrong=7
+REVISION neural correct=2 wrong=58

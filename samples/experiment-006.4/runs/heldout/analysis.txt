@@ -1,0 +1,17 @@
+RUN heldout worlds=10 questions=360
+K1 text=0.342 none=0.000 delta=+0.342 low=+0.314 high=+0.369 worlds=10
+K2 prefix-cache=0.342 text=0.342 delta=+0.000 low=+0.000 high=+0.000 worlds=10
+K2-AGREEMENT prefix-cache text same_answer=360/360
+P1 neural=0.006 text=0.342 delta=-0.336 low=-0.367 high=-0.308 worlds=10
+P2 neural=0.006 prefix-cache=0.342 delta=-0.336 low=-0.367 high=-0.308 worlds=10
+REVISION text correct=53 wrong=7
+REVISION prefix-cache correct=53 wrong=7
+REVISION neural correct=2 wrong=58
+S1-delivered all=0.172 text=0.342 delta=-0.169 low=-0.206 high=-0.136 worlds=10
+S2-delivered 8-15=0.006 all=0.172 delta=-0.167 low=-0.200 high=-0.131 worlds=10
+S3-delivered 8-23=0.092 text=0.342 delta=-0.250 low=-0.281 high=-0.219 worlds=10
+S1-gold-only all=0.461 text=0.400 delta=+0.061 low=+0.019 high=+0.094 worlds=10
+S2-gold-only 8-15=0.006 all=0.461 delta=-0.456 low=-0.472 high=-0.439 worlds=10
+S3-gold-only 8-23=0.214 text=0.400 delta=-0.186 low=-0.244 high=-0.136 worlds=10
+S4 diagnose-8-15 cli-neural same_answer=360/360 diagnose-text cli-text same_answer=360/360
+CLOZE n=70 none=0.000 text=0.571 all=0.543 8-15=0.014 8-23=0.557

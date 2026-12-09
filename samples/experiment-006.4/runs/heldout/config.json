@@ -1,0 +1,63 @@
+{
+ "backend": "weaver",
+ "code_fingerprint": "207476a2f7237835b5ed3c9f8a82c19329f752f68b8d73bdcac364f1f497ce12",
+ "input_config_digest": "e99718b83237a8e7bfbc09390b3c864d123880c12ad8661e733b4a74c9777ee3",
+ "mode": "frozen",
+ "model_identity": {
+  "identity": {
+   "device": "cpu",
+   "dtype": "float32",
+   "files_sha256": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+   },
+   "interface": "ivik.neural-worker/v2",
+   "max_new_tokens": 48,
+   "methods": [
+    "none",
+    "text",
+    "prefix-cache",
+    "neural"
+   ],
+   "model": "qwen2.5-0.5b@060db6499f32",
+   "model_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+   "n_layers": 24,
+   "neural_layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "neural_layers_spec": "8-15",
+   "parameter_sha256": "1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda",
+   "python": "3.12.3",
+   "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+   "scaffold_sha256": "7ed9dfa15a0738062c8b8770015c2470844b0a10a29981ee6f7ebd076098a5a0",
+   "threads": 8,
+   "torch": "2.15.0+cpu",
+   "transformers": "5.25.1",
+   "worker_sha256": "9f0041e6f12227397ecd6cfff2f296165c1c4af779de46cc321681f42da6e6ee"
+  },
+  "model": "qwen2.5-0.5b@060db6499f32",
+  "model_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "parameter_sha256": "1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda",
+  "sha256_verified": true
+ },
+ "seeds": [
+  56976049,
+  304204773,
+  630972599,
+  753973704,
+  1192515644,
+  1259349075,
+  1445829273,
+  1477026378,
+  1736576612,
+  1941526583
+ ]
+}

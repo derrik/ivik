@@ -1,0 +1,119 @@
+{
+ "repeats": 5,
+ "decode_tokens": 16,
+ "threads": 8,
+ "rows": [
+  {
+   "knowledge_tokens": 64,
+   "prompt_tokens": 81,
+   "text": {
+    "ttft_ms": 188.57344397110865,
+    "per_token_ms": 63.76573259864623
+   },
+   "prefix-cache": {
+    "ttft_ms": 123.63087199628353,
+    "per_token_ms": 64.04761186568066,
+    "compile_ms": 106.58878303365782,
+    "artifact_bytes": 1572864
+   },
+   "neural-8-15": {
+    "ttft_ms": 123.39341797633097,
+    "per_token_ms": 63.66997086443007,
+    "compile_ms": 106.53369105421007,
+    "assemble_ms_per_question": 0.08965801680460572,
+    "artifact_bytes": 524288
+   },
+   "neural-all": {
+    "ttft_ms": 123.78455296857283,
+    "per_token_ms": 63.93512493620316,
+    "compile_ms": 106.53369105421007,
+    "assemble_ms_per_question": 0.149720988702029,
+    "artifact_bytes": 1572864
+   }
+  },
+  {
+   "knowledge_tokens": 256,
+   "prompt_tokens": 81,
+   "text": {
+    "ttft_ms": 382.1505950181745,
+    "per_token_ms": 64.54170833264168
+   },
+   "prefix-cache": {
+    "ttft_ms": 127.0586489699781,
+    "per_token_ms": 64.37433126848191,
+    "compile_ms": 297.10551095195115,
+    "artifact_bytes": 6291456
+   },
+   "neural-8-15": {
+    "ttft_ms": 125.05176302511245,
+    "per_token_ms": 64.04774126907189,
+    "compile_ms": 428.73041302664205,
+    "assemble_ms_per_question": 1.3456959859468043,
+    "artifact_bytes": 2097152
+   },
+   "neural-all": {
+    "ttft_ms": 126.43218401353806,
+    "per_token_ms": 64.63728080270812,
+    "compile_ms": 428.73041302664205,
+    "assemble_ms_per_question": 3.3717399928718805,
+    "artifact_bytes": 6291456
+   }
+  },
+  {
+   "knowledge_tokens": 1024,
+   "prompt_tokens": 81,
+   "text": {
+    "ttft_ms": 1760.077357001137,
+    "per_token_ms": 67.23852220068996
+   },
+   "prefix-cache": {
+    "ttft_ms": 142.33795396285132,
+    "per_token_ms": 65.81232966467117,
+    "compile_ms": 1602.3601419874467,
+    "artifact_bytes": 25165824
+   },
+   "neural-8-15": {
+    "ttft_ms": 128.38967301649973,
+    "per_token_ms": 64.4633505338182,
+    "compile_ms": 1724.9603259842843,
+    "assemble_ms_per_question": 5.6275640381500125,
+    "artifact_bytes": 8388608
+   },
+   "neural-all": {
+    "ttft_ms": 138.12379504088312,
+    "per_token_ms": 65.55655146560942,
+    "compile_ms": 1724.9603259842843,
+    "assemble_ms_per_question": 16.8474439997226,
+    "artifact_bytes": 25165824
+   }
+  },
+  {
+   "knowledge_tokens": 4096,
+   "prompt_tokens": 81,
+   "text": {
+    "ttft_ms": 13967.809707042761,
+    "per_token_ms": 80.85081946337596
+   },
+   "prefix-cache": {
+    "ttft_ms": 337.8428050200455,
+    "per_token_ms": 73.40391993445034,
+    "compile_ms": 13698.504186992068,
+    "artifact_bytes": 100663296
+   },
+   "neural-8-15": {
+    "ttft_ms": 197.75653799297288,
+    "per_token_ms": 67.36282960046083,
+    "compile_ms": 6912.712055956945,
+    "assemble_ms_per_question": 23.392723000142723,
+    "artifact_bytes": 33554432
+   },
+   "neural-all": {
+    "ttft_ms": 354.4928450137377,
+    "per_token_ms": 71.06114306564753,
+    "compile_ms": 6912.712055956945,
+    "assemble_ms_per_question": 77.86773302359506,
+    "artifact_bytes": 100663296
+   }
+  }
+ ]
+}

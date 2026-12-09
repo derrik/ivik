@@ -610,7 +610,10 @@ changed`, `error: neural worker call failed`) and a failed run never has a
 `report.json`. See [docs/experiment-006.4.md](docs/experiment-006.4.md)
 for the design, results and reproduction commands, and
 [samples/experiment-006.4/](samples/experiment-006.4/) for the Weaver
-harness and the loopback mock used for the mechanism check.
+harness and the loopback mock used for the mechanism check. On the pinned
+Qwen2.5-0.5B (held-out, 10 worlds), training-free injection at layers 8-15
+scored 0.006 against text's 0.342. The exact prefix cache matched text
+on 360/360 questions. See `samples/experiment-006.4/RESULTS.md`.
 
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]
