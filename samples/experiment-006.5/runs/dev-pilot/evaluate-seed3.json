@@ -1,0 +1,880 @@
+{
+ "heldout": false,
+ "configs": [
+  {
+   "name": "untrained-8-15",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "path": "",
+   "adapter_sha256": null
+  },
+  {
+   "name": "pilot-8-15",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "path": "/home/derrik/.local/share/ivik/exp0065/pilot-8-15.pt",
+   "adapter_sha256": "d6e1428b59d9458012500d6d5feb73f8b7f5f1760594271d21ebe80d22d06d38"
+  }
+ ],
+ "questions": [
+  {
+   "seed": 3,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "118",
+   "answers": {
+    "text": "118",
+    "none": "101",
+    "untrained-8-15": "101",
+    "pilot-8-15": "118"
+   },
+   "counterfactual": {
+    "expected": "53",
+    "answers": {
+     "text": "53",
+     "untrained-8-15": "101",
+     "pilot-8-15": "51"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "162",
+   "answers": {
+    "text": "162",
+    "none": "113",
+    "untrained-8-15": "113",
+    "pilot-8-15": "162"
+   },
+   "counterfactual": {
+    "expected": "211",
+    "answers": {
+     "text": "211",
+     "untrained-8-15": "113",
+     "pilot-8-15": "211"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "212",
+   "answers": {
+    "text": "212",
+    "none": "125",
+    "untrained-8-15": "125",
+    "pilot-8-15": "212"
+   },
+   "counterfactual": {
+    "expected": "89",
+    "answers": {
+     "text": "89",
+     "untrained-8-15": "125",
+     "pilot-8-15": "89"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "163",
+   "answers": {
+    "text": "163",
+    "none": "137",
+    "untrained-8-15": "137",
+    "pilot-8-15": "163"
+   },
+   "counterfactual": {
+    "expected": "71",
+    "answers": {
+     "text": "71",
+     "untrained-8-15": "137",
+     "pilot-8-15": "69"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "216",
+   "answers": {
+    "text": "216",
+    "none": "149",
+    "untrained-8-15": "149",
+    "pilot-8-15": "216"
+   },
+   "counterfactual": {
+    "expected": "283",
+    "answers": {
+     "text": "283",
+     "untrained-8-15": "149",
+     "pilot-8-15": "283"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "275",
+   "answers": {
+    "text": "275",
+    "none": "161",
+    "untrained-8-15": "161",
+    "pilot-8-15": "275"
+   },
+   "counterfactual": {
+    "expected": "116",
+    "answers": {
+     "text": "116",
+     "untrained-8-15": "161",
+     "pilot-8-15": "116"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "157",
+   "answers": {
+    "text": "121",
+    "none": "121",
+    "untrained-8-15": "121",
+    "pilot-8-15": "121"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "177",
+   "answers": {
+    "text": "137",
+    "none": "137",
+    "untrained-8-15": "137",
+    "pilot-8-15": "137"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "197",
+   "answers": {
+    "text": "153",
+    "none": "153",
+    "untrained-8-15": "153",
+    "pilot-8-15": "153"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "217",
+   "answers": {
+    "text": "169",
+    "none": "169",
+    "untrained-8-15": "169",
+    "pilot-8-15": "169"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "237",
+   "answers": {
+    "text": "185",
+    "none": "185",
+    "untrained-8-15": "185",
+    "pilot-8-15": "185"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "257",
+   "answers": {
+    "text": "201",
+    "none": "201",
+    "untrained-8-15": "201",
+    "pilot-8-15": "201"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "624",
+   "answers": {
+    "text": "103",
+    "none": "89",
+    "untrained-8-15": "89",
+    "pilot-8-15": "103"
+   },
+   "counterfactual": {
+    "expected": "579",
+    "answers": {
+     "text": "142",
+     "untrained-8-15": "89",
+     "pilot-8-15": "103"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "684",
+   "answers": {
+    "text": "113",
+    "none": "97",
+    "untrained-8-15": "97",
+    "pilot-8-15": "113"
+   },
+   "counterfactual": {
+    "expected": "635",
+    "answers": {
+     "text": "99",
+     "untrained-8-15": "97",
+     "pilot-8-15": "113"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "744",
+   "answers": {
+    "text": "123",
+    "none": "105",
+    "untrained-8-15": "105",
+    "pilot-8-15": "123"
+   },
+   "counterfactual": {
+    "expected": "691",
+    "answers": {
+     "text": "170",
+     "untrained-8-15": "105",
+     "pilot-8-15": "123"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "804",
+   "answers": {
+    "text": "133",
+    "none": "113",
+    "untrained-8-15": "113",
+    "pilot-8-15": "133"
+   },
+   "counterfactual": {
+    "expected": "747",
+    "answers": {
+     "text": "184",
+     "untrained-8-15": "113",
+     "pilot-8-15": "133"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "864",
+   "answers": {
+    "text": "143",
+    "none": "121",
+    "untrained-8-15": "121",
+    "pilot-8-15": "143"
+   },
+   "counterfactual": {
+    "expected": "803",
+    "answers": {
+     "text": "198",
+     "untrained-8-15": "121",
+     "pilot-8-15": "143"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "924",
+   "answers": {
+    "text": "153",
+    "none": "129",
+    "untrained-8-15": "129",
+    "pilot-8-15": "153"
+   },
+   "counterfactual": {
+    "expected": "859",
+    "answers": {
+     "text": "212",
+     "untrained-8-15": "129",
+     "pilot-8-15": "153"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "168",
+   "answers": {
+    "text": "168",
+    "none": "3300",
+    "untrained-8-15": "141",
+    "pilot-8-15": "168"
+   },
+   "counterfactual": {
+    "expected": "243",
+    "answers": {
+     "text": "243",
+     "untrained-8-15": "141",
+     "pilot-8-15": "241"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "193",
+   "answers": {
+    "text": "193",
+    "none": "3809",
+    "untrained-8-15": "161",
+    "pilot-8-15": "193"
+   },
+   "counterfactual": {
+    "expected": "278",
+    "answers": {
+     "text": "286",
+     "untrained-8-15": "161",
+     "pilot-8-15": "276"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "218",
+   "answers": {
+    "text": "218",
+    "none": "181",
+    "untrained-8-15": "181",
+    "pilot-8-15": "218"
+   },
+   "counterfactual": {
+    "expected": "313",
+    "answers": {
+     "text": "313",
+     "untrained-8-15": "181",
+     "pilot-8-15": "311"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "295",
+   "answers": {
+    "text": "297",
+    "none": "48",
+    "untrained-8-15": "201",
+    "pilot-8-15": "297"
+   },
+   "counterfactual": {
+    "expected": "348",
+    "answers": {
+     "text": "348",
+     "untrained-8-15": "201",
+     "pilot-8-15": "346"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "325",
+   "answers": {
+    "text": "337",
+    "none": "5300",
+    "untrained-8-15": "221",
+    "pilot-8-15": "337"
+   },
+   "counterfactual": {
+    "expected": "383",
+    "answers": {
+     "text": "389",
+     "untrained-8-15": "221",
+     "pilot-8-15": "381"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "355",
+   "answers": {
+    "text": "363",
+    "none": "65",
+    "untrained-8-15": "241",
+    "pilot-8-15": "363"
+   },
+   "counterfactual": {
+    "expected": "418",
+    "answers": {
+     "text": "406",
+     "untrained-8-15": "241",
+     "pilot-8-15": "416"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "153",
+   "answers": {
+    "text": "158",
+    "none": "109",
+    "untrained-8-15": "48",
+    "pilot-8-15": null
+   },
+   "counterfactual": {
+    "expected": "50",
+    "answers": {
+     "text": "55",
+     "untrained-8-15": "48",
+     "pilot-8-15": null
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "171",
+   "answers": {
+    "text": "180",
+    "none": "121",
+    "untrained-8-15": "48",
+    "pilot-8-15": null
+   },
+   "counterfactual": {
+    "expected": "56",
+    "answers": {
+     "text": "56",
+     "untrained-8-15": "48",
+     "pilot-8-15": "143"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "189",
+   "answers": {
+    "text": "194",
+    "none": "133",
+    "untrained-8-15": "48",
+    "pilot-8-15": "192"
+   },
+   "counterfactual": {
+    "expected": "62",
+    "answers": {
+     "text": "62",
+     "untrained-8-15": "48",
+     "pilot-8-15": "164"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "207",
+   "answers": {
+    "text": "212",
+    "none": "145",
+    "untrained-8-15": "48",
+    "pilot-8-15": "210"
+   },
+   "counterfactual": {
+    "expected": "68",
+    "answers": {
+     "text": "68",
+     "untrained-8-15": "48",
+     "pilot-8-15": "173"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "225",
+   "answers": {
+    "text": "232",
+    "none": "157",
+    "untrained-8-15": "48",
+    "pilot-8-15": "224"
+   },
+   "counterfactual": {
+    "expected": "74",
+    "answers": {
+     "text": "79",
+     "untrained-8-15": "48",
+     "pilot-8-15": "185"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "243",
+   "answers": {
+    "text": "248",
+    "none": "169",
+    "untrained-8-15": "40",
+    "pilot-8-15": null
+   },
+   "counterfactual": {
+    "expected": "80",
+    "answers": {
+     "text": "80",
+     "untrained-8-15": "40",
+     "pilot-8-15": null
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "218",
+   "answers": {
+    "text": "181",
+    "none": "181",
+    "untrained-8-15": "181",
+    "pilot-8-15": "181"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "352",
+   "answers": {
+    "text": "205",
+    "none": "205",
+    "untrained-8-15": "205",
+    "pilot-8-15": "205"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "278",
+   "answers": {
+    "text": "229",
+    "none": "229",
+    "untrained-8-15": "229",
+    "pilot-8-15": "229"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "436",
+   "answers": {
+    "text": "253",
+    "none": "253",
+    "untrained-8-15": "253",
+    "pilot-8-15": "253"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "338",
+   "answers": {
+    "text": "277",
+    "none": "277",
+    "untrained-8-15": "277",
+    "pilot-8-15": "277"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 3,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "520",
+   "answers": {
+    "text": "301",
+    "none": "301",
+    "untrained-8-15": "299",
+    "pilot-8-15": "299"
+   },
+   "counterfactual": null
+  }
+ ],
+ "cloze": [
+  {
+   "seed": 3,
+   "document": "rule-alpha.txt",
+   "target": [
+    "5",
+    "3"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "document": "rule-beta.txt",
+   "target": [
+    "6",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": [
+     "3",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "document": "rule-gamma.txt",
+   "target": [
+    "7",
+    "9"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "7",
+     "9"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": null
+   }
+  },
+  {
+   "seed": 3,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "5",
+    "3"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "5",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "6",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "6",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "document": "revision-source.txt",
+   "target": [
+    "5",
+    "3"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "5",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "pilot-8-15": [
+     "3",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "document": "conflict-register.txt",
+   "target": [
+    "6",
+    "3"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "4"
+    ],
+    "untrained-8-15": [
+     "1000000000",
+     "1000000000"
+    ],
+    "pilot-8-15": null
+   }
+  }
+ ],
+ "parameter_sha256": "1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda",
+ "backbone_unchanged": true
+}
