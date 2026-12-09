@@ -20,28 +20,19 @@ from ivik.evaluation.uncertainty import interval
 
 from . import (ARMS, BOOTSTRAP_REPLICATES, BOOTSTRAP_SEED, STAGES, WORKLOADS,
                CompiledError, QUESTIONS_PER_WORKLOAD)
+from . import config as config_io
 from . import store as store_io
 from . import symbolic
 from .generator import build_world
 
 REPORT_SCHEMA = "ivik.compiled-report/v1"
-CONFIG_SCHEMA = "ivik.compiled-config/v1"
+CONFIG_SCHEMA = config_io.CONFIG_SCHEMA
 _RUN_ID = re.compile(r"nc-(\d{4,})")
 
 
 def code_fingerprint():
     """SHA-256 over the compiled package sources (deterministic)."""
-    import ivik.compiled
-    directory = os.path.dirname(ivik.compiled.__file__)
-    digest = hashlib.sha256()
-    for name in sorted(os.listdir(directory)):
-        if not name.endswith(".py"):
-            continue
-        with open(os.path.join(directory, name), "rb") as handle:
-            digest.update(name.encode("utf-8"))
-            digest.update(b"\0")
-            digest.update(handle.read())
-    return digest.hexdigest()
+    return config_io.code_fingerprint()
 
 
 def _compiled_root():
@@ -91,43 +82,12 @@ def fresh_seeds(count):
 
 def freeze_config(backend):
     """Write the digest-addressed protocol config; return (path, digest)."""
-    from . import arms_for
-    arms_for(backend)  # rejects an unknown backend
-    config = {"schema": CONFIG_SCHEMA, "backend": backend,
-              "workloads": list(WORKLOADS), "arms": list(ARMS[backend]),
-              "bootstrap": {"replicates": BOOTSTRAP_REPLICATES,
-                            "seed": BOOTSTRAP_SEED},
-              "code_fingerprint": code_fingerprint()}
-    data = json.dumps(config, indent=1, sort_keys=True) + "\n"
-    digest = hashlib.sha256(data.encode("utf-8")).hexdigest()
-    directory = os.path.join(_compiled_root(), "configs")
-    os.makedirs(directory, exist_ok=True)
-    path = os.path.join(directory, digest + ".json")
-    if not os.path.isfile(path):
-        with open(path, "x", encoding="utf-8") as handle:
-            handle.write(data)
-    return path, digest
+    return config_io.freeze(backend)
 
 
 def load_config(digest):
     """Read and verify ``$IVIK_HOME/compiled/configs/<digest>.json``."""
-    path = os.path.join(_compiled_root(), "configs", digest + ".json")
-    try:
-        with open(path, "rb") as handle:
-            data = handle.read()
-    except OSError:
-        raise CompiledError("compiled config not found: %s" % digest)
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise CompiledError("invalid compiled config: %s" % digest)
-    try:
-        config = json.loads(data.decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
-        raise CompiledError("invalid compiled config: %s" % digest)
-    if not isinstance(config, dict) or config.get("schema") != CONFIG_SCHEMA:
-        raise CompiledError("invalid compiled config: %s" % digest)
-    if config.get("code_fingerprint") != code_fingerprint():
-        raise CompiledError("frozen compiled inputs changed")
-    return config
+    return config_io.load(digest)
 
 
 def _weaver_preflight():

@@ -1096,6 +1096,9 @@ def _run_compiled(args):
     if backend not in ("offline", "weaver"):
         raise CLIError("--backend must be offline or weaver")
     seeds = None if args.seeds is None else _workload_seeds(args.seeds)
+    if args.config is not None and not re.fullmatch(r"[0-9a-f]{64}",
+                                                    args.config):
+        raise CLIError("--config must be a SHA-256 digest")
     from ivik.compiled import CompiledError
     from ivik.compiled.study import run_development, run_frozen
     try:
