@@ -1,0 +1,218 @@
+# Experiment 006.4: Neural knowledge compilation on a frozen model
+
+006.3 named induction as the only consumption-limited workload, but its
+suite used invariant rules, repeated identical questions and one pack per
+question, and no neural interface actually ran. 006.4 keeps 006 through
+006.3 unchanged and adds `--compiled`: a six-workload suite that tests
+whether knowledge **compiled into reusable neural representations that take
+part directly in a frozen model's intermediate-layer attention** beats text
+delivery of the same knowledge. Conventional storage stays authoritative;
+compiled artifacts are disposable, keyed by the source hash, reused,
+invalidated and released on revision.
+
+This document records the review that motivated 006.4, the design, the
+integrity measures, the offline results actually obtained, the finding
+categories the protocol is built to produce, and the status of the Weaver
+run. **Weaver was not available on the machine where this work was done**;
+§8 states that plainly, labels the mock run infrastructure-only and gives
+the exact reproduction commands.
+
+## 1. Review of 006 through 006.3
+
+- **006 (neural memory comparison).** Isolated memory arms on a frozen
+  Qwen2.5-0.5B showed that delivery-side mechanisms can be measured at
+  all, but the comparison pooled retrieval-shaped questions with
+  application-shaped ones, so a "win" could not be attributed to the
+  mechanism rather than to the workload.
+- **006 continuation.** A bounded proof of concept on the same pinned
+  checkpoint (revision `060db6499f32faf8b98477b0a26969ef7d8b9987`) showed
+  logit-level interventions answering held-out probes while composition
+  still failed through erroneous records — evidence that *representation*
+  and *composition* are different problems, and that query-time code must
+  never see expected answers.
+- **006.2 (beyond-facts workloads).** Located 006.2's failures as retrieval
+  failures over explicitly structured relations read by a deterministic
+  pattern reader; the taxonomy had no application-only workload.
+- **006.3 (application suite).** Fixed that, but its suite still used
+  invariant per-world rules, repeated the same question three times per
+  gold line, delivered one pack per question, and never ran a neural
+  interface (Weaver was unavailable). Its KBLaM-style comparison remained
+  a protocol on paper.
+
+006.4 fixes the three remaining gaps: rules and parameters now vary per
+world *and* per pack, every question is distinct and delivered several
+independent packs including confusable distractors, composition spans two
+packs, knowledge is revised and contradicted mid-run, and the neural
+interface runs for real behind a verified loopback worker.
+
+## 2. KBLaM and KV-reuse research background
+
+Two families of "knowledge in the weights at inference time" motivate the
+two compiled arms:
+
+- **KBLaM-style associative memory.** A document is encoded once into
+  knowledge key/value states; at inference the query attends to those
+  states through a rectangular (fully visible, non-causal) attention block
+  appended at selected — here intermediate only — layers. No prompt text
+  carries the knowledge, and no gradient step ever touches the backbone.
+  The `neural` arm implements exactly this, training-free, on the pinned
+  frozen checkpoint.
+- **Exact prefix/KV caching.** The cheaper conventional alternative: the
+  document's exact KV cache is computed once and reused across questions,
+  so repeated delivery costs no re-processing but still conditions the
+  model on the literal text. The `prefix-cache` arm implements this and is
+  the fair "conventional caching" baseline for the neural arm.
+
+Both arms are compared against `text` (the same documents as prompt
+context), `none` (no knowledge) and a `symbolic` control that executes
+stated rules and induces from examples over the store.
+
+## 3. Design
+
+`run-retrieval --compiled` generates seeded worlds; each world has 15
+packs (documents), one revision, and 36 questions — 6 per workload in this
+order: rule-application, procedural-execution, composition, revision,
+conflict, induction. Per world:
+
+- **Generalization.** Rule families and parameters derive from the seed, so
+  they vary per world and per pack; question inputs are unseen in the
+  packs; question texts never repeat within a world; each question is
+  delivered several independent packs including confusable distractors
+  (twin rules with shifted constants); composition needs two packs;
+  revision and conflict questions carry the superseded value as
+  `stale_answer` and distractor questions a `sibling_answer`.
+- **Authoritative storage.** Before any arm runs, each world's documents
+  are written to `$IVIK_HOME/compiled/<run>/store/<seed>/<document>`; all
+  arms (symbolic included) read knowledge only from that store.
+  Mid-run, revised documents are rewritten in the store; then the revised
+  questions run; then the world's artifacts are released.
+- **Arms.** `none` gets nothing; `text` gets the delivered documents'
+  current store texts as prompt context; `prefix-cache` and `neural` get
+  one compiled artifact per delivery document (compiled on first use, key
+  = method + document + SHA-256 of the current store bytes, reused across
+  questions); `symbolic` executes stated rules and fits induction from
+  examples.
+- **Backend.** `offline` runs none+symbolic with no model. `weaver` runs
+  all five arms on one frozen model behind the verified loopback neural
+  worker (`IVIK_NEURAL_URL`, optionally pinned with `IVIK_NEURAL_SHA256`).
+
+## 4. Integrity measures
+
+- **Pre-registration.** `questions.json` and `answer-key.json` are written
+  before any arm runs; `report.json` binds both by SHA-256 and carries
+  per-question records, failure stages and world-cluster bootstrap
+  intervals (2000 replicates, seed 20261208).
+- **Fail-closed worker.** Unset, non-loopback or unreachable
+  `IVIK_NEURAL_URL` → `error: neural worker unavailable`; an identity that
+  is not the pinned interface/methods or mismatches `IVIK_NEURAL_SHA256` →
+  `error: neural worker identity unverified`; a reply naming another model
+  → `error: neural worker identity changed`; HTTP error, timeout or a
+  missing/mistyped field → `error: neural worker call failed`. Every
+  failure exits 2 with empty stdout and **no `report.json`**.
+- **Disposable artifacts.** Compiled artifacts are keyed by the source
+  hash: compiled once per document version, reused, invalidated and
+  released on revision, released at world end. The store — never an
+  artifact — is authoritative, so a stale artifact cannot answer a revised
+  question.
+- **Reproducibility.** Runs are reproducible from their seeds and never
+  overwrite earlier runs; `freeze-retrieval --compiled` freezes a
+  digest-addressed config (with a code fingerprint) and frozen runs draw
+  fresh worlds from system entropy with held-out question templates.
+- **Paired comparison.** `COMPARE` reports the paired world-cluster
+  bootstrap of the neural-minus-base delta plus prompt-token and
+  (latency+compile) ratios; `VERDICT` answers capability (low > 0 on both
+  lines) and efficiency (low > −0.050 and latency ratio < 1.000 on both
+  lines).
+
+## 5. Offline results (actually executed)
+
+Development run, `run-retrieval --compiled --seeds 3,7,11` (3 worlds, 108
+questions, no model):
+
+```
+ARM none      ... overall=0.000   FAILURES none correct=0 abstained=108 ...
+ARM symbolic  ... overall=1.000   FAILURES symbolic correct=108 abstained=0 ...
+```
+
+The offline backend therefore establishes the floor (`none` abstains
+everywhere) and the ceiling (the symbolic executor of stated rules and
+example-induced hidden rules answers every question, including the
+revised and conflicting ones, from the current store). It also exercises
+the full reporting pipeline — records, failure stages, intervals,
+hashes — without a model. The neural-versus-text comparison is only
+meaningful on the weaver backend, which requires the worker.
+
+## 6. Finding categories the protocol produces
+
+The report separates, per arm:
+
+- **Accuracy** — per-workload rates and overall, with 95% world-cluster
+  bootstrap intervals.
+- **Composition** — the composition workload needs two packs per question;
+  a mechanism that handles single-pack recall but not two-pack chains shows
+  up here first.
+- **Generalization** — unseen inputs, per-world/per-pack parameters and
+  distinct question texts prevent memorized-form answers.
+- **Cost** — `COST` lines: compiles, invalidations, compile milliseconds,
+  prompt/completion tokens and latency per arm.
+- **Memory** — `peak_artifact_bytes`: the maximum summed size of an arm's
+  live artifacts during the run.
+- **Interference** — confusable twin packs deliver a distractor value;
+  wrong answers equal to a sibling's value are attributed `interference`.
+- **Invalidation** — the revision workload rewrites one document
+  mid-run; stale answers are attributed `stale`, and the artifact lifecycle
+  (invalidate on revision, release at world end, source-hash keying) is
+  checked by the report's artifact entries.
+
+## 7. Weaver status
+
+Weaver was **not available** on the executing machine, so no real-model
+run is recorded. The protocol implementation was verified end to end
+against a loopback mock worker (see §8): identity verification and
+pinning, request bodies (greedy, per-arm method, context only for `text`,
+artifacts only for the compiled arms), the artifact lifecycle (exactly one
+compile per document version, one release per artifact, no use before
+compile or after release), token/latency accounting, the COMPARE/VERDICT
+lines and every fail-closed message. Those mock numbers are
+**infrastructure-only** and are not model results.
+
+## 8. Reproduction
+
+```bash
+# Offline development run (no worker, no model):
+IVIK_HOME=./.ivik_home python3 ivik.py run-retrieval --compiled --seeds 3,7,11
+
+# Freeze / evaluate the frozen protocol:
+IVIK_HOME=./.ivik_home python3 ivik.py freeze-retrieval --compiled --backend weaver
+IVIK_HOME=./.ivik_home python3 ivik.py run-retrieval --compiled --config DIGEST --fresh-worlds 5
+
+# Weaver run (on the machine with the pinned frozen checkpoint):
+python3 samples/experiment-006.4/weaver_worker.py --port 8090 \
+    --model-dir "$IVIK_MODEL_DIR/weaver" &
+IVIK_NEURAL_URL=http://127.0.0.1:8090 \
+IVIK_NEURAL_SHA256=<checkpoint SHA-256> \
+IVIK_HOME=./.ivik_home python3 ivik.py run-retrieval --compiled --seeds 3,7,11 --backend weaver
+
+# Mechanism check without any model (infrastructure-only):
+python3 samples/experiment-006.4/mock_worker.py --port 8090 &
+IVIK_NEURAL_URL=http://127.0.0.1:8090 \
+IVIK_HOME=./.ivik_home python3 ivik.py run-retrieval --compiled --seeds 3 --backend weaver
+```
+
+The mock run's stdout (fixed reply `42`, usage 100/2/10 ms, artifacts of
+1000 bytes at 5 ms) is reproduced by
+[tests/unit/test_compiled_worker.py](../tests/unit/test_compiled_worker.py)
+and reads, for one world (packs=15, revisions=1):
+
+```
+COST prefix-cache compiles=16 invalidated=1 compile_ms=80.000 peak_artifact_bytes=15000 prompt_tokens=3600 completion_tokens=72 latency_ms=360.000
+COST neural      compiles=16 invalidated=1 compile_ms=80.000 peak_artifact_bytes=15000 prompt_tokens=3600 completion_tokens=72 latency_ms=360.000
+COMPARE neural text delta=0.000 low=0.000 high=0.000 prompt_tokens_ratio=1.000 latency_ratio=1.222
+COMPARE neural prefix-cache delta=0.000 low=0.000 high=0.000 prompt_tokens_ratio=1.000 latency_ratio=1.000
+VERDICT capability=no efficiency=no
+```
+
+With the mock answering the neural arm from the run's own answer key
+(`--oracle`, latency 1 ms) the verdict flips to
+`VERDICT capability=yes efficiency=yes`, confirming the verdict logic.
+Both are mechanism checks, not model results.

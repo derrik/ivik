@@ -590,6 +590,39 @@ last, never overwritten); frozen configs are digest-addressed under
 `$IVIK_HOME/applied/configs/`. Without `--application` both commands
 behave exactly as before.
 
+#### Compiled knowledge (Experiment 006.4)
+
+`run-retrieval --compiled` runs the six-workload compiled-knowledge suite
+(rule-application, procedural-execution, composition, revision, conflict,
+induction) over an authoritative per-run document store, with rules that
+vary per world and per pack, unseen question inputs, confusable distractor
+packs and a mid-run revision. The `weaver` backend runs the none, text,
+prefix-cache, neural and symbolic arms on one frozen model behind a
+verified loopback neural worker (`IVIK_NEURAL_URL`; optionally pinned with
+`IVIK_NEURAL_SHA256`): compiled artifacts are disposable, keyed by the
+source SHA-256, compiled on first use, reused, invalidated and released on
+revision, and released at world end. The report adds per-question tokens
+and latency, artifact accounting, a paired neural-versus-conventional
+bootstrap comparison (`COMPARE` lines) and a capability/efficiency
+`VERDICT`. The worker fails closed (`error: neural worker unavailable`,
+`error: neural worker identity unverified`, `error: neural worker identity
+changed`, `error: neural worker call failed`) and a failed run never has a
+`report.json`. See [docs/experiment-006.4.md](docs/experiment-006.4.md)
+for the design, results and reproduction commands, and
+[samples/experiment-006.4/](samples/experiment-006.4/) for the Weaver
+harness and the loopback mock used for the mechanism check.
+
+```bash
+python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]
+python3 ivik.py run-retrieval --compiled (--seeds LIST [--backend offline|weaver] | --config DIGEST --fresh-worlds N)
+```
+
+Runs live in `$IVIK_HOME/compiled/nc-NNNN/` (`config.json` first,
+`store/`, `questions.json` and `answer-key.json` before any arm runs,
+`report.json` last, never overwritten); frozen configs are digest-addressed
+under `$IVIK_HOME/compiled/configs/`. Without
+`--compiled` both commands behave exactly as before.
+
 #### Knowledge acquisition (Experiment 005G)
 
 The 005G modes turn a narrative corpus into a maintainable knowledge
@@ -743,6 +776,11 @@ python3 ivik.py export-results --format json|csv [--run RUN_ID] [--out FILE]
 - `IVIK_LOCAL_LLM_URL`: OpenAI-compatible chat-completions URL for
   `render-corpus --acquire --extractor local-llm`
 - `IVIK_LOCAL_LLM_MODEL`: Model name sent to the local server (default `local`)
+- `IVIK_NEURAL_URL`: Loopback origin of the 006.4 neural worker serving
+  `/v1/identity`, `/v1/compile`, `/v1/generate` and `/v1/release`;
+  required by `run-retrieval --compiled --backend weaver` (unset by default)
+- `IVIK_NEURAL_SHA256`: Expected `model_sha256` of the worker identity;
+  with `--backend weaver` a mismatch fails closed (unset by default)
 
 ## Output
 

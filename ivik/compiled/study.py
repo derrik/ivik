@@ -20,9 +20,11 @@ from ivik.evaluation.uncertainty import interval
 
 from . import (ARMS, BOOTSTRAP_REPLICATES, BOOTSTRAP_SEED, STAGES, WORKLOADS,
                CompiledError, QUESTIONS_PER_WORKLOAD)
+from .artifacts import ArtifactManager
 from . import config as config_io
 from . import store as store_io
 from . import symbolic
+from . import worker as worker_io
 from .generator import build_world
 
 REPORT_SCHEMA = "ivik.compiled-report/v1"
@@ -90,9 +92,15 @@ def load_config(digest):
     return config_io.load(digest)
 
 
-def _weaver_preflight():
-    """Fail closed before any state when the neural worker is unreachable."""
-    raise CompiledError("neural worker unavailable")
+def _weaver_worker():
+    """Fail closed before any state unless the worker verifies; return it.
+
+    ``(worker, model_identity)``: the identity is fetched and verified
+    before the run directory exists, so a failed preflight leaves no state.
+    """
+    url = worker_io.origin()
+    model_identity = worker_io.verify_identity(url)
+    return worker_io.NeuralWorker(url, model_identity), model_identity
 
 
 def _answer(arm, question, world_directory, entry):
@@ -101,6 +109,41 @@ def _answer(arm, question, world_directory, entry):
         return None  # the offline none arm always abstains
     documents = store_io.delivered(world_directory, entry["delivery"])
     return symbolic.answer(question, documents)
+
+
+def _worker_answer(text):
+    """The record answer of a worker reply: ``None`` on abstention."""
+    normalized = normalize(text)
+    if normalized is None or normalized == "" or "abstain" in normalized:
+        return None
+    return text
+
+
+def _weaver_answer(arm, question, entry, store_directory, seed, worker,
+                   managers):
+    """One weaver arm's answer to one question; returns (answer, usage, ids).
+
+    ``usage`` is ``(prompt_tokens, completion_tokens, latency_ms)`` as
+    reported by the worker, ``ids`` the artifact ids used.
+    """
+    if arm == "symbolic":
+        documents = store_io.delivered(store_directory, entry["delivery"])
+        return symbolic.answer(question["question"], documents), None, []
+    if arm == "text":
+        texts = store_io.delivered(store_directory, entry["delivery"])
+        context = "\n\n".join(texts[name] for name in entry["delivery"])
+        reply = worker.generate("text", question["question"], context, [])
+    elif arm == "none":
+        reply = worker.generate("none", question["question"], "", [])
+    else:
+        manager = managers[arm]
+        ids = [manager.get(store_directory, seed, name)["artifact"]
+               for name in entry["delivery"]]
+        reply = worker.generate(arm, question["question"], "", ids)
+    usage = (reply["prompt_tokens"], reply["completion_tokens"],
+             reply["latency_ms"])
+    return _worker_answer(reply["text"]), usage, [] if arm in (
+        "none", "text", "symbolic") else ids
 
 
 def _stage(expected, answer, entry):
@@ -115,7 +158,22 @@ def _stage(expected, answer, entry):
     return "wrong"
 
 
-def _run_world(directory, seed, world, arms):
+def _record(seed, arm, question, entry, answer, usage, artifacts):
+    """One record row; ``usage`` is None when no worker was involved."""
+    correct = normalize(answer) == normalize(entry["expected"])
+    prompt, completion, latency = usage if usage else (None, None, None)
+    return {
+        "seed": seed, "question_id": question["question_id"],
+        "workload": question["workload"], "phase": question["phase"],
+        "arm": arm,
+        "expected": entry["expected"], "answer": answer, "correct": correct,
+        "stage": None if correct else _stage(entry["expected"], answer,
+                                             entry),
+        "artifacts": artifacts, "prompt_tokens": prompt,
+        "completion_tokens": completion, "latency_ms": latency}
+
+
+def _run_world(directory, seed, world, arms, worker, managers):
     store_io.write_documents(os.path.join(directory, "store", str(seed)),
                              world["documents"])
     world_directory = os.path.join(directory, "store", str(seed))
@@ -123,55 +181,78 @@ def _run_world(directory, seed, world, arms):
     keys = {entry["question_id"]: entry
             for entry in world["answer_key"]}
     records = {arm: [] for arm in arms}
-    for arm in arms:
-        for question in questions:
-            if question["phase"] != "initial":
-                continue
-            entry = keys[question["question_id"]]
+
+    def answer_phase(arm, question):
+        entry = keys[question["question_id"]]
+        if worker is None:
             answer = _answer(arm, question["question"], world_directory,
                              entry)
-            correct = normalize(answer) == normalize(entry["expected"])
-            records[arm].append({
-                "seed": seed, "question_id": question["question_id"],
-                "workload": question["workload"], "phase": question["phase"],
-                "arm": arm, "expected": entry["expected"],
-                "answer": answer, "correct": correct,
-                "stage": None if correct else _stage(entry["expected"],
-                                                     answer, entry),
-                "artifacts": [], "prompt_tokens": None,
-                "completion_tokens": None, "latency_ms": None})
-    # The mid-run revision: the store is rewritten, not bypassed.
+            usage, artifacts = None, []
+        else:
+            answer, usage, artifacts = _weaver_answer(
+                arm, question, entry, world_directory, seed, worker,
+                managers)
+        records[arm].append(_record(seed, arm, question, entry, answer,
+                                    usage, artifacts))
+
+    for arm in arms:
+        for question in questions:
+            if question["phase"] == "initial":
+                answer_phase(arm, question)
+    # The mid-run revision: the store is rewritten, not bypassed; every
+    # compiled artifact whose source changed is released and invalidated.
     for name in sorted(world["revisions"]):
         store_io.revise_document(world_directory, name,
                                  world["revisions"][name])
+        for manager in managers.values():
+            manager.invalidate(name)
     for arm in arms:
         for question in questions:
-            if question["phase"] != "revised":
-                continue
-            entry = keys[question["question_id"]]
-            answer = _answer(arm, question["question"], world_directory,
-                             entry)
-            correct = normalize(answer) == normalize(entry["expected"])
-            records[arm].append({
-                "seed": seed, "question_id": question["question_id"],
-                "workload": question["workload"], "phase": question["phase"],
-                "arm": arm, "expected": entry["expected"],
-                "answer": answer, "correct": correct,
-                "stage": None if correct else _stage(entry["expected"],
-                                                     answer, entry),
-                "artifacts": [], "prompt_tokens": None,
-                "completion_tokens": None, "latency_ms": None})
+            if question["phase"] == "revised":
+                answer_phase(arm, question)
+    # The end of the world: every live artifact of the world is released.
+    for manager in managers.values():
+        manager.release_all()
     return records
 
 
 def _correct_counts(records):
-    counts = {arm: dict.fromkeys(WORKLOADS, 0) for arm in ARMS["offline"]}
+    counts = {arm: dict.fromkeys(WORKLOADS, 0)
+              for arm in {record["arm"] for record in records}}
     for record in records:
         counts[record["arm"]][record["workload"]] += int(record["correct"])
     return counts
 
 
-def _summary(records, arms, worlds):
+def _f3(value):
+    """Three decimals; negative zero prints 0.000."""
+    text = "%.3f" % (value + 0.0)
+    return "0.000" if text == "-0.000" else text
+
+
+def _token(value):
+    """A reported count: integers stay integers, '-' when not reported."""
+    if value is None:
+        return "-"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _cost_line(arm, cost):
+    cost = cost or {}
+    return ("COST %s compiles=%d invalidated=%d compile_ms=%s "
+            "peak_artifact_bytes=%d prompt_tokens=%s completion_tokens=%s "
+            "latency_ms=%s" % (
+                arm, cost.get("compiles", 0), cost.get("invalidated", 0),
+                _f3(cost.get("compile_ms", 0.0)), cost.get("peak_bytes", 0),
+                _token(cost.get("prompt_tokens")),
+                _token(cost.get("completion_tokens")),
+                _f3(cost["latency_ms"]) if cost.get("latency_ms") is not None
+                else "-"))
+
+
+def _summary(records, arms, worlds, costs):
     """The ARM/FAILURES/COST lines in arm order."""
     counts = {arm: dict.fromkeys(WORKLOADS, 0) for arm in arms}
     for record in records:
@@ -179,18 +260,16 @@ def _summary(records, arms, worlds):
     lines = []
     for arm in arms:
         total = QUESTIONS_PER_WORKLOAD * worlds
-        lines.append("ARM %s %s overall=%.3f" % (
-            arm, " ".join("%s=%.3f" % (workload,
-                                       counts[arm][workload] / total)
+        lines.append("ARM %s %s overall=%s" % (
+            arm, " ".join("%s=%s" % (workload,
+                                     _f3(counts[arm][workload] / total))
                           for workload in WORKLOADS),
-            sum(counts[arm].values()) / (total * len(WORKLOADS))))
+            _f3(sum(counts[arm].values()) / (total * len(WORKLOADS)))))
         stages = [r["stage"] for r in records if r["arm"] == arm]
         lines.append("FAILURES %s correct=%d %s" % (
             arm, stages.count(None), " ".join(
                 "%s=%d" % (stage, stages.count(stage)) for stage in STAGES)))
-        lines.append("COST %s compiles=0 invalidated=0 compile_ms=0.000 "
-                     "peak_artifact_bytes=0 prompt_tokens=- completion_tokens=- "
-                     "latency_ms=-" % arm)
+        lines.append(_cost_line(arm, costs.get(arm)))
     return lines
 
 
@@ -214,16 +293,107 @@ def _intervals(records, arms, seeds):
     return result
 
 
+def _world_overalls(records, seeds, arm):
+    """Per-world overall rate of one arm (correct / 36 questions)."""
+    per = QUESTIONS_PER_WORKLOAD * len(WORKLOADS)
+    return {seed: sum(int(r["correct"]) for r in records
+                      if r["arm"] == arm and r["seed"] == seed) / float(per)
+            for seed in seeds}
+
+
+def _ratio(neural, base):
+    """neural total / base total, or '-' when the base total is 0."""
+    if not base:
+        return "-"
+    return _f3(neural / base)
+
+
+def _compare_and_verdict(records, seeds, costs):
+    """The two COMPARE lines, the VERDICT line and the report comparison.
+
+    Delta is the paired world-cluster difference of overall rates, bootstrapped
+    with the pinned settings; one world gives low=high=delta.  Ratios are
+    neural total / base total, latency counting compile milliseconds.
+    """
+    comparisons = {}
+    lines = []
+    for base in ("text", "prefix-cache"):
+        neural = _world_overalls(records, seeds, "neural")
+        other = _world_overalls(records, seeds, base)
+        deltas = [neural[seed] - other[seed] for seed in seeds]
+        if len(seeds) < 2:
+            low = high = deltas[0]
+        else:
+            low, high = interval(deltas, BOOTSTRAP_REPLICATES,
+                                 BOOTSTRAP_SEED)["ci95"]
+        neural_cost = costs.get("neural") or {}
+        base_cost = costs.get(base) or {}
+        neural_latency = ((neural_cost.get("latency_ms") or 0.0)
+                          + (neural_cost.get("compile_ms") or 0.0))
+        base_latency = ((base_cost.get("latency_ms") or 0.0)
+                        + (base_cost.get("compile_ms") or 0.0))
+        entry = {"delta": _f3(sum(deltas) / len(deltas)), "low": _f3(low),
+                 "high": _f3(high),
+                 "prompt_tokens_ratio": _ratio(neural_cost.get("prompt_tokens"),
+                                               base_cost.get("prompt_tokens")),
+                 "latency_ratio": _ratio(neural_latency, base_latency)}
+        comparisons[base] = entry
+        lines.append("COMPARE neural %s delta=%s low=%s high=%s "
+                     "prompt_tokens_ratio=%s latency_ratio=%s" % (
+                         base, entry["delta"], entry["low"], entry["high"],
+                         entry["prompt_tokens_ratio"],
+                         entry["latency_ratio"]))
+    capability = all(float(c["low"]) > 0 for c in comparisons.values())
+    efficiency = all(float(c["low"]) > -0.050
+                     and c["latency_ratio"] != "-"
+                     and float(c["latency_ratio"]) < 1.000
+                     for c in comparisons.values())
+    lines.append("VERDICT capability=%s efficiency=%s" % (
+        "yes" if capability else "no", "yes" if efficiency else "no"))
+    return lines, {"comparisons": comparisons,
+                   "capability": capability, "efficiency": efficiency}
+
+
+def _arm_costs(managers, records, arms):
+    """Per-arm cost dicts for the COST lines (None where nothing is spent)."""
+    costs = {}
+    for arm in arms:
+        manager = managers.get(arm)
+        cost = {}
+        if manager is not None:
+            cost = {"compiles": manager.compiles,
+                    "invalidated": manager.invalidated,
+                    "compile_ms": manager.compile_ms,
+                    "peak_bytes": manager.peak_bytes}
+        if any(r["prompt_tokens"] is not None for r in records
+               if r["arm"] == arm):
+            for name in ("prompt_tokens", "completion_tokens", "latency_ms"):
+                values = [r[name] for r in records
+                          if r["arm"] == arm and r[name] is not None]
+                cost[name] = sum(values)
+        costs[arm] = cost if cost else None
+    return costs
+
+
 def _run(seeds, backend, protocol, digest, heldout):
     """One compiled run: config first, store and key before arms, report last."""
+    worker, model_identity = None, None
     if backend == "weaver":
-        _weaver_preflight()  # fails closed before any state (T3 completes it)
+        # The identity is verified before any state exists.
+        worker, model_identity = _weaver_worker()
     arms = list(ARMS[backend])
+    managers = {}
+    artifact_entries = []
+    if worker is not None:
+        for arm in ("prefix-cache", "neural"):
+            managers[arm] = ArtifactManager(arm, arm, worker,
+                                            artifact_entries)
     run, directory = _new_run()
     _write_json(os.path.join(directory, "config.json"), {
         "mode": protocol, "seeds": seeds, "backend": backend,
         "input_config_digest": digest,
-        "code_fingerprint": code_fingerprint(), "model_identity": None})
+        "code_fingerprint": code_fingerprint(),
+        "model_identity": model_identity})
     worlds = [(seed, build_world(seed, heldout=heldout)) for seed in seeds]
     # Pre-registration: the benchmark files exist before any arm runs.
     questions_out = [{"seed": seed, "question_id": q["question_id"],
@@ -248,7 +418,8 @@ def _run(seeds, backend, protocol, digest, heldout):
     records = []
     world_lines = []
     for seed, world in worlds:
-        world_records = _run_world(directory, seed, world, arms)
+        world_records = _run_world(directory, seed, world, arms, worker,
+                                   managers)
         ordered = []
         for arm in arms:
             ordered.extend(sorted(world_records[arm],
@@ -266,18 +437,25 @@ def _run(seeds, backend, protocol, digest, heldout):
         questions_sha = hashlib.sha256(handle.read()).hexdigest()
     with open(key_path, "rb") as handle:
         key_sha = hashlib.sha256(handle.read()).hexdigest()
+    costs = _arm_costs(managers, records, arms)
+    comparison_lines, comparison = ([], None)
+    if backend == "weaver":
+        comparison_lines, comparison = _compare_and_verdict(records, seeds,
+                                                            costs)
     _write_json(report + ".tmp", {
         "schema": REPORT_SCHEMA, "run": run, "protocol": protocol,
         "backend": backend, "seeds": seeds, "arms": arms,
         "workloads": list(WORKLOADS), "questions_sha256": questions_sha,
-        "answer_key_sha256": key_sha, "model_identity": None,
-        "records": records, "artifacts": [],
-        "intervals": _intervals(records, arms, seeds), "comparison": None})
+        "answer_key_sha256": key_sha, "model_identity": model_identity,
+        "records": records, "artifacts": artifact_entries,
+        "intervals": _intervals(records, arms, seeds),
+        "comparison": comparison})
     os.replace(report + ".tmp", report)
     header = ("COMPILED %s protocol=%s backend=%s worlds=%d questions=%d"
               % (run, protocol, backend, len(seeds), len(records) // len(arms)))
-    return ([header] + world_lines + _summary(records, arms, len(seeds))
-            + ["REPORT %s" % report])
+    return ([header] + world_lines + _summary(records, arms, len(seeds),
+                                              costs)
+            + comparison_lines + ["REPORT %s" % report])
 
 
 def run_development(seeds, backend="offline"):
