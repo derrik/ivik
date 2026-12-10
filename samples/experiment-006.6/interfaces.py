@@ -129,14 +129,7 @@ class Compiler(nn.Module):
                 for layer in cache.layers]
 
     def assemble(self, artifacts):
-        e = self.e
-        H = len(e.layout.header_ids)
-        parts, offset = [e.header_kv()], H
-        for kv, start in artifacts:
-            n = kv[0][0].shape[2]
-            parts.append([(e.rotate(k, offset - start), v) for k, v in kv])
-            offset += n
-        return e.concat(parts)
+        return self.e.assemble_at(artifacts)
 
     # -- persistence -----------------------------------------------------
     def trainable(self):

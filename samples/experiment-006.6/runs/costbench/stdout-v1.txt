@@ -1,0 +1,27 @@
+b=6 tokens=267 text {"miss_s": 0.0, "hit_ttft_s": 0.042317433981224895, "decode_ms_per_token": 14.970940344937844, "artifact_bytes": 0, "kv_len": 267, "header_bytes": 5308416}
+b=6 tokens=267 prefix {"miss_s": 0.040844984992872924, "hit_ttft_s": 0.01984519197139889, "decode_ms_per_token": 14.969209343689727, "artifact_bytes": 39370752, "kv_len": 267, "header_bytes": 5308416}
+b=6 tokens=267 modular {"miss_s": 0.11849911801982671, "hit_ttft_s": 0.027069819043390453, "decode_ms_per_token": 15.012110436146031, "artifact_bytes": 34062336, "kv_len": 267, "header_bytes": 5308416}
+b=6 tokens=267 modular-learned {"miss_s": 0.1308965379721485, "hit_ttft_s": 0.027130573987960815, "decode_ms_per_token": 14.98917575008818, "artifact_bytes": 34062336, "kv_len": 267, "header_bytes": 5308416}
+b=6 tokens=267 compressed-learned {"miss_s": 0.1323577099828981, "hit_ttft_s": 0.027346341987140477, "decode_ms_per_token": 14.926413281500572, "artifact_bytes": 7077888, "kv_len": 84, "header_bytes": 5308416}
+b=24 tokens=940 text {"miss_s": 0.0, "hit_ttft_s": 0.10609947599004954, "decode_ms_per_token": 15.261855282005854, "artifact_bytes": 0, "kv_len": 940, "header_bytes": 5308416}
+b=24 tokens=940 prefix {"miss_s": 0.11443787202006206, "hit_ttft_s": 0.023474401037674397, "decode_ms_per_token": 15.261844093402033, "artifact_bytes": 138608640, "kv_len": 940, "header_bytes": 5308416}
+b=24 tokens=940 modular {"miss_s": 0.4705004579736851, "hit_ttft_s": 0.055216250999365, "decode_ms_per_token": 15.27760828139435, "artifact_bytes": 133300224, "kv_len": 940, "header_bytes": 5308416}
+b=24 tokens=940 modular-learned {"miss_s": 0.521762871008832, "hit_ttft_s": 0.05521354993106797, "decode_ms_per_token": 15.278287342880503, "artifact_bytes": 133300224, "kv_len": 940, "header_bytes": 5308416}
+b=24 tokens=940 compressed-learned {"miss_s": 0.5274199830018915, "hit_ttft_s": 0.05282930500106886, "decode_ms_per_token": 14.956970688217552, "artifact_bytes": 28311552, "kv_len": 228, "header_bytes": 5308416}
+b=96 tokens=3313 text {"miss_s": 0.0, "hit_ttft_s": 0.37761267798487097, "decode_ms_per_token": 16.564531781114056, "artifact_bytes": 0, "kv_len": 3313, "header_bytes": 5308416}
+b=96 tokens=3313 prefix {"miss_s": 0.3863446739851497, "hit_ttft_s": 0.03453326603630558, "decode_ms_per_token": 16.532369843844208, "artifact_bytes": 488521728, "kv_len": 3313, "header_bytes": 5308416}
+b=96 tokens=3313 modular {"miss_s": 1.8668228220194578, "hit_ttft_s": 0.16631298803258687, "decode_ms_per_token": 16.55472475067654, "artifact_bytes": 483213312, "kv_len": 3313, "header_bytes": 5308416}
+b=96 tokens=3313 modular-learned {"miss_s": 2.100175451952964, "hit_ttft_s": 0.16953068401198834, "decode_ms_per_token": 16.55570037473808, "artifact_bytes": 483213312, "kv_len": 3313, "header_bytes": 5308416}
+b=96 tokens=3313 compressed-learned {"miss_s": 2.1260871929698624, "hit_ttft_s": 0.15720117604359984, "decode_ms_per_token": 15.21320799838577, "artifact_bytes": 113246208, "kv_len": 804, "header_bytes": 5308416}
+b=192 tokens=6603 text {"miss_s": 0.0, "hit_ttft_s": 0.7892852500081062, "decode_ms_per_token": 18.527808499129605, "artifact_bytes": 0, "kv_len": 6603, "header_bytes": 5308416}
+b=192 tokens=6603 prefix {"miss_s": 0.8535881480202079, "hit_ttft_s": 0.05048857699148357, "decode_ms_per_token": 18.51505862578051, "artifact_bytes": 973651968, "kv_len": 6603, "header_bytes": 5308416}
+b=192 tokens=6603 modular {"miss_s": 3.781343047041446, "hit_ttft_s": 0.3677710160263814, "decode_ms_per_token": 18.537629031925462, "artifact_bytes": 968343552, "kv_len": 6603, "header_bytes": 5308416}
+b=192 tokens=6603 modular-learned {"miss_s": 4.399227701011114, "hit_ttft_s": 0.38052615197375417, "decode_ms_per_token": 18.54233187623322, "artifact_bytes": 968343552, "kv_len": 6603, "header_bytes": 5308416}
+b=192 tokens=6603 compressed-learned {"miss_s": 4.320561597007327, "hit_ttft_s": 0.30660075502237305, "decode_ms_per_token": 15.699579531428753, "artifact_bytes": 226492416, "kv_len": 1572, "header_bytes": 5308416}
+b=384 tokens=13130 text {"miss_s": 0.0, "hit_ttft_s": 1.8779051930177957, "decode_ms_per_token": 23.215723031171365, "artifact_bytes": 0, "kv_len": 13130, "header_bytes": 5308416}
+b=384 tokens=13130 prefix {"error": "out of memory"}
+b=384 tokens=13130 modular {"error": "out of memory"}
+b=384 tokens=13130 modular-learned {"error": "out of memory"}
+b=384 tokens=13130 compressed-learned {"error": "out of memory"}
+STREAM {"library": 400, "queries": 1000, "bundle": 24, "distinct_bundles": 1000, "distinct_documents": 400, "arms": {"text": {"compiles": 0, "compile_s": 0.0, "stored_bytes": 0, "answer_ttft_s": 106.09947599004954, "total_to_first_tokens_s": 106.09947599004954}, "prefix": {"compiles": 1000, "compile_s": 114.43787202006206, "stored_bytes": 138608640000, "answer_ttft_s": 23.474401037674397, "total_to_first_tokens_s": 137.91227305773646}, "modular": {"compiles": 400, "compile_s": 7.841674299561419, "stored_bytes": 2221670400.0, "answer_ttft_s": 55.216250999365, "total_to_first_tokens_s": 63.05792529892642}, "modular-learned": {"compiles": 400, "compile_s": 8.696047850147199, "stored_bytes": 2221670400.0, "answer_ttft_s": 55.21354993106797, "total_to_first_tokens_s": 63.90959778121517}, "compressed-learned": {"compiles": 400, "compile_s": 8.790333050031524, "stored_bytes": 471859200.0, "answer_ttft_s": 52.82930500106886, "total_to_first_tokens_s": 61.61963805110038}}}
+BACKBONE unchanged=True

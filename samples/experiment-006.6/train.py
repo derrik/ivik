@@ -1,22 +1,32 @@
 """006.6 training: distil text delivery into a learned knowledge compiler.
 
-    train.py pool MODEL_DIR POOL.pt --worlds 60 [--batch 16]
+    train.py pool MODEL_DIR POOL.pt --worlds 60 [--first-seed 1]
+        [--widths 6,12,24] [--batch 16]
     train.py train MODEL_DIR POOL.pt OUT.pt --kind modular|compressed
         [--rank 16] [--slots 8] [--steps 1500] [--batch 4]
         [--lr 2e-4] [--mem-lr 1e-3] [--seed 0] [--log LOG.jsonl]
+        [--init COMPILER.pt] [--grad-docs 8]
 
 **pool.** Questions come from **train**-split worlds only: train name
 inventory, train templates, seeds 1..N. The teacher is the frozen
 backbone with the bundle delivered as text. Its greedy reply comes from
 batched generation. Its top-32 log-probabilities at every reply position
 come from a teacher-forced pass. Only replies whose final answer is
-correct are kept, and the number dropped is recorded.
+correct are kept, and the number dropped is recorded. With ``--widths``,
+each question's bundle is widened (``suite.widen``) to a width drawn
+from the list by a seeded RNG; the default keeps the 6-document bundle.
 
 **train.** The student is the frozen reader consuming the compiler's
 assembled artifacts, with the teacher's reply teacher-forced. The loss
 is cross-entropy against the teacher's renormalised top-32 distribution
 at every reply position. Only LoRA and memory parameters train; the
 backbone digest is checked before and after.
+
+``--init`` continues from a saved compiler. ``--grad-docs N`` limits
+gradient flow to at most N documents per item: the gold documents first,
+then random others. The remaining documents are compiled by the same
+compiler without gradient. Memory is then bounded for wide bundles, and
+the forward pass is unchanged.
 """
 
 import argparse
@@ -65,13 +75,25 @@ def pool(args):
     e = Engine(args.model_dir)
     digest = e.parameter_digest()
     items = []
-    for seed in range(1, args.worlds + 1):
+    widths = [int(x) for x in args.widths.split(",")] if args.widths \
+        else [0]
+    wrng = random.Random(20261210)
+    for seed in range(args.first_seed, args.first_seed + args.worlds):
         w = suite.build_world(seed, "train")
         for q in w["questions"]:
+            width = wrng.choice(widths)
+            if width:
+                q = suite.widen(w, q, width)
             docs = suite.docs_for(w, q)
             ids, _ = e.bundle_ids(docs)
+            gold = set(q["gold"])
+            if q["workload"] == "reference":
+                gold.add(w["specs"][q["unit"]]["base"])
             items.append({"seed": seed, "id": q["id"],
-                          "workload": q["workload"],
+                          "workload": q["workload"], "width": len(docs),
+                          "gold_index": [i for i, n in
+                                         enumerate(q["delivery"])
+                                         if n in gold],
                           "question": q["question"], "docs": docs,
                           "expected": q["expected"],
                           "prompt": ids + e.layout.question_ids(
@@ -103,14 +125,22 @@ def pool(args):
                    "top_index": top.indices.int().cpu()})
         kept.append(it)
     torch.save({"items": kept, "dropped": dropped, "worlds": args.worlds,
+                "first_seed": args.first_seed, "widths": args.widths,
                 "split": "train", "parameter_sha256": digest,
                 "backbone_unchanged": e.parameter_digest() == digest},
                args.pool)
     print("pool kept=%d dropped=%d" % (len(kept), dropped))
 
 
-def student_loss(e, compiler, item):
-    artifacts = [compiler.compile_doc(d, grad=True) for d in item["docs"]]
+def student_loss(e, compiler, item, grad_docs=0, rng=None):
+    docs = item["docs"]
+    with_grad = set(range(len(docs)))
+    if grad_docs and len(docs) > grad_docs:
+        gold = list(item.get("gold_index", []))[:grad_docs]
+        rest = [i for i in range(len(docs)) if i not in gold]
+        with_grad = set(gold) | set(rng.sample(rest, grad_docs - len(gold)))
+    artifacts = [compiler.compile_doc(d, grad=i in with_grad)
+                 for i, d in enumerate(docs)]
     past = compiler.assemble(artifacts)
     kv_len = past[0][0].shape[2]
     q_ids = e.layout.question_ids(item["question"])
@@ -135,6 +165,13 @@ def train(args):
     data = torch.load(args.pool, map_location="cpu", weights_only=False)
     items = data["items"]
     compiler = Compiler(e, args.kind, rank=args.rank, slots=args.slots)
+    if args.init:
+        state = torch.load(args.init, map_location="cpu")
+        assert state["kind"] == args.kind and state["rank"] == args.rank
+        compiler.lora.load_state_dict({k: v.to(e.device) for k, v in
+                                       state["lora"].items()})
+        if state.get("memory") is not None:
+            compiler.memory.data.copy_(state["memory"].to(e.device))
     groups = [{"params": list(compiler.lora.parameters()), "lr": args.lr}]
     if compiler.memory is not None:
         groups.append({"params": [compiler.memory], "lr": args.mem_lr})
@@ -148,7 +185,8 @@ def train(args):
         batch = rng.sample(items, args.batch)
         try:
             for item in batch:
-                loss = student_loss(e, compiler, item) / args.batch
+                loss = student_loss(e, compiler, item, args.grad_docs,
+                                    rng) / args.batch
                 loss.backward()
                 total += float(loss)
         except torch.OutOfMemoryError:
@@ -180,6 +218,9 @@ def train(args):
             "mem_lr": args.mem_lr, "seed": args.seed,
             "pool_items": len(items), "pool_worlds": data["worlds"],
             "pool_dropped": data["dropped"],
+            "pool_widths": data.get("widths"),
+            "pool_first_seed": data.get("first_seed", 1),
+            "init": args.init, "grad_docs": args.grad_docs,
             "parameters": compiler.parameter_count(),
             "compiler_sha256": compiler.sha256(),
             "parameter_sha256": digest,
@@ -199,6 +240,8 @@ def main():
     p.add_argument("pool")
     p.add_argument("--worlds", type=int, default=60)
     p.add_argument("--batch", type=int, default=16)
+    p.add_argument("--first-seed", type=int, default=1)
+    p.add_argument("--widths", default="")
     t = sub.add_parser("train")
     t.add_argument("model_dir")
     t.add_argument("pool")
@@ -213,6 +256,8 @@ def main():
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--log", default=None)
     t.add_argument("--save-every", type=int, default=0)
+    t.add_argument("--init", default=None)
+    t.add_argument("--grad-docs", type=int, default=0)
     args = parser.parse_args()
     (pool if args.cmd == "pool" else train)(args)
 

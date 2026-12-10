@@ -196,3 +196,89 @@ question.
   test composition beyond the training width;
 - `costbench.py`, to measure miss and hit costs and bytes as the bundle
   grows.
+
+## 2026-12-10: width stress and cost benchmark (dev)
+
+### `runs/dev-wide/`: 24 documents per question
+
+Every delivery is widened with non-gold world documents (`suite.widen`).
+The run uses dev seeds 1-3, n=180.
+
+| Arm | Accuracy | CF follow | Contrast with text, accuracy |
+|---|---|---|---|
+| text | 0.950 | 0.917 | - |
+| modular-learned | 0.817 | 0.772 | −0.133 [−0.250, −0.067] |
+| compressed-learned | 0.072 | 0.083 | −0.878 |
+
+- The CF-follow contrast for modular-learned is −0.144 [−0.200, −0.067].
+- **Induction collapses:** 7/18 against text's 18/18. The compiler was
+  trained only on 6-document bundles, and composition does not
+  extrapolate to 24.
+- **Median TTFT:** text 107 ms, modular-learned 24.5 ms.
+
+### `runs/costbench/` v1 (`costbench-v1.json`)
+
+| Documents | Tokens | Text TTFT | Prefix hit | Modular hit | Prefix miss | Modular miss |
+|---|---|---|---|---|---|---|
+| 24 | 940 | 106 ms | 23 ms | 55 ms | 0.11 s | 0.52 s |
+| 96 | 3,313 | 378 ms | 35 ms | 170 ms | 0.39 s | 2.10 s |
+
+- **Decode** is 15-18.5 ms/token. Compressed is 15.7 against 18.5 at
+  192 documents: less attention over 1,572 rather than 6,603 positions.
+- **At 384 documents** every cached arm ran out of memory.
+- **Stream**: 400-document library, 1,000 questions × 24 documents, no
+  repeated bundle.
+
+  | Arm | Stored | Time to first tokens |
+  |---|---|---|
+  | modular | 2.2 GB | 64 s |
+  | prefix | 139 GB | 138 s |
+  | text | 0 | 106 s |
+
+**Diagnosis.**
+- **Modular hits were slow** because assembly re-rotated each document
+  separately: about 8 small GPU ops per layer per document.
+- **Encoding computed full-vocabulary logits.** `Engine.encode` called
+  the LM head, computing logits for every encoded token and then
+  discarding them. This inflated prefix and training-free modular miss
+  costs, and caused the 384-document out-of-memory error.
+- **There was a redundant copy.** `Engine.cache` cloned tensors that
+  `DynamicCache` copies anyway.
+
+### Engine changes, verified bit-identical
+
+The changes:
+- `encode` runs the base model, without the LM head;
+- `assemble_at` rotates all artifacts in one batched op per layer, with
+  the same fp32 element math;
+- the extra clone is removed.
+
+The check ran on 20 dev questions, 2 of them widened to 24 documents.
+Everything matched the previous code exactly (`torch.equal`):
+- prefix KV;
+- per-document KV;
+- assembly for modular, modular-learned and compressed-learned (20/20
+  each);
+- generated replies.
+
+### Development iteration: width-mixed training (decided before its results)
+
+**Training.**
+- The pool uses train seeds 61-120, a fresh 60 worlds. Each question's
+  delivery is widened to 6, 12 or 24 documents, drawn by a seeded RNG.
+- Training continues from `modular.pt` for 1,000 steps, with the same
+  lr and batch.
+- Gradients flow through at most 6 documents per item: gold first, then
+  random others. The other documents are compiled by the same compiler
+  without gradient.
+- The output is `modular-wide.pt`.
+
+**Selection rule for the held-out modular compiler, fixed now.**
+- `modular-wide` is preregistered if, on dev:
+  - its width-24 accuracy contrast with text (seeds 1-3) has a higher
+    point estimate than modular-learned's −0.133; and
+  - its standard-width accuracy contrast (seeds 1-6) is at least −0.02.
+- Otherwise `modular.pt` is preregistered.
+- Either way, the other compiler's dev numbers are reported.
+
+The compressed compiler is not retrained. It stays a descriptive arm.

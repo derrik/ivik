@@ -82,21 +82,25 @@ class Engine:
         n = len(ids) if embeds is None else embeds.shape[1]
         cache = self.cache(past)
         pos = torch.arange(start, start + n, device=self.device)[None]
+        # The base model only: the KV is all that is kept, so no logits.
         if embeds is None:
-            self.model(input_ids=torch.tensor([ids], device=self.device),
-                       position_ids=pos, past_key_values=cache,
-                       use_cache=True)
+            self.model.model(input_ids=torch.tensor([ids],
+                                                    device=self.device),
+                             position_ids=pos, past_key_values=cache,
+                             use_cache=True)
         else:
-            self.model(inputs_embeds=embeds, position_ids=pos,
-                       past_key_values=cache, use_cache=True)
+            self.model.model(inputs_embeds=embeds, position_ids=pos,
+                             past_key_values=cache, use_cache=True)
         return [(layer.keys[:, :, -n:], layer.values[:, :, -n:])
                 for layer in cache.layers]
 
     def cache(self, past):
+        """A fresh cache holding ``past``. ``DynamicCache`` copies the
+        tensors on construction (``torch.cat``) and never mutates them,
+        so stored artifacts stay intact without an extra clone."""
         if not past:
             return DynamicCache(config=self.model.config)
-        return DynamicCache(ddp_cache_data=[(k.clone(), v.clone())
-                                            for k, v in past])
+        return DynamicCache(ddp_cache_data=[(k, v) for k, v in past])
 
     def rotate(self, k, delta):
         """Re-rotate post-RoPE keys by ``delta`` positions (fp32 math)."""
@@ -137,12 +141,38 @@ class Engine:
     def assemble(self, doc_kvs):
         """Header KV plus per-document KVs re-rotated to bundle offsets."""
         H = len(self.layout.header_ids)
-        parts, offset = [self.header_kv()], H
-        for kv in doc_kvs:
+        return self.assemble_at([(kv, H) for kv in doc_kvs])
+
+    def assemble_at(self, artifacts):
+        """Header KV plus ``(kv, start)`` artifacts, each re-rotated from
+        its encoded position ``start`` to its offset in the bundle.
+
+        Batched: one rotation per layer over all artifacts, with a
+        per-position delta. The fp32 math per element is the same as
+        ``rotate`` (``delta * inv_freq``, cos/sin, then bf16), so the
+        result equals per-artifact rotation and concatenation.
+        """
+        H = len(self.layout.header_ids)
+        header = self.header_kv()
+        if not artifacts:
+            return header
+        deltas, offset = [], H
+        for kv, start in artifacts:
             n = kv[0][0].shape[2]
-            parts.append([(self.rotate(k, offset - H), v) for k, v in kv])
+            deltas.append(torch.full((n,), float(offset - start)))
             offset += n
-        return self.concat(parts)
+        delta = torch.cat(deltas).to(self.device)
+        freqs = delta[:, None] * self.inv_freq[None, :]
+        emb = torch.cat((freqs, freqs), dim=-1)
+        cos, sin = emb.cos(), emb.sin()
+        out = []
+        for i, (hk, hv) in enumerate(header):
+            k = torch.cat([kv[i][0] for kv, _ in artifacts], dim=2)
+            v = torch.cat([kv[i][1] for kv, _ in artifacts], dim=2)
+            kf = k.float()
+            k = (kf * cos + rotate_half(kf) * sin).to(k.dtype)
+            out.append((torch.cat([hk, k], dim=2), torch.cat([hv, v], dim=2)))
+        return out
 
     # -- generation ------------------------------------------------------
     @torch.no_grad()

@@ -1,0 +1,25 @@
+seed 1 done 1167s
+seed 2 done 2345s
+seed 3 done 3555s
+ACCURACY n=180 text=0.950 modular-learned=0.817 compressed-learned=0.072
+  lookup     n= 18 text=18 modular-learned=17 compressed-learned=0
+  rule       n= 18 text=18 modular-learned=15 compressed-learned=2
+  chain      n= 18 text=17 modular-learned=16 compressed-learned=0
+  join       n= 18 text=18 modular-learned=16 compressed-learned=0
+  reference  n= 18 text=17 modular-learned=16 compressed-learned=2
+  procedure  n= 18 text=13 modular-learned=11 compressed-learned=0
+  conflict   n= 18 text=16 modular-learned=14 compressed-learned=1
+  induction  n= 18 text=18 modular-learned=7 compressed-learned=0
+  aggregate  n= 18 text=18 modular-learned=17 compressed-learned=1
+  revision   n= 18 text=18 modular-learned=18 compressed-learned=7
+COUNTERFACTUAL n=180 follow text=0.917 modular-learned=0.772 compressed-learned=0.083 | original text=0.000 modular-learned=0.000 compressed-learned=0.006
+CONTRAST modular-learned-text accuracy -0.133 [-0.250, -0.067]
+CONTRAST modular-learned-text follow   -0.144 [-0.200, -0.067]
+CONTRAST compressed-learned-text accuracy -0.878 [-0.917, -0.850]
+CONTRAST compressed-learned-text follow   -0.833 [-0.850, -0.817]
+TIMING text ttft_median=107.1ms gen_mean=3.55s kv_len_mean=0
+TIMING modular-learned ttft_median=24.5ms gen_mean=3.33s kv_len_mean=864
+TIMING compressed-learned ttft_median=20.7ms gen_mean=2.81s kv_len_mean=228
+ARTIFACTS compressed-learned compiles=99 compile_s=2.22 bytes_per_world=38.9MB
+ARTIFACTS modular-learned compiles=99 compile_s=2.30 bytes_per_world=163.8MB
+BACKBONE unchanged=True
