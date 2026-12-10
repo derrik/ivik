@@ -1,0 +1,30 @@
+seed 1 done 975s
+seed 2 done 2017s
+seed 3 done 3096s
+seed 4 done 4137s
+seed 5 done 5189s
+seed 6 done 6229s
+ACCURACY n=360 none=0.003 text=0.983 prefix=0.986 modular=0.239 symbolic=1.000
+  lookup     n= 36 none=0 text=36 prefix=36 modular=20 symbolic=36
+  rule       n= 36 none=0 text=36 prefix=36 modular=3 symbolic=36
+  chain      n= 36 none=0 text=36 prefix=36 modular=0 symbolic=36
+  join       n= 36 none=0 text=36 prefix=36 modular=6 symbolic=36
+  reference  n= 36 none=0 text=34 prefix=34 modular=0 symbolic=36
+  procedure  n= 36 none=1 text=35 prefix=35 modular=3 symbolic=36
+  conflict   n= 36 none=0 text=36 prefix=35 modular=8 symbolic=36
+  induction  n= 36 none=0 text=33 prefix=35 modular=6 symbolic=36
+  aggregate  n= 36 none=0 text=36 prefix=36 modular=34 symbolic=36
+  revision   n= 36 none=0 text=36 prefix=36 modular=6 symbolic=36
+COUNTERFACTUAL n=358 follow text=0.989 modular=0.221 | original text=0.000 modular=0.000
+AGREEMENT prefix text answers=356/360 replies=214/360
+CONTRAST prefix-text accuracy +0.003 [-0.006, +0.011]
+CONTRAST modular-text accuracy -0.744 [-0.767, -0.722]
+CONTRAST modular-text follow   -0.768 [-0.792, -0.744]
+TIMING none ttft_median=19.9ms gen_mean=2.11s kv_len_mean=0
+TIMING text ttft_median=44.5ms gen_mean=2.97s kv_len_mean=0
+TIMING prefix ttft_median=20.0ms gen_mean=2.92s kv_len_mean=253
+TIMING modular ttft_median=20.0ms gen_mean=3.18s kv_len_mean=253
+ARTIFACTS modular compiles=198 compile_s=3.95 bytes_per_world=164.1MB
+ARTIFACTS prefix compiles=360 compile_s=13.01 bytes_per_world=2234.9MB
+BACKBONE unchanged=True
+exit 0

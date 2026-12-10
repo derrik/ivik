@@ -1,0 +1,21 @@
+== qwen3-4b-instruct-2507-v2 21:27:02
+arm text done 338s
+ARM none aggregate=0.000 chain=0.000 conflict=0.000 induction=0.000 join=0.000 lookup=0.000 overall=0.003 procedure=0.028 reference=0.000 revision=0.000 rule=0.000
+ARM text aggregate=1.000 chain=1.000 conflict=1.000 induction=0.917 join=1.000 lookup=1.000 overall=0.986 procedure=1.000 reference=0.944 revision=1.000 rule=1.000
+UNPARSED 25/720  mean_reply_tokens=167  elapsed=338s  peak_vram=10.6GB
+== qwen3-4b-instruct-2507-legacy 21:32:47
+arm text done 185s
+ARM none composition=0.000 conflict=0.000 induction=0.000 overall=0.000 procedural-execution=0.000 revision=0.000 rule-application=0.000
+ARM text composition=1.000 conflict=1.000 induction=0.146 overall=0.858 procedural-execution=1.000 revision=1.000 rule-application=1.000
+UNPARSED 81/576  mean_reply_tokens=231  elapsed=185s  peak_vram=10.4GB
+== qwen3.5-4b-v2 21:35:56
+arm text done 736s
+ARM none aggregate=0.000 chain=0.000 conflict=0.000 induction=0.000 join=0.000 lookup=0.000 overall=0.000 procedure=0.000 reference=0.000 revision=0.000 rule=0.000
+ARM text aggregate=1.000 chain=1.000 conflict=1.000 induction=0.750 join=1.000 lookup=1.000 overall=0.972 procedure=0.972 reference=1.000 revision=1.000 rule=1.000
+UNPARSED 166/720  mean_reply_tokens=359  elapsed=736s  peak_vram=10.4GB
+== qwen3.5-4b-legacy 21:48:21
+arm text done 497s
+ARM none composition=0.000 conflict=0.000 induction=0.000 overall=0.000 procedural-execution=0.000 revision=0.000 rule-application=0.000
+ARM text composition=1.000 conflict=1.000 induction=0.833 overall=0.972 procedural-execution=1.000 revision=1.000 rule-application=1.000
+UNPARSED 175/576  mean_reply_tokens=426  elapsed=497s  peak_vram=9.8GB
+== gemma-4-e4b-it-v2 21:56:46

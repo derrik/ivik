@@ -1,0 +1,26 @@
+qwen3-14b-v2                     text all      n= 60 overall=0.850 aggregate=1.00 chain=1.00 conflict=0.33 induction=0.17 join=1.00 lookup=1.00 procedure=1.00 reference=1.00 revision=1.00 rule=1.00 unparsed=0 GATE=fail
+qwen3-14b-v2                     text seeds1-3 n= 60 overall=0.850 aggregate=1.00 chain=1.00 conflict=0.33 induction=0.17 join=1.00 lookup=1.00 procedure=1.00 reference=1.00 revision=1.00 rule=1.00 unparsed=0 GATE=fail
+qwen3-14b-v2                     elapsed=1069s peak_vram=12.4GB devices=['0', 'cpu']
+qwen3-4b-instruct-2507-legacy    none all      n=288 overall=0.000 composition=0.00 conflict=0.00 induction=0.00 procedural-execution=0.00 revision=0.00 rule-application=0.00 unparsed=40
+qwen3-4b-instruct-2507-legacy    none seeds1-3 n=108 overall=0.000 composition=0.00 conflict=0.00 induction=0.00 procedural-execution=0.00 revision=0.00 rule-application=0.00 unparsed=15
+qwen3-4b-instruct-2507-legacy    text all      n=288 overall=0.858 composition=1.00 conflict=1.00 induction=0.15 procedural-execution=1.00 revision=1.00 rule-application=1.00 unparsed=41
+qwen3-4b-instruct-2507-legacy    text seeds1-3 n=108 overall=0.852 composition=1.00 conflict=1.00 induction=0.11 procedural-execution=1.00 revision=1.00 rule-application=1.00 unparsed=16
+qwen3-4b-instruct-2507-legacy    elapsed=185s peak_vram=10.4GB devices=['cuda']
+qwen3-4b-instruct-2507-v2        none all      n=360 overall=0.003 aggregate=0.00 chain=0.00 conflict=0.00 induction=0.00 join=0.00 lookup=0.00 procedure=0.03 reference=0.00 revision=0.00 rule=0.00 unparsed=22
+qwen3-4b-instruct-2507-v2        none seeds1-3 n=180 overall=0.000 aggregate=0.00 chain=0.00 conflict=0.00 induction=0.00 join=0.00 lookup=0.00 procedure=0.00 reference=0.00 revision=0.00 rule=0.00 unparsed=12
+qwen3-4b-instruct-2507-v2        text all      n=360 overall=0.986 aggregate=1.00 chain=1.00 conflict=1.00 induction=0.92 join=1.00 lookup=1.00 procedure=1.00 reference=0.94 revision=1.00 rule=1.00 unparsed=3 GATE=pass
+qwen3-4b-instruct-2507-v2        text seeds1-3 n=180 overall=0.989 aggregate=1.00 chain=1.00 conflict=1.00 induction=0.94 join=1.00 lookup=1.00 procedure=1.00 reference=0.94 revision=1.00 rule=1.00 unparsed=1 GATE=pass
+qwen3-4b-instruct-2507-v2        elapsed=338s peak_vram=10.6GB devices=['cuda']
+qwen3-8b-v2                      text all      n=180 overall=0.933 aggregate=1.00 chain=0.89 conflict=1.00 induction=0.44 join=1.00 lookup=1.00 procedure=1.00 reference=1.00 revision=1.00 rule=1.00 unparsed=1 GATE=fail
+qwen3-8b-v2                      text seeds1-3 n=180 overall=0.933 aggregate=1.00 chain=0.89 conflict=1.00 induction=0.44 join=1.00 lookup=1.00 procedure=1.00 reference=1.00 revision=1.00 rule=1.00 unparsed=1 GATE=fail
+qwen3-8b-v2                      elapsed=1871s peak_vram=13.7GB devices=['0', 'cpu']
+qwen3.5-4b-legacy                none all      n=288 overall=0.000 composition=0.00 conflict=0.00 induction=0.00 procedural-execution=0.00 revision=0.00 rule-application=0.00 unparsed=167
+qwen3.5-4b-legacy                none seeds1-3 n=108 overall=0.000 composition=0.00 conflict=0.00 induction=0.00 procedural-execution=0.00 revision=0.00 rule-application=0.00 unparsed=67
+qwen3.5-4b-legacy                text all      n=288 overall=0.972 composition=1.00 conflict=1.00 induction=0.83 procedural-execution=1.00 revision=1.00 rule-application=1.00 unparsed=8
+qwen3.5-4b-legacy                text seeds1-3 n=108 overall=0.972 composition=1.00 conflict=1.00 induction=0.83 procedural-execution=1.00 revision=1.00 rule-application=1.00 unparsed=3
+qwen3.5-4b-legacy                elapsed=497s peak_vram=9.8GB devices=['cuda']
+qwen3.5-4b-v2                    none all      n=360 overall=0.000 aggregate=0.00 chain=0.00 conflict=0.00 induction=0.00 join=0.00 lookup=0.00 procedure=0.00 reference=0.00 revision=0.00 rule=0.00 unparsed=156
+qwen3.5-4b-v2                    none seeds1-3 n=180 overall=0.000 aggregate=0.00 chain=0.00 conflict=0.00 induction=0.00 join=0.00 lookup=0.00 procedure=0.00 reference=0.00 revision=0.00 rule=0.00 unparsed=74
+qwen3.5-4b-v2                    text all      n=360 overall=0.972 aggregate=1.00 chain=1.00 conflict=1.00 induction=0.75 join=1.00 lookup=1.00 procedure=0.97 reference=1.00 revision=1.00 rule=1.00 unparsed=10 GATE=pass
+qwen3.5-4b-v2                    text seeds1-3 n=180 overall=0.972 aggregate=1.00 chain=1.00 conflict=1.00 induction=0.78 join=1.00 lookup=1.00 procedure=0.94 reference=1.00 revision=1.00 rule=1.00 unparsed=5 GATE=pass
+qwen3.5-4b-v2                    elapsed=736s peak_vram=10.4GB devices=['cuda']
