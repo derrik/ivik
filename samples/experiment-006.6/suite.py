@@ -339,6 +339,29 @@ def docs_for(world, q):
     return [current[n] for n in q["delivery"]]
 
 
+def widen(world, q, width):
+    """``q`` with its delivery widened to ``width`` documents.
+
+    The original delivery keeps its relative order. Further world
+    documents, none of them gold, are drawn and inserted at random
+    positions, from a fixed per-question seed. Answers do not change:
+    every added document is named and differs from those the question
+    asks about. Widening is a length and composition stress, used only
+    in evaluation (training bundles always hold 6 documents).
+    """
+    delivery = list(q["delivery"])
+    if width <= len(delivery):
+        return dict(q)
+    rng = random.Random(int(hashlib.sha256(
+        ("wide|%s|%d|%s|%d" % (world["split"], world["seed"], q["id"],
+                               width)).encode()).hexdigest(), 16))
+    pool = sorted(n for n in world["documents"] if n not in delivery)
+    extra = rng.sample(pool, min(width - len(delivery), len(pool)))
+    for name in extra:
+        delivery.insert(rng.randint(0, len(delivery)), name)
+    return dict(q, delivery=delivery)
+
+
 def counterfactual(world, q, rng_seed=0):
     """``(docs, expected)`` with the gold constants changed.
 

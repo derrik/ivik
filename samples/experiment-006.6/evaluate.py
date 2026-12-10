@@ -3,7 +3,7 @@
     evaluate.py MODEL_DIR OUT_JSON --split dev|heldout --seeds 1,2,...
         [--arms none,text,prefix,modular,symbolic]
         [--cf text,modular] [--interface NAME=KIND:PATH ...]
-        [--templates SPLIT] [--max-new 768]
+        [--templates SPLIT] [--max-new 768] [--width N]
 
 Every question is answered by every arm, from the same token layout (see
 ``engine.py``). For each world it records:
@@ -17,6 +17,10 @@ Every question is answered by every arm, from the same token layout (see
   - modular artifacts are keyed by document text;
   - a revision invalidates exactly the artifacts whose text changed.
 - **artifact bytes and compile time.**
+
+``--width N`` widens every delivery to N documents with further
+non-gold world documents (``suite.widen``). This is a long-knowledge
+and composition stress; counterfactual edits use the widened bundle.
 
 The JSON is rewritten after every world. At the end, the parameter
 digest is checked against the digest taken at start.
@@ -142,6 +146,7 @@ def main():
     parser.add_argument("--cf", default="text,modular")
     parser.add_argument("--interface", action="append", default=[])
     parser.add_argument("--max-new", type=int, default=768)
+    parser.add_argument("--width", type=int, default=0)
     args = parser.parse_args()
 
     engine = Engine(args.model_dir)
@@ -152,6 +157,7 @@ def main():
     model_arms = [a for a in arms if a != "symbolic"]
     results = {"model_dir": args.model_dir, "split": args.split,
                "templates": args.templates or args.split,
+               "width": args.width or None,
                "arms": arms, "cf_arms": cf_arms,
                "interfaces": {n: i.identity() for n, i in
                               interfaces.items()},
@@ -163,6 +169,8 @@ def main():
         w = suite.build_world(seed, args.split, args.templates)
         world = World(engine, interfaces)
         for q in w["questions"]:
+            if args.width:
+                q = suite.widen(w, q, args.width)
             docs = suite.docs_for(w, q)
             row = {"seed": seed, "question_id": q["id"],
                    "workload": q["workload"], "phase": q["phase"],

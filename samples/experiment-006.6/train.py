@@ -141,13 +141,26 @@ def train(args):
     opt = torch.optim.AdamW(groups, weight_decay=0.0)
     log = open(args.log, "w") if args.log else None
     t0, smooth = time.time(), None
-    for step in range(1, args.steps + 1):
+    step, oom_skipped = 0, 0
+    while step < args.steps:
         opt.zero_grad(set_to_none=True)
         total = 0.0
-        for item in rng.sample(items, args.batch):
-            loss = student_loss(e, compiler, item) / args.batch
-            loss.backward()
-            total += float(loss)
+        batch = rng.sample(items, args.batch)
+        try:
+            for item in batch:
+                loss = student_loss(e, compiler, item) / args.batch
+                loss.backward()
+                total += float(loss)
+        except torch.OutOfMemoryError:
+            # Discard the whole step: no partial gradients are applied.
+            loss = None
+            opt.zero_grad(set_to_none=True)
+            torch.cuda.empty_cache()
+            oom_skipped += 1
+            print("step %d discarded: out of memory (%d so far)" % (
+                step + 1, oom_skipped), flush=True)
+            continue
+        step += 1
         torch.nn.utils.clip_grad_norm_(compiler.trainable(), 1.0)
         opt.step()
         smooth = total if smooth is None else 0.98 * smooth + 0.02 * total
@@ -171,7 +184,8 @@ def train(args):
             "compiler_sha256": compiler.sha256(),
             "parameter_sha256": digest,
             "backbone_unchanged": e.parameter_digest() == digest,
-            "elapsed_s": time.time() - t0, "final_smooth_loss": smooth}
+            "elapsed_s": time.time() - t0, "final_smooth_loss": smooth,
+            "oom_skipped_steps": oom_skipped}
     with open(args.out + ".json", "w") as handle:
         json.dump(meta, handle, indent=1)
     print(json.dumps(meta))

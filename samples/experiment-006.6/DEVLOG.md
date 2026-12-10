@@ -93,3 +93,106 @@ total, at about 3 s per question for every arm.
 
 The development evaluation is on dev seeds 1-6 (unseen names, unseen
 templates), against text, modular and an untrained-compressed control.
+
+## 2026-12-10: training runs
+
+**Pool.**
+- 60 train worlds gave 3,600 questions. The teacher (text delivery)
+  answered 3,532 correctly; 68 were dropped.
+- Batched greedy generation took 2,169 s.
+
+**Modular compiler.**
+- 1,500 steps in 2,550 s.
+- Smoothed loss fell from 0.209 at step 50 to 0.106.
+- The backbone was unchanged.
+- Compiler sha256 `5a9459d5…`.
+
+**Compressed compiler, attempt 1: failed.**
+- It ran out of GPU memory in `loss.backward()` at step 715 of 1,500,
+  when the smoothed loss was 0.217.
+- The allocator log shows 674 MB reserved but unallocated against a
+  396 MB request. That points to fragmentation. 472 MB is held by the
+  workbench API, which stays up.
+- Its logs and step-500 checkpoint are kept in
+  `$H/logs/compressed-attempt1/`. None of its weights are used.
+
+**Change after the failure.** This is a robustness change, not a
+setting change.
+- `train.py` now discards a whole step if it runs out of memory: no
+  partial gradients are applied, and the batch draw is not repeated.
+- It counts such steps in `oom_skipped_steps`.
+- The pipeline sets `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+- The modular run used the earlier `train.py`. Any out-of-memory error
+  would have stopped that run, so it had no discarded steps.
+- Compressed training restarted from scratch with the same settings and
+  seed.
+
+**Compressed compiler, attempt 2.**
+- 1,500 steps in 2,578 s, with no discarded steps.
+- Smoothed loss reached 0.188, against modular's 0.106.
+- The backbone was unchanged.
+- Compiler sha256 `49e0af40…`.
+
+**Artifacts.** Stored in `$H`, not in git: the compiler weights are
+47 MB each. File sha256s are in `runs/dev-learned/artifacts.sha256`:
+- `pool.pt`: `b1c5e909…`
+- `modular.pt`: `e5a526e8…`
+- `compressed.pt`: `454b1e3b…`
+
+## 2026-12-10: learned compilers on dev (`runs/dev-learned/`)
+
+**Setup.**
+- Dev seeds 1-6, n=360: unseen names, unseen templates.
+- Code is at the digests in `code.sha256`; `evaluate.py` is `808f02d4…`
+  (as committed in `17a21911`).
+
+| Arm | Accuracy | CF follow (n=358) | KV per question | Artifact bytes per world |
+|---|---|---|---|---|
+| text | 0.983 | 0.983 | 253 (prefill) | - |
+| modular, training-free | 0.239 | - | 253 | 164 MB |
+| **modular-learned** | **0.981** | **0.961** | 253 | 164 MB |
+| compressed-learned (8 slots) | 0.344 | 0.288 | 84 | 38.9 MB |
+| compressed, untrained | 0.003 | 0.000 | 84 | 38.9 MB |
+
+No arm ever answered the pre-edit value, except one untrained answer.
+
+**Contrasts against text**, world-cluster bootstrap (seed 20261210):
+- modular-learned, accuracy: −0.003 [−0.019, +0.014];
+- modular-learned, CF follow: −0.022 [−0.042, −0.006];
+- compressed-learned, accuracy: −0.639 [−0.669, −0.600];
+- compressed-learned, CF follow: −0.696 [−0.738, −0.652].
+
+**Learned modular.** Training recovers the collapse of independent
+encoding: from 0.239 to 0.981. On dev accuracy, no difference from text
+is detectable; this is not a demonstration of equivalence. Answers agree
+with text on 349/360.
+- **The 7 misses:**
+  - 2 induction replies hit the 768-token cap before the answer line;
+  - 2 conflict replies misbound a source's unit name, e.g. reading
+    "Source sevik states: unit lenuk" as "unit pusus";
+  - 2 procedure replies; text was also wrong on one of them;
+  - 1 aggregate reply.
+- **Counterfactual follow** is lower than text's by a small amount, and
+  the interval excludes 0. The 14 failures are spread across reference,
+  procedure, induction and conflict.
+
+**Compressed with 8 slots** holds unit rules (rule 22/36,
+conflict 25/36, revision 26/36). It loses 14-row registries almost
+entirely (lookup 1/36, join 1/36, aggregate 2/36): 8 slots cannot carry
+14 name/value pairs at this training budget. The untrained control
+at 0.003 shows that what compressed carries is learned.
+
+**Timing.** Median TTFT:
+- text 44.5 ms;
+- every cached arm 19-20 ms.
+
+At about 253 knowledge tokens, decode dominates, at 2.6-3.2 s per
+question.
+
+**Integrity.** The backbone was unchanged across the whole evaluation.
+
+**Next, still development:**
+- the 24-document widened delivery on dev seeds 1-3 (`--width 24`), to
+  test composition beyond the training width;
+- `costbench.py`, to measure miss and hit costs and bytes as the bundle
+  grows.
