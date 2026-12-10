@@ -1,0 +1,9366 @@
+{
+ "heldout": true,
+ "configs": [
+  {
+   "name": "untrained-8-15",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "path": "",
+   "adapter_sha256": null
+  },
+  {
+   "name": "adapted-8-15",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "path": "/home/derrik/.local/share/ivik/exp0065/adapter-8-15.pt",
+   "adapter_sha256": "741464ebfce62130272f581f4cbafb3b9b7ffdd0b3c2283a9a474caefb8a4d28"
+  },
+  {
+   "name": "adapted-all",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "path": "/home/derrik/.local/share/ivik/exp0065/adapter-all.pt",
+   "adapter_sha256": "935b2dce5cc8ffc7f7294ff8eb20f659fe4b212b965d0ae345d70de2f8bdb9b1"
+  }
+ ],
+ "questions": [
+  {
+   "seed": 2980488,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "121",
+   "answers": {
+    "text": "121",
+    "none": "241",
+    "untrained-8-15": "241",
+    "adapted-8-15": "121",
+    "adapted-all": "121"
+   },
+   "counterfactual": {
+    "expected": "297",
+    "answers": {
+     "text": "297",
+     "untrained-8-15": "241",
+     "adapted-8-15": "297",
+     "adapted-all": "297"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "374",
+   "answers": {
+    "text": "374",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "374",
+    "adapted-all": "374"
+   },
+   "counterfactual": {
+    "expected": "246",
+    "answers": {
+     "text": "246",
+     "untrained-8-15": "253",
+     "adapted-8-15": "246",
+     "adapted-all": "246"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "264",
+   "answers": {
+    "text": "264",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "264",
+    "adapted-all": "264"
+   },
+   "counterfactual": {
+    "expected": "198",
+    "answers": {
+     "text": "198",
+     "untrained-8-15": "265",
+     "adapted-8-15": "208",
+     "adapted-all": "198"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "139",
+   "answers": {
+    "text": "139",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "139",
+    "adapted-all": "139"
+   },
+   "counterfactual": {
+    "expected": "342",
+    "answers": {
+     "text": "342",
+     "untrained-8-15": "277",
+     "adapted-8-15": "364",
+     "adapted-all": "342"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "428",
+   "answers": {
+    "text": "428",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "436",
+    "adapted-all": "428"
+   },
+   "counterfactual": {
+    "expected": "282",
+    "answers": {
+     "text": "282",
+     "untrained-8-15": "289",
+     "adapted-8-15": "282",
+     "adapted-all": "282"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "300",
+   "answers": {
+    "text": "299",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "299",
+    "adapted-all": "299"
+   },
+   "counterfactual": {
+    "expected": "225",
+    "answers": {
+     "text": "225",
+     "untrained-8-15": "299",
+     "adapted-8-15": "225",
+     "adapted-all": "225"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "134",
+   "answers": {
+    "text": "261",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "261",
+    "adapted-all": "261"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "142",
+   "answers": {
+    "text": "277",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "277",
+    "adapted-all": "277"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "150",
+   "answers": {
+    "text": "293",
+    "none": "293",
+    "untrained-8-15": "293",
+    "adapted-8-15": "293",
+    "adapted-all": "293"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "158",
+   "answers": {
+    "text": "309",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "309",
+    "adapted-all": "309"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "166",
+   "answers": {
+    "text": "325",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "325",
+    "adapted-all": "325"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "174",
+   "answers": {
+    "text": "341",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "341",
+    "adapted-all": "341"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "844",
+   "answers": {
+    "text": "278",
+    "none": "55",
+    "untrained-8-15": "229",
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": {
+    "expected": "783",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "229",
+     "adapted-8-15": "1541",
+     "adapted-all": "119"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "874",
+   "answers": {
+    "text": "295",
+    "none": "57",
+    "untrained-8-15": "240",
+    "adapted-8-15": "295",
+    "adapted-all": "295"
+   },
+   "counterfactual": {
+    "expected": "811",
+    "answers": {
+     "text": "123",
+     "untrained-8-15": "237",
+     "adapted-8-15": "461",
+     "adapted-all": "123"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "904",
+   "answers": {
+    "text": null,
+    "none": "672",
+    "untrained-8-15": null,
+    "adapted-8-15": "305",
+    "adapted-all": "305"
+   },
+   "counterfactual": {
+    "expected": "839",
+    "answers": {
+     "text": null,
+     "untrained-8-15": null,
+     "adapted-8-15": "1652",
+     "adapted-all": "127"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "934",
+   "answers": {
+    "text": null,
+    "none": "61",
+    "untrained-8-15": "253",
+    "adapted-8-15": "930",
+    "adapted-all": "315"
+   },
+   "counterfactual": {
+    "expected": "867",
+    "answers": {
+     "text": "438",
+     "untrained-8-15": "253",
+     "adapted-8-15": "1711",
+     "adapted-all": "131"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "964",
+   "answers": {
+    "text": "318",
+    "none": "630",
+    "untrained-8-15": null,
+    "adapted-8-15": "325",
+    "adapted-all": "318"
+   },
+   "counterfactual": {
+    "expected": "895",
+    "answers": {
+     "text": "138",
+     "untrained-8-15": null,
+     "adapted-8-15": "443",
+     "adapted-all": "135"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "994",
+   "answers": {
+    "text": "340",
+    "none": null,
+    "untrained-8-15": "269",
+    "adapted-8-15": "1003",
+    "adapted-all": "335"
+   },
+   "counterfactual": {
+    "expected": "923",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "269",
+     "adapted-8-15": "1839",
+     "adapted-all": "139"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "144",
+   "answers": {
+    "text": "144",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "144",
+    "adapted-all": "144"
+   },
+   "counterfactual": {
+    "expected": "341",
+    "answers": {
+     "text": "341",
+     "untrained-8-15": "281",
+     "adapted-8-15": "341",
+     "adapted-all": "341"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "154",
+   "answers": {
+    "text": "154",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "154",
+    "adapted-all": "154"
+   },
+   "counterfactual": {
+    "expected": "366",
+    "answers": {
+     "text": "366",
+     "untrained-8-15": "299",
+     "adapted-8-15": "366",
+     "adapted-all": "366"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "164",
+   "answers": {
+    "text": "164",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "164",
+    "adapted-all": "164"
+   },
+   "counterfactual": {
+    "expected": "391",
+    "answers": {
+     "text": "391",
+     "untrained-8-15": "321",
+     "adapted-8-15": "391",
+     "adapted-all": "391"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "261",
+   "answers": {
+    "text": "261",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "261",
+    "adapted-all": "261"
+   },
+   "counterfactual": {
+    "expected": "416",
+    "answers": {
+     "text": "416",
+     "untrained-8-15": "341",
+     "adapted-8-15": "416",
+     "adapted-all": "416"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "276",
+   "answers": {
+    "text": "276",
+    "none": "361",
+    "untrained-8-15": "361",
+    "adapted-8-15": "276",
+    "adapted-all": "276"
+   },
+   "counterfactual": {
+    "expected": "441",
+    "answers": {
+     "text": "441",
+     "untrained-8-15": "361",
+     "adapted-8-15": "441",
+     "adapted-all": "441"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "291",
+   "answers": {
+    "text": "291",
+    "none": "381",
+    "untrained-8-15": "381",
+    "adapted-8-15": "291",
+    "adapted-all": "291"
+   },
+   "counterfactual": {
+    "expected": "466",
+    "answers": {
+     "text": "466",
+     "untrained-8-15": "381",
+     "adapted-8-15": "466",
+     "adapted-all": "466"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "360",
+   "answers": {
+    "text": "360",
+    "none": "249",
+    "untrained-8-15": "249",
+    "adapted-8-15": "360",
+    "adapted-all": "360"
+   },
+   "counterfactual": {
+    "expected": "549",
+    "answers": {
+     "text": "551",
+     "untrained-8-15": "249",
+     "adapted-8-15": "558",
+     "adapted-all": "558"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "378",
+   "answers": {
+    "text": "380",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "380",
+    "adapted-all": "380"
+   },
+   "counterfactual": {
+    "expected": "576",
+    "answers": {
+     "text": "579",
+     "untrained-8-15": "261",
+     "adapted-8-15": "576",
+     "adapted-all": "579"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "396",
+   "answers": {
+    "text": "396",
+    "none": "273",
+    "untrained-8-15": "273",
+    "adapted-8-15": "396",
+    "adapted-all": "396"
+   },
+   "counterfactual": {
+    "expected": "603",
+    "answers": {
+     "text": "647",
+     "untrained-8-15": "273",
+     "adapted-8-15": "645",
+     "adapted-all": "639"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "414",
+   "answers": {
+    "text": "416",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "416",
+    "adapted-all": "416"
+   },
+   "counterfactual": {
+    "expected": "630",
+    "answers": {
+     "text": "639",
+     "untrained-8-15": "285",
+     "adapted-8-15": "639",
+     "adapted-all": "639"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "432",
+   "answers": {
+    "text": "434",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "434",
+    "adapted-all": "434"
+   },
+   "counterfactual": {
+    "expected": "657",
+    "answers": {
+     "text": "701",
+     "untrained-8-15": "297",
+     "adapted-8-15": "666",
+     "adapted-all": "708"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "450",
+   "answers": {
+    "text": "452",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "452",
+    "adapted-all": "452"
+   },
+   "counterfactual": {
+    "expected": "684",
+    "answers": {
+     "text": "736",
+     "untrained-8-15": "309",
+     "adapted-8-15": "693",
+     "adapted-all": "736"
+    }
+   }
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "160",
+   "answers": {
+    "text": "321",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "321",
+    "adapted-all": "321"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "592",
+   "answers": {
+    "text": "345",
+    "none": "345",
+    "untrained-8-15": "177",
+    "adapted-8-15": "345",
+    "adapted-all": "345"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "184",
+   "answers": {
+    "text": "369",
+    "none": "369",
+    "untrained-8-15": "369",
+    "adapted-8-15": "369",
+    "adapted-all": "369"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "676",
+   "answers": {
+    "text": "393",
+    "none": "393",
+    "untrained-8-15": "393",
+    "adapted-8-15": "393",
+    "adapted-all": "393"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "208",
+   "answers": {
+    "text": "417",
+    "none": "417",
+    "untrained-8-15": "417",
+    "adapted-8-15": "417",
+    "adapted-all": "417"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 2980488,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "760",
+   "answers": {
+    "text": "441",
+    "none": "441",
+    "untrained-8-15": "441",
+    "adapted-8-15": "441",
+    "adapted-all": "441"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "140",
+   "answers": {
+    "text": "140",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "140",
+    "adapted-all": "140"
+   },
+   "counterfactual": {
+    "expected": "471",
+    "answers": {
+     "text": "481",
+     "untrained-8-15": "277",
+     "adapted-8-15": "337",
+     "adapted-all": "481"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "357",
+   "answers": {
+    "text": "357",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "364",
+    "adapted-all": "357"
+   },
+   "counterfactual": {
+    "expected": "422",
+    "answers": {
+     "text": "422",
+     "untrained-8-15": "289",
+     "adapted-8-15": "424",
+     "adapted-all": "422"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "517",
+   "answers": {
+    "text": "517",
+    "none": "301",
+    "untrained-8-15": "301",
+    "adapted-8-15": "516",
+    "adapted-all": "517"
+   },
+   "counterfactual": {
+    "expected": "594",
+    "answers": {
+     "text": "594",
+     "untrained-8-15": "299",
+     "adapted-8-15": "594",
+     "adapted-all": "598"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "158",
+   "answers": {
+    "text": "158",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "158",
+    "adapted-all": "158"
+   },
+   "counterfactual": {
+    "expected": "534",
+    "answers": {
+     "text": "534",
+     "untrained-8-15": "313",
+     "adapted-8-15": "534",
+     "adapted-all": "534"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "402",
+   "answers": {
+    "text": "392",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "409",
+    "adapted-all": "392"
+   },
+   "counterfactual": {
+    "expected": "476",
+    "answers": {
+     "text": "480",
+     "untrained-8-15": "325",
+     "adapted-8-15": "480",
+     "adapted-all": "480"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "580",
+   "answers": {
+    "text": "570",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "579",
+    "adapted-all": "580"
+   },
+   "counterfactual": {
+    "expected": "666",
+    "answers": {
+     "text": "666",
+     "untrained-8-15": "337",
+     "adapted-8-15": "666",
+     "adapted-all": "666"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "237",
+   "answers": {
+    "text": "297",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "297",
+    "adapted-all": "297"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "249",
+   "answers": {
+    "text": "313",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "313",
+    "adapted-all": "313"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "261",
+   "answers": {
+    "text": "329",
+    "none": "329",
+    "untrained-8-15": "329",
+    "adapted-8-15": "329",
+    "adapted-all": "329"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "273",
+   "answers": {
+    "text": "345",
+    "none": "345",
+    "untrained-8-15": "345",
+    "adapted-8-15": "345",
+    "adapted-all": "345"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "285",
+   "answers": {
+    "text": "361",
+    "none": "361",
+    "untrained-8-15": "361",
+    "adapted-8-15": "361",
+    "adapted-all": "361"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "297",
+   "answers": {
+    "text": "377",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": null,
+    "adapted-all": "377"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1573",
+   "answers": {
+    "text": "262",
+    "none": "64",
+    "untrained-8-15": "253",
+    "adapted-8-15": "262",
+    "adapted-all": "262"
+   },
+   "counterfactual": {
+    "expected": "5213",
+    "answers": {
+     "text": "585",
+     "untrained-8-15": "257",
+     "adapted-8-15": "330",
+     "adapted-all": "578"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1621",
+   "answers": {
+    "text": null,
+    "none": null,
+    "untrained-8-15": "273",
+    "adapted-8-15": "270",
+    "adapted-all": "270"
+   },
+   "counterfactual": {
+    "expected": "5375",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "279",
+     "adapted-8-15": "6021",
+     "adapted-all": "602"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1669",
+   "answers": {
+    "text": null,
+    "none": "68",
+    "untrained-8-15": null,
+    "adapted-8-15": "278",
+    "adapted-all": "278"
+   },
+   "counterfactual": {
+    "expected": "5537",
+    "answers": {
+     "text": "637",
+     "untrained-8-15": null,
+     "adapted-8-15": "350",
+     "adapted-all": "637"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1717",
+   "answers": {
+    "text": "286",
+    "none": null,
+    "untrained-8-15": "289",
+    "adapted-8-15": "286",
+    "adapted-all": "286"
+   },
+   "counterfactual": {
+    "expected": "5699",
+    "answers": {
+     "text": "5709",
+     "untrained-8-15": null,
+     "adapted-8-15": "360",
+     "adapted-all": "643"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1765",
+   "answers": {
+    "text": null,
+    "none": "720",
+    "untrained-8-15": null,
+    "adapted-8-15": "294",
+    "adapted-all": "294"
+   },
+   "counterfactual": {
+    "expected": "5861",
+    "answers": {
+     "text": "6129",
+     "untrained-8-15": null,
+     "adapted-8-15": "3331",
+     "adapted-all": "679"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1813",
+   "answers": {
+    "text": "303",
+    "none": "74",
+    "untrained-8-15": "295",
+    "adapted-8-15": "302",
+    "adapted-all": "302"
+   },
+   "counterfactual": {
+    "expected": "6023",
+    "answers": {
+     "text": "697",
+     "untrained-8-15": "305",
+     "adapted-8-15": "6821",
+     "adapted-all": "697"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "238",
+   "answers": {
+    "text": "238",
+    "none": "317",
+    "untrained-8-15": "317",
+    "adapted-8-15": "238",
+    "adapted-all": "238"
+   },
+   "counterfactual": {
+    "expected": "310",
+    "answers": {
+     "text": "310",
+     "untrained-8-15": "317",
+     "adapted-8-15": "310",
+     "adapted-all": "310"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "253",
+   "answers": {
+    "text": "253",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": {
+    "expected": "330",
+    "answers": {
+     "text": "329",
+     "untrained-8-15": "337",
+     "adapted-8-15": "329",
+     "adapted-all": "329"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "268",
+   "answers": {
+    "text": "268",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": "268",
+    "adapted-all": "268"
+   },
+   "counterfactual": {
+    "expected": "350",
+    "answers": {
+     "text": "350",
+     "untrained-8-15": "357",
+     "adapted-8-15": "350",
+     "adapted-all": "350"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "379",
+   "answers": {
+    "text": "379",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": "379",
+    "adapted-all": "379"
+   },
+   "counterfactual": {
+    "expected": "278",
+    "answers": {
+     "text": "278",
+     "untrained-8-15": "377",
+     "adapted-8-15": "278",
+     "adapted-all": "278"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "399",
+   "answers": {
+    "text": "399",
+    "none": "397",
+    "untrained-8-15": "397",
+    "adapted-8-15": "399",
+    "adapted-all": "399"
+   },
+   "counterfactual": {
+    "expected": "293",
+    "answers": {
+     "text": "293",
+     "untrained-8-15": "397",
+     "adapted-8-15": "293",
+     "adapted-all": "293"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "419",
+   "answers": {
+    "text": "419",
+    "none": "417",
+    "untrained-8-15": "417",
+    "adapted-8-15": "419",
+    "adapted-all": "419"
+   },
+   "counterfactual": {
+    "expected": "308",
+    "answers": {
+     "text": "308",
+     "untrained-8-15": "417",
+     "adapted-8-15": "308",
+     "adapted-all": "308"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "346",
+   "answers": {
+    "text": "355",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "345",
+    "adapted-all": "347"
+   },
+   "counterfactual": {
+    "expected": "559",
+    "answers": {
+     "text": "592",
+     "untrained-8-15": "285",
+     "adapted-8-15": "586",
+     "adapted-all": "580"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "361",
+   "answers": {
+    "text": "362",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "362",
+    "adapted-all": "364"
+   },
+   "counterfactual": {
+    "expected": "583",
+    "answers": {
+     "text": "592",
+     "untrained-8-15": "297",
+     "adapted-8-15": "604",
+     "adapted-all": "598"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "376",
+   "answers": {
+    "text": "377",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "377",
+    "adapted-all": "379"
+   },
+   "counterfactual": {
+    "expected": "607",
+    "answers": {
+     "text": "634",
+     "untrained-8-15": "309",
+     "adapted-8-15": "632",
+     "adapted-all": "634"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "391",
+   "answers": {
+    "text": "392",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "392",
+    "adapted-all": "394"
+   },
+   "counterfactual": {
+    "expected": "631",
+    "answers": {
+     "text": "630",
+     "untrained-8-15": "321",
+     "adapted-8-15": "635",
+     "adapted-all": "626"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "406",
+   "answers": {
+    "text": "407",
+    "none": "333",
+    "untrained-8-15": "333",
+    "adapted-8-15": "407",
+    "adapted-all": "409"
+   },
+   "counterfactual": {
+    "expected": "655",
+    "answers": {
+     "text": "655",
+     "untrained-8-15": "333",
+     "adapted-8-15": "653",
+     "adapted-all": "655"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "421",
+   "answers": {
+    "text": "422",
+    "none": "345",
+    "untrained-8-15": "345",
+    "adapted-8-15": "422",
+    "adapted-all": "424"
+   },
+   "counterfactual": {
+    "expected": "679",
+    "answers": {
+     "text": "679",
+     "untrained-8-15": "345",
+     "adapted-8-15": "677",
+     "adapted-all": "679"
+    }
+   }
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "445",
+   "answers": {
+    "text": "357",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": "357",
+    "adapted-all": "357"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "565",
+   "answers": {
+    "text": "381",
+    "none": "381",
+    "untrained-8-15": "195",
+    "adapted-8-15": "381",
+    "adapted-all": "381"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "505",
+   "answers": {
+    "text": "405",
+    "none": "405",
+    "untrained-8-15": "405",
+    "adapted-8-15": "405",
+    "adapted-all": "405"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "637",
+   "answers": {
+    "text": "429",
+    "none": "429",
+    "untrained-8-15": "429",
+    "adapted-8-15": "429",
+    "adapted-all": "429"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "565",
+   "answers": {
+    "text": "453",
+    "none": "453",
+    "untrained-8-15": "453",
+    "adapted-8-15": "453",
+    "adapted-all": "453"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 287972097,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "709",
+   "answers": {
+    "text": "477",
+    "none": "477",
+    "untrained-8-15": "477",
+    "adapted-8-15": "477",
+    "adapted-all": "477"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "175",
+   "answers": {
+    "text": "175",
+    "none": "241",
+    "untrained-8-15": "241",
+    "adapted-8-15": "176",
+    "adapted-all": "175"
+   },
+   "counterfactual": {
+    "expected": "125",
+    "answers": {
+     "text": "125",
+     "untrained-8-15": "241",
+     "adapted-8-15": "125",
+     "adapted-all": "125"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "369",
+   "answers": {
+    "text": "369",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "369",
+    "adapted-all": "369"
+   },
+   "counterfactual": {
+    "expected": "129",
+    "answers": {
+     "text": "129",
+     "untrained-8-15": "253",
+     "adapted-8-15": "129",
+     "adapted-all": "129"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "514",
+   "answers": {
+    "text": "514",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "514",
+    "adapted-all": "514"
+   },
+   "counterfactual": {
+    "expected": "195",
+    "answers": {
+     "text": "195",
+     "untrained-8-15": "265",
+     "adapted-8-15": "195",
+     "adapted-all": "195"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "202",
+   "answers": {
+    "text": "202",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "202",
+    "adapted-all": "202"
+   },
+   "counterfactual": {
+    "expected": "143",
+    "answers": {
+     "text": "143",
+     "untrained-8-15": "277",
+     "adapted-8-15": "143",
+     "adapted-all": "143"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "423",
+   "answers": {
+    "text": "423",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "426",
+    "adapted-all": "423"
+   },
+   "counterfactual": {
+    "expected": "147",
+    "answers": {
+     "text": "147",
+     "untrained-8-15": "289",
+     "adapted-8-15": "147",
+     "adapted-all": "147"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "586",
+   "answers": {
+    "text": "586",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "586",
+    "adapted-all": "586"
+   },
+   "counterfactual": {
+    "expected": "222",
+    "answers": {
+     "text": "222",
+     "untrained-8-15": "301",
+     "adapted-8-15": "222",
+     "adapted-all": "222"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "129",
+   "answers": {
+    "text": "261",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "261",
+    "adapted-all": "261"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "137",
+   "answers": {
+    "text": "277",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "277",
+    "adapted-all": "277"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "145",
+   "answers": {
+    "text": "293",
+    "none": "293",
+    "untrained-8-15": "293",
+    "adapted-8-15": "293",
+    "adapted-all": "293"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "153",
+   "answers": {
+    "text": "309",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "309",
+    "adapted-all": "309"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "161",
+   "answers": {
+    "text": "325",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "325",
+    "adapted-all": "325"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "169",
+   "answers": {
+    "text": "341",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": null,
+    "adapted-all": "341"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1934",
+   "answers": {
+    "text": null,
+    "none": "55",
+    "untrained-8-15": "2",
+    "adapted-8-15": "276",
+    "adapted-all": "276"
+   },
+   "counterfactual": {
+    "expected": "1174",
+    "answers": {
+     "text": null,
+     "untrained-8-15": null,
+     "adapted-8-15": "1937",
+     "adapted-all": "175"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2004",
+   "answers": {
+    "text": "287",
+    "none": "57",
+    "untrained-8-15": "240",
+    "adapted-8-15": "286",
+    "adapted-all": "286"
+   },
+   "counterfactual": {
+    "expected": "1216",
+    "answers": {
+     "text": "181",
+     "untrained-8-15": "240",
+     "adapted-8-15": "399",
+     "adapted-all": "181"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2074",
+   "answers": {
+    "text": null,
+    "none": "672",
+    "untrained-8-15": "126",
+    "adapted-8-15": "296",
+    "adapted-all": "296"
+   },
+   "counterfactual": {
+    "expected": "1258",
+    "answers": {
+     "text": "1256",
+     "untrained-8-15": "126",
+     "adapted-8-15": "414",
+     "adapted-all": "187"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2144",
+   "answers": {
+    "text": "2142",
+    "none": "61",
+    "untrained-8-15": "253",
+    "adapted-8-15": "2142",
+    "adapted-all": "306"
+   },
+   "counterfactual": {
+    "expected": "1300",
+    "answers": {
+     "text": "430",
+     "untrained-8-15": "253",
+     "adapted-8-15": "437",
+     "adapted-all": "193"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2214",
+   "answers": {
+    "text": "316",
+    "none": "630",
+    "untrained-8-15": null,
+    "adapted-8-15": "316",
+    "adapted-all": "316"
+   },
+   "counterfactual": {
+    "expected": "1342",
+    "answers": {
+     "text": "452",
+     "untrained-8-15": null,
+     "adapted-8-15": "442",
+     "adapted-all": "199"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2284",
+   "answers": {
+    "text": "2288",
+    "none": null,
+    "untrained-8-15": "269",
+    "adapted-8-15": "2284",
+    "adapted-all": "326"
+   },
+   "counterfactual": {
+    "expected": "1384",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "269",
+     "adapted-8-15": "465",
+     "adapted-all": "205"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "144",
+   "answers": {
+    "text": "144",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "144",
+    "adapted-all": "144"
+   },
+   "counterfactual": {
+    "expected": "612",
+    "answers": {
+     "text": "612",
+     "untrained-8-15": "281",
+     "adapted-8-15": "612",
+     "adapted-all": "612"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "154",
+   "answers": {
+    "text": "154",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "154",
+    "adapted-all": "154"
+   },
+   "counterfactual": {
+    "expected": "657",
+    "answers": {
+     "text": "657",
+     "untrained-8-15": "299",
+     "adapted-8-15": "657",
+     "adapted-all": "657"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "164",
+   "answers": {
+    "text": "164",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "164",
+    "adapted-all": "164"
+   },
+   "counterfactual": {
+    "expected": "702",
+    "answers": {
+     "text": "702",
+     "untrained-8-15": "321",
+     "adapted-8-15": "702",
+     "adapted-all": "702"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "261",
+   "answers": {
+    "text": "261",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "261",
+    "adapted-all": "261"
+   },
+   "counterfactual": {
+    "expected": "747",
+    "answers": {
+     "text": "747",
+     "untrained-8-15": "341",
+     "adapted-8-15": "747",
+     "adapted-all": "747"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "276",
+   "answers": {
+    "text": "276",
+    "none": "361",
+    "untrained-8-15": "361",
+    "adapted-8-15": "276",
+    "adapted-all": "276"
+   },
+   "counterfactual": {
+    "expected": "792",
+    "answers": {
+     "text": "792",
+     "untrained-8-15": "361",
+     "adapted-8-15": "792",
+     "adapted-all": "792"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "291",
+   "answers": {
+    "text": "291",
+    "none": "381",
+    "untrained-8-15": "381",
+    "adapted-8-15": "291",
+    "adapted-all": "291"
+   },
+   "counterfactual": {
+    "expected": "837",
+    "answers": {
+     "text": "837",
+     "untrained-8-15": "381",
+     "adapted-8-15": "819",
+     "adapted-all": "819"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "364",
+   "answers": {
+    "text": "370",
+    "none": "249",
+    "untrained-8-15": "249",
+    "adapted-8-15": "368",
+    "adapted-all": "373"
+   },
+   "counterfactual": {
+    "expected": "132",
+    "answers": {
+     "text": "132",
+     "untrained-8-15": "249",
+     "adapted-8-15": "130",
+     "adapted-all": "132"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "382",
+   "answers": {
+    "text": "388",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "382",
+    "adapted-all": "382"
+   },
+   "counterfactual": {
+    "expected": "138",
+    "answers": {
+     "text": "138",
+     "untrained-8-15": "261",
+     "adapted-8-15": "138",
+     "adapted-all": "138"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "400",
+   "answers": {
+    "text": "404",
+    "none": "273",
+    "untrained-8-15": "273",
+    "adapted-8-15": "408",
+    "adapted-all": "398"
+   },
+   "counterfactual": {
+    "expected": "144",
+    "answers": {
+     "text": "144",
+     "untrained-8-15": "273",
+     "adapted-8-15": "142",
+     "adapted-all": "144"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "418",
+   "answers": {
+    "text": "418",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "418",
+    "adapted-all": "418"
+   },
+   "counterfactual": {
+    "expected": "150",
+    "answers": {
+     "text": "150",
+     "untrained-8-15": "285",
+     "adapted-8-15": "150",
+     "adapted-all": "150"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "436",
+   "answers": {
+    "text": "436",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "436",
+    "adapted-all": "436"
+   },
+   "counterfactual": {
+    "expected": "156",
+    "answers": {
+     "text": "156",
+     "untrained-8-15": "297",
+     "adapted-8-15": "154",
+     "adapted-all": "156"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "454",
+   "answers": {
+    "text": "463",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "458",
+    "adapted-all": "463"
+   },
+   "counterfactual": {
+    "expected": "162",
+    "answers": {
+     "text": "162",
+     "untrained-8-15": "309",
+     "adapted-8-15": "162",
+     "adapted-all": "162"
+    }
+   }
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "476",
+   "answers": {
+    "text": "321",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "321",
+    "adapted-all": "321"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "591",
+   "answers": {
+    "text": "345",
+    "none": "345",
+    "untrained-8-15": "177",
+    "adapted-8-15": "345",
+    "adapted-all": "345"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "548",
+   "answers": {
+    "text": "369",
+    "none": "369",
+    "untrained-8-15": "369",
+    "adapted-8-15": "369",
+    "adapted-all": "369"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "675",
+   "answers": {
+    "text": "393",
+    "none": "393",
+    "untrained-8-15": "201",
+    "adapted-8-15": "393",
+    "adapted-all": "393"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "620",
+   "answers": {
+    "text": "417",
+    "none": "417",
+    "untrained-8-15": "417",
+    "adapted-8-15": "417",
+    "adapted-all": "417"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 400525588,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "759",
+   "answers": {
+    "text": "441",
+    "none": "441",
+    "untrained-8-15": "441",
+    "adapted-8-15": "441",
+    "adapted-all": "441"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "226",
+   "answers": {
+    "text": "226",
+    "none": "185",
+    "untrained-8-15": "185",
+    "adapted-8-15": "226",
+    "adapted-all": "226"
+   },
+   "counterfactual": {
+    "expected": "96",
+    "answers": {
+     "text": "96",
+     "untrained-8-15": "185",
+     "adapted-8-15": "96",
+     "adapted-all": "96"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "340",
+   "answers": {
+    "text": "340",
+    "none": "197",
+    "untrained-8-15": "197",
+    "adapted-8-15": "340",
+    "adapted-all": "329"
+   },
+   "counterfactual": {
+    "expected": "379",
+    "answers": {
+     "text": "379",
+     "untrained-8-15": "197",
+     "adapted-8-15": "390",
+     "adapted-all": "385"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "316",
+   "answers": {
+    "text": "326",
+    "none": "209",
+    "untrained-8-15": "209",
+    "adapted-8-15": "351",
+    "adapted-all": "326"
+   },
+   "counterfactual": {
+    "expected": "107",
+    "answers": {
+     "text": "107",
+     "untrained-8-15": "209",
+     "adapted-8-15": "107",
+     "adapted-all": "107"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "271",
+   "answers": {
+    "text": "271",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "271",
+    "adapted-all": "271"
+   },
+   "counterfactual": {
+    "expected": "114",
+    "answers": {
+     "text": "114",
+     "untrained-8-15": "221",
+     "adapted-8-15": "114",
+     "adapted-all": "114"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "403",
+   "answers": {
+    "text": "403",
+    "none": "233",
+    "untrained-8-15": "233",
+    "adapted-8-15": "403",
+    "adapted-all": "403"
+   },
+   "counterfactual": {
+    "expected": "451",
+    "answers": {
+     "text": "451",
+     "untrained-8-15": "233",
+     "adapted-8-15": "453",
+     "adapted-all": "451"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "370",
+   "answers": {
+    "text": "370",
+    "none": "245",
+    "untrained-8-15": "245",
+    "adapted-8-15": "400",
+    "adapted-all": "370"
+   },
+   "counterfactual": {
+    "expected": "125",
+    "answers": {
+     "text": "125",
+     "untrained-8-15": "245",
+     "adapted-8-15": "125",
+     "adapted-all": "125"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "229",
+   "answers": {
+    "text": "205",
+    "none": "205",
+    "untrained-8-15": "205",
+    "adapted-8-15": "205",
+    "adapted-all": "205"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "245",
+   "answers": {
+    "text": "221",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "221",
+    "adapted-all": "221"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "261",
+   "answers": {
+    "text": "237",
+    "none": "237",
+    "untrained-8-15": "237",
+    "adapted-8-15": null,
+    "adapted-all": "237"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "277",
+   "answers": {
+    "text": "253",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "293",
+   "answers": {
+    "text": "269",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "269",
+    "adapted-all": "269"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "309",
+   "answers": {
+    "text": "285",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1271",
+   "answers": {
+    "text": "213",
+    "none": "41",
+    "untrained-8-15": "178",
+    "adapted-8-15": "217",
+    "adapted-all": "206"
+   },
+   "counterfactual": {
+    "expected": "1146",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "178",
+     "adapted-8-15": "820",
+     "adapted-all": "399"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1331",
+   "answers": {
+    "text": "223",
+    "none": "43",
+    "untrained-8-15": "179",
+    "adapted-8-15": "1409",
+    "adapted-all": "216"
+   },
+   "counterfactual": {
+    "expected": "1200",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "179",
+     "adapted-8-15": "329",
+     "adapted-all": "1222"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1391",
+   "answers": {
+    "text": "233",
+    "none": "45",
+    "untrained-8-15": "1",
+    "adapted-8-15": "235",
+    "adapted-all": "226"
+   },
+   "counterfactual": {
+    "expected": "1254",
+    "answers": {
+     "text": "189",
+     "untrained-8-15": "1",
+     "adapted-8-15": "235",
+     "adapted-all": "237"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1451",
+   "answers": {
+    "text": "1481",
+    "none": "47",
+    "untrained-8-15": null,
+    "adapted-8-15": "1507",
+    "adapted-all": "236"
+   },
+   "counterfactual": {
+    "expected": "1308",
+    "answers": {
+     "text": "453",
+     "untrained-8-15": null,
+     "adapted-8-15": "345",
+     "adapted-all": "1304"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1511",
+   "answers": {
+    "text": "253",
+    "none": "49",
+    "untrained-8-15": "205",
+    "adapted-8-15": "1597",
+    "adapted-all": "246"
+   },
+   "counterfactual": {
+    "expected": "1362",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "205",
+     "adapted-8-15": "259",
+     "adapted-all": "1432"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1571",
+   "answers": {
+    "text": "1591",
+    "none": "510",
+    "untrained-8-15": "213",
+    "adapted-8-15": "1657",
+    "adapted-all": "256"
+   },
+   "counterfactual": {
+    "expected": "1416",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "213",
+     "adapted-8-15": "2188",
+     "adapted-all": "1592"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "220",
+   "answers": {
+    "text": "220",
+    "none": "225",
+    "untrained-8-15": "225",
+    "adapted-8-15": "220",
+    "adapted-all": "220"
+   },
+   "counterfactual": {
+    "expected": "434",
+    "answers": {
+     "text": "434",
+     "untrained-8-15": "225",
+     "adapted-8-15": "434",
+     "adapted-all": "434"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "240",
+   "answers": {
+    "text": "240",
+    "none": "245",
+    "untrained-8-15": "245",
+    "adapted-8-15": "240",
+    "adapted-all": "240"
+   },
+   "counterfactual": {
+    "expected": "474",
+    "answers": {
+     "text": "474",
+     "untrained-8-15": "245",
+     "adapted-8-15": "474",
+     "adapted-all": "474"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "260",
+   "answers": {
+    "text": "260",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "260",
+    "adapted-all": "260"
+   },
+   "counterfactual": {
+    "expected": "514",
+    "answers": {
+     "text": "514",
+     "untrained-8-15": "265",
+     "adapted-8-15": "514",
+     "adapted-all": "514"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "353",
+   "answers": {
+    "text": "353",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "353",
+    "adapted-all": "353"
+   },
+   "counterfactual": {
+    "expected": "554",
+    "answers": {
+     "text": "554",
+     "untrained-8-15": "285",
+     "adapted-8-15": "554",
+     "adapted-all": "554"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "378",
+   "answers": {
+    "text": "378",
+    "none": "305",
+    "untrained-8-15": "305",
+    "adapted-8-15": "378",
+    "adapted-all": "378"
+   },
+   "counterfactual": {
+    "expected": "594",
+    "answers": {
+     "text": "594",
+     "untrained-8-15": "305",
+     "adapted-8-15": "594",
+     "adapted-all": "594"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "403",
+   "answers": {
+    "text": "393",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "393",
+    "adapted-all": "393"
+   },
+   "counterfactual": {
+    "expected": "634",
+    "answers": {
+     "text": "634",
+     "untrained-8-15": "325",
+     "adapted-8-15": "634",
+     "adapted-all": "634"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "328",
+   "answers": {
+    "text": "334",
+    "none": "193",
+    "untrained-8-15": "193",
+    "adapted-8-15": "331",
+    "adapted-all": "334"
+   },
+   "counterfactual": {
+    "expected": "138",
+    "answers": {
+     "text": "146",
+     "untrained-8-15": "193",
+     "adapted-8-15": "140",
+     "adapted-all": "146"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "349",
+   "answers": {
+    "text": "361",
+    "none": "205",
+    "untrained-8-15": "205",
+    "adapted-8-15": "351",
+    "adapted-all": "361"
+   },
+   "counterfactual": {
+    "expected": "147",
+    "answers": {
+     "text": "155",
+     "untrained-8-15": "205",
+     "adapted-8-15": "150",
+     "adapted-all": "157"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "370",
+   "answers": {
+    "text": "382",
+    "none": "217",
+    "untrained-8-15": "217",
+    "adapted-8-15": "383",
+    "adapted-all": "382"
+   },
+   "counterfactual": {
+    "expected": "156",
+    "answers": {
+     "text": "164",
+     "untrained-8-15": "217",
+     "adapted-8-15": "158",
+     "adapted-all": "164"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "391",
+   "answers": {
+    "text": "395",
+    "none": "229",
+    "untrained-8-15": "229",
+    "adapted-8-15": "396",
+    "adapted-all": "395"
+   },
+   "counterfactual": {
+    "expected": "165",
+    "answers": {
+     "text": "173",
+     "untrained-8-15": "229",
+     "adapted-8-15": "167",
+     "adapted-all": "173"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "412",
+   "answers": {
+    "text": "422",
+    "none": "241",
+    "untrained-8-15": "241",
+    "adapted-8-15": "414",
+    "adapted-all": "414"
+   },
+   "counterfactual": {
+    "expected": "174",
+    "answers": {
+     "text": "182",
+     "untrained-8-15": "241",
+     "adapted-8-15": "176",
+     "adapted-all": "182"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "433",
+   "answers": {
+    "text": "443",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "436",
+    "adapted-all": "433"
+   },
+   "counterfactual": {
+    "expected": "183",
+    "answers": {
+     "text": "191",
+     "untrained-8-15": "253",
+     "adapted-8-15": "185",
+     "adapted-all": "191"
+    }
+   }
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "268",
+   "answers": {
+    "text": "265",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "265",
+    "adapted-all": "265"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "567",
+   "answers": {
+    "text": "289",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "289",
+    "adapted-all": "289"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "316",
+   "answers": {
+    "text": "313",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "313",
+    "adapted-all": "313"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "663",
+   "answers": {
+    "text": "337",
+    "none": "337",
+    "untrained-8-15": "173",
+    "adapted-8-15": "337",
+    "adapted-all": "337"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "364",
+   "answers": {
+    "text": "361",
+    "none": "361",
+    "untrained-8-15": "361",
+    "adapted-8-15": "361",
+    "adapted-all": "361"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 737108774,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "759",
+   "answers": {
+    "text": "385",
+    "none": "385",
+    "untrained-8-15": "197",
+    "adapted-8-15": "385",
+    "adapted-all": "385"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "257",
+   "answers": {
+    "text": "257",
+    "none": "257",
+    "untrained-8-15": "257",
+    "adapted-8-15": "257",
+    "adapted-all": "257"
+   },
+   "counterfactual": {
+    "expected": "570",
+    "answers": {
+     "text": "570",
+     "untrained-8-15": "257",
+     "adapted-8-15": "594",
+     "adapted-all": "570"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "330",
+   "answers": {
+    "text": "330",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "330",
+    "adapted-all": "330"
+   },
+   "counterfactual": {
+    "expected": "458",
+    "answers": {
+     "text": "458",
+     "untrained-8-15": "269",
+     "adapted-8-15": "460",
+     "adapted-all": "453"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "414",
+   "answers": {
+    "text": "414",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "414",
+    "adapted-all": "414"
+   },
+   "counterfactual": {
+    "expected": "276",
+    "answers": {
+     "text": "276",
+     "untrained-8-15": "281",
+     "adapted-8-15": "276",
+     "adapted-all": "276"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "293",
+   "answers": {
+    "text": "293",
+    "none": "293",
+    "untrained-8-15": "293",
+    "adapted-8-15": "293",
+    "adapted-all": "293"
+   },
+   "counterfactual": {
+    "expected": "651",
+    "answers": {
+     "text": "681",
+     "untrained-8-15": "293",
+     "adapted-8-15": "669",
+     "adapted-all": "681"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "375",
+   "answers": {
+    "text": "375",
+    "none": "305",
+    "untrained-8-15": "305",
+    "adapted-8-15": "380",
+    "adapted-all": "375"
+   },
+   "counterfactual": {
+    "expected": "521",
+    "answers": {
+     "text": "521",
+     "untrained-8-15": "305",
+     "adapted-8-15": "523",
+     "adapted-all": "521"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "468",
+   "answers": {
+    "text": "468",
+    "none": "317",
+    "untrained-8-15": "317",
+    "adapted-8-15": "474",
+    "adapted-all": "468"
+   },
+   "counterfactual": {
+    "expected": "312",
+    "answers": {
+     "text": "312",
+     "untrained-8-15": "317",
+     "adapted-8-15": "312",
+     "adapted-all": "312"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "138",
+   "answers": {
+    "text": "277",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "277",
+    "adapted-all": "277"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "146",
+   "answers": {
+    "text": "293",
+    "none": "293",
+    "untrained-8-15": "293",
+    "adapted-8-15": "293",
+    "adapted-all": "293"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "154",
+   "answers": {
+    "text": "309",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "309",
+    "adapted-all": "309"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "162",
+   "answers": {
+    "text": "325",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "325",
+    "adapted-all": "325"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "170",
+   "answers": {
+    "text": "341",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "341",
+    "adapted-all": "341"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "178",
+   "answers": {
+    "text": "357",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": null,
+    "adapted-all": "357"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1197",
+   "answers": {
+    "text": null,
+    "none": "672",
+    "untrained-8-15": null,
+    "adapted-8-15": "238",
+    "adapted-all": "245"
+   },
+   "counterfactual": {
+    "expected": "2154",
+    "answers": {
+     "text": "2136",
+     "untrained-8-15": null,
+     "adapted-8-15": "304",
+     "adapted-all": "242"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1237",
+   "answers": {
+    "text": null,
+    "none": "61",
+    "untrained-8-15": null,
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": {
+    "expected": "2226",
+    "answers": {
+     "text": "555",
+     "untrained-8-15": null,
+     "adapted-8-15": "253",
+     "adapted-all": "250"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1277",
+   "answers": {
+    "text": null,
+    "none": "630",
+    "untrained-8-15": null,
+    "adapted-8-15": "261",
+    "adapted-all": "261"
+   },
+   "counterfactual": {
+    "expected": "2298",
+    "answers": {
+     "text": null,
+     "untrained-8-15": null,
+     "adapted-8-15": "331",
+     "adapted-all": "258"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1317",
+   "answers": {
+    "text": "262",
+    "none": null,
+    "untrained-8-15": null,
+    "adapted-8-15": "269",
+    "adapted-all": "269"
+   },
+   "counterfactual": {
+    "expected": "2370",
+    "answers": {
+     "text": "591",
+     "untrained-8-15": null,
+     "adapted-8-15": "269",
+     "adapted-all": "266"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1357",
+   "answers": {
+    "text": null,
+    "none": "67",
+    "untrained-8-15": null,
+    "adapted-8-15": null,
+    "adapted-all": "277"
+   },
+   "counterfactual": {
+    "expected": "2442",
+    "answers": {
+     "text": "2454",
+     "untrained-8-15": null,
+     "adapted-8-15": "277",
+     "adapted-all": "274"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1397",
+   "answers": {
+    "text": null,
+    "none": "690",
+    "untrained-8-15": null,
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": {
+    "expected": "2514",
+    "answers": {
+     "text": "627",
+     "untrained-8-15": null,
+     "adapted-8-15": "363",
+     "adapted-all": "282"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "146",
+   "answers": {
+    "text": "146",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "146",
+    "adapted-all": "146"
+   },
+   "counterfactual": {
+    "expected": "579",
+    "answers": {
+     "text": "579",
+     "untrained-8-15": "297",
+     "adapted-8-15": "579",
+     "adapted-all": "579"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "156",
+   "answers": {
+    "text": "156",
+    "none": "317",
+    "untrained-8-15": "317",
+    "adapted-8-15": "156",
+    "adapted-all": "156"
+   },
+   "counterfactual": {
+    "expected": "619",
+    "answers": {
+     "text": "619",
+     "untrained-8-15": "317",
+     "adapted-8-15": "619",
+     "adapted-all": "611"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "166",
+   "answers": {
+    "text": "166",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "166",
+    "adapted-all": "166"
+   },
+   "counterfactual": {
+    "expected": "659",
+    "answers": {
+     "text": "659",
+     "untrained-8-15": "337",
+     "adapted-8-15": "659",
+     "adapted-all": "659"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "267",
+   "answers": {
+    "text": "267",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": "267",
+    "adapted-all": "267"
+   },
+   "counterfactual": {
+    "expected": "698",
+    "answers": {
+     "text": "698",
+     "untrained-8-15": "357",
+     "adapted-8-15": "698",
+     "adapted-all": "698"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "282",
+   "answers": {
+    "text": "282",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": "282",
+    "adapted-all": "282"
+   },
+   "counterfactual": {
+    "expected": "738",
+    "answers": {
+     "text": "738",
+     "untrained-8-15": "377",
+     "adapted-8-15": "738",
+     "adapted-all": "738"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "297",
+   "answers": {
+    "text": "297",
+    "none": "397",
+    "untrained-8-15": "397",
+    "adapted-8-15": "297",
+    "adapted-all": "297"
+   },
+   "counterfactual": {
+    "expected": "778",
+    "answers": {
+     "text": "778",
+     "untrained-8-15": "397",
+     "adapted-8-15": "778",
+     "adapted-all": "774"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "320",
+   "answers": {
+    "text": "322",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "322",
+    "adapted-all": "322"
+   },
+   "counterfactual": {
+    "expected": "449",
+    "answers": {
+     "text": "448",
+     "untrained-8-15": "265",
+     "adapted-8-15": "450",
+     "adapted-all": "451"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "335",
+   "answers": {
+    "text": "337",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "337",
+    "adapted-all": "337"
+   },
+   "counterfactual": {
+    "expected": "470",
+    "answers": {
+     "text": "480",
+     "untrained-8-15": "277",
+     "adapted-8-15": "481",
+     "adapted-all": "481"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "350",
+   "answers": {
+    "text": "352",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "352",
+    "adapted-all": "352"
+   },
+   "counterfactual": {
+    "expected": "491",
+    "answers": {
+     "text": "498",
+     "untrained-8-15": "289",
+     "adapted-8-15": "498",
+     "adapted-all": "498"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "365",
+   "answers": {
+    "text": "367",
+    "none": "301",
+    "untrained-8-15": "301",
+    "adapted-8-15": "367",
+    "adapted-all": "367"
+   },
+   "counterfactual": {
+    "expected": "512",
+    "answers": {
+     "text": "513",
+     "untrained-8-15": "301",
+     "adapted-8-15": "513",
+     "adapted-all": "513"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "380",
+   "answers": {
+    "text": "382",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "382",
+    "adapted-all": "382"
+   },
+   "counterfactual": {
+    "expected": "533",
+    "answers": {
+     "text": "534",
+     "untrained-8-15": "313",
+     "adapted-8-15": "534",
+     "adapted-all": "534"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "395",
+   "answers": {
+    "text": "397",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "397",
+    "adapted-all": "397"
+   },
+   "counterfactual": {
+    "expected": "554",
+    "answers": {
+     "text": "559",
+     "untrained-8-15": "325",
+     "adapted-8-15": "559",
+     "adapted-all": "559"
+    }
+   }
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "337",
+   "answers": {
+    "text": "337",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "337",
+    "adapted-all": "337"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "533",
+   "answers": {
+    "text": "361",
+    "none": "361",
+    "untrained-8-15": "185",
+    "adapted-8-15": "361",
+    "adapted-all": "361"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "385",
+   "answers": {
+    "text": "385",
+    "none": "385",
+    "untrained-8-15": "385",
+    "adapted-8-15": "385",
+    "adapted-all": "385"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "605",
+   "answers": {
+    "text": "409",
+    "none": "409",
+    "untrained-8-15": "209",
+    "adapted-8-15": "409",
+    "adapted-all": "508"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "433",
+   "answers": {
+    "text": "433",
+    "none": "433",
+    "untrained-8-15": "433",
+    "adapted-8-15": "433",
+    "adapted-all": "433"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 938720792,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "677",
+   "answers": {
+    "text": "457",
+    "none": "457",
+    "untrained-8-15": "457",
+    "adapted-8-15": "457",
+    "adapted-all": "457"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "197",
+   "answers": {
+    "text": "197",
+    "none": "201",
+    "untrained-8-15": "201",
+    "adapted-8-15": "197",
+    "adapted-all": "197"
+   },
+   "counterfactual": {
+    "expected": "154",
+    "answers": {
+     "text": "154",
+     "untrained-8-15": "201",
+     "adapted-8-15": "154",
+     "adapted-all": "154"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "316",
+   "answers": {
+    "text": "316",
+    "none": "213",
+    "untrained-8-15": "213",
+    "adapted-8-15": "326",
+    "adapted-all": "316"
+   },
+   "counterfactual": {
+    "expected": "158",
+    "answers": {
+     "text": "158",
+     "untrained-8-15": "213",
+     "adapted-8-15": "158",
+     "adapted-all": "158"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "338",
+   "answers": {
+    "text": "338",
+    "none": "225",
+    "untrained-8-15": "225",
+    "adapted-8-15": "378",
+    "adapted-all": "338"
+   },
+   "counterfactual": {
+    "expected": "110",
+    "answers": {
+     "text": "110",
+     "untrained-8-15": "225",
+     "adapted-8-15": "110",
+     "adapted-all": "110"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "233",
+   "answers": {
+    "text": "233",
+    "none": "237",
+    "untrained-8-15": "237",
+    "adapted-8-15": "233",
+    "adapted-all": "233"
+   },
+   "counterfactual": {
+    "expected": "181",
+    "answers": {
+     "text": "181",
+     "untrained-8-15": "237",
+     "adapted-8-15": "181",
+     "adapted-all": "181"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "370",
+   "answers": {
+    "text": "370",
+    "none": "249",
+    "untrained-8-15": "249",
+    "adapted-8-15": "370",
+    "adapted-all": "370"
+   },
+   "counterfactual": {
+    "expected": "185",
+    "answers": {
+     "text": "185",
+     "untrained-8-15": "249",
+     "adapted-8-15": "185",
+     "adapted-all": "185"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "392",
+   "answers": {
+    "text": "392",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "390",
+    "adapted-all": "392"
+   },
+   "counterfactual": {
+    "expected": "128",
+    "answers": {
+     "text": "128",
+     "untrained-8-15": "261",
+     "adapted-8-15": "128",
+     "adapted-all": "128"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "246",
+   "answers": {
+    "text": "221",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "221",
+    "adapted-all": "221"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "262",
+   "answers": {
+    "text": "237",
+    "none": "237",
+    "untrained-8-15": "237",
+    "adapted-8-15": null,
+    "adapted-all": "237"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "278",
+   "answers": {
+    "text": "253",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "294",
+   "answers": {
+    "text": "269",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "269",
+    "adapted-all": "269"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "310",
+   "answers": {
+    "text": "285",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "326",
+   "answers": {
+    "text": "301",
+    "none": "301",
+    "untrained-8-15": "301",
+    "adapted-8-15": "301",
+    "adapted-all": "301"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1175",
+   "answers": {
+    "text": "233",
+    "none": "45",
+    "untrained-8-15": "1",
+    "adapted-8-15": "235",
+    "adapted-all": "233"
+   },
+   "counterfactual": {
+    "expected": "983",
+    "answers": {
+     "text": "199",
+     "untrained-8-15": "1",
+     "adapted-8-15": "1259",
+     "adapted-all": "185"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1225",
+   "answers": {
+    "text": "1225",
+    "none": "47",
+    "untrained-8-15": null,
+    "adapted-8-15": "245",
+    "adapted-all": "243"
+   },
+   "counterfactual": {
+    "expected": "1025",
+    "answers": {
+     "text": "1005",
+     "untrained-8-15": null,
+     "adapted-8-15": "1393",
+     "adapted-all": "197"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1275",
+   "answers": {
+    "text": "1265",
+    "none": "49",
+    "untrained-8-15": "205",
+    "adapted-8-15": "255",
+    "adapted-all": "253"
+   },
+   "counterfactual": {
+    "expected": "1067",
+    "answers": {
+     "text": "1025",
+     "untrained-8-15": "205",
+     "adapted-8-15": "354",
+     "adapted-all": "205"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1325",
+   "answers": {
+    "text": "263",
+    "none": "510",
+    "untrained-8-15": "213",
+    "adapted-8-15": "265",
+    "adapted-all": "265"
+   },
+   "counterfactual": {
+    "expected": "1109",
+    "answers": {
+     "text": "1109",
+     "untrained-8-15": "213",
+     "adapted-8-15": "1439",
+     "adapted-all": "209"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1375",
+   "answers": {
+    "text": "273",
+    "none": "53",
+    "untrained-8-15": null,
+    "adapted-8-15": "275",
+    "adapted-all": "273"
+   },
+   "counterfactual": {
+    "expected": "1151",
+    "answers": {
+     "text": "1125",
+     "untrained-8-15": null,
+     "adapted-8-15": "1491",
+     "adapted-all": "217"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1425",
+   "answers": {
+    "text": "283",
+    "none": "55",
+    "untrained-8-15": "2",
+    "adapted-8-15": "285",
+    "adapted-all": "283"
+   },
+   "counterfactual": {
+    "expected": "1193",
+    "answers": {
+     "text": "1219",
+     "untrained-8-15": null,
+     "adapted-8-15": "1627",
+     "adapted-all": "225"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "240",
+   "answers": {
+    "text": "240",
+    "none": "241",
+    "untrained-8-15": "241",
+    "adapted-8-15": "240",
+    "adapted-all": "240"
+   },
+   "counterfactual": {
+    "expected": "119",
+    "answers": {
+     "text": "119",
+     "untrained-8-15": "241",
+     "adapted-8-15": "119",
+     "adapted-all": "119"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "260",
+   "answers": {
+    "text": "260",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "260",
+    "adapted-all": "260"
+   },
+   "counterfactual": {
+    "expected": "129",
+    "answers": {
+     "text": "129",
+     "untrained-8-15": "261",
+     "adapted-8-15": "129",
+     "adapted-all": "129"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "280",
+   "answers": {
+    "text": "280",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "280",
+    "adapted-all": "280"
+   },
+   "counterfactual": {
+    "expected": "139",
+    "answers": {
+     "text": "139",
+     "untrained-8-15": "281",
+     "adapted-8-15": "139",
+     "adapted-all": "139"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "377",
+   "answers": {
+    "text": "377",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "377",
+    "adapted-all": "377"
+   },
+   "counterfactual": {
+    "expected": "149",
+    "answers": {
+     "text": "149",
+     "untrained-8-15": "299",
+     "adapted-8-15": "149",
+     "adapted-all": "149"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "402",
+   "answers": {
+    "text": "392",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "392",
+    "adapted-all": "302"
+   },
+   "counterfactual": {
+    "expected": "159",
+    "answers": {
+     "text": "159",
+     "untrained-8-15": "321",
+     "adapted-8-15": "159",
+     "adapted-all": "159"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "427",
+   "answers": {
+    "text": "427",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "427",
+    "adapted-all": "427"
+   },
+   "counterfactual": {
+    "expected": "169",
+    "answers": {
+     "text": "169",
+     "untrained-8-15": "341",
+     "adapted-8-15": "169",
+     "adapted-all": "169"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "302",
+   "answers": {
+    "text": "306",
+    "none": "209",
+    "untrained-8-15": "209",
+    "adapted-8-15": "306",
+    "adapted-all": "306"
+   },
+   "counterfactual": {
+    "expected": "208",
+    "answers": {
+     "text": "208",
+     "untrained-8-15": "209",
+     "adapted-8-15": "204",
+     "adapted-all": "208"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "320",
+   "answers": {
+    "text": "326",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "326",
+    "adapted-all": "326"
+   },
+   "counterfactual": {
+    "expected": "220",
+    "answers": {
+     "text": "220",
+     "untrained-8-15": "221",
+     "adapted-8-15": "218",
+     "adapted-all": "220"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "338",
+   "answers": {
+    "text": "346",
+    "none": "233",
+    "untrained-8-15": "233",
+    "adapted-8-15": "336",
+    "adapted-all": "346"
+   },
+   "counterfactual": {
+    "expected": "232",
+    "answers": {
+     "text": "232",
+     "untrained-8-15": "233",
+     "adapted-8-15": "236",
+     "adapted-all": "232"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "356",
+   "answers": {
+    "text": "362",
+    "none": "245",
+    "untrained-8-15": "245",
+    "adapted-8-15": "362",
+    "adapted-all": "362"
+   },
+   "counterfactual": {
+    "expected": "244",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "245",
+     "adapted-8-15": "246",
+     "adapted-all": "244"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "374",
+   "answers": {
+    "text": "376",
+    "none": "257",
+    "untrained-8-15": "257",
+    "adapted-8-15": "378",
+    "adapted-all": "378"
+   },
+   "counterfactual": {
+    "expected": "256",
+    "answers": {
+     "text": "260",
+     "untrained-8-15": "257",
+     "adapted-8-15": "260",
+     "adapted-all": "256"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "392",
+   "answers": {
+    "text": "392",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "396",
+    "adapted-all": "392"
+   },
+   "counterfactual": {
+    "expected": "268",
+    "answers": {
+     "text": "268",
+     "untrained-8-15": "269",
+     "adapted-8-15": "268",
+     "adapted-all": "268"
+    }
+   }
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "277",
+   "answers": {
+    "text": "281",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "281",
+    "adapted-all": "281"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "522",
+   "answers": {
+    "text": "305",
+    "none": "305",
+    "untrained-8-15": "157",
+    "adapted-8-15": "305",
+    "adapted-all": "305"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "325",
+   "answers": {
+    "text": "329",
+    "none": "329",
+    "untrained-8-15": "329",
+    "adapted-8-15": "329",
+    "adapted-all": "329"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "606",
+   "answers": {
+    "text": "353",
+    "none": "353",
+    "untrained-8-15": "181",
+    "adapted-8-15": "353",
+    "adapted-all": "353"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "373",
+   "answers": {
+    "text": "377",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": "377",
+    "adapted-all": "377"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 951666578,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "690",
+   "answers": {
+    "text": "399",
+    "none": "399",
+    "untrained-8-15": "205",
+    "adapted-8-15": "399",
+    "adapted-all": "399"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "219",
+   "answers": {
+    "text": "219",
+    "none": "129",
+    "untrained-8-15": "129",
+    "adapted-8-15": "228",
+    "adapted-all": "219"
+   },
+   "counterfactual": {
+    "expected": "151",
+    "answers": {
+     "text": "151",
+     "untrained-8-15": "129",
+     "adapted-8-15": "151",
+     "adapted-all": "151"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "100",
+   "answers": {
+    "text": "100",
+    "none": "141",
+    "untrained-8-15": "141",
+    "adapted-8-15": "100",
+    "adapted-all": "100"
+   },
+   "counterfactual": {
+    "expected": "206",
+    "answers": {
+     "text": "212",
+     "untrained-8-15": "141",
+     "adapted-8-15": "212",
+     "adapted-all": "212"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "301",
+   "answers": {
+    "text": "291",
+    "none": "153",
+    "untrained-8-15": "153",
+    "adapted-8-15": "291",
+    "adapted-all": "291"
+   },
+   "counterfactual": {
+    "expected": "183",
+    "answers": {
+     "text": "183",
+     "untrained-8-15": "153",
+     "adapted-8-15": "183",
+     "adapted-all": "183"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "282",
+   "answers": {
+    "text": "282",
+    "none": "165",
+    "untrained-8-15": "165",
+    "adapted-8-15": "282",
+    "adapted-all": "282"
+   },
+   "counterfactual": {
+    "expected": "196",
+    "answers": {
+     "text": "196",
+     "untrained-8-15": "165",
+     "adapted-8-15": "195",
+     "adapted-all": "196"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "127",
+   "answers": {
+    "text": "127",
+    "none": "177",
+    "untrained-8-15": "177",
+    "adapted-8-15": "127",
+    "adapted-all": "127"
+   },
+   "counterfactual": {
+    "expected": "260",
+    "answers": {
+     "text": "264",
+     "untrained-8-15": "177",
+     "adapted-8-15": "264",
+     "adapted-all": "266"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "373",
+   "answers": {
+    "text": "373",
+    "none": "189",
+    "untrained-8-15": "279",
+    "adapted-8-15": "373",
+    "adapted-all": "363"
+   },
+   "counterfactual": {
+    "expected": "228",
+    "answers": {
+     "text": "228",
+     "untrained-8-15": "279",
+     "adapted-8-15": "228",
+     "adapted-all": "228"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "143",
+   "answers": {
+    "text": "149",
+    "none": "149",
+    "untrained-8-15": "149",
+    "adapted-8-15": "149",
+    "adapted-all": "149"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "159",
+   "answers": {
+    "text": "165",
+    "none": "165",
+    "untrained-8-15": "165",
+    "adapted-8-15": "165",
+    "adapted-all": "165"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "175",
+   "answers": {
+    "text": "181",
+    "none": "181",
+    "untrained-8-15": "181",
+    "adapted-8-15": "181",
+    "adapted-all": "181"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "191",
+   "answers": {
+    "text": "197",
+    "none": "197",
+    "untrained-8-15": "197",
+    "adapted-8-15": "197",
+    "adapted-all": "197"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "207",
+   "answers": {
+    "text": "213",
+    "none": "213",
+    "untrained-8-15": "213",
+    "adapted-8-15": "213",
+    "adapted-all": "213"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "223",
+   "answers": {
+    "text": "229",
+    "none": "229",
+    "untrained-8-15": "229",
+    "adapted-8-15": "229",
+    "adapted-all": "229"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "392",
+   "answers": {
+    "text": "55",
+    "none": "27",
+    "untrained-8-15": "63",
+    "adapted-8-15": null,
+    "adapted-all": "198"
+   },
+   "counterfactual": {
+    "expected": "277",
+    "answers": {
+     "text": "92",
+     "untrained-8-15": "3",
+     "adapted-8-15": "91",
+     "adapted-all": "92"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "420",
+   "answers": {
+    "text": "59",
+    "none": "378",
+    "untrained-8-15": "125",
+    "adapted-8-15": null,
+    "adapted-all": "212"
+   },
+   "counterfactual": {
+    "expected": "295",
+    "answers": {
+     "text": "98",
+     "untrained-8-15": "125",
+     "adapted-8-15": "89",
+     "adapted-all": "98"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "448",
+   "answers": {
+    "text": null,
+    "none": null,
+    "untrained-8-15": "133",
+    "adapted-8-15": null,
+    "adapted-all": "226"
+   },
+   "counterfactual": {
+    "expected": "313",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "133",
+     "adapted-8-15": "103",
+     "adapted-all": "104"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "476",
+   "answers": {
+    "text": "67",
+    "none": null,
+    "untrained-8-15": "141",
+    "adapted-8-15": "67",
+    "adapted-all": "240"
+   },
+   "counterfactual": {
+    "expected": "331",
+    "answers": {
+     "text": "110",
+     "untrained-8-15": "141",
+     "adapted-8-15": "109",
+     "adapted-all": "110"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "504",
+   "answers": {
+    "text": "71",
+    "none": "35",
+    "untrained-8-15": null,
+    "adapted-8-15": "71",
+    "adapted-all": "254"
+   },
+   "counterfactual": {
+    "expected": "349",
+    "answers": {
+     "text": "116",
+     "untrained-8-15": "5",
+     "adapted-8-15": null,
+     "adapted-all": "116"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "532",
+   "answers": {
+    "text": null,
+    "none": "47",
+    "untrained-8-15": null,
+    "adapted-8-15": null,
+    "adapted-all": "268"
+   },
+   "counterfactual": {
+    "expected": "367",
+    "answers": {
+     "text": "122",
+     "untrained-8-15": null,
+     "adapted-8-15": null,
+     "adapted-all": "122"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "160",
+   "answers": {
+    "text": "160",
+    "none": "169",
+    "untrained-8-15": "169",
+    "adapted-8-15": "160",
+    "adapted-all": "160"
+   },
+   "counterfactual": {
+    "expected": "87",
+    "answers": {
+     "text": "87",
+     "untrained-8-15": "169",
+     "adapted-8-15": "87",
+     "adapted-all": "87"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "180",
+   "answers": {
+    "text": "180",
+    "none": "189",
+    "untrained-8-15": "189",
+    "adapted-8-15": "180",
+    "adapted-all": "180"
+   },
+   "counterfactual": {
+    "expected": "97",
+    "answers": {
+     "text": "97",
+     "untrained-8-15": "189",
+     "adapted-8-15": "97",
+     "adapted-all": "97"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "200",
+   "answers": {
+    "text": "200",
+    "none": "209",
+    "untrained-8-15": "209",
+    "adapted-8-15": "200",
+    "adapted-all": "200"
+   },
+   "counterfactual": {
+    "expected": "107",
+    "answers": {
+     "text": "107",
+     "untrained-8-15": "209",
+     "adapted-8-15": "107",
+     "adapted-all": "107"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "279",
+   "answers": {
+    "text": "279",
+    "none": "229",
+    "untrained-8-15": "229",
+    "adapted-8-15": "279",
+    "adapted-all": "279"
+   },
+   "counterfactual": {
+    "expected": "117",
+    "answers": {
+     "text": "117",
+     "untrained-8-15": "229",
+     "adapted-8-15": "117",
+     "adapted-all": "117"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "304",
+   "answers": {
+    "text": "304",
+    "none": "249",
+    "untrained-8-15": "249",
+    "adapted-8-15": "304",
+    "adapted-all": "304"
+   },
+   "counterfactual": {
+    "expected": "127",
+    "answers": {
+     "text": "127",
+     "untrained-8-15": "249",
+     "adapted-8-15": "127",
+     "adapted-all": "127"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "329",
+   "answers": {
+    "text": "329",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "329",
+    "adapted-all": "329"
+   },
+   "counterfactual": {
+    "expected": "137",
+    "answers": {
+     "text": "137",
+     "untrained-8-15": "269",
+     "adapted-8-15": "137",
+     "adapted-all": "137"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "98",
+   "answers": {
+    "text": "98",
+    "none": "137",
+    "untrained-8-15": "137",
+    "adapted-8-15": "130",
+    "adapted-all": "98"
+   },
+   "counterfactual": {
+    "expected": "198",
+    "answers": {
+     "text": "210",
+     "untrained-8-15": "137",
+     "adapted-8-15": "132",
+     "adapted-all": "208"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "107",
+   "answers": {
+    "text": "107",
+    "none": "149",
+    "untrained-8-15": "149",
+    "adapted-8-15": "111",
+    "adapted-all": "107"
+   },
+   "counterfactual": {
+    "expected": "216",
+    "answers": {
+     "text": "222",
+     "untrained-8-15": "149",
+     "adapted-8-15": "148",
+     "adapted-all": "216"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "116",
+   "answers": {
+    "text": "116",
+    "none": "161",
+    "untrained-8-15": "161",
+    "adapted-8-15": "126",
+    "adapted-all": "116"
+   },
+   "counterfactual": {
+    "expected": "234",
+    "answers": {
+     "text": "252",
+     "untrained-8-15": "161",
+     "adapted-8-15": "156",
+     "adapted-all": "232"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "125",
+   "answers": {
+    "text": "129",
+    "none": "173",
+    "untrained-8-15": "173",
+    "adapted-8-15": "129",
+    "adapted-all": "129"
+   },
+   "counterfactual": {
+    "expected": "252",
+    "answers": {
+     "text": "258",
+     "untrained-8-15": "173",
+     "adapted-8-15": "172",
+     "adapted-all": "258"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "134",
+   "answers": {
+    "text": "134",
+    "none": "185",
+    "untrained-8-15": "185",
+    "adapted-8-15": "136",
+    "adapted-all": "136"
+   },
+   "counterfactual": {
+    "expected": "270",
+    "answers": {
+     "text": "290",
+     "untrained-8-15": "185",
+     "adapted-8-15": "184",
+     "adapted-all": "288"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "143",
+   "answers": {
+    "text": null,
+    "none": "197",
+    "untrained-8-15": "197",
+    "adapted-8-15": "145",
+    "adapted-all": "145"
+   },
+   "counterfactual": {
+    "expected": "288",
+    "answers": {
+     "text": "304",
+     "untrained-8-15": "197",
+     "adapted-8-15": "196",
+     "adapted-all": "292"
+    }
+   }
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "307",
+   "answers": {
+    "text": "209",
+    "none": "209",
+    "untrained-8-15": "209",
+    "adapted-8-15": "209",
+    "adapted-all": "209"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "229",
+   "answers": {
+    "text": "233",
+    "none": "233",
+    "untrained-8-15": "121",
+    "adapted-8-15": "233",
+    "adapted-all": "233"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "379",
+   "answers": {
+    "text": "257",
+    "none": "257",
+    "untrained-8-15": "257",
+    "adapted-8-15": "257",
+    "adapted-all": "257"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "277",
+   "answers": {
+    "text": "281",
+    "none": "281",
+    "untrained-8-15": "145",
+    "adapted-8-15": "281",
+    "adapted-all": "281"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "451",
+   "answers": {
+    "text": "305",
+    "none": "305",
+    "untrained-8-15": "305",
+    "adapted-8-15": "305",
+    "adapted-all": "305"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1338841810,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "325",
+   "answers": {
+    "text": "329",
+    "none": "329",
+    "untrained-8-15": "169",
+    "adapted-8-15": "329",
+    "adapted-all": "329"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "390",
+   "answers": {
+    "text": "390",
+    "none": "201",
+    "untrained-8-15": "201",
+    "adapted-8-15": "390",
+    "adapted-all": "390"
+   },
+   "counterfactual": {
+    "expected": "251",
+    "answers": {
+     "text": "251",
+     "untrained-8-15": "201",
+     "adapted-8-15": "251",
+     "adapted-all": "251"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "314",
+   "answers": {
+    "text": "314",
+    "none": "213",
+    "untrained-8-15": "213",
+    "adapted-8-15": "326",
+    "adapted-all": "314"
+   },
+   "counterfactual": {
+    "expected": "265",
+    "answers": {
+     "text": "265",
+     "untrained-8-15": "213",
+     "adapted-8-15": "265",
+     "adapted-all": "265"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "228",
+   "answers": {
+    "text": "228",
+    "none": "225",
+    "untrained-8-15": "225",
+    "adapted-8-15": "226",
+    "adapted-all": "228"
+   },
+   "counterfactual": {
+    "expected": "437",
+    "answers": {
+     "text": "437",
+     "untrained-8-15": "225",
+     "adapted-8-15": "437",
+     "adapted-all": "437"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "462",
+   "answers": {
+    "text": "462",
+    "none": "237",
+    "untrained-8-15": "237",
+    "adapted-8-15": "462",
+    "adapted-all": "462"
+   },
+   "counterfactual": {
+    "expected": "296",
+    "answers": {
+     "text": "296",
+     "untrained-8-15": "237",
+     "adapted-8-15": "296",
+     "adapted-all": "296"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "368",
+   "answers": {
+    "text": "368",
+    "none": "249",
+    "untrained-8-15": "249",
+    "adapted-8-15": "368",
+    "adapted-all": "368"
+   },
+   "counterfactual": {
+    "expected": "310",
+    "answers": {
+     "text": "310",
+     "untrained-8-15": "249",
+     "adapted-8-15": "320",
+     "adapted-all": "310"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "264",
+   "answers": {
+    "text": "264",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "264",
+    "adapted-all": "264"
+   },
+   "counterfactual": {
+    "expected": "509",
+    "answers": {
+     "text": "509",
+     "untrained-8-15": "261",
+     "adapted-8-15": "509",
+     "adapted-all": "509"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "234",
+   "answers": {
+    "text": "221",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "221",
+    "adapted-all": "221"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "250",
+   "answers": {
+    "text": "237",
+    "none": "237",
+    "untrained-8-15": "237",
+    "adapted-8-15": null,
+    "adapted-all": "237"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "266",
+   "answers": {
+    "text": "253",
+    "none": "253",
+    "untrained-8-15": "253",
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "282",
+   "answers": {
+    "text": "269",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "269",
+    "adapted-all": "269"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "298",
+   "answers": {
+    "text": "285",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "314",
+   "answers": {
+    "text": "301",
+    "none": "301",
+    "untrained-8-15": "301",
+    "adapted-8-15": "301",
+    "adapted-all": "301"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "694",
+   "answers": {
+    "text": "231",
+    "none": "45",
+    "untrained-8-15": "1",
+    "adapted-8-15": "232",
+    "adapted-all": "231"
+   },
+   "counterfactual": {
+    "expected": "1919",
+    "answers": {
+     "text": "45",
+     "untrained-8-15": "5",
+     "adapted-8-15": "2553",
+     "adapted-all": "339"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "724",
+   "answers": {
+    "text": "712",
+    "none": "47",
+    "untrained-8-15": null,
+    "adapted-8-15": "240",
+    "adapted-all": "241"
+   },
+   "counterfactual": {
+    "expected": "2003",
+    "answers": {
+     "text": "1999",
+     "untrained-8-15": null,
+     "adapted-8-15": "2570",
+     "adapted-all": "1999"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "754",
+   "answers": {
+    "text": "736",
+    "none": "49",
+    "untrained-8-15": "205",
+    "adapted-8-15": "253",
+    "adapted-all": "205"
+   },
+   "counterfactual": {
+    "expected": "2087",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "205",
+     "adapted-8-15": "2789",
+     "adapted-all": "2057"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "784",
+   "answers": {
+    "text": "261",
+    "none": "510",
+    "untrained-8-15": "213",
+    "adapted-8-15": "1534",
+    "adapted-all": "261"
+   },
+   "counterfactual": {
+    "expected": "2171",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "213",
+     "adapted-8-15": "2866",
+     "adapted-all": "370"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "814",
+   "answers": {
+    "text": "271",
+    "none": "53",
+    "untrained-8-15": null,
+    "adapted-8-15": "266",
+    "adapted-all": "271"
+   },
+   "counterfactual": {
+    "expected": "2255",
+    "answers": {
+     "text": "2253",
+     "untrained-8-15": null,
+     "adapted-8-15": "382",
+     "adapted-all": "383"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "844",
+   "answers": {
+    "text": "281",
+    "none": "55",
+    "untrained-8-15": "2",
+    "adapted-8-15": "276",
+    "adapted-all": "281"
+   },
+   "counterfactual": {
+    "expected": "2339",
+    "answers": {
+     "text": null,
+     "untrained-8-15": null,
+     "adapted-8-15": "3108",
+     "adapted-all": "2306"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "240",
+   "answers": {
+    "text": "240",
+    "none": "241",
+    "untrained-8-15": "241",
+    "adapted-8-15": "240",
+    "adapted-all": "240"
+   },
+   "counterfactual": {
+    "expected": "410",
+    "answers": {
+     "text": "409",
+     "untrained-8-15": "241",
+     "adapted-8-15": "408",
+     "adapted-all": "410"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "260",
+   "answers": {
+    "text": "260",
+    "none": "261",
+    "untrained-8-15": "261",
+    "adapted-8-15": "260",
+    "adapted-all": "260"
+   },
+   "counterfactual": {
+    "expected": "445",
+    "answers": {
+     "text": "445",
+     "untrained-8-15": "261",
+     "adapted-8-15": "445",
+     "adapted-all": "445"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "280",
+   "answers": {
+    "text": "280",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "280",
+    "adapted-all": "280"
+   },
+   "counterfactual": {
+    "expected": "480",
+    "answers": {
+     "text": "480",
+     "untrained-8-15": "281",
+     "adapted-8-15": "480",
+     "adapted-all": "480"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "377",
+   "answers": {
+    "text": "377",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "377",
+    "adapted-all": "377"
+   },
+   "counterfactual": {
+    "expected": "515",
+    "answers": {
+     "text": "515",
+     "untrained-8-15": "299",
+     "adapted-8-15": "515",
+     "adapted-all": "515"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "402",
+   "answers": {
+    "text": "392",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "392",
+    "adapted-all": "392"
+   },
+   "counterfactual": {
+    "expected": "550",
+    "answers": {
+     "text": "549",
+     "untrained-8-15": "321",
+     "adapted-8-15": "550",
+     "adapted-all": "550"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "427",
+   "answers": {
+    "text": "427",
+    "none": "341",
+    "untrained-8-15": "341",
+    "adapted-8-15": "427",
+    "adapted-all": "427"
+   },
+   "counterfactual": {
+    "expected": "585",
+    "answers": {
+     "text": "585",
+     "untrained-8-15": "341",
+     "adapted-8-15": "589",
+     "adapted-all": "585"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "306",
+   "answers": {
+    "text": "312",
+    "none": "209",
+    "untrained-8-15": "209",
+    "adapted-8-15": "312",
+    "adapted-all": "314"
+   },
+   "counterfactual": {
+    "expected": "112",
+    "answers": {
+     "text": "112",
+     "untrained-8-15": "209",
+     "adapted-8-15": "122",
+     "adapted-all": "112"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "324",
+   "answers": {
+    "text": "336",
+    "none": "221",
+    "untrained-8-15": "221",
+    "adapted-8-15": "336",
+    "adapted-all": "336"
+   },
+   "counterfactual": {
+    "expected": "118",
+    "answers": {
+     "text": "118",
+     "untrained-8-15": "221",
+     "adapted-8-15": "118",
+     "adapted-all": "118"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "342",
+   "answers": {
+    "text": "360",
+    "none": "233",
+    "untrained-8-15": "233",
+    "adapted-8-15": "342",
+    "adapted-all": "360"
+   },
+   "counterfactual": {
+    "expected": "124",
+    "answers": {
+     "text": "124",
+     "untrained-8-15": "233",
+     "adapted-8-15": "124",
+     "adapted-all": "124"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "360",
+   "answers": {
+    "text": "366",
+    "none": "245",
+    "untrained-8-15": "245",
+    "adapted-8-15": "360",
+    "adapted-all": "362"
+   },
+   "counterfactual": {
+    "expected": "130",
+    "answers": {
+     "text": "130",
+     "untrained-8-15": "245",
+     "adapted-8-15": "140",
+     "adapted-all": "130"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "378",
+   "answers": {
+    "text": "384",
+    "none": "257",
+    "untrained-8-15": "257",
+    "adapted-8-15": "384",
+    "adapted-all": "384"
+   },
+   "counterfactual": {
+    "expected": "136",
+    "answers": {
+     "text": "136",
+     "untrained-8-15": "257",
+     "adapted-8-15": "136",
+     "adapted-all": "136"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "396",
+   "answers": {
+    "text": "396",
+    "none": "269",
+    "untrained-8-15": "269",
+    "adapted-8-15": "422",
+    "adapted-all": "396"
+   },
+   "counterfactual": {
+    "expected": "142",
+    "answers": {
+     "text": "142",
+     "untrained-8-15": "269",
+     "adapted-8-15": "142",
+     "adapted-all": "142"
+    }
+   }
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "140",
+   "answers": {
+    "text": "281",
+    "none": "281",
+    "untrained-8-15": "281",
+    "adapted-8-15": "281",
+    "adapted-all": "281"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "525",
+   "answers": {
+    "text": "305",
+    "none": "305",
+    "untrained-8-15": "305",
+    "adapted-8-15": "305",
+    "adapted-all": "305"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "164",
+   "answers": {
+    "text": "329",
+    "none": "329",
+    "untrained-8-15": "329",
+    "adapted-8-15": "329",
+    "adapted-all": "329"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "609",
+   "answers": {
+    "text": "353",
+    "none": "353",
+    "untrained-8-15": "181",
+    "adapted-8-15": "353",
+    "adapted-all": "353"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "188",
+   "answers": {
+    "text": "377",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": "377",
+    "adapted-all": "377"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1516633278,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "693",
+   "answers": {
+    "text": "399",
+    "none": "399",
+    "untrained-8-15": "399",
+    "adapted-8-15": "401",
+    "adapted-all": "399"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "407",
+   "answers": {
+    "text": "407",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "407",
+    "adapted-all": "407"
+   },
+   "counterfactual": {
+    "expected": "140",
+    "answers": {
+     "text": "140",
+     "untrained-8-15": "277",
+     "adapted-8-15": "140",
+     "adapted-all": "140"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "357",
+   "answers": {
+    "text": "357",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "364",
+    "adapted-all": "357"
+   },
+   "counterfactual": {
+    "expected": "430",
+    "answers": {
+     "text": "430",
+     "untrained-8-15": "289",
+     "adapted-8-15": "430",
+     "adapted-all": "430"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "522",
+   "answers": {
+    "text": "522",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "522",
+    "adapted-all": "522"
+   },
+   "counterfactual": {
+    "expected": "365",
+    "answers": {
+     "text": "365",
+     "untrained-8-15": "301",
+     "adapted-8-15": "363",
+     "adapted-all": "365"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "461",
+   "answers": {
+    "text": "461",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "456",
+    "adapted-all": "461"
+   },
+   "counterfactual": {
+    "expected": "158",
+    "answers": {
+     "text": "158",
+     "untrained-8-15": "313",
+     "adapted-8-15": "158",
+     "adapted-all": "158"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "402",
+   "answers": {
+    "text": "392",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "409",
+    "adapted-all": "392"
+   },
+   "counterfactual": {
+    "expected": "484",
+    "answers": {
+     "text": "484",
+     "untrained-8-15": "325",
+     "adapted-8-15": "494",
+     "adapted-all": "484"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "585",
+   "answers": {
+    "text": "579",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "590",
+    "adapted-all": "579"
+   },
+   "counterfactual": {
+    "expected": "410",
+    "answers": {
+     "text": "410",
+     "untrained-8-15": "337",
+     "adapted-8-15": "414",
+     "adapted-all": "410"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "215",
+   "answers": {
+    "text": "297",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "297",
+    "adapted-all": "297"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "227",
+   "answers": {
+    "text": "313",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "313",
+    "adapted-all": "313"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "239",
+   "answers": {
+    "text": "329",
+    "none": "329",
+    "untrained-8-15": "329",
+    "adapted-8-15": null,
+    "adapted-all": "329"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "251",
+   "answers": {
+    "text": "345",
+    "none": "345",
+    "untrained-8-15": "345",
+    "adapted-8-15": null,
+    "adapted-all": "345"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "263",
+   "answers": {
+    "text": "361",
+    "none": "361",
+    "untrained-8-15": "361",
+    "adapted-8-15": null,
+    "adapted-all": "361"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "275",
+   "answers": {
+    "text": "377",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": null,
+    "adapted-all": "377"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1546",
+   "answers": {
+    "text": "256",
+    "none": "64",
+    "untrained-8-15": "257",
+    "adapted-8-15": "266",
+    "adapted-all": "266"
+   },
+   "counterfactual": {
+    "expected": "1604",
+    "answers": {
+     "text": "775",
+     "untrained-8-15": "257",
+     "adapted-8-15": "821",
+     "adapted-all": "519"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1594",
+   "answers": {
+    "text": "264",
+    "none": null,
+    "untrained-8-15": "273",
+    "adapted-8-15": "274",
+    "adapted-all": "274"
+   },
+   "counterfactual": {
+    "expected": "1652",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "273",
+     "adapted-8-15": "829",
+     "adapted-all": "205"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1642",
+   "answers": {
+    "text": "272",
+    "none": "68",
+    "untrained-8-15": "136",
+    "adapted-8-15": "282",
+    "adapted-all": "282"
+   },
+   "counterfactual": {
+    "expected": "1700",
+    "answers": {
+     "text": "211",
+     "untrained-8-15": "136",
+     "adapted-8-15": "884",
+     "adapted-all": "211"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1690",
+   "answers": {
+    "text": null,
+    "none": null,
+    "untrained-8-15": "289",
+    "adapted-8-15": "290",
+    "adapted-all": "290"
+   },
+   "counterfactual": {
+    "expected": "1748",
+    "answers": {
+     "text": "1734",
+     "untrained-8-15": null,
+     "adapted-8-15": "227",
+     "adapted-all": "217"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1738",
+   "answers": {
+    "text": "288",
+    "none": "720",
+    "untrained-8-15": null,
+    "adapted-8-15": "298",
+    "adapted-all": "298"
+   },
+   "counterfactual": {
+    "expected": "1796",
+    "answers": {
+     "text": "223",
+     "untrained-8-15": null,
+     "adapted-8-15": "231",
+     "adapted-all": "223"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "1786",
+   "answers": {
+    "text": "296",
+    "none": "74",
+    "untrained-8-15": "305",
+    "adapted-8-15": "306",
+    "adapted-all": "306"
+   },
+   "counterfactual": {
+    "expected": "1844",
+    "answers": {
+     "text": "229",
+     "untrained-8-15": "295",
+     "adapted-8-15": "235",
+     "adapted-all": "229"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "238",
+   "answers": {
+    "text": "238",
+    "none": "317",
+    "untrained-8-15": "317",
+    "adapted-8-15": "238",
+    "adapted-all": "238"
+   },
+   "counterfactual": {
+    "expected": "626",
+    "answers": {
+     "text": "626",
+     "untrained-8-15": "317",
+     "adapted-8-15": "626",
+     "adapted-all": "626"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "253",
+   "answers": {
+    "text": "253",
+    "none": "337",
+    "untrained-8-15": "337",
+    "adapted-8-15": "253",
+    "adapted-all": "253"
+   },
+   "counterfactual": {
+    "expected": "666",
+    "answers": {
+     "text": "666",
+     "untrained-8-15": "337",
+     "adapted-8-15": "666",
+     "adapted-all": "666"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "268",
+   "answers": {
+    "text": "268",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": "268",
+    "adapted-all": "268"
+   },
+   "counterfactual": {
+    "expected": "706",
+    "answers": {
+     "text": "606",
+     "untrained-8-15": "357",
+     "adapted-8-15": "606",
+     "adapted-all": "606"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "379",
+   "answers": {
+    "text": "379",
+    "none": "377",
+    "untrained-8-15": "377",
+    "adapted-8-15": "379",
+    "adapted-all": "379"
+   },
+   "counterfactual": {
+    "expected": "745",
+    "answers": {
+     "text": "745",
+     "untrained-8-15": "377",
+     "adapted-8-15": "745",
+     "adapted-all": "745"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "399",
+   "answers": {
+    "text": "399",
+    "none": "397",
+    "untrained-8-15": "397",
+    "adapted-8-15": "399",
+    "adapted-all": "399"
+   },
+   "counterfactual": {
+    "expected": "785",
+    "answers": {
+     "text": "785",
+     "untrained-8-15": "397",
+     "adapted-8-15": "785",
+     "adapted-all": "785"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "419",
+   "answers": {
+    "text": "419",
+    "none": "417",
+    "untrained-8-15": "417",
+    "adapted-8-15": "419",
+    "adapted-all": "419"
+   },
+   "counterfactual": {
+    "expected": "825",
+    "answers": {
+     "text": "825",
+     "untrained-8-15": "417",
+     "adapted-8-15": "825",
+     "adapted-all": "825"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "350",
+   "answers": {
+    "text": "355",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "355",
+    "adapted-all": "357"
+   },
+   "counterfactual": {
+    "expected": "424",
+    "answers": {
+     "text": "421",
+     "untrained-8-15": "285",
+     "adapted-8-15": "424",
+     "adapted-all": "421"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "365",
+   "answers": {
+    "text": "372",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "372",
+    "adapted-all": "372"
+   },
+   "counterfactual": {
+    "expected": "442",
+    "answers": {
+     "text": "442",
+     "untrained-8-15": "297",
+     "adapted-8-15": "442",
+     "adapted-all": "442"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "380",
+   "answers": {
+    "text": "380",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "380",
+    "adapted-all": "380"
+   },
+   "counterfactual": {
+    "expected": "460",
+    "answers": {
+     "text": "460",
+     "untrained-8-15": "309",
+     "adapted-8-15": "460",
+     "adapted-all": "460"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "395",
+   "answers": {
+    "text": "412",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "414",
+    "adapted-all": "412"
+   },
+   "counterfactual": {
+    "expected": "478",
+    "answers": {
+     "text": "478",
+     "untrained-8-15": "321",
+     "adapted-8-15": "478",
+     "adapted-all": "478"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "410",
+   "answers": {
+    "text": "410",
+    "none": "333",
+    "untrained-8-15": "333",
+    "adapted-8-15": "410",
+    "adapted-all": "432"
+   },
+   "counterfactual": {
+    "expected": "496",
+    "answers": {
+     "text": "513",
+     "untrained-8-15": "333",
+     "adapted-8-15": "511",
+     "adapted-all": "513"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "425",
+   "answers": {
+    "text": "432",
+    "none": "345",
+    "untrained-8-15": "345",
+    "adapted-8-15": "434",
+    "adapted-all": "432"
+   },
+   "counterfactual": {
+    "expected": "514",
+    "answers": {
+     "text": "514",
+     "untrained-8-15": "345",
+     "adapted-8-15": "514",
+     "adapted-all": "531"
+    }
+   }
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "445",
+   "answers": {
+    "text": "357",
+    "none": "357",
+    "untrained-8-15": "357",
+    "adapted-8-15": "357",
+    "adapted-all": "357"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "562",
+   "answers": {
+    "text": "381",
+    "none": "381",
+    "untrained-8-15": "195",
+    "adapted-8-15": "381",
+    "adapted-all": "381"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "505",
+   "answers": {
+    "text": "405",
+    "none": "405",
+    "untrained-8-15": "405",
+    "adapted-8-15": "405",
+    "adapted-all": "405"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "634",
+   "answers": {
+    "text": "429",
+    "none": "429",
+    "untrained-8-15": "429",
+    "adapted-8-15": "429",
+    "adapted-all": "429"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "565",
+   "answers": {
+    "text": "453",
+    "none": "453",
+    "untrained-8-15": "453",
+    "adapted-8-15": "453",
+    "adapted-all": "453"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1837126197,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "706",
+   "answers": {
+    "text": "477",
+    "none": "477",
+    "untrained-8-15": "477",
+    "adapted-8-15": "477",
+    "adapted-all": "477"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q001",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "515",
+   "answers": {
+    "text": "515",
+    "none": "265",
+    "untrained-8-15": "265",
+    "adapted-8-15": "515",
+    "adapted-all": "515"
+   },
+   "counterfactual": {
+    "expected": "256",
+    "answers": {
+     "text": "256",
+     "untrained-8-15": "265",
+     "adapted-8-15": "265",
+     "adapted-all": "256"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q002",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "474",
+   "answers": {
+    "text": "484",
+    "none": "277",
+    "untrained-8-15": "277",
+    "adapted-8-15": "464",
+    "adapted-all": "484"
+   },
+   "counterfactual": {
+    "expected": "546",
+    "answers": {
+     "text": "546",
+     "untrained-8-15": "277",
+     "adapted-8-15": "546",
+     "adapted-all": "546"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q003",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "561",
+   "answers": {
+    "text": "561",
+    "none": "289",
+    "untrained-8-15": "289",
+    "adapted-8-15": "561",
+    "adapted-all": "561"
+   },
+   "counterfactual": {
+    "expected": "222",
+    "answers": {
+     "text": "222",
+     "untrained-8-15": "289",
+     "adapted-8-15": "220",
+     "adapted-all": "222"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q004",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "587",
+   "answers": {
+    "text": "587",
+    "none": "301",
+    "untrained-8-15": "299",
+    "adapted-8-15": "587",
+    "adapted-all": "587"
+   },
+   "counterfactual": {
+    "expected": "292",
+    "answers": {
+     "text": "292",
+     "untrained-8-15": "299",
+     "adapted-8-15": "301",
+     "adapted-all": "292"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q005",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "537",
+   "answers": {
+    "text": "537",
+    "none": "313",
+    "untrained-8-15": "313",
+    "adapted-8-15": "537",
+    "adapted-all": "537"
+   },
+   "counterfactual": {
+    "expected": "618",
+    "answers": {
+     "text": "618",
+     "untrained-8-15": "313",
+     "adapted-8-15": "618",
+     "adapted-all": "618"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q006",
+   "workload": "rule-application",
+   "phase": "initial",
+   "expected": "633",
+   "answers": {
+    "text": "633",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "632",
+    "adapted-all": "631"
+   },
+   "counterfactual": {
+    "expected": "249",
+    "answers": {
+     "text": "249",
+     "untrained-8-15": "325",
+     "adapted-8-15": "257",
+     "adapted-all": "249"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q007",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "302",
+   "answers": {
+    "text": "285",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": "285",
+    "adapted-all": "285"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q008",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "318",
+   "answers": {
+    "text": "301",
+    "none": "301",
+    "untrained-8-15": "301",
+    "adapted-8-15": "301",
+    "adapted-all": "301"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q009",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "334",
+   "answers": {
+    "text": "317",
+    "none": "317",
+    "untrained-8-15": "317",
+    "adapted-8-15": "317",
+    "adapted-all": "317"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q010",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "350",
+   "answers": {
+    "text": "333",
+    "none": "333",
+    "untrained-8-15": "333",
+    "adapted-8-15": "333",
+    "adapted-all": "333"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q011",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "366",
+   "answers": {
+    "text": "349",
+    "none": "349",
+    "untrained-8-15": "349",
+    "adapted-8-15": null,
+    "adapted-all": "349"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q012",
+   "workload": "procedural-execution",
+   "phase": "initial",
+   "expected": "382",
+   "answers": {
+    "text": "365",
+    "none": "365",
+    "untrained-8-15": "365",
+    "adapted-8-15": null,
+    "adapted-all": "365"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q013",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2617",
+   "answers": {
+    "text": "373",
+    "none": "61",
+    "untrained-8-15": "253",
+    "adapted-8-15": "2905",
+    "adapted-all": "373"
+   },
+   "counterfactual": {
+    "expected": "386",
+    "answers": {
+     "text": "189",
+     "untrained-8-15": "253",
+     "adapted-8-15": "195",
+     "adapted-all": "189"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q014",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2701",
+   "answers": {
+    "text": null,
+    "none": "630",
+    "untrained-8-15": null,
+    "adapted-8-15": "385",
+    "adapted-all": "385"
+   },
+   "counterfactual": {
+    "expected": "398",
+    "answers": {
+     "text": "63",
+     "untrained-8-15": null,
+     "adapted-8-15": "195",
+     "adapted-all": "195"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q015",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2785",
+   "answers": {
+    "text": "397",
+    "none": null,
+    "untrained-8-15": "269",
+    "adapted-8-15": "3403",
+    "adapted-all": "397"
+   },
+   "counterfactual": {
+    "expected": "410",
+    "answers": {
+     "text": "201",
+     "untrained-8-15": "269",
+     "adapted-8-15": "408",
+     "adapted-all": "201"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q016",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2869",
+   "answers": {
+    "text": null,
+    "none": "67",
+    "untrained-8-15": "146",
+    "adapted-8-15": "3277",
+    "adapted-all": "409"
+   },
+   "counterfactual": {
+    "expected": "422",
+    "answers": {
+     "text": "207",
+     "untrained-8-15": "277",
+     "adapted-8-15": "431",
+     "adapted-all": "207"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q017",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "2953",
+   "answers": {
+    "text": "69",
+    "none": "690",
+    "untrained-8-15": null,
+    "adapted-8-15": "3451",
+    "adapted-all": "421"
+   },
+   "counterfactual": {
+    "expected": "434",
+    "answers": {
+     "text": null,
+     "untrained-8-15": "285",
+     "adapted-8-15": "216",
+     "adapted-all": "213"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q018",
+   "workload": "composition",
+   "phase": "initial",
+   "expected": "3037",
+   "answers": {
+    "text": null,
+    "none": "71",
+    "untrained-8-15": "293",
+    "adapted-8-15": "440",
+    "adapted-all": "490"
+   },
+   "counterfactual": {
+    "expected": "446",
+    "answers": {
+     "text": "229",
+     "untrained-8-15": "293",
+     "adapted-8-15": "230",
+     "adapted-all": "229"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q019",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "300",
+   "answers": {
+    "text": "298",
+    "none": "305",
+    "untrained-8-15": "305",
+    "adapted-8-15": "298",
+    "adapted-all": "298"
+   },
+   "counterfactual": {
+    "expected": "378",
+    "answers": {
+     "text": "378",
+     "untrained-8-15": "305",
+     "adapted-8-15": "378",
+     "adapted-all": "378"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q020",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "320",
+   "answers": {
+    "text": "320",
+    "none": "325",
+    "untrained-8-15": "325",
+    "adapted-8-15": "320",
+    "adapted-all": "320"
+   },
+   "counterfactual": {
+    "expected": "403",
+    "answers": {
+     "text": "393",
+     "untrained-8-15": "325",
+     "adapted-8-15": "393",
+     "adapted-all": "393"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q021",
+   "workload": "revision",
+   "phase": "initial",
+   "expected": "340",
+   "answers": {
+    "text": "340",
+    "none": "84",
+    "untrained-8-15": "345",
+    "adapted-8-15": "340",
+    "adapted-all": "340"
+   },
+   "counterfactual": {
+    "expected": "428",
+    "answers": {
+     "text": "428",
+     "untrained-8-15": "345",
+     "adapted-8-15": "428",
+     "adapted-all": "428"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q022",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "453",
+   "answers": {
+    "text": "453",
+    "none": "365",
+    "untrained-8-15": "365",
+    "adapted-8-15": "453",
+    "adapted-all": "453"
+   },
+   "counterfactual": {
+    "expected": "363",
+    "answers": {
+     "text": "363",
+     "untrained-8-15": "365",
+     "adapted-8-15": "363",
+     "adapted-all": "363"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q023",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "478",
+   "answers": {
+    "text": "478",
+    "none": "385",
+    "untrained-8-15": "385",
+    "adapted-8-15": "478",
+    "adapted-all": "478"
+   },
+   "counterfactual": {
+    "expected": "383",
+    "answers": {
+     "text": "383",
+     "untrained-8-15": "385",
+     "adapted-8-15": "383",
+     "adapted-all": "383"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q024",
+   "workload": "revision",
+   "phase": "revised",
+   "expected": "503",
+   "answers": {
+    "text": "493",
+    "none": "405",
+    "untrained-8-15": "405",
+    "adapted-8-15": "493",
+    "adapted-all": "493"
+   },
+   "counterfactual": {
+    "expected": "403",
+    "answers": {
+     "text": "393",
+     "untrained-8-15": "405",
+     "adapted-8-15": "393",
+     "adapted-all": "393"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q025",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "468",
+   "answers": {
+    "text": "474",
+    "none": "273",
+    "untrained-8-15": "273",
+    "adapted-8-15": "468",
+    "adapted-all": "474"
+   },
+   "counterfactual": {
+    "expected": "198",
+    "answers": {
+     "text": "212",
+     "untrained-8-15": "273",
+     "adapted-8-15": "206",
+     "adapted-all": "216"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q026",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "489",
+   "answers": {
+    "text": "495",
+    "none": "285",
+    "untrained-8-15": "285",
+    "adapted-8-15": null,
+    "adapted-all": "495"
+   },
+   "counterfactual": {
+    "expected": "207",
+    "answers": {
+     "text": "215",
+     "untrained-8-15": "285",
+     "adapted-8-15": "209",
+     "adapted-all": "215"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q027",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "510",
+   "answers": {
+    "text": "532",
+    "none": "297",
+    "untrained-8-15": "297",
+    "adapted-8-15": "533",
+    "adapted-all": "510"
+   },
+   "counterfactual": {
+    "expected": "216",
+    "answers": {
+     "text": "216",
+     "untrained-8-15": "297",
+     "adapted-8-15": "218",
+     "adapted-all": "216"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q028",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "531",
+   "answers": {
+    "text": "533",
+    "none": "309",
+    "untrained-8-15": "309",
+    "adapted-8-15": "543",
+    "adapted-all": "531"
+   },
+   "counterfactual": {
+    "expected": "225",
+    "answers": {
+     "text": "225",
+     "untrained-8-15": "309",
+     "adapted-8-15": "227",
+     "adapted-all": "233"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q029",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "552",
+   "answers": {
+    "text": "564",
+    "none": "321",
+    "untrained-8-15": "321",
+    "adapted-8-15": "564",
+    "adapted-all": "564"
+   },
+   "counterfactual": {
+    "expected": "234",
+    "answers": {
+     "text": "266",
+     "untrained-8-15": "321",
+     "adapted-8-15": "236",
+     "adapted-all": "262"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q030",
+   "workload": "conflict",
+   "phase": "initial",
+   "expected": "573",
+   "answers": {
+    "text": "582",
+    "none": "333",
+    "untrained-8-15": "333",
+    "adapted-8-15": "582",
+    "adapted-all": "593"
+   },
+   "counterfactual": {
+    "expected": "243",
+    "answers": {
+     "text": "251",
+     "untrained-8-15": "333",
+     "adapted-8-15": "245",
+     "adapted-all": "251"
+    }
+   }
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q031",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "513",
+   "answers": {
+    "text": "345",
+    "none": "345",
+    "untrained-8-15": "345",
+    "adapted-8-15": "345",
+    "adapted-all": "345"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q032",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "729",
+   "answers": {
+    "text": "369",
+    "none": "369",
+    "untrained-8-15": "189",
+    "adapted-8-15": "369",
+    "adapted-all": "369"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q033",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "585",
+   "answers": {
+    "text": "393",
+    "none": "393",
+    "untrained-8-15": "393",
+    "adapted-8-15": "393",
+    "adapted-all": "393"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q034",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "825",
+   "answers": {
+    "text": "417",
+    "none": "417",
+    "untrained-8-15": "213",
+    "adapted-8-15": "417",
+    "adapted-all": "417"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q035",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "657",
+   "answers": {
+    "text": "441",
+    "none": "441",
+    "untrained-8-15": "441",
+    "adapted-8-15": "441",
+    "adapted-all": "441"
+   },
+   "counterfactual": null
+  },
+  {
+   "seed": 1986794494,
+   "question_id": "q036",
+   "workload": "induction",
+   "phase": "initial",
+   "expected": "921",
+   "answers": {
+    "text": "465",
+    "none": "465",
+    "untrained-8-15": "465",
+    "adapted-8-15": "465",
+    "adapted-all": "465"
+   },
+   "counterfactual": null
+  }
+ ],
+ "cloze": [
+  {
+   "seed": 2980488,
+   "document": "rule-alpha.txt",
+   "target": [
+    "2",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "2",
+     "5"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-all": [
+     "2",
+     "5"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "rule-beta.txt",
+   "target": [
+    "6",
+    "8"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "rule-gamma.txt",
+   "target": [
+    "4",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "4",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "5",
+    "3"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "2",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-all": [
+     "3",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "3",
+    "10"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "2",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-all": [
+     "3",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "revision-source.txt",
+   "target": [
+    "2",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "2",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "2",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 2980488,
+   "document": "conflict-register.txt",
+   "target": [
+    "6",
+    "0"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "3"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "7",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "rule-alpha.txt",
+   "target": [
+    "2",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "2",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "2",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "rule-beta.txt",
+   "target": [
+    "5",
+    "7"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "7"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "5",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "rule-gamma.txt",
+   "target": [
+    "7",
+    "6"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "7",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "7",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "4",
+    "6"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "3",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "6",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "2",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "4",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "revision-source.txt",
+   "target": [
+    "3",
+    "7"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "3",
+     "7"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "3",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 287972097,
+   "document": "conflict-register.txt",
+   "target": [
+    "5",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "6",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "rule-alpha.txt",
+   "target": [
+    "3",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "3",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "rule-beta.txt",
+   "target": [
+    "6",
+    "3"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "rule-gamma.txt",
+   "target": [
+    "8",
+    "2"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "8",
+     "2"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "8",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "5",
+    "1"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "10",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "5",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "7",
+    "2"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "10",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "5",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "revision-source.txt",
+   "target": [
+    "2",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "2",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "2",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 400525588,
+   "document": "conflict-register.txt",
+   "target": [
+    "6",
+    "4"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "5"
+    ],
+    "untrained-8-15": [
+     "1000000000",
+     "1000000000000000000000000000000000"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "7",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "rule-alpha.txt",
+   "target": [
+    "5",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "5",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "rule-beta.txt",
+   "target": [
+    "7",
+    "11"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "7",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "7",
+     "14"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "rule-gamma.txt",
+   "target": [
+    "6",
+    "16"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "6",
+     "16"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "3",
+     "7"
+    ],
+    "adapted-all": [
+     "6",
+     "16"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "6",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "5",
+     "7"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "6",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "5",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "5",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": null,
+    "adapted-all": [
+     "6",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "revision-source.txt",
+   "target": [
+    "4",
+    "4"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "4"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "2"
+    ],
+    "adapted-all": [
+     "4",
+     "4"
+    ]
+   }
+  },
+  {
+   "seed": 737108774,
+   "document": "conflict-register.txt",
+   "target": [
+    "7",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "9",
+     "9"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "2",
+     "2"
+    ],
+    "adapted-all": [
+     "8",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "rule-alpha.txt",
+   "target": [
+    "4",
+    "9"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "4",
+     "13"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "2",
+     "5"
+    ],
+    "adapted-all": [
+     "4",
+     "9"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "rule-beta.txt",
+   "target": [
+    "5",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "5"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "5",
+     "5"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "rule-gamma.txt",
+   "target": [
+    "6",
+    "6"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "6",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "2"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "4",
+    "2"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "6",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "4",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "5",
+    "7"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "5",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "4",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "revision-source.txt",
+   "target": [
+    "2",
+    "2"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "2",
+     "2"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "2"
+    ],
+    "adapted-all": [
+     "2",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 938720792,
+   "document": "conflict-register.txt",
+   "target": [
+    "5",
+    "0"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "7",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "6",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "rule-alpha.txt",
+   "target": [
+    "4",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "4",
+     "5"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "4",
+     "5"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "rule-beta.txt",
+   "target": [
+    "6",
+    "10"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "10"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "rule-gamma.txt",
+   "target": [
+    "6",
+    "14"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "6",
+     "14"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "14"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "5",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "5",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "5",
+    "10"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "4",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": null,
+    "adapted-all": [
+     "5",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "revision-source.txt",
+   "target": [
+    "4",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "4",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 951666578,
+   "document": "conflict-register.txt",
+   "target": [
+    "6",
+    "2"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "6"
+    ],
+    "untrained-8-15": [
+     "1000000000",
+     "1000000000"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "7",
+     "4"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "rule-alpha.txt",
+   "target": [
+    "7",
+    "9"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "7",
+     "13"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "7",
+     "9"
+    ],
+    "adapted-all": [
+     "7",
+     "9"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "rule-beta.txt",
+   "target": [
+    "3",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "3",
+     "1"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "3",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "rule-gamma.txt",
+   "target": [
+    "8",
+    "13"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "8",
+     "13"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "8",
+     "13"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "2",
+    "1"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "11",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "10",
+     "5"
+    ],
+    "adapted-all": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "7",
+    "7"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "10",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "10",
+     "5"
+    ],
+    "adapted-all": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "revision-source.txt",
+   "target": [
+    "4",
+    "0"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "0"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "4",
+     "0"
+    ]
+   }
+  },
+  {
+   "seed": 1338841810,
+   "document": "conflict-register.txt",
+   "target": [
+    "3",
+    "2"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "3",
+     "2"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "3",
+     "2"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "rule-alpha.txt",
+   "target": [
+    "8",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "8",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "rule-beta.txt",
+   "target": [
+    "6",
+    "8"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "6",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "rule-gamma.txt",
+   "target": [
+    "4",
+    "12"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "12"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "6"
+    ],
+    "adapted-all": [
+     "4",
+     "12"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "5",
+    "6"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "10",
+     "6"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "5",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "3",
+    "1"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "3",
+     "1"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "5",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "revision-source.txt",
+   "target": [
+    "4",
+    "8"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "4",
+     "8"
+    ]
+   }
+  },
+  {
+   "seed": 1516633278,
+   "document": "conflict-register.txt",
+   "target": [
+    "6",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "9"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "7",
+     "6"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "rule-alpha.txt",
+   "target": [
+    "6",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "6",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "6",
+     "5"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "rule-beta.txt",
+   "target": [
+    "5",
+    "7"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "5",
+     "7"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "5",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "rule-gamma.txt",
+   "target": [
+    "7",
+    "11"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "7",
+     "11"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "4"
+    ],
+    "adapted-all": [
+     "7",
+     "11"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "4",
+    "0"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "6",
+     "15"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": [
+     "12",
+     "5"
+    ],
+    "adapted-all": [
+     "4",
+     "0"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "6",
+    "10"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "6",
+     "10"
+    ],
+    "untrained-8-15": [
+     "2",
+     "10"
+    ],
+    "adapted-8-15": null,
+    "adapted-all": [
+     "4",
+     "0"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "revision-source.txt",
+   "target": [
+    "3",
+    "7"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "3",
+     "7"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "3",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 1837126197,
+   "document": "conflict-register.txt",
+   "target": [
+    "5",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "7",
+     "8"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "3",
+     "2"
+    ],
+    "adapted-all": [
+     "6",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "rule-alpha.txt",
+   "target": [
+    "8",
+    "3"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "8",
+     "3"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "8",
+     "3"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "rule-beta.txt",
+   "target": [
+    "7",
+    "5"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "7",
+     "5"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": null,
+    "adapted-all": [
+     "7",
+     "5"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "rule-gamma.txt",
+   "target": [
+    "8",
+    "1"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "8",
+     "1"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "8",
+     "1"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "comp-pack-x.txt",
+   "target": [
+    "6",
+    "7"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "9",
+     "4"
+    ],
+    "untrained-8-15": [
+     "10",
+     "10"
+    ],
+    "adapted-8-15": [
+     "3",
+     "1"
+    ],
+    "adapted-all": [
+     "6",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "comp-pack-y.txt",
+   "target": [
+    "7",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "1000000000000000000000000000000000000000000"
+    ],
+    "text": [
+     "9",
+     "6"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "3",
+     "5"
+    ],
+    "adapted-all": [
+     "6",
+     "7"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "revision-source.txt",
+   "target": [
+    "4",
+    "4"
+   ],
+   "answers": {
+    "none": null,
+    "text": [
+     "4",
+     "4"
+    ],
+    "untrained-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-8-15": [
+     "2",
+     "1"
+    ],
+    "adapted-all": [
+     "4",
+     "4"
+    ]
+   }
+  },
+  {
+   "seed": 1986794494,
+   "document": "conflict-register.txt",
+   "target": [
+    "7",
+    "6"
+   ],
+   "answers": {
+    "none": [
+     "2",
+     "100"
+    ],
+    "text": [
+     "9",
+     "9"
+    ],
+    "untrained-8-15": null,
+    "adapted-8-15": [
+     "2",
+     "2"
+    ],
+    "adapted-all": [
+     "8",
+     "8"
+    ]
+   }
+  }
+ ],
+ "parameter_sha256": "1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda",
+ "backbone_unchanged": true
+}

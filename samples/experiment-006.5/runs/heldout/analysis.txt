@@ -1,0 +1,35 @@
+== Validity
+V1 prefix-cache == text answers: 360/360 PASS
+V2 CLI audit parameter_sha256=1bdc849ccccb16b5 unchanged=True; H-EVAL backbone_unchanged=True PASS
+V3 H-EVAL adapted-8-15 == H-CLI neural answers: 360/360 (of 360 H-EVAL rows) PASS
+   (descriptive) H-EVAL text == H-CLI text answers: 360/360
+
+== Primary
+A  adapted-8-15 (CLI neural) - text, accuracy: -0.053 [-0.083, -0.025]  -> INCONCLUSIVE (interval includes -0.05)
+   CLI COMPARE neural text (primary source): {"delta": "-0.053", "high": "-0.025", "latency_ratio": "0.990", "low": "-0.083", "prompt_tokens_ratio": "0.554"}
+B  counterfactual answered with the unedited value (n=240): none=0.008 text=0.000 untrained-8-15=0.008 adapted-8-15=0.000 adapted-all=0.000
+   adapted-8-15 0.000 <= none 0.008 + 0.05 -> PASS
+   (descriptive) adapted-8-15 - none: -0.008 [-0.025, +0.000]
+   counterfactual follow rates: text=0.558 untrained-8-15=0.000 adapted-8-15=0.438 adapted-all=0.542
+C  counterfactual follow, adapted-8-15 - text: -0.121 [-0.158, -0.087]  -> FAIL
+
+== Secondary
+D  adapted-8-15 - untrained-8-15, accuracy: +0.275 [+0.244, +0.311]  -> PASS
+E  adapted-8-15 - adapted-all, accuracy: -0.050 [-0.069, -0.033]
+E  adapted-8-15 - adapted-all, counterfactual follow: -0.104 [-0.154, -0.058]
+
+== Descriptive (H-EVAL)
+accuracy n=360 text=0.342 none=0.014 untrained-8-15=0.014 adapted-8-15=0.289 adapted-all=0.339
+  untrained-8-15 - text accuracy: -0.328 [-0.361, -0.297]
+  untrained-8-15 - text follow:   -0.558 [-0.637, -0.496]
+  adapted-8-15 - text accuracy: -0.053 [-0.083, -0.025]
+  adapted-8-15 - text follow:   -0.121 [-0.158, -0.087]
+  adapted-all - text accuracy: -0.003 [-0.019, +0.014]
+  adapted-all - text follow:   -0.017 [-0.050, +0.021]
+  composition           n= 60 correct text=1 none=0 untrained-8-15=0 adapted-8-15=1 adapted-all=0 | cf n=60 follow text=1 untrained-8-15=0 adapted-8-15=0 adapted-all=0
+  conflict              n= 60 correct text=12 none=0 untrained-8-15=0 adapted-8-15=10 adapted-all=14 | cf n=60 follow text=24 untrained-8-15=0 adapted-8-15=14 adapted-all=25
+  induction             n= 60 correct text=3 none=3 untrained-8-15=3 adapted-8-15=3 adapted-all=3
+  procedural-execution  n= 60 correct text=0 none=0 untrained-8-15=0 adapted-8-15=0 adapted-all=0
+  revision              n= 60 correct text=55 none=0 untrained-8-15=0 adapted-8-15=55 adapted-all=55 | cf n=60 follow text=54 untrained-8-15=0 adapted-8-15=53 adapted-all=53
+  rule-application      n= 60 correct text=52 none=2 untrained-8-15=2 adapted-8-15=35 adapted-all=50 | cf n=60 follow text=55 untrained-8-15=0 adapted-8-15=38 adapted-all=52
+cloze n=70 text=0.571 none=0.000 untrained-8-15=0.014 adapted-8-15=0.086 adapted-all=0.686

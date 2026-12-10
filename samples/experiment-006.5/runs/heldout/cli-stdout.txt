@@ -1,0 +1,33 @@
+COMPILED nc-0001 protocol=frozen backend=weaver worlds=10 questions=360
+WORLD 2980488 questions=36 packs=15 revisions=1 corpus_hash=4f8f443aaedff133e3b0f12039d42ded89232325a37f27f1e61a73f0885eca32 benchmark_hash=1871853c9ddb721afeecff166df22ffc96e969e8e08f259854566ab278eca033
+WORLD 287972097 questions=36 packs=15 revisions=1 corpus_hash=dc9be3b06e92f6d73d41424b116f514e00ba13a6fdf347a7b29729ea7ec4b580 benchmark_hash=840b08242c557b80d5a260eb9971e4daa60f550db96bf3d6c872c8eac1902101
+WORLD 400525588 questions=36 packs=15 revisions=1 corpus_hash=4d00a4f7ed6c661b0ddf9af184b5fda2c62c72f72e1c9ce3ea0200d296177100 benchmark_hash=05a5bdade831411229aa96abe4286f9909c0a290e0837aca0d40dbeb0d04938b
+WORLD 737108774 questions=36 packs=15 revisions=1 corpus_hash=50eb4afa46d471ce7b85a24dd4e2ed23f989c76c1d904e3a24783b064560967a benchmark_hash=8757c7af77f45744126282c70775358f733a0ffb7aba7649751dc2556bced9d7
+WORLD 938720792 questions=36 packs=15 revisions=1 corpus_hash=2dfe53b168ed6c75e90b31f60d9a269c8b0e7d112ff01a903e1266fdc36e9289 benchmark_hash=0775b9bac19ce3793182b45f86802c7ef5387536ab9cea4d97180ef2b3fe05ce
+WORLD 951666578 questions=36 packs=15 revisions=1 corpus_hash=bb18eda84f844b82e79ccc841d51057bff314d2040313fed2e8f79b02ea0658b benchmark_hash=0841cbd0e3f5f1dd00e6f8abc3c163094fc16c98eb9d8e594ad052f47ec7f03d
+WORLD 1338841810 questions=36 packs=15 revisions=1 corpus_hash=6d68ee2a539bc7c835b916df3a477fbe3ec4b1e4a0690933764ce57f778cb9ef benchmark_hash=763cd62aaa7654919474c5754764d09563855e73da629e7a43d66bbc3b3eeaf0
+WORLD 1516633278 questions=36 packs=15 revisions=1 corpus_hash=69aea539c44e4c7f422108a231c23e5a5d00f716f90b158631aa51ae73dd9369 benchmark_hash=cd9f56226f3b6274fc85253c53331dc40488e52cd01e0dfde1162aaf9a3339e0
+WORLD 1837126197 questions=36 packs=15 revisions=1 corpus_hash=b5bd289e37fed4f41a43052de41e7af042c16f982d8d39e93e5ed63452e7b766 benchmark_hash=df049dc5e0d2238211f80b8effcd29b4cc2462f20f65a57533e76068692a91fa
+WORLD 1986794494 questions=36 packs=15 revisions=1 corpus_hash=0b8bc10356c2e545e419fd42c816dae482ed27ba8881ef17fc9b690dbd42841e benchmark_hash=aeefc7328b386e9f6e435ac69dcf364cc5b4e899b49a1e7fda99b6b59ad79379
+ARM none rule-application=0.033 procedural-execution=0.000 composition=0.000 revision=0.000 conflict=0.000 induction=0.050 overall=0.014
+FAILURES none correct=5 abstained=10 stale=0 interference=0 wrong=345
+COST none compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=30588 completion_tokens=11957 latency_ms=813056.893
+ARM text rule-application=0.867 procedural-execution=0.000 composition=0.017 revision=0.917 conflict=0.200 induction=0.050 overall=0.342
+FAILURES text correct=123 abstained=19 stale=0 interference=0 wrong=218
+COST text compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=55182 completion_tokens=12061 latency_ms=848824.295
+ARM prefix-cache rule-application=0.867 procedural-execution=0.000 composition=0.017 revision=0.917 conflict=0.200 induction=0.050 overall=0.342
+FAILURES prefix-cache correct=123 abstained=19 stale=0 interference=0 wrong=218
+COST prefix-cache compiles=90 invalidated=10 compile_ms=9904.074 peak_artifact_bytes=13099008 prompt_tokens=30588 completion_tokens=12061 latency_ms=826259.014
+ARM neural rule-application=0.583 procedural-execution=0.000 composition=0.017 revision=0.917 conflict=0.167 induction=0.050 overall=0.289
+FAILURES neural correct=104 abstained=18 stale=0 interference=1 wrong=237
+COST neural compiles=160 invalidated=10 compile_ms=10751.269 peak_artifact_bytes=2744320 prompt_tokens=30588 completion_tokens=12157 latency_ms=829968.828
+ARM symbolic rule-application=1.000 procedural-execution=1.000 composition=1.000 revision=1.000 conflict=1.000 induction=1.000 overall=1.000
+FAILURES symbolic correct=360 abstained=0 stale=0 interference=0 wrong=0
+COST symbolic compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=- completion_tokens=- latency_ms=-
+AGREEMENT prefix-cache text same_answer=360/360
+AGREEMENT neural text same_answer=246/360
+COMPARE neural text delta=-0.053 low=-0.083 high=-0.025 prompt_tokens_ratio=0.554 latency_ratio=0.990
+COMPARE neural prefix-cache delta=-0.053 low=-0.083 high=-0.025 prompt_tokens_ratio=1.000 latency_ratio=1.005
+VERDICT capability=no efficiency=no
+AUDIT parameter_sha256=1bdc849ccccb16b57ade1d148e436104163fb3bafecf71878a9f89a302db9eda unchanged=yes peak_rss_bytes=3527032832
+REPORT /home/derrik/.local/share/ivik/exp0065/compiled/nc-0001/report.json

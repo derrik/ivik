@@ -214,6 +214,10 @@ method it cites.
 
 ## Proposed follow-up 006.5 (not run, requires approval)
 
+*Later note: this follow-up was run as 006.5 with a revised
+preregistration. See `../experiment-006.5/RESULTS.md`. The proposal below
+is kept as written.*
+
 - **Trainable part.** A low-rank adapter per injected layer on the
   document key/value states, at layers 8-15:
   - rank 16 on the 128-dimensional KV (2 KV heads × 64);

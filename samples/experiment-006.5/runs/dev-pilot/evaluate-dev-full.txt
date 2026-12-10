@@ -1,0 +1,17 @@
+seed 3 done 16:05:32
+seed 7 done 16:16:33
+seed 11 done 16:27:35
+ACCURACY n=108 text=0.315 none=0.019 untrained-8-15=0.019 adapted-8-15=0.315 adapted-all=0.333
+  composition n=18 text=0 none=0 untrained-8-15=0 adapted-8-15=0 adapted-all=0
+  conflict n=18 text=5 none=0 untrained-8-15=0 adapted-8-15=6 adapted-all=6
+  induction n=18 text=0 none=0 untrained-8-15=0 adapted-8-15=0 adapted-all=0
+  procedural-execution n=18 text=0 none=0 untrained-8-15=0 adapted-8-15=0 adapted-all=0
+  revision n=18 text=12 none=0 untrained-8-15=0 adapted-8-15=12 adapted-all=12
+  rule-application n=18 text=17 none=2 untrained-8-15=2 adapted-8-15=16 adapted-all=18
+COUNTERFACTUAL n=72 follow: text=0.528 untrained-8-15=0.000 adapted-8-15=0.486 adapted-all=0.556
+COUNTERFACTUAL n=72 original: text=0.000 untrained-8-15=0.028 adapted-8-15=0.000 adapted-all=0.000
+CLOZE n=21 text=0.714 none=0.000 untrained-8-15=0.000 adapted-8-15=0.000 adapted-all=0.714
+CONTRAST untrained-8-15-text accuracy -0.296 [-0.361, -0.250]
+CONTRAST adapted-8-15-text accuracy +0.000 [-0.056, +0.056]
+CONTRAST adapted-all-text accuracy +0.019 [+0.000, +0.056]
+BACKBONE unchanged=True

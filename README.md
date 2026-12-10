@@ -614,6 +614,10 @@ harness and the loopback mock used for the mechanism check. On the pinned
 Qwen2.5-0.5B (held-out, 10 worlds), training-free injection at layers 8-15
 scored 0.006 against text's 0.342. The exact prefix cache matched text
 on 360/360 questions. See `samples/experiment-006.4/RESULTS.md`.
+Follow-up 006.5 trained a 65k-parameter adapter on the frozen backbone
+for the 8-15 injection. It raised that arm to 0.289 against text's 0.342.
+Non-inferiority to text is inconclusive, and the arm follows edited
+documents less faithfully than text. See `samples/experiment-006.5/RESULTS.md`.
 
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]

@@ -278,3 +278,45 @@ questions, pinned Qwen2.5-0.5B, CPU):
 RESULTS.md proposes one bounded learned-adapter follow-up, about 66k
 parameters on a frozen backbone. It is not run and requires approval.
 
+
+## 10. Follow-up 006.5: a learned interface (2026-12-09)
+
+The bounded follow-up proposed in §9 was run with the user's approval.
+See `samples/experiment-006.5/`, in particular `PREREGISTRATION.md`
+(committed before any held-out world was drawn) and `RESULTS.md`.
+
+**What was trained.** A 65,544-parameter adapter at layers 8-15, with
+the backbone frozen and digest-audited. At each layer it has:
+- rank-16 key and value maps;
+- a knowledge logit bias.
+
+It was trained by distilling text delivery on training seeds with
+development templates.
+
+**How it was evaluated.**
+- On the unchanged frozen protocol `e99718b8…`, with 10 fresh held-out
+  worlds.
+- With a counterfactual-edit control: every gold rule's constants are
+  changed, and the arm must follow the edited documents.
+
+| Arm | Accuracy | Counterfactual follow |
+|---|---|---|
+| text | 0.342 | 0.558 |
+| untrained adapter (= 006.4 neural) | 0.014 | 0.000 |
+| **adapted 8-15** | **0.289** | **0.438** |
+| adapted, all 24 layers | 0.339 | 0.542 |
+
+- **Non-inferiority to text is inconclusive.** The difference is −0.053
+  [−0.083, −0.025] against a −0.05 margin.
+- **Edit-following fails.** The difference is −0.121 [−0.158, −0.087].
+- **The adapter adds +0.275 [+0.244, +0.311] over the untrained
+  adapter.** It never answers the unedited value.
+- **Validity checks hold.** The two independent execution paths agree on
+  360/360 answers, and the backbone is unchanged.
+
+**What this establishes.**
+- 006.4's training-free failure at layers 8-15 is not fundamental.
+- A measurable cost of layer restriction remains at this scale,
+  concentrated in single-rule application.
+- Most of that cost is arithmetic procedure errors with correctly read
+  constants.
