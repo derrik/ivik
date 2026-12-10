@@ -26,6 +26,7 @@ from ivik.evaluation.uncertainty import interval  # noqa: E402
 
 SEED, REPS, MARGIN = 20261210, 2000, -0.05
 ML, TEXT = "modular-learned", "text"
+SECONDARY = ("modular-wide",)
 
 
 def load(path):
@@ -47,20 +48,25 @@ def right(r, arm):
 
 
 def follow(r, arm):
-    return int(r["counterfactual"]["arms"][arm]["answer"]
-               == r["counterfactual"]["expected"])
+    got = r["counterfactual"]["arms"].get(arm)
+    return None if got is None else int(
+        got["answer"] == r["counterfactual"]["expected"])
 
 
 def original(r, arm):
-    return int(r["counterfactual"]["arms"][arm]["answer"] == r["expected"])
+    got = r["counterfactual"]["arms"].get(arm)
+    return None if got is None else int(got["answer"] == r["expected"])
 
 
 def paired(rows, score, arm, base):
     per = defaultdict(lambda: [0, 0, 0])
     for r in rows:
+        a, b = score(r, arm), score(r, base)
+        if a is None or b is None:
+            continue
         w = per[r["seed"]]
-        w[0] += score(r, arm)
-        w[1] += score(r, base)
+        w[0] += a
+        w[1] += b
         w[2] += 1
     deltas = [(a - b) / n for a, b, n in (per[k] for k in sorted(per))]
     ci = interval(deltas, REPS, SEED)["ci95"]
@@ -68,7 +74,8 @@ def paired(rows, score, arm, base):
 
 
 def rate(rows, score, arm):
-    return sum(score(r, arm) for r in rows) / len(rows) if rows else None
+    vals = [v for v in (score(r, arm) for r in rows) if v is not None]
+    return sum(vals) / len(vals) if vals else None
 
 
 def noninferior(est):
@@ -156,6 +163,21 @@ def main():
     put("H6", "CF answered with unedited value: ML <= text + 0.05",
         "; ".join("%s %.3f vs %.3f" % (k, m, t) for k, (m, t) in
                   pri.items()), "PASS" if ok6 else "FAIL")
+    # -- secondary compiler: same measures, no verdict weight ---------
+    sec = {}
+    for arm in SECONDARY:
+        if arm not in S["arms"] or arm not in W["arms"]:
+            continue
+        sec[arm] = {
+            "H1_accuracy_standard": fmt(paired(rS, right, arm, TEXT)),
+            "H2_follow_standard": fmt(paired(cS, follow, arm, TEXT)),
+            "H3_accuracy_wide": fmt(paired(rW, right, arm, TEXT)),
+            "H4_follow_wide": fmt(paired(cW, follow, arm, TEXT)),
+            "vs_primary_standard": fmt(paired(rS, right, arm, ML)),
+            "vs_primary_wide": fmt(paired(rW, right, arm, ML))}
+        for k, v in sec[arm].items():
+            print("S-%s %-24s %s" % (arm, k, v))
+    out["secondary"] = sec
     # -- efficiency -----------------------------------------------------
     ws = S["worlds"]
 

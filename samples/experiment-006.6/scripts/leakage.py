@@ -1,6 +1,6 @@
 """006.6 leakage audit: held-out names and templates never reach training.
 
-    leakage.py POOL.pt [--heldout-seeds 1001,...] [--dev-seeds 1,...]
+    leakage.py POOL.pt [POOL2.pt ...] [--heldout-seeds 1001,...] [--dev-seeds 1,...]
         [--widths 0,24] [--exclusions OUT.json]
 
 Checks:
@@ -70,7 +70,7 @@ def identifiers(world):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pool")
+    ap.add_argument("pool", nargs="+")
     ap.add_argument("--heldout-seeds", default="")
     ap.add_argument("--dev-seeds", default="1,2,3,4,5,6")
     ap.add_argument("--widths", default="0,24")
@@ -85,8 +85,10 @@ def main():
         {s: len(v) for s, v in inv.items()}, len(clash)))
     ok &= not clash
 
-    data = torch.load(args.pool, map_location="cpu", weights_only=False)
-    items = data["items"]
+    loaded = [torch.load(p, map_location="cpu", weights_only=False)
+              for p in args.pool]
+    data = {"split": sorted({d.get("split") for d in loaded})}
+    items = [it for d in loaded for it in d["items"]]
     from transformers import AutoTokenizer  # noqa: E402
     tok = AutoTokenizer.from_pretrained(os.environ["MODEL_DIR"]) \
         if os.environ.get("MODEL_DIR") else None
@@ -108,8 +110,7 @@ def main():
                                              sorted(reply_hits)))
     seen = seen_inputs | seen_replies
     print("CHECK pool covers: %d items, splits %s, seeds %d-%d, replies %s"
-          % (len(items), sorted({data.get("split")})
-             if "split" in data else "?",
+          % (len(items), data["split"],
              min(i["seed"] for i in items), max(i["seed"] for i in items),
              "decoded" if tok else "not decoded (set MODEL_DIR)"))
 

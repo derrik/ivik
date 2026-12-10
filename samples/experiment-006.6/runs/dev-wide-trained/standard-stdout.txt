@@ -1,0 +1,24 @@
+seed 1 done 684s
+seed 2 done 1395s
+seed 3 done 2112s
+seed 4 done 2826s
+seed 5 done 3529s
+seed 6 done 4247s
+ACCURACY n=360 text=0.983 modular-wide=0.919
+  lookup     n= 36 text=36 modular-wide=36
+  rule       n= 36 text=36 modular-wide=34
+  chain      n= 36 text=36 modular-wide=24
+  join       n= 36 text=36 modular-wide=33
+  reference  n= 36 text=34 modular-wide=33
+  procedure  n= 36 text=35 modular-wide=34
+  conflict   n= 36 text=36 modular-wide=31
+  induction  n= 36 text=33 modular-wide=34
+  aggregate  n= 36 text=36 modular-wide=36
+  revision   n= 36 text=36 modular-wide=36
+COUNTERFACTUAL n=357 follow text=0.983 modular-wide=0.908 | original text=0.000 modular-wide=0.000
+CONTRAST modular-wide-text accuracy -0.064 [-0.100, -0.031]
+CONTRAST modular-wide-text follow   -0.076 [-0.097, -0.053]
+TIMING text ttft_median=44.6ms gen_mean=2.98s kv_len_mean=0
+TIMING modular-wide ttft_median=19.8ms gen_mean=2.91s kv_len_mean=253
+ARTIFACTS modular-wide compiles=198 compile_s=4.31 bytes_per_world=164.1MB
+BACKBONE unchanged=True

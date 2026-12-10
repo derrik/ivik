@@ -379,7 +379,7 @@ def counterfactual(world, q, rng_seed=0):
     gold = list(q["gold"])
     if q["workload"] == "reference":
         gold.append(specs[q["unit"]]["base"])
-    for name in set(gold):
+    for name in sorted(set(gold)):
         s = dict(specs[name])
         if s["kind"] in ("unit", "ref", "source"):
             s["m"] = rng.choice([v for v in range(2, 10) if v != s["m"]])

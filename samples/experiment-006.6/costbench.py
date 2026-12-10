@@ -1,6 +1,7 @@
 """006.6 cost benchmark: what each delivery arm costs as knowledge grows.
 
     costbench.py MODEL_DIR OUT_JSON [--sizes 6,24,96,384] [--repeats 5]
+        [--split dev|heldout]
         [--decode 32] [--interface NAME=KIND:PATH ...]
         [--stream-library 400 --stream-queries 1000 --stream-bundle 24]
 
@@ -48,11 +49,11 @@ import interfaces as ifaces  # noqa: E402
 QUESTION = "What is the value asked about? Reply with the integer."
 
 
-def library(n):
-    """``n`` distinct rendered dev-split documents (seeds 1.., in order)."""
-    out, seen, seed = [], set(), 1
+def library(n, split="dev", first_seed=1):
+    """``n`` distinct rendered documents of ``split`` (seeds in order)."""
+    out, seen, seed = [], set(), first_seed
     while len(out) < n:
-        w = suite.build_world(seed, "dev")
+        w = suite.build_world(seed, split)
         for name in sorted(w["documents"]):
             d = w["documents"][name]
             if d not in seen:
@@ -131,12 +132,14 @@ def measure(e, arm, docs, iface, repeats, decode):
             t_q, d = answer_cost(e, ids, past, decode)
             t = assemble_s + t_q
             kv_len = n
+        arts = None
+        del past
+        torch.cuda.empty_cache()
         if r == 0:
             continue                                   # warm-up
         miss.append(build_s)
         ttft.append(t)
         dec.append(d)
-        del past
     torch.cuda.empty_cache()
     return {"miss_s": statistics.median(miss),
             "hit_ttft_s": statistics.median(ttft),
@@ -187,6 +190,8 @@ def main():
     ap.add_argument("--stream-library", type=int, default=400)
     ap.add_argument("--stream-queries", type=int, default=1000)
     ap.add_argument("--stream-bundle", type=int, default=24)
+    ap.add_argument("--split", default="dev")
+    ap.add_argument("--first-seed", type=int, default=1)
     args = ap.parse_args()
 
     e = Engine(args.model_dir)
@@ -197,11 +202,13 @@ def main():
         kind, path = rest.split(":", 1)
         loaded[name] = ifaces.load(e, kind, path)
     sizes = [int(s) for s in args.sizes.split(",")]
-    lib = library(max(max(sizes), args.stream_library))
+    lib = library(max(max(sizes), args.stream_library), args.split,
+                  args.first_seed)
     arms = ["text", "prefix", "modular"] + list(loaded)
     result = {"model_dir": args.model_dir, "parameter_sha256": digest,
               "repeats": args.repeats, "decode_steps": args.decode,
-              "question": QUESTION,
+              "question": QUESTION, "split": args.split,
+              "first_seed": args.first_seed,
               "interfaces": {n: i.identity() for n, i in loaded.items()},
               "sizes": {}}
     for b in sizes:

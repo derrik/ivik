@@ -282,3 +282,87 @@ Everything matched the previous code exactly (`torch.equal`):
 - Either way, the other compiler's dev numbers are reported.
 
 The compressed compiler is not retrained. It stays a descriptive arm.
+
+## 2026-12-10: width-mixed compiler on dev (`runs/dev-wide-trained/`)
+
+**Pool and training.**
+- **Pool:** train seeds 61-120, widths 6/12/24. 3,485 kept and 115
+  dropped; teacher generation took 3,212 s.
+- **Training:** 1,000 steps from `modular.pt` in 2,364 s. Smoothed loss
+  0.113. The backbone was unchanged.
+- **Discarded steps:** 17 steps ran out of memory and were discarded
+  whole, as designed. The batch draws continued.
+- **Artifacts:** `modular-wide.pt` sha256 `fadeeb92…`; compiler sha
+  `cefb3e07…`; `pool-wide.pt` `29afe9b6…`.
+
+| Dev | text | modular (6-doc training) | modular-wide |
+|---|---|---|---|
+| 24 docs, seeds 1-3: accuracy | 0.950 | 0.817 | 0.922 |
+| 24 docs: contrast with text | - | −0.133 [−0.250, −0.067] | −0.028 [−0.050, +0.017] |
+| 24 docs: CF follow contrast | - | −0.144 | −0.044 [−0.083, −0.017] |
+| 6 docs, seeds 1-6: accuracy | 0.983 | 0.981 | 0.919 |
+| 6 docs: contrast with text | - | −0.003 [−0.019, +0.014] | −0.064 [−0.100, −0.031] |
+| 6 docs: CF follow contrast | - | −0.022 | −0.076 [−0.097, −0.053] |
+
+Width-mixed training fixes most of the 24-document loss, with induction
+at 15/18 against 7/18. It costs standard-width accuracy, mainly on
+chain: 24/36.
+
+**Selection, by the rule fixed above.** modular-wide's standard-width
+contrast, −0.064, is below −0.02. **`modular.pt` is therefore the
+preregistered primary compiler.** modular-wide is carried into held-out
+as a disclosed secondary arm, which carries no verdict weight.
+
+### Cost benchmark v2 (`runs/costbench/costbench.json`): dev library, new engine
+
+| Documents | Prefix hit | Modular hit | Compressed hit | Text TTFT |
+|---|---|---|---|---|
+| 6 | 19.7 ms | 21.2 ms | 20.3 ms | 42 ms |
+| 24 | 23.0 ms | 25.7 ms | 21.4 ms | 106 ms |
+| 96 | 32.9 ms | 42.7 ms | 26.5 ms | 378 ms |
+| 192 | 47.3 ms | 72.9 ms (learned: 127 ms) | 34.0 ms | 790 ms |
+
+- **Compressed decode** at 192 documents is 15.7 ms/token, against 18.5
+  for full KV.
+- **At 384 documents** prefix now fits: 76 ms hit, 1.9 GB. The
+  per-document arms still ran out of memory: the artifacts plus the
+  assembled copy plus the cache copy exceed the free VRAM.
+  `costbench.py` now frees artifacts between repeats.
+- **Stream** (400 documents, 1,000 questions × 24, no repeated bundle):
+
+  | Arm | Compiles | Stored | Time to first tokens |
+  |---|---|---|---|
+  | prefix | 1,000 | 139 GB | 128 s |
+  | modular-learned | 400 | 2.2 GB | 34 s |
+  | compressed | 400 | 0.47 GB | 30 s |
+  | text | - | - | 106 s |
+
+### Bug found and fixed: counterfactual edits depended on PYTHONHASHSEED
+
+**Cause.** `suite.counterfactual` iterated `set(gold)`, and string-set
+order varies between processes. The seeded draws therefore went to the
+gold documents in a different order each run, and occasionally produced
+no change at all.
+
+**Effect on the dev numbers.** Within one `evaluate.py` run every arm
+gets the same edited documents (computed once per question), so every
+paired CF contrast reported above is valid. CF items are **not**
+comparable across runs: 358, 358 and 357 edited questions in the three
+standard runs, with different edits.
+
+**Fix.** `sorted(set(gold))`. Deliveries, widenings and counterfactuals
+now hash identically under PYTHONHASHSEED 1, 2 and 3. This ran on dev
+seeds 1-2 and held-out seed 1001; held-out content was hashed, not
+viewed.
+
+The held-out analysis compares only arms from the same run.
+
+### Analysis dry run
+
+`analyze.py` was run on dev data merged into the held-out layout, plus
+real `replay.py` runs on 6 and 4 dev questions.
+- The replay reproduced every recorded answer, including one wrong
+  answer.
+- All criteria computed. The merged CF contrasts were invalid, by the
+  bug above; within-run values are in the tables.
+- `analyze.py` now skips CF rows that lack an arm.
