@@ -1,22 +1,27 @@
-"""006.6 held-out analysis: the preregistered criteria, nothing else.
+"""006.7 held-out analysis: the preregistered criteria, nothing else.
 
     analyze.py RUN_DIR
 
 RUN_DIR holds:
-- ``standard/evaluate.json`` and ``wide/evaluate.json``;
-- ``replay-standard.json`` and ``replay-wide.json``;
-- ``exclusions.json``;
-- ``costbench.json``.
 
-Criteria and verdict rules are defined in ``PREREGISTRATION.md``. Every
-interval is a paired world-cluster bootstrap: 2000 replicates, seed
-20261210, 95%. An interval that contains its threshold is reported as
-INCONCLUSIVE, never as equivalence.
+| File | Contents |
+|---|---|
+| ``meta.json`` | ``{"selected": ARM, "reference": ARM or null}`` |
+| ``w6/``, ``w24/``, ``w48/evaluate.json`` | evaluation at each width |
+| ``replay-w6.json``, ``replay-w24.json``, ``replay-w48.json`` | independent replays |
+| ``exclusions.json``, ``leakage.txt`` | the leakage audit |
+| ``reuse.json`` | ``reuse.py`` on the held-out IVIK traces with the held-out cost model, ``--copy paged`` |
+| ``realrun.json`` | real-run validation of the simulator, ``--copy hf`` |
+
+Criteria and verdict rules are defined in ``PREREGISTRATION.md``.
+
+Every interval is a paired world-cluster bootstrap: 2000 replicates,
+seed 20261210, 95%. A non-inferiority interval that contains the
+−0.05 margin is INCONCLUSIVE, never equivalence.
 """
 
 import json
 import os
-import statistics
 import sys
 from collections import defaultdict
 
@@ -25,8 +30,11 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 from ivik.evaluation.uncertainty import interval  # noqa: E402
 
 SEED, REPS, MARGIN = 20261210, 2000, -0.05
-ML, TEXT = "modular-learned", "text"
-SECONDARY = ("modular-wide",)
+TEXT = "text"
+WIDTHS = (6, 24, 48)
+CONTROLS = ("text", "exact", "radix", "radix-canon-name", "radix-canon-pop")
+RATIO, SHARE = 0.8, 0.75           # efficiency thresholds
+REPLAY_MIN, SIM_TOL = 0.95, 0.15
 
 
 def load(path):
@@ -48,14 +56,17 @@ def right(r, arm):
 
 
 def follow(r, arm):
-    got = r["counterfactual"]["arms"].get(arm)
-    return None if got is None else int(
-        got["answer"] == r["counterfactual"]["expected"])
+    cf = r["counterfactual"]
+    if not cf or arm not in cf["arms"]:
+        return None
+    return int(cf["arms"][arm]["answer"] == cf["expected"])
 
 
 def original(r, arm):
-    got = r["counterfactual"]["arms"].get(arm)
-    return None if got is None else int(got["answer"] == r["expected"])
+    cf = r["counterfactual"]
+    if not cf or arm not in cf["arms"]:
+        return None
+    return int(cf["arms"][arm]["answer"] == r["expected"])
 
 
 def paired(rows, score, arm, base):
@@ -91,187 +102,205 @@ def fmt(est):
     return "%+.3f [%+.3f, %+.3f]" % est
 
 
+def primary_scenarios(rows):
+    """IVIK retrieval streams with repeats and revisions: 2 retrievers x
+    3 widths x 2 modes."""
+    out = defaultdict(dict)
+    for r in rows:
+        sc = r["scenario"]
+        if (sc["stream"] != "ivik" or sc.get("repeat") != 0.3
+                or sc.get("revise") != 0.05 or "total_s" not in r):
+            continue
+        key = (sc["retriever"], sc["width"], sc["mode"], r["capacity"])
+        out[key][r["arm"]] = r
+    return out
+
+
+def efficiency(reuse_rows):
+    prim = primary_scenarios(reuse_rows)
+    text = {k[:3]: v["text"] for k, v in prim.items() if "text" in v}
+    table, res = [], {}
+    for key in sorted(prim):
+        arms = dict(prim[key])
+        arms.setdefault("text", text.get(key[:3]))
+        if "modular" not in arms or any(arms.get(c) is None
+                                        for c in CONTROLS):
+            continue
+        best = min(CONTROLS, key=lambda c: arms[c]["total_s"])
+        ratio = arms["modular"]["total_s"] / arms[best]["total_s"]
+        p95 = arms["modular"]["p95_ms"] <= arms[best]["p95_ms"]
+        table.append({"retriever": key[0], "width": key[1], "mode": key[2],
+                      "capacity": key[3], "best_control": best,
+                      "ratio": ratio, "p95_ok": p95,
+                      "modular_s": arms["modular"]["total_s"],
+                      "best_s": arms[best]["total_s"]})
+    for cap in ("gpu4", "gpu4+host32"):
+        sub = [t for t in table if t["capacity"] == cap]
+        res[cap] = {"n": len(sub),
+                    "ratio_ok": sum(t["ratio"] <= RATIO for t in sub),
+                    "p95_ok": sum(t["p95_ok"] for t in sub)}
+        for w in WIDTHS:
+            sw = [t for t in sub if t["width"] == w]
+            res[cap]["w%d" % w] = {
+                "n": len(sw), "ratio_ok": sum(t["ratio"] <= RATIO
+                                              for t in sw),
+                "p95_ok": sum(t["p95_ok"] for t in sw)}
+    return table, res
+
+
 def main():
     run_dir = sys.argv[1]
-    S = load(os.path.join(run_dir, "standard", "evaluate.json"))
-    W = load(os.path.join(run_dir, "wide", "evaluate.json"))
+    meta = load(os.path.join(run_dir, "meta.json"))
+    S, REF = meta["selected"], meta.get("reference")
     ex = load(os.path.join(run_dir, "exclusions.json"))["excluded"]
-    rS, xS = rows_of(S, ex, 0)
-    rW, xW = rows_of(W, ex, W.get("width") or 24)
-    cS = [r for r in rS if r["counterfactual"]]
-    cW = [r for r in rW if r["counterfactual"]]
-    out = {"n": {"standard": len(rS), "standard_excluded": len(xS),
-                 "wide": len(rW), "wide_excluded": len(xW),
-                 "cf_standard": len(cS), "cf_wide": len(cW)},
-           "criteria": {}, "descriptive": {}}
-    C = out["criteria"]
+    runs = {w: load(os.path.join(run_dir, "w%d" % w, "evaluate.json"))
+            for w in WIDTHS}
+    crit, lines = {}, []
 
-    def put(key, measure, value, verdict):
-        C[key] = {"measure": measure, "value": value, "verdict": verdict}
-        print("%-4s %-62s %-28s %s" % (key, measure, value, verdict))
+    def emit(cid, text, value, outcome):
+        crit[cid] = {"text": text, "value": value, "outcome": outcome}
+        lines.append("%-4s %-60s %-34s %s" % (cid, text, value, outcome))
 
-    print("n: %s" % out["n"])
-    # -- validity -------------------------------------------------------
-    replays = {k: load(os.path.join(run_dir, "replay-%s.json" % k))
-               for k in ("standard", "wide")}
-    benches = load(os.path.join(run_dir, "costbench.json"))
-    unchanged = [S.get("backbone_unchanged"), W.get("backbone_unchanged"),
-                 benches.get("backbone_unchanged")] + \
-        [r.get("backbone_unchanged") for r in replays.values()]
-    digests = {S["parameter_sha256_start"], W["parameter_sha256_start"],
-               benches["parameter_sha256"]} | \
-        {r["parameter_sha256"] for r in replays.values()}
-    put("V1", "backbone unchanged in all 5 runs, one digest",
-        "%s, %d digest(s)" % (all(unchanged), len(digests)),
-        "PASS" if all(x is True for x in unchanged) and len(digests) == 1
-        else "FAIL")
-    sym = [right(r, "symbolic") for r in rS + rW]
-    put("V2", "symbolic control equals answer key (standard+wide)",
-        "%d/%d" % (sum(sym), len(sym)),
-        "PASS" if all(sym) else "FAIL")
-    key_ok = all(r["summary"]["key_agrees"] == r["summary"]["sample"]
-                 for r in replays.values())
-    agree = {"%s:%s" % (k, a): v["agree_with_recorded"]
-             for k, r in replays.items()
-             for a, v in r["summary"]["arms"].items()}
-    put("V3", "replay: keys agree; answers agree with record >= 0.90",
-        "keys %s; min agree %.3f" % (key_ok, min(agree.values())),
-        "PASS" if key_ok and min(agree.values()) >= 0.90 else "FAIL")
-    pt = sum(r["arms"]["prefix"]["answer"] == r["arms"][TEXT]["answer"]
-             for r in rS) / len(rS)
-    put("V4", "prefix-cache answers agree with text (standard)",
-        "%.3f" % pt, "PASS" if pt >= 0.95 else "FAIL")
-    # -- primary --------------------------------------------------------
-    h1 = paired(rS, right, ML, TEXT)
-    put("H1", "accuracy, modular-learned - text (standard, 6 docs)",
-        fmt(h1), noninferior(h1))
-    h2 = paired(cS, follow, ML, TEXT)
-    put("H2", "CF follow, modular-learned - text (standard)", fmt(h2),
-        noninferior(h2))
-    h3 = paired(rW, right, ML, TEXT)
-    put("H3", "accuracy, modular-learned - text (wide, 24 docs)", fmt(h3),
-        noninferior(h3))
-    h4 = paired(cW, follow, ML, TEXT)
-    put("H4", "CF follow, modular-learned - text (wide)", fmt(h4),
-        noninferior(h4))
-    h5 = paired(rS, right, ML, "modular")
-    put("H5", "accuracy, modular-learned - modular untrained (standard)",
-        fmt(h5), "PASS" if h5[1] > 0.30 else "FAIL")
-    pri = {k: (rate(c, original, ML), rate(c, original, TEXT))
-           for k, c in (("standard", cS), ("wide", cW))}
-    ok6 = all(m <= t + 0.05 for m, t in pri.values())
-    put("H6", "CF answered with unedited value: ML <= text + 0.05",
-        "; ".join("%s %.3f vs %.3f" % (k, m, t) for k, (m, t) in
-                  pri.items()), "PASS" if ok6 else "FAIL")
-    # -- secondary compiler: same measures, no verdict weight ---------
-    sec = {}
-    for arm in SECONDARY:
-        if arm not in S["arms"] or arm not in W["arms"]:
-            continue
-        sec[arm] = {
-            "H1_accuracy_standard": fmt(paired(rS, right, arm, TEXT)),
-            "H2_follow_standard": fmt(paired(cS, follow, arm, TEXT)),
-            "H3_accuracy_wide": fmt(paired(rW, right, arm, TEXT)),
-            "H4_follow_wide": fmt(paired(cW, follow, arm, TEXT)),
-            "vs_primary_standard": fmt(paired(rS, right, arm, ML)),
-            "vs_primary_wide": fmt(paired(rW, right, arm, ML))}
-        for k, v in sec[arm].items():
-            print("S-%s %-24s %s" % (arm, k, v))
-    out["secondary"] = sec
-    # -- efficiency -----------------------------------------------------
-    ws = S["worlds"]
+    rows, n = {}, {}
+    for w in WIDTHS:
+        rows[w], dropped = rows_of(runs[w], ex, w)
+        n["w%d" % w] = len(rows[w])
+        n["w%d_excluded" % w] = len(dropped)
 
-    def per_world(field, arm):
-        return statistics.mean(w[field].get(arm, 0) for w in ws)
+    # -- validity -----------------------------------------------------------
+    digests = {r.get("parameter_sha256_start") for r in runs.values()} | \
+        {r.get("parameter_sha256_end") for r in runs.values()}
+    unchanged = all(r.get("backbone_unchanged") for r in runs.values())
+    reps = {w: load(os.path.join(run_dir, "replay-w%d.json" % w))
+            for w in WIDTHS}
+    rr = load(os.path.join(run_dir, "realrun.json"))
+    unchanged &= all(x.get("backbone_unchanged") for x in reps.values())
+    unchanged &= bool(rr.get("backbone_unchanged"))
+    digests |= {x.get("parameter_sha256") for x in reps.values()}
+    digests.add(rr.get("parameter_sha256"))
+    emit("V1", "backbone unchanged in every run, one digest",
+         "%s, %d digest(s)" % (unchanged, len(digests)),
+         "PASS" if unchanged and len(digests) == 1 else "FAIL")
+    sym = [r["arms"]["symbolic"]["answer"] == r["expected"]
+           for w in WIDTHS for r in runs[w]["questions"]]
+    emit("V2", "symbolic control equals answer key, all widths",
+         "%d/%d" % (sum(sym), len(sym)), "PASS" if all(sym) else "FAIL")
+    keys_ok = all(x["summary"]["key_agrees"] == x["summary"]["sample"]
+                  for x in reps.values())
+    agree = {"w%d/%s" % (w, a): v["agree_with_recorded"]
+             for w, x in reps.items()
+             for a, v in x["summary"]["arms"].items()}
+    emit("V3", "replay: keys agree; answers agree with record >= %.2f"
+         % REPLAY_MIN, "keys %s; min agree %.3f" % (keys_ok,
+                                                    min(agree.values())),
+         "PASS" if keys_ok and min(agree.values()) >= REPLAY_MIN
+         else "FAIL")
+    sim = {x["arm"]: x["ratio_sim_over_real"] for x in rr["rows"]}
+    worst = max(abs(v - 1) for v in sim.values())
+    emit("V4", "simulator vs real run, every arm within +-%d%%"
+         % (100 * SIM_TOL), "max |sim/real-1| %.3f" % worst,
+         "PASS" if worst <= SIM_TOL else "FAIL")
+    with open(os.path.join(run_dir, "leakage.txt")) as handle:
+        leak = "LEAKAGE PASS" in handle.read()
+    emit("V5", "leakage audit", "PASS" if leak else "FAIL",
+         "PASS" if leak else "FAIL")
+    valid = all(crit[c]["outcome"] == "PASS"
+                for c in ("V1", "V2", "V3", "V4", "V5"))
 
-    bytes_ratio = per_world("artifact_bytes", ML) / \
-        per_world("artifact_bytes", "prefix")
-    compile_s = {arm: per_world("compile_s", arm) for arm in (ML, "prefix")}
-    compile_ratio = compile_s[ML] / compile_s["prefix"]
+    # -- reliability -------------------------------------------------------
+    rel, contr = {}, {}
+    for i, w in enumerate(WIDTHS):
+        a = paired(rows[w], right, S, TEXT)
+        cf = [r for r in rows[w] if r["counterfactual"]]
+        f = paired(cf, follow, S, TEXT)
+        stale_s, stale_t = rate(cf, original, S), rate(cf, original, TEXT)
+        emit("R%d" % (2 * i + 1), "accuracy, %s - text, %d docs" % (S, w),
+             fmt(a), noninferior(a))
+        emit("R%d" % (2 * i + 2), "CF follow, %s - text, %d docs" % (S, w),
+             fmt(f), noninferior(f))
+        stale_ok = stale_s <= stale_t + 0.05
+        emit("R%d" % (7 + i), "CF unedited answer: %s <= text + 0.05, %d docs"
+             % (S, w), "%.3f vs %.3f" % (stale_s, stale_t),
+             "PASS" if stale_ok else "FAIL")
+        rel[w] = (noninferior(a) == "PASS" and noninferior(f) == "PASS"
+                  and stale_ok)
+        contr[w] = {"accuracy": a, "follow": f}
 
-    def ttft(run, rows, arm):
-        return statistics.median(r["arms"][arm]["ttft_s"] for r in rows)
-    t = {"standard": {a: ttft(S, rS, a) for a in (TEXT, "prefix", ML)},
-         "wide": {a: ttft(W, rW, a) for a in (TEXT, ML) if a in W["arms"]}}
-    put("E1", "stored bytes per world, modular-learned / prefix (std)",
-        "%.3f" % bytes_ratio, "PASS" if bytes_ratio <= 0.5 else "FAIL")
-    put("E2", "compile seconds per world, modular-learned / prefix (std)",
-        "%.3f (%.2f vs %.2f s)" % (compile_ratio, compile_s[ML],
-                                   compile_s["prefix"]),
-        "PASS" if compile_ratio <= 0.5 else "FAIL")
-    e3 = t["standard"][ML] / t["standard"]["prefix"]
-    put("E3", "median TTFT, modular-learned / prefix hit (standard)",
-        "%.2f (%.1f vs %.1f ms)" % (e3, 1e3 * t["standard"][ML],
-                                     1e3 * t["standard"]["prefix"]),
-        "PASS" if e3 <= 1.5 else "FAIL")
-    # costbench at 24 documents: hit TTFT of modular-learned vs prefix
-    cb = benches["sizes"].get("24", {}).get("arms", {})
-    if ML in cb and "prefix" in cb and "error" not in cb[ML]:
-        e4 = cb[ML]["hit_ttft_s"] / cb["prefix"]["hit_ttft_s"]
-        put("E4", "costbench 24 docs: hit TTFT modular-learned / prefix",
-            "%.2f" % e4, "PASS" if e4 <= 1.5 else "FAIL")
+    # -- efficiency --------------------------------------------------------
+    reuse_rows = load(os.path.join(run_dir, "reuse.json"))["rows"]
+    table, eff = efficiency(reuse_rows)
+    need = lambda k: k >= SHARE * 12 - 1e-9          # noqa: E731
+    g4, gh = eff["gpu4"], eff["gpu4+host32"]
+    emit("E1", "modular <= %.1fx best control, GPU 4 GB (of 12)" % RATIO,
+         "%d/%d" % (g4["ratio_ok"], g4["n"]),
+         "PASS" if g4["n"] == 12 and need(g4["ratio_ok"]) else "FAIL")
+    emit("E2", "modular <= %.1fx best control, GPU 4 + host 32 GB" % RATIO,
+         "%d/%d" % (gh["ratio_ok"], gh["n"]),
+         "PASS" if gh["n"] == 12 and need(gh["ratio_ok"]) else "FAIL")
+    emit("E3", "modular p95 <= best control's p95, GPU 4 GB",
+         "%d/%d" % (g4["p95_ok"], g4["n"]),
+         "PASS" if g4["n"] == 12 and need(g4["p95_ok"]) else "FAIL")
+    eff_w = {w: all(eff[c]["w%d" % w]["ratio_ok"] >= 3 for c in eff)
+             and eff["gpu4"]["w%d" % w]["p95_ok"] >= 3 for w in WIDTHS}
+
+    # -- verdict -----------------------------------------------------------
+    eff_all = all(crit[c]["outcome"] == "PASS" for c in ("E1", "E2", "E3"))
+    verdict = {"valid": valid, "reliable": {w: rel[w] for w in WIDTHS},
+               "efficient": {w: eff_w[w] for w in WIDTHS},
+               "efficient_overall": eff_all}
+    if not valid:
+        decision = "invalid run: no verdict"
+    elif all(rel.values()) and eff_all:
+        decision = "integrate: general (bundles up to 48 documents)"
     else:
-        put("E4", "costbench 24 docs: hit TTFT modular-learned / prefix",
-            "missing", "FAIL")
-    out["descriptive"]["ttft_median_s"] = t
-    # -- descriptive ----------------------------------------------------
-    D = out["descriptive"]
-    for name, run, rows, cf in (("standard", S, rS, cS),
-                                ("wide", W, rW, cW)):
-        arms = [a for a in run["arms"] if a != "symbolic"]
-        D[name] = {"accuracy": {a: rate(rows, right, a) for a in arms},
-                   "cf_follow": {a: rate(cf, follow, a)
-                                 for a in run["cf_arms"]},
-                   "cf_original": {a: rate(cf, original, a)
-                                   for a in run["cf_arms"]},
-                   "contrasts_vs_text": {
-                       a: fmt(paired(rows, right, a, TEXT))
-                       for a in arms if a not in (TEXT, "none")},
-                   "by_workload": {}}
-        for wl in sorted({r["workload"] for r in rows}):
-            sub = [r for r in rows if r["workload"] == wl]
-            D[name]["by_workload"][wl] = {a: sum(right(r, a) for r in sub)
-                                          for a in arms}
-            D[name]["by_workload"][wl]["n"] = len(sub)
-        D[name]["artifacts"] = {
-            a: {"compiles_per_world": per_world_of(run, "compiles", a),
-                "bytes_per_world": per_world_of(run, "artifact_bytes", a),
-                "compile_s_per_world": per_world_of(run, "compile_s", a)}
-            for a in sorted({k for w in run["worlds"]
-                             for k in w["compiles"]})}
-        D[name]["kv_len_mean"] = {
-            a: statistics.mean(r["arms"][a]["kv_len"] for r in rows)
-            for a in arms}
-        print("\n%s accuracy %s" % (name, {a: round(v, 3) for a, v in
-                                           D[name]["accuracy"].items()}))
-        print("%s cf follow %s" % (name, {a: round(v, 3) for a, v in
-                                          D[name]["cf_follow"].items()}))
-        print("%s contrasts %s" % (name, D[name]["contrasts_vs_text"]))
-    D["replay"] = {k: r["summary"] for k, r in replays.items()}
-    D["costbench"] = {b: {a: v for a, v in row["arms"].items()}
-                      for b, row in benches["sizes"].items()}
-    D["stream"] = benches.get("stream")
-    # -- verdicts -------------------------------------------------------
-    valid = all(C[k]["verdict"] == "PASS" for k in ("V1", "V2", "V3",
-                                                    "V4"))
-    v = {}
-    v["valid"] = valid
-    v["matches_text"] = valid and all(
-        C[k]["verdict"] == "PASS" for k in ("H1", "H2", "H6"))
-    v["composes_beyond_training_width"] = v["matches_text"] and all(
-        C[k]["verdict"] == "PASS" for k in ("H3", "H4"))
-    v["efficiency_advantage_over_prefix_cache"] = \
-        v["composes_beyond_training_width"] and all(
-            C[k]["verdict"] == "PASS" for k in ("E1", "E2", "E3", "E4"))
-    v["training_effect"] = valid and C["H5"]["verdict"] == "PASS"
-    out["verdicts"] = v
-    print("\nVERDICTS %s" % json.dumps(v))
+        bound = 0
+        for w in WIDTHS[:2]:
+            if all(rel[v] and eff_w[v] for v in WIDTHS if v <= w):
+                bound = w
+        decision = ("integrate: bounded to bundles of <= %d documents"
+                    % bound if bound else "integration not justified")
+    verdict["decision"] = decision
+
+    # -- descriptive -------------------------------------------------------
+    desc = {"n": n}
+    for w in WIDTHS:
+        arms = [a for a in runs[w]["arms"] if a != "symbolic"]
+        desc["w%d_accuracy" % w] = {a: rate(rows[w], right, a)
+                                    for a in arms}
+        cf = [r for r in rows[w] if r["counterfactual"]]
+        desc["w%d_follow" % w] = {a: rate(cf, follow, a)
+                                  for a in runs[w]["cf_arms"]}
+        if REF:
+            desc["w%d_reference_vs_text" % w] = fmt(paired(rows[w], right,
+                                                           REF, TEXT))
+            desc["w%d_selected_vs_reference" % w] = fmt(
+                paired(rows[w], right, S, REF))
+        # Sensitivity: including the excluded questions.
+        allrows = runs[w]["questions"]
+        if n["w%d_excluded" % w]:
+            desc["w%d_sensitivity_accuracy" % w] = fmt(
+                paired(allrows, right, S, TEXT))
+    out = {"criteria": crit, "verdict": verdict, "efficiency_table": table,
+           "efficiency_counts": eff, "contrasts": {
+               str(w): {k: list(v) for k, v in c.items()}
+               for w, c in contr.items()},
+           "sim_over_real": sim, "replay_agreement": agree,
+           "descriptive": desc}
     with open(os.path.join(run_dir, "analysis.json"), "w") as handle:
         json.dump(out, handle, indent=1)
-
-
-def per_world_of(run, field, arm):
-    return statistics.mean(w[field].get(arm, 0) for w in run["worlds"])
+    print("n: %s" % n)
+    for line in lines:
+        print(line)
+    print()
+    for t in table:
+        print("EFF %-11s w%-2d %-11s %-11s best=%-16s ratio=%.3f p95_ok=%s"
+              % (t["retriever"], t["width"], t["mode"], t["capacity"],
+                 t["best_control"], t["ratio"], t["p95_ok"]))
+    print()
+    for k, v in desc.items():
+        print(k, v)
+    print()
+    print("VERDICT " + json.dumps(verdict))
 
 
 if __name__ == "__main__":
