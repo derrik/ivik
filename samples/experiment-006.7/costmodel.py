@@ -76,8 +76,12 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--scratch", default=None)
+    ap.add_argument("--quick", action="store_true",
+                    help="tiny grid, for smoke tests only")
+    ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
-    e = Engine(args.model_dir)
+    e = Engine(args.model_dir, device=args.device)
+    Q = args.quick
     digest = e.parameter_digest()
     comp = ifaces.load(e, "modular", args.compiler).c
     R = args.repeats
@@ -86,12 +90,13 @@ def main():
     vocab = e.model.config.vocab_size
 
     # prefill(n | p)
-    for p in (0, 256, 1024, 2048, 4096, 8192):
+    for p in ((0, 64) if Q else (0, 256, 1024, 2048, 4096, 8192)):
         past = None
         if p:
             ids = torch.randint(100, vocab - 100, (p,)).tolist()
             past = e.encode(ids)
-        for n in (16, 32, 64, 128, 256, 512, 1024, 2048, 4096):
+        for n in ((16, 32, 48) if Q else
+                  (16, 32, 64, 128, 256, 512, 1024, 2048, 4096)):
             if n + p > 12288:
                 continue
             x = torch.randint(100, vocab - 100, (1, n), device=e.device)
@@ -118,7 +123,7 @@ def main():
 
     # compile(n), single and batched
     docs = {n: [doc_of(e, n, 1000 * n + j) for j in range(16)]
-            for n in (16, 32, 64, 96, 128, 192, 256)}
+            for n in ((16, 32) if Q else (16, 32, 64, 96, 128, 192, 256))}
     for n, ds in docs.items():
         real = sum(len(e.layout.doc_ids(d)) for d in ds) / len(ds)
         raw["compile"].append({"n": real, "s": timed(
@@ -129,9 +134,9 @@ def main():
     print("compile done", flush=True)
 
     # assemble(k, N)
-    for t in (32, 64, 128):
+    for t in ((32, 64) if Q else (32, 64, 128)):
         art = comp.compile_doc(docs[min(docs, key=lambda n: abs(n - t))][0])
-        for k in (6, 24, 48, 96):
+        for k in ((6, 12) if Q else (6, 24, 48, 96)):
             arts = [art] * k
             ntok = k * art[0][0][0].shape[2]
             raw["assemble"].append({"k": k, "N": ntok, "s": timed(
@@ -139,7 +144,8 @@ def main():
     print("assemble done", flush=True)
 
     # host (pinned) -> GPU
-    for mb in (1, 4, 16, 64, 256, 512):
+    for mb in (() if args.device == "cpu" else
+               (1, 4, 16, 64, 256, 512)):
         h = torch.empty(mb * 2 ** 20, dtype=torch.uint8).pin_memory()
         d = torch.empty_like(h, device=e.device)
         raw["h2d"].append({"bytes": h.numel(), "s": timed(
@@ -186,8 +192,9 @@ def main():
         [r["s"] for r in raw["assemble"]])
     fits["copy"], quality["copy"] = lstsq(
         [[1, r["bytes"]] for r in raw["copy"]], [r["s"] for r in raw["copy"]])
-    h2d, quality["h2d"] = lstsq([[1, r["bytes"]] for r in raw["h2d"]],
-                                [r["s"] for r in raw["h2d"]])
+    h2d, quality["h2d"] = (lstsq([[1, r["bytes"]] for r in raw["h2d"]],
+                                 [r["s"] for r in raw["h2d"]])
+                           if raw["h2d"] else ([0.0, 1e-10], {}))
     out = {"raw": raw, "fits": fits, "fit_quality": quality,
            "h2d_latency_s": max(h2d[0], 0.0), "h2d_pinned_Bps": 1 / h2d[1],
            "nvme_read_Bps": nvme, "repeats": R,

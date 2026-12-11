@@ -1,4 +1,4 @@
-"""006.6 leakage audit: held-out names and templates never reach training.
+"""006.7 leakage audit (from 006.6): held-out names and templates never reach training.
 
     leakage.py POOL.pt [POOL2.pt ...] [--heldout-seeds 1001,...] [--dev-seeds 1,...]
         [--widths 0,24] [--exclusions OUT.json]
@@ -21,11 +21,24 @@ Checks:
    - Every identifier in the held-out (and dev) worlds is drawn from
      that split's inventory.
    - No identifier that is *rendered*, in a document, a revision or a
-     question, occurs anywhere in the pool: documents, questions or
-     replies.
+     question, occurs in any pool *input* (documents or questions). This
+     is a hard check.
+   - 006.7: a rendered identifier that occurs only in teacher replies
+     is reported, not failed. Its questions go into the exclusion list,
+     so they are excluded from primary contrasts and included in the
+     sensitivity analysis. 006.6 applied the hard check to replies too.
+     006.7 has 12 worlds plus donors, which use about half the held-out
+     inventory, so English inventory words in replies (``final``,
+     ``later``) would otherwise fail the audit without any leak.
    - Spec keys that are never rendered, such as precedence document
      names, cannot reach the model. They are reported, and still
      screened by the exclusion list.
+
+5. **Donor worlds (006.7).** Width-48 bundles borrow documents from
+   donor worlds of the same split (``suite.DONOR_OFFSET``). Every
+   inventory word rendered in a donor document counts as a rendered
+   identifier of that split. So check 4 also covers donors, and so do
+   the exclusions, through the widened bundle text.
 
 Prints one line per check and exits non-zero on any failure.
 
@@ -139,13 +152,27 @@ def main():
                             list(w["revisions"].values()) +
                             [q["question"] for q in w["questions"]])
             rendered |= set(WORD.findall(text.lower())) & ids
+            for j in range(suite.DONORS):
+                d = suite.build_world(suite.DONOR_OFFSET + 10 * seed + j,
+                                      split)
+                dtext = " ".join(d["documents"].values()).lower()
+                dwords = set(WORD.findall(dtext)) & inv[split]
+                names |= dwords
+                rendered |= dwords
         print("CHECK %s world identifiers outside %s inventory: %d" % (
             split, split, len(bad)))
         ok &= not bad
+        # 006.7: the hard check is on pool *inputs*. A rendered
+        # identifier that occurs only in teacher replies (an English word
+        # in the inventory, or a mis-copied name) is reported, and its
+        # questions are excluded from the primary analysis.
+        hard = rendered & seen_inputs
+        print("CHECK %s rendered identifiers (%d) in pool inputs: %d %s"
+              % (split, len(rendered), len(hard), sorted(hard)))
+        ok &= not hard
         overlap = rendered & seen
-        print("CHECK %s rendered identifiers (%d) anywhere in pool: %d %s"
-              % (split, len(rendered), len(overlap), sorted(overlap)))
-        ok &= not overlap
+        print("REPORT %s rendered identifiers in pool replies only: %d %s"
+              % (split, len(overlap - hard), sorted(overlap - hard)))
         keys = (names - rendered) & seen
         print("REPORT %s never-rendered spec keys (%d) seen in pool: %d %s"
               % (split, len(names - rendered), len(keys), sorted(keys)))

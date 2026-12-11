@@ -60,3 +60,39 @@ Preallocated assembly, from PLAN.md's engineering list, is dropped. Its
 only purpose was the 384-document out-of-memory, and 006.7's bundles go
 up to 48 documents. Instead, the transient assembled copy is reported as
 memory in the reuse study.
+
+### Phase-2 tools: smoke tests and fixes (CPU, while training runs)
+
+**realrun.py**, run on the CPU (4 IVIK queries, every arm, sequential
+and batched modular compile):
+- For every arm, the real run and the simulator compute the same number
+  of tokens. Their caching decisions match.
+- Token counts in the trace equal the engine's tokenization.
+- One fix in `reuse.ivik_stream`: a stream `limit` now counts repeated
+  queries too.
+
+**costmodel.py** gets `--quick` and `--device` for smoke tests. Its CPU
+quick run completes every section and fit, including the NVMe probe.
+
+**Leakage audit, two changes, made before any 006.7 held-out world is
+generated:**
+1. **Donor worlds.** Rendered donor-document identifiers count as
+   rendered identifiers of the split.
+2. **Inputs versus replies.**
+   - The hard check on rendered identifiers now applies to pool
+     *inputs* (documents and questions).
+   - A rendered identifier found only in teacher replies is reported,
+     and its questions are excluded from the primary analysis.
+   - **Why.** The pools' replies contain 9 held-out-inventory words,
+     mostly English (`final`, `later`, `minus`) plus mis-copied names.
+     12 worlds plus donors use about half the held-out inventory, so
+     the 006.6 rule would very likely fail with no leak.
+   - Dev 1-4 with donors: PASS (1,195 rendered identifiers, 0 in
+     inputs, 0 in replies).
+
+**Phase-2 GPU job.** `scripts/phase2.sh` runs as tmux `exp0067-p2`. It
+waits for `DEV_DONE`, then runs:
+1. the cost model;
+2. batched-compile agreement (dev 1-2, widths 24 and 48);
+3. canonical-order text accuracy (dev 1-4, widths 6, 24 and 48);
+4. real-run validation: 200 IVIK queries, GPU budget 1 GB, host 4 GB.

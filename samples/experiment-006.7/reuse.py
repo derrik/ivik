@@ -337,6 +337,8 @@ def ivik_stream(trace, retriever, width, mode, seed, repeat=0.0,
             for name in rng.sample(names, max(1, round(revise *
                                                        len(names)))):
                 version[(s, name)] += 1
+        if limit and len(out) >= limit:
+            break
         if repeat and recent and rng.random() < repeat:
             out.append(dict(rng.choice(recent)))
             continue
@@ -348,8 +350,6 @@ def ivik_stream(trace, retriever, width, mode, seed, repeat=0.0,
                 "q_tokens": q["q_tokens"], "question": q.get("question")}
         out.append(item)
         recent = (recent + [item])[-20:]
-        if limit and len(out) >= limit:
-            break
     return out
 
 
