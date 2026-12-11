@@ -618,6 +618,12 @@ Follow-up 006.5 trained a 65k-parameter adapter on the frozen backbone
 for the 8-15 injection. It raised that arm to 0.289 against text's 0.342.
 Non-inferiority to text is inconclusive, and the arm follows edited
 documents less faithfully than text. See `samples/experiment-006.5/RESULTS.md`.
+Follow-up 006.6 moved to Qwen3-4B-Instruct-2507 (text 0.969 held-out). A
+learned per-document compiler (rank-16 LoRA, active only during encoding)
+made modular delivery non-inferior to text at 6 documents: +0.008
+[−0.015, +0.029] accuracy. At 24 documents the result is inconclusive. It
+stored 0.074× the bytes of exact prefix caching at equal time to first
+token. See `samples/experiment-006.6/RESULTS.md`.
 
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]

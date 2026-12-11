@@ -384,3 +384,20 @@ replies reproduced byte for byte.
 **Fix and rerun.** After the `interfaces.py` fix, a learned compile run
 first leaves a bit-identical clean header. The corrected wide condition
 and both replays run as `scripts/heldout-corrected.sh`.
+
+### Corrected run and results
+
+`scripts/heldout-corrected.sh` finished in 3 h 47 min, exit 0, with all
+20 digests OK.
+- **Replay:** every arm agrees 60/60 with the recorded answers, in both
+  conditions.
+- **Text arm:** its 480 wide replies and 480 counterfactual replies are
+  byte-identical to the as-run wide evaluation.
+
+| Contrast (24 documents) | Corrected | As-run |
+|---|---|---|
+| H3 | −0.035 [−0.081, +0.002] | −0.069 [−0.110, −0.027] |
+| H4 | −0.056 [−0.094, −0.023] | −0.075 [−0.119, −0.038] |
+
+Both are inconclusive in both runs. The verdicts are unchanged. Results
+are in `RESULTS.md`.

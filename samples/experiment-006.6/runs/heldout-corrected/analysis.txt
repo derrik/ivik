@@ -1,0 +1,31 @@
+n: {'standard': 480, 'standard_excluded': 0, 'wide': 480, 'wide_excluded': 0, 'cf_standard': 479, 'cf_wide': 479}
+V1   backbone unchanged in all 5 runs, one digest                   True, 1 digest(s)            PASS
+V2   symbolic control equals answer key (standard+wide)             960/960                      PASS
+V3   replay: keys agree; answers agree with record >= 0.90          keys True; min agree 1.000   PASS
+V4   prefix-cache answers agree with text (standard)                0.975                        PASS
+H1   accuracy, modular-learned - text (standard, 6 docs)            +0.008 [-0.015, +0.029]      PASS
+H2   CF follow, modular-learned - text (standard)                   -0.013 [-0.035, +0.008]      PASS
+H3   accuracy, modular-learned - text (wide, 24 docs)               -0.035 [-0.081, +0.002]      INCONCLUSIVE
+H4   CF follow, modular-learned - text (wide)                       -0.056 [-0.094, -0.023]      INCONCLUSIVE
+H5   accuracy, modular-learned - modular untrained (standard)       +0.698 [+0.660, +0.727]      PASS
+H6   CF answered with unedited value: ML <= text + 0.05             standard 0.000 vs 0.000; wide 0.000 vs 0.000 PASS
+S-modular-wide H1_accuracy_standard     -0.081 [-0.138, -0.035]
+S-modular-wide H2_follow_standard       -0.081 [-0.100, -0.065]
+S-modular-wide H3_accuracy_wide         -0.069 [-0.119, -0.031]
+S-modular-wide H4_follow_wide           -0.058 [-0.106, -0.006]
+S-modular-wide vs_primary_standard      -0.090 [-0.140, -0.054]
+S-modular-wide vs_primary_wide          -0.033 [-0.081, +0.013]
+E1   stored bytes per world, modular-learned / prefix (std)         0.074                        PASS
+E2   compile seconds per world, modular-learned / prefix (std)      0.357 (0.72 vs 2.01 s)       PASS
+E3   median TTFT, modular-learned / prefix hit (standard)           1.00 (19.4 vs 19.5 ms)       PASS
+E4   costbench 24 docs: hit TTFT modular-learned / prefix           1.10                         PASS
+
+standard accuracy {'none': 0.0, 'text': 0.969, 'prefix': 0.979, 'modular': 0.279, 'modular-learned': 0.977, 'modular-wide': 0.887, 'compressed-learned': 0.396}
+standard cf follow {'text': 0.977, 'modular-learned': 0.965, 'modular-wide': 0.896, 'compressed-learned': 0.386}
+standard contrasts {'prefix': '+0.010 [-0.006, +0.027]', 'modular': '-0.690 [-0.723, -0.646]', 'modular-learned': '+0.008 [-0.015, +0.029]', 'modular-wide': '-0.081 [-0.138, -0.035]', 'compressed-learned': '-0.573 [-0.621, -0.533]'}
+
+wide accuracy {'text': 0.946, 'modular-learned': 0.91, 'modular-wide': 0.877, 'compressed-learned': 0.102}
+wide cf follow {'text': 0.944, 'modular-learned': 0.887, 'modular-wide': 0.885, 'compressed-learned': 0.134}
+wide contrasts {'modular-learned': '-0.035 [-0.081, +0.002]', 'modular-wide': '-0.069 [-0.119, -0.031]', 'compressed-learned': '-0.844 [-0.875, -0.817]'}
+
+VERDICTS {"valid": true, "matches_text": true, "composes_beyond_training_width": false, "efficiency_advantage_over_prefix_cache": false, "training_effect": true}

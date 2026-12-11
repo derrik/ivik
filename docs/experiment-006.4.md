@@ -320,3 +320,43 @@ development templates.
   concentrated in single-rule application.
 - Most of that cost is arithmetic procedure errors with correctly read
   constants.
+
+
+## 11. Follow-up 006.6: learned modular delivery at 4B (2026-12-10/11)
+
+See `samples/experiment-006.6/`, in particular:
+- `SELECTION.md`, the backbone screen;
+- `PREREGISTRATION.md`, committed before the held-out evaluation ran,
+  with deviation 1 appended;
+- `RESULTS.md`.
+
+**Backbone.** Qwen3-4B-Instruct-2507 (bf16, GPU), selected by an
+empirical text-delivery screen. Text delivery scores 0.969 held-out.
+
+**What was tested.** Each document is compiled on its own by a learned
+compiler: rank-16 LoRA active only during encoding, 11.8M parameters.
+The compiled documents are re-rotated and concatenated at query time,
+and read by the unmodified backbone. The comparison arms were text,
+exact prefix caching, untrained modular assembly and a symbolic answer
+key. The test used 8 held-out worlds with unseen names and templates.
+
+| Criterion (vs text) | 6 docs (training width) | 24 docs (corrected run) |
+|---|---|---|
+| accuracy | +0.008 [−0.015, +0.029], non-inferior | −0.035 [−0.081, +0.002], inconclusive |
+| edit-following | −0.013 [−0.035, +0.008], non-inferior | −0.056 [−0.094, −0.023], inconclusive |
+
+**Other results.**
+- **Training effect:** +0.698 over untrained modular assembly.
+- **Efficiency against prefix caching, each criterion passing:**
+  - 0.074× stored bytes;
+  - 0.357× compile time;
+  - equal TTFT.
+- **On a no-repeat stream:** 63× less storage and 3.4× less total time
+  to first tokens. The preregistered efficiency verdict is not claimed,
+  because composition at 24 documents is not established.
+- **Eight-slot compression** failed: 0.396 at 6 documents.
+
+**Deviation.** A cached shared header carried LoRA deltas in some
+processes. It was found by the independent replay, fixed, and the
+affected 24-document condition was rerun. That rerun is disclosed and
+not blind.
