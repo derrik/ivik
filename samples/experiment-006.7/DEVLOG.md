@@ -30,3 +30,33 @@ Written before any candidate is trained. It is copied from PLAN.md.
    contrasts.
    - Within 0.01, prefer C0, then C1, then C2.
    - If none is eligible, take the highest minimum, and disclose it.
+
+### Code used by the dev evaluation
+
+`runs/dev/code.sha256` was recorded when `scripts/dev.sh` started, at
+09:26, and the training processes loaded that code.
+
+The evaluation processes start after training, and load the code as it
+stands then. These files changed after launch:
+- **`interfaces.py`:** `Compiler.compile_docs`, batched compilation. It
+  is new and unused unless requested.
+- **`evaluate.py`:** `--order canonical` and `--batched NAME`. Both are
+  off by default, so the default behaviour is unchanged.
+
+`runs/dev/code-at-eval.sha256` records the evaluation code, written at
+10:00. None of these files is edited until the dev evaluation finishes.
+
+**CPU check of the new paths** (dev world 1, one question widened to 12
+documents):
+- Batched and sequential compiles agree in shape, compile counts, bytes
+  and counterfactual handling.
+- On the CPU they are bit-identical for 2 of 12 documents, with a
+  maximum difference of 1.0 (one bf16 ulp at that magnitude).
+- Answer agreement on the GPU is measured after the dev evaluation.
+
+### Descoped
+
+Preallocated assembly, from PLAN.md's engineering list, is dropped. Its
+only purpose was the 384-document out-of-memory, and 006.7's bundles go
+up to 48 documents. Instead, the transient assembled copy is reported as
+memory in the reuse study.

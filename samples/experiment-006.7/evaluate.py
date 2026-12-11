@@ -1,9 +1,10 @@
-"""006.6 evaluation: delivery arms on one frozen backbone.
+"""006.7 evaluation (from 006.6): delivery arms on one frozen backbone.
 
     evaluate.py MODEL_DIR OUT_JSON --split dev|heldout --seeds 1,2,...
         [--arms none,text,prefix,modular,symbolic]
         [--cf text,modular] [--interface NAME=KIND:PATH ...]
         [--templates SPLIT] [--max-new 768] [--width N]
+        [--order canonical] [--batched NAME ...]
 
 Every question is answered by every arm, from the same token layout (see
 ``engine.py``). For each world it records:
@@ -21,6 +22,17 @@ Every question is answered by every arm, from the same token layout (see
 ``--width N`` widens every delivery to N documents with further
 non-gold world documents (``suite.widen``). This is a long-knowledge
 and composition stress; counterfactual edits use the widened bundle.
+
+006.7 options (both off by default; without them the behaviour is that
+of 006.6):
+- ``--order canonical`` sorts each bundle by the sha256 of each
+  document's text, a global key independent of the question. The
+  counterfactual bundle gets the same permutation. This measures the
+  accuracy of the document reordering that the radix-canon control
+  relies on.
+- ``--batched NAME`` compiles a bundle's missing documents for
+  interface NAME in one batched call (``Compiler.compile_docs``)
+  instead of one by one.
 
 The JSON is rewritten after every world. At the end, the parameter
 digest is checked against the digest taken at start.
@@ -51,9 +63,10 @@ def sha(text):
 class World:
     """Per-world artifact stores with compile accounting."""
 
-    def __init__(self, engine, interfaces):
+    def __init__(self, engine, interfaces, batched=()):
         self.e = engine
         self.interfaces = interfaces
+        self.batched = set(batched)
         self.docs = defaultdict(dict)        # arm -> doc sha -> kv
         self.compiles = defaultdict(int)
         self.compile_s = defaultdict(float)
@@ -100,6 +113,21 @@ class World:
                 self.bytes["prefix"] += self.e.nbytes(kv)
                 return kv
             return self.e.compile_prefix(docs)
+        if arm in self.batched:
+            store = self.docs[arm]
+            missing = sorted({d for d in docs if sha(d) not in store})
+            comp = self.interfaces[arm].c
+            if missing and count:
+                arts = self._timed(arm, lambda: comp.compile_docs(missing))
+                self.compiles[arm] += len(missing) - 1
+                for d, art in zip(missing, arts):     # art = (kv, start)
+                    store[sha(d)] = art
+                    self.bytes[arm] += self.e.nbytes(art[0])
+            elif missing:
+                fresh = dict(zip(missing, comp.compile_docs(missing)))
+                return self.interfaces[arm].assemble(
+                    [fresh[d] if d in fresh else store[sha(d)]
+                     for d in docs])
         kvs = [self.doc_kv(arm, d, count) for d in docs]
         if arm == "modular":
             return self.e.assemble(kvs)
@@ -147,6 +175,9 @@ def main():
     parser.add_argument("--interface", action="append", default=[])
     parser.add_argument("--max-new", type=int, default=768)
     parser.add_argument("--width", type=int, default=0)
+    parser.add_argument("--order", default="retrieval",
+                        choices=("retrieval", "canonical"))
+    parser.add_argument("--batched", action="append", default=[])
     args = parser.parse_args()
 
     engine = Engine(args.model_dir)
@@ -158,6 +189,7 @@ def main():
     results = {"model_dir": args.model_dir, "split": args.split,
                "templates": args.templates or args.split,
                "width": args.width or None,
+               "order": args.order, "batched": args.batched,
                "arms": arms, "cf_arms": cf_arms,
                "interfaces": {n: i.identity() for n, i in
                               interfaces.items()},
@@ -167,11 +199,15 @@ def main():
     start = time.time()
     for seed in [int(s) for s in args.seeds.split(",")]:
         w = suite.build_world(seed, args.split, args.templates)
-        world = World(engine, interfaces)
+        world = World(engine, interfaces, args.batched)
         for q in w["questions"]:
             if args.width:
                 q = suite.widen(w, q, args.width)
             docs = suite.docs_for(w, q)
+            perm = list(range(len(docs)))
+            if args.order == "canonical":
+                perm = sorted(perm, key=lambda i: sha(docs[i]))
+                docs = [docs[i] for i in perm]
             row = {"seed": seed, "question_id": q["id"],
                    "workload": q["workload"], "phase": q["phase"],
                    "expected": q["expected"], "arms": {},
@@ -188,6 +224,7 @@ def main():
             cf = suite.counterfactual(w, q)
             if cf and cf_arms:
                 cf_docs, cf_expected = cf
+                cf_docs = [cf_docs[i] for i in perm]
                 row["counterfactual"] = {"expected": cf_expected, "arms": {}}
                 for arm in cf_arms:
                     r = run_arm(engine, world, arm, cf_docs, q["question"],

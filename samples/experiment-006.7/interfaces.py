@@ -125,6 +125,52 @@ class Compiler(nn.Module):
             finally:
                 self.lora.enabled = False
 
+    @torch.no_grad()
+    def compile_docs(self, docs, batch=16):
+        """006.7: batched ``compile_doc`` for the modular kind.
+
+        Documents are sorted by length, right-padded and encoded
+        together after the shared header. Causal attention means a real
+        token never attends to padding, so each document still sees only
+        the header and its own earlier tokens. The result may differ from
+        ``compile_doc`` in the last bits (bf16 batch kernels); this is
+        measured, not assumed (DEVLOG).
+        """
+        assert not self.slots, "batched compile is for the modular kind"
+        e = self.e
+        H = len(e.layout.header_ids)
+        header = e.header_kv()          # clean: built before the LoRA is on
+        ids = [e.layout.doc_ids(d) for d in docs]
+        order = sorted(range(len(docs)), key=lambda i: len(ids[i]))
+        pad = e.tok.pad_token_id if e.tok.pad_token_id is not None else 0
+        out = [None] * len(docs)
+        self.lora.enabled = True
+        try:
+            for s in range(0, len(order), batch):
+                chunk = order[s:s + batch]
+                L = max(len(ids[i]) for i in chunk)
+                x = torch.full((len(chunk), L), pad, dtype=torch.long)
+                for b, i in enumerate(chunk):
+                    x[b, :len(ids[i])] = torch.tensor(ids[i])
+                emb = e.model.get_input_embeddings()(x.to(e.device))
+                past = [(k.expand(len(chunk), -1, -1, -1),
+                         v.expand(len(chunk), -1, -1, -1))
+                        for k, v in header]
+                cache = e.cache(past)
+                pos = torch.arange(H, H + L, device=e.device)[None].expand(
+                    len(chunk), L)
+                e.model.model(inputs_embeds=emb, position_ids=pos,
+                              past_key_values=cache, use_cache=True)
+                for b, i in enumerate(chunk):
+                    n = len(ids[i])
+                    out[i] = ([(layer.keys[b:b + 1, :, H:H + n].clone(),
+                                layer.values[b:b + 1, :, H:H + n].clone())
+                               for layer in cache.layers], H)
+                del cache
+        finally:
+            self.lora.enabled = False
+        return out
+
     def _encode(self, embeds, start):
         e = self.e
         cache = e.cache(e.header_kv())
