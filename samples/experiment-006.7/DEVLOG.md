@@ -44,7 +44,7 @@ stands then. These files changed after launch:
   off by default, so the default behaviour is unchanged.
 
 `runs/dev/code-at-eval.sha256` records the evaluation code, written at
-10:00. None of these files is edited until the dev evaluation finishes.
+09:38. None of these files is edited until the dev evaluation finishes.
 
 **CPU check of the new paths** (dev world 1, one question widened to 12
 documents):
