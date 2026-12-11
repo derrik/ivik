@@ -1,0 +1,42 @@
+seed 1001 done 1972s
+seed 1002 done 3990s
+seed 1003 done 5967s
+seed 1004 done 7914s
+seed 1005 done 9923s
+seed 1006 done 11978s
+seed 1007 done 14004s
+seed 1008 done 15980s
+ACCURACY n=480 none=0.000 text=0.969 prefix=0.979 modular=0.279 symbolic=1.000 modular-learned=0.977 modular-wide=0.887 compressed-learned=0.396
+  lookup     n= 48 none=0 text=48 prefix=48 modular=30 symbolic=48 modular-learned=48 modular-wide=48 compressed-learned=4
+  rule       n= 48 none=0 text=48 prefix=48 modular=5 symbolic=48 modular-learned=48 modular-wide=42 compressed-learned=38
+  chain      n= 48 none=0 text=46 prefix=45 modular=0 symbolic=48 modular-learned=47 modular-wide=30 compressed-learned=14
+  join       n= 48 none=0 text=48 prefix=48 modular=13 symbolic=48 modular-learned=48 modular-wide=42 compressed-learned=1
+  reference  n= 48 none=0 text=47 prefix=47 modular=0 symbolic=48 modular-learned=47 modular-wide=36 compressed-learned=11
+  procedure  n= 48 none=0 text=47 prefix=47 modular=0 symbolic=48 modular-learned=47 modular-wide=48 compressed-learned=46
+  conflict   n= 48 none=0 text=48 prefix=48 modular=8 symbolic=48 modular-learned=47 modular-wide=45 compressed-learned=31
+  induction  n= 48 none=0 text=38 prefix=43 modular=29 symbolic=48 modular-learned=44 modular-wide=42 compressed-learned=3
+  aggregate  n= 48 none=0 text=48 prefix=48 modular=44 symbolic=48 modular-learned=46 modular-wide=48 compressed-learned=0
+  revision   n= 48 none=0 text=47 prefix=48 modular=5 symbolic=48 modular-learned=47 modular-wide=45 compressed-learned=42
+COUNTERFACTUAL n=479 follow text=0.977 modular-learned=0.965 modular-wide=0.896 compressed-learned=0.386 | original text=0.000 modular-learned=0.000 modular-wide=0.000 compressed-learned=0.000
+AGREEMENT prefix text answers=468/480 replies=272/480
+CONTRAST prefix-text accuracy +0.010 [-0.006, +0.027]
+CONTRAST modular-text accuracy -0.690 [-0.723, -0.646]
+CONTRAST modular-learned-text accuracy +0.008 [-0.015, +0.029]
+CONTRAST modular-learned-text follow   -0.013 [-0.035, +0.008]
+CONTRAST modular-wide-text accuracy -0.081 [-0.138, -0.035]
+CONTRAST modular-wide-text follow   -0.081 [-0.100, -0.065]
+CONTRAST compressed-learned-text accuracy -0.573 [-0.621, -0.533]
+CONTRAST compressed-learned-text follow   -0.591 [-0.630, -0.552]
+TIMING none ttft_median=20.0ms gen_mean=1.51s kv_len_mean=0
+TIMING text ttft_median=44.6ms gen_mean=3.12s kv_len_mean=0
+TIMING prefix ttft_median=19.5ms gen_mean=3.08s kv_len_mean=252
+TIMING modular ttft_median=19.4ms gen_mean=3.58s kv_len_mean=252
+TIMING modular-learned ttft_median=19.4ms gen_mean=3.09s kv_len_mean=252
+TIMING modular-wide ttft_median=19.4ms gen_mean=3.00s kv_len_mean=252
+TIMING compressed-learned ttft_median=18.8ms gen_mean=3.23s kv_len_mean=84
+ARTIFACTS compressed-learned compiles=264 compile_s=5.77 bytes_per_world=38.9MB
+ARTIFACTS modular compiles=264 compile_s=4.86 bytes_per_world=164.7MB
+ARTIFACTS modular-learned compiles=264 compile_s=5.75 bytes_per_world=164.7MB
+ARTIFACTS modular-wide compiles=264 compile_s=5.73 bytes_per_world=164.7MB
+ARTIFACTS prefix compiles=480 compile_s=16.08 bytes_per_world=2225.9MB
+BACKBONE unchanged=True

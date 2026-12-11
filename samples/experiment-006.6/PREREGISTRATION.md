@@ -221,3 +221,73 @@ Intervals are paired world-cluster bootstraps: 2,000 replicates, seed
 `scripts/heldout.sha256` lists sha256 for every code file used, plus the
 three compilers and both pools. `scripts/heldout.sh` checks it before
 anything runs. The commit containing this file is the preregistration.
+
+## Deviation 1: shared-header bug, corrected wide condition (2026-12-10)
+
+Written after the as-run held-out pipeline finished and before the
+corrected run below produced any result.
+
+**What was found.** In the as-run results the replay's
+`modular-learned` agreement on the standard condition was 54/60, exactly
+at the V3 threshold. Text and prefix agreed 60/60, and wide
+`modular-learned` agreed 60/60.
+
+**Cause.** `Engine.header_kv()` builds the shared 36-token header KV
+lazily and caches it for the life of the process.
+`Compiler._encode` called it while the compiler's LoRA was switched on.
+So in any process whose *first* header use was a learned compile, every
+later assembly reused a header carrying that compiler's LoRA deltas
+(K differs from the clean header by up to 12.5). Which arm runs first
+decides it:
+
+| Process | First header use | Header |
+|---|---|---|
+| held-out standard evaluation | untrained `modular` arm | clean |
+| held-out wide evaluation | `modular-learned` compile | modular.pt LoRA, for all three interfaces |
+| both held-out replays | `modular-learned` compile | modular.pt LoRA |
+| cost benchmark | timing only | values irrelevant |
+| modular.pt and compressed.pt training | step 0, LoRA `up` = 0 | clean |
+| modular-wide training (`--init modular.pt`) | first compile, by the code path | modular.pt LoRA |
+| dev-learned | untrained `modular` arm | clean |
+| dev-wide, dev-wide-trained (wide and standard) | learned compile | that run's LoRA |
+
+**Confirmation.** With the header restored to the clean one, the replay
+reproduced all six disagreeing recorded `modular-learned` replies byte
+for byte. After the fix below, a learned compile run first leaves a
+header bit-identical to the clean one, for both compiler kinds.
+
+**Fix.** `Compiler.compile_doc` builds the header (no grad) before
+switching the LoRA on. That is the only code change (`interfaces.py`).
+
+**Corrected run.** `scripts/heldout-corrected.sh` writes
+`runs/heldout-corrected/`, checking `scripts/heldout-corrected.sha256`
+first. It:
+- reuses the as-run standard evaluation, exclusions, leakage audit and
+  cost benchmark unchanged, since none of them is affected;
+- reruns the wide evaluation and both replays;
+- runs the same `analyze.py`.
+
+Compilers, worlds, seeds, arms, criteria and margins are unchanged.
+
+**Reporting rule.**
+- The as-run analysis (`runs/heldout/`) stays committed and is reported
+  as computed.
+- H1, H2, H5, H6 (standard), V1, V2, V4 and E1-E4 are computed from the
+  same files in both runs.
+- For V3, H3, H4 and H6 (wide), the corrected run measures the design as
+  preregistered; the as-run values measured a different configuration.
+  The corrected values are the headline, labelled as following this
+  deviation, with the as-run values beside them.
+
+**Disclosures.**
+- The corrected run is **not blind**: the as-run wide results had been
+  seen when this was written.
+- Nothing was tuned. The only change is which header the learned
+  compilers see.
+- `modular-wide` was trained against a header carrying modular.pt's
+  LoRA. It is evaluated with the clean header in both corrected
+  conditions (as it already was in the as-run standard condition). It is
+  secondary and was not retrained.
+- The dev 24-document results and the dev `modular-wide` results (the
+  selection rule's input) were measured with an affected header. They
+  are not rerun. The selection outcome stands as recorded.

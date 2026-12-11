@@ -1,0 +1,16 @@
+CHECK inventories disjoint: sizes {'train': 8163, 'dev': 8184, 'heldout': 8153}, overlap 0
+CHECK pool documents/questions with heldout inventory words: 0 []
+REPORT pool replies with heldout inventory words (not a failure by itself): 9 ['bemos', 'fapon', 'final', 'fovan', 'later', 'minus', 'momor', 'pegan', 'pudor']
+CHECK pool documents/questions with dev inventory words: 0 []
+REPORT pool replies with dev inventory words (not a failure by itself): 8 ['dukan', 'forir', 'fotir', 'gebur', 'given', 'gives', 'rules', 'vepon']
+CHECK pool covers: 7017 items, splits ['train'], seeds 1-120, replies decoded
+CHECK heldout template fragments in pool questions: 0 []
+CHECK dev template fragments in pool questions: 0 []
+CHECK heldout world identifiers outside heldout inventory: 0
+CHECK heldout rendered identifiers (609) anywhere in pool: 0 []
+REPORT heldout never-rendered spec keys (13) seen in pool: 1 ['pegan']
+EXCLUSIONS {'0|1001': 0, '0|1002': 0, '0|1003': 0, '0|1004': 0, '0|1005': 0, '0|1006': 0, '0|1007': 0, '0|1008': 0, '24|1001': 0, '24|1002': 0, '24|1003': 0, '24|1004': 0, '24|1005': 0, '24|1006': 0, '24|1007': 0, '24|1008': 0}
+CHECK dev world identifiers outside dev inventory: 0
+CHECK dev rendered identifiers (462) anywhere in pool: 0 []
+REPORT dev never-rendered spec keys (11) seen in pool: 0 []
+LEAKAGE PASS

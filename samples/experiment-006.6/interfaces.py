@@ -99,6 +99,13 @@ class Compiler(nn.Module):
         e = self.e
         H = len(e.layout.header_ids)
         ids = e.layout.doc_ids(doc)
+        # The shared header KV is built lazily and cached on the engine.
+        # Build it here, before the LoRA is switched on, so it is always
+        # the frozen backbone's header (006.6 deviation 1: before this
+        # line, a process whose first header use was a learned compile
+        # cached a header carrying that compiler's LoRA deltas).
+        with torch.no_grad():
+            e.header_kv()
         ctx = torch.enable_grad() if grad else torch.no_grad()
         with ctx:
             self.lora.enabled = True

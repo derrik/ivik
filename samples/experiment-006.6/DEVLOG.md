@@ -366,3 +366,21 @@ real `replay.py` runs on 6 and 4 dev questions.
 - All criteria computed. The merged CF contrasts were invalid, by the
   bug above; within-run values are in the tables.
 - `analyze.py` now skips CF rows that lack an arm.
+
+### Held-out as-run results and the shared-header bug
+
+The as-run pipeline finished in 8 h 23 min, exit 0. `runs/heldout/` is
+committed unchanged.
+
+V3 passed at exactly the threshold: the replay agreed with 54/60
+recorded `modular-learned` answers on the standard condition, against
+60/60 for text, prefix and wide `modular-learned`. The cause was a
+LoRA-carrying shared header cached on the engine. The full account is
+deviation 1 in `PREREGISTRATION.md`.
+
+**Confirmation.** With the clean header restored, the six disagreeing
+replies reproduced byte for byte.
+
+**Fix and rerun.** After the `interfaces.py` fix, a learned compile run
+first leaves a bit-identical clean header. The corrected wide condition
+and both replays run as `scripts/heldout-corrected.sh`.
