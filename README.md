@@ -624,6 +624,13 @@ made modular delivery non-inferior to text at 6 documents: +0.008
 [−0.015, +0.029] accuracy. At 24 documents the result is inconclusive. It
 stored 0.074× the bytes of exact prefix caching at equal time to first
 token. See `samples/experiment-006.6/RESULTS.md`.
+Follow-up 006.7 retrained the compiler with the header bug fixed, on
+6-24-document bundles. It is non-inferior to text at 6 and 24 documents
+(accuracy −0.019 [−0.039, +0.003] at 24) and inconclusive at 48
+(−0.075). On realistic IVIK retrieval streams it was not efficient
+against radix prefix caching with bounded memory (E1 4/12, E2 8/12, E3
+1/12). By the preregistered rule, integration is not justified. See
+`samples/experiment-006.7/RESULTS.md`.
 
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]

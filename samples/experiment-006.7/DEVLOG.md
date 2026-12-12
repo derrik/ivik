@@ -311,3 +311,30 @@ the cause):
   conservative for modular, which moves more, smaller items.
 - The revision is re-measured (`costmodel-v2.json`) and re-validated
   (`realrun-v2.json`) by `scripts/phase2v.sh`.
+
+## 2026-12-12 07:52 — held-out run complete
+
+`scripts/heldout.sh` ran from 19:24 to 07:52. The run:
+- verified 24/24 frozen digests;
+- passed leakage (3 reply-only identifiers; 23 width-48 questions
+  excluded);
+- evaluated 12 worlds at widths 6, 24 and 48 (13.3 k, 14.1 k and
+  15.1 k s);
+- ran replays, fresh IVIK traces 201-210, the cost model, the
+  simulation, the real run and `analyze.py`.
+
+There were no failures and no interventions.
+
+**Verdict:** valid; reliable at 6 and 24; inconclusive at 48; E1 4/12,
+E2 8/12 and E3 1/12 all FAIL; **integration not justified**. See
+RESULTS.md.
+
+**Added afterwards, descriptive only:**
+- `reuse-hf.json` (`--copy hf`), which the preregistration lists as
+  descriptive;
+- `scripts/describe_reuse.py`.
+
+**Checked:** C0 at width 24 is −0.103 here against −0.035 on 006.6's
+held-out worlds. It is consistent with 006.6 dev (−0.133) and 006.7 dev
+(−0.104). The code at widths ≤ 24 is byte-identical. I read the 006.6
+held-out figure as a favourable draw of worlds.

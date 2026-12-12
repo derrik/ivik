@@ -360,3 +360,41 @@ key. The test used 8 held-out worlds with unseen names and templates.
 processes. It was found by the independent replay, fixed, and the
 affected 24-document condition was rerun. That rerun is disclosed and
 not blind.
+
+## 12. Follow-up 006.7: composable knowledge compilation (2026-12-11/12)
+
+See `samples/experiment-006.7/`, in particular:
+- `PREREGISTRATION.md`, committed before any held-out world, trace or
+  cost model was evaluated;
+- `RESULTS.md`;
+- `DEVLOG.md`, which records the failed dev validation of the
+  simulator and its revision.
+
+**Reliability.** Held-out worlds 1009-1020. The compiler is C2, trained
+with a clean header on 120 train worlds at widths 6/12/24.
+
+| Criterion (C2 vs text) | 6 docs | 24 docs | 48 docs |
+|---|---|---|---|
+| accuracy | +0.001 [−0.015, +0.018], non-inferior | −0.019 [−0.039, +0.003], non-inferior | −0.075 [−0.107, −0.041], inconclusive |
+| edit-following | +0.001 [−0.008, +0.011], non-inferior | −0.013 [−0.025, −0.001], non-inferior | −0.075 [−0.103, −0.043], inconclusive |
+
+Clean-header wide training explains the width gain over the 006.6
+compiler: +0.083 at 24 documents and +0.172 at 48. No stale answers
+occurred at any width.
+
+**Efficiency.**
+- **Setup.** Fresh IVIK traces (10 worlds, two retrievers) and a cost
+  model measured on Weaver, validated against real GPU runs within
+  13.2%. Bounded GPU and host caches.
+- **Controls:** text, exact prefix caching, radix partial-prefix
+  reuse, sorted radix, and a popularity oracle.
+- **Result.** Modular ≤ 0.8× the best control in 4/12 primary
+  scenarios at 4 GB, and 8/12 with a 32 GB host tier. p95 latency was
+  better in 1/12. All fail.
+- **Where it wins and loses.** It wins in single-world sessions at
+  24 and 48 documents, and on shared-library (Zipf) streams. It loses
+  at 6 documents, and in interleaved multi-world streams, where
+  per-document KV (147 KB/token) thrashes bounded caches and each miss
+  costs one compile per document.
+
+**Decision** by the preregistered rule: **integration not justified.**

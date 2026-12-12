@@ -1,0 +1,120 @@
+n: {'w6': 720, 'w6_excluded': 0, 'w24': 720, 'w24_excluded': 0, 'w48': 697, 'w48_excluded': 23}
+V1   backbone unchanged in every run, one digest                  True, 1 digest(s)                  PASS
+V2   symbolic control equals answer key, all widths               2160/2160                          PASS
+V3   replay: keys agree; answers agree with record >= 0.95        keys True; min agree 1.000         PASS
+V4   simulator vs real run, every arm within +-15%                max |sim/real-1| 0.132             PASS
+V5   leakage audit                                                PASS                               PASS
+R1   accuracy, selected - text, 6 docs                            +0.001 [-0.015, +0.018]            PASS
+R2   CF follow, selected - text, 6 docs                           +0.001 [-0.008, +0.011]            PASS
+R7   CF unedited answer: selected <= text + 0.05, 6 docs          0.000 vs 0.000                     PASS
+R3   accuracy, selected - text, 24 docs                           -0.019 [-0.039, +0.003]            PASS
+R4   CF follow, selected - text, 24 docs                          -0.013 [-0.025, -0.001]            PASS
+R8   CF unedited answer: selected <= text + 0.05, 24 docs         0.000 vs 0.000                     PASS
+R5   accuracy, selected - text, 48 docs                           -0.075 [-0.107, -0.041]            INCONCLUSIVE
+R6   CF follow, selected - text, 48 docs                          -0.075 [-0.103, -0.043]            INCONCLUSIVE
+R9   CF unedited answer: selected <= text + 0.05, 48 docs         0.000 vs 0.000                     PASS
+E1   modular <= 0.8x best control, GPU 4 GB (of 12)               4/12                               FAIL
+E2   modular <= 0.8x best control, GPU 4 + host 32 GB             8/12                               FAIL
+E3   modular p95 <= best control's p95, GPU 4 GB                  1/12                               FAIL
+
+EFF hybrid-hash w6  interleaved cold+10G    best=radix-canon-pop  ratio=1.216 p95_ok=False
+EFF hybrid-hash w6  interleaved cold+1G     best=radix-canon-pop  ratio=2.110 p95_ok=False
+EFF hybrid-hash w6  interleaved cold+nvme   best=radix-canon-pop  ratio=0.960 p95_ok=True
+EFF hybrid-hash w6  interleaved gpu1        best=radix-canon-pop  ratio=2.501 p95_ok=False
+EFF hybrid-hash w6  interleaved gpu4        best=radix-canon-pop  ratio=2.110 p95_ok=False
+EFF hybrid-hash w6  interleaved gpu4+host32 best=radix-canon-pop  ratio=1.526 p95_ok=False
+EFF hybrid-hash w6  interleaved gpu8        best=radix-canon-pop  ratio=1.871 p95_ok=False
+EFF hybrid-hash w6  sessions    cold+10G    best=radix-canon-pop  ratio=0.992 p95_ok=False
+EFF hybrid-hash w6  sessions    cold+1G     best=radix-canon-pop  ratio=1.574 p95_ok=False
+EFF hybrid-hash w6  sessions    cold+nvme   best=radix-canon-pop  ratio=0.863 p95_ok=True
+EFF hybrid-hash w6  sessions    gpu1        best=radix-canon-pop  ratio=1.728 p95_ok=False
+EFF hybrid-hash w6  sessions    gpu4        best=radix-canon-pop  ratio=1.574 p95_ok=False
+EFF hybrid-hash w6  sessions    gpu4+host32 best=radix-canon-pop  ratio=1.574 p95_ok=False
+EFF hybrid-hash w6  sessions    gpu8        best=radix-canon-pop  ratio=1.576 p95_ok=False
+EFF hybrid-hash w24 interleaved cold+10G    best=radix-canon-pop  ratio=0.951 p95_ok=True
+EFF hybrid-hash w24 interleaved cold+1G     best=radix-canon-pop  ratio=1.924 p95_ok=False
+EFF hybrid-hash w24 interleaved cold+nvme   best=radix-canon-pop  ratio=0.923 p95_ok=True
+EFF hybrid-hash w24 interleaved gpu1        best=text             ratio=2.539 p95_ok=False
+EFF hybrid-hash w24 interleaved gpu4        best=radix-canon-pop  ratio=1.924 p95_ok=False
+EFF hybrid-hash w24 interleaved gpu4+host32 best=radix-canon-pop  ratio=0.724 p95_ok=False
+EFF hybrid-hash w24 interleaved gpu8        best=radix-canon-pop  ratio=1.661 p95_ok=False
+EFF hybrid-hash w24 sessions    cold+10G    best=radix-canon-pop  ratio=0.350 p95_ok=True
+EFF hybrid-hash w24 sessions    cold+1G     best=radix-canon-pop  ratio=0.602 p95_ok=False
+EFF hybrid-hash w24 sessions    cold+nvme   best=radix-canon-pop  ratio=0.470 p95_ok=True
+EFF hybrid-hash w24 sessions    gpu1        best=text             ratio=1.615 p95_ok=False
+EFF hybrid-hash w24 sessions    gpu4        best=radix-canon-pop  ratio=0.602 p95_ok=False
+EFF hybrid-hash w24 sessions    gpu4+host32 best=radix-canon-pop  ratio=0.608 p95_ok=False
+EFF hybrid-hash w24 sessions    gpu8        best=radix-canon-pop  ratio=0.656 p95_ok=False
+EFF hybrid-hash w48 interleaved cold+10G    best=text             ratio=0.979 p95_ok=False
+EFF hybrid-hash w48 interleaved cold+1G     best=text             ratio=2.056 p95_ok=False
+EFF hybrid-hash w48 interleaved cold+nvme   best=radix-canon-pop  ratio=0.937 p95_ok=False
+EFF hybrid-hash w48 interleaved gpu1        best=text             ratio=2.499 p95_ok=False
+EFF hybrid-hash w48 interleaved gpu4        best=text             ratio=2.056 p95_ok=False
+EFF hybrid-hash w48 interleaved gpu4+host32 best=text             ratio=0.536 p95_ok=False
+EFF hybrid-hash w48 interleaved gpu8        best=text             ratio=1.555 p95_ok=False
+EFF hybrid-hash w48 sessions    cold+10G    best=radix-canon-pop  ratio=0.215 p95_ok=True
+EFF hybrid-hash w48 sessions    cold+1G     best=text             ratio=0.379 p95_ok=False
+EFF hybrid-hash w48 sessions    cold+nvme   best=radix-canon-pop  ratio=0.334 p95_ok=True
+EFF hybrid-hash w48 sessions    gpu1        best=text             ratio=1.736 p95_ok=False
+EFF hybrid-hash w48 sessions    gpu4        best=text             ratio=0.379 p95_ok=False
+EFF hybrid-hash w48 sessions    gpu4+host32 best=text             ratio=0.313 p95_ok=True
+EFF hybrid-hash w48 sessions    gpu8        best=text             ratio=0.298 p95_ok=True
+EFF sqlite-bm25 w6  interleaved cold+10G    best=radix-canon-pop  ratio=1.330 p95_ok=False
+EFF sqlite-bm25 w6  interleaved cold+1G     best=radix-canon-pop  ratio=2.329 p95_ok=False
+EFF sqlite-bm25 w6  interleaved cold+nvme   best=radix-canon-pop  ratio=1.013 p95_ok=False
+EFF sqlite-bm25 w6  interleaved gpu1        best=radix-canon-pop  ratio=2.596 p95_ok=False
+EFF sqlite-bm25 w6  interleaved gpu4        best=radix-canon-pop  ratio=2.329 p95_ok=False
+EFF sqlite-bm25 w6  interleaved gpu4+host32 best=radix-canon-pop  ratio=1.761 p95_ok=False
+EFF sqlite-bm25 w6  interleaved gpu8        best=radix-canon-pop  ratio=2.109 p95_ok=False
+EFF sqlite-bm25 w6  sessions    cold+10G    best=radix-canon-pop  ratio=1.148 p95_ok=False
+EFF sqlite-bm25 w6  sessions    cold+1G     best=radix-canon-pop  ratio=1.851 p95_ok=False
+EFF sqlite-bm25 w6  sessions    cold+nvme   best=radix-canon-pop  ratio=0.945 p95_ok=True
+EFF sqlite-bm25 w6  sessions    gpu1        best=radix-canon-pop  ratio=2.020 p95_ok=False
+EFF sqlite-bm25 w6  sessions    gpu4        best=radix-canon-pop  ratio=1.851 p95_ok=False
+EFF sqlite-bm25 w6  sessions    gpu4+host32 best=radix-canon-pop  ratio=1.851 p95_ok=False
+EFF sqlite-bm25 w6  sessions    gpu8        best=radix-canon-pop  ratio=1.851 p95_ok=False
+EFF sqlite-bm25 w24 interleaved cold+10G    best=radix-canon-pop  ratio=0.939 p95_ok=True
+EFF sqlite-bm25 w24 interleaved cold+1G     best=radix-canon-pop  ratio=1.853 p95_ok=False
+EFF sqlite-bm25 w24 interleaved cold+nvme   best=radix-canon-pop  ratio=0.913 p95_ok=True
+EFF sqlite-bm25 w24 interleaved gpu1        best=text             ratio=2.474 p95_ok=False
+EFF sqlite-bm25 w24 interleaved gpu4        best=radix-canon-pop  ratio=1.853 p95_ok=False
+EFF sqlite-bm25 w24 interleaved gpu4+host32 best=radix-canon-pop  ratio=0.713 p95_ok=True
+EFF sqlite-bm25 w24 interleaved gpu8        best=radix-canon-pop  ratio=1.534 p95_ok=False
+EFF sqlite-bm25 w24 sessions    cold+10G    best=radix-canon-pop  ratio=0.374 p95_ok=True
+EFF sqlite-bm25 w24 sessions    cold+1G     best=radix-canon-pop  ratio=0.603 p95_ok=True
+EFF sqlite-bm25 w24 sessions    cold+nvme   best=radix-canon-pop  ratio=0.507 p95_ok=True
+EFF sqlite-bm25 w24 sessions    gpu1        best=radix-canon-pop  ratio=1.382 p95_ok=False
+EFF sqlite-bm25 w24 sessions    gpu4        best=radix-canon-pop  ratio=0.603 p95_ok=True
+EFF sqlite-bm25 w24 sessions    gpu4+host32 best=radix-canon-pop  ratio=0.638 p95_ok=True
+EFF sqlite-bm25 w24 sessions    gpu8        best=radix-canon-pop  ratio=0.698 p95_ok=True
+EFF sqlite-bm25 w48 interleaved cold+10G    best=text             ratio=0.974 p95_ok=False
+EFF sqlite-bm25 w48 interleaved cold+1G     best=text             ratio=2.081 p95_ok=False
+EFF sqlite-bm25 w48 interleaved cold+nvme   best=radix-canon-pop  ratio=0.950 p95_ok=False
+EFF sqlite-bm25 w48 interleaved gpu1        best=text             ratio=2.554 p95_ok=False
+EFF sqlite-bm25 w48 interleaved gpu4        best=text             ratio=2.081 p95_ok=False
+EFF sqlite-bm25 w48 interleaved gpu4+host32 best=radix-canon-pop  ratio=0.460 p95_ok=True
+EFF sqlite-bm25 w48 interleaved gpu8        best=text             ratio=1.539 p95_ok=False
+EFF sqlite-bm25 w48 sessions    cold+10G    best=radix-canon-pop  ratio=0.213 p95_ok=True
+EFF sqlite-bm25 w48 sessions    cold+1G     best=text             ratio=0.322 p95_ok=False
+EFF sqlite-bm25 w48 sessions    cold+nvme   best=radix-canon-pop  ratio=0.343 p95_ok=True
+EFF sqlite-bm25 w48 sessions    gpu1        best=text             ratio=1.696 p95_ok=False
+EFF sqlite-bm25 w48 sessions    gpu4        best=text             ratio=0.322 p95_ok=False
+EFF sqlite-bm25 w48 sessions    gpu4+host32 best=radix-canon-pop  ratio=0.344 p95_ok=True
+EFF sqlite-bm25 w48 sessions    gpu8        best=radix-canon-pop  ratio=0.322 p95_ok=True
+
+n {'w6': 720, 'w6_excluded': 0, 'w24': 720, 'w24_excluded': 0, 'w48': 697, 'w48_excluded': 23}
+w6_accuracy {'text': 0.9763888888888889, 'selected': 0.9777777777777777, 'c0': 0.9805555555555555}
+w6_follow {'text': 0.9819193324061196, 'selected': 0.9833101529902643, 'c0': 0.9777468706536857}
+w6_reference_vs_text +0.004 [-0.006, +0.014]
+w6_selected_vs_reference -0.003 [-0.014, +0.008]
+w24_accuracy {'text': 0.9555555555555556, 'selected': 0.9361111111111111, 'c0': 0.8527777777777777}
+w24_follow {'text': 0.952712100139082, 'selected': 0.9401947148817803, 'c0': 0.8344923504867872}
+w24_reference_vs_text -0.103 [-0.121, -0.086]
+w24_selected_vs_reference +0.083 [+0.061, +0.107]
+w48_accuracy {'text': 0.945480631276901, 'selected': 0.8708751793400287, 'c0': 0.697274031563845}
+w48_follow {'text': 0.9439655172413793, 'selected': 0.8706896551724138, 'c0': 0.6752873563218391}
+w48_reference_vs_text -0.248 [-0.295, -0.209]
+w48_selected_vs_reference +0.172 [+0.136, +0.208]
+w48_sensitivity_accuracy -0.078 [-0.110, -0.043]
+
+VERDICT {"valid": true, "reliable": {"6": true, "24": true, "48": false}, "efficient": {"6": false, "24": false, "48": false}, "efficient_overall": false, "decision": "integration not justified"}

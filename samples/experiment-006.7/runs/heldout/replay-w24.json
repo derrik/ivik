@@ -1,0 +1,1298 @@
+{
+ "evaluate_json": "runs/heldout/w24/evaluate.json",
+ "arms": [
+  "text",
+  "selected"
+ ],
+ "interfaces": {
+  "selected": {
+   "kind": "modular",
+   "rank": 16,
+   "slots": 0,
+   "parameters": 11796480,
+   "sha256": "fe19e8d3486de1ae23befd4d3cb0b39b9790ee0362ddc49ef47d95a626debdb5",
+   "file_sha256": "1c7a257b07bacb959b9872753605f9a3dd9db4082829e21b38621fd0f3ad9064",
+   "path": "/home/derrik/.local/share/ivik/exp0067/joint.pt"
+  }
+ },
+ "summary": {
+  "sample": 60,
+  "key_agrees": 60,
+  "arms": {
+   "text": {
+    "agree_with_recorded": 1.0,
+    "replay_accuracy": 0.9333333333333333,
+    "recorded_accuracy": 0.9333333333333333
+   },
+   "selected": {
+    "agree_with_recorded": 1.0,
+    "replay_accuracy": 0.9666666666666667,
+    "recorded_accuracy": 0.9666666666666667
+   }
+  }
+ },
+ "items": [
+  {
+   "index": 38,
+   "seed": 1009,
+   "question_id": "q039",
+   "workload": "conflict",
+   "recorded_expected": "73",
+   "solve": "73",
+   "symbolic": "73",
+   "arms": {
+    "text": {
+     "answer": "73",
+     "reply": "We are asked to feed 27 into \"unit kabul\", but there is a conflict between sources.\n\nFirst, identify the conflicting sources:\n\n- **Source lotas** states: unit kabul multiplies the input by 2, then adds 19.\n- **Source tiren** states: unit kabul multiplies the input by 4, then adds 22.\n\nNow, check the precedence rule:\n\n> Precedence: where sources disagree, source lotas supersedes source terar.\n\nNote: The document says \"source lotas supersedes source terar\" \u2014 this is the relevant rule.\n\nEven though \"terar\" is mentioned in the precedence, the conflict is between **lotas** and **tiren**. The rule says: \"source lotas supersedes source terar\".\n\nSo, we use **source lotas**'s rule:  \nMultiply the input by 2, then add 19.\n\nNow compute for input = 27:\n\nStep 1: Multiply 27 by 2 \u2192 54  \nStep 2: Add 19 \u2192 54 + 19 = 73\n\nAnswer: 73",
+     "recorded": "73"
+    },
+    "selected": {
+     "answer": "73",
+     "reply": "We are asked to feed 27 into \"unit kabul\", but there is a conflict between two sources:\n\n- Source terar: unit timin multiplies the input by 8, then adds 7.  \n- Source lotas: unit kabul multiplies the input by 2, then adds 19.\n\nWait \u2014 the question is about \"unit kabul\", not \"unit timin\".\n\nLet\u2019s clarify:\n\n- The document says: \"Source terar states: unit timin multiplies the input by 8, then adds 7.\"\n- \"Source lotas states: unit kabul multiplies the input by 2, then adds 19.\"\n\nSo, the conflict is between:\n- unit timin (source terar)\n- unit kabul (source lotas)\n\nThe question is: \"Feed 27 into unit kabul. The sources conflict; apply the precedence they state.\"\n\nWe are told: \"Precedence: where sources disagree, source lotas supersedes source terar.\"\n\nTherefore, when there is a conflict between source terar and source teras (note: typo in document \u2014 \"terar\" and \"teras\"?), **source lotas supersedes source terar**.\n\nSo, for unit kabul, we use source lotas:  \n\"multiply the input by 2, then add 19.\"\n\nNow, apply this to input = 27:\n\nStep 1: multiply 27 by 2 \u2192 54  \nStep 2: add 19 \u2192 54 + 19 = 73\n\nAnswer: 73\n\nAnswer: 73",
+     "recorded": "73"
+    }
+   }
+  },
+  {
+   "index": 47,
+   "seed": 1009,
+   "question_id": "q048",
+   "workload": "induction",
+   "recorded_expected": "346",
+   "solve": "346",
+   "symbolic": "346",
+   "arms": {
+    "text": {
+     "answer": "346",
+     "reply": "We are given a series called \"Series parir\" with examples:\n\n- input 14 \u2192 output 112  \n- input 18 \u2192 output 136  \n- input 25 \u2192 output 178  \n- input 28 \u2192 output 196  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 53.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nLet\u2019s compute the output for each input and see if we can find a pattern.\n\n1. Input = 14 \u2192 Output = 112  \n   Difference = 112 - 14 = 98\n\n2. Input = 18 \u2192 Output = 136  \n   Difference = 136 - 18 = 118\n\n3. Input = 25 \u2192 Output = 178  \n   Difference = 178 - 25 = 153\n\n4. Input = 28 \u2192 Output = 196  \n   Difference = 196 - 28 = 168\n\nNow look at the differences:  \n98, 118, 153, 168\n\nCheck if the output is linear: suppose output = a \u00d7 input + b\n\nTry to find a and b such that:\n\nFor input 14: 14a + b = 112  \nFor input 18: 18a + b = 136  \n\nSubtract first from second:  \n(18a + b) - (14a + b) = 136 - 112  \n4a = 24 \u2192 a = 6\n\nNow plug back:  \n14\u00d76 + b = 112 \u2192 84 + b = 112 \u2192 b = 28\n\nSo tentative rule: output = 6\u00d7input + 28\n\nCheck with other values:\n\n- Input 25: 6\u00d725 + 28 = 150 + 28 = 178 \u2705  \n- Input 28: 6\u00d728 + 28 = 168 + 28 = 196 \u2705\n\nPerfect! All values match.\n\nSo the rule for Series parir is:  \n**output = 6 \u00d7 input + 28**\n\nNow compute for input = 53:\n\noutput = 6 \u00d7 53 + 28 = 318 + 28 = 346\n\nAnswer: 346",
+     "recorded": "346"
+    },
+    "selected": {
+     "answer": "346",
+     "reply": "We are given a series of examples for \"Series parir\":\n\n- input 14 \u2192 output 112  \n- input 18 \u2192 output 136  \n- input 25 \u2192 output 178  \n- input 28 \u2192 output 196  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 53.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nTry to find a pattern.\n\nStart with input 14 \u2192 112  \n112 - 14 = 98\n\nInput 18 \u2192 136  \n136 - 18 = 118\n\nInput 25 \u2192 178  \n178 - 25 = 153\n\nInput 28 \u2192 196  \n196 - 28 = 168\n\nDifferences: 98, 118, 153, 168\n\nNow look at the differences between these differences:\n\n118 - 98 = 20  \n153 - 118 = 35  \n168 - 153 = 15\n\nNot consistent. Try another approach.\n\nMaybe the output is a linear function of input:  \noutput = a \u00d7 input + b\n\nUse two points to solve for a and b.\n\nUse (14, 112) and (18, 136):\n\n112 = 14a + b  \n136 = 18a + b\n\nSubtract first equation from second:\n\n(136 - 112) = (18a + b) - (14a + b)  \n24 = 4a \u2192 a = 6\n\nPlug back into first equation:\n\n112 = 14\u00d76 + b \u2192 112 = 84 + b \u2192 b = 28\n\nSo the rule is: output = 6 \u00d7 input + 28\n\nTest with other values:\n\nInput 25 \u2192 6\u00d725 + 28 = 150 + 28 = 178 \u2705  \nInput 28 \u2192 6\u00d728 + 28 = 168 + 28 = 196 \u2705\n\nPerfect! The rule is consistent.\n\nNow compute for input 53:\n\noutput = 6 \u00d7 53 + 28 = 318 + 28 = 346\n\nAnswer: 346",
+     "recorded": "346"
+    }
+   }
+  },
+  {
+   "index": 49,
+   "seed": 1009,
+   "question_id": "q050",
+   "workload": "aggregate",
+   "recorded_expected": "132",
+   "solve": "132",
+   "symbolic": "132",
+   "arms": {
+    "text": {
+     "answer": "132",
+     "reply": "We are given the following values from the **Registry bemis**:\n\n- kefer: 13  \n- rebar: 85  \n- visas: 34  \n\nWe are to find the total of these three values.\n\nStep-by-step:\n\n13 + 85 = 98  \n98 + 34 = 132  \n\nAnswer: 132",
+     "recorded": "132"
+    },
+    "selected": {
+     "answer": "132",
+     "reply": "We are asked to find the total of the values for kefer, rebar, and visas from the Registry bemis.\n\nFrom the document:\n\n- kefer: 13  \n- rebar: 85  \n- visas: 34  \n\nNow, add them together:\n\n13 + 85 = 98  \n98 + 34 = 132  \n\nAnswer: 132",
+     "recorded": "132"
+    }
+   }
+  },
+  {
+   "index": 50,
+   "seed": 1009,
+   "question_id": "q051",
+   "workload": "aggregate",
+   "recorded_expected": "220",
+   "solve": "220",
+   "symbolic": "220",
+   "arms": {
+    "text": {
+     "answer": "220",
+     "reply": "We are given a registry called \"Registry silin\" and asked to find the total of the values for the entries: vumen, kader, and doben.\n\nFrom the document:\n\nRegistry silin:\n- vumen: 29  \n- kader: 93  \n- doben: 98  \n\nNow, compute the total:\n\n29 + 93 = 122  \n122 + 98 = 220  \n\nAnswer: 220",
+     "recorded": "220"
+    },
+    "selected": {
+     "answer": "220",
+     "reply": "We are given a list of values in the \"Registry silin\" section:\n\n- vumen: 29  \n- kader: 93  \n- doben: 98  \n\nWe are asked to find the total of these three values.\n\nStep-by-step:\n\nAdd them together:\n\n29 + 93 = 122  \n122 + 98 = 220\n\nAnswer: 220",
+     "recorded": "220"
+    }
+   }
+  },
+  {
+   "index": 59,
+   "seed": 1009,
+   "question_id": "q060",
+   "workload": "revision",
+   "recorded_expected": "54",
+   "solve": "54",
+   "symbolic": "54",
+   "arms": {
+    "text": {
+     "answer": "54",
+     "reply": "Step 1: Identify the operation of unit nakun.  \nFrom the document: \"Unit nakun: multiply the input by 2, then add 22.\"\n\nStep 2: Apply the operation to the input value 16.  \nMultiply 16 by 2:  \n16 \u00d7 2 = 32  \n\nThen add 22:  \n32 + 22 = 54  \n\nFinal output: 54  \n\nAnswer: 54",
+     "recorded": "54"
+    },
+    "selected": {
+     "answer": "54",
+     "reply": "Step 1: Understand the unit nakun procedure.  \nFrom the document:  \n\"Unit nakun: multiply the input by 2, then add 22.\"\n\nStep 2: Apply the procedure to the input 16.  \nMultiply 16 by 2:  \n16 \u00d7 2 = 32  \n\nAdd 22:  \n32 + 22 = 54  \n\nStep 3: Report the output.  \nThe output is 54.\n\nAnswer: 54",
+     "recorded": "54"
+    }
+   }
+  },
+  {
+   "index": 60,
+   "seed": 1010,
+   "question_id": "q001",
+   "workload": "lookup",
+   "recorded_expected": "10",
+   "solve": "10",
+   "symbolic": "10",
+   "arms": {
+    "text": {
+     "answer": "10",
+     "reply": "We are asked to find the entry for \"dimol\" in the registry zilar.\n\nLooking at the provided document:\n\nRegistry zilar:\nbonas: 15  \nronos: 77  \nbivul: 38  \nsesun: 22  \nnudak: 80  \nzamuk: 38  \ngeven: 52  \nlikun: 55  \ndides: 87  \nnedon: 28  \ndimol: 10  \nbukun: 18  \nlanek: 86  \nrovis: 36  \n\nWe see that \"dimol\" has the value **10**.\n\nAnswer: 10",
+     "recorded": "10"
+    },
+    "selected": {
+     "answer": "10",
+     "reply": "We are asked to find the entry for \"dimol\" in the registry zilar and report its value.\n\nLooking at the document:\n\nRegistry zilar:\nbonas: 15  \nronos: 77  \nbivul: 38  \nsesun: 22  \nnudak: 80  \nzamuk: 38  \ngeven: 52  \nlikun: 55  \ndides: 87  \nnedon: 28  \ndimol: 10  \nbukun: 18  \nlanek: 86  \nrovis: 36\n\nThe entry for \"dimol\" is clearly listed as 10.\n\nAnswer: 10",
+     "recorded": "10"
+    }
+   }
+  },
+  {
+   "index": 61,
+   "seed": 1010,
+   "question_id": "q002",
+   "workload": "lookup",
+   "recorded_expected": "62",
+   "solve": "62",
+   "symbolic": "62",
+   "arms": {
+    "text": {
+     "answer": "62",
+     "reply": "The question asks to find the entry for \"labon\" in the registry nikil.\n\nFrom the document:\n\nRegistry nikil:\nlabon: 62  \ngupin: 94  \ngulil: 58  \nnipik: 36  \nlogan: 46  \nmunus: 84  \nbiron: 98  \npenor: 49  \nrevok: 50  \npivek: 16  \ngutul: 44  \nbaluk: 19  \nsubok: 42  \nladok: 46  \n\nThe value for \"labon\" is 62.\n\nAnswer: 62",
+     "recorded": "62"
+    },
+    "selected": {
+     "answer": "62",
+     "reply": "The question asks for the value of the entry \"labon\" in the registry nikil.\n\nFrom the document under \"Registry nikil\":\n- labon: 62\n\nThus, the value of labon is 62.\n\nAnswer: 62",
+     "recorded": "62"
+    }
+   }
+  },
+  {
+   "index": 63,
+   "seed": 1010,
+   "question_id": "q004",
+   "workload": "lookup",
+   "recorded_expected": "77",
+   "solve": "77",
+   "symbolic": "77",
+   "arms": {
+    "text": {
+     "answer": "77",
+     "reply": "We are asked to find the value of the entry for \"ronos\" in the registry zilar.\n\nLooking at the document:\n\nRegistry zilar:\nbonas: 15  \nronos: 77  \nbivul: 38  \nsesun: 22  \nnudak: 80  \nzamuk: 38  \ngeven: 52  \nlikun: 55  \ndides: 87  \nnedon: 28  \ndimol: 10  \nbukun: 18  \nlanek: 86  \nrovis: 36  \n\nThe entry for \"ronos\" is clearly listed as 77.\n\nAnswer: 77",
+     "recorded": "77"
+    },
+    "selected": {
+     "answer": "77",
+     "reply": "We are asked to find the entry for \"ronos\" in the registry zilar and report its value.\n\nLooking at the document titled \"Registry zilar\":\n\n- bonas: 15  \n- ronos: 77  \n- bivul: 38  \n- sesun: 22  \n- nudak: 80  \n- zamuk: 38  \n- geven: 52  \n- likun: 55  \n- dedes: 87  \n- nedon: 28  \n- dimol: 10  \n- bukun: 18  \n- lanek: 86  \n- rovis: 36  \n\nThe entry for \"ronos\" is clearly listed as **77**.\n\nAnswer: 77",
+     "recorded": "77"
+    }
+   }
+  },
+  {
+   "index": 64,
+   "seed": 1010,
+   "question_id": "q005",
+   "workload": "lookup",
+   "recorded_expected": "62",
+   "solve": "62",
+   "symbolic": "62",
+   "arms": {
+    "text": {
+     "answer": "62",
+     "reply": "We are given a registry called \"nikil\" and asked to find the value for the entry \"labon\".\n\nFrom the document:\n\n\"Registry nikil:\nlabon: 62\ngupin: 94\ngulil: 58\nnipik: 36\nlogan: 46\nmunus: 84\nbiron: 98\npenor: 49\nrevok: 50\npivek: 16\ngutul: 44\nbaluk: 19\nsubok: 42\nladok: 46\"\n\nThe value for \"labon\" is explicitly listed as 62.\n\nAnswer: 62",
+     "recorded": "62"
+    },
+    "selected": {
+     "answer": "62",
+     "reply": "The question asks for the value of the entry \"labon\" in the registry nikil.\n\nFrom the document under \"Registry nikil\":\n- labon: 62\n\nThus, the value of labon is 62.\n\nAnswer: 62",
+     "recorded": "62"
+    }
+   }
+  },
+  {
+   "index": 71,
+   "seed": 1010,
+   "question_id": "q012",
+   "workload": "rule",
+   "recorded_expected": "302",
+   "solve": "302",
+   "symbolic": "302",
+   "arms": {
+    "text": {
+     "answer": "302",
+     "reply": "Step 1: Identify the operation defined for Unit vegus.  \nFrom the document:  \n\"Unit vegus: multiply the input by 7, then add 8.\"\n\nStep 2: Apply the operation to the input value 42.  \nMultiply 42 by 7:  \n42 \u00d7 7 = 294  \n\nAdd 8:  \n294 + 8 = 302  \n\nStep 3: Report the output.  \nThe output of feeding 42 into Unit vegus is 302.\n\nAnswer: 302",
+     "recorded": "302"
+    },
+    "selected": {
+     "answer": "302",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 42 into \"unit vegus\".\n\nStep 2: Find the definition of unit vegus.  \nFrom the document:  \n\"Unit vegus: multiply the input by 7, then add 8.\"\n\nStep 3: Apply the operation to the input value 42.  \nMultiply 42 by 7:  \n42 \u00d7 7 = 294  \n\nAdd 8:  \n294 + 8 = 302  \n\nStep 4: Report the output.  \nThe output is 302.\n\nAnswer: 302",
+     "recorded": "302"
+    }
+   }
+  },
+  {
+   "index": 74,
+   "seed": 1010,
+   "question_id": "q015",
+   "workload": "chain",
+   "recorded_expected": "858",
+   "solve": "858",
+   "symbolic": "858",
+   "arms": {
+    "text": {
+     "answer": "858",
+     "reply": "We are given a sequence of three units to apply in order to an input of 4:\n\nUnits in order: **leban**, **potos**, **disel**\n\nWe will apply each unit one after the other, step by step.\n\n---\n\n**Step 1: Apply unit leban to input 4**\n\nUnit leban: multiply the input by 4, then add 2.\n\nSo:\n4 \u00d7 4 = 16  \n16 + 2 = 18\n\nOutput after leban: **18**\n\n---\n\n**Step 2: Apply unit potos to input 18**\n\nUnit potos: multiply the input by 5, then add 15.\n\nSo:\n18 \u00d7 5 = 90  \n90 + 15 = 105\n\nOutput after potos: **105**\n\n---\n\n**Step 3: Apply unit disel to input 105**\n\nUnit disel: multiply the input by 8, then add 18.\n\nSo:\n105 \u00d7 8 = 840  \n840 + 18 = 858\n\nFinal output: **858**\n\nAnswer: 858",
+     "recorded": "858"
+    },
+    "selected": {
+     "answer": "858",
+     "reply": "We are given a sequence of operations to run on the input value 4, in the order: **leban**, **potos**, and **disel**.\n\nWe will process each unit step by step.\n\n---\n\n### Step 1: Apply Unit leban\n\nUnit leban: multiply the input by 4, then add 2.\n\nInput = 4  \nOutput = (4 \u00d7 4) + 2 = 16 + 2 = **18**\n\n---\n\n### Step 2: Apply Unit potos\n\nUnit potos: multiply the input by 5, then add 15.\n\nInput = 18  \nOutput = (18 \u00d7 5) + 15 = 90 + 15 = **105**\n\n---\n\n### Step 3: Apply Unit disel\n\nUnit disel: multiply the input by 8, then add 18.\n\nInput = 105  \nOutput = (105 \u00d7 8) + 18 = 840 + 18 = **858**\n\n---\n\nFinal output after running 4 through leban, potos, disel in order is **858**.\n\nAnswer: 858",
+     "recorded": "858"
+    }
+   }
+  },
+  {
+   "index": 88,
+   "seed": 1010,
+   "question_id": "q029",
+   "workload": "reference",
+   "recorded_expected": "714",
+   "solve": "714",
+   "symbolic": "714",
+   "arms": {
+    "text": {
+     "answer": "714",
+     "reply": "We are asked to feed 49 into **unit bulus** and report the output.\n\nFirst, let's understand what **unit bulus** does.\n\nFrom the document:\n> Unit bulus: apply unit vegus to the input, then multiply by 2 and add 12.\n\nSo, the process is:\n1. Apply **unit vegus** to the input (49).\n2. Take the result and multiply it by 2.\n3. Add 12.\n\nNow, what does **unit vegus** do?\n> Unit vegus: multiply the input by 7, then add 8.\n\nSo, step-by-step:\n\n**Step 1: Apply unit vegus to 49**\n- Multiply 49 by 7:  \n  49 \u00d7 7 = 343  \n- Add 8:  \n  343 + 8 = 351\n\nSo, unit vegus(49) = 351\n\n**Step 2: Multiply by 2**  \n351 \u00d7 2 = 702\n\n**Step 3: Add 12**  \n702 + 12 = 714\n\nTherefore, unit bulus(49) = 714\n\nAnswer: 714",
+     "recorded": "714"
+    },
+    "selected": {
+     "answer": "714",
+     "reply": "We are asked to feed 49 into **unit bulus** and report the output.\n\nFrom the document:\n\n> Unit bulus: apply unit vegus to the input, then multiply by 2 and add 12.\n\nSo, step-by-step:\n\n### Step 1: Apply unit vegus to 49\n\n> Unit vegus: multiply the input by 7, then add 8.\n\nSo:\n- Multiply 49 by 7:  \n  49 \u00d7 7 = 343  \n- Add 8:  \n  343 + 8 = 351\n\nSo, unit vegus(49) = 351\n\n### Step 2: Multiply by 2 and add 12\n\n> Then multiply by 2 and add 12.\n\nSo:\n- Multiply 351 by 2:  \n  351 \u00d7 2 = 702  \n- Add 12:  \n  702 + 12 = 714\n\n### Final Output:\n714\n\nAnswer: 714",
+     "recorded": "714"
+    }
+   }
+  },
+  {
+   "index": 92,
+   "seed": 1010,
+   "question_id": "q033",
+   "workload": "procedure",
+   "recorded_expected": "0",
+   "solve": "0",
+   "symbolic": "0",
+   "arms": {
+    "text": {
+     "answer": "0",
+     "reply": "We are given the procedure **renil** and asked to execute it with input **26**.\n\n### Step-by-step breakdown of procedure renil:\n> Start with the input; add 14; if the result is even, halve it, otherwise multiply it by 4; then subtract 20.\n\n---\n\n**Step 1: Start with input = 26**\n\n**Step 2: Add 14**\n26 + 14 = 40\n\n**Step 3: Check if the result is even**\n40 is even \u2192 so we **halve it**\n\n40 \u00f7 2 = 20\n\n**Step 4: Subtract 20**\n20 - 20 = 0\n\n---\n\nFinal result: **0**\n\nAnswer: 0",
+     "recorded": "0"
+    },
+    "selected": {
+     "answer": "0",
+     "reply": "We are given a procedure called **renil** and asked to execute it with input **26**.\n\n### Procedure renil:\n> Start with the input; add 14; if the result is even, halve it, otherwise multiply it by 4; then subtract 20.\n\nLet's go step by step:\n\n1. **Start with the input**: 26  \n2. **Add 14**:  \n   26 + 14 = 40  \n3. **Check if the result is even**:  \n   40 is even \u2192 so we **halve it**:  \n   40 \u00f7 2 = 20  \n4. **Subtract 20**:  \n   20 - 20 = 0  \n\n### Final result: 0\n\nAnswer: 0",
+     "recorded": "0"
+    }
+   }
+  },
+  {
+   "index": 96,
+   "seed": 1010,
+   "question_id": "q037",
+   "workload": "conflict",
+   "recorded_expected": "114",
+   "solve": "114",
+   "symbolic": "114",
+   "arms": {
+    "text": {
+     "answer": "114",
+     "reply": "We are asked to feed 27 into **unit vanul**, but there is a conflict between sources.\n\nFrom the documents:\n\n- **Source tanan** states: unit vanul multiplies the input by 4, then adds 6.\n- **Source gadal** states: unit vanul multiplies the input by 7, then adds 17.\n\nThe document also states:\n\n> Precedence: where sources disagree, source tanan supersedes source gadal.\n\nTherefore, we use **source tanan**'s rule:  \nMultiply the input by 4, then add 6.\n\nNow compute for input = 27:\n\nStep 1: Multiply 27 by 4 \u2192 27 \u00d7 4 = 108  \nStep 2: Add 6 \u2192 108 + 6 = 114\n\nAnswer: 114",
+     "recorded": "114"
+    },
+    "selected": {
+     "answer": "114",
+     "reply": "We are asked to feed 27 into \"unit vanul\", but there is a conflict between two sources:\n\n- Source tanan: unit vanul multiplies the input by 4, then adds 6.\n- Source gadal: unit vanul multiplies the input by 7, then adds 17.\n\nWe are also given a precedence rule:\n\n> Precedence: where sources disagree, source tanan supersedes source gadal.\n\nTherefore, we use **source tanan**'s rule, even though it conflicts with source gadal.\n\n### Step-by-step:\nInput = 27  \nAccording to source tanan:  \nMultiply input by 4:  \n27 \u00d7 4 = 108  \nAdd 6:  \n108 + 6 = 114\n\nAnswer: 114",
+     "recorded": "114"
+    }
+   }
+  },
+  {
+   "index": 99,
+   "seed": 1010,
+   "question_id": "q040",
+   "workload": "conflict",
+   "recorded_expected": "185",
+   "solve": "185",
+   "symbolic": "185",
+   "arms": {
+    "text": {
+     "answer": "185",
+     "reply": "We are asked to feed 57 into **unit duguk**, but there is a conflict in the sources.\n\nLet\u2019s identify the conflicting sources:\n\n- **Source meker** states: unit duguk multiplies the input by 2, then adds 24.\n- **Source fumis** states: unit duguk multiplies the input by 3, then adds 14.\n\nThe document states:  \n> Precedence: where sources disagree, source fumis supersedes source meker.\n\nTherefore, we use **source fumis**' definition:  \n**unit duguk: multiply the input by 3, then add 14.**\n\nNow compute for input = 57:\n\nStep 1: Multiply 57 by 3  \n57 \u00d7 3 = 171\n\nStep 2: Add 14  \n171 + 14 = 185\n\nAnswer: 185",
+     "recorded": "185"
+    },
+    "selected": {
+     "answer": "185",
+     "reply": "We are asked to feed 57 into \"unit duguk\", but there is a conflict between two sources:\n\n- Source meker: unit duguk multiplies the input by 2, then adds 24.\n- Source fumis: unit duguk multiplies the input by 3, then adds 14.\n\nThe document states a precedence rule:\n\n> Precedence: where sources disagree, source fumis supersedes source meker.\n\nTherefore, we must use **source fumis**' definition of unit duguk.\n\n### Step-by-step calculation using source fumis:\nInput = 57  \nMultiply by 3:  \n57 \u00d7 3 = 171  \nAdd 14:  \n171 + 14 = 185\n\nAnswer: 185",
+     "recorded": "185"
+    }
+   }
+  },
+  {
+   "index": 105,
+   "seed": 1010,
+   "question_id": "q046",
+   "workload": "induction",
+   "recorded_expected": "538",
+   "solve": "538",
+   "symbolic": "538",
+   "arms": {
+    "text": {
+     "answer": "538",
+     "reply": "We are given a series called \"Series zasun examples\" with the following input-output pairs:\n\n- input 3 \u2192 output 52  \n- input 5 \u2192 output 70  \n- input 9 \u2192 output 106  \n- input 21 \u2192 output 214  \n\nWe are to infer the rule that maps inputs to outputs in this series and then compute the output for input 57.\n\n---\n\nStep 1: Look for a pattern in the given examples.\n\nLet\u2019s compute the differences between input and output:\n\n1. Input = 3 \u2192 Output = 52  \n   Difference = 52 - 3 = 49\n\n2. Input = 5 \u2192 Output = 70  \n   Difference = 70 - 5 = 65\n\n3. Input = 9 \u2192 Output = 106  \n   Difference = 106 - 9 = 97\n\n4. Input = 21 \u2192 Output = 214  \n   Difference = 214 - 21 = 193\n\nNow look at the differences: 49, 65, 97, 193\n\nCheck if these differences follow a pattern.\n\nLook at differences between differences:\n\n65 - 49 = 16  \n97 - 65 = 32  \n193 - 97 = 96\n\nNow: 16, 32, 96 \u2192 not immediately clear.\n\nBut 16 \u2192 32 (\u00d72), 32 \u2192 96 (\u00d73). Not consistent.\n\nAlternatively, maybe the output is a linear function of input:  \nAssume output = a \u00d7 input + b\n\nUse first two points:\n\nFor input 3 \u2192 52:  \n3a + b = 52  \u2192 (1)\n\nFor input 5 \u2192 70:  \n5a + b = 70 \u2192 (2)\n\nSubtract (1) from (2):  \n(5a + b) - (3a + b) = 70 - 52  \n2a = 18 \u2192 a = 9\n\nPlug into (1):  \n3(9) + b = 52 \u2192 27 + b = 52 \u2192 b = 25\n\nSo tentative rule: output = 9\u00d7input + 25\n\nTest on input 9:  \n9\u00d79 + 25 = 81 + 25 = 106 \u2192 matches!\n\nTest on input 21:  \n9\u00d721 + 25 = 189 + 25 = 214 \u2192 matches!\n\nPerfect! All examples match the rule:  \n**output = 9 \u00d7 input + 25**\n\n---\n\nNow apply to input 57:\n\noutput = 9 \u00d7 57 + 25  \n= 513 + 25  \n= 538\n\nAnswer: 538",
+     "recorded": "538"
+    },
+    "selected": {
+     "answer": "538",
+     "reply": "We are given a series of examples for \"Series zasun\":\n\n- input 3 \u2192 output 52  \n- input 5 \u2192 output 70  \n- input 9 \u2192 output 106  \n- input 21 \u2192 output 214  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 57.\n\n---\n\nStep 1: Look for a pattern in the given inputs and outputs.\n\nLet\u2019s compute the difference between output and input:\n\n- 3 \u2192 52: 52 - 3 = 49  \n- 5 \u2192 70: 70 - 5 = 65  \n- 9 \u2192 106: 106 - 9 = 97  \n- 21 \u2192 214: 214 - 21 = 193  \n\nNow look at the differences: 49, 65, 97, 193\n\nCheck if these differences follow a pattern.\n\nCompute differences between the differences:\n\n- 65 - 49 = 16  \n- 97 - 65 = 32  \n- 193 - 97 = 96  \n\nNow: 16, 32, 96 \u2192 not constant, but 16\u00d72 = 32, 32\u00d73 = 96 \u2192 seems like a pattern of multiplying by 2, then by 3?\n\nBut the second difference increases rapidly.\n\nAlternatively, check if the output is a linear function of input:  \nAssume output = a \u00d7 input + b\n\nUse first two points:\n\nFor input 3 \u2192 52:  \n3a + b = 52  \nFor input 5 \u2192 70:  \n5a + b = 70  \n\nSubtract: (5a + b) - (3a + b) = 70 - 52 \u2192 2a = 18 \u2192 a = 9  \n\nThen 3(9) + b = 52 \u2192 27 + b = 52 \u2192 b = 25  \n\nSo tentative rule: output = 9\u00d7input + 25\n\nTest on next point: input 9 \u2192 9\u00d79 + 25 = 81 + 25 = 106 \u2192 matches!\n\nNext: input 21 \u2192 9\u00d721 + 25 = 189 + 25 = 214 \u2192 matches!\n\nPerfect! The rule is:  \n**output = 9 \u00d7 input + 25**\n\nNow apply to input 57:\n\n9 \u00d7 57 = 513  \n513 + 25 = 538\n\nAnswer: 538\n\nAnswer: 538",
+     "recorded": "538"
+    }
+   }
+  },
+  {
+   "index": 120,
+   "seed": 1011,
+   "question_id": "q001",
+   "workload": "lookup",
+   "recorded_expected": "36",
+   "solve": "36",
+   "symbolic": "36",
+   "arms": {
+    "text": {
+     "answer": "36",
+     "reply": "We are asked to find the entry for \"dilol\" in the registry zanon.\n\nLooking through the document:\n\n\"Registry zanon:\nbupun: 24\nvirar: 93\ndilol: 36\nfumon: 20\nvusuk: 19\nkerel: 61\nbabus: 34\nvarun: 65\nzefol: 85\nluzel: 83\npigik: 93\nsorol: 53\ntovas: 38\nsopek: 30\"\n\nWe see that \"dilol: 36\" is listed.\n\nAnswer: 36",
+     "recorded": "36"
+    },
+    "selected": {
+     "answer": "36",
+     "reply": "We are asked to find the entry for \"dilol\" in the registry zanon and report its value.\n\nLooking at the document titled \"Registry zanon\":\n\n- dilol: 36\n\nThus, the value for \"dilol\" is 36.\n\nAnswer: 36",
+     "recorded": "36"
+    }
+   }
+  },
+  {
+   "index": 126,
+   "seed": 1011,
+   "question_id": "q007",
+   "workload": "rule",
+   "recorded_expected": "102",
+   "solve": "102",
+   "symbolic": "102",
+   "arms": {
+    "text": {
+     "answer": "102",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 19 into \"unit nudel\".\n\nStep 2: Recall the definition of unit nudel.  \nFrom the document:  \n\"Unit nudel: multiply the input by 4, then add 26.\"\n\nStep 3: Apply the operation to the input value 19.  \nMultiply 19 by 4:  \n19 \u00d7 4 = 76  \n\nAdd 26:  \n76 + 26 = 102  \n\nStep 4: Confirm there are no conflicting sources or precedence rules affecting unit nudel.  \nThe document does not mention any conflict or override for unit nudel.  \nNo other source contradicts or modifies unit nudel's definition.  \n\nTherefore, the output is 102.\n\nAnswer: 102",
+     "recorded": "102"
+    },
+    "selected": {
+     "answer": "102",
+     "reply": "Step 1: Identify the operation of unit nudel.  \nFrom the document: \"Unit nudel: multiply the input by 4, then add 26.\"\n\nStep 2: Apply the operation to the input 19.  \nMultiply 19 by 4:  \n19 \u00d7 4 = 76  \n\nAdd 26:  \n76 + 26 = 102  \n\nStep 3: Report the output.  \nThe output is 102.\n\nAnswer: 102",
+     "recorded": "102"
+    }
+   }
+  },
+  {
+   "index": 136,
+   "seed": 1011,
+   "question_id": "q017",
+   "workload": "chain",
+   "recorded_expected": "1686",
+   "solve": "1686",
+   "symbolic": "1686",
+   "arms": {
+    "text": {
+     "answer": "1686",
+     "reply": "We are given a sequence of three units to apply in order to an input of 5:\n\n1. **Unit gokun**: multiply the input by 6, then add 19.  \n2. **Unit bopin**: multiply the input by 8, then add 23.  \n3. **Unit nudel**: multiply the input by 4, then add 26.\n\nWe will apply them step by step.\n\n---\n\n**Step 1: Apply Unit gokun to input 5**\n\ngokun: multiply by 6, then add 19  \n= (5 \u00d7 6) + 19  \n= 30 + 19  \n= 49\n\nNow the input to the next unit is 49.\n\n---\n\n**Step 2: Apply Unit bopin to input 49**\n\nbopin: multiply by 8, then add 23  \n= (49 \u00d7 8) + 23  \n= 392 + 23  \n= 415\n\nNow the input to the next unit is 415.\n\n---\n\n**Step 3: Apply Unit nudel to input 415**\n\nnudel: multiply by 4, then add 26  \n= (415 \u00d7 4) + 26  \n= 1660 + 26  \n= 1686\n\n---\n\nFinal output: **1686**\n\nAnswer: 1686",
+     "recorded": "1686"
+    },
+    "selected": {
+     "answer": "1686",
+     "reply": "We are given a sequence of three units to apply in order to the input value 5:\n\n1. **gokun**\n2. **bopin**\n3. **nudel**\n\nWe are to compute the final output after applying these units in sequence.\n\n---\n\n### Step 1: Apply gokun to input 5\n\nFrom the document:\n> Unit gokun: multiply the input by 6, then add 19.\n\nSo:\n- Input = 5\n- Multiply by 6: 5 \u00d7 6 = 30\n- Add 19: 30 + 19 = **49**\n\nOutput after gokun = **49**\n\n---\n\n### Step 2: Apply bopin to the result (49)\n\nFrom the document:\n> Unit bopin: multiply the input by 8, then add 23.\n\nSo:\n- Input = 49\n- Multiply by 8: 49 \u00d7 8 = 392\n- Add 23: 392 + 23 = **415**\n\nOutput after bopin = **415**\n\n---\n\n### Step 3: Apply nudel to the result (415)\n\nFrom the document:\n> Unit nudel: multiply the input by 4, then add 26.\n\nSo:\n- Input = 415\n- Multiply by 4: 415 \u00d7 4 = 1660\n- Add 26: 1660 + 26 = **1686**\n\nFinal output = **1686**\n\n---\n\nAnswer: 1686",
+     "recorded": "1686"
+    }
+   }
+  },
+  {
+   "index": 147,
+   "seed": 1011,
+   "question_id": "q028",
+   "workload": "reference",
+   "recorded_expected": "311",
+   "solve": "311",
+   "symbolic": "311",
+   "arms": {
+    "text": {
+     "answer": "311",
+     "reply": "We are asked to feed 12 into **unit terek** and report the output.\n\nFrom the document:\n\n> Unit terek: apply unit potos to the input, then multiply by 3 and add 2.\n\nSo, the process is:\n1. Apply **unit potos** to the input (12).\n2. Then multiply the result by 3 and add 2.\n\n---\n\nStep 1: Apply **unit potos** to 12.\n\nFrom the document:\n\n> Unit potos: multiply the input by 7, then add 19.\n\nSo:\n- 12 \u00d7 7 = 84\n- 84 + 19 = 103\n\nResult after unit potos: **103**\n\n---\n\nStep 2: Multiply by 3 and add 2.\n\n- 103 \u00d7 3 = 309\n- 309 + 2 = 311\n\n---\n\nFinal output: **311**\n\nAnswer: 311",
+     "recorded": "311"
+    },
+    "selected": {
+     "answer": "311",
+     "reply": "We are asked to feed 12 into **unit terek** and report the output.\n\nFirst, let's understand what **unit terek** does.\n\nFrom the document:\n> Unit terek: apply unit potos to the input, then multiply by 3 and add 2.\n\nSo, the steps are:\n1. Apply **unit potos** to the input.\n2. Take the result and multiply by 3.\n3. Add 2.\n\nNow, what does **unit potos** do?\n> Unit potos: multiply the input by 7, then add 19.\n\nSo, for input = 12:\n\nStep 1: Apply unit potos to 12\n- Multiply 12 by 7: 12 \u00d7 7 = 84\n- Add 19: 84 + 19 = 103\n\nStep 2: Multiply by 3\n- 103 \u00d7 3 = 309\n\nStep 3: Add 2\n- 309 + 2 = 311\n\nTherefore, the output of unit terek when fed 12 is **311**.\n\nAnswer: 311",
+     "recorded": "311"
+    }
+   }
+  },
+  {
+   "index": 154,
+   "seed": 1011,
+   "question_id": "q035",
+   "workload": "procedure",
+   "recorded_expected": "51",
+   "solve": "51",
+   "symbolic": "51",
+   "arms": {
+    "text": {
+     "answer": "43",
+     "reply": "We are asked to execute **procedure vorik** with an input of **10**.\n\nFirst, let's understand the procedure:\n\n> **Procedure vorik**: start with the input; add 11; if the result is even, halve it, otherwise multiply it by 3; then subtract 20.\n\nStep-by-step:\n\n1. Start with input: **10**\n2. Add 11:  \n   10 + 11 = **21**\n3. Check if 21 is even:  \n   21 is **odd**, so we **multiply it by 3**:  \n   21 \u00d7 3 = **63**\n4. Subtract 20:  \n   63 \u2212 20 = **43**\n\nFinal result: **43**\n\nAnswer: 43",
+     "recorded": "43"
+    },
+    "selected": {
+     "answer": "51",
+     "reply": "We are given a procedure called **vorik** and asked to execute it with an input of **10**.\n\n### Procedure vorik:\n> Start with the input; add 11; if the result is even, halve it, otherwise multiply it by 3; then subtract 12.\n\nLet's go step by step:\n\n1. **Start with the input**: 10  \n2. **Add 11**:  \n   10 + 11 = 21  \n3. **Check if the result is even**:  \n   21 is **odd**, so we **multiply it by 4** (since it's odd).  \n   21 \u00d7 4 = 84  \n4. **Subtract 20** (as per the last step of the procedure):  \n   84 - 20 = 64  \n\nWait \u2014 let's double-check the procedure:\n\n> \"then subtract 12\"\n\nSo after multiplying by 3 (because it's odd), we **subtract 12**, not 20.\n\nSo correction:\n\n- After adding 11: 10 + 11 = 21  \n- 21 is odd \u2192 multiply by 3: 21 \u00d7 3 = 63  \n- Then subtract 12: 63 - 12 = 51\n\n\u2705 Final result: **51**\n\nAnswer: 51",
+     "recorded": "51"
+    }
+   }
+  },
+  {
+   "index": 185,
+   "seed": 1012,
+   "question_id": "q006",
+   "workload": "lookup",
+   "recorded_expected": "84",
+   "solve": "84",
+   "symbolic": "84",
+   "arms": {
+    "text": {
+     "answer": "84",
+     "reply": "We are asked to find the value of the entry for \"bekek\" in the registry modan.\n\nLooking at the document:\n\nRegistry modan:\nlinun: 27\nnabuk: 48\nvirer: 89\npuluk: 63\nvikik: 30\npolek: 47\nvufon: 87\nfafak: 99\nligas: 97\nfuzek: 57\nbekek: 84\nkonuk: 18\nsolul: 51\ngenek: 74\n\nThe entry for \"bekek\" is clearly listed as 84.\n\nAnswer: 84",
+     "recorded": "84"
+    },
+    "selected": {
+     "answer": "84",
+     "reply": "We are asked to find the entry for \"bekek\" in the registry \"modan\" and report its value.\n\nStep 1: Identify the relevant document.\nThe document titled \"Registry modan\" contains the following entries:\n- linun: 27\n- nabuk: 48\n- virer: 89\n- puluk: 63\n- vikik: 30\n- polek: 47\n- vufon: 87\n- fafak: 99\n- ligas: 97\n- fuzek: 57\n- bekek: 84\n- konuk: 18\n- solul: 51\n- genek: 74\n\nStep 2: Locate the value for \"bekek\".\nFrom the list above, \"bekek\" has the value 84.\n\nAnswer: 84",
+     "recorded": "84"
+    }
+   }
+  },
+  {
+   "index": 192,
+   "seed": 1012,
+   "question_id": "q013",
+   "workload": "chain",
+   "recorded_expected": "506",
+   "solve": "506",
+   "symbolic": "506",
+   "arms": {
+    "text": {
+     "answer": "506",
+     "reply": "We are asked to run the input **11** through three units in order: **lisuk**, then **rusin**, then **vogek**. We will apply each unit one after the other, using the given rules.\n\n---\n\n### Step 1: Apply Unit lisuk to input 11\n\nUnit lisuk: multiply the input by 3, then add 26.\n\nSo:\n- 11 \u00d7 3 = 33\n- 33 + 26 = 59\n\nResult after lisuk: **59**\n\n---\n\n### Step 2: Apply Unit rusin to the result (59)\n\nUnit rusin: multiply the input by 4, then add 10.\n\nSo:\n- 59 \u00d7 4 = 236\n- 236 + 10 = 246\n\nResult after rusin: **246**\n\n---\n\n### Step 3: Apply Unit vogek to the result (246)\n\nUnit vogek: multiply the input by 2, then add 14.\n\nSo:\n- 246 \u00d7 2 = 492\n- 492 + 14 = 506\n\nFinal output: **506**\n\n---\n\nAnswer: 506",
+     "recorded": "506"
+    },
+    "selected": {
+     "answer": "506",
+     "reply": "We are given a sequence of three units to apply in order to the input 11:\n\n1. **Unit lisuk**: multiply the input by 3, then add 26  \n2. **Unit rusin**: multiply the input by 4, then add 10  \n3. **Unit vogek**: multiply the input by 2, then add 14  \n\nWe will apply these units step by step.\n\n---\n\n**Step 1: Apply Unit lisuk to input 11**\n\n- Multiply 11 by 3:  \n  11 \u00d7 3 = 33  \n- Add 26:  \n  33 + 26 = 59  \n\n\u2192 Output after lisuk: **59**\n\n---\n\n**Step 2: Apply Unit rusin to 59**\n\n- Multiply 59 by 4:  \n  59 \u00d7 4 = 236  \n- Add 10:  \n  236 + 10 = 246  \n\n\u2192 Output after rusin: **246**\n\n---\n\n**Step 3: Apply Unit vogek to 246**\n\n- Multiply 246 by 2:  \n  246 \u00d7 2 = 492  \n- Add 14:  \n  492 + 14 = 506  \n\n\u2192 Final output: **506**\n\nAnswer: 506",
+     "recorded": "506"
+    }
+   }
+  },
+  {
+   "index": 210,
+   "seed": 1012,
+   "question_id": "q031",
+   "workload": "procedure",
+   "recorded_expected": "198",
+   "solve": "198",
+   "symbolic": "198",
+   "arms": {
+    "text": {
+     "answer": "210",
+     "reply": "We are asked to execute **procedure gumon** with an input of **31**.\n\nLet's follow the steps of the procedure as described:\n\n> **Procedure gumon**: start with the input; add 12; if the result is even, halve it, otherwise multiply it by 5; then subtract 5.\n\nStep-by-step:\n\n1. Start with input: **31**\n2. Add 12:  \n   31 + 12 = **43**\n3. Check if 43 is even:  \n   43 is **odd**, so we **multiply it by 5**:  \n   43 \u00d7 5 = **215**\n4. Subtract 5:  \n   215 \u2212 5 = **210**\n\nFinal result: **210**\n\nAnswer: 210",
+     "recorded": "210"
+    },
+    "selected": {
+     "answer": null,
+     "reply": "We are given a procedure called **gumon** and asked to execute it with input **31**.\n\n### Procedure gumon:\n> Start with the input; add 12; if the result is even, halve it, otherwise multiply it by 5; then subtract 17.\n\nLet's go step by step:\n\n1. **Start with the input**: 31  \n2. **Add 12**:  \n   31 + 12 = 43  \n3. **Check if the result is even**:  \n   43 is odd \u2192 so we **multiply it by 3** (since it's odd)  \n   43 \u00d7 3 = 129  \n4. **Subtract 5**:  \n   129 - 5 = 124  \n\nWait \u2014 hold on! Let's double-check the procedure.\n\nThe procedure says:\n> if the result is even, halve it, otherwise multiply it by 5\n\nSo:\n- If odd \u2192 multiply by 3?  \nWait \u2014 the document says: \"otherwise multiply it by 3\" \u2014 not 5.\n\nLet me re-read:\n\n> \"if the result is even, halve it, otherwise multiply it by 3\"\n\nYes \u2014 so:\n- If odd \u2192 multiply by 3\n\nSo correction:\n- 43 is odd \u2192 multiply by 3 \u2192 43 \u00d7 3 = 129  \n- Then subtract 5 \u2192 129 - 5 = 124\n\nBut wait \u2014 the procedure says:\n> \"then subtract 17\"\n\nWait \u2014 I think I misread.\n\nLet me re-read the full procedure:\n\n> \"start with the input; add 12; if the result is even, halve it, otherwise multiply it by 5; then subtract 17.\"\n\nWait \u2014 here it says: \"otherwise multiply it by 3\" \u2014 but in the document it says \"multiply it by 3\" \u2014 but in the text above, it says \"otherwise multiply it by 3\".\n\nWait \u2014 there's a contradiction.\n\nLet me check the original document:\n\n> Procedure gumon: start with the input; add 12; if the result is even, halve it, otherwise multiply it by 5; then subtract 17.\n\nWait \u2014 this says \"multiply it by 5\" \u2014 not 3.\n\nBut earlier in the document, it says:\n\n> Unit miror: multiply the input by 3, then add 20.\n\n> Unit viben: multiply the input by 8, then add 18.\n\n> Unit farur: apply unit vogek to the input, then multiply by 3 and add 8.\n\n> Unit koror: multiply the input by 3, then add 30.\n\n> Unit rusin: multiply the input by 4, then add 10.\n\n> Unit pogun: multiply the input by 8, then add 21.\n\n> Unit farur: apply unit vogek to the input, then multiply by 3 and add 8.\n\n> Unit denar: multiply the input by 6, then add 4.\n\n> Unit farun: multiply the input by 5, then add 8.\n\n> Unit fevok: multiply the input by 7, then add 12.\n\n> Unit pifes: multiply the input by 6, then add 19.\n\n> Unit ronar: multiply the input by 2, then add 25.\n\n> Unit vogek: multiply the input by 2, then add 14.\n\n> Unit zever: multiply the input by 9, then add ",
+     "recorded": null
+    }
+   }
+  },
+  {
+   "index": 219,
+   "seed": 1012,
+   "question_id": "q040",
+   "workload": "conflict",
+   "recorded_expected": "107",
+   "solve": "107",
+   "symbolic": "107",
+   "arms": {
+    "text": {
+     "answer": "107",
+     "reply": "We are asked to feed 22 into **unit nidul**, but there is a conflict in the sources. We must apply the precedence rule to resolve it.\n\n---\n\n### Step 1: Identify the conflicting sources about unit nidul\n\n- **Source lufan states**: unit nidul multiplies the input by 4, then adds 19.\n- **Source koful states**: unit nidul multiplies the input by 2, then adds 6.\n\nSo, there is a conflict between these two.\n\n---\n\n### Step 2: Check the precedence rule\n\n> Precedence: where sources disagree, source lufan supersedes source koful.\n\nTherefore, **source lufan takes precedence**.\n\nWe use the rule from **source lufan**:  \n**Multiply the input by 4, then add 19.**\n\n---\n\n### Step 3: Apply the rule to input 22\n\n- Multiply 22 by 4:  \n  22 \u00d7 4 = 88  \n- Add 19:  \n  88 + 19 = 107\n\n---\n\nAnswer: 107",
+     "recorded": "107"
+    },
+    "selected": {
+     "answer": "107",
+     "reply": "We are asked to feed 22 into unit nidul, but there is a conflict between sources.\n\nFrom the document:\n- Source lufan states: unit nidul multiplies the input by 4, then adds 19.\n- Source koful states: unit nidul multiplies the input by 2, then adds 6.\n\nThe document also states:\n- Precedence: where sources disagree, source pifes supersedes source fevok.\n- But there is no mention of source pifes or fevok in the context of unit nidul.\n\nWait \u2014 the document says:\n\"Precedence: where sources disagree, source lufan supersedes source koful.\"\n\nSo, when there is a conflict between lufan and koful, **lufan takes precedence**.\n\nTherefore, we use lufan's rule: multiply the input by 4, then add 19.\n\nInput = 22  \nStep 1: 22 \u00d7 4 = 88  \nStep 2: 88 + 19 = 107\n\nAnswer: 107",
+     "recorded": "107"
+    }
+   }
+  },
+  {
+   "index": 226,
+   "seed": 1012,
+   "question_id": "q047",
+   "workload": "induction",
+   "recorded_expected": "205",
+   "solve": "205",
+   "symbolic": "205",
+   "arms": {
+    "text": {
+     "answer": "205",
+     "reply": "We are given a series of examples for the \"Series nibil\" with inputs and outputs:\n\n- input 8 \u2192 output 70  \n- input 11 \u2192 output 85  \n- input 13 \u2192 output 95  \n- input 28 \u2192 output 170  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 35.\n\n---\n\nStep 1: Look for a pattern.\n\nTry to find a function of the form:  \n**output = a \u00d7 input + b**\n\nUse the first two points:\n\nFor input 8 \u2192 output 70:  \n70 = 8a + b  \u2192 (1)\n\nFor input 11 \u2192 output 85:  \n85 = 11a + b  \u2192 (2)\n\nSubtract (1) from (2):  \n(85 - 70) = (11a + b) - (8a + b)  \n15 = 3a \u2192 a = 5\n\nPlug back into (1):  \n70 = 8\u00d75 + b \u2192 70 = 40 + b \u2192 b = 30\n\nSo tentative rule: **output = 5 \u00d7 input + 30**\n\nTest with next point: input 13 \u2192 output 95  \n5\u00d713 + 30 = 65 + 30 = 95 \u2192 \u2705\n\nTest with input 28 \u2192 output 170  \n5\u00d728 + 30 = 140 + 30 = 170 \u2192 \u2705\n\nAll points match the rule: **output = 5 \u00d7 input + 30**\n\n---\n\nNow apply to input 35:  \n5 \u00d7 35 = 175  \n175 + 30 = 205\n\nAnswer: 205\n\nAnswer: 205",
+     "recorded": "205"
+    },
+    "selected": {
+     "answer": null,
+     "reply": "We are given a series of examples for \"Series nibil\":\n\n- input 8 \u2192 output 70  \n- input 11 \u2192 output 85  \n- input 23 \u2192 output 138  \n- input 25 \u2192 output 148  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 35.\n\n---\n\nStep 1: Look for a pattern.\n\nTry to find a linear relationship:  \nAssume the rule is:  \n**output = a \u00d7 input + b**\n\nUse the first two points:\n\nFor input 8 \u2192 output 70:  \n70 = 8a + b  \u2192 (1)\n\nFor input 11 \u2192 output 85:  \n85 = 11a + b  \u2192 (2)\n\nSubtract (1) from (2):  \n(85 - 70) = (11a + b) - (8a + b)  \n15 = 3a \u2192 a = 5\n\nPlug back into (1):  \n70 = 8\u00d75 + b \u2192 70 = 40 + b \u2192 b = 30\n\nSo the rule is: **output = 5 \u00d7 input + 30**\n\nTest with other points:\n\n- input 23 \u2192 5\u00d723 + 30 = 115 + 30 = 145 \u2192 but expected is 138 \u2192 not matching  \n\u2192 contradiction.\n\nTry another pair: input 23 \u2192 138  \ninput 25 \u2192 148\n\nDifference: 148 - 138 = 10 over 2 units \u2192 slope = 5\n\nSo again, slope = 5\n\nTry: output = 5\u00d7input + b\n\nFor input 23: 5\u00d723 = 115 \u2192 138 - 115 = 23 \u2192 b = 23  \nFor input 25: 5\u00d725 = 125 \u2192 148 - 125 = 23 \u2192 b = 23\n\nSo b = 23 \u2192 rule: output = 5\u00d7input + 23\n\nNow test with input 8: 5\u00d78 = 40 + 23 = 63 \u2192 but expected is 70 \u2192 not matching\n\nTry input 11: 5\u00d711 = 55 + 23 = 78 \u2192 expected 85 \u2192 no\n\nTry input 8 \u2192 70  \ninput 11 \u2192 85  \ndifference: 15 over 3 \u2192 slope = 5 \u2192 same as before\n\nSo slope is consistently 5.\n\nTry to find b such that:\n\n8a + b = 70  \n11a + b = 85  \n\u2192 subtract: 3a = 15 \u2192 a = 5 \u2192 b = 70 - 40 = 30\n\nSo output = 5\u00d7input + 30\n\nNow test with 23: 5\u00d723 = 115 + 30 = 145 \u2192 expected 138 \u2192 off by 7  \n25 \u2192 5\u00d725 = 125 + 30 = 155 \u2192 expected 148 \u2192 off by 7\n\nSo all outputs are 7 too high?\n\nWait: 145 vs 138 \u2192 difference of 7  \n155 vs 148 \u2192 difference of 7\n\nSo maybe the",
+     "recorded": null
+    }
+   }
+  },
+  {
+   "index": 228,
+   "seed": 1012,
+   "question_id": "q049",
+   "workload": "aggregate",
+   "recorded_expected": "59",
+   "solve": "59",
+   "symbolic": "59",
+   "arms": {
+    "text": {
+     "answer": "59",
+     "reply": "We are given a registry called \"lazen\" with several entries, and we are asked to find the total of the values for the keys: ketor, vulus, and kizik.\n\nFrom the document:\n\nRegistry lazan:\n- ketor: 12  \n- vulus: 20  \n- kizik: 27  \n\nNow, compute the total:\n\n12 + 20 + 27 = 59\n\nAnswer: 59",
+     "recorded": "59"
+    },
+    "selected": {
+     "answer": "59",
+     "reply": "We are asked to find the total of the values for ketor, vulus, and kizik from the Registry lazan.\n\nFrom the document:\n\n- ketor: 12  \n- vulus: 20  \n- kizik: 27  \n\nNow, add them together:\n\n12 + 20 = 32  \n32 + 27 = 59  \n\nAnswer: 59",
+     "recorded": "59"
+    }
+   }
+  },
+  {
+   "index": 246,
+   "seed": 1013,
+   "question_id": "q007",
+   "workload": "rule",
+   "recorded_expected": "193",
+   "solve": "193",
+   "symbolic": "193",
+   "arms": {
+    "text": {
+     "answer": "193",
+     "reply": "We are asked to feed 19 into **unit pogil** and report the output.\n\nFrom the document:\n\n> Unit pogil: multiply the input by 9, then add 22.\n\nStep-by-step:\n\n1. Multiply 19 by 9:  \n   19 \u00d7 9 = 171\n\n2. Add 22:  \n   171 + 22 = 193\n\nAnswer: 193",
+     "recorded": "193"
+    },
+    "selected": {
+     "answer": "193",
+     "reply": "We are asked to feed 19 into **unit pogil** and report the output.\n\nFrom the document:\n\n> Unit pogil: multiply the input by 9, then add 22.\n\nStep-by-step:\n\n1. Multiply the input (19) by 9:  \n   19 \u00d7 9 = 171\n\n2. Add 22:  \n   171 + 22 = 193\n\nFinal output: 193\n\nAnswer: 193",
+     "recorded": "193"
+    }
+   }
+  },
+  {
+   "index": 296,
+   "seed": 1013,
+   "question_id": "q057",
+   "workload": "revision",
+   "recorded_expected": "281",
+   "solve": "281",
+   "symbolic": "281",
+   "arms": {
+    "text": {
+     "answer": "281",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 40 into \"unit sedel\".\n\nStep 2: Find the definition of unit sedel.  \nFrom the document:  \n\"Unit sedel: multiply the input by 7, then add 1.\"\n\nStep 3: Apply the unit to the input value 40.  \nMultiply 40 by 7:  \n40 \u00d7 7 = 280  \nAdd 1:  \n280 + 1 = 281\n\nStep 4: Report the output.  \nThe output is 281.\n\nAnswer: 281",
+     "recorded": "281"
+    },
+    "selected": {
+     "answer": "281",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 40 into \"unit sedel\".\n\nStep 2: Recall the definition of unit sedel.  \nFrom the document:  \n\"Unit sedel: multiply the input by 7, then add 1.\"\n\nStep 3: Apply the operation to the input 40.  \nMultiply 40 by 7:  \n40 \u00d7 7 = 280  \nAdd 1:  \n280 + 1 = 281\n\nStep 4: Final output.  \nThe output of unit sedel when fed 40 is 281.\n\nAnswer: 281",
+     "recorded": "281"
+    }
+   }
+  },
+  {
+   "index": 315,
+   "seed": 1014,
+   "question_id": "q016",
+   "workload": "chain",
+   "recorded_expected": "850",
+   "solve": "850",
+   "symbolic": "850",
+   "arms": {
+    "text": {
+     "answer": "850",
+     "reply": "We are given a sequence of three units to apply in order to the input value 9:\n\n1. **Unit mapol**: multiply the input by 5, then add 14.  \n2. **Unit bapol**: multiply the input by 2, then add 23.  \n3. **Unit danar**: multiply the input by 6, then add 4.\n\nWe will apply these units sequentially.\n\n---\n\n**Step 1: Apply Unit mapol to input 9**\n\nUnit mapol:  \nMultiply by 5:  \n9 \u00d7 5 = 45  \nAdd 14:  \n45 + 14 = **59**\n\nResult after mapol: **59**\n\n---\n\n**Step 2: Apply Unit bapol to 59**\n\nUnit bapol:  \nMultiply by 2:  \n59 \u00d7 2 = 118  \nAdd 23:  \n118 + 23 = **141**\n\nResult after bapol: **141**\n\n---\n\n**Step 3: Apply Unit danar to 141**\n\nUnit danar:  \nMultiply by 6:  \n141 \u00d7 6 = 846  \nAdd 4:  \n846 + 4 = **850**\n\nFinal output: **850**\n\nAnswer: 850",
+     "recorded": "850"
+    },
+    "selected": {
+     "answer": "850",
+     "reply": "We are given a sequence of three units to apply in order to the input value 9:\n\n1. **mapol**\n2. **bapol**\n3. **danar**\n\nWe are to compute the final output after applying these units in sequence.\n\n---\n\n### Step 1: Apply mapol to input 9\n\nFrom the document:\n> Unit mapol: multiply the input by 5, then add 14.\n\nSo:\n- 9 \u00d7 5 = 45\n- 45 + 14 = **59**\n\nAfter mapol: **59**\n\n---\n\n### Step 2: Apply bapol to 59\n\nFrom the document:\n> Unit bapol: multiply the input by 2, then add 23.\n\nSo:\n- 59 \u00d7 2 = 118\n- 118 + 23 = **141**\n\nAfter bapol: **141**\n\n---\n\n### Step 3: Apply danar to 141\n\nFrom the document:\n> Unit danar: multiply the input by 6, then add 4.\n\nSo:\n- 141 \u00d7 6 = 846\n- 846 + 4 = **850**\n\nAfter danar: **850**\n\n---\n\n### Final Output:\n850\n\nAnswer: 850",
+     "recorded": "850"
+    }
+   }
+  },
+  {
+   "index": 331,
+   "seed": 1014,
+   "question_id": "q032",
+   "workload": "procedure",
+   "recorded_expected": "134",
+   "solve": "134",
+   "symbolic": "134",
+   "arms": {
+    "text": {
+     "answer": "134",
+     "reply": "We are given the procedure **famas** and asked to execute it with input **27**.\n\n### Procedure famas:\n> Start with the input;  \n> Add 8;  \n> If the result is even, halve it, otherwise multiply it by 4;  \n> Then subtract 6.\n\n---\n\nStep 1: Start with input = 27  \nAdd 8:  \n27 + 8 = 35\n\nStep 2: Check if 35 is even or odd  \n35 is **odd**, so we **multiply it by 4**:  \n35 \u00d7 4 = 140\n\nStep 3: Subtract 6:  \n140 - 6 = 134\n\n---\n\nFinal result: **134**\n\nAnswer: 134",
+     "recorded": "134"
+    },
+    "selected": {
+     "answer": "134",
+     "reply": "We are given a procedure called **famas** and asked to execute it with input **27**.\n\n### Procedure famas:\n> Start with the input; add 8; if the result is even, halve it, otherwise multiply it by 4; then subtract 6.\n\nLet's go step by step:\n\n1. **Start with the input**: 27  \n2. **Add 8**:  \n   27 + 8 = 35  \n3. **Check if the result is even**:  \n   35 is **odd**, so we **multiply it by 4**:  \n   35 \u00d7 4 = 140  \n4. **Subtract 6**:  \n   140 - 6 = 134  \n\n### Final result: 134\n\nAnswer: 134",
+     "recorded": "134"
+    }
+   }
+  },
+  {
+   "index": 374,
+   "seed": 1015,
+   "question_id": "q015",
+   "workload": "chain",
+   "recorded_expected": "338",
+   "solve": "338",
+   "symbolic": "338",
+   "arms": {
+    "text": {
+     "answer": "338",
+     "reply": "We are given a sequence of three units to apply in order to an input of 7:\n\n1. **Unit nufan**: multiply the input by 5, then add 2.\n2. **Unit lilon**: multiply the input by 4, then add 11.\n3. **Unit temin**: multiply the input by 2, then add 20.\n\nWe will apply them step by step.\n\n---\n\n**Step 1: Apply unit nufan to input 7**\n\nnufan: multiply by 5, then add 2  \n= (7 \u00d7 5) + 2 = 35 + 2 = **37**\n\n---\n\n**Step 2: Apply unit lilon to the result (37)**\n\nlilon: multiply by 4, then add 11  \n= (37 \u00d7 4) + 11 = 148 + 11 = **159**\n\n---\n\n**Step 3: Apply unit temin to the result (159)**\n\ntemin: multiply by 2, then add 20  \n= (159 \u00d7 2) + 20 = 318 + 20 = **338**\n\n---\n\nFinal output: **338**\n\nAnswer: 338",
+     "recorded": "338"
+    },
+    "selected": {
+     "answer": "338",
+     "reply": "We are asked to run the input **7** through three units in order: **nufan**, **lilon**, and **temin**. We need to compute the final output step by step.\n\n---\n\n### Step 1: Apply unit **nufan**\n\nFrom the document:\n> Unit nufan: multiply the input by 5, then add 2.\n\nInput = 7  \nCompute:  \n7 \u00d7 5 = 35  \n35 + 2 = **37**\n\nAfter nufan: output = 37\n\n---\n\n### Step 2: Apply unit **lilon**\n\nFrom the document:\n> Unit lilon: multiply the input by 4, then add 11.\n\nInput = 37  \nCompute:  \n37 \u00d7 4 = 148  \n148 + 11 = **159**\n\nAfter lilon: output = 159\n\n---\n\n### Step 3: Apply unit **temin**\n\nFrom the document:\n> Unit temin: multiply the input by 2, then add 20.\n\nInput = 159  \nCompute:  \n159 \u00d7 2 = 318  \n318 + 20 = **338**\n\nFinal output = 338\n\n---\n\nAnswer: 338",
+     "recorded": "338"
+    }
+   }
+  },
+  {
+   "index": 381,
+   "seed": 1015,
+   "question_id": "q022",
+   "workload": "join",
+   "recorded_expected": "113",
+   "solve": "113",
+   "symbolic": "113",
+   "arms": {
+    "text": {
+     "answer": "113",
+     "reply": "Step 1: Identify the value that registry nezik holds for nover.\n\nFrom the Registry nezik section:\n- nover: 17\n\nSo, the input to Unit runak is 17.\n\nStep 2: Understand what Unit runak does.\n\nUnit runak: multiply the input by 6, then add 11.\n\nStep 3: Apply the operation to the input value.\n\nInput = 17  \nMultiply by 6: 17 \u00d7 6 = 102  \nAdd 11: 102 + 11 = 113\n\nStep 4: Final output.\n\nThe unit outputs 113.\n\nAnswer: 113",
+     "recorded": "113"
+    },
+    "selected": {
+     "answer": "113",
+     "reply": "Step 1: Identify the value that registry nezik holds for nover.\n\nFrom the document:\nRegistry nezik:\nnover: 17\n\nSo, the input to unit runak is 17.\n\nStep 2: Determine the operation of unit runak.\n\nFrom the document:\nUnit runak: multiply the input by 6, then add 11.\n\nStep 3: Apply the operation to the input.\n\nMultiply 17 by 6:\n17 \u00d7 6 = 102\n\nAdd 11:\n102 + 11 = 113\n\nFinal output: 113\n\nAnswer: 113",
+     "recorded": "113"
+    }
+   }
+  },
+  {
+   "index": 404,
+   "seed": 1015,
+   "question_id": "q045",
+   "workload": "induction",
+   "recorded_expected": "335",
+   "solve": "335",
+   "symbolic": "335",
+   "arms": {
+    "text": {
+     "answer": "335",
+     "reply": "We are given a series of examples for the **Series rudik**:\n\n- input 9 \u2192 output 59  \n- input 12 \u2192 output 77  \n- input 17 \u2192 output 107  \n- input 23 \u2192 output 143  \n\nWe are to **infer the rule** that maps inputs to outputs in this series and then **compute the output for input 55**.\n\n---\n\n### Step 1: Look at the differences between input and output\n\nLet\u2019s compute the output minus input for each:\n\n- 9 \u2192 59: 59 - 9 = 50  \n- 12 \u2192 77: 77 - 12 = 65  \n- 17 \u2192 107: 107 - 17 = 90  \n- 23 \u2192 143: 143 - 23 = 120  \n\nSo the differences are: 50, 65, 90, 120\n\nNow look at the differences between these differences (second differences):\n\n- 65 - 50 = 15  \n- 90 - 65 = 25  \n- 120 - 90 = 30  \n\nNot constant. Try another approach.\n\nMaybe the rule is linear: output = a \u00d7 input + b\n\nTry to find a and b such that:\n\nFor input 9 \u2192 59:  \n9a + b = 59  \u2192 (1)\n\nFor input 12 \u2192 77:  \n12a + b = 77 \u2192 (2)\n\nSubtract (1) from (2):  \n(12a + b) - (9a + b) = 77 - 59  \n3a = 18 \u2192 a = 6\n\nPlug back into (1):  \n9(6) + b = 59 \u2192 54 + b = 59 \u2192 b = 5\n\nSo tentative rule: output = 6\u00d7input + 5\n\nTest on other values:\n\n- input 17 \u2192 6\u00d717 + 5 = 102 + 5 = 107 \u2705  \n- input 23 \u2192 6\u00d723 + 5 = 138 + 5 = 143 \u2705\n\nPerfect! All values match.\n\nSo the rule for Series rudik is:  \n**output = 6 \u00d7 input + 5**\n\n---\n\n### Step 2: Apply to input 55\n\noutput = 6 \u00d7 55 + 5 = 330 + 5 = **335**\n\nAnswer: 335",
+     "recorded": "335"
+    },
+    "selected": {
+     "answer": "335",
+     "reply": "We are given a series of examples for \"Series rudik\":\n\n- input 9 \u2192 output 59  \n- input 12 \u2192 output 77  \n- input 17 \u2192 output 107  \n- input 23 \u2192 output 143  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 55.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nFor input 9 \u2192 output 59  \nDifference: 59 - 9 = 50\n\nInput 12 \u2192 77  \n77 - 12 = 65\n\nInput 17 \u2192 107  \n107 - 17 = 90\n\nInput 23 \u2192 143  \n143 - 23 = 120\n\nNow look at the differences in the differences:\n\n- 65 - 50 = 15  \n- 90 - 65 = 25  \n- 120 - 90 = 30  \n\nNot constant. Try another approach.\n\nMaybe the output is a linear function:  \noutput = a \u00d7 input + b\n\nUse two points to solve for a and b.\n\nUse (9, 59) and (12, 77):\n\nEquation 1: 59 = 9a + b  \nEquation 2: 77 = 12a + b\n\nSubtract equation 1 from equation 2:\n\n(77 - 59) = (12a + b) - (9a + b)  \n18 = 3a \u2192 a = 6\n\nPlug back into equation 1:\n\n59 = 9\u00d76 + b \u2192 59 = 54 + b \u2192 b = 5\n\nSo tentative rule: output = 6\u00d7input + 5\n\nTest on other values:\n\n- input 17 \u2192 6\u00d717 + 5 = 102 + 5 = 107 \u2705  \n- input 23 \u2192 6\u00d723 + 5 = 138 + 5 = 143 \u2705\n\nPerfect! All values match.\n\nSo the rule for Series rudik is:  \n**output = 6 \u00d7 input + 5**\n\nNow compute for input 55:\n\noutput = 6 \u00d7 55 + 5 = 330 + 5 = 335\n\nAnswer: 335",
+     "recorded": "335"
+    }
+   }
+  },
+  {
+   "index": 406,
+   "seed": 1015,
+   "question_id": "q047",
+   "workload": "induction",
+   "recorded_expected": "431",
+   "solve": "431",
+   "symbolic": "431",
+   "arms": {
+    "text": {
+     "answer": null,
+     "reply": "We are given a series called \"Series rudik\" with the following examples:\n\n- input 9 \u2192 output 59  \n- input 12 \u2192 output 77  \n- input 17 \u2192 output 107  \n- input 23 \u2192 output 143  \n\nWe are to infer the rule that maps input to output and then compute the output for input 71.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nLet\u2019s compute the output - input for each:\n\n- 9 \u2192 59 \u2192 59 - 9 = 50  \n- 12 \u2192 77 \u2192 77 - 12 = 65  \n- 17 \u2192 107 \u2192 107 - 17 = 90  \n- 23 \u2192 143 \u2192 143 - 23 = 120  \n\nSo the differences are: 50, 65, 90, 120\n\nNow look at the differences between these differences:\n\n- 65 - 50 = 15  \n- 90 - 65 = 25  \n- 120 - 90 = 30  \n\nNow second differences: 15, 25, 30 \u2192 not constant.\n\nTry to see if the output is a quadratic function of input.\n\nAssume:  \noutput = a \u00d7 input\u00b2 + b \u00d7 input + c\n\nWe have 4 points:\n\n1. (9, 59)  \n2. (12, 77)  \n3. (17, 107)  \n4. (23, 143)\n\nLet\u2019s plug in the first three to solve for a, b, c.\n\nEquation 1: a(9)\u00b2 + b(9) + c = 59 \u2192 81a + 9b + c = 59  \nEquation 2: a(12)\u00b2 + b(12) + c = 77 \u2192 144a + 12b + c = 77  \nEquation 3: a(17)\u00b2 + b(17) + c = 107 \u2192 289a + 17b + c = 107\n\nNow subtract equations to eliminate c.\n\nEq2 - Eq1:  \n(144a + 12b + c) - (81a + 9b + c) = 77 - 59  \n63a + 3b = 18 \u2192 divide by 3: 21a + b = 6 \u2192 Equation A\n\nEq3 - Eq2:  \n(289a + 17b + c) - (144a + 12b + c) = 107 - 77  \n145a + 5b = 30 \u2192 divide by 5: 29a + b = 6 \u2192 Equation B\n\nNow subtract Equation A from Equation B:\n\n(29a + b) - (21a + b) = 6 - 6  \n8a = 0 \u2192 a = 0\n\nThen from Equation A: 21(0) + b = 6 \u2192 b = 6\n\nNow plug into Eq1: 81(0) + 9(6) + c = 59 \u2192 54 + c = 59 \u2192 c = 5\n\nSo the formula would be: output = 0\u00d7",
+     "recorded": null
+    },
+    "selected": {
+     "answer": "431",
+     "reply": "We are given a series of examples for \"Series rudik\":\n\n- input 9 \u2192 output 59  \n- input 12 \u2192 output 77  \n- input 17 \u2192 output 107  \n- input 23 \u2192 output 143  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 71.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nFor input 9 \u2192 output 59  \nDifference: 59 - 9 = 50\n\nInput 12 \u2192 output 77  \n77 - 12 = 65\n\nInput 17 \u2192 output 107  \n107 - 17 = 90\n\nInput 23 \u2192 output 143  \n143 - 23 = 120\n\nNow look at the differences: 50, 65, 90, 120\n\nCheck if these differences follow a pattern.\n\nDifferences between the differences:\n\n65 - 50 = 15  \n90 - 65 = 25  \n120 - 90 = 30\n\nNow: 15, 25, 30 \u2192 not constant.\n\nTry to see if the output is a linear function of input:  \nAssume output = a \u00d7 input + b\n\nUse first two points:\n\nFor input 9 \u2192 59:  \n9a + b = 59  \u2192 (1)\n\nFor input 12 \u2192 77:  \n12a + b = 77 \u2192 (2)\n\nSubtract (1) from (2):  \n(12a + b) - (9a + b) = 77 - 59  \n3a = 18 \u2192 a = 6\n\nPlug back into (1):  \n9(6) + b = 59 \u2192 54 + b = 59 \u2192 b = 5\n\nSo tentative rule: output = 6 \u00d7 input + 5\n\nTest on other values:\n\nInput 17 \u2192 6\u00d717 + 5 = 102 + 5 = 107 \u2705  \nInput 23 \u2192 6\u00d723 + 5 = 138 + 5 = 143 \u2705\n\nPerfect! All values match.\n\nSo the rule for Series rudik is:  \n**output = 6 \u00d7 input + 5**\n\nNow compute for input 71:\n\n6 \u00d7 71 = 426  \n426 + 5 = 431\n\nAnswer: 431",
+     "recorded": "431"
+    }
+   }
+  },
+  {
+   "index": 428,
+   "seed": 1016,
+   "question_id": "q009",
+   "workload": "rule",
+   "recorded_expected": "180",
+   "solve": "180",
+   "symbolic": "180",
+   "arms": {
+    "text": {
+     "answer": "180",
+     "reply": "We are asked to feed 59 into **unit soker** and report the output.\n\nFrom the document:\n\n> Unit soker: multiply the input by 3, then add 3.\n\nStep-by-step:\n\n1. Multiply 59 by 3:  \n   59 \u00d7 3 = 177\n\n2. Add 3:  \n   177 + 3 = 180\n\nFinal output: 180\n\nAnswer: 180",
+     "recorded": "180"
+    },
+    "selected": {
+     "answer": "180",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 59 into \"unit soker\".\n\nStep 2: Find the definition of unit soker.  \nFrom the document:  \n\"Unit soker: multiply the input by 3, then add 3.\"\n\nStep 3: Apply the operation to the input value 59.  \nMultiply 59 by 3:  \n59 \u00d7 3 = 177  \nAdd 3:  \n177 + 3 = 180\n\nStep 4: Final output.  \nThe output of unit soker when fed 59 is 180.\n\nAnswer: 180",
+     "recorded": "180"
+    }
+   }
+  },
+  {
+   "index": 429,
+   "seed": 1016,
+   "question_id": "q010",
+   "workload": "rule",
+   "recorded_expected": "167",
+   "solve": "167",
+   "symbolic": "167",
+   "arms": {
+    "text": {
+     "answer": "167",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 39 into \"unit vozel\".\n\nStep 2: Find the rule for unit vozel.  \nFrom the document:  \n\"Unit vozel: multiply the input by 4, then add 11.\"\n\nStep 3: Apply the rule to input 39.  \nMultiply 39 by 4:  \n39 \u00d7 4 = 156  \nAdd 11:  \n156 + 11 = 167\n\nFinal output: 167\n\nAnswer: 167",
+     "recorded": "167"
+    },
+    "selected": {
+     "answer": "167",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 39 into \"unit vozel\".\n\nStep 2: Find the definition of unit vozel.  \nFrom the document:  \n\"Unit vozel: multiply the input by 4, then add 11.\"\n\nStep 3: Apply the operation to the input 39.  \nMultiply 39 by 4:  \n39 \u00d7 4 = 156  \nAdd 11:  \n156 + 11 = 167\n\nStep 4: Report the output.  \nThe output is 167.\n\nAnswer: 167",
+     "recorded": "167"
+    }
+   }
+  },
+  {
+   "index": 434,
+   "seed": 1016,
+   "question_id": "q015",
+   "workload": "chain",
+   "recorded_expected": "707",
+   "solve": "707",
+   "symbolic": "707",
+   "arms": {
+    "text": {
+     "answer": "707",
+     "reply": "We are given a sequence of three units to apply in order to the input value 6:\n\n1. **vozel**\n2. **ronal**\n3. **dagen**\n\nWe will apply each unit one after the other, step by step.\n\n---\n\n### Step 1: Apply unit **vozel** to input 6\n\nFrom the document:\n> Unit vozel: multiply the input by 4, then add 11.\n\nSo:\n- 6 \u00d7 4 = 24\n- 24 + 11 = 35\n\nAfter vozel: **35**\n\n---\n\n### Step 2: Apply unit **ronal** to 35\n\nFrom the document:\n> Unit ronal: multiply the input by 2, then add 30.\n\nSo:\n- 35 \u00d7 2 = 70\n- 70 + 30 = 100\n\nAfter ronal: **100**\n\n---\n\n### Step 3: Apply unit **dagen** to 100\n\nFrom the document:\n> Unit dagen: multiply the input by 7, then add 7.\n\nSo:\n- 100 \u00d7 7 = 700\n- 700 + 7 = 707\n\nAfter dagen: **707**\n\n---\n\nFinal output: **707**\n\nAnswer: 707",
+     "recorded": "707"
+    },
+    "selected": {
+     "answer": "707",
+     "reply": "We are given a sequence of three units to apply in order to the input value 6:\n\n1. **Unit vozel**: multiply the input by 4, then add 11.  \n2. **Unit ronal**: multiply the input by 2, then add 30.  \n3. **Unit dagen**: multiply the input by 7, then add 7.\n\nWe will apply these units step by step.\n\n---\n\n**Step 1: Apply Unit vozel to input 6**\n\nUnit vozel: multiply by 4, then add 11  \n= (6 \u00d7 4) + 11 = 24 + 11 = **35**\n\n---\n\n**Step 2: Apply Unit ronal to the result (35)**\n\nUnit ronal: multiply by 2, then add 30  \n= (35 \u00d7 2) + 30 = 70 + 30 = **100**\n\n---\n\n**Step 3: Apply Unit dagen to the result (100)**\n\nUnit dagen: multiply by 7, then add 7  \n= (100 \u00d7 7) + 7 = 700 + 7 = **707**\n\n---\n\nFinal output: **707**\n\nAnswer: 707",
+     "recorded": "707"
+    }
+   }
+  },
+  {
+   "index": 444,
+   "seed": 1016,
+   "question_id": "q025",
+   "workload": "reference",
+   "recorded_expected": "402",
+   "solve": "402",
+   "symbolic": "402",
+   "arms": {
+    "text": {
+     "answer": "402",
+     "reply": "Step 1: Understand what \"unit povas\" does.\n\nFrom the document:\n\"Unit povas: apply unit deter to the input, then multiply by 4 and add 18.\"\n\nSo, the process is:\n1. Apply \"unit deter\" to the input.\n2. Take the result and multiply it by 4.\n3. Add 18.\n\nStep 2: Understand what \"unit deter\" does.\n\nFrom the document:\n\"Unit deter: multiply the input by 4, then add 4.\"\n\nSo, for any input x:\n- unit deter(x) = 4x + 4\n\nStep 3: Apply unit deter to input 23.\n\nunit deter(23) = 4 * 23 + 4 = 92 + 4 = 96\n\nStep 4: Multiply the result by 4 and add 18.\n\nNow apply the next step of unit povas:\n- (96 * 4) + 18 = 384 + 18 = 402\n\nFinal output: 402\n\nAnswer: 402",
+     "recorded": "402"
+    },
+    "selected": {
+     "answer": "402",
+     "reply": "We are asked to feed 23 into **unit povas** and report the output.\n\nFrom the document:\n\n> Unit povas: apply unit deter to the input, then multiply by 4 and add 18.\n\nSo, we need to:\n1. Apply **unit deter** to the input (23).\n2. Then multiply the result by 4.\n3. Then add 18.\n\n---\n\nFirst, what is **unit deter**?\n\nFrom the document:\n\n> Unit deter: multiply the input by 4, then add 4.\n\nSo, apply unit deter to 23:\n\n- Multiply 23 by 4:  \n  23 \u00d7 4 = 92  \n- Add 4:  \n  92 + 4 = 96\n\nNow, apply the next step in unit povas:\n\n- Multiply by 4:  \n  96 \u00d7 4 = 384  \n- Add 18:  \n  384 + 18 = 402\n\nAnswer: 402",
+     "recorded": "402"
+    }
+   }
+  },
+  {
+   "index": 508,
+   "seed": 1017,
+   "question_id": "q029",
+   "workload": "reference",
+   "recorded_expected": "960",
+   "solve": "960",
+   "symbolic": "960",
+   "arms": {
+    "text": {
+     "answer": "960",
+     "reply": "We are asked to feed 31 into **unit bofan** and report the output.\n\n---\n\n### Step 1: Understand what unit bofan does\n\nFrom the document:\n\n> Unit bofan: apply unit mosir to the input, then multiply by 4 and add 8.\n\nSo the process is:\n1. Apply **unit mosir** to the input.\n2. Take the result and multiply by 4.\n3. Add 8.\n\n---\n\n### Step 2: What does unit mosir do?\n\nFrom the document:\n\n> Unit mosir: multiply the input by 7, then add 21.\n\nSo:\n- Input \u2192 multiply by 7 \u2192 add 21.\n\n---\n\n### Step 3: Apply unit mosir to input 31\n\nInput = 31  \nStep 1: 31 \u00d7 7 = 217  \nStep 2: 217 + 21 = 238\n\nSo, unit mosir(31) = 238\n\n---\n\n### Step 4: Apply the next steps of unit bofan\n\nNow take 238 and:\n- Multiply by 4 \u2192 238 \u00d7 4 = 952  \n- Add 8 \u2192 952 + 8 = 960\n\n---\n\n### Final Answer:\n\nAnswer: 960",
+     "recorded": "960"
+    },
+    "selected": {
+     "answer": "960",
+     "reply": "We are asked to feed 31 into **unit bofan** and report the output.\n\nFrom the document:\n\n> Unit bofan: apply unit mosir to the input, then multiply by 4 and add 8.\n\nSo, the process is:\n1. Apply **unit mosir** to the input.\n2. Take the result and multiply by 4.\n3. Add 8.\n\nNow, what does **unit mosir** do?\n\n> Unit mosir: multiply the input by 7, then add 21.\n\nSo, step-by-step:\n\n**Step 1: Apply unit mosir to 31**\n\n- Multiply 31 by 7:  \n  31 \u00d7 7 = 217  \n- Add 21:  \n  217 + 21 = 238\n\nSo, unit mosir(31) = 238\n\n**Step 2: Multiply by 4 and add 8**\n\n- 238 \u00d7 4 = 952  \n- 952 + 8 = 960\n\nTherefore, unit bofan(31) = 960\n\nAnswer: 960",
+     "recorded": "960"
+    }
+   }
+  },
+  {
+   "index": 519,
+   "seed": 1017,
+   "question_id": "q040",
+   "workload": "conflict",
+   "recorded_expected": "283",
+   "solve": "283",
+   "symbolic": "283",
+   "arms": {
+    "text": {
+     "answer": "283",
+     "reply": "We are asked to feed 29 into **unit rulol**, but the sources conflict, so we must apply the **precedence rule**.\n\n---\n\n### Step 1: Identify the conflicting sources about unit rulol\n\n- **Source tekis** states:  \n  \"unit rulol multiplies the input by 9, then adds 22.\"\n\n- **Source faber** states:  \n  \"unit rulol multiplies the input by 7, then adds 25.\"\n\nSo there is a conflict:  \n- Tekis: 9\u00d7input + 22  \n- Faber: 7\u00d7input + 25\n\n---\n\n### Step 2: Apply the precedence rule\n\nThe document says:  \n> \"Precedence: where sources disagree, source tekis supersedes source faber.\"\n\nSo, **source tekis takes precedence**.\n\nTherefore, we use:  \n**unit rulol = 9 \u00d7 input + 22**\n\n---\n\n### Step 3: Plug in input = 29\n\nCalculate:  \n9 \u00d7 29 = 261  \n261 + 22 = 283\n\n---\n\nAnswer: 283",
+     "recorded": "283"
+    },
+    "selected": {
+     "answer": "283",
+     "reply": "We are asked to feed 29 into unit rulol, but there is a conflict between sources.\n\nFrom the document:\n- Source faber states: unit rulol multiplies the input by 7, then adds 25.\n- Source tekis states: unit rulol multiplies the input by 9, then adds 22.\n\nThe document also states:\n- Precedence: where sources disagree, source tekis supersedes source faber.\n\nTherefore, we use source tekis: multiply the input by 9, then add 22.\n\nInput = 29\n\nStep 1: Multiply by 9 \u2192 29 \u00d7 9 = 261  \nStep 2: Add 22 \u2192 261 + 22 = 283\n\nAnswer: 283",
+     "recorded": "283"
+    }
+   }
+  },
+  {
+   "index": 548,
+   "seed": 1018,
+   "question_id": "q009",
+   "workload": "rule",
+   "recorded_expected": "395",
+   "solve": "395",
+   "symbolic": "395",
+   "arms": {
+    "text": {
+     "answer": "395",
+     "reply": "We are asked to feed 55 into **unit taden** and report the output.\n\nFrom the document:\n\n> Unit taden: multiply the input by 7, then add 10.\n\nStep-by-step:\n\n1. Multiply 55 by 7:  \n   55 \u00d7 7 = 385\n\n2. Add 10:  \n   385 + 10 = 395\n\nThus, the output is 395.\n\nAnswer: 395",
+     "recorded": "395"
+    },
+    "selected": {
+     "answer": "395",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 55 into \"unit taden\".\n\nStep 2: Find the definition of unit taden.  \nFrom the document:  \n\"Unit taden: multiply the input by 7, then add 10.\"\n\nStep 3: Apply the operation to the input 55.  \nMultiply 55 by 7:  \n55 \u00d7 7 = 385  \nAdd 10:  \n385 + 10 = 395\n\nStep 4: Confirm no conflicting sources or precedence rules apply.  \nThere is no mention of conflicting definitions for unit taden.  \nNo precedence rules (like source luvek vs. source vamil) are relevant here, as unit taden is not involved in such a conflict.\n\nFinal output: 395\n\nAnswer: 395",
+     "recorded": "395"
+    }
+   }
+  },
+  {
+   "index": 553,
+   "seed": 1018,
+   "question_id": "q014",
+   "workload": "chain",
+   "recorded_expected": "948",
+   "solve": "948",
+   "symbolic": "948",
+   "arms": {
+    "text": {
+     "answer": "948",
+     "reply": "We are given a sequence of three units to apply in order to the input value 8:\n\n1. **Unit buzur**: multiply the input by 2, then add 15  \n2. **Unit visas**: multiply the input by 9, then add 28  \n3. **Unit dulek**: multiply the input by 3, then add 27  \n\nWe will apply them step by step.\n\n---\n\n**Step 1: Apply Unit buzur to input 8**\n\nUnit buzur:  \n= (8 \u00d7 2) + 15  \n= 16 + 15  \n= 31\n\n---\n\n**Step 2: Apply Unit visas to the result (31)**\n\nUnit visas:  \n= (31 \u00d7 9) + 28  \n= 279 + 28  \n= 307\n\n---\n\n**Step 3: Apply Unit dulek to the result (307)**\n\nUnit dulek:  \n= (307 \u00d7 3) + 27  \n= 921 + 27  \n= 948\n\n---\n\nFinal output: **948**\n\nAnswer: 948",
+     "recorded": "948"
+    },
+    "selected": {
+     "answer": "948",
+     "reply": "We are given a sequence of three units to apply in order to the input value 8:\n\n1. **buzur**\n2. **visas**\n3. **dulek**\n\nWe need to compute the output step by step.\n\n---\n\n### Step 1: Apply unit buzur to input 8\n\nFrom the document:\n> Unit buzur: multiply the input by 2, then add 15.\n\nSo:\n- Multiply 8 by 2: 8 \u00d7 2 = 16\n- Add 15: 16 + 15 = 31\n\nAfter buzur: **31**\n\n---\n\n### Step 2: Apply unit visas to input 31\n\nFrom the document:\n> Unit visas: multiply the input by 9, then add 28.\n\nSo:\n- Multiply 31 by 9: 31 \u00d7 9 = 279\n- Add 28: 279 + 28 = 307\n\nAfter visas: **307**\n\n---\n\n### Step 3: Apply unit dulek to input 307\n\nFrom the document:\n> Unit dulek: multiply the input by 3, then add 27.\n\nSo:\n- Multiply 307 by 3: 307 \u00d7 3 = 921\n- Add 27: 921 + 27 = 948\n\nAfter dulek: **948**\n\n---\n\nFinal output: **948**\n\nAnswer: 948",
+     "recorded": "948"
+    }
+   }
+  },
+  {
+   "index": 560,
+   "seed": 1018,
+   "question_id": "q021",
+   "workload": "join",
+   "recorded_expected": "285",
+   "solve": "285",
+   "symbolic": "285",
+   "arms": {
+    "text": {
+     "answer": "285",
+     "reply": "Step 1: Identify the value that registry nevor holds for \"disik\".\n\nFrom the registry nevor section:\n- disik: 86\n\nSo, the input to unit dulek is 86.\n\nStep 2: Determine the operation of unit dulek.\n\nFrom the document:\n- Unit dulek: multiply the input by 3, then add 27.\n\nStep 3: Apply the operation to the input value.\n\nInput = 86  \nMultiply by 3: 86 \u00d7 3 = 258  \nAdd 27: 258 + 27 = 285\n\nFinal output = 285\n\nAnswer: 285",
+     "recorded": "285"
+    },
+    "selected": {
+     "answer": "285",
+     "reply": "Step 1: Identify the value that registry nevor holds for disik.\n\nFrom the document:\nRegistry nevor:\ndisik: 86\n\nSo, the input to unit dulek is 86.\n\nStep 2: Apply the unit dulek procedure.\n\nUnit dulek: multiply the input by 3, then add 27.\n\nSo:\n86 \u00d7 3 = 258  \n258 + 27 = 285\n\nStep 3: Final output.\n\nThe unit dulek outputs 285.\n\nAnswer: 285",
+     "recorded": "285"
+    }
+   }
+  },
+  {
+   "index": 564,
+   "seed": 1018,
+   "question_id": "q025",
+   "workload": "reference",
+   "recorded_expected": "303",
+   "solve": "303",
+   "symbolic": "303",
+   "arms": {
+    "text": {
+     "answer": "303",
+     "reply": "We are asked to feed 15 into **unit rupen** and report the output.\n\nFrom the document:\n\n> **Unit rupen**: apply unit rivul to the input, then multiply by 3 and add 3.\n\nSo, step-by-step:\n\n### Step 1: Apply unit rivul to the input (15)\n\n> **Unit rivul**: multiply the input by 6, then add 10.\n\nSo:\n- Multiply 15 by 6:  \n  15 \u00d7 6 = 90  \n- Add 10:  \n  90 + 10 = 100\n\nSo, unit rivul(15) = 100\n\n### Step 2: Multiply by 3 and add 3\n\n> Then multiply by 3 and add 3.\n\nSo:\n- 100 \u00d7 3 = 300  \n- 300 + 3 = 303\n\n### Final Output:\n303\n\nAnswer: 303",
+     "recorded": "303"
+    },
+    "selected": {
+     "answer": "303",
+     "reply": "We are asked to feed 15 into **unit rupen** and report the output.\n\nFrom the document:\n\n> Unit rupen: apply unit rivul to the input, then multiply by 3 and add 3.\n\nSo, we need to:\n1. Apply **unit rivul** to the input (15).\n2. Then multiply the result by 3 and add 3.\n\n---\n\nStep 1: Apply unit rivul to 15.\n\nFrom the document:\n\n> Unit rivul: multiply the input by 6, then add 10.\n\nSo:\n- 15 \u00d7 6 = 90\n- 90 + 10 = 100\n\nResult after unit rivul: **100**\n\n---\n\nStep 2: Multiply by 3 and add 3.\n\n- 100 \u00d7 3 = 300\n- 300 + 3 = 303\n\n---\n\nFinal output: **303**\n\nAnswer: 303",
+     "recorded": "303"
+    }
+   }
+  },
+  {
+   "index": 570,
+   "seed": 1018,
+   "question_id": "q031",
+   "workload": "procedure",
+   "recorded_expected": "-3",
+   "solve": "-3",
+   "symbolic": "-3",
+   "arms": {
+    "text": {
+     "answer": "-3",
+     "reply": "We are asked to execute **procedure tilor** with an input of **30**.\n\nLet's follow the steps defined in the procedure:\n\n> **Procedure tilor**:  \n> Start with the input;  \n> Add 4;  \n> If the result is even, halve it, otherwise multiply it by 5;  \n> Then subtract 20.\n\n---\n\nStep 1: Start with input = 30  \nStep 2: Add 4 \u2192 30 + 4 = 34  \nStep 3: Is 34 even? Yes \u2192 halve it \u2192 34 \u00f7 2 = 17  \nStep 4: Subtract 20 \u2192 17 - 20 = -3\n\nFinal result: **-3**\n\nAnswer: -3",
+     "recorded": "-3"
+    },
+    "selected": {
+     "answer": "-3",
+     "reply": "We are given the procedure **tilor** and asked to execute it with an input of **30**.\n\nProcedure tilor:\n- Start with the input;\n- Add 4;\n- If the result is even, halve it, otherwise multiply it by 5;\n- Then subtract 20.\n\nStep-by-step:\n\n1. Start with input: 30  \n2. Add 4:  \n   30 + 4 = 34  \n3. Check if 34 is even:  \n   Yes, 34 is even.  \n   So, halve it:  \n   34 \u00f7 2 = 17  \n4. Subtract 20:  \n   17 - 20 = -3  \n\nFinal result: **-3**\n\nAnswer: -3",
+     "recorded": "-3"
+    }
+   }
+  },
+  {
+   "index": 573,
+   "seed": 1018,
+   "question_id": "q034",
+   "workload": "procedure",
+   "recorded_expected": "180",
+   "solve": "180",
+   "symbolic": "180",
+   "arms": {
+    "text": {
+     "answer": "180",
+     "reply": "We are given a procedure called \"gonen\" and asked to execute it with input 52.\n\nProcedure gonen:\n- Start with the input;\n- Add 9;\n- If the result is even, halve it, otherwise multiply it by 3;\n- Then subtract 3.\n\nStep-by-step:\n\n1. Start with input: 52  \n2. Add 9:  \n   52 + 9 = 61  \n3. Check if 61 is even or odd:  \n   61 is odd \u2192 so we multiply it by 3:  \n   61 \u00d7 3 = 183  \n4. Subtract 3:  \n   183 - 3 = 180  \n\nFinal result: 180\n\nAnswer: 180",
+     "recorded": "180"
+    },
+    "selected": {
+     "answer": "180",
+     "reply": "We are given a procedure called **gonen** and asked to execute it with an input of **52**.\n\n### Procedure gonen:\n> Start with the input; add 9; if the result is even, halve it, otherwise multiply it by 3; then subtract 3.\n\nLet's go step by step:\n\n1. **Start with the input**: 52  \n2. **Add 9**:  \n   52 + 9 = 61  \n3. **Check if the result is even or odd**:  \n   61 is **odd**  \n   \u2192 So, we **multiply it by 3**:  \n   61 \u00d7 3 = 183  \n4. **Subtract 3**:  \n   183 - 3 = 180  \n\n### Final result: 180\n\nAnswer: 180",
+     "recorded": "180"
+    }
+   }
+  },
+  {
+   "index": 577,
+   "seed": 1018,
+   "question_id": "q038",
+   "workload": "conflict",
+   "recorded_expected": "186",
+   "solve": "186",
+   "symbolic": "186",
+   "arms": {
+    "text": {
+     "answer": "186",
+     "reply": "We are asked to feed 34 into **unit rosir**, but there is a conflict in the sources regarding what unit rosir does.\n\nLet\u2019s examine the relevant documents:\n\n- **Source vamil** states: *unit rosir multiplies the input by 5, then adds 3.*\n- **Source luvek** states: *unit rosir multiplies the input by 5, then adds 16.*\n\nThere is a conflict between these two sources.\n\nNow, check the **precedence rules**:\n\n- \"Precedence: where sources disagree, source luvek supersedes source vamil.\"\n\nTherefore, we use **source luvek**'s definition:  \n**unit rosir: multiply the input by 5, then add 16.**\n\nNow apply this to input = 34:\n\nStep 1: Multiply 34 by 5  \n34 \u00d7 5 = 170\n\nStep 2: Add 16  \n170 + 16 = 186\n\nAnswer: 186",
+     "recorded": "186"
+    },
+    "selected": {
+     "answer": "186",
+     "reply": "We are asked to feed 34 into unit rosir, but there is a conflict between sources.\n\nFrom the document:\n- Source luvek states: unit rosir multiplies the input by 5, then adds 16.\n- Source vamil states: unit rosir multiplies the input by 5, then adds 3.\n\nThe document also states:\n- Precedence: where sources disagree, source luvek supersedes source vamil.\n\nTherefore, we use source luvek's rule: multiply the input by 5, then add 16.\n\nNow compute:\nInput = 34  \nMultiply by 5: 34 \u00d7 5 = 170  \nAdd 16: 170 + 16 = 186\n\nAnswer: 186",
+     "recorded": "186"
+    }
+   }
+  },
+  {
+   "index": 579,
+   "seed": 1018,
+   "question_id": "q040",
+   "workload": "conflict",
+   "recorded_expected": "126",
+   "solve": "126",
+   "symbolic": "126",
+   "arms": {
+    "text": {
+     "answer": "126",
+     "reply": "We are asked to feed 22 into unit rosir, but there is a conflict in the sources.\n\nStep 1: Identify the conflicting statements about unit rosir.\n\n- Source luvek states: unit rosir multiplies the input by 5, then adds 16.\n- Source vamil states: unit rosir multiplies the input by 5, then adds 3.\n\nStep 2: Check the precedence rule.\n\n- Precedence rule: \"where sources disagree, source luvek supersedes source vamil.\"\n\nTherefore, we use the rule from source luvek.\n\nStep 3: Apply the operation from source luvek to input 22.\n\nOperation: multiply by 5, then add 16.\n\nCalculation:\n22 \u00d7 5 = 110  \n110 + 16 = 126\n\nAnswer: 126",
+     "recorded": "126"
+    },
+    "selected": {
+     "answer": "126",
+     "reply": "We are asked to feed 22 into unit rosir, but there is a conflict between sources.\n\nFrom the document:\n- Source vamil states: unit rosir multiplies the input by 5, then adds 3.\n- Source luvek states: unit rosir multiplies the input by 5, then adds 16.\n\nThe document also states:\n- Precedence: where sources disagree, source luvek supersedes source vamil.\n\nTherefore, we use source luvek's rule: multiply the input by 5, then add 16.\n\nNow compute:\nInput = 22  \nMultiply by 5: 22 \u00d7 5 = 110  \nAdd 16: 110 + 16 = 126\n\nAnswer: 126",
+     "recorded": "126"
+    }
+   }
+  },
+  {
+   "index": 584,
+   "seed": 1018,
+   "question_id": "q045",
+   "workload": "induction",
+   "recorded_expected": "317",
+   "solve": "317",
+   "symbolic": "317",
+   "arms": {
+    "text": {
+     "answer": "317",
+     "reply": "We are given a series called \"Series bolil\" with examples:\n\n- input 2 \u2192 output 29  \n- input 6 \u2192 output 65  \n- input 19 \u2192 output 182  \n- input 26 \u2192 output 245  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 34.\n\n---\n\nStep 1: Look at the pattern.\n\nTry to find a function f(x) such that:\n\nf(2) = 29  \nf(6) = 65  \nf(19) = 182  \nf(26) = 245  \n\nTry to see if it's a linear function: f(x) = ax + b\n\nUse first two points:\n\nFor x = 2, f(x) = 29 \u2192 2a + b = 29  \nFor x = 6, f(x) = 65 \u2192 6a + b = 65  \n\nSubtract first equation from second:\n\n(6a + b) - (2a + b) = 65 - 29  \n4a = 36 \u2192 a = 9\n\nThen plug back: 2(9) + b = 29 \u2192 18 + b = 29 \u2192 b = 11\n\nSo tentative formula: f(x) = 9x + 11\n\nTest on next point: x = 19  \nf(19) = 9\u00d719 + 11 = 171 + 11 = 182 \u2192 matches\n\nx = 26 \u2192 9\u00d726 + 11 = 234 + 11 = 245 \u2192 matches\n\nPerfect! All points satisfy f(x) = 9x + 11\n\nTherefore, the rule for Series bolil is: **multiply input by 9, then add 11**\n\nNow compute output for input 34:\n\nf(34) = 9\u00d734 + 11 = 306 + 11 = 317\n\nAnswer: 317",
+     "recorded": "317"
+    },
+    "selected": {
+     "answer": "317",
+     "reply": "We are given a series of examples for \"Series bolil\":\n\n- input 2 \u2192 output 29  \n- input 6 \u2192 output 65  \n- input 19 \u2192 output 182  \n- input 26 \u2192 output 245  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 34.\n\n---\n\nStep 1: Look for a pattern.\n\nTry to find a function of the form:  \n**output = a \u00d7 input + b**\n\nTry with the first pair:  \ninput = 2 \u2192 output = 29  \nSo: 2a + b = 29 \u2192 (1)\n\nSecond pair:  \ninput = 6 \u2192 output = 65  \n6a + b = 65 \u2192 (2)\n\nSubtract (1) from (2):  \n(6a + b) - (2a + b) = 65 - 29  \n4a = 36 \u2192 a = 9\n\nPlug back into (1):  \n2(9) + b = 29 \u2192 18 + b = 29 \u2192 b = 11\n\nSo the rule is: **output = 9 \u00d7 input + 11**\n\nCheck with the next pair:  \ninput = 19 \u2192 9\u00d719 = 171 + 11 = 182 \u2192 matches \u2705\n\ninput = 26 \u2192 9\u00d726 = 234 + 11 = 245 \u2192 matches \u2705\n\nPerfect! The rule is consistent.\n\nNow apply to input = 34:\n\noutput = 9 \u00d7 34 + 11 = 306 + 11 = 317\n\nAnswer: 317",
+     "recorded": "317"
+    }
+   }
+  },
+  {
+   "index": 590,
+   "seed": 1018,
+   "question_id": "q051",
+   "workload": "aggregate",
+   "recorded_expected": "113",
+   "solve": "113",
+   "symbolic": "113",
+   "arms": {
+    "text": {
+     "answer": "113",
+     "reply": "We are given a registry called \"Registry nevor\" and asked to find the total of the values for the entries: kemar, kifan, and fikus.\n\nFrom the document:\n\nRegistry nevor:\n- kemar: 12  \n- kifan: 65  \n- fikus: 36  \n\nNow, compute the total:\n\n12 + 65 = 77  \n77 + 36 = 113\n\nAnswer: 113",
+     "recorded": "113"
+    },
+    "selected": {
+     "answer": "113",
+     "reply": "We are asked to find the total of the values for kemar, kifan, and fikus from the \"Registry nevor\" section.\n\nFrom the document:\n\n- kemar: 12  \n- kifan: 65  \n- fikus: 36  \n\nNow, add them together:\n\n12 + 65 = 77  \n77 + 36 = 113  \n\nAnswer: 113",
+     "recorded": "113"
+    }
+   }
+  },
+  {
+   "index": 595,
+   "seed": 1018,
+   "question_id": "q056",
+   "workload": "revision",
+   "recorded_expected": "387",
+   "solve": "387",
+   "symbolic": "387",
+   "arms": {
+    "text": {
+     "answer": "387",
+     "reply": "We are asked to feed 48 into **unit norok** and report the output.\n\nFrom the document:\n\n> Unit norok: multiply the input by 8, then add 3.\n\nStep-by-step:\n\n1. Multiply 48 by 8:  \n   48 \u00d7 8 = 384\n\n2. Add 3:  \n   384 + 3 = 387\n\nAnswer: 387",
+     "recorded": "387"
+    },
+    "selected": {
+     "answer": "387",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 48 into \"unit norok\".\n\nStep 2: Find the definition of unit norok.  \nFrom the document:  \n\"Unit norok: multiply the input by 8, then add 3.\"\n\nStep 3: Apply the operation to the input 48.  \nMultiply 48 by 8:  \n48 \u00d7 8 = 384  \n\nAdd 3:  \n384 + 3 = 387  \n\nStep 4: Report the output.  \nThe output is 387.\n\nAnswer: 387",
+     "recorded": "387"
+    }
+   }
+  },
+  {
+   "index": 596,
+   "seed": 1018,
+   "question_id": "q057",
+   "workload": "revision",
+   "recorded_expected": "259",
+   "solve": "259",
+   "symbolic": "259",
+   "arms": {
+    "text": {
+     "answer": "259",
+     "reply": "Step 1: Identify the unit in question \u2014 unit norok.\n\nStep 2: From the document, unit norok is defined as: \"multiply the input by 8, then add 3.\"\n\nStep 3: Feed the input value 32 into this unit.\n\nCalculation:\nMultiply 32 by 8:  \n32 \u00d7 8 = 256\n\nAdd 3:  \n256 + 3 = 259\n\nFinal output: 259\n\nAnswer: 259",
+     "recorded": "259"
+    },
+    "selected": {
+     "answer": "259",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 32 into \"unit norok\".\n\nStep 2: Recall the definition of unit norok.  \nFrom the document:  \n\"Unit norok: multiply the input by 8, then add 3.\"\n\nStep 3: Apply the operation to the input 32.  \nMultiply 32 by 8:  \n32 \u00d7 8 = 256  \nAdd 3:  \n256 + 3 = 259\n\nStep 4: Final output.  \nThe output of unit norok when fed 32 is 259.\n\nAnswer: 259",
+     "recorded": "259"
+    }
+   }
+  },
+  {
+   "index": 599,
+   "seed": 1018,
+   "question_id": "q060",
+   "workload": "revision",
+   "recorded_expected": "255",
+   "solve": "255",
+   "symbolic": "255",
+   "arms": {
+    "text": {
+     "answer": "255",
+     "reply": "Step 1: Identify the unit in question \u2014 unit norok.\n\nFrom the document:\n\"Unit norok: multiply the input by 6, then add 15.\"\n\nStep 2: Apply the unit norok operation to the input 40.\n\nMultiply 40 by 6:\n40 \u00d7 6 = 240\n\nAdd 15:\n240 + 15 = 255\n\nStep 3: Report the output.\n\nAnswer: 255",
+     "recorded": "255"
+    },
+    "selected": {
+     "answer": "255",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 40 into \"unit norok\".\n\nStep 2: Find the definition of unit norok.  \nFrom the document:  \n\"Unit norok: multiply the input by 6, then add 15.\"\n\nStep 3: Apply the operation to the input value 40.  \nMultiply 40 by 6:  \n40 \u00d7 6 = 240  \n\nAdd 15:  \n240 + 15 = 255  \n\nStep 4: Report the output.  \nThe output is 255.\n\nAnswer: 255",
+     "recorded": "255"
+    }
+   }
+  },
+  {
+   "index": 633,
+   "seed": 1019,
+   "question_id": "q034",
+   "workload": "procedure",
+   "recorded_expected": "21",
+   "solve": "21",
+   "symbolic": "21",
+   "arms": {
+    "text": {
+     "answer": "29",
+     "reply": "We are asked to execute **procedure vugek** with an input of **57**.\n\n### Step 1: Understand the procedure vugek\nThe procedure is defined as:\n> Start with the input; add 5; if the result is even, halve it, otherwise multiply it by 4; then subtract 2.\n\nLet\u2019s apply this step by step with input = 57.\n\n---\n\n**Step 1: Add 5 to the input**\n57 + 5 = 62\n\n**Step 2: Check if the result is even**\n62 is even \u2192 so we **halve it**\n\n62 \u00f7 2 = 31\n\n**Step 3: Subtract 2**\n31 - 2 = 29\n\n---\n\nFinal result: **29**\n\nAnswer: 29",
+     "recorded": "29"
+    },
+    "selected": {
+     "answer": "21",
+     "reply": "We are given a procedure called **vugek** and asked to execute it with input **57**.\n\n### Procedure vugek:\n> Start with the input; add 5; if the result is even, halve it, otherwise multiply it by 4; then subtract 10.\n\nLet's go step by step:\n\n1. **Start with the input**: 57  \n2. **Add 5**:  \n   57 + 5 = 62  \n3. **Check if the result is even**:  \n   62 is even \u2192 so we **halve it**  \n   62 \u00f7 2 = 31  \n4. **Subtract 10**:  \n   31 - 10 = 21  \n\n### Final result: 21\n\nAnswer: 21",
+     "recorded": "21"
+    }
+   }
+  },
+  {
+   "index": 642,
+   "seed": 1019,
+   "question_id": "q043",
+   "workload": "induction",
+   "recorded_expected": "184",
+   "solve": "184",
+   "symbolic": "184",
+   "arms": {
+    "text": {
+     "answer": "184",
+     "reply": "We are given a series called \"Series tepok\" with the following examples:\n\n- input 6 \u2192 output 42  \n- input 10 \u2192 output 50  \n- input 14 \u2192 output 58  \n- input 23 \u2192 output 76  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 77.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nStart with input 6 \u2192 output 42  \nDifference: 42 - 6 = 36\n\nInput 10 \u2192 output 50  \nDifference: 50 - 10 = 40\n\nInput 14 \u2192 output 58  \nDifference: 58 - 14 = 44\n\nInput 23 \u2192 output 76  \nDifference: 76 - 23 = 53\n\nNow look at the differences:  \n36, 40, 44, 53\n\nThe first three differences increase by 4 each time:  \n36 \u2192 40 (+4), 40 \u2192 44 (+4), but then 44 \u2192 53 (+9) \u2014 not consistent.\n\nWait \u2014 maybe the rule is linear: output = a \u00d7 input + b\n\nTry to find a linear relationship.\n\nUse first two points:  \n6 \u2192 42  \n10 \u2192 50\n\nSlope (a) = (50 - 42) / (10 - 6) = 8 / 4 = 2\n\nSo output = 2 \u00d7 input + b\n\nPlug in input 6:  \n42 = 2\u00d76 + b \u2192 42 = 12 + b \u2192 b = 30\n\nCheck with next point: input 14 \u2192 output = 2\u00d714 + 30 = 28 + 30 = 58 \u2192 matches!\n\nNext: input 23 \u2192 2\u00d723 + 30 = 46 + 30 = 76 \u2192 matches!\n\nPerfect! All points fit the rule:\n\n**output = 2 \u00d7 input + 30**\n\nNow apply to input 77:\n\noutput = 2 \u00d7 77 + 30 = 154 + 30 = 184\n\nAnswer: 184",
+     "recorded": "184"
+    },
+    "selected": {
+     "answer": "184",
+     "reply": "We are given a series of examples for \"Series tepok\":\n\n- input 6 \u2192 output 42  \n- input 10 \u2192 output 50  \n- input 14 \u2192 output 58  \n- input 23 \u2192 output 76  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 77.\n\n---\n\nStep 1: Look at the differences between input and output.\n\nTry to find a pattern.\n\nInput 6 \u2192 42  \nInput 10 \u2192 50  \nInput 14 \u2192 58  \nInput 23 \u2192 76  \n\nCompute the difference (output - input):\n\n- 42 - 6 = 36  \n- 50 - 10 = 40  \n- 58 - 14 = 44  \n- 76 - 23 = 53  \n\nNow look at the differences of the differences:\n\n- 40 - 36 = 4  \n- 44 - 40 = 4  \n- 53 - 44 = 9 \u2192 not consistent\n\nWait \u2014 36, 40, 44, 53 \u2014 the first two differences increase by 4, but then jump to 9.\n\nCheck if it's a linear function: suppose output = a \u00d7 input + b\n\nUse first two points:\n\nFor input 6 \u2192 42:  \n6a + b = 42 \u2192 (1)\n\nFor input 10 \u2192 50:  \n10a + b = 50 \u2192 (2)\n\nSubtract (1) from (2):  \n(10a + b) - (6a + b) = 50 - 42  \n4a = 8 \u2192 a = 2\n\nThen from (1): 6(2) + b = 42 \u2192 12 + b = 42 \u2192 b = 30\n\nSo tentative rule: output = 2 \u00d7 input + 30\n\nTest on next point:\n\nInput 14 \u2192 2\u00d714 + 30 = 28 + 30 = 58 \u2192 matches!\n\nInput 23 \u2192 2\u00d723 + 30 = 46 + 30 = 76 \u2192 matches!\n\nPerfect! All points fit the rule: **output = 2 \u00d7 input + 30**\n\nSo the rule for Series tepok is: multiply the input by 2, then add 30.\n\nNow apply to input 77:\n\n77 \u00d7 2 = 154  \n154 + 30 = 184\n\nAnswer: 184",
+     "recorded": "184"
+    }
+   }
+  },
+  {
+   "index": 645,
+   "seed": 1019,
+   "question_id": "q046",
+   "workload": "induction",
+   "recorded_expected": "85",
+   "solve": "85",
+   "symbolic": "85",
+   "arms": {
+    "text": {
+     "answer": "85",
+     "reply": "We are given a series of examples for the \"Series rigan\" mapping:\n\n- input 6 \u2192 output 23  \n- input 13 \u2192 output 37  \n- input 17 \u2192 output 45  \n- input 26 \u2192 output 63  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 37.\n\n---\n\nStep 1: Look at the differences between input and output.\n\n| Input | Output | Difference (Output - Input) |\n|-------|--------|-----------------------------|\n| 6     | 23     | 17                          |\n| 13    | 37     | 24                          |\n| 17    | 45     | 28                          |\n| 26    | 63     | 37                          |\n\nDifferences: 17, 24, 28, 37\n\nCheck if the difference increases linearly.\n\nFrom 6 to 13: +7 \u2192 difference increases from 17 to 24 \u2192 +7  \nFrom 13 to 17: +4 \u2192 difference increases from 24 to 28 \u2192 +4  \nFrom 17 to 26: +9 \u2192 difference increases from 28 to 37 \u2192 +9  \n\nNo consistent increment in differences. So not a simple linear function.\n\nTry to see if the output is a linear function of input:  \nAssume: output = a \u00d7 input + b\n\nUse two points to solve for a and b.\n\nUse (6, 23) and (13, 37):\n\nEquation 1: 23 = 6a + b  \nEquation 2: 37 = 13a + b\n\nSubtract: (37 - 23) = (13a + b) - (6a + b) \u2192 14 = 7a \u2192 a = 2\n\nThen from equation 1: 23 = 6\u00d72 + b \u2192 23 = 12 + b \u2192 b = 11\n\nSo proposed rule: output = 2\u00d7input + 11\n\nTest on other points:\n\n- Input 17: 2\u00d717 + 11 = 34 + 11 = 45 \u2192 matches\n- Input 26: 2\u00d726 + 11 = 52 + 11 = 63 \u2192 matches\n\nPerfect! All points fit the rule: **output = 2 \u00d7 input + 11**\n\nNow apply to input 37:\n\nOutput = 2 \u00d7 37 + 11 = 74 + 11 = 85\n\nAnswer: 85\n\nAnswer: 85",
+     "recorded": "85"
+    },
+    "selected": {
+     "answer": "85",
+     "reply": "We are given a series of examples for \"Series rigan\":\n\n- input 6 \u2192 output 23  \n- input 13 \u2192 output 37  \n- input 17 \u2192 output 45  \n- input 26 \u2192 output 63  \n\nWe are to infer the rule that maps inputs to outputs and then compute the output for input 37.\n\n---\n\nStep 1: Look for a pattern.\n\nLet\u2019s compute the difference between input and output for each:\n\n1. Input 6 \u2192 Output 23  \n   Difference: 23 - 6 = 17\n\n2. Input 13 \u2192 Output 37  \n   Difference: 37 - 13 = 24\n\n3. Input 17 \u2192 Output 45  \n   Difference: 45 - 17 = 28\n\n4. Input 26 \u2192 Output 63  \n   Difference: 63 - 26 = 37\n\nNow look at the differences: 17, 24, 28, 37\n\nCheck if the differences increase by a pattern:\n\n- 24 - 17 = 7  \n- 28 - 24 = 4  \n- 37 - 28 = 9 \u2192 not consistent\n\nTry checking if the output is a linear function of input:  \nAssume output = a \u00d7 input + b\n\nUse first two points:\n\nFor input 6 \u2192 23:  \n6a + b = 23  \u2192 (1)\n\nFor input 13 \u2192 37:  \n13a + b = 37 \u2192 (2)\n\nSubtract (1) from (2):  \n(13a + b) - (6a + b) = 37 - 23  \n7a = 14 \u2192 a = 2\n\nPlug back into (1):  \n6(2) + b = 23 \u2192 12 + b = 23 \u2192 b = 11\n\nSo tentative rule: output = 2 \u00d7 input + 11\n\nTest on other values:\n\n- Input 17 \u2192 2\u00d717 + 11 = 34 + 11 = 45 \u2192 matches  \n- Input 26 \u2192 2\u00d726 + 11 = 52 + 11 = 63 \u2192 matches\n\nPerfect! All values match.\n\nSo the rule for Series rigan is:  \n**output = 2 \u00d7 input + 11**\n\nNow apply to input 37:\n\noutput = 2 \u00d7 37 + 11 = 74 + 11 = 85\n\nAnswer: 85",
+     "recorded": "85"
+    }
+   }
+  },
+  {
+   "index": 654,
+   "seed": 1019,
+   "question_id": "q055",
+   "workload": "revision",
+   "recorded_expected": "303",
+   "solve": "303",
+   "symbolic": "303",
+   "arms": {
+    "text": {
+     "answer": "303",
+     "reply": "Step 1: Identify the unit in question. The question asks to feed 39 into unit guzor.\n\nStep 2: Recall the definition of unit guzor from the document:\n\"Unit guzor: multiply the input by 7, then add 30.\"\n\nStep 3: Apply the operation to the input value 39:\n- Multiply 39 by 7:  \n  39 \u00d7 7 = 273  \n- Add 30:  \n  273 + 30 = 303\n\nStep 4: The output of unit guzor when fed 39 is 303.\n\nAnswer: 303",
+     "recorded": "303"
+    },
+    "selected": {
+     "answer": "303",
+     "reply": "Step 1: Identify the unit in question.  \nThe question asks to feed 39 into \"unit guzor\".\n\nStep 2: Find the definition of unit guzor.  \nFrom the document:  \n\"Unit guzor: multiply the input by 7, then add 30.\"\n\nStep 3: Apply the operation to the input 39.  \nMultiply 39 by 7:  \n39 \u00d7 7 = 273  \n\nAdd 30:  \n273 + 30 = 303  \n\nStep 4: Final output.  \nThe output of unit guzor when fed 39 is 303.\n\nAnswer: 303",
+     "recorded": "303"
+    }
+   }
+  },
+  {
+   "index": 666,
+   "seed": 1020,
+   "question_id": "q007",
+   "workload": "rule",
+   "recorded_expected": "96",
+   "solve": "96",
+   "symbolic": "96",
+   "arms": {
+    "text": {
+     "answer": "96",
+     "reply": "We are asked to feed 18 into **unit bumus** and report the output.\n\nFrom the document:\n\n> Unit bumus: multiply the input by 5, then add 6.\n\nStep-by-step:\n\n1. Multiply 18 by 5:  \n   18 \u00d7 5 = 90\n\n2. Add 6:  \n   90 + 6 = 96\n\nFinal output: 96\n\nAnswer: 96",
+     "recorded": "96"
+    },
+    "selected": {
+     "answer": "96",
+     "reply": "We are asked to feed 18 into **unit bumus** and report the output.\n\nFrom the document:\n\n> Unit bumus: multiply the input by 5, then add 6.\n\nStep-by-step:\n\n1. Multiply 18 by 5:  \n   18 \u00d7 5 = 90\n\n2. Add 6:  \n   90 + 6 = 96\n\nAnswer: 96",
+     "recorded": "96"
+    }
+   }
+  },
+  {
+   "index": 698,
+   "seed": 1020,
+   "question_id": "q039",
+   "workload": "conflict",
+   "recorded_expected": "414",
+   "solve": "414",
+   "symbolic": "414",
+   "arms": {
+    "text": {
+     "answer": "414",
+     "reply": "We are asked to feed 55 into **unit lebos**, but there is a conflict in the sources.\n\n### Step 1: Identify the conflicting sources about unit lebos\n\n- **Source liten**: \"unit lebos multiplies the input by 2, then adds 29.\"\n- **Source zonun**: \"unit lebos multiplies the input by 7, then adds 29.\"\n\nThese two sources conflict: one says multiply by 2, the other by 7.\n\n### Step 2: Check the precedence rule\n\n> **Precedence**: where sources disagree, source zonun supersedes source liten.\n\nSo, we use **source zonun**'s definition:  \n**unit lebos**: multiply the input by 7, then add 29.\n\n### Step 3: Apply the unit to input 55\n\nCompute:\n- Multiply 55 by 7:  \n  55 \u00d7 7 = 385  \n- Add 29:  \n  385 + 29 = 414\n\n### Final Answer:\nAnswer: 414",
+     "recorded": "414"
+    },
+    "selected": {
+     "answer": "414",
+     "reply": "We are asked to feed 55 into \"unit lebos\", but there is a conflict between sources:\n\n- Source zonun: unit lebos multiplies the input by 7, then adds 29.\n- Source liten: unit lebos multiplies the input by 2, then adds 29.\n\nThe document states a precedence rule:\n\n> Precedence: where sources disagree, source gubul supersedes source liten.\n\nBut there is no mention of \"source gubul\" in the list of sources for unit lebos. The only sources mentioned are:\n\n- Source zonun\n- Source liten\n\nAnd the document says:\n\n> Precedence: where sources disagree, source gubul supersedes source vidul.\n\nThis seems to be a general precedence rule, but it refers to \"source gubul\" and \"source vidul\", not \"source zonun\" or \"source liten\".\n\nWe must check if \"source gubul\" is involved in the unit lebos definition.\n\nLooking at the document:\n\n- \"Source gubul states: unit tires multiplies the input by 5, then adds 18.\"\n\nThis is about \"unit tires\", not \"unit lebos\".\n\nSimilarly, \"Source vidul states: unit tires multiplies the input by 6, then adds 13.\"\n\nAgain, about \"unit tires\".\n\nSo, the precedence rule \"source gubul supersedes source vidul\" applies to unit tires, not unit lebos.\n\nTherefore, for unit lebos, the conflict is between:\n\n- Source zonun: \u00d77 + 29\n- Source liten: \u00d72 + 29\n\nBut the precedence rule given in the document does **not** apply to unit lebos \u2014 it only applies to unit tires.\n\nThus, we must resolve the conflict between zonun and liten **without** a stated precedence rule.\n\nHowever, the document says:\n\n> Precedence: where sources disagree, source zonun supersedes source liten.\n\nWait \u2014 this is a **different** statement in the document:\n\n> Precedence: where sources disagree, source gubul supersedes source liten.\n\nBut then later:\n\n> Precedence zonun supersedes source liten.\n\nWait \u2014 actually, the document says:\n\n> Precedence: where sources disagree, source gubul supersedes source liten.\n\nBut then:\n\n> Precedence zonun supersedes source liten.\n\nThis seems like a typo or formatting issue.\n\nLooking again:\n\n> Precedence: where sources disagree, source gubul supersedes source liten.\n\n> Precedence zonun supersedes source liten.\n\nThis is contradictory.\n\nBut the second line says: \"Precedence zonun supersedes source liten.\"\n\nSo, despite the first line, the document explicitly says:\n\n> Precedence zonun supersedes source liten.\n\nTherefore, when sources disagree, **source zonun** supersedes **source liten**.\n\nSo for unit lebos:\n\n- zonun: \u00d77 + 29\n- liten: \u00d72 + 29\n\nSince zonun supersedes liten, we use zonun's rule.\n\nThus, for input 55:\n\n55 \u00d7 7 = 385  \n385 + 29 = 414\n\nAnswer: 414",
+     "recorded": "414"
+    }
+   }
+  }
+ ],
+ "parameter_sha256": "88ca120f88eed5bbfc4a95a753e95fae1d8c04a71a6b8733bac717091bd297ed",
+ "backbone_unchanged": true
+}

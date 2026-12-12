@@ -1,0 +1,1172 @@
+{
+ "criteria": {
+  "V1": {
+   "text": "backbone unchanged in every run, one digest",
+   "value": "True, 1 digest(s)",
+   "outcome": "PASS"
+  },
+  "V2": {
+   "text": "symbolic control equals answer key, all widths",
+   "value": "2160/2160",
+   "outcome": "PASS"
+  },
+  "V3": {
+   "text": "replay: keys agree; answers agree with record >= 0.95",
+   "value": "keys True; min agree 1.000",
+   "outcome": "PASS"
+  },
+  "V4": {
+   "text": "simulator vs real run, every arm within +-15%",
+   "value": "max |sim/real-1| 0.132",
+   "outcome": "PASS"
+  },
+  "V5": {
+   "text": "leakage audit",
+   "value": "PASS",
+   "outcome": "PASS"
+  },
+  "R1": {
+   "text": "accuracy, selected - text, 6 docs",
+   "value": "+0.001 [-0.015, +0.018]",
+   "outcome": "PASS"
+  },
+  "R2": {
+   "text": "CF follow, selected - text, 6 docs",
+   "value": "+0.001 [-0.008, +0.011]",
+   "outcome": "PASS"
+  },
+  "R7": {
+   "text": "CF unedited answer: selected <= text + 0.05, 6 docs",
+   "value": "0.000 vs 0.000",
+   "outcome": "PASS"
+  },
+  "R3": {
+   "text": "accuracy, selected - text, 24 docs",
+   "value": "-0.019 [-0.039, +0.003]",
+   "outcome": "PASS"
+  },
+  "R4": {
+   "text": "CF follow, selected - text, 24 docs",
+   "value": "-0.013 [-0.025, -0.001]",
+   "outcome": "PASS"
+  },
+  "R8": {
+   "text": "CF unedited answer: selected <= text + 0.05, 24 docs",
+   "value": "0.000 vs 0.000",
+   "outcome": "PASS"
+  },
+  "R5": {
+   "text": "accuracy, selected - text, 48 docs",
+   "value": "-0.075 [-0.107, -0.041]",
+   "outcome": "INCONCLUSIVE"
+  },
+  "R6": {
+   "text": "CF follow, selected - text, 48 docs",
+   "value": "-0.075 [-0.103, -0.043]",
+   "outcome": "INCONCLUSIVE"
+  },
+  "R9": {
+   "text": "CF unedited answer: selected <= text + 0.05, 48 docs",
+   "value": "0.000 vs 0.000",
+   "outcome": "PASS"
+  },
+  "E1": {
+   "text": "modular <= 0.8x best control, GPU 4 GB (of 12)",
+   "value": "4/12",
+   "outcome": "FAIL"
+  },
+  "E2": {
+   "text": "modular <= 0.8x best control, GPU 4 + host 32 GB",
+   "value": "8/12",
+   "outcome": "FAIL"
+  },
+  "E3": {
+   "text": "modular p95 <= best control's p95, GPU 4 GB",
+   "value": "1/12",
+   "outcome": "FAIL"
+  }
+ },
+ "verdict": {
+  "valid": true,
+  "reliable": {
+   "6": true,
+   "24": true,
+   "48": false
+  },
+  "efficient": {
+   "6": false,
+   "24": false,
+   "48": false
+  },
+  "efficient_overall": false,
+  "decision": "integration not justified"
+ },
+ "efficiency_table": [
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.2156583165469446,
+   "p95_ok": false,
+   "modular_s": 61.50089130857898,
+   "best_s": 50.59060631713617
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.1101558402944383,
+   "p95_ok": false,
+   "modular_s": 106.75406338414159,
+   "best_s": 50.59060631713617
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9601153078670013,
+   "p95_ok": true,
+   "modular_s": 37.84693751522161,
+   "best_s": 39.419158516806306
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.5014930909330313,
+   "p95_ok": false,
+   "modular_s": 145.30200573748928,
+   "best_s": 58.08611115663451
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.1101558402944383,
+   "p95_ok": false,
+   "modular_s": 106.75406338414159,
+   "best_s": 50.59060631713617
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5256738845343185,
+   "p95_ok": false,
+   "modular_s": 77.18476686081158,
+   "best_s": 50.59060631713617
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.870649883990321,
+   "p95_ok": false,
+   "modular_s": 90.8204699954509,
+   "best_s": 48.55022352003141
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9915960670389765,
+   "p95_ok": false,
+   "modular_s": 45.495791771546486,
+   "best_s": 45.88137577774216
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5735241810082214,
+   "p95_ok": false,
+   "modular_s": 72.19545424420218,
+   "best_s": 45.88137577774216
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.8630224569785945,
+   "p95_ok": true,
+   "modular_s": 31.99855742542301,
+   "best_s": 37.07731724322519
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.727907723485575,
+   "p95_ok": false,
+   "modular_s": 87.63473118653064,
+   "best_s": 50.717251850551285
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5735241810082214,
+   "p95_ok": false,
+   "modular_s": 72.19545424420218,
+   "best_s": 45.88137577774216
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5735241810082214,
+   "p95_ok": false,
+   "modular_s": 72.19545424420218,
+   "best_s": 45.88137577774216
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5757208211899791,
+   "p95_ok": false,
+   "modular_s": 72.19545424420218,
+   "best_s": 45.817414654507395
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9509914741729737,
+   "p95_ok": true,
+   "modular_s": 228.84455089365576,
+   "best_s": 240.63785755037352
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.9240198147741339,
+   "p95_ok": false,
+   "modular_s": 470.7216834591856,
+   "best_s": 244.65531999442788
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9227300193587202,
+   "p95_ok": true,
+   "modular_s": 105.10253314451795,
+   "best_s": 113.90388406086778
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 2.5394519503887847,
+   "p95_ok": false,
+   "modular_s": 652.84096796254,
+   "best_s": 257.0794725462679
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.9240198147741339,
+   "p95_ok": false,
+   "modular_s": 470.7216834591856,
+   "best_s": 244.65531999442788
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.7242532127258637,
+   "p95_ok": false,
+   "modular_s": 163.61894947899947,
+   "best_s": 225.91401267408764
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.6605704855459755,
+   "p95_ok": false,
+   "modular_s": 353.145941716767,
+   "best_s": 212.66543322950662
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.34972330679648794,
+   "p95_ok": true,
+   "modular_s": 74.99065894011008,
+   "best_s": 214.4285424584209
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6019048526554559,
+   "p95_ok": false,
+   "modular_s": 130.72008833990319,
+   "best_s": 217.17732921274578
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.4695167966793659,
+   "p95_ok": true,
+   "modular_s": 48.87018562385453,
+   "best_s": 104.0861284824877
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 1.615316520973721,
+   "p95_ok": false,
+   "modular_s": 415.0128078979402,
+   "best_s": 256.92352087612426
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6019048526554559,
+   "p95_ok": false,
+   "modular_s": 130.72008833990319,
+   "best_s": 217.17732921274578
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6075527932484602,
+   "p95_ok": false,
+   "modular_s": 130.72008833990319,
+   "best_s": 215.1584023521144
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6561636575529771,
+   "p95_ok": false,
+   "modular_s": 126.65149172766476,
+   "best_s": 193.0181445890871
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "text",
+   "ratio": 0.978858385036364,
+   "p95_ok": false,
+   "modular_s": 523.3652459829656,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "text",
+   "ratio": 2.056132606959197,
+   "p95_ok": false,
+   "modular_s": 1099.3503902761374,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9366623260310867,
+   "p95_ok": false,
+   "modular_s": 223.34307276587919,
+   "best_s": 238.44566666009658
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 2.4991467038530613,
+   "p95_ok": false,
+   "modular_s": 1336.2162999308473,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "text",
+   "ratio": 2.056132606959197,
+   "p95_ok": false,
+   "modular_s": 1099.3503902761374,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "text",
+   "ratio": 0.5361785425888391,
+   "p95_ok": false,
+   "modular_s": 286.6780518229621,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "text",
+   "ratio": 1.554691355294716,
+   "p95_ok": false,
+   "modular_s": 831.2452914843057,
+   "best_s": 534.669012375598
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.21535941087326654,
+   "p95_ok": true,
+   "modular_s": 114.01334075873642,
+   "best_s": 529.4096055353268
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "text",
+   "ratio": 0.3792484581859676,
+   "p95_ok": false,
+   "modular_s": 202.36131843969997,
+   "best_s": 533.5850787835516
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.333504035198025,
+   "p95_ok": true,
+   "modular_s": 73.6462886081955,
+   "best_s": 220.82577970748233
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 1.7361274269980722,
+   "p95_ok": false,
+   "modular_s": 926.3716899130511,
+   "best_s": 533.5850787835516
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "text",
+   "ratio": 0.3792484581859676,
+   "p95_ok": false,
+   "modular_s": 202.36131843969997,
+   "best_s": 533.5850787835516
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "text",
+   "ratio": 0.3132069876631502,
+   "p95_ok": true,
+   "modular_s": 167.12257518780086,
+   "best_s": 533.5850787835516
+  },
+  {
+   "retriever": "hybrid-hash",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "text",
+   "ratio": 0.2981456181673563,
+   "p95_ok": true,
+   "modular_s": 159.0860531587995,
+   "best_s": 533.5850787835516
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.3304666709705408,
+   "p95_ok": false,
+   "modular_s": 58.93465056598701,
+   "best_s": 44.296224664534975
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.3286160078352562,
+   "p95_ok": false,
+   "modular_s": 103.14889784050304,
+   "best_s": 44.296224664534975
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.0129690664378384,
+   "p95_ok": false,
+   "modular_s": 36.89228578382348,
+   "best_s": 36.41995299378414
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.595634314860172,
+   "p95_ok": false,
+   "modular_s": 137.90836845122365,
+   "best_s": 53.130892769327886
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.3286160078352562,
+   "p95_ok": false,
+   "modular_s": 103.14889784050304,
+   "best_s": 44.296224664534975
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.761368161419927,
+   "p95_ok": false,
+   "modular_s": 78.02195979521599,
+   "best_s": 44.296224664534975
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.108815198490821,
+   "p95_ok": false,
+   "modular_s": 89.92255948393814,
+   "best_s": 42.64127058088896
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.1484382774481579,
+   "p95_ok": false,
+   "modular_s": 45.86066936023036,
+   "best_s": 39.93307281792563
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8509305109008731,
+   "p95_ok": false,
+   "modular_s": 73.91334287272485,
+   "best_s": 39.93307281792563
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9448071140526475,
+   "p95_ok": true,
+   "modular_s": 32.12458350275697,
+   "best_s": 34.001208315379905
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "radix-canon-pop",
+   "ratio": 2.019563238474293,
+   "p95_ok": false,
+   "modular_s": 87.1508859192809,
+   "best_s": 43.15333348269908
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8509305109008731,
+   "p95_ok": false,
+   "modular_s": 73.91334287272485,
+   "best_s": 39.93307281792563
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8509305109008731,
+   "p95_ok": false,
+   "modular_s": 73.91334287272485,
+   "best_s": 39.93307281792563
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 6,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8509305109008731,
+   "p95_ok": false,
+   "modular_s": 73.91334287272485,
+   "best_s": 39.93307281792563
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9389573471877576,
+   "p95_ok": true,
+   "modular_s": 218.70659511672332,
+   "best_s": 232.92495209901148
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8532822249238903,
+   "p95_ok": false,
+   "modular_s": 444.53850431364515,
+   "best_s": 239.8655198518948
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9130797166618283,
+   "p95_ok": true,
+   "modular_s": 101.53781590939047,
+   "best_s": 111.20367045344892
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 2.473600885196282,
+   "p95_ok": false,
+   "modular_s": 644.9530394249472,
+   "best_s": 260.734479553588
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.8532822249238903,
+   "p95_ok": false,
+   "modular_s": 444.53850431364515,
+   "best_s": 239.8655198518948
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.7128437991432949,
+   "p95_ok": true,
+   "modular_s": 141.9454672681919,
+   "best_s": 199.12562533164186
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.5338176426064898,
+   "p95_ok": false,
+   "modular_s": 315.3716553758579,
+   "best_s": 205.61222313229607
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.3742116340343945,
+   "p95_ok": true,
+   "modular_s": 68.03404053092082,
+   "best_s": 181.80632119168075
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6032524350014179,
+   "p95_ok": true,
+   "modular_s": 113.18453782749381,
+   "best_s": 187.62383914327305
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.506833837454548,
+   "p95_ok": true,
+   "modular_s": 46.513404135566965,
+   "best_s": 91.7724916891292
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "radix-canon-pop",
+   "ratio": 1.382224152490261,
+   "p95_ok": false,
+   "modular_s": 352.38791398503196,
+   "best_s": 254.94266856078167
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6032524350014179,
+   "p95_ok": true,
+   "modular_s": 113.18453782749381,
+   "best_s": 187.62383914327305
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6377970631824764,
+   "p95_ok": true,
+   "modular_s": 113.18453782749381,
+   "best_s": 177.46167920988253
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 24,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.6983123064249083,
+   "p95_ok": true,
+   "modular_s": 112.69904140164546,
+   "best_s": 161.387734921387
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+10G",
+   "best_control": "text",
+   "ratio": 0.9739789709388967,
+   "p95_ok": false,
+   "modular_s": 504.15709429862216,
+   "best_s": 517.6262623130606
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+1G",
+   "best_control": "text",
+   "ratio": 2.08081112038689,
+   "p95_ok": false,
+   "modular_s": 1077.0824828253178,
+   "best_s": 517.6262623130606
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.9502516041143135,
+   "p95_ok": false,
+   "modular_s": 215.53981676561182,
+   "best_s": 226.82394413478178
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 2.5543227414452137,
+   "p95_ok": false,
+   "modular_s": 1322.1845333955362,
+   "best_s": 517.6262623130606
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu4",
+   "best_control": "text",
+   "ratio": 2.08081112038689,
+   "p95_ok": false,
+   "modular_s": 1077.0824828253178,
+   "best_s": 517.6262623130606
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.460090388085575,
+   "p95_ok": true,
+   "modular_s": 233.25403163057848,
+   "best_s": 506.97436345310945
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "interleaved",
+   "capacity": "gpu8",
+   "best_control": "text",
+   "ratio": 1.5392499975266973,
+   "p95_ok": false,
+   "modular_s": 796.7562229851321,
+   "best_s": 517.6262623130606
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+10G",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.21305626806164607,
+   "p95_ok": true,
+   "modular_s": 99.11532514273829,
+   "best_s": 465.20727150848285
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+1G",
+   "best_control": "text",
+   "ratio": 0.32174406431372904,
+   "p95_ok": false,
+   "modular_s": 166.8149847162301,
+   "best_s": 518.471055781687
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "cold+nvme",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.3431696742303012,
+   "p95_ok": true,
+   "modular_s": 67.63808008423369,
+   "best_s": 197.09806886619523
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu1",
+   "best_control": "text",
+   "ratio": 1.6960649721923005,
+   "p95_ok": false,
+   "modular_s": 879.3605968068797,
+   "best_s": 518.471055781687
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu4",
+   "best_control": "text",
+   "ratio": 0.32174406431372904,
+   "p95_ok": false,
+   "modular_s": 166.8149847162301,
+   "best_s": 518.471055781687
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu4+host32",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.3438082733903488,
+   "p95_ok": true,
+   "modular_s": 153.1545632557168,
+   "best_s": 445.4650312670924
+  },
+  {
+   "retriever": "sqlite-bm25",
+   "width": 48,
+   "mode": "sessions",
+   "capacity": "gpu8",
+   "best_control": "radix-canon-pop",
+   "ratio": 0.32182615199748593,
+   "p95_ok": true,
+   "modular_s": 147.33037141713197,
+   "best_s": 457.7949010752951
+  }
+ ],
+ "efficiency_counts": {
+  "gpu4": {
+   "n": 12,
+   "ratio_ok": 4,
+   "p95_ok": 1,
+   "w6": {
+    "n": 4,
+    "ratio_ok": 0,
+    "p95_ok": 0
+   },
+   "w24": {
+    "n": 4,
+    "ratio_ok": 2,
+    "p95_ok": 1
+   },
+   "w48": {
+    "n": 4,
+    "ratio_ok": 2,
+    "p95_ok": 0
+   }
+  },
+  "gpu4+host32": {
+   "n": 12,
+   "ratio_ok": 8,
+   "p95_ok": 5,
+   "w6": {
+    "n": 4,
+    "ratio_ok": 0,
+    "p95_ok": 0
+   },
+   "w24": {
+    "n": 4,
+    "ratio_ok": 4,
+    "p95_ok": 2
+   },
+   "w48": {
+    "n": 4,
+    "ratio_ok": 4,
+    "p95_ok": 3
+   }
+  }
+ },
+ "contrasts": {
+  "6": {
+   "accuracy": [
+    0.0013888888888888894,
+    -0.015277777777777777,
+    0.018055555555555557
+   ],
+   "follow": [
+    0.001435969868173258,
+    -0.008333333333333333,
+    0.011252354048964219
+   ]
+  },
+  "24": {
+   "accuracy": [
+    -0.019444444444444445,
+    -0.03888888888888889,
+    0.002777777777777777
+   ],
+   "follow": [
+    -0.012570621468926554,
+    -0.025211864406779663,
+    -0.001388888888888889
+   ]
+  },
+  "48": {
+   "accuracy": [
+    -0.07539173789173789,
+    -0.1074074074074074,
+    -0.0405982905982906
+   ],
+   "follow": [
+    -0.07532679738562091,
+    -0.1031045751633987,
+    -0.04305555555555555
+   ]
+  }
+ },
+ "sim_over_real": {
+  "text": 0.9688398593915258,
+  "exact": 0.9315290038262175,
+  "radix": 0.8680511377338183,
+  "radix-canon-pop": 0.8931856606926076,
+  "modular": 0.9003190998991626
+ },
+ "replay_agreement": {
+  "w6/text": 1.0,
+  "w6/selected": 1.0,
+  "w24/text": 1.0,
+  "w24/selected": 1.0,
+  "w48/text": 1.0,
+  "w48/selected": 1.0
+ },
+ "descriptive": {
+  "n": {
+   "w6": 720,
+   "w6_excluded": 0,
+   "w24": 720,
+   "w24_excluded": 0,
+   "w48": 697,
+   "w48_excluded": 23
+  },
+  "w6_accuracy": {
+   "text": 0.9763888888888889,
+   "selected": 0.9777777777777777,
+   "c0": 0.9805555555555555
+  },
+  "w6_follow": {
+   "text": 0.9819193324061196,
+   "selected": 0.9833101529902643,
+   "c0": 0.9777468706536857
+  },
+  "w6_reference_vs_text": "+0.004 [-0.006, +0.014]",
+  "w6_selected_vs_reference": "-0.003 [-0.014, +0.008]",
+  "w24_accuracy": {
+   "text": 0.9555555555555556,
+   "selected": 0.9361111111111111,
+   "c0": 0.8527777777777777
+  },
+  "w24_follow": {
+   "text": 0.952712100139082,
+   "selected": 0.9401947148817803,
+   "c0": 0.8344923504867872
+  },
+  "w24_reference_vs_text": "-0.103 [-0.121, -0.086]",
+  "w24_selected_vs_reference": "+0.083 [+0.061, +0.107]",
+  "w48_accuracy": {
+   "text": 0.945480631276901,
+   "selected": 0.8708751793400287,
+   "c0": 0.697274031563845
+  },
+  "w48_follow": {
+   "text": 0.9439655172413793,
+   "selected": 0.8706896551724138,
+   "c0": 0.6752873563218391
+  },
+  "w48_reference_vs_text": "-0.248 [-0.295, -0.209]",
+  "w48_selected_vs_reference": "+0.172 [+0.136, +0.208]",
+  "w48_sensitivity_accuracy": "-0.078 [-0.110, -0.043]"
+ }
+}

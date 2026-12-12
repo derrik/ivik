@@ -1,0 +1,18 @@
+CHECK inventories disjoint: sizes {'train': 8163, 'dev': 8184, 'heldout': 8153}, overlap 0
+CHECK pool documents/questions with heldout inventory words: 0 []
+REPORT pool replies with heldout inventory words (not a failure by itself): 9 ['bemos', 'fapon', 'final', 'fovan', 'later', 'minus', 'momor', 'pegan', 'pudor']
+CHECK pool documents/questions with dev inventory words: 0 []
+REPORT pool replies with dev inventory words (not a failure by itself): 8 ['dukan', 'forir', 'fotir', 'gebur', 'given', 'gives', 'rules', 'vepon']
+CHECK pool covers: 7017 items, splits ['train'], seeds 1-120, replies decoded
+CHECK heldout template fragments in pool questions: 0 []
+CHECK dev template fragments in pool questions: 0 []
+CHECK heldout world identifiers outside heldout inventory: 0
+CHECK heldout rendered identifiers (3108) in pool inputs: 0 []
+REPORT heldout rendered identifiers in pool replies only: 3 ['fapon', 'fovan', 'minus']
+REPORT heldout never-rendered spec keys (16) seen in pool: 0 []
+EXCLUSIONS {'6|1009': 0, '6|1010': 0, '6|1011': 0, '6|1012': 0, '6|1013': 0, '6|1014': 0, '6|1015': 0, '6|1016': 0, '6|1017': 0, '6|1018': 0, '6|1019': 0, '6|1020': 0, '24|1009': 0, '24|1010': 0, '24|1011': 0, '24|1012': 0, '24|1013': 0, '24|1014': 0, '24|1015': 0, '24|1016': 0, '24|1017': 0, '24|1018': 0, '24|1019': 0, '24|1020': 0, '48|1009': 0, '48|1010': 0, '48|1011': 0, '48|1012': 0, '48|1013': 0, '48|1014': 0, '48|1015': 8, '48|1016': 15, '48|1017': 0, '48|1018': 0, '48|1019': 0, '48|1020': 0}
+CHECK dev world identifiers outside dev inventory: 0
+CHECK dev rendered identifiers (1724) in pool inputs: 0 []
+REPORT dev rendered identifiers in pool replies only: 1 ['fotir']
+REPORT dev never-rendered spec keys (11) seen in pool: 0 []
+LEAKAGE PASS
