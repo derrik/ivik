@@ -1,0 +1,30 @@
+seed 1 done 1617s
+seed 2 done 3223s
+seed 3 done 4911s
+seed 4 done 6498s
+ACCURACY n=240 text=0.954 symbolic=1.000 c0=0.850 c1=0.900 c2=0.896
+  lookup     n= 24 text=24 symbolic=24 c0=24 c1=24 c2=23
+  rule       n= 24 text=24 symbolic=24 c0=23 c1=23 c2=24
+  chain      n= 24 text=23 symbolic=24 c0=21 c1=24 c2=21
+  join       n= 24 text=24 symbolic=24 c0=22 c1=24 c2=23
+  reference  n= 24 text=23 symbolic=24 c0=22 c1=20 c2=24
+  procedure  n= 24 text=18 symbolic=24 c0=17 c1=16 c2=19
+  conflict   n= 24 text=22 symbolic=24 c0=18 c1=19 c2=14
+  induction  n= 24 text=23 symbolic=24 c0=12 c1=19 c2=21
+  aggregate  n= 24 text=24 symbolic=24 c0=21 c1=23 c2=22
+  revision   n= 24 text=24 symbolic=24 c0=24 c1=24 c2=24
+COUNTERFACTUAL n=239 follow text=0.933 c0=0.820 c1=0.904 c2=0.925 | original text=0.000 c0=0.000 c1=0.000 c2=0.000
+CONTRAST c0-text accuracy -0.104 [-0.142, -0.067]
+CONTRAST c0-text follow   -0.113 [-0.150, -0.071]
+CONTRAST c1-text accuracy -0.054 [-0.108, +0.000]
+CONTRAST c1-text follow   -0.029 [-0.062, +0.000]
+CONTRAST c2-text accuracy -0.058 [-0.075, -0.042]
+CONTRAST c2-text follow   -0.008 [-0.033, +0.017]
+TIMING text ttft_median=101.0ms gen_mean=3.32s kv_len_mean=0
+TIMING c0 ttft_median=22.8ms gen_mean=3.15s kv_len_mean=856
+TIMING c1 ttft_median=22.8ms gen_mean=3.39s kv_len_mean=856
+TIMING c2 ttft_median=22.8ms gen_mean=3.51s kv_len_mean=856
+ARTIFACTS c0 compiles=132 compile_s=2.90 bytes_per_world=163.5MB
+ARTIFACTS c1 compiles=132 compile_s=2.85 bytes_per_world=163.5MB
+ARTIFACTS c2 compiles=132 compile_s=2.86 bytes_per_world=163.5MB
+BACKBONE unchanged=True

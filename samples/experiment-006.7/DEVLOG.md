@@ -96,3 +96,42 @@ waits for `DEV_DONE`, then runs:
 2. batched-compile agreement (dev 1-2, widths 24 and 48);
 3. canonical-order text accuracy (dev 1-4, widths 6, 24 and 48);
 4. real-run validation: 200 IVIK queries, GPU budget 1 GB, host 4 GB.
+
+## 2026-12-11 16:55 — dev results and selection
+
+**Training.** Both candidates left the backbone unchanged (digest 88ca120f…).
+
+| | pools | init | steps | final smooth loss | OOM-skipped steps | time |
+|---|---|---|---|---|---|---|
+| C1 `wide-clean.pt` | pool-wide (60 worlds, widths 6/12/24) | C0 | 1000 | 0.114 | 14 | 40 min |
+| C2 `joint.pt` | pool + pool-wide (120 worlds) | none | 2500 | 0.112 | 31 | 83 min |
+
+**Dev evaluation** (worlds 1-4, 240 questions and 239 counterfactuals
+per width; `runs/dev/w{6,24,48}`). Symbolic = 1.000 and backbone
+unchanged at every width.
+
+| width | text acc | C0 | C1 | C2 | text follow | C0 | C1 | C2 |
+|---|---|---|---|---|---|---|---|---|
+| 6 | 0.988 | 0.975 | 0.967 | 0.975 | 0.987 | 0.967 | 0.971 | 0.975 |
+| 24 | 0.954 | 0.850 | 0.900 | 0.896 | 0.933 | 0.820 | 0.904 | 0.925 |
+| 48 | 0.958 | 0.679 | 0.829 | 0.829 | 0.941 | 0.661 | 0.833 | 0.828 |
+
+**Selection** (`scripts/select.py`, `runs/dev/selection.json`). Exact
+point contrasts with text:
+
+| | acc6 | cf6 | acc24 | cf24 | acc48 | cf48 | min | eligible |
+|---|---|---|---|---|---|---|---|---|
+| C0 | −0.0125 | −0.0210 | −0.1042 | −0.1129 | −0.2792 | −0.2804 | −0.2804 | yes |
+| C1 | −0.0208 | −0.0167 | −0.0542 | −0.0292 | −0.1292 | −0.1086 | −0.1292 | **no** (acc6 < −0.02) |
+| C2 | −0.0125 | −0.0127 | −0.0583 | −0.0083 | −0.1292 | −0.1130 | −0.1292 | yes |
+
+**Selected: C2** (`joint.pt`). C0 remains the reference.
+
+- C1 ties C2 on the minimum, but misses eligibility by one question at
+  width 6 (−0.0208).
+- **Reading, not a verdict.** Clean wide training roughly halves the
+  width-24/48 gap left by C0. A gap of about 0.13 remains at 48 and
+  about 0.06 at 24 for accuracy. On dev, therefore, only width 6 looks
+  likely to pass the −0.05 margin.
+- The held-out widths stay 6, 24 and 48 as planned. The decision rule
+  reports the largest width that is both reliable and efficient.
