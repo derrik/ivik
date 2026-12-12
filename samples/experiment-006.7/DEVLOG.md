@@ -185,3 +185,35 @@ it measures batched-compile agreement for the *selected* candidate C2
 at widths 6, 24 and 48 on dev worlds 1-2. Phase 2 measures it for C0
 only. Batched compilation enters the held-out cost model only if C2's
 agreement with sequential compilation is ≥ 0.98 at every width (PLAN.md).
+
+## 2026-12-11 17:05 — dev efficiency and an optional host tier
+
+**Dry run of `analyze.py`** on the dev evaluations. The run used the
+dev simulation `phase2/sim-dev/reuse-paged.json` plus mock replay,
+real-run and leakage files (scratch only, not results). It completed
+with:
+
+| | w6 | w24 | w48 |
+|---|---|---|---|
+| reliable (R) | yes | no (accuracy INCONCLUSIVE) | no (FAIL) |
+| efficient | no (0/4 at both capacities) | no (gpu4 2/4, host 4/4) | no (gpu4 2/4, host 4/4) |
+
+E1 was 4/12, E2 8/12 and E3 4/12, giving **"integration not justified"**.
+
+**Width 6.** Modular loses to *every* cache control at width 6, not
+only to the popularity oracle:
+- sqlite-bm25 sessions, gpu4: exact 52.2 s, radix 49.1, radix-canon-name
+  46.1, modular 54.4; text is 69.6 s.
+- Compilation costs 0.114 ms/token with LoRA (batched), against
+  0.079 ms/token for prefill.
+- Every query pays a separate question pass after assembly.
+
+**Wider bundles.** Modular wins clearly in session streams (ratios of
+0.23-0.50) and with a host tier. In interleaved streams at a 4 GB GPU
+budget it thrashes and only ties.
+
+**Analysis change (draft, before preregistration).** With LRU demotion,
+the host tier can *raise* a control's cost (exact w6: 53.2 s at gpu4,
+55.6 s at gpu4+host32). At `gpu4+host32` each arm, modular included,
+is now charged the better of its gpu4+host32 and gpu4 totals. This did
+not change any dev outcome.

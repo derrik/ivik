@@ -119,6 +119,15 @@ def primary_scenarios(rows):
 def efficiency(reuse_rows):
     prim = primary_scenarios(reuse_rows)
     text = {k[:3]: v["text"] for k, v in prim.items() if "text" in v}
+    # A host tier is optional: at "gpu4+host32" every arm (modular
+    # included) is charged the better of using and not using it, since
+    # demotion costs can make an unused host tier a net loss.
+    for key in list(prim):
+        if key[3] == "gpu4+host32":
+            base = prim.get(key[:3] + ("gpu4",), {})
+            for arm, r in list(prim[key].items()):
+                if arm in base and base[arm]["total_s"] < r["total_s"]:
+                    prim[key][arm] = base[arm]
     table, res = [], {}
     for key in sorted(prim):
         arms = dict(prim[key])
