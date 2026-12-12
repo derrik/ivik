@@ -263,6 +263,10 @@ def arm_exact(cost, q, tiers, opts):
     tiers.stats[how] += 1
     if how == "miss":
         tiers.stats["computed_tokens"] += ntok
+        if opts["copy"] == "paged":
+            # A serving engine fills its prefix cache during the one
+            # forward pass over the whole prompt (the header is shared).
+            return cost.prefill(ntok + q["q_tokens"], HEADER)
     if opts["copy"] == "hf":
         t += cost.copy(size)            # DynamicCache build, hit or miss
     return t + cost.prefill(q["q_tokens"], HEADER + ntok)
@@ -288,13 +292,20 @@ def arm_radix(cost, q, tiers, opts, order=None):
                       cost.fetch(size, tiers.store)))
     # Optimal policy: reuse the first r cached nodes, where r minimises
     # their transfer plus one prefill of the remaining documents.
+    # Paged: the remaining documents and the question are one forward
+    # pass, as in a serving engine; hf: two passes, as realrun.py does.
+    merged = opts["copy"] == "paged"
     best_r, best, acc = 0, None, 0.0
     for r in range(len(avail) + 1):
         if r:
             acc += avail[r - 1][1]
         rest = sum(tok[r:])
-        c = acc + (cost.prefill(rest, HEADER + sum(tok[:r])) if rest
-                   else 0.0)
+        if merged:
+            c = acc + cost.prefill(rest + q["q_tokens"],
+                                   HEADER + sum(tok[:r]))
+        else:
+            c = acc + (cost.prefill(rest, HEADER + sum(tok[:r])) if rest
+                       else 0.0)
         if best is None or c < best:
             best_r, best = r, c
     r = best_r
@@ -322,6 +333,8 @@ def arm_radix(cost, q, tiers, opts, order=None):
     if opts["copy"] == "hf":
         # Concatenating prefix and new KV, then the DynamicCache build.
         t += 2 * cost.copy((HEADER + ntok) * BPT)
+    if merged:
+        return t
     return t + cost.prefill(q["q_tokens"], HEADER + ntok)
 
 

@@ -136,7 +136,7 @@ point contrasts with text:
 - The held-out widths stay 6, 24 and 48 as planned. The decision rule
   reports the largest width that is both reliable and efficient.
 
-## 2026-12-11 17:05 — cost model: interpolation replaces parametric fits
+## 2026-12-11 16:54 — cost model: interpolation replaces parametric fits
 
 The phase-2 cost model (`runs/phase2/costmodel.json`) shows that two of
 the parametric fits are inadequate:
@@ -159,3 +159,29 @@ they reproduce the measurements exactly.
 - The parametric fits stay in `costmodel.json` and are reported only.
 - `phase2/code.sha256` was taken before this change. Its `reuse.py`
   digest is superseded by `phase2/code-at-realrun.sha256`.
+
+## 2026-12-11 16:59 — simulator: single-pass misses for the paged controls
+
+The first dev simulation showed that **in `paged` mode the exact
+control was slower than text**. A miss was charged as two forward calls:
+prefill of the bundle, then prefill of the question. A serving engine
+(vLLM APC, SGLang) fills its prefix cache during the single forward pass
+over the whole prompt.
+
+**Change.** In `paged` mode:
+- an exact-cache miss costs `prefill(bundle + question | header)`;
+- radix computes the uncached documents and the question in one pass,
+  `prefill(rest + question | cached prefix)`. The optimal reuse length
+  is chosen with this cost.
+
+`hf` mode keeps two passes, because that is what the HF real-run
+validator executes. Modular is unchanged: compilation runs the LoRA, so
+it cannot share the question's pass. The change favours the controls.
+It is not covered by the real-run validation, which runs `hf` mode;
+this is disclosed. `phase2/code-at-realrun.sha256` is re-recorded.
+
+**Phase 2b** (`scripts/phase2b.sh`, tmux `exp0067-p2b`). After phase 2
+it measures batched-compile agreement for the *selected* candidate C2
+at widths 6, 24 and 48 on dev worlds 1-2. Phase 2 measures it for C0
+only. Batched compilation enters the held-out cost model only if C2's
+agreement with sequential compilation is ≥ 0.98 at every width (PLAN.md).
