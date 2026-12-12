@@ -217,3 +217,30 @@ the host tier can *raise* a control's cost (exact w6: 53.2 s at gpu4,
 55.6 s at gpu4+host32). At `gpu4+host32` each arm, modular included,
 is now charged the better of its gpu4+host32 and gpu4 totals. This did
 not change any dev outcome.
+
+## 2026-12-11 17:18 — phase 2 crash, batched compile for C0, resume
+
+**Crash.** `scripts/phase2.sh` stopped after step 2's first run
+(batched, width 24). `evaluate.py summarize` printed contrasts against
+text, and there is no text arm in that run (`KeyError: 'text'`). The
+results JSON had already been written in full. The fix is to print
+contrasts only when a text arm exists; it is reporting-only.
+`evaluate.py` is otherwise unchanged since the dev evaluation.
+
+**Batched compile, C0, dev 1-2, width 24.** Answers agree on 113/120,
+CF on 114/119 (0.950 overall). This is below the 0.98 threshold in
+PLAN.md. Replies are identical on 74/120. Batched compilation is not
+bit-identical (padding changes bf16 reduction order), and these small
+numerical differences change about 5% of answers at width 24. The
+reply wording differs on 46 of 120 questions. Batched compile time per
+world is 0.48 s against 1.79 s sequential.
+
+**Resume** (`scripts/phase2r.sh`, tmux `exp0067-p2r`; it replaces
+phase 2b):
+1. C2 batched agreement at width 24. Widths 6 and 48 run only if
+   width 24 reaches 0.98.
+2. Canonical-order text at widths 6, 24 and 48.
+3. Real-run validation, sequential and batched.
+
+C0 at width 48 is dropped: C0 is not selected and already fails at
+width 24.

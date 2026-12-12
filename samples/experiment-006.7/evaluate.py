@@ -306,7 +306,7 @@ def summarize(results):
         print("AGREEMENT prefix text answers=%d/%d replies=%d/%d"
               % (same, len(rows), same_reply, len(rows)))
     for a in arms:
-        if a in ("text", "none", "symbolic"):
+        if a in ("text", "none", "symbolic") or "text" not in arms:
             continue
         print("CONTRAST %s-text accuracy %s" % (a, contrast(rows, right, a,
                                                             "text")))
