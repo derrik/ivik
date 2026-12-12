@@ -22,7 +22,8 @@ sha256sum -c scripts/heldout.sha256 > $OUT/digests-check.txt
 
 # 1. Leakage audit (pools vs held-out worlds and their donors).
 MODEL_DIR=$M CUDA_VISIBLE_DEVICES= $PY scripts/leakage.py $H6/pool.pt $H6/pool-wide.pt \
-  --heldout-seeds $SEEDS --widths 6,24,48 --exclusions $OUT/exclusions.json > $OUT/leakage.txt
+  --heldout-seeds $SEEDS --widths 6,24,48 --exclusions $OUT/exclusions.json > $OUT/leakage.txt \
+  || echo "leakage audit exit $?" >> $OUT/leakage.txt   # V5 reads the verdict; keep going
 
 # 2. Reliability: every width.
 for W in 6 24 48; do

@@ -14,7 +14,7 @@ in RESULTS.md as deviations.
 | Selected compiler | **C2**, `joint.pt`. Trained from scratch on `pool.pt` + `pool-wide.pt` (120 train worlds, widths 6/12/24), 2500 steps, clean header. sha256 in `scripts/heldout.sha256` |
 | Reference | C0, the 006.6 primary `modular.pt`. Descriptive only, no verdict weight |
 | Rule | DEVLOG "Selection rule", written before training; applied in `scripts/select.py` → `runs/dev/selection.json` |
-| Batched compile in the cost model | __BATCHED__ |
+| Batched compile in the cost model | **No.** C2's batched/sequential answer agreement on dev was 0.971 at width 24 (C0: 0.950), below the 0.98 required by PLAN.md. Modular is charged sequential per-document compiles |
 
 ## Held-out evaluation
 
@@ -33,7 +33,7 @@ in RESULTS.md as deviations.
 | | |
 |---|---|
 | Traces | fresh IVIK worlds **201-210** (size 50, 20 mutations, 20 questions per category, benchmark version 3), retrievers `sqlite-bm25` and `hybrid-hash`, depth 200 |
-| Cost model | measured afresh on Weaver in the held-out run (`costmodel.py`, the selected compiler); prefill and assembly interpolated on the measured grid; compile, copy, host→GPU and NVMe from fits / measurements |
+| Cost model | measured afresh on Weaver in the held-out run (`costmodel.py`, the selected compiler). Prefill (rows p = 0, header, 256 … 8192) and assembly interpolated on the measured grid; compile and copy from linear fits; per-item promote and demote fits (demotion into preallocated pinned memory in `paged` mode, with `pin_memory()` allocation in `hf` mode, as the validator executes); NVMe measured; 1 and 10 Gbit/s computed |
 | Simulator | `reuse.py`, default grid, `--copy paged` (single-pass misses for the controls, no copy charges for exact/radix) |
 | Arms | text; exact-bundle LRU; radix (document-granular partial-prefix LRU, optimal reuse length); radix with canonical (name-sorted) order; radix with popularity-sorted order (an oracle, the strongest control); modular |
 | Validation | `realrun.py`: 200 queries of the sqlite-bm25 width-24 session stream (repeat 0.3, revise 0.05) on the GPU with real caches (GPU 1 GB, host 4 GB), compared with `reuse.simulate(copy="hf")` |
@@ -122,5 +122,18 @@ scenarios at both capacities and the p95 condition in ≥ 3 of 4 at GPU
    are not in the grid.
 5. **`paged` mode is not validated by a real run.** V4 validates `hf`
    mode, which differs only in copy charges and two-pass misses.
-6. **Batched-compile agreement.** C0 reached 0.950 on dev at width 24,
-   below 0.98. __BATCHED_DETAIL__
+6. **Batched-compile agreement.** C0 reached 0.950 and C2 0.971 on dev
+   at width 24, below 0.98. So batched compilation, which is 3.7× faster
+   per world, is excluded. Widths 6 and 48 were not measured for it.
+7. **The simulator was revised after failing validation on dev.** The
+   first real run gave sim/real of 0.69-0.97. The diagnosis was an
+   unmeasured prefill step at p = header and per-item move costs. After
+   re-measuring, the dev validation gave 0.886-0.967 for all five arms
+   (DEVLOG 19:15). It is re-validated on the held-out trace (V4).
+   Residual bias: the simulator under-predicts the caching arms by
+   6-11% and modular by 11%.
+8. **Dev efficiency under the revised model** (`phase2/sim-dev`,
+   sequential compile): E1 4/12, E2 8/12, E3 1/12, all FAIL. Width 6
+   ratios were 1.6-2.3 against the best control. Width 24/48 session
+   streams were 0.32-0.65, and interleaved streams at a 4 GB GPU were
+   about 2× text.
