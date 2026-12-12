@@ -65,24 +65,58 @@ HEADER = 36
 GB = 1e9
 
 
+def _lin(xs, ys, x):
+    """Piecewise-linear interpolation; linear extrapolation from the two
+    end points; never below 1% of the nearest measured value."""
+    if len(xs) == 1:
+        return ys[0]
+    i = 1
+    while i < len(xs) - 1 and x > xs[i]:
+        i += 1
+    x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+    y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    floor = 0.01 * (ys[0] if x < xs[0] else ys[-1] if x > xs[-1] else 0)
+    return max(y, floor, 0.0)
+
+
+def _grid(raw, outer, inner):
+    rows = {}
+    for r in raw:
+        rows.setdefault(r[outer], []).append((r[inner], r["s"]))
+    return [(o, [a for a, _ in sorted(v)], [b for _, b in sorted(v)])
+            for o, v in sorted(rows.items())]
+
+
+def _interp2(grid, o, x):
+    """Interpolate along ``inner`` within each measured ``outer`` row,
+    then linearly across rows."""
+    outs = [g[0] for g in grid]
+    vals = [_lin(g[1], g[2], x) for g in grid]
+    return _lin(outs, vals, o)
+
+
 # -- cost model -------------------------------------------------------------
 class Cost:
     """Fitted cost functions from ``costmodel.py`` output (seconds)."""
 
     def __init__(self, d):
         self.d = d
-        self.pf = d["fits"]["prefill"]          # a, b, c, e
+        self.pf = d["fits"]["prefill"]          # a, b, c, e (reported only)
         self.cp = d["fits"]["compile"]          # a, b
         self.cpb = d["fits"].get("compile_batched")   # a, b (per batch)
-        self.asm = d["fits"]["assemble"]        # a, b, c
+        self.asm = d["fits"]["assemble"]        # a, b, c (reported only)
+        # 006.7 dev change: prefill and assembly use piecewise-linear
+        # interpolation on the measured grid. The parametric fits missed
+        # by up to 52% (prefill) and 172% (assembly, negative at small k).
+        self.pf_grid = _grid(d["raw"]["prefill"], "p", "n")
+        self.asm_grid = _grid(d["raw"]["assemble"], "k", "N")
         self.cat = d["fits"]["copy"]            # a, b (per byte)
         self.h2d_bw = d["h2d_pinned_Bps"]
         self.h2d_lat = d["h2d_latency_s"]
         self.nvme_bw = d["nvme_read_Bps"]
 
     def prefill(self, n, p):
-        a, b, c, e = self.pf
-        return a + b * n + c * n * p + e * n * n
+        return _interp2(self.pf_grid, p, n)
 
     def compile(self, n):
         a, b = self.cp
@@ -105,8 +139,7 @@ class Cost:
         return sum(self.compile(n) for n in ns)
 
     def assemble(self, k, ntok):
-        a, b, c = self.asm
-        return a + b * k + c * ntok
+        return _interp2(self.asm_grid, k, ntok)
 
     def copy(self, nbytes):
         a, b = self.cat

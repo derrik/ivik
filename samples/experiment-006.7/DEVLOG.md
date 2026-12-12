@@ -135,3 +135,27 @@ point contrasts with text:
   likely to pass the −0.05 margin.
 - The held-out widths stay 6, 24 and 48 as planned. The decision rule
   reports the largest width that is both reliable and efficient.
+
+## 2026-12-11 17:05 — cost model: interpolation replaces parametric fits
+
+The phase-2 cost model (`runs/phase2/costmodel.json`) shows that two of
+the parametric fits are inadequate:
+
+| fit | median rel. error | max rel. error | failure |
+|---|---|---|---|
+| prefill `a + b·n + c·n·p + e·n²` | 8.8% | 52% | small `n` after a long prefix under-predicted by ~50% (favours radix hits); long cold prefill over-predicted by 28% (penalises text) |
+| assembly `a + b·k + c·N` | 21% | 172% | negative at `k = 6` |
+
+**Change, made before any held-out trace or cost model exists:**
+`reuse.Cost.prefill` and `reuse.Cost.assemble` now interpolate the
+measured grid. They are piecewise-linear in `n` (or `N`) within each
+measured `p` (or `k`) row, then linear across rows, with linear
+extrapolation and a floor of 1% of the nearest measurement. On the grid
+they reproduce the measurements exactly.
+- Compile (4% max error), batched compile (9%), copy (4%) and
+  host-to-device (1%) keep their fits.
+- `realrun.py` uses the same `Cost`, so the real-run validation (V4)
+  tests the interpolated model.
+- The parametric fits stay in `costmodel.json` and are reported only.
+- `phase2/code.sha256` was taken before this change. Its `reuse.py`
+  digest is superseded by `phase2/code-at-realrun.sha256`.
