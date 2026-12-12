@@ -13,7 +13,10 @@ least squares over the measured grid, and the residuals are reported.
 | compile_batched | ``Compiler.compile_docs``, batch 16, ``n`` total tokens | ``a + b·n`` per batch call |
 | assemble | ``Engine.assemble_at`` for ``k`` artifacts with ``N`` tokens in total | ``a + b·k + c·N`` |
 | copy | building a DynamicCache from a KV list (torch.cat copy) | ``a + b·bytes`` |
-| h2d | pinned host → GPU ``copy_`` | latency + bytes/bandwidth |
+| h2d | pinned host → GPU ``copy_`` of one buffer | latency + bytes/bandwidth |
+| promote | one cached item (36 layers × K, V) pinned host → GPU | ``a + b·bytes`` per item |
+| demote_pin | one item GPU → host with ``pin_memory()`` (as ``realrun.py``) | ``a + b·bytes`` per item |
+| demote_prealloc | one item GPU → preallocated pinned host buffers | ``a + b·bytes`` per item |
 | nvme | read of a fresh file after ``posix_fadvise(DONTNEED)`` | bytes/bandwidth |
 """
 
@@ -86,11 +89,15 @@ def main():
     comp = ifaces.load(e, "modular", args.compiler).c
     R = args.repeats
     raw = {"prefill": [], "compile": [], "compile_batched": [],
-           "assemble": [], "copy": [], "h2d": []}
+           "assemble": [], "copy": [], "h2d": [], "promote": [],
+           "demote_pin": [], "demote_prealloc": []}
     vocab = e.model.config.vocab_size
 
     # prefill(n | p)
-    for p in ((0, 64) if Q else (0, 256, 1024, 2048, 4096, 8192)):
+    # p = header length is measured: any cached prefix switches the
+    # attention path, so interpolating from p = 0 is wrong.
+    HP = len(e.layout.header_ids)
+    for p in ((0, HP, 64) if Q else (0, HP, 256, 1024, 2048, 4096, 8192)):
         past = None
         if p:
             ids = torch.randint(100, vocab - 100, (p,)).tolist()
@@ -152,6 +159,40 @@ def main():
             lambda: d.copy_(h, non_blocking=False), R)})
         del h, d
 
+    # Moving one cached item (36 layers of K and V for n tokens), as the
+    # real-run validator does: promote = pinned host -> GPU per tensor;
+    # demote_pin = .to("cpu").pin_memory() (allocation included);
+    # demote_prealloc = copy into preallocated pinned buffers.
+    if args.device != "cpu":
+        layers = e.model.config.num_hidden_layers
+        heads = e.model.config.num_key_value_heads
+        hd = e.model.config.head_dim
+        for n in ((16, 64) if Q else (16, 64, 256, 1024, 2048)):
+            kv = [(torch.randn(1, heads, n, hd, dtype=torch.bfloat16,
+                               device=e.device),
+                   torch.randn(1, heads, n, hd, dtype=torch.bfloat16,
+                               device=e.device)) for _ in range(layers)]
+            nbytes = sum(k.numel() * 2 * 2 for k, _ in kv)
+            host = [(k.to("cpu").pin_memory(), v.to("cpu").pin_memory())
+                    for k, v in kv]
+            raw["promote"].append({"bytes": nbytes, "items": 1, "s": timed(
+                lambda: [(k.to(e.device, non_blocking=True),
+                          v.to(e.device, non_blocking=True))
+                         for k, v in host], R)})
+            raw["demote_pin"].append({"bytes": nbytes, "items": 1,
+                                      "s": timed(lambda: [
+                                          (k.to("cpu").pin_memory(),
+                                           v.to("cpu").pin_memory())
+                                          for k, v in kv], R)})
+            raw["demote_prealloc"].append({"bytes": nbytes, "items": 1,
+                                           "s": timed(lambda: [
+                                               (hk.copy_(k), hv.copy_(v))
+                                               for (k, v), (hk, hv)
+                                               in zip(kv, host)], R)})
+            del kv, host
+        torch.cuda.empty_cache()
+    print("moves done", flush=True)
+
     # NVMe read, page cache evicted
     nvme = None
     if args.scratch:
@@ -195,6 +236,11 @@ def main():
     h2d, quality["h2d"] = (lstsq([[1, r["bytes"]] for r in raw["h2d"]],
                                  [r["s"] for r in raw["h2d"]])
                            if raw["h2d"] else ([0.0, 1e-10], {}))
+    for name in ("promote", "demote_pin", "demote_prealloc"):
+        if raw[name]:
+            fits[name], quality[name] = lstsq(
+                [[1, r["bytes"]] for r in raw[name]],
+                [r["s"] for r in raw[name]])
     out = {"raw": raw, "fits": fits, "fit_quality": quality,
            "h2d_latency_s": max(h2d[0], 0.0), "h2d_pinned_Bps": 1 / h2d[1],
            "nvme_read_Bps": nvme, "repeats": R,

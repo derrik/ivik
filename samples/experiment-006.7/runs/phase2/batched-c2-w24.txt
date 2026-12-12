@@ -1,0 +1,19 @@
+seed 1 done 911s
+seed 2 done 1705s
+ACCURACY n=120 symbolic=1.000 c2=0.917 c2b=0.908
+  lookup     n= 12 symbolic=12 c2=11 c2b=11
+  rule       n= 12 symbolic=12 c2=12 c2b=12
+  chain      n= 12 symbolic=12 c2=10 c2b=10
+  join       n= 12 symbolic=12 c2=11 c2b=11
+  reference  n= 12 symbolic=12 c2=12 c2b=12
+  procedure  n= 12 symbolic=12 c2=11 c2b=10
+  conflict   n= 12 symbolic=12 c2=8 c2b=8
+  induction  n= 12 symbolic=12 c2=12 c2b=12
+  aggregate  n= 12 symbolic=12 c2=11 c2b=11
+  revision   n= 12 symbolic=12 c2=12 c2b=12
+COUNTERFACTUAL n=119 follow c2=0.941 c2b=0.908 | original c2=0.000 c2b=0.000
+TIMING c2 ttft_median=22.8ms gen_mean=3.51s kv_len_mean=864
+TIMING c2b ttft_median=22.7ms gen_mean=3.45s kv_len_mean=864
+ARTIFACTS c2 compiles=66 compile_s=1.79 bytes_per_world=163.7MB
+ARTIFACTS c2b compiles=66 compile_s=0.48 bytes_per_world=163.7MB
+BACKBONE unchanged=True

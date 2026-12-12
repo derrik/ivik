@@ -146,7 +146,21 @@ class Cost:
         return a + b * nbytes
 
     def h2d(self, nbytes):
+        """Bring one cached item to the GPU (per-item fit if measured)."""
+        f = self.d["fits"].get("promote")
+        if f:
+            return f[0] + f[1] * nbytes
         return self.h2d_lat + nbytes / self.h2d_bw
+
+    def demote(self, items, nbytes, copy):
+        """GPU -> host copies of ``items`` evicted items. ``hf`` mode
+        allocates pinned memory per item, as realrun.py does; ``paged``
+        mode copies into a preallocated pinned pool."""
+        f = self.d["fits"].get("demote_pin" if copy == "hf"
+                               else "demote_prealloc")
+        if f:
+            return f[0] * items + f[1] * nbytes
+        return self.h2d(nbytes)
 
     def fetch(self, nbytes, store):
         """Store → GPU."""
@@ -195,6 +209,7 @@ class Tiers:
             if (tier == "gpu" and self.budget["host"] > 0
                     and size <= self.budget["host"]):
                 self.stats["demoted_bytes"] += size
+                self.stats["demoted"] += 1
                 self.t["host"][victim] = size
                 self.used["host"] += size
                 self.moved(victim, "gpu", "host")
@@ -455,6 +470,7 @@ def simulate(cost, stream, arm, gpu, host, store=None, prewarm=False,
     times = []
     for q in stream:
         demoted = tiers.stats["demoted_bytes"]
+        demoted_n = tiers.stats["demoted"]
         if arm == "text":
             t = arm_text(cost, q, tiers, opts)
         elif arm == "exact":
@@ -464,7 +480,9 @@ def simulate(cost, stream, arm, gpu, host, store=None, prewarm=False,
         else:
             t = arm_modular(cost, q, tiers, opts)
         if tiers.stats["demoted_bytes"] > demoted:   # GPU -> host copies
-            t += cost.h2d(tiers.stats["demoted_bytes"] - demoted)
+            t += cost.demote(tiers.stats["demoted"] - demoted_n,
+                             tiers.stats["demoted_bytes"] - demoted,
+                             opts["copy"])
         times.append(t)
     times_sorted = sorted(times)
     return {"arm": arm, "queries": len(times), "total_s": sum(times),

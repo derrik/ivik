@@ -244,3 +244,70 @@ phase 2b):
 
 C0 at width 48 is dropped: C0 is not selected and already fails at
 width 24.
+
+## 2026-12-11 19:15 — phase 2 results; the simulator fails validation and is revised
+
+**Batched compile, C2, dev 1-2, width 24.** Answers agree on 118/120
+and CF on 114/119, 0.971 overall. That is below 0.98, so widths 6 and
+48 were not run (phase2r rule). **Batched compilation is not used in
+the held-out cost model.** Modular is charged sequential per-document
+compiles.
+
+**Canonical order, text, dev 1-4.** Sorting the documents does not cost
+text accuracy:
+
+| width | accuracy (retrieval → canonical) | CF follow (retrieval → canonical) |
+|---|---|---|
+| 6 | 0.988 → 0.992 | 0.987 → 0.996 |
+| 24 | 0.954 → 0.971 | 0.933 → 0.971 |
+| 48 | 0.958 → 0.967 | 0.941 → 0.962 |
+
+The canonical-order radix controls are therefore admissible as
+accuracy-neutral.
+
+**Real-run validation (dev trace, bm25 w24 sessions, 200 queries,
+GPU 1 GB / host 4 GB): FAIL.**
+
+| arm | real | sim (hf) | sim/real |
+|---|---|---|---|
+| text | 45.59 s | 44.01 | 0.965 |
+| exact | 46.33 | 40.22 | 0.868 |
+| radix | 58.71 | 40.67 | **0.693** |
+| radix-canon-pop | 43.70 | 32.32 | **0.740** |
+| modular | 28.24 | 22.70 | **0.804** |
+
+Batched modular gave 21.22 vs 15.58 s (0.734); it is not used.
+
+**Diagnosis** (component profile of the same stream,
+`scratchpad/prof.py`; tokenization took ≤ 0.27 s per arm and is not
+the cause):
+1. **Prefill after any cached prefix is slower than the grid implied.**
+   Radix encodes the missing documents after the 36-token header, and
+   took 40.0 s against 33.6 s for exact's whole-bundle prefills with
+   the same number of tokens. The grid measured p = 0 and then
+   p = 256 (n = 2048: 218 → 271 ms). Interpolating for p = 36 assumed
+   most of that step was absent, but HF changes attention path as soon
+   as a cache is present.
+2. **Moves have a per-item cost.** Each item is 72 tensors, and
+   demotion allocates pinned memory. The real time in `Store.moved`
+   against the simulator's bandwidth-only charge:
+
+   | arm | moves | real | charged |
+   |---|---|---|---|
+   | radix | 12,205 | 11.4 s | 2.4 s |
+   | exact | 517 | 6.9 s | 2.5 s |
+   | modular | 7,176 | 6.1 s | 1.7 s |
+
+   A microbenchmark gives demotion with `pin_memory()` at about 2× a
+   copy into preallocated pinned buffers, plus about 0.5-1 ms per item.
+
+**Revision** (PLAN.md: "the model is revised before held-out"):
+- `costmodel.py` adds a prefill row at p = header length, and per-item
+  `promote`, `demote_pin` and `demote_prealloc` fits.
+- `reuse.Cost.h2d` uses the per-item promote fit.
+- Demotion is charged per item and per byte: `demote_pin` in `hf` mode
+  (as realrun.py executes), `demote_prealloc` in `paged` mode (a
+  preallocated pool, as a serving engine would use). This is
+  conservative for modular, which moves more, smaller items.
+- The revision is re-measured (`costmodel-v2.json`) and re-validated
+  (`realrun-v2.json`) by `scripts/phase2v.sh`.
