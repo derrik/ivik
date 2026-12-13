@@ -630,7 +630,9 @@ Follow-up 006.7 retrained the compiler with the header bug fixed, on
 (−0.075). On realistic IVIK retrieval streams it was not efficient
 against radix prefix caching with bounded memory (E1 4/12, E2 8/12, E3
 1/12). By the preregistered rule, integration is not justified. See
-`samples/experiment-006.7/RESULTS.md`.
+`samples/experiment-006.7/RESULTS.md`. The neural-memory line (006–006.7)
+is closed without product integration; findings and limitations are
+collected in `docs/neural-memory-closeout.md`.
 
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]
