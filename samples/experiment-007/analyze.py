@@ -36,8 +36,8 @@ sys.path.insert(0, HERE)
 import suite  # noqa: E402
 from mechanisms import CAPABILITIES, key  # noqa: E402
 
-READERS = ("L0", "L1", "H-light", "H-full", "D-ext", "D-oracle")
-CITING = ("L1", "H-light", "H-full", "D-ext", "D-oracle")
+READERS = ("L0", "L1", "H-light", "H-full", "D-ext", "D-ext-qp", "D-oracle")
+CITING = ("L1", "H-light", "H-full", "D-ext", "D-ext-qp", "D-oracle")
 ANSWERING = ("known", "inferred")
 REPS = 5000
 
@@ -46,9 +46,10 @@ def accepted(value, gold):
     if value is None:
         return False
     vk = key(value)
+    head = key(value.split(",")[0].split(" (")[0])
     for a in gold["accepted"]:
         ak = key(a)
-        if vk == ak:
+        if vk == ak or head == ak:
             return True
         if re.search(r"(^|\W)%s($|\W)" % re.escape(ak), vk) and \
                 len(vk.split()) <= len(ak.split()) + 2:
@@ -92,7 +93,7 @@ def score(item, out, cited=None):
 
 
 def cited_of(row_c, mech, item, years):
-    if mech in ("D-ext", "D-oracle"):
+    if mech in ("D-ext", "D-ext-qp", "D-oracle"):
         spans = row_c[mech]["spans"]
     elif mech in row_c.get("cited_spans", {}):
         spans = row_c["cited_spans"][mech]
@@ -174,7 +175,8 @@ def analyze(run):
         validation["generated"] += val["generated"]
         validation["dropped"] += len(val["validator_dropped"])
         for cond in conds:
-            mechs = READERS if cond != "store" else ("D-ext", "D-oracle")
+            mechs = READERS if cond != "store" else ("D-ext", "D-ext-qp",
+                                                     "D-oracle")
             for mech in mechs:
                 scored, cells, decision_by_id = [], {}, {}
                 for row in rows:
@@ -189,7 +191,8 @@ def analyze(run):
                     decision_by_id[item["id"]] = s["decision"]
                     if mech == "L1" and cond in calib and s["conf"] is not None:
                         calib[cond].append((s["conf"], bool(
-                            s["status"] and s["decision"]), item["cell"]))
+                            s["status"] and s["decision"]), item["cell"],
+                            name))
                     if mech in ("H-light", "H-full") and cond != "store":
                         g = rc[mech].get("gate", "")
                         gates.setdefault((cond, mech, g, item["gold"]["status"]
@@ -277,13 +280,18 @@ def analyze(run):
             contrast("Hlight-L1@" + c, c, "H-light", c, "L1", k)
             contrast("Hfull-L1@" + c, c, "H-full", c, "L1", k)
             contrast("Dext-L1@" + c, c, "D-ext", c, "L1", k)
+            contrast("Dextqp-L1@" + c, c, "D-ext-qp", c, "L1", k)
+            contrast("Dext-Dextqp@" + c, c, "D-ext", c, "D-ext-qp", k)
             contrast("Doracle-Dext@" + c, c, "D-oracle", c, "D-ext", k)
             contrast("Hfull-Dext@" + c, c, "H-full", c, "D-ext", k)
         for m in READERS:
             contrast("package-retrieved/" + m, "package", m, "retrieved", m, k)
     for c, pts in calib.items():
-        pc = [(conf, y) for conf, y, _ in pts]
-        acc = [(conf, y) for conf, y, _ in pts]
+        pc = [(conf, y) for conf, y, _, _ in pts]
+        acc = pc
+        names = sorted({w for _, _, _, w in pts})
+        per_w = {w: [(conf, y) for conf, y, _, ww in pts if ww == w]
+                 for w in names}
         summary["calibration"][c] = {
             "n": len(pc), "ece": ece(pc), "auroc": auroc(pc),
             "brier": statistics.mean((conf - y) ** 2 for conf, y in pc)
@@ -291,8 +299,10 @@ def analyze(run):
             "mean_confidence": statistics.mean(x for x, _ in pc) if pc else None,
             "accuracy": statistics.mean(y for _, y in acc) if acc else None,
             "by_cell_mean_conf": {cell: statistics.mean(
-                conf for conf, _, cc in pts if cc == cell)
-                for cell in sorted({cc for _, _, cc in pts})}}
+                conf for conf, _, cc, _ in pts if cc == cell)
+                for cell in sorted({cc for _, _, cc, _ in pts})},
+            "auroc_worlds": boot([auroc(v) for v in per_w.values()]),
+            "ece_worlds": boot([ece(v) for v in per_w.values()])}
     summary["retrieval"] = {
         "complete": boot(retrieval["complete"]),
         "decision_by_complete": {"%s|%s" % (m, f): {
@@ -300,7 +310,81 @@ def analyze(run):
             "rate": v[0] / v[1] if v[1] else None}
             for (m, f), v in retrieval["by_complete"].items()}}
     summary["gates"] = {"%s|%s|%s|%s" % k: v for k, v in sorted(gates.items())}
+    summary["cell_counts"] = {}
+    for name, by_id, _, _ in worlds:
+        for item in by_id.values():
+            summary["cell_counts"][item["cell"]] = \
+                summary["cell_counts"].get(item["cell"], 0) + 1
+    summary["verdicts"] = verdicts(summary)
     return summary
+
+
+def _lo(b):
+    return b["ci95"][0] if b and b.get("ci95") else None
+
+
+def _hi(b):
+    return b["ci95"][1] if b and b.get("ci95") else None
+
+
+def verdicts(s):
+    """Preregistered decision rules (PREREGISTRATION.md section 4)."""
+    out = {}
+    m, c = s["metrics"], s["contrasts"]
+
+    def above(b, x=0.0):
+        lo = _lo(b)
+        return lo is not None and lo > x
+
+    def below(b, x=0.0):
+        hi = _hi(b)
+        return hi is not None and hi < x
+
+    def rule(name, supported, refuted, detail):
+        out[name] = {"verdict": "supported" if supported else
+                     ("not supported" if refuted else "inconclusive"),
+                     "detail": detail}
+    p = "package"
+    b = m[p]["L0"]["unsupported"]
+    rule("H1 retrieval-held-constant unsupported answers (L0 > 0)",
+         above(b), _hi(b) is not None and _hi(b) <= 0.0, fmt(b))
+    du, dd = c["L1-L0@package:unsupported"], c["L1-L0@package:decision"]
+    rule("H2 epistemic contract (L1 vs L0): fewer unsupported, better decisions",
+         below(du) and above(dd), above(du, -1e-12) or below(dd, 1e-12),
+         "unsupported %s; decision %s" % (fmt(du), fmt(dd)))
+    du, dd = c["Dext-L1@package:unsupported"], c["Dext-L1@package:decision"]
+    rule("H3 deterministic contract over extracted ledger beats L1",
+         above(dd) and _hi(du) is not None and _hi(du) <= 0.0,
+         below(dd), "decision %s; unsupported %s" % (fmt(dd), fmt(du)))
+    du = c["Hfull-L1@package:unsupported"]
+    oa = m[p]["H-full"]["over_abstention"]
+    rule("H4 hybrid verification removes L1's unsupported answers",
+         below(du), above(du, -1e-12),
+         "unsupported %s; H-full over-abstention %s" % (fmt(du), fmt(oa)))
+    au = s["calibration"]["package"]["auroc_worlds"]
+    rule("H5 L1 confidence discriminates correct from incorrect (AUROC > 0.5)",
+         above(au, 0.5), below(au, 0.5) or (_hi(au) is not None and
+                                             _hi(au) < 0.6),
+         "AUROC %s; ECE %s" % (fmt(au), fmt(
+             s["calibration"]["package"]["ece_worlds"])))
+    du, dd = c["Dextqp-L1@package:unsupported"], c["Dextqp-L1@package:decision"]
+    rule("H3b (secondary) as H3 with the question parsed by the LLM (D-ext-qp)",
+         above(dd) and _hi(du) is not None and _hi(du) <= 0.0,
+         below(dd), "decision %s; unsupported %s" % (fmt(dd), fmt(du)))
+    b = m["retrieved"]["D-oracle"]["unsupported"]
+    rule("H6 incomplete retrieval yields unsupported answers under perfect "
+         "reasoning (D-oracle, retrieved)", above(b), _hi(b) == 0.0, fmt(b))
+    caps = {}
+    for cap in CAPABILITIES:
+        for mech in ("D-ext", "D-oracle"):
+            for cond in ("package", "store"):
+                d = s["ablations"][cond][mech][cap]
+                nec = above(d["unsupported"]["delta_vs_full"]) or below(
+                    d["decision"]["delta_vs_full"])
+                caps.setdefault(cap, {})["%s/%s" % (cond, mech)] = nec
+    out["H7 capability necessity (ablation raises unsupported or lowers "
+        "decision, CI excludes 0)"] = caps
+    return out
 
 
 _YEARS = {}
@@ -380,6 +464,10 @@ def report(s):
         lines.append("   conf by cell: %s" % json.dumps(
             {k: round(x, 2) for k, x in v["by_cell_mean_conf"].items()}))
     lines.append("")
+    for c, v in s["calibration"].items():
+        lines.append("   %s AUROC (worlds) %s  ECE (worlds) %s" % (
+            c, fmt(v["auroc_worlds"]), fmt(v["ece_worlds"])))
+    lines.append("")
     lines.append("== retrieval: complete %s" % fmt(s["retrieval"]["complete"]))
     for k, v in sorted(s["retrieval"]["decision_by_complete"].items()):
         lines.append("   %-22s %s/%s = %s" % (k, v["correct"], v["n"],
@@ -389,6 +477,16 @@ def report(s):
     lines.append("== hybrid gates (cond|mech|gate|gold answering): count")
     for k, v in s["gates"].items():
         lines.append("   %s: %d" % (k, v))
+    lines.append("")
+    lines.append("== cell counts: %s" % json.dumps(s["cell_counts"]))
+    lines.append("== preregistered verdicts")
+    for k, v in s["verdicts"].items():
+        if "verdict" in v:
+            lines.append("%s: %s  (%s)" % (k, v["verdict"].upper(), v["detail"]))
+        else:
+            lines.append(k)
+            for cap, d in v.items():
+                lines.append("   %-13s %s" % (cap, json.dumps(d)))
     return "\n".join(lines)
 
 

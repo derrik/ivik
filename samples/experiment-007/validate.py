@@ -83,8 +83,12 @@ def _sentence_time(text, doc_year):
 
 
 class TextGold:
-    def __init__(self, view, hedges):
+    def __init__(self, view, hedges, delivered=None, entities=None):
+        """``delivered``: the document names the reader receives; only they
+        count. ``entities``: id -> {name, aliases}, for the alias rule."""
         self.v = view
+        self.delivered = set(view.docs) if delivered is None else set(delivered)
+        self.entities = entities or {}
         self.hedges = [h.split("{c}")[0].strip() for h in hedges]
         self.claims_by_sp = {}
         for c in view.claims.values():
@@ -98,6 +102,33 @@ class TextGold:
         doc = self.v.docs[e["document"]]
         line = doc.lines[e["line"] - 1]
         return line[e["start"]:e["end"]]
+
+    def _names_linked(self, e, t):
+        """An entity that its document names only by an alias is usable only
+        if a delivered document visible at ``t`` has a sentence naming both
+        the entity and that alias."""
+        c = self.v.claims[e["claim_id"]]
+        text = "\n".join(self.v.docs[e["document"]].lines)
+        for ent in (c["subject"], c["object"]):
+            info = self.entities.get(ent)
+            if not info or info["name"] in text:
+                continue
+            for alias in info["aliases"]:
+                if alias in text and not self._alias_stated(
+                        info["name"], alias, t):
+                    return False
+        return True
+
+    def _alias_stated(self, name, alias, t):
+        for n in self.delivered:
+            doc = self.v.docs.get(n)
+            if doc is None or _doc_year(doc) > t:
+                continue
+            for line in doc.lines[2:]:
+                for sentence in re.split(r"(?<=[.!?]) ", line):
+                    if name in sentence and alias in sentence:
+                        return True
+        return False
 
     def _modality(self, e):
         """Hedging is read from the text: a sentence is hedged iff it opens
@@ -123,8 +154,12 @@ class TextGold:
             denied = False
             est = []
             for items in groups.values():
+                if not all(e["document"] in self.delivered for e in items):
+                    continue
                 years = [_doc_year(self.v.docs[e["document"]]) for e in items]
                 if max(years) > t:
+                    continue
+                if not all(self._names_linked(e, t) for e in items):
                     continue
                 seen = True
                 mods = [self._modality(e) for e in items]
@@ -172,7 +207,8 @@ class TextGold:
 
 def check(world, item, view_cls, hedges, name_of):
     """True if the text-derived status and value equal the item's gold."""
-    tg = TextGold(view_cls(world, item["edits"]), hedges)
+    tg = TextGold(view_cls(world, item["edits"]), hedges, item["docs"],
+                  world.entities)
     status, value = tg.item(item["query"], item["as_of"])
     gold = item["gold"]
     got = None if value is None else name_of(value)

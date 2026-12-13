@@ -75,6 +75,7 @@ output. Every reply is cached by request.
 | D-ext | hybrid (extract → reason) | The same contract over a ledger extracted by the frozen 005G.2 extractor (prompt v4, unchanged) |
 | H-light | hybrid (reason → check) | L1's answer is kept only if it cites a delivered, visible sentence containing the answer |
 | H-full | hybrid (reason → verify) | H-light, and the answer must equal D-ext's answer. Otherwise D-ext's status, or uncertain |
+| D-ext-qp | hybrid (parse → extract → reason) | D-ext with the question parsed by the LLM instead of the template grammar (added during development) |
 
 D uses a deterministic question grammar (the v4 templates). Its coverage
 is reported. Held-out questions use the same templates, so grammar

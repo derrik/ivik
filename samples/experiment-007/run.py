@@ -38,6 +38,7 @@ def sha(obj):
 
 def prompt_digests():
     return {"l0_system": sha(SYSTEM_PROMPT), "l1_system": sha(M.L1_SYSTEM),
+            "qp_system": sha(M.QP_SYSTEM), "qp_schema": sha(M.QP_SCHEMA),
             "l1_schema": sha(M.L1_SCHEMA), "l0_schema": sha(M.L0_SCHEMA),
             "extract": xschema.prompt_sha256(),
             "extract_version": xschema.PROMPT_VERSION}
@@ -48,6 +49,9 @@ def mock_reply(request):
     if request["schema"] is M.L1_SCHEMA or "check" in json.dumps(request["schema"]):
         return json.dumps({"check": "", "status": "unknown", "answer": None,
                            "citations": [], "confidence": 0.5})
+    if "relations" in json.dumps(request["schema"]):
+        return json.dumps({"subject": "x", "relations": ["lives_in"],
+                           "premise": None})
     if "claims" in json.dumps(request["schema"]):
         return json.dumps({"claims": []})
     return json.dumps({"status": "abstain", "value": None})
@@ -122,6 +126,8 @@ def prefetch(world, items, client, cache, log):
             r1 = client.request(M.L1_SYSTEM, M.l1_user(item, text),
                                 M.L1_SCHEMA, M.L1_MAX_TOKENS)
             todo.setdefault(request_key(r0), ("read-l0", r0))
+            rq = M.qp_request(client, item)
+            todo.setdefault(request_key(rq), ("parse", rq))
             todo.setdefault(request_key(r1), ("read-l1", r1))
     pending = [(role, req) for role, req in todo.values()
                if cache.get(role, req) is None]
@@ -164,6 +170,7 @@ def run_world(split, seed, out_dir, client, cache, log):
         view = suite.View(world, item["edits"])
         years = dict(view.years)
         query = M.parse_question(item["question"])
+        query_llm = M.parse_question_llm(client, cache, item)
         kd = key_docs(world, item)
         # the store: extracted ledger over the whole (edited) corpus
         skey = json.dumps(item["edits"], sort_keys=True)
@@ -175,10 +182,12 @@ def run_world(split, seed, out_dir, client, cache, log):
         store_ext, store_or = store_cache[skey]
         row = {"id": item["id"], "cell": item["cell"], "world": "%s-%d" % (
             split, seed), "parsed": query is not None, "key_docs": kd,
+            "query_llm": query_llm,
             "conditions": {}}
         row["conditions"]["store"] = {
             "D-ext": d_row(M.d_answer(store_ext, query, item["as_of"])),
             "D-oracle": d_row(M.d_answer(store_or, query, item["as_of"])),
+            "D-ext-qp": d_row(M.d_answer(store_ext, query_llm, item["as_of"])),
             "ablations": {cap: {
                 "D-ext": d_row(M.d_answer(store_ext, query, item["as_of"],
                                           dict(M.FULL, **{cap: False}))),
@@ -220,6 +229,8 @@ def run_world(split, seed, out_dir, client, cache, log):
                 "L0": strip(l0), "L1": strip(l1), "H-light": strip(light),
                 "H-full": strip(full), "D-ext": d_row(d_ext),
                 "D-oracle": d_row(d_or), "cited_spans": cited,
+                "D-ext-qp": d_row(M.d_answer(led_ext, query_llm,
+                                             item["as_of"])),
                 "ablations": abl}
         rows.append(row)
         with open(path, "a" if n else "w") as h:

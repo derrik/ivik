@@ -146,6 +146,17 @@ class Assertion:
         self.spans = [tuple(s) for s in spans]
 
 
+# extractor predicate -> (subject type, object type) used to type names
+_TYPES = {"controlled_by": ("settlement", "faction"),
+          "led_by": ("faction", "person"), "located_in": ("institution",
+                                                          "settlement"),
+          "sponsored_by": ("expedition", "institution"),
+          "discovered": ("expedition", "planet"),
+          "located_on": ("settlement", "planet"),
+          "in_system": ("planet", "system"), "lives_in": ("person", "settlement"),
+          "born_in": ("person", "settlement")}
+
+
 class Ledger:
     def __init__(self, assertions, aliases=()):
         self.canon = {}
@@ -157,6 +168,31 @@ class Ledger:
             a.okey = self.canon.get(a.okey, a.okey)
             self.by_sp.setdefault((a.subject, a.predicate), []).append(a)
         self.size = len(assertions)
+        # names typed by the predicates they occur with
+        self.types = {}
+        for a in assertions:
+            st, ot = _TYPES.get(a.predicate, (None, None))
+            if st:
+                self.types.setdefault(a.subject, set()).add(st)
+            if ot:
+                self.types.setdefault(a.okey, set()).add(ot)
+        # v4 splits membership by object type; the 005G.2 ontology has one
+        # member_of. Split it here by the object's inferred type.
+        split = {}
+        for (s, p), items in self.by_sp.items():
+            if p != "member_of":
+                continue
+            for a in items:
+                t = self.types.get(a.okey, set())
+                if "institution" in t:
+                    split.setdefault((s, "member_of_institution"), []).append(a)
+                elif "expedition" in t:
+                    split.setdefault((s, "expedition_member"), []).append(a)
+                else:
+                    split.setdefault((s, "member_of"), []).append(a)
+        for (s, p) in [k for k in self.by_sp if k[1] == "member_of"]:
+            del self.by_sp[(s, p)]
+        self.by_sp.update(split)
 
     def k(self, name):
         kk = key(name)
@@ -452,3 +488,83 @@ def retrieve(view, item, k=RETRIEVE_K):
     scores = bm25_scores(item["question"], texts, texts)
     order = sorted(range(len(names)), key=lambda i: (-scores[i], names[i]))
     return [names[i] for i in order[:k]]
+
+
+# -- LLM question parsing (D-ext-qp) ------------------------------------------
+QP_PREDICATES = {
+    "lives_in": "settlement where a person lives",
+    "born_in": "settlement where a person was born",
+    "occupation": "a person's trade or work",
+    "holds_office": "an office or title a person holds",
+    "member_of": "the faction a person belongs to",
+    "member_of_institution": "the institution a person is a member of",
+    "led_by": "the person who leads a faction",
+    "controlled_by": "the faction that controls a settlement or planet",
+    "located_on": "the planet a settlement is on",
+    "located_in": "the settlement an institution is in",
+    "in_system": "the star system a planet belongs to",
+    "climate": "a planet's climate",
+    "settlement_kind": "what kind of settlement it is",
+    "star": "the kind of star of a star system",
+    "sponsored_by": "the institution that sponsored an expedition",
+    "discovered": "the planet an expedition discovered",
+}
+QP_SYSTEM = (
+    "You turn one question about a fictional setting into a structured "
+    "query. Do not answer it. Relations (subject -> object):\n" + "\n".join(
+        "- %s: %s" % kv for kv in QP_PREDICATES.items()) + "\n"
+    "A question asks for the object at the end of a chain of relations "
+    "that starts from a named entity: give that entity's full name as "
+    "written (without a leading 'the') as subject and the relations in "
+    "order as relations. Example: 'Who leads the faction controlling "
+    "Brimmor?' -> subject Brimmor, relations [controlled_by, led_by]. If "
+    "the question takes a relation for granted ('..., where X lives', "
+    "'since X belongs to V', 'V, the leader of X'), give it as premise: "
+    "subject X, relation, and the value V it assumes; the chain then "
+    "starts from V. Otherwise premise is null.")
+QP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "subject": {"type": "string"},
+        "relations": {"type": "array", "items": {
+            "type": "string", "enum": list(QP_PREDICATES)}},
+        "premise": {"anyOf": [{"type": "null"}, {
+            "type": "object",
+            "properties": {"subject": {"type": "string"},
+                           "relation": {"type": "string",
+                                        "enum": list(QP_PREDICATES)},
+                           "value": {"type": "string"}},
+            "required": ["subject", "relation", "value"],
+            "additionalProperties": False}]},
+    },
+    "required": ["subject", "relations", "premise"],
+    "additionalProperties": False,
+}
+QP_MAX_TOKENS = 200
+
+
+def qp_request(client, item):
+    return client.request(QP_SYSTEM, "Question: %s" % item["question"],
+                          QP_SCHEMA, QP_MAX_TOKENS)
+
+
+def parse_question_llm(client, cache, item):
+    """Query dict from the LLM's parse, or None."""
+    reply, _ = cached_call(cache, "parse", client, qp_request(client, item))
+    try:
+        data = json.loads(reply.get("text") or "")
+        rels = [r for r in data["relations"] if r in QP_PREDICATES]
+        if not rels or not isinstance(data["subject"], str):
+            return None
+        pre = data.get("premise")
+        if pre:
+            if len(rels) == 2 and rels[0] == pre.get("relation"):
+                rels = rels[1:]          # premise relation repeated
+            if len(rels) != 1:
+                return None
+            return {"kind": "premise", "subject": pre["subject"],
+                    "predicate": pre["relation"], "presumed": pre["value"],
+                    "downstream": rels[0]}
+        return {"kind": "chain", "subject": data["subject"], "preds": rels}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None

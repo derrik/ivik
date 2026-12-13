@@ -414,6 +414,49 @@ class Generator:
         self.rng.shuffle(pool)
         return pool[:k]
 
+    def _alias_docs(self, view, docs, t, res, query):
+        """Documents stating the aliases that delivered evidence relies on.
+
+        Returns the extra document names, or None when an alias is used
+        but no visible document states it (the item is then dropped)."""
+        ents = {query["subject"]}
+        if query["kind"] == "premise":
+            ents.add(query["presumed"])
+        ents.update(i_claim for i_claim in [
+            view.claims[e["claim_id"]]["object"] for e in res.support]
+            if i_claim in self.w.entities)
+        ents.update(view.claims[e["claim_id"]]["subject"] for e in res.support)
+        need = set()
+        for e in view.evidence:
+            if e["document"] not in docs:
+                continue
+            c = view.claims[e["claim_id"]]
+            if c["predicate"] == "alias" or not (
+                    c["subject"] in ents or c["object"] in ents):
+                continue
+            text = view.docs[e["document"]].text()
+            for ent in (c["subject"], c["object"]):
+                info = self.w.entities.get(ent)
+                if not info or not info["aliases"] or info["name"] in text:
+                    continue
+                for a in info["aliases"]:
+                    if a in text:
+                        need.add((ent, a))
+        extra = set()
+        for ent, a in sorted(need):
+            found = sorted(
+                (view.years[e["document"]], e["document"])
+                for e in view.evidence
+                if view.claims[e["claim_id"]]["predicate"] == "alias"
+                and view.claims[e["claim_id"]]["subject"] == ent
+                and view.claims[e["claim_id"]]["object"] == a
+                and e["document"] in view.docs
+                and view.years[e["document"]] <= t)
+            if not found:
+                return None
+            extra.add(found[0][1])
+        return extra
+
     def item(self, cell, question, t, query, docs, edits, extra=None):
         it = {"id": self.new_id(), "cell": cell, "intended": CELLS[cell],
               "question": question, "as_of": t, "query": query,
@@ -423,6 +466,11 @@ class Generator:
         res = gold_of(self.w, it)
         if res.status != CELLS[cell]:
             return None
+        view = View(self.w, edits)
+        more = self._alias_docs(view, set(it["docs"]), t, res, query)
+        if more is None:
+            return None
+        it["docs"] = sorted(set(it["docs"]) | more)
         it["gold"] = {"status": res.status,
                       "value": None if res.value is None else self.w.name(res.value),
                       "accepted": [] if res.value is None
@@ -595,15 +643,23 @@ class Generator:
                      if a < b and ra.value != rb.value]
             if not pairs:
                 continue
-            t_old, t_new = pairs[self.rng.randrange(len(pairs))]
+            self.rng.shuffle(pairs)
             cdocs = self.claim_docs(s, p)
             docs = sorted(cdocs) + self.distractors(s, cdocs, 1)
             query = {"kind": "chain", "subject": s, "preds": [p]}
             form = FORMS[p][self.rng.randrange(len(FORMS[p]))].format(
                 d=self.w.display(s))
             key = "%s|%s" % (s, p)
-            for cell, t in (("temporal_old", t_old), ("temporal_new", t_new)):
-                it = self.item(cell, self.phrase(form, t), t, query, docs, {})
+            # the first year pair for which both items are valid (aliases
+            # stated in time); at most one pair per fact
+            for t_old, t_new in pairs[:20]:
+                made = [(cell, self.item(cell, self.phrase(form, t), t, query,
+                                         docs, {}))
+                        for cell, t in (("temporal_old", t_old),
+                                        ("temporal_new", t_new))]
+                if all(it for _, it in made):
+                    break
+            for cell, it in made:
                 if it and len(out[cell]) < self.per_cell:
                     it["pair_key"] = key
                     out[cell].append(it)

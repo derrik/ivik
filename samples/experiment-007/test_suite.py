@@ -33,7 +33,9 @@ def check(world, item):
 def test_every_cell_filled_and_validated():
     for split, seed in WORLDS:
         world, its, rep = items(split, seed)
-        assert len(its) == 8 * len(suite.CELLS)
+        counts = {c: sum(1 for i in its if i["cell"] == c) for c in suite.CELLS}
+        assert all(1 <= n <= 8 for n in counts.values()), counts
+        assert len(its) >= 7 * len(suite.CELLS)
         assert all(check(world, it) for it in its)
         assert rep["generated"] >= len(its)
 
