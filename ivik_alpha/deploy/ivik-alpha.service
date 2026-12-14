@@ -1,0 +1,22 @@
+[Unit]
+Description=IVIK Alpha memory service (CPU-only, loopback)
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+Environment=PYTHONPATH=@REPO@
+Environment=CUDA_VISIBLE_DEVICES=
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@PYTHON@ -m ivik_alpha.service
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+# Resource budget (spec starting hypotheses): 16 GiB, below-default CPU weight.
+MemoryMax=16G
+CPUWeight=50
+Nice=5
+
+[Install]
+WantedBy=default.target

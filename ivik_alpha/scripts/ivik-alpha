@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Launcher: resolves the repo from this script's real path.
+set -euo pipefail
+here="$(dirname "$(readlink -f "$0")")"
+repo="$(dirname "$(dirname "$here")")"
+py="${IVIK_ALPHA_PYTHON:-$HOME/.local/share/ivik-alpha/venv/bin/python}"
+CUDA_VISIBLE_DEVICES="" PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m ivik_alpha.cli "$@"
