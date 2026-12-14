@@ -83,4 +83,5 @@ reader per study, and no measured calibration.
    mechanism fixed?
 6. Is the reader's stated confidence informative (ECE, AUROC)?
 
-The design is in `samples/experiment-007/PLAN.md`.
+The design is in `samples/experiment-007/PLAN.md`; held-out results are in
+`samples/experiment-007/RESULTS.md`.

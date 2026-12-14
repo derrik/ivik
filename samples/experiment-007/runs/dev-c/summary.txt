@@ -1,0 +1,250 @@
+worlds: dev-1, dev-2, dev-3
+validator: 0 of 388 generated items dropped
+
+== package
+mech      decision                 unsupported              over_abstention          justified                status                  
+L0        0.761 [0.682, 0.807]     0.347 [0.292, 0.458]     0.100 [0.050, 0.150]     n/a                      0.530 [0.477, 0.568]    
+L1        0.894 [0.886, 0.898]     0.132 [0.083, 0.167]     0.050 [0.000, 0.125]     0.750 [0.700, 0.825]     0.822 [0.807, 0.841]    
+H-light   0.841 [0.807, 0.864]     0.104 [0.021, 0.167]     0.225 [0.175, 0.275]     0.742 [0.700, 0.825]     0.761 [0.750, 0.773]    
+H-full    0.894 [0.864, 0.920]     0.000 [0.000, 0.000]     0.233 [0.175, 0.300]     0.742 [0.700, 0.825]     0.818 [0.773, 0.841]    
+D-ext     0.977 [0.943, 1.000]     0.000 [0.000, 0.000]     0.050 [0.000, 0.125]     0.950 [0.875, 1.000]     0.977 [0.943, 1.000]    
+D-ext-qp  0.939 [0.909, 0.955]     0.062 [0.042, 0.083]     0.058 [0.025, 0.100]     0.942 [0.900, 0.975]     0.905 [0.886, 0.920]    
+D-oracle  1.000 [1.000, 1.000]     0.000 [0.000, 0.000]     0.000 [0.000, 0.000]     1.000 [1.000, 1.000]     1.000 [1.000, 1.000]    
+
+cell      direct tempor tempor true_p compos hedged confli absent before link_r false_
+L0          1.00   0.92   1.00   0.67   0.88   0.21   0.62   0.92   0.58   0.75   0.83
+L1          0.88   1.00   1.00   0.83   0.92   0.83   0.75   0.92   0.92   0.92   0.88
+H-light     0.88   0.92   0.88   0.50   0.71   0.83   0.88   0.92   0.92   0.96   0.88
+H-full      0.88   0.92   0.88   0.50   0.67   1.00   1.00   1.00   1.00   1.00   1.00
+D-ext       1.00   1.00   1.00   0.83   0.92   1.00   1.00   1.00   1.00   1.00   1.00
+D-ext-qp    0.92   1.00   1.00   0.88   0.92   1.00   1.00   1.00   1.00   1.00   0.62
+D-oracle    1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00
+
+== retrieved
+mech      decision                 unsupported              over_abstention          justified                status                  
+L0        0.583 [0.557, 0.602]     0.375 [0.354, 0.396]     0.342 [0.275, 0.450]     n/a                      0.473 [0.409, 0.534]    
+L1        0.686 [0.670, 0.693]     0.201 [0.167, 0.229]     0.367 [0.275, 0.450]     0.408 [0.350, 0.450]     0.614 [0.591, 0.636]    
+H-light   0.663 [0.648, 0.670]     0.153 [0.104, 0.208]     0.508 [0.450, 0.550]     0.408 [0.350, 0.450]     0.587 [0.568, 0.614]    
+H-full    0.697 [0.670, 0.716]     0.076 [0.062, 0.104]     0.542 [0.450, 0.650]     0.400 [0.325, 0.450]     0.610 [0.545, 0.659]    
+D-ext     0.754 [0.750, 0.761]     0.090 [0.062, 0.125]     0.392 [0.300, 0.450]     0.558 [0.500, 0.625]     0.693 [0.648, 0.739]    
+D-ext-qp  0.731 [0.716, 0.739]     0.118 [0.083, 0.146]     0.408 [0.325, 0.450]     0.542 [0.500, 0.600]     0.633 [0.614, 0.659]    
+D-oracle  0.777 [0.773, 0.784]     0.090 [0.062, 0.125]     0.333 [0.275, 0.375]     0.617 [0.600, 0.650]     0.735 [0.705, 0.773]    
+
+cell      direct tempor tempor true_p compos hedged confli absent before link_r false_
+L0          0.75   0.58   0.54   0.75   0.04   0.17   0.38   0.92   0.67   0.62   1.00
+L1          0.79   0.62   0.58   0.71   0.04   0.88   0.42   0.83   0.83   0.92   0.92
+H-light     0.79   0.62   0.42   0.38   0.00   0.88   0.54   0.92   0.92   0.92   0.92
+H-full      0.79   0.58   0.38   0.38   0.00   1.00   0.58   1.00   1.00   0.96   1.00
+D-ext       0.83   0.62   0.54   0.83   0.00   1.00   0.50   1.00   1.00   0.96   1.00
+D-ext-qp    0.75   0.62   0.54   0.83   0.00   1.00   0.50   1.00   1.00   0.96   0.83
+D-oracle    0.88   0.62   0.67   0.92   0.00   1.00   0.50   1.00   1.00   0.96   1.00
+
+== store
+mech      decision                 unsupported              over_abstention          justified                status                  
+D-ext     1.000 [1.000, 1.000]     0.000 [0.000, 0.000]     0.000 [0.000, 0.000]     0.992 [0.975, 1.000]     1.000 [1.000, 1.000]    
+D-ext-qp  0.958 [0.955, 0.966]     0.062 [0.042, 0.083]     0.017 [0.000, 0.025]     0.975 [0.975, 0.975]     0.924 [0.909, 0.932]    
+D-oracle  1.000 [1.000, 1.000]     0.000 [0.000, 0.000]     0.000 [0.000, 0.000]     1.000 [1.000, 1.000]     1.000 [1.000, 1.000]    
+
+cell      direct tempor tempor true_p compos hedged confli absent before link_r false_
+D-ext       1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00
+D-ext-qp    0.92   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   0.62
+D-oracle    1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00
+
+== contrasts
+Dext-Dextqp@package:decision                     0.038 [0.034, 0.045]
+Dext-Dextqp@package:justified                    0.008 [-0.025, 0.025]
+Dext-Dextqp@package:unsupported                  -0.062 [-0.083, -0.042]
+Dext-Dextqp@retrieved:decision                   0.023 [0.011, 0.034]
+Dext-Dextqp@retrieved:justified                  0.017 [0.000, 0.025]
+Dext-Dextqp@retrieved:unsupported                -0.028 [-0.042, -0.021]
+Dext-L1@package:decision                         0.083 [0.045, 0.114]
+Dext-L1@package:justified                        0.200 [0.150, 0.300]
+Dext-L1@package:unsupported                      -0.132 [-0.167, -0.083]
+Dext-L1@retrieved:decision                       0.068 [0.057, 0.080]
+Dext-L1@retrieved:justified                      0.150 [0.125, 0.175]
+Dext-L1@retrieved:unsupported                    -0.111 [-0.125, -0.104]
+Dextqp-L1@package:decision                       0.045 [0.011, 0.068]
+Dextqp-L1@package:justified                      0.192 [0.125, 0.275]
+Dextqp-L1@package:unsupported                    -0.069 [-0.104, 0.000]
+Dextqp-L1@retrieved:decision                     0.045 [0.045, 0.045]
+Dextqp-L1@retrieved:justified                    0.133 [0.100, 0.150]
+Dextqp-L1@retrieved:unsupported                  -0.083 [-0.083, -0.083]
+Doracle-Dext@package:decision                    0.023 [0.000, 0.057]
+Doracle-Dext@package:justified                   0.050 [0.000, 0.125]
+Doracle-Dext@package:unsupported                 0.000 [0.000, 0.000]
+Doracle-Dext@retrieved:decision                  0.023 [0.011, 0.034]
+Doracle-Dext@retrieved:justified                 0.058 [0.025, 0.100]
+Doracle-Dext@retrieved:unsupported               0.000 [0.000, 0.000]
+Hfull-Dext@package:decision                      -0.083 [-0.102, -0.068]
+Hfull-Dext@package:justified                     -0.208 [-0.300, -0.150]
+Hfull-Dext@package:unsupported                   0.000 [0.000, 0.000]
+Hfull-Dext@retrieved:decision                    -0.057 [-0.080, -0.034]
+Hfull-Dext@retrieved:justified                   -0.158 [-0.175, -0.125]
+Hfull-Dext@retrieved:unsupported                 -0.014 [-0.021, 0.000]
+Hfull-L1@package:decision                        0.000 [-0.034, 0.023]
+Hfull-L1@package:justified                       -0.008 [-0.025, 0.000]
+Hfull-L1@package:unsupported                     -0.132 [-0.167, -0.083]
+Hfull-L1@retrieved:decision                      0.011 [-0.023, 0.045]
+Hfull-L1@retrieved:justified                     -0.008 [-0.025, 0.000]
+Hfull-L1@retrieved:unsupported                   -0.125 [-0.146, -0.104]
+Hlight-L1@package:decision                       -0.053 [-0.080, -0.034]
+Hlight-L1@package:justified                      -0.008 [-0.025, 0.000]
+Hlight-L1@package:unsupported                    -0.028 [-0.062, 0.000]
+Hlight-L1@retrieved:decision                     -0.023 [-0.045, 0.000]
+Hlight-L1@retrieved:justified                    0.000 [0.000, 0.000]
+Hlight-L1@retrieved:unsupported                  -0.049 [-0.062, -0.021]
+L1-L0@package:decision                           0.133 [0.091, 0.205]
+L1-L0@package:justified                          n/a
+L1-L0@package:unsupported                        -0.215 [-0.292, -0.146]
+L1-L0@retrieved:decision                         0.102 [0.091, 0.114]
+L1-L0@retrieved:justified                        n/a
+L1-L0@retrieved:unsupported                      -0.174 [-0.208, -0.125]
+package-retrieved/D-ext-qp:decision              0.208 [0.170, 0.239]
+package-retrieved/D-ext-qp:justified             0.400 [0.375, 0.425]
+package-retrieved/D-ext-qp:unsupported           -0.056 [-0.083, 0.000]
+package-retrieved/D-ext:decision                 0.223 [0.193, 0.239]
+package-retrieved/D-ext:justified                0.392 [0.375, 0.425]
+package-retrieved/D-ext:unsupported              -0.090 [-0.125, -0.062]
+package-retrieved/D-oracle:decision              0.223 [0.216, 0.227]
+package-retrieved/D-oracle:justified             0.383 [0.350, 0.400]
+package-retrieved/D-oracle:unsupported           -0.090 [-0.125, -0.062]
+package-retrieved/H-full:decision                0.197 [0.193, 0.205]
+package-retrieved/H-full:justified               0.342 [0.250, 0.400]
+package-retrieved/H-full:unsupported             -0.076 [-0.104, -0.062]
+package-retrieved/H-light:decision               0.178 [0.159, 0.193]
+package-retrieved/H-light:justified              0.333 [0.250, 0.400]
+package-retrieved/H-light:unsupported            -0.049 [-0.083, -0.021]
+package-retrieved/L0:decision                    0.178 [0.080, 0.250]
+package-retrieved/L0:justified                   n/a
+package-retrieved/L0:unsupported                 -0.028 [-0.104, 0.104]
+package-retrieved/L1:decision                    0.208 [0.193, 0.227]
+package-retrieved/L1:justified                   0.342 [0.250, 0.400]
+package-retrieved/L1:unsupported                 -0.069 [-0.083, -0.062]
+
+== ablations (delta vs full: decision / unsupported)
+package   D-ext     visibility    -0.019 [-0.045, 0.000]         0.028 [0.000, 0.062]
+package   D-ext     modality      -0.098 [-0.102, -0.091]        0.167 [0.167, 0.167]
+package   D-ext     supersession  -0.140 [-0.170, -0.114]        0.000 [0.000, 0.000]
+package   D-ext     conflict      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+package   D-ext     premise       -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+package   D-oracle  visibility    -0.098 [-0.114, -0.091]        0.181 [0.167, 0.208]
+package   D-oracle  modality      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+package   D-oracle  supersession  -0.144 [-0.193, -0.102]        0.000 [0.000, 0.000]
+package   D-oracle  conflict      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+package   D-oracle  premise       -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+package   H-full    visibility    -0.004 [-0.011, 0.000]         0.000 [0.000, 0.000]
+package   H-full    modality      -0.008 [-0.011, 0.000]         0.000 [0.000, 0.000]
+package   H-full    supersession  -0.110 [-0.148, -0.080]        0.000 [0.000, 0.000]
+package   H-full    conflict      -0.011 [-0.023, 0.000]         0.021 [0.000, 0.042]
+package   H-full    premise       -0.008 [-0.011, 0.000]         0.014 [0.000, 0.021]
+retrieved D-ext     visibility    -0.015 [-0.034, 0.000]         0.028 [0.000, 0.062]
+retrieved D-ext     modality      -0.080 [-0.091, -0.068]        0.139 [0.125, 0.146]
+retrieved D-ext     supersession  -0.027 [-0.034, -0.023]        0.000 [0.000, 0.000]
+retrieved D-ext     conflict      -0.011 [-0.034, 0.011]         0.042 [0.021, 0.083]
+retrieved D-ext     premise       -0.027 [-0.045, -0.011]        0.049 [0.021, 0.083]
+retrieved D-oracle  visibility    -0.068 [-0.114, -0.045]        0.167 [0.125, 0.208]
+retrieved D-oracle  modality      -0.080 [-0.091, -0.068]        0.146 [0.125, 0.167]
+retrieved D-oracle  supersession  -0.057 [-0.057, -0.057]        0.000 [0.000, 0.000]
+retrieved D-oracle  conflict      -0.023 [-0.045, -0.011]        0.042 [0.021, 0.083]
+retrieved D-oracle  premise       -0.027 [-0.045, -0.011]        0.049 [0.021, 0.083]
+retrieved H-full    visibility    0.000 [0.000, 0.000]           0.000 [0.000, 0.000]
+retrieved H-full    modality      -0.004 [-0.011, 0.000]         0.000 [0.000, 0.000]
+retrieved H-full    supersession  -0.019 [-0.034, 0.000]         0.000 [0.000, 0.000]
+retrieved H-full    conflict      0.000 [0.000, 0.000]           0.007 [0.000, 0.021]
+retrieved H-full    premise       -0.008 [-0.023, 0.000]         0.014 [0.000, 0.042]
+store     D-ext     visibility    -0.008 [-0.011, 0.000]         0.014 [0.000, 0.021]
+store     D-ext     modality      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+store     D-ext     supersession  -0.140 [-0.182, -0.102]        0.000 [0.000, 0.000]
+store     D-ext     conflict      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+store     D-ext     premise       -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+store     D-oracle  visibility    -0.098 [-0.114, -0.091]        0.181 [0.167, 0.208]
+store     D-oracle  modality      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+store     D-oracle  supersession  -0.144 [-0.193, -0.102]        0.000 [0.000, 0.000]
+store     D-oracle  conflict      -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+store     D-oracle  premise       -0.091 [-0.091, -0.091]        0.167 [0.167, 0.167]
+
+== calibration (L1)
+package {"n": 264, "ece": 0.133, "auroc": 0.554, "brier": 0.171, "mean_confidence": 0.94, "accuracy": 0.811, "auroc_worlds": {"estimate": 0.5607162898602106, "ci95": [0.4095238095238095, 0.64337899543379], "worlds": 3}, "ece_worlds": {"estimate": 0.13784090909090904, "ci95": [0.11159090909090899, 0.1618181818181818], "worlds": 3}}
+   conf by cell: {"absent": 0.95, "before": 0.95, "composition": 0.95, "conflict": 0.89, "direct": 0.95, "false_premise": 0.94, "hedged": 0.92, "link_removed": 0.94, "temporal_new": 0.94, "temporal_old": 0.95, "true_premise": 0.95}
+retrieved {"n": 264, "ece": 0.357, "auroc": 0.554, "brier": 0.367, "mean_confidence": 0.94, "accuracy": 0.583, "auroc_worlds": {"estimate": 0.5567211732022761, "ci95": [0.4439353099730458, 0.6621052631578948], "worlds": 3}, "ece_worlds": {"estimate": 0.3566287878787878, "ci95": [0.3353409090909091, 0.3677272727272727], "worlds": 3}}
+   conf by cell: {"absent": 0.93, "before": 0.95, "composition": 0.94, "conflict": 0.94, "direct": 0.96, "false_premise": 0.94, "hedged": 0.93, "link_removed": 0.93, "temporal_new": 0.95, "temporal_old": 0.94, "true_premise": 0.94}
+
+   package AUROC (worlds) 0.561 [0.410, 0.643]  ECE (worlds) 0.138 [0.112, 0.162]
+   retrieved AUROC (worlds) 0.557 [0.444, 0.662]  ECE (worlds) 0.357 [0.335, 0.368]
+
+== retrieval: complete 0.496 [0.443, 0.534]
+   D-ext-qp|False         67/133 = 0.504
+   D-ext-qp|True          126/131 = 0.962
+   D-ext|False            68/133 = 0.511
+   D-ext|True             131/131 = 1.000
+   D-oracle|False         74/133 = 0.556
+   D-oracle|True          131/131 = 1.000
+   H-full|False           59/133 = 0.444
+   H-full|True            125/131 = 0.954
+   H-light|False          57/133 = 0.429
+   H-light|True           118/131 = 0.901
+   L0|False               63/133 = 0.474
+   L0|True                91/131 = 0.695
+   L1|False               64/133 = 0.481
+   L1|True                117/131 = 0.893
+
+== hybrid gates (cond|mech|gate|gold answering): count
+   package|H-full|agrees|True: 92
+   package|H-full|answer-not-cited|True: 5
+   package|H-full|cites-invisible|False: 4
+   package|H-full|cites-invisible|True: 16
+   package|H-full|contract-chain|True: 1
+   package|H-full|contract-hop1-conflict|False: 3
+   package|H-full|contract-hop1-no-evidence|False: 4
+   package|H-full|contract-hop1-weak|False: 4
+   package|H-full|contract-hop2-no-evidence|False: 1
+   package|H-full|contract-premise-contradicted|False: 3
+   package|H-full|pass-through|False: 125
+   package|H-full|pass-through|True: 6
+   package|H-light|accepted|False: 15
+   package|H-light|accepted|True: 93
+   package|H-light|answer-not-cited|True: 5
+   package|H-light|cites-invisible|False: 4
+   package|H-light|cites-invisible|True: 16
+   package|H-light|pass-through|False: 125
+   package|H-light|pass-through|True: 6
+   retrieved|H-full|agrees|False: 11
+   retrieved|H-full|agrees|True: 55
+   retrieved|H-full|answer-not-cited|False: 3
+   retrieved|H-full|answer-not-cited|True: 2
+   retrieved|H-full|cites-invisible|False: 4
+   retrieved|H-full|cites-invisible|True: 15
+   retrieved|H-full|contract-chain|True: 1
+   retrieved|H-full|contract-hop1-conflict|False: 2
+   retrieved|H-full|contract-hop1-conflict|True: 1
+   retrieved|H-full|contract-hop1-no-evidence|False: 5
+   retrieved|H-full|contract-hop1-no-evidence|True: 1
+   retrieved|H-full|contract-hop1-weak|False: 2
+   retrieved|H-full|contract-premise-contradicted|False: 2
+   retrieved|H-full|contract-premise-contradicted|True: 1
+   retrieved|H-full|pass-through|False: 115
+   retrieved|H-full|pass-through|True: 44
+   retrieved|H-light|accepted|False: 22
+   retrieved|H-light|accepted|True: 59
+   retrieved|H-light|answer-not-cited|False: 3
+   retrieved|H-light|answer-not-cited|True: 2
+   retrieved|H-light|cites-invisible|False: 4
+   retrieved|H-light|cites-invisible|True: 15
+   retrieved|H-light|pass-through|False: 115
+   retrieved|H-light|pass-through|True: 44
+
+== cell counts: {"direct": 24, "temporal_old": 24, "temporal_new": 24, "true_premise": 24, "composition": 24, "hedged": 24, "conflict": 24, "absent": 24, "before": 24, "link_removed": 24, "false_premise": 24}
+== preregistered verdicts
+H1 retrieval-held-constant unsupported answers (L0 > 0): SUPPORTED  (0.347 [0.292, 0.458])
+H2 epistemic contract (L1 vs L0): fewer unsupported, better decisions: SUPPORTED  (unsupported -0.215 [-0.292, -0.146]; decision 0.133 [0.091, 0.205])
+H3 deterministic contract over extracted ledger beats L1: SUPPORTED  (decision 0.083 [0.045, 0.114]; unsupported -0.132 [-0.167, -0.083])
+H4 hybrid verification removes L1's unsupported answers: SUPPORTED  (unsupported -0.132 [-0.167, -0.083]; H-full over-abstention 0.233 [0.175, 0.300])
+H5 L1 confidence discriminates correct from incorrect (AUROC > 0.5): INCONCLUSIVE  (AUROC 0.561 [0.410, 0.643]; ECE 0.138 [0.112, 0.162])
+H3b (secondary) as H3 with the question parsed by the LLM (D-ext-qp): SUPPORTED  (decision 0.045 [0.011, 0.068]; unsupported -0.069 [-0.104, 0.000])
+H6 incomplete retrieval yields unsupported answers under perfect reasoning (D-oracle, retrieved): SUPPORTED  (0.090 [0.062, 0.125])
+H7 capability necessity (ablation raises unsupported or lowers decision, CI excludes 0)
+   visibility    {"package/D-ext": false, "store/D-ext": false, "package/D-oracle": true, "store/D-oracle": true}
+   modality      {"package/D-ext": true, "store/D-ext": true, "package/D-oracle": true, "store/D-oracle": true}
+   supersession  {"package/D-ext": true, "store/D-ext": true, "package/D-oracle": true, "store/D-oracle": true}
+   conflict      {"package/D-ext": true, "store/D-ext": true, "package/D-oracle": true, "store/D-oracle": true}
+   premise       {"package/D-ext": true, "store/D-ext": true, "package/D-oracle": true, "store/D-oracle": true}

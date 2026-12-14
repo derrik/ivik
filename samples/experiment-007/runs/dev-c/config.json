@@ -1,0 +1,51 @@
+{
+ "split": "dev",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "per_cell": 8,
+ "world_args": [
+  "--size",
+  "8",
+  "--mutations",
+  "14",
+  "--per-category",
+  "5",
+  "--conflicts",
+  "2",
+  "--history",
+  "2",
+  "--ambiguity",
+  "1",
+  "--coreference",
+  "1",
+  "--distractors",
+  "1"
+ ],
+ "model": {
+  "server": "llama.cpp",
+  "build": "b0-fac2b1567",
+  "model_path": "/home/derrik/.llama/models/Qwen4-35B-A3B-Q4_K_M.gguf",
+  "model_bytes": 36007915136,
+  "model_file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+  "n_ctx": 131072,
+  "slots": 1
+ },
+ "prompts": {
+  "l0_system": "c4f46d9ae8bce11d17bd5b7ca4eb08fc963ce6216b3e258a92f13d0dc241a457",
+  "l1_system": "d12767df1286e4be020208591ca833da66c5cc8bb3ee04a9f0f41eeeb2a1d334",
+  "qp_system": "ee685f74077ec19bf73909242ca559f08198acafdbc05e1642e276714f6ae50c",
+  "qp_schema": "ab8709b0d6eab80458a763a908170067cc87c1b4e03bd463b83fb41cace68dc8",
+  "l1_schema": "8cfa26cea222d535c468d8ccccd21f477c09eef496794d93058182c07e8cfe0c",
+  "l0_schema": "55b6385dcca86272dc7d1a2719ad9166bdcafa4edbf63681b94305c32874ee2a",
+  "extract": "c5f72761db7697c171b4db0ab6f907a538c9776729b4f39b397e0b4c0b9a020a",
+  "extract_version": "005g2-extract-v4"
+ },
+ "retrieve_k": 5,
+ "cache": "/home/derrik/.local/share/ivik/exp007/cache",
+ "mock": false,
+ "started": "2026-12-13T11:22:40",
+ "finished": "2026-12-13T11:22:48"
+}

@@ -634,6 +634,24 @@ against radix prefix caching with bounded memory (E1 4/12, E2 8/12, E3
 is closed without product integration; findings and limitations are
 collected in `docs/neural-memory-closeout.md`.
 
+Experiment 007 (epistemics) asked which capabilities a trustworthy V0
+needs in order to tell known, inferred, uncertain and unknown apart. It
+measured this on minimal-pair cells with retrieval held constant (10
+held-out worlds, local Qwen4-35B-A3B).
+- The baseline reader answered unsupported on 0.340 of items that
+  should not be answered.
+- An epistemic-contract prompt cut that to 0.140.
+- A deterministic contract over an LLM-extracted, provenance-carrying
+  ledger cut it to 0.029, at equal decision accuracy.
+- Verifying the reader with that ledger cut it to 0.017, at 0.306
+  over-abstention.
+
+All five contract capabilities were necessary: visibility, modality,
+supersession, conflict detection and premise checking. Self-reported
+confidence was weak (AUROC 0.59), and incomplete retrieval caused
+unsupported answers even under perfect reasoning. See
+`samples/experiment-007/RESULTS.md`.
+
 ```bash
 python3 ivik.py freeze-retrieval --compiled [--backend offline|weaver]
 python3 ivik.py run-retrieval --compiled (--seeds LIST [--backend offline|weaver] | --config DIGEST --fresh-worlds N)

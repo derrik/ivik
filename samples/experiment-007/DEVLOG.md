@@ -110,3 +110,10 @@ before the change is made.
   - L1 prompt: 0 revisions.
   - Extraction prompt: 005G.2 v4, same digest as 005G.2.
   - QP prompt: as first written.
+
+## 2026-12-13 — held-out run (seeds 7301–7310)
+
+- Ran 11:25–16:15, exit 0. The code digests equal `frozen.json`. The
+  validator dropped 0 of 1,243 generated items; 865 were used.
+- Results and verdicts are in `RESULTS.md`, with the archive in
+  `runs/heldout/`. The final dev run (C) is archived in `runs/dev-c/`.
