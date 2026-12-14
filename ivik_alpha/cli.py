@@ -397,6 +397,11 @@ def cmd_export(args, cfg, client):
     return 0
 
 
+def cmd_demo(args, cfg, client):
+    from ivik_alpha import demo
+    return demo.main(args)
+
+
 def parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true",
@@ -465,6 +470,12 @@ def parser():
     p = cmd("inspect", cmd_inspect, "one memory with revisions and provenance")
     p.add_argument("id")
     cmd("doctor", cmd_doctor, "health checks")
+    p = cmd("demo", cmd_demo, "guided demo on an isolated fictional "
+            "instance")
+    p.add_argument("--port", type=int, default=8098)
+    p.add_argument("--keep", action="store_true",
+                   help="leave the demo instance running")
+    p.add_argument("--skip-neural", action="store_true")
     p = cmd("export", cmd_export, "export knowledge as JSON lines")
     p.add_argument("--out")
     return ap

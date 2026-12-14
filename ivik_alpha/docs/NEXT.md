@@ -1,0 +1,115 @@
+# IVIK Alpha: limitations and recommendations for the next iteration
+
+Written at the end of step 4. The evidence is in [RESEARCH.md](RESEARCH.md)
+(held-out fictional probes) and [PERFORMANCE.md](PERFORMANCE.md) (CPU
+benchmark).
+
+## Where the alpha stands
+
+| Spec item | State |
+|---|---|
+| Persistent local service, `ivik-alpha` CLI, JSON output, idempotent lifecycle | Done; user systemd unit, enabled at boot |
+| SQLite authoritative; stable ids, revisions, provenance | Done |
+| Idempotent, deduplicated ingestion | Done (idempotency keys, content dedup → provenance merge) |
+| Explicit deletion; no resurrection | Done. Hard delete, salted-hash tombstones, replay suppression, `block_future`. Deleted text is zeroed on disk (`secure_delete` plus WAL checkpoint, added in step 4) |
+| Query modes: evidence, text, neural (006.7 C2), compare | Done. Neural is real C2 on CPU, and never falls back to text |
+| Budgets: 4 threads, ≤ 16 GiB, 1 GiB artifact cache, ≤ 6 memories/query, no GPU | Done; measured in PERFORMANCE.md |
+| Lisa contract (memory.add / query / delete), loopback, bearer token | Done; documented in API.md |
+| OTEL telemetry without personal content or memory ids | Done; privacy sweep in tests |
+| Separate, local, opt-in research instrumentation | Done (`ivik_alpha/research/`) |
+| Demo on isolated fictional memories with real inference | Done (`ivik-alpha demo`) |
+| 007 addendum: visibility, modality, supersession, conflict, premise; competing claims surfaced; selectable verification; no self-reported confidence | Done. Probes cover hedged, conflict, temporal, false premise, insufficient evidence and deletion |
+
+## Limitations
+
+### Answers
+- **C2 is markedly less accurate than the text reader.** On the
+  held-out probes it scored 53.6% correct vs 85.5%, a difference of
+  −31.8 points with 95% CI [−41.8, −21.8].
+  - **The loss is concentrated in status.** C2 scored 0/10 on
+    conflict, 2/10 on hedged, 3/10 on recency and 6/10 on correction.
+  - **After deletion, C2 confabulates.** On 7/10 deleted items it gave
+    another person's value of the same kind.
+  - **Its strength is speed:** about 6× faster time to first token.
+  - **Recommendation:** treat neural mode as an experimental latency
+    path, not a default. Evidence mode stays Lisa's default.
+- **The reader is a 4B model on CPU.** Answers take about 5–12 s, so
+  text mode suits background use, not interactive chat.
+- **Abstention is detected from the answer's first sentence.** Both
+  the probe scorer and the service's `parse_answer` read "…there is no
+  information about a later move. Therefore, X" as an abstention. This
+  mislabelled 8 correct text answers and flagged them `disagrees`.
+
+### Verification gaps (found by the probes)
+1. **Values are matched across subjects.** This causes 9 of 10 false
+   flags. It also lets an answer about the wrong person pass when it
+   cites a delivered memory.
+2. **No check when the queried key has no memories** (status
+   `unknown`). Confident confabulations pass.
+3. **Hedged restatements are treated as assertions.**
+4. **Composition (two-hop) answers are not checked.**
+
+### Retrieval and structure
+- **Retrieval is lexical.** It uses BM25, light stemming and one-hop
+  subject links. It has been tested only on stores of about 50–60
+  memories. There is no semantic retrieval.
+- **The contract judges only structured memories.** The caller
+  supplies subject, attribute and value. How well real extraction (for
+  example Lisa's) fills these is untested. The 100% contract accuracy
+  on the probes checks the implementation, not extraction.
+
+### Operations
+- **One reader for the whole service.** Queries serialize behind it.
+  The background compiler yields to queries, but a long query blocks
+  the next one; up to 4 wait before 503.
+- **A query already in flight may still use a memory deleted while it
+  runs.** Its evidence was read before the delete; later queries cannot
+  use it.
+- **Artifact files are unlinked, not overwritten.** This is standard
+  filesystem semantics: freed blocks are not scrubbed.
+- **No dashboard yet** (by decision). Telemetry reaches Prometheus,
+  Jaeger and Loki.
+
+## Recommendations for the next iteration
+
+In priority order.
+
+1. **Fix the verification gaps first.** They are cheap, deterministic
+   and measured.
+   - **Scope value matching to the queried key's subject.** For each
+     sentence, check only the values of keys whose subject is named in
+     that sentence, or resolved by link.
+   - **Flag a non-abstaining answer to a key with status `unknown`.**
+     Report it as `disagrees`, with the note "no evidence for this key".
+   - **Recognise hedged restatements of weak memories.** Use the same
+     hedge lexicon the contract uses.
+   - **Check two-hop answers** against the linked memory's value.
+   - **Detect abstention on the whole answer, not the first
+     sentence.** An answer that states the established value is not an
+     abstention.
+   - **Validate on a new held-out suite**, because the current one has
+     been read.
+2. **Make status visible to C2.** Two options:
+   - **Recompile the header so status is explicit**, for example
+     "[conflicting with m_x]" or "[superseded]".
+   - **Retrain C2 with status-bearing memories and joint
+     (multi-memory) compiles.** Per-memory compiles cannot see the
+     memory a fact conflicts with.
+   - **Cheaper alternative:** in neural mode, deliver memories whose
+     status is not `established` as text, and only established facts
+     as KV.
+   - Measure all of this against the frozen probe suite plus a new
+     held-out one.
+3. **Gate neural answers with verification by default.** When neural
+   verification fails, the service could return the evidence-mode
+   answer alongside it. Never silently replace the answer, per the
+   addendum.
+4. **Expose all ivik-alpha tools to Lisa and the workbench** (the
+   deferred spec), with evidence mode as the default.
+5. **Add semantic retrieval**, for example a small CPU embedding
+   model, with BM25 kept as a fallback. Test on stores of 10³–10⁴
+   memories.
+6. **Real-extraction study.** Feed Lisa's real conversation-derived
+   memories through the contract, locally and opt-in, and measure how
+   often subject, attribute and value are filled correctly.
+7. **Build Grafana panels** once there is a few weeks of telemetry.

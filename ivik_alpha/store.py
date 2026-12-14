@@ -139,6 +139,9 @@ class Store:
             self.db.execute("PRAGMA journal_mode=WAL")
             self.db.execute("PRAGMA synchronous=FULL")
             self.db.execute("PRAGMA foreign_keys=ON")
+            # forgetting is a hard delete: zero freed content, and (see
+            # delete) checkpoint the WAL so old page images do not linger
+            self.db.execute("PRAGMA secure_delete=ON")
             self.db.executescript(SCHEMA)
             if self._meta("schema_version") is None:
                 self._set_meta("schema_version", str(SCHEMA_VERSION))
@@ -416,6 +419,8 @@ class Store:
             except BaseException:
                 self.db.execute("ROLLBACK")
                 raise
+            if deleted:      # drop pre-delete page images from the WAL
+                self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         for mid in deleted:
             for fn in self.on_forget:
                 fn(mid)

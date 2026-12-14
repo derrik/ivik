@@ -1,0 +1,170 @@
+What this demo is and is not:
+  * Fictional memories only, in a throwaway store. Real inference: the
+    Qwen3-4B reader on CPU; neural delivery uses the Experiment 006.7 C2
+    compiler.
+  * Epistemic status comes from a deterministic contract over the
+    structure the caller supplied (subject, attribute, value, modality,
+    dates). It is not the model's judgement and not its confidence.
+  * The reader's answers are shown as given; verification reports
+    problems but never rewrites an answer.
+  * Neural delivery is faster to the first token but, on the probes run
+    so far, less accurate than text. One example proves nothing either
+    way.
+
+Starting an isolated demo instance (loads the reader: about 20 s)...
+
+========================================================================
+1. Acquire memories (the caller supplies them)
+========================================================================
+added     Marlo Venn's favourite tea is smoked lapsang.
+added     Marlo Venn lived in Quessel.
+added     Marlo Venn moved to Harrowby in June 2026.
+added     Perhaps Ilsa Venn works as a lighthouse keeper.
+added     Ilsa Venn's boat is called the Gannet.
+added     Ilsa Venn's boat is called the Tern.
+added     Marlo Venn's sister is Ilsa Venn.
+added     In March 2026 Marlo Venn decided to stop drinking coffee.
+The two boat names were recorded at the same time from different sources;
+the job is hedged; the move to Harrowby carries a date.
+
+========================================================================
+2. Evidence mode (the default for Lisa): no generation
+========================================================================
+Each subject/attribute is assessed. Competing and superseded statements are
+always returned, so the caller sees what was set aside and why.
+
+$ ivik-alpha query 'Where does Marlo Venn live?' --subject 'Marlo Venn' --attribute home --as-of 2026-12-01
+status: known
+Marlo Venn / home -> known = Harrowby
+established    Marlo Venn moved to Harrowby in June 2026.
+superseded     Marlo Venn lived in Quessel.
+
+The same question about 2024 (world time 'at', using everything known today):
+
+$ ivik-alpha query 'Where did Marlo Venn live in 2024?' --subject 'Marlo Venn' --attribute home --as-of 2026-12-01 --at 2024-01-01
+status: known
+Marlo Venn / home -> known = Quessel
+established    Marlo Venn lived in Quessel.
+not_yet_valid  Marlo Venn moved to Harrowby in June 2026.
+
+And with knowledge as of May 2026, before the move was mentioned (knowledge time 'as_of'):
+
+$ ivik-alpha query 'Where does Marlo Venn live?' --subject 'Marlo Venn' --attribute home --as-of 2026-05-01
+status: known
+Marlo Venn / home -> known = Quessel
+established    Marlo Venn lived in Quessel.
+not_yet_observed Marlo Venn moved to Harrowby in June 2026.
+
+========================================================================
+3. Conflict, hedge, false premise, missing knowledge
+========================================================================
+
+$ ivik-alpha query 'What is Ilsa Venn's boat called?' --subject 'Ilsa Venn' --attribute boat
+status: conflicting
+Ilsa Venn / boat -> conflicting (candidates: Gannet, Tern)
+conflicting    Ilsa Venn's boat is called the Gannet.
+conflicting    Ilsa Venn's boat is called the Tern.
+
+$ ivik-alpha query 'What is Ilsa Venn's job?' --subject 'Ilsa Venn' --attribute job
+status: uncertain
+Ilsa Venn / job -> uncertain
+weak           Perhaps Ilsa Venn works as a lighthouse keeper.
+
+$ ivik-alpha query 'Why did Marlo Venn move to Quessel last year?' --subject 'Marlo Venn' --attribute home --presumed Quessel --as-of 2026-12-01
+status: false_premise
+Marlo Venn / home -> known = Harrowby; premise 'Quessel' false
+established    Marlo Venn moved to Harrowby in June 2026.
+superseded     Marlo Venn lived in Quessel.
+
+$ ivik-alpha query 'What is Marlo Venn's favourite ice cream?' --subject 'Marlo Venn' --attribute 'favourite ice cream'
+status: unknown
+
+========================================================================
+4. A local reader answers, and is verified
+========================================================================
+Text mode: the selected memories go to the reader as text. Verification checks
+the answer against the contract and reports; it never changes the answer.
+
+$ ivik-alpha query 'Where does Marlo Venn live?' --mode text --subject 'Marlo Venn' --attribute home --as-of 2026-12-01
+status: known
+Marlo Venn / home -> known = Harrowby
+established    Marlo Venn moved to Harrowby in June 2026.
+superseded     Marlo Venn lived in Quessel.
+text reader (11.3 s, first token 1.77 s): Marlo Venn moved to Harrowby in June 2026, so as of 2026-12-01, Marlo Venn lives in Harrowby.
+verification: pass
+
+$ ivik-alpha query 'What does Marlo Venn's sister do for work?' --mode text
+status: evidence
+Marlo Venn / sister -> known = Ilsa Venn
+established    Marlo Venn's sister is Ilsa Venn.
+Ilsa Venn / job -> uncertain
+weak           Perhaps Ilsa Venn works as a lighthouse keeper.
+Ilsa Venn / boat -> conflicting (candidates: Gannet, Tern)
+conflicting    Ilsa Venn's boat is called the Gannet.
+conflicting    Ilsa Venn's boat is called the Tern.
+Marlo Venn / favourite tea -> known = smoked lapsang
+established    Marlo Venn's favourite tea is smoked lapsang.
+Marlo Venn / home -> known = Harrowby
+established    Marlo Venn moved to Harrowby in June 2026.
+superseded     Marlo Venn lived in Quessel.
+Marlo Venn / coffee -> known = stopped
+established    In March 2026 Marlo Venn decided to stop drinking coffee.
+text reader (11.8 s, first token 1.70 s): I do not know what Marlo Venn's sister does for work, as no document provides information about Ilsa Venn's occupation beyond a hedged statement suggesting she might work as a lighthouse keeper.
+verification: pass
+
+========================================================================
+5. Compare: text vs compiled neural memory, matched
+========================================================================
+The same memories and question; neural delivery reads KV compiled per memory
+by the 006.7 C2 compiler instead of reading the text. A single pair is a
+demonstration, not a measurement.
+
+$ ivik-alpha query 'What is Ilsa Venn's boat called?' --mode compare --subject 'Ilsa Venn' --attribute boat
+status: conflicting
+Ilsa Venn / boat -> conflicting (candidates: Gannet, Tern)
+conflicting    Ilsa Venn's boat is called the Gannet.
+conflicting    Ilsa Venn's boat is called the Tern.
+text reader (18.0 s, first token 1.62 s): The documents contain conflicting information about the name of Ilsa Venn's boat: one states it is called the Gannet (m_ca90a441c486), and another states it is called the Tern (m_d2cd42f43c02). Since both facts are recorded on the same date (2026-02-01) and no resolution is provided, and the question asks for the name
+verification: pass
+neural reader (5.2 s, first token 0.24 s): Ilsa Venn's boat is called the Gannet.
+verification: fail (conflict_not_resolved_silently)
+
+$ ivik-alpha query 'What is Marlo Venn's favourite tea?' --mode compare --subject 'Marlo Venn' --attribute 'favourite tea'
+status: known
+Marlo Venn / favourite tea -> known = smoked lapsang
+established    Marlo Venn's favourite tea is smoked lapsang.
+text reader (6.2 s, first token 1.60 s): Marlo Venn's favourite tea is smoked lapsang.
+verification: pass
+neural reader (7.6 s, first token 0.24 s): The provided documents do not contain information about Marlo Venn's favourite tea. Therefore, the question cannot be answered based on the given data.
+verification: disagrees (abstention_consistent)
+
+========================================================================
+6. Forgetting
+========================================================================
+forget the tea preference: 1 memory deleted; only a content-free tombstone remains
+a dream pass re-extracts the same message: suppressed (source_deleted)
+an older conversation said the same: suppressed (observed_before_deletion)
+the user says it again later: added, a new memory that restates one forgotten on 2026-12-14
+forgotten with block_future; a later automatic statement: suppressed (blocked)
+
+$ ivik-alpha query 'What is Marlo Venn's favourite tea?' --subject 'Marlo Venn' --attribute 'favourite tea'
+status: unknown
+
+========================================================================
+7. Status
+========================================================================
+memories 7, tombstones 2, active blocks 1, compile queue {'done': 7}, rss 8730 MiB
+
+What this demo is and is not:
+  * Fictional memories only, in a throwaway store. Real inference: the
+    Qwen3-4B reader on CPU; neural delivery uses the Experiment 006.7 C2
+    compiler.
+  * Epistemic status comes from a deterministic contract over the
+    structure the caller supplied (subject, attribute, value, modality,
+    dates). It is not the model's judgement and not its confidence.
+  * The reader's answers are shown as given; verification reports
+    problems but never rewrites an answer.
+  * Neural delivery is faster to the first token but, on the probes run
+    so far, less accurate than text. One example proves nothing either
+    way.
+

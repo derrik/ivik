@@ -200,6 +200,29 @@ def test_delete_clears_supersedes_links(store):
     assert store.get(b["id"])["supersedes"] is None
 
 
+def test_deleted_content_leaves_no_bytes_on_disk(tmp_path):
+    """Hard delete: no copy of the text in the database or its WAL while
+    the store stays open (secure_delete + checkpoint after forgetting)."""
+    import glob
+    p = str(tmp_path / "s.db")
+    s = Store(p)
+    r = s.add({"text": "Zorblax secretly loves quuxberry pie.",
+               "subject": "Zorblax", "attribute": "pie",
+               "value": "quuxberry", "source": {"system": "t",
+                                                "ref": "quuxberry-ref"}})
+    for i in range(30):
+        s.add({"text": "filler memory %d" % i})
+    s.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")   # as if long-lived
+    s.delete(ids=[r["id"]])
+
+    def residue():
+        return {f: open(f, "rb").read().count(b"quuxberry")
+                for f in glob.glob(p + "*")}
+    assert not any(residue().values()), residue()
+    s.close()
+    assert not any(residue().values()), residue()
+
+
 def test_export_has_no_tombstone_content(store):
     a = store.add(ice("2026-01-01"))
     store.add({"text": "Ilsa keeps the lighthouse."})

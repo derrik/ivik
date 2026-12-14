@@ -273,3 +273,41 @@ def test_more_abstention_phrasings():
               "This cannot be answered from the records.",
               "Her job is not specified in the documents."):
         assert query.parse_answer(t)[2], t
+
+
+def test_composition_link_is_retrieved_and_selected(store):
+    store.add({"text": "Briquin Dunfen's sister is Miela Brios.",
+               "subject": "Briquin Dunfen", "attribute": "sister",
+               "value": "Miela Brios"})
+    job = store.add({"text": "Miela Brios is a sailmaker by trade.",
+                     "subject": "Miela Brios", "attribute": "job",
+                     "value": "sailmaker"})["id"]
+    for i in range(8):
+        put(store, "Town%d" % i, subject="Other%d" % i, attribute="home")
+    e = query.evidence(store, {"question": "What does Briquin Dunfen's "
+                               "sister do for work?", "as_of": NOW})
+    assert e["memories"][job]["retrieved_by"] == "linked"
+    ids, _ = query.select_for_reader(e, 6)
+    assert job in ids
+
+
+def test_light_stemming():
+    from ivik_alpha.retrieval import tokens
+    assert tokens("works notes glass") == ["work", "note", "glass"]
+
+
+def test_link_outranks_weak_lexical_matches(store):
+    store.add({"text": "Briquin Dunfen's sister is Miela Brios.",
+               "subject": "Briquin Dunfen", "attribute": "sister",
+               "value": "Miela Brios"})
+    job = store.add({"text": "Miela Brios works as a ferry pilot.",
+                     "subject": "Miela Brios", "attribute": "job",
+                     "value": "ferry pilot"})["id"]
+    for i in range(8):
+        store.add({"text": "Person%d works as a clerk." % i,
+                   "subject": "Person%d" % i, "attribute": "job",
+                   "value": "clerk"})
+    e = query.evidence(store, {"question": "What does Briquin Dunfen's "
+                               "sister do for work?", "as_of": NOW})
+    ids, _ = query.select_for_reader(e, 3)
+    assert job in ids

@@ -8,7 +8,8 @@ stores them, forgets them on request, and answers queries with assessed
 evidence and, optionally, a local reader's answer that is independently
 verified.
 
-Status: **step 3 of 4**.
+Status: **all four steps done** (alpha complete). Results: `docs/RESEARCH.md`,
+`docs/PERFORMANCE.md`; limitations and next steps: `docs/NEXT.md`.
 
 | Step | Scope | State |
 |---|---|---|
@@ -16,7 +17,7 @@ Status: **step 3 of 4**.
 | 1 | store, lifecycle, API, CLI, systemd unit, evidence + text modes, epistemic layer, tests | done |
 | 2 | neural backend (006.7 C2 compiled memories), compare mode, compile worker | done |
 | 3 | OpenTelemetry metrics, traces, logs into the existing collector | done: see `docs/TELEMETRY.md` |
-| 4 | demo, fictional research probes, performance report | — |
+| 4 | demo, fictional research probes, performance report | done: see `docs/RESEARCH.md`, `docs/PERFORMANCE.md`, `docs/NEXT.md` |
 
 ## Architecture
 
@@ -134,6 +135,38 @@ ivik-alpha export --out knowledge.jsonl
 ivik-alpha stop
 ```
 
+### Demo
+
+```sh
+ivik-alpha demo                 # ~3 min; --skip-neural, --keep, --json
+```
+
+The demo starts a separate instance: its own store in
+`~/.local/share/ivik-alpha/demo` (wiped first, removed afterwards unless
+`--keep`), port 8098, and telemetry
+instance `demo`. It walks through evidence mode, the two time axes,
+conflict, hedge, false premise and missing knowledge, text answers with
+verification, a matched text/neural comparison, and forgetting
+(suppressed replays, restatement as a new memory, `block_future`).
+Then it stops. Your store is never touched. A recorded run is in
+`docs/demo-transcript.txt`. It needs about 8 GiB of
+extra RAM while running.
+
+### Research (local, opt-in)
+
+```sh
+PY=~/.local/share/ivik-alpha/venv/bin/python
+$PY -m ivik_alpha.research.probes generate --seeds 7401 --out suite.json
+$PY -m ivik_alpha.research.probes run --suite suite.json \
+    --out results.jsonl --data-dir /tmp/probes   # ~30 s per item
+$PY -m ivik_alpha.research.analyze results.jsonl
+$PY -m ivik_alpha.research.perf --out perf.json --data-dir /tmp/perf
+```
+
+Research runs use their own stores and their own reader process, and
+export no telemetry. Results are in `docs/RESEARCH.md` and
+`docs/PERFORMANCE.md`.
+
 Configuration: `~/.config/ivik-alpha/config.json`, overridden by
 `IVIK_ALPHA_<KEY>` environment variables. Keys: `host` (loopback only),
 `port` (8097), `data_dir`, `token_file`, `model_dir`, `threads` (4),
@@ -170,7 +203,10 @@ the reader disabled, and uses a stand-in compiler for the artifact
 lifecycle. `IVIK_ALPHA_SLOW=1` adds an integration test with the real
 reader and C2 compiler (about 20 s).
 
-## Limitations (step 1)
+## Limitations
+
+The full list, with measured evidence and recommendations, is in
+`docs/NEXT.md`. In short:
 
 * **The contract judges only structured memories.** A memory without
   subject and attribute is returned as unstructured evidence; its status
@@ -186,17 +222,19 @@ reader and C2 compiler (about 20 s).
 * **Experiment 007's guarantees were measured on synthetic worlds** with
   a closed question grammar. Here the caller supplies the structure; how
   well real extraction fills it is untested.
-* **Neural answers are worse than text on the step-2 smoke set** (8
-  questions, fictional). Neural missed a direct fact and a dated question,
-  and resolved a conflict silently, where text handled all three. C2 was
-  trained on synthetic procedural documents under another header; how
-  far it transfers to personal memories is what the step-4 probes
-  measure. Its advantage is the time to first token: 0.23–0.27 s vs
-  1.6–1.8 s for text with 6 memories.
+* **Neural answers are clearly worse than text.** On 110 held-out
+  fictional probes: 53.6% vs 85.5% correct (−31.8 points, 95% CI
+  [−41.8, −21.8]). C2 mostly loses epistemic status (conflict 0/10,
+  hedged 2/10). It does beat an uncompiled control (+16.4 points). Its
+  advantage is time to first token: about 0.2 s vs 0.7–2.5 s for text
+  with 1–6 memories at 4 threads. See `docs/RESEARCH.md`.
+* **Verification has four measured gaps.** Values are matched across
+  subjects, and a key with no memories is not checked. Hedged
+  restatements count as assertions, and abstention is read from the
+  first sentence. See `docs/RESEARCH.md`.
 * **Compare mode is one matched pair per question:** a demonstration,
   not a measurement.
 * **One query in flight can still use a memory deleted while it runs**
   (its evidence was read before the delete). Later queries cannot.
-* **The demo and research probes are not built yet** (step 4).
 * **Telemetry has no dashboard yet** (by decision). Data goes to
   Prometheus, Jaeger and Loki through the existing collector.

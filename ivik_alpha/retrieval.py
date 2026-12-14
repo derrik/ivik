@@ -20,8 +20,16 @@ they this to was we were what when where which who whom why will with you
 your""".split())
 
 
+def _stem(t):
+    """Light plural/verb-s stripping (works -> work, notes -> note)."""
+    if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+        return t[:-1]
+    return t
+
+
 def tokens(text):
-    return [t for t in re.findall(r"[a-z0-9]+", (text or "").casefold())
+    return [_stem(t) for t in re.findall(r"[a-z0-9]+",
+                                         (text or "").casefold())
             if t not in _STOP]
 
 
@@ -55,7 +63,8 @@ def retrieve(memories, question=None, subject=None, attribute=None,
     """Ranked selection: ``[(memory, score, why)]``.
 
     ``why`` is ``match`` (lexical hit), ``key`` (selected by the
-    structured query) or ``expanded`` (shares a key with a hit).
+    structured query), ``linked`` (its subject is a hit's value) or
+    ``expanded`` (shares a key with a hit or link).
     """
     from ivik_alpha.epistemic import key_of
     from ivik_alpha.store import norm
@@ -72,6 +81,22 @@ def retrieve(memories, question=None, subject=None, attribute=None,
         for m, s in ranked[:top_k]:
             if s > 0 and m["id"] not in picked:
                 picked[m["id"]] = (m, s, "match")
+    # One-hop links: a picked memory whose value names another subject
+    # brings that subject's memories (``P's sister is Q`` -> Q's job),
+    # ranked just below the memory that linked them.
+    linked = {}
+    for m, s, _ in list(picked.values()):
+        v = norm(m.get("value"))
+        if not v:
+            continue
+        for o in memories:
+            if norm(o.get("subject")) == v and o["id"] != m["id"]:
+                rank = s / 2 if s != float("inf") else 1e6
+                own = picked.get(o["id"], (None, -1))[1]
+                if rank > own and rank > linked.get(o["id"],
+                                                    (None, -1))[1]:
+                    linked[o["id"]] = (o, rank, "linked")
+    picked.update(linked)
     keys = {key_of(m) for m, _, _ in picked.values() if key_of(m)}
     for m in memories:
         if m["id"] not in picked and key_of(m) in keys:

@@ -1,0 +1,225 @@
+{
+ "machine": {
+  "cpu_count": 16,
+  "torch": "2.14.1+cpu",
+  "cuda_visible": false
+ },
+ "notes": [],
+ "load": {
+  "seconds": 5.28,
+  "rss_before_gib": 0.22,
+  "rss_after_gib": 7.93,
+  "rss_after_neural_gib": 8.01
+ },
+ "segments": [
+  "threads_4",
+  "threads_8"
+ ],
+ "coder_idle_before_threads_4": true,
+ "threads_4": {
+  "compile": {
+   "short": {
+    "tokens": 51.5,
+    "compile_s": 0.2735,
+    "kib": 7416.0,
+    "kib_per_token": 144.0
+   },
+   "medium": {
+    "tokens": 80.5,
+    "compile_s": 0.3726,
+    "kib": 11592.0,
+    "kib_per_token": 144.0
+   },
+   "long": {
+    "tokens": 161.5,
+    "compile_s": 0.6687,
+    "kib": 23256.0,
+    "kib_per_token": 144.0
+   }
+  },
+  "prefill": {
+   "1": {
+    "prompt_tokens": 160,
+    "text_ttft_s": 0.657,
+    "neural_ttft_s": 0.186,
+    "neural_prepare_s": 0.002
+   },
+   "3": {
+    "prompt_tokens": 321,
+    "text_ttft_s": 1.404,
+    "neural_ttft_s": 0.195,
+    "neural_prepare_s": 0.004
+   },
+   "6": {
+    "prompt_tokens": 561,
+    "text_ttft_s": 2.518,
+    "neural_ttft_s": 0.208,
+    "neural_prepare_s": 0.011
+   }
+  },
+  "decode": {
+   "new_tokens": 48,
+   "tokens_per_s": 6.0
+  },
+  "fetch_6_medium": {
+   "ram": {
+    "prepare_s": 0.012,
+    "artifacts": {
+     "ram": 6
+    }
+   },
+   "disk": {
+    "prepare_s": 0.026,
+    "artifacts": {
+     "disk": 6
+    }
+   },
+   "compiled": {
+    "prepare_s": 2.31,
+    "artifacts": {
+     "compiled": 6
+    }
+   }
+  },
+  "coder_idle_at_end": true,
+  "rss_gib": 8.27
+ },
+ "coder_idle_before_threads_8": true,
+ "threads_8": {
+  "compile": {
+   "short": {
+    "tokens": 51.5,
+    "compile_s": 0.1849,
+    "kib": 7416.0,
+    "kib_per_token": 144.0
+   },
+   "medium": {
+    "tokens": 80.5,
+    "compile_s": 0.2264,
+    "kib": 11592.0,
+    "kib_per_token": 144.0
+   },
+   "long": {
+    "tokens": 161.5,
+    "compile_s": 0.3782,
+    "kib": 23256.0,
+    "kib_per_token": 144.0
+   }
+  },
+  "prefill": {
+   "1": {
+    "prompt_tokens": 160,
+    "text_ttft_s": 0.368,
+    "neural_ttft_s": 0.159,
+    "neural_prepare_s": 0.003
+   },
+   "3": {
+    "prompt_tokens": 321,
+    "text_ttft_s": 0.77,
+    "neural_ttft_s": 0.167,
+    "neural_prepare_s": 0.004
+   },
+   "6": {
+    "prompt_tokens": 561,
+    "text_ttft_s": 1.372,
+    "neural_ttft_s": 0.175,
+    "neural_prepare_s": 0.007
+   }
+  },
+  "decode": {
+   "new_tokens": 48,
+   "tokens_per_s": 6.5
+  },
+  "fetch_6_medium": {
+   "ram": {
+    "prepare_s": 0.009,
+    "artifacts": {
+     "ram": 6
+    }
+   },
+   "disk": {
+    "prepare_s": 0.024,
+    "artifacts": {
+     "disk": 6
+    }
+   },
+   "compiled": {
+    "prepare_s": 1.415,
+    "artifacts": {
+     "compiled": 6
+    }
+   }
+  },
+  "coder_idle_at_end": true,
+  "rss_gib": 8.35
+ },
+ "threads_4_coder_busy": {
+  "compile": {
+   "short": {
+    "tokens": 51.5,
+    "compile_s": 0.3852,
+    "kib": 7416.0,
+    "kib_per_token": 144.0
+   },
+   "medium": {
+    "tokens": 80.5,
+    "compile_s": 0.5121,
+    "kib": 11592.0,
+    "kib_per_token": 144.0
+   },
+   "long": {
+    "tokens": 161.5,
+    "compile_s": 0.8955,
+    "kib": 23256.0,
+    "kib_per_token": 144.0
+   }
+  },
+  "prefill": {
+   "1": {
+    "prompt_tokens": 160,
+    "text_ttft_s": 0.873,
+    "neural_ttft_s": 0.277,
+    "neural_prepare_s": 0.004
+   },
+   "3": {
+    "prompt_tokens": 321,
+    "text_ttft_s": 1.871,
+    "neural_ttft_s": 0.298,
+    "neural_prepare_s": 0.007
+   },
+   "6": {
+    "prompt_tokens": 561,
+    "text_ttft_s": 3.379,
+    "neural_ttft_s": 0.312,
+    "neural_prepare_s": 0.013
+   }
+  },
+  "decode": {
+   "new_tokens": 48,
+   "tokens_per_s": 3.93
+  },
+  "fetch_6_medium": {
+   "ram": {
+    "prepare_s": 0.018,
+    "artifacts": {
+     "ram": 6
+    }
+   },
+   "disk": {
+    "prepare_s": 0.039,
+    "artifacts": {
+     "disk": 6
+    }
+   },
+   "compiled": {
+    "prepare_s": 3.195,
+    "artifacts": {
+     "compiled": 6
+    }
+   }
+  },
+  "coder_idle_at_end": false,
+  "rss_gib": 8.36
+ },
+ "coder_load_requests": 71
+}
