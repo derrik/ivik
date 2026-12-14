@@ -8,14 +8,14 @@ stores them, forgets them on request, and answers queries with assessed
 evidence and, optionally, a local reader's answer that is independently
 verified.
 
-Status: **step 2 of 4**.
+Status: **step 3 of 4**.
 
 | Step | Scope | State |
 |---|---|---|
 | 0 | CPU feasibility spike (006.7 C2 compiler + Qwen3-4B on CPU) | done: see `docs/STEP0-SPIKE.md` |
 | 1 | store, lifecycle, API, CLI, systemd unit, evidence + text modes, epistemic layer, tests | done |
 | 2 | neural backend (006.7 C2 compiled memories), compare mode, compile worker | done |
-| 3 | OpenTelemetry metrics, traces, logs into the existing collector | — |
+| 3 | OpenTelemetry metrics, traces, logs into the existing collector | done: see `docs/TELEMETRY.md` |
 | 4 | demo, fictional research probes, performance report | — |
 
 ## Architecture
@@ -102,7 +102,8 @@ uv venv --python 3.12 ~/.local/share/ivik-alpha/venv
 VIRTUAL_ENV=~/.local/share/ivik-alpha/venv uv pip install \
     --index-url https://download.pytorch.org/whl/cpu "torch==2.14.1+cpu"
 VIRTUAL_ENV=~/.local/share/ivik-alpha/venv uv pip install \
-    "transformers==5.25.1" safetensors pytest
+    "transformers==5.25.1" safetensors pytest \
+    "opentelemetry-sdk==1.46.1" "opentelemetry-exporter-otlp-proto-http==1.46.1"
 
 # 2. The model (already present on Weaver from Experiment 006.6)
 ls ~/.local/share/ivik/exp0066/models/qwen3-4b-instruct-2507
@@ -139,7 +140,9 @@ Configuration: `~/.config/ivik-alpha/config.json`, overridden by
 `max_memories_per_query` (6), `max_new_tokens` (96),
 `request_timeout_s` (120), `max_waiting_queries` (4), `load_reader`,
 `load_neural`, `c2_path` (`~/.local/share/ivik/exp0067/joint.pt`),
-`artifact_cache_mib` (1024), `compile_pause_s` (0.05).
+`artifact_cache_mib` (1024), `compile_pause_s` (0.05), `otel_enabled`
+(true), `otel_endpoint` (`http://localhost:4318`),
+`otel_metric_interval_s` (15), `otel_instance` (`weaver`).
 
 Resources: the unit caps memory at 16 GiB with `CPUWeight=50` and
 `Nice=5`. The reader uses `threads` CPU threads, and generation is
@@ -194,4 +197,6 @@ reader and C2 compiler (about 20 s).
   not a measurement.
 * **One query in flight can still use a memory deleted while it runs**
   (its evidence was read before the delete). Later queries cannot.
-* **Telemetry, demo and probes are not built yet** (steps 3–4).
+* **The demo and research probes are not built yet** (step 4).
+* **Telemetry has no dashboard yet** (by decision). Data goes to
+  Prometheus, Jaeger and Loki through the existing collector.

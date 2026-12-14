@@ -16,6 +16,7 @@ import re
 import time
 
 from ivik_alpha import epistemic
+from ivik_alpha import telemetry as tel
 from ivik_alpha.retrieval import retrieve
 from ivik_alpha.store import StoreError, norm, now, ts
 
@@ -229,14 +230,28 @@ def _deliver(kind, reader, neural, ev, ids, withheld, q, cfg, level):
     """One reader pass (text or neural) over the same selection."""
     deadline = time.monotonic() + cfg["request_timeout_s"]
     mems = [ev["memories"][i] for i in ids]
-    if kind == "text":
-        from ivik_alpha.reader import render_memory
-        with reader.turn():
-            gen = reader.answer_text([render_memory(m) for m in mems], q,
-                                     deadline)
-    else:
-        gen = neural.answer(mems, q, deadline)
-    body, cited, abstained = parse_answer(gen["text"])
+    with tel.span("reader." + kind, backend=kind,
+                  **{"memories.delivered": len(ids),
+                     "memories.withheld": len(withheld)}) as sp:
+        if kind == "text":
+            from ivik_alpha.reader import render_memory
+            with reader.turn():
+                gen = reader.answer_text([render_memory(m) for m in mems],
+                                         q, deadline)
+        else:
+            gen = neural.answer(mems, q, deadline)
+        body, cited, abstained = parse_answer(gen["text"])
+        sp.set(abstained=abstained, truncated=gen["truncated"],
+               timed_out=gen["timed_out"], ttft_s=gen["ttft_s"],
+               tokens_per_s=gen["tok_per_s"],
+               **{"tokens.prompt": gen["prompt_tokens"],
+                  "tokens.new": gen["new_tokens"]})
+    tel.record("reader_ttft", gen["ttft_s"], backend=kind)
+    tel.record("reader_duration", gen["total_s"], backend=kind)
+    tel.record("reader_tps", gen["tok_per_s"], backend=kind)
+    tel.count("reader_tokens", gen["new_tokens"], backend=kind)
+    tel.count("reader_answers", backend=kind, abstained=abstained,
+              truncated=gen["truncated"], timed_out=gen["timed_out"])
     rd = {"delivery": kind, "answer": body, "raw": gen["text"],
           "cited": cited, "abstained": abstained, "delivered": ids,
           "withheld": withheld,
@@ -247,7 +262,12 @@ def _deliver(kind, reader, neural, ev, ids, withheld, q, cfg, level):
         rd["prepare_s"] = gen["prepare_s"]
         rd["artifacts"] = gen["artifacts"]
         rd["identity"] = neural.identity
-    return rd, verify(level, body, cited, abstained, ids, ev, ev["as_of"])
+    with tel.span("verify", backend=kind, verify=level) as sp:
+        v = verify(level, body, cited, abstained, ids, ev, ev["as_of"])
+        sp.set(outcome=v["outcome"])
+    tel.count("verification", backend=kind, verify=level,
+              outcome=v["outcome"])
+    return rd, v
 
 
 def _require(reader, neural, mode):
@@ -275,7 +295,12 @@ def run(store, reader, cfg, req, neural=None):
         caps[c] = False
     if mode != "evidence":
         _require(reader, neural, mode)
-    ev = evidence(store, req, caps)
+    with tel.span("evidence", mode=mode) as sp:
+        ev = evidence(store, req, caps)
+        sp.set(status=ev["status"], assessments=len(ev["assessments"]),
+               **{"memories.retrieved": len(ev["memories"]),
+                  "capabilities.ablated": any(not v for v in caps.values())})
+    tel.count("query_status", mode=mode, status=ev["status"])
     out = {"mode": mode, "status": ev["status"], "evidence": ev,
            "generation": store.generation()}
     if any(not v for v in caps.values()):

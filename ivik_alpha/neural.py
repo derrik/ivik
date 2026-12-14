@@ -32,6 +32,7 @@ import sys
 import threading
 import time
 
+from ivik_alpha import telemetry as tel
 from ivik_alpha.reader import SYSTEM, render_memory
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -160,9 +161,16 @@ class Neural:
         kv, start = self.compile(m)
         return kv, start, "compiled"
 
-    def compile(self, m):
+    def compile(self, m, trigger="inline"):
         """Compile one memory version, cache it, and return (kv, start).
         Caller holds the reader turn."""
+        with tel.span("compile", trigger=trigger) as sp:
+            out = self._compile(m)
+            sp.set(**{"tokens.prompt": out[0][0][0].shape[2]})
+        tel.record("compile_duration", self.last_compile_s, trigger=trigger)
+        return out
+
+    def _compile(self, m):
         import torch
         t0 = time.perf_counter()
         kv, start = self.iface.compile_doc(render_memory(m))
@@ -249,15 +257,23 @@ class Neural:
                 continue
             m = job["memory"]
             try:
-                with self.reader.turn():
-                    if self.get(m, compile_missing=False) is None:
-                        self.compile(m)
+                with tel.span("compile.job", trigger="background",
+                              attempts=job["attempts"]):
+                    with self.reader.turn():
+                        if self.get(m, compile_missing=False) is None:
+                            self.compile(m, "background")
                 self.store.finish_compile(m["id"], m["version"], True)
+                tel.count("compile_jobs", outcome="done")
             except Exception as exc:
                 self.counts["compile_errors"] += 1
-                self.store.finish_compile(
+                state = self.store.finish_compile(
                     m["id"], m["version"], False,
                     "%s: %s" % (type(exc).__name__, exc), self.max_attempts)
+                tel.count("compile_jobs", outcome="retry" if state ==
+                          "pending" else "failed")
+                tel.event("compile job failed", 30,
+                          **{"error.type": type(exc).__name__,
+                             "attempts": job["attempts"]})
             time.sleep(self.pause)
 
     def shutdown(self):
@@ -274,13 +290,18 @@ class Neural:
         with r.turn():
             t0 = time.perf_counter()
             arts, how = [], collections.Counter()
-            for m in memories:
-                kv, start, h = self.get(m)
-                arts.append((kv, start))
-                how[h] += 1
-                if h == "compiled":
-                    self.store.finish_compile(m["id"], m["version"], True)
-            past = self.engine.assemble_at(arts)
+            with tel.span("artifacts.fetch",
+                          **{"memories.delivered": len(memories)}) as sp:
+                for m in memories:
+                    kv, start, h = self.get(m)
+                    arts.append((kv, start))
+                    how[h] += 1
+                    tel.count("artifact_fetch", source=h)
+                    if h == "compiled":
+                        self.store.finish_compile(m["id"], m["version"], True)
+                sp.set(artifacts=len(arts))
+            with tel.span("assemble", artifacts=len(arts)):
+                past = self.engine.assemble_at(arts)
             prep = time.perf_counter() - t0
             ids = list(r.layout.header_ids)
             for m in memories:

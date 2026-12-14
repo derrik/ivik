@@ -152,8 +152,10 @@ class Reader:
         """
         import torch
         from transformers import DynamicCache
+        from ivik_alpha import telemetry as tel
         max_new = max_new or self.max_new
-        with self.lock, torch.no_grad():
+        with self.lock, torch.no_grad(), tel.span(
+                "generate", **{"tokens.prompt": len(ids)}) as sp:
             t0 = time.perf_counter()
             if past:
                 cache = DynamicCache(ddp_cache_data=[(k, v) for k, v in past])
@@ -180,6 +182,8 @@ class Reader:
                 new.append(token)
                 p += 1
             total = time.perf_counter() - t0
+            sp.set(ttft_s=round(ttft, 3), timed_out=timed_out,
+                   **{"tokens.new": len(new)})
         n = len(new)
         return {"text": self.tok.decode(new, skip_special_tokens=True).strip(),
                 "ttft_s": round(ttft, 3), "total_s": round(total, 3),

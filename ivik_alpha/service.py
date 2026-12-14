@@ -23,6 +23,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ivik_alpha import __version__, config, query
+from ivik_alpha import telemetry as tel
 from ivik_alpha.store import NotFound, Store, StoreError
 
 MAX_BODY = 1 << 20
@@ -65,14 +66,29 @@ class Service:
                              name="model-load").start()
 
     def _load(self):
-        self.reader.load()
+        with tel.span("load.reader", component="reader") as sp:
+            self.reader.load()
+            sp.set(state=self.reader.state)
+            if self.reader.state != "ready":
+                sp.error("load_failed")
+        tel.event("reader %s" % self.reader.state,
+                  20 if self.reader.state == "ready" else 40,
+                  component="reader", state=self.reader.state,
+                  seconds=self.reader.load_seconds)
         if self.neural is None:
             return
         if self.reader.state != "ready":
             self.neural.state = "failed"
             self.neural.error = "reader not ready"
             return
-        self.neural.load()
+        with tel.span("load.neural", component="neural") as sp:
+            self.neural.load()
+            sp.set(state=self.neural.state)
+            if self.neural.state != "ready":
+                sp.error("load_failed")
+        tel.event("neural %s" % self.neural.state,
+                  20 if self.neural.state == "ready" else 40,
+                  component="neural", state=self.neural.state)
         if self.neural.state == "ready":
             self.neural.start_worker()
 
@@ -109,6 +125,7 @@ class Service:
     def add(self, body):
         if "memories" not in body:
             out = self.store.add(body)           # errors map to 400/404
+            self._ingested(out, body)
             self._wake()
             return out
         items = body["memories"]
@@ -122,24 +139,37 @@ class Service:
                 results.append(self.store.add(m))
             except (StoreError, NotFound) as exc:
                 results.append({"outcome": "rejected", "error": str(exc)})
+            self._ingested(results[-1], m)
         self._wake()
         return {"results": results}
+
+    @staticmethod
+    def _ingested(out, m):
+        origin = m.get("origin") if isinstance(m, dict) else None
+        tel.count("ingest", outcome=out.get("outcome"),
+                  reason=out.get("reason") or "none",
+                  origin=origin or "automatic",
+                  replayed=bool(out.get("replayed")))
 
     def _wake(self):
         if self.neural is not None:
             self.neural.wake.set()
 
     def delete(self, body):
-        return self.store.delete(
+        out = self.store.delete(
             ids=body.get("ids"), subject=body.get("subject"),
             attribute=body.get("attribute"),
             reason=body.get("reason") or "user_request",
             actor=body.get("actor"),
             block_future=bool(body.get("block_future")))
+        tel.count("forget", len(out["deleted"]),
+                  block_future=bool(body.get("block_future")))
+        return out
 
     def query(self, body):
         if not self.queries.acquire(blocking=False):
             self.counts["busy_rejections"] += 1
+            tel.count("rejections")
             raise query.Unavailable("busy", "too many queries waiting")
         try:
             self.counts["queries"] += 1
@@ -152,6 +182,8 @@ class Service:
                 raise
             except Exception as exc:          # never an answer
                 self.counts["reader_failures"] += 1
+                tel.event("backend failed", 40,
+                          **{"error.type": type(exc).__name__})
                 raise query.Unavailable(
                     "backend_failed", "%s: %s" % (type(exc).__name__, exc))
         finally:
@@ -236,61 +268,65 @@ def run_doctor(cfg, svc=None):
 ROUTES = []
 
 
-def route(method, pattern):
+def route(method, pattern, template=None, operation=None):
     def deco(fn):
-        ROUTES.append((method, re.compile("^" + pattern + "$"), fn))
+        ROUTES.append((method, re.compile("^" + pattern + "$"), fn,
+                       template or pattern, operation))
         return fn
     return deco
 
 
-@route("GET", "/v1/status")
+@route("GET", "/v1/status", operation="status")
 def _status(svc, m, q, body):
     return svc.status()
 
 
-@route("GET", "/v1/doctor")
+@route("GET", "/v1/doctor", operation="doctor")
 def _doctor(svc, m, q, body):
     return svc.doctor()
 
 
-@route("POST", "/v1/memories")
+@route("POST", "/v1/memories", operation="add")
 def _add(svc, m, q, body):
     return svc.add(body)
 
 
-@route("GET", "/v1/memories")
+@route("GET", "/v1/memories", operation="list")
 def _list(svc, m, q, body):
     args = {k: q[k][0] for k in ("kind", "subject", "attribute", "modality",
                                  "limit", "offset") if k in q}
     return svc.store.list(**args)
 
 
-@route("GET", r"/v1/memories/(m_[0-9a-f]{12})")
+@route("GET", r"/v1/memories/(m_[0-9a-f]{12})", "/v1/memories/{id}",
+       "inspect")
 def _inspect(svc, m, q, body):
     return svc.store.inspect(m.group(1))
 
 
-@route("DELETE", r"/v1/memories/(m_[0-9a-f]{12})")
+@route("DELETE", r"/v1/memories/(m_[0-9a-f]{12})", "/v1/memories/{id}",
+       "delete")
 def _delete_one(svc, m, q, body):
     return svc.delete(dict(body or {}, ids=[m.group(1)]))
 
 
-@route("POST", "/v1/delete")
+@route("POST", "/v1/delete", operation="delete")
 def _delete(svc, m, q, body):
     return svc.delete(body)
 
 
-@route("POST", r"/v1/blocks/(t_[0-9a-f]{12})/lift")
+@route("POST", r"/v1/blocks/(t_[0-9a-f]{12})/lift", "/v1/blocks/{id}/lift",
+       "lift_block")
 def _lift(svc, m, q, body):
     return svc.store.lift_block(m.group(1))
 
 
-@route("POST", "/v1/query")
+@route("POST", "/v1/query", operation="query")
 def _query(svc, m, q, body):
     return svc.query(body)
 
 
-@route("GET", "/v1/export")
+@route("GET", "/v1/export", operation="export")
 def _export(svc, m, q, body):
     return {"records": svc.store.export()}
 
@@ -310,15 +346,43 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+        return code
 
     def _err(self, code, kind, message):
-        self._send(code, {"ok": False, "error": {"code": kind,
-                                                 "message": message}})
+        self._error_kind = kind
+        return self._send(code, {"ok": False, "error": {
+            "code": kind, "message": message}})
 
     def _handle(self, method):
         url = urllib.parse.urlsplit(self.path)
         if method == "GET" and url.path == "/v1/health":
             return self._send(200, {"ok": True, "result": {"status": "up"}})
+        found = None
+        for meth, pat, fn, template, op in ROUTES:
+            mt = pat.match(url.path)
+            if mt and meth == method:
+                found = (fn, mt, template, op)
+                break
+        template = found[2] if found else "unmatched"
+        op = found[3] if found else "unknown"
+        self._error_kind = None
+        with tel.timer() as t, tel.span(
+                "%s %s" % (method, template), kind="SERVER",
+                context=tel.extract(self.headers), operation=op,
+                **{"http.request.method": method,
+                   "http.route": template}) as sp:
+            code = self._dispatch(method, url, found)
+            outcome = ("ok" if code < 400 else "unauthorized" if code == 401
+                       else "not_found" if code == 404 else "unavailable"
+                       if code == 503 else "error" if code >= 500
+                       else "client_error")
+            sp.set(**{"http.response.status_code": code, "outcome": outcome})
+            if code >= 500:
+                sp.error(self._error_kind or "error")
+        tel.count("requests", operation=op, outcome=outcome)
+        tel.record("request_duration", t.s, operation=op, outcome=outcome)
+
+    def _dispatch(self, method, url, found):
         auth = self.headers.get("Authorization", "")
         import hmac
         if not hmac.compare_digest(auth.encode(),
@@ -335,22 +399,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self._err(400, "bad_json", "body is not JSON")
             if not isinstance(body, dict):
                 return self._err(400, "bad_json", "body must be an object")
-        for meth, pat, fn in ROUTES:
-            mt = pat.match(url.path)
-            if mt and meth == method:
-                try:
-                    res = fn(self.svc, mt, urllib.parse.parse_qs(url.query),
-                             body)
-                    return self._send(200, {"ok": True, "result": res})
-                except StoreError as exc:
-                    return self._err(400, "invalid", str(exc))
-                except NotFound as exc:
-                    return self._err(404, "not_found", exc.args[0])
-                except query.Unavailable as exc:
-                    return self._err(503, exc.code, str(exc))
-                except Exception as exc:
-                    return self._err(500, "internal", type(exc).__name__)
-        return self._err(404, "no_route", "%s %s" % (method, url.path))
+        if found is None:
+            return self._err(404, "no_route", "%s %s" % (method, url.path))
+        fn, mt = found[0], found[1]
+        try:
+            res = fn(self.svc, mt, urllib.parse.parse_qs(url.query), body)
+            return self._send(200, {"ok": True, "result": res})
+        except StoreError as exc:
+            return self._err(400, "invalid", str(exc))
+        except NotFound as exc:
+            return self._err(404, "not_found", exc.args[0])
+        except query.Unavailable as exc:
+            return self._err(503, exc.code, str(exc))
+        except Exception as exc:
+            tel.event("internal error", 40, **{"error.type":
+                                               type(exc).__name__})
+            return self._err(500, "internal", type(exc).__name__)
 
     def do_GET(self):
         self._handle("GET")
@@ -366,7 +430,14 @@ def serve(cfg):
     if not is_loopback(cfg["host"]):
         sys.exit("ivik-alpha binds to loopback only; refusing %s" % cfg["host"])
     os.makedirs(cfg["data_dir"], exist_ok=True)
+    import logging
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr,
+                        format="%(levelname)s %(name)s %(message)s")
+    for noisy in ("httpx", "urllib3", "transformers"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    tel.init(cfg)
     svc = Service(cfg)
+    tel.observe(svc)
     Handler.svc = svc
     httpd = ThreadingHTTPServer((cfg["host"], cfg["port"]), Handler)
     httpd.daemon_threads = True
@@ -378,7 +449,9 @@ def serve(cfg):
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     print(json.dumps({"event": "listening", "host": cfg["host"],
-                      "port": cfg["port"], "pid": os.getpid()}), flush=True)
+                      "port": cfg["port"], "pid": os.getpid(),
+                      "telemetry": tel.S.enabled}), flush=True)
+    tel.event("service started")
     try:
         httpd.serve_forever()
     finally:
@@ -391,6 +464,8 @@ def serve(cfg):
             os.remove(cfg["pid_file"])
         except OSError:
             pass
+        tel.event("service stopped")
+        tel.shutdown()
         print(json.dumps({"event": "stopped"}), flush=True)
 
 

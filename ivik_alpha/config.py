@@ -27,11 +27,15 @@ DEFAULTS = {
                             "joint.pt"),
     "artifact_cache_mib": 1024,
     "compile_pause_s": 0.05,
+    "otel_enabled": True,
+    "otel_endpoint": "http://localhost:4318",
+    "otel_metric_interval_s": 15,
+    "otel_instance": "weaver",
 }
 INT_KEYS = {"port", "threads", "max_memories_per_query", "max_new_tokens",
             "request_timeout_s", "max_waiting_queries", "artifact_cache_mib"}
-FLOAT_KEYS = {"compile_pause_s"}
-BOOL_KEYS = {"load_reader", "load_neural"}
+FLOAT_KEYS = {"compile_pause_s", "otel_metric_interval_s"}
+BOOL_KEYS = {"load_reader", "load_neural", "otel_enabled"}
 
 
 def config_path():

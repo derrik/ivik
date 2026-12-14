@@ -28,7 +28,7 @@ def env(tmp_path):
              IVIK_ALPHA_DATA_DIR=str(tmp_path / "data"),
              IVIK_ALPHA_TOKEN_FILE=str(tmp_path / "token"),
              IVIK_ALPHA_PORT=str(free_port()),
-             IVIK_ALPHA_LOAD_READER="0")
+             IVIK_ALPHA_LOAD_READER="0", IVIK_ALPHA_OTEL_ENABLED="0")
     yield e
     subprocess.run([sys.executable, "-m", "ivik_alpha.cli", "stop"], env=e,
                    capture_output=True)
