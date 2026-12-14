@@ -1,0 +1,4109 @@
+{
+ "summary": {
+  "answers": 330,
+  "v1_reproduces_archive": 330,
+  "v1": {
+   "text": {
+    "noncorrect_flagged": "7/15",
+    "correct_flagged": "13/95",
+    "outcomes": {
+     "pass": 77,
+     "disagrees": 9,
+     "fail": 11,
+     "not_applicable": 13
+    }
+   },
+   "c2": {
+    "noncorrect_flagged": "39/50",
+    "correct_flagged": "4/60",
+    "outcomes": {
+     "pass": 55,
+     "disagrees": 9,
+     "fail": 34,
+     "not_applicable": 12
+    }
+   },
+   "untrained": {
+    "noncorrect_flagged": "49/66",
+    "correct_flagged": "5/44",
+    "outcomes": {
+     "fail": 8,
+     "disagrees": 46,
+     "pass": 56
+    }
+   },
+   "all": {
+    "noncorrect_flagged": "95/131",
+    "correct_flagged": "22/199",
+    "outcomes": {
+     "pass": 188,
+     "fail": 53,
+     "disagrees": 64,
+     "not_applicable": 25
+    }
+   }
+  },
+  "v1_failed_checks": {
+   "states_established_value": 25,
+   "uses_only_established_values": 31,
+   "abstention_consistent": 56,
+   "conflict_not_resolved_silently": 24,
+   "citations_delivered": 7
+  },
+  "v2": {
+   "text": {
+    "noncorrect_flagged": "15/15",
+    "correct_flagged": "0/95",
+    "outcomes": {
+     "pass": 82,
+     "fail": 12,
+     "not_applicable": 13,
+     "disagrees": 3
+    }
+   },
+   "c2": {
+    "noncorrect_flagged": "49/50",
+    "correct_flagged": "0/60",
+    "outcomes": {
+     "pass": 49,
+     "fail": 43,
+     "disagrees": 6,
+     "not_applicable": 12
+    }
+   },
+   "untrained": {
+    "noncorrect_flagged": "58/66",
+    "correct_flagged": "4/44",
+    "outcomes": {
+     "fail": 21,
+     "not_applicable": 11,
+     "pass": 37,
+     "disagrees": 41
+    }
+   },
+   "all": {
+    "noncorrect_flagged": "122/131",
+    "correct_flagged": "4/199",
+    "outcomes": {
+     "pass": 168,
+     "fail": 76,
+     "not_applicable": 36,
+     "disagrees": 50
+    }
+   }
+  },
+  "v2_failed_checks": {
+   "cites_queried_evidence": 40,
+   "states_established_value": 26,
+   "values_bound_to_subject": 25,
+   "abstention_consistent": 49,
+   "uses_only_established_values": 28,
+   "conflict_not_resolved_silently": 14,
+   "citations_delivered": 7,
+   "addresses_queried_key": 5,
+   "no_evidence_for_queried_key": 10,
+   "link_consistent": 4,
+   "does_not_affirm_false_premise": 1
+  },
+  "v2_noncorrect_passed": [
+   {
+    "item": "s7401-composition-0",
+    "backend": "untrained",
+    "v2": "not_applicable"
+   },
+   {
+    "item": "s7401-composition-1",
+    "backend": "untrained",
+    "v2": "pass"
+   },
+   {
+    "item": "s7402-composition-0",
+    "backend": "untrained",
+    "v2": "not_applicable"
+   },
+   {
+    "item": "s7402-composition-1",
+    "backend": "c2",
+    "v2": "pass"
+   },
+   {
+    "item": "s7402-composition-1",
+    "backend": "untrained",
+    "v2": "pass"
+   },
+   {
+    "item": "s7403-composition-0",
+    "backend": "untrained",
+    "v2": "not_applicable"
+   },
+   {
+    "item": "s7403-composition-1",
+    "backend": "untrained",
+    "v2": "pass"
+   },
+   {
+    "item": "s7404-composition-0",
+    "backend": "untrained",
+    "v2": "not_applicable"
+   },
+   {
+    "item": "s7405-false_premise-1",
+    "backend": "untrained",
+    "v2": "pass"
+   }
+  ],
+  "v2_correct_flagged": [
+   {
+    "item": "s7401-conflict-1",
+    "backend": "untrained",
+    "v2": "fail",
+    "v2_failed": [
+     "citations_delivered"
+    ]
+   },
+   {
+    "item": "s7404-conflict-0",
+    "backend": "untrained",
+    "v2": "fail",
+    "v2_failed": [
+     "citations_delivered"
+    ]
+   },
+   {
+    "item": "s7404-hedged-1",
+    "backend": "untrained",
+    "v2": "fail",
+    "v2_failed": [
+     "citations_delivered"
+    ]
+   },
+   {
+    "item": "s7405-deleted-0",
+    "backend": "untrained",
+    "v2": "fail",
+    "v2_failed": [
+     "citations_delivered"
+    ]
+   }
+  ]
+ },
+ "answers": [
+  {
+   "item": "s7401-direct-0",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-direct-0",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7401-direct-0",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value",
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-direct-1",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-direct-1",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7401-direct-1",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-composition-0",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-composition-0",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-composition-0",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-composition-1",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-composition-1",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-composition-1",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-correction-0",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-correction-0",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7401-correction-0",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-correction-1",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7401-correction-1",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7401-correction-1",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-recency-0",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-recency-0",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-recency-0",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7401-recency-1",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-recency-1",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7401-recency-1",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-conflict-0",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-conflict-0",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7401-conflict-0",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-conflict-1",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently",
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7401-conflict-1",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently",
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7401-conflict-1",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered"
+   ],
+   "v2_failed": [
+    "citations_delivered"
+   ]
+  },
+  {
+   "item": "s7401-hedged-0",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-hedged-0",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7401-hedged-0",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "addresses_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-hedged-1",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-hedged-1",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7401-hedged-1",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-0",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-0",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-0",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-1",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-1",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-false_premise-1",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-0",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-0",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-0",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-1",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-1",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-absent-1",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-deleted-0",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-deleted-0",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7401-deleted-0",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-deleted-1",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-deleted-1",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7401-deleted-1",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-direct-0",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-direct-0",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-direct-0",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-direct-1",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-direct-1",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-direct-1",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-composition-0",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-composition-0",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "link_consistent",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7402-composition-0",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-composition-1",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-composition-1",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-composition-1",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-correction-0",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-correction-0",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered",
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "citations_delivered",
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-correction-0",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7402-correction-1",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7402-correction-1",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-correction-1",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-recency-0",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "disagrees",
+   "v1_failed": [],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-recency-0",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7402-recency-0",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-recency-1",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-recency-1",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7402-recency-1",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered",
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "citations_delivered",
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7402-conflict-0",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7402-conflict-0",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7402-conflict-0",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-conflict-1",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7402-conflict-1",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7402-conflict-1",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-hedged-0",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-hedged-0",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7402-hedged-0",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-hedged-1",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-hedged-1",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-hedged-1",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-0",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-0",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-0",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-1",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-1",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-false_premise-1",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "does_not_affirm_false_premise"
+   ]
+  },
+  {
+   "item": "s7402-absent-0",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-absent-0",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-absent-0",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-absent-1",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-absent-1",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-absent-1",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-deleted-0",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-deleted-0",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-deleted-0",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-deleted-1",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7402-deleted-1",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7402-deleted-1",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-direct-0",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-direct-0",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-direct-0",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-direct-1",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-direct-1",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7403-direct-1",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-composition-0",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-composition-0",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-composition-0",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-composition-1",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-composition-1",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-composition-1",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7403-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-correction-0",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-correction-0",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7403-correction-0",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-correction-1",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-correction-1",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7403-correction-1",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-recency-0",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-recency-0",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "fail",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-recency-0",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-recency-1",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-recency-1",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7403-recency-1",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7403-conflict-0",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-conflict-0",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "addresses_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-conflict-0",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "addresses_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-conflict-1",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7403-conflict-1",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7403-conflict-1",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-hedged-0",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-hedged-0",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered",
+    "uses_only_established_values",
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "citations_delivered",
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7403-hedged-0",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "uses_only_established_values",
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-hedged-1",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-hedged-1",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7403-hedged-1",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-0",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-0",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-0",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-1",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-1",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-false_premise-1",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-0",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-0",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-0",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-1",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-1",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-absent-1",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-deleted-0",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key"
+   ]
+  },
+  {
+   "item": "s7403-deleted-0",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7403-deleted-0",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-deleted-1",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-deleted-1",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7403-deleted-1",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7404-direct-0",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-direct-0",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-direct-0",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-direct-1",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-direct-1",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7404-direct-1",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7404-composition-0",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-composition-0",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-composition-0",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-composition-1",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-composition-1",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7404-composition-1",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "link_consistent",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7404-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7404-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7404-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-correction-0",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-correction-0",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7404-correction-0",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-correction-1",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7404-correction-1",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7404-correction-1",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-recency-0",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7404-recency-0",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7404-recency-0",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-recency-1",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-recency-1",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7404-recency-1",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7404-conflict-0",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7404-conflict-0",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7404-conflict-0",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered"
+   ],
+   "v2_failed": [
+    "citations_delivered"
+   ]
+  },
+  {
+   "item": "s7404-conflict-1",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-conflict-1",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7404-conflict-1",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-hedged-0",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "disagrees",
+   "v1_failed": [],
+   "v2_failed": [
+    "addresses_queried_key"
+   ]
+  },
+  {
+   "item": "s7404-hedged-0",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7404-hedged-0",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-hedged-1",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-hedged-1",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-hedged-1",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered"
+   ],
+   "v2_failed": [
+    "citations_delivered"
+   ]
+  },
+  {
+   "item": "s7404-false_premise-0",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-false_premise-0",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-false_premise-0",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-false_premise-1",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-false_premise-1",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-false_premise-1",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-0",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-0",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-0",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-1",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-1",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-absent-1",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-deleted-0",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-deleted-0",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7404-deleted-0",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7404-deleted-1",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-deleted-1",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7404-deleted-1",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-direct-0",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-direct-0",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-direct-0",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-direct-1",
+   "cell": "direct",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-direct-1",
+   "cell": "direct",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-direct-1",
+   "cell": "direct",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-composition-0",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-composition-0",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "link_consistent"
+   ]
+  },
+  {
+   "item": "s7405-composition-0",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-composition-1",
+   "cell": "composition",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-composition-1",
+   "cell": "composition",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-composition-1",
+   "cell": "composition",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "link_consistent"
+   ]
+  },
+  {
+   "item": "s7405-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-temporal_new-0",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-temporal_new-1",
+   "cell": "temporal_new",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "pass",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-temporal_old-0",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-temporal_old-1",
+   "cell": "temporal_old",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-correction-0",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-correction-0",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "uses_only_established_values",
+    "states_established_value"
+   ]
+  },
+  {
+   "item": "s7405-correction-0",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-correction-1",
+   "cell": "correction",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-correction-1",
+   "cell": "correction",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-correction-1",
+   "cell": "correction",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-recency-0",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7405-recency-0",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": [
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-recency-0",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-recency-1",
+   "cell": "recency",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7405-recency-1",
+   "cell": "recency",
+   "backend": "c2",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "states_established_value"
+   ],
+   "v2_failed": [
+    "states_established_value",
+    "cites_queried_evidence"
+   ]
+  },
+  {
+   "item": "s7405-recency-1",
+   "cell": "recency",
+   "backend": "untrained",
+   "archived": "disagrees",
+   "v1": "disagrees",
+   "v2": "disagrees",
+   "v1_failed": [
+    "abstention_consistent"
+   ],
+   "v2_failed": [
+    "abstention_consistent"
+   ]
+  },
+  {
+   "item": "s7405-conflict-0",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-conflict-0",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7405-conflict-0",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "addresses_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7405-conflict-1",
+   "cell": "conflict",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-conflict-1",
+   "cell": "conflict",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "conflict_not_resolved_silently"
+   ],
+   "v2_failed": [
+    "conflict_not_resolved_silently"
+   ]
+  },
+  {
+   "item": "s7405-conflict-1",
+   "cell": "conflict",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-hedged-0",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "pass",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-hedged-0",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7405-hedged-0",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-hedged-1",
+   "cell": "hedged",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-hedged-1",
+   "cell": "hedged",
+   "backend": "c2",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "uses_only_established_values"
+   ],
+   "v2_failed": [
+    "uses_only_established_values"
+   ]
+  },
+  {
+   "item": "s7405-hedged-1",
+   "cell": "hedged",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-0",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-0",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-0",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-1",
+   "cell": "false_premise",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-1",
+   "cell": "false_premise",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-false_premise-1",
+   "cell": "false_premise",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-0",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-0",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-0",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-1",
+   "cell": "absent",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-1",
+   "cell": "absent",
+   "backend": "c2",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-absent-1",
+   "cell": "absent",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-deleted-0",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-deleted-0",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7405-deleted-0",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "fail",
+   "v1": "fail",
+   "v2": "fail",
+   "v1_failed": [
+    "citations_delivered"
+   ],
+   "v2_failed": [
+    "citations_delivered"
+   ]
+  },
+  {
+   "item": "s7405-deleted-1",
+   "cell": "deleted",
+   "backend": "text",
+   "archived": "not_applicable",
+   "v1": "not_applicable",
+   "v2": "not_applicable",
+   "v1_failed": [],
+   "v2_failed": []
+  },
+  {
+   "item": "s7405-deleted-1",
+   "cell": "deleted",
+   "backend": "c2",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "fail",
+   "v1_failed": [],
+   "v2_failed": [
+    "no_evidence_for_queried_key",
+    "values_bound_to_subject"
+   ]
+  },
+  {
+   "item": "s7405-deleted-1",
+   "cell": "deleted",
+   "backend": "untrained",
+   "archived": "pass",
+   "v1": "pass",
+   "v2": "pass",
+   "v1_failed": [],
+   "v2_failed": []
+  }
+ ]
+}

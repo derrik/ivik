@@ -49,6 +49,15 @@ benchmark).
 3. **Hedged restatements are treated as assertions.**
 4. **Composition (two-hop) answers are not checked.**
 
+**Alpha.1 status.** Gaps 1–4 and first-sentence abstention are
+addressed in verification v2 (`docs/API.md`, *Verification*). On the
+archived answers v2 flags 122 of 131 non-correct answers (v1: 95) and
+4 of 199 correct ones (v1: 22). It was developed on those same answers,
+so the fresh held-out suite is the real test
+(`research/probes-heldout/VERIFY-REPLAY.md`). Still unchecked:
+abstentions on unkeyed composition questions, and a premise affirmed
+only through "there".
+
 ### Retrieval and structure
 - **Retrieval is lexical.** It uses BM25, light stemming and one-hop
   subject links. It has been tested only on stores of about 50–60
@@ -62,9 +71,9 @@ benchmark).
 - **One reader for the whole service.** Queries serialize behind it.
   The background compiler yields to queries, but a long query blocks
   the next one; up to 4 wait before 503.
-- **A query already in flight may still use a memory deleted while it
-  runs.** Its evidence was read before the delete; later queries cannot
-  use it.
+- **Deletion during a query is handled (Alpha.1)** by cancellation, a
+  withheld answer and re-read evidence. A deletion after the final check
+  but before the response is sent can still race.
 - **Artifact files are unlinked, not overwritten.** This is standard
   filesystem semantics: freed blocks are not scrubbed.
 - **No dashboard yet** (by decision). Telemetry reaches Prometheus,

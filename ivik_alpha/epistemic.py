@@ -40,7 +40,20 @@ def key_of(m):
 
 
 def effective(m):
+    """When a memory starts to hold: its stated ``valid_from``, else its
+    first observation."""
     return m.get("valid_from") or m["observed_at"]
+
+
+def recency(m, bound):
+    """For ordering competing values: a stated ``valid_from``; else the
+    latest observation of the statement visible at ``bound``. A statement
+    repeated after a competing one (A, then B, then A again) is the later
+    statement; see store ``observations``."""
+    if m.get("valid_from"):
+        return m["valid_from"]
+    obs = [o for o in m.get("observations") or () if o <= bound]
+    return max([m["observed_at"]] + obs)
 
 
 def assess(memories, as_of, caps=FULL, at=None):
@@ -91,12 +104,13 @@ def assess(memories, as_of, caps=FULL, at=None):
             candidates.append(m)
     out_assumption = None
     if caps["supersession"] and candidates:
-        top = max(effective(m) for m in candidates)
+        bound = min(as_of, at)
+        top = max(recency(m, bound) for m in candidates)
         for m in candidates:
-            if effective(m) < top:
+            if recency(m, bound) < top:
                 roles["superseded"].append(m["id"])
-        winners = [m for m in candidates if effective(m) == top]
-        losers = [m for m in candidates if effective(m) < top and
+        winners = [m for m in candidates if recency(m, bound) == top]
+        losers = [m for m in candidates if recency(m, bound) < top and
                   norm(m["value"]) not in {norm(w["value"]) for w in winners}]
         if losers and not any(w.get("valid_from") for w in winners):
             # replaced only because it was said later, with no stated

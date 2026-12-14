@@ -31,7 +31,7 @@ class FakeReader:
     def turn(self):
         yield
 
-    def answer_text(self, docs, q, deadline=None):
+    def answer_text(self, docs, q, deadline=None, cancel=None):
         return {"text": "Zephyrine likes quillwort, sentinel answer text.",
                 "ttft_s": 0.1, "total_s": 0.5, "new_tokens": 9,
                 "prompt_tokens": 50, "tok_per_s": 20.0, "timed_out": False,
@@ -44,7 +44,7 @@ class FakeNeural(FakeReader):
     def disk_usage(self):
         return {"bytes": 1024, "ram_bytes": 512}
 
-    def answer(self, mems, q, deadline=None):
+    def answer(self, mems, q, deadline=None, cancel=None):
         out = self.answer_text(None, q)
         out.update(prepare_s=0.01, artifacts={"ram": len(mems)})
         return out

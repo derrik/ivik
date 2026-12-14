@@ -311,3 +311,41 @@ def test_link_outranks_weak_lexical_matches(store):
                                "sister do for work?", "as_of": NOW})
     ids, _ = query.select_for_reader(e, 3)
     assert job in ids
+
+
+def test_restated_value_wins_recency_a_b_a(store):
+    """A, then B, then A again (merged into the first memory): A is the
+    latest statement. Knowledge time still applies: as of February, B."""
+    def tea(v, t, ref):
+        return store.add(dict(text="Marlo's favourite tea is %s." % v,
+                              subject="Marlo", attribute="tea", value=v,
+                              observed_at=t, source={"ref": ref}))
+    a = tea("lapsang", "2026-01-01", "c1")
+    tea("rooibos", "2026-02-01", "c2")
+    assert tea("lapsang", "2026-03-01", "c3")["outcome"] == "merged"
+
+    def value(as_of):
+        e = query.evidence(store, dict(subject="Marlo", attribute="tea",
+                                       as_of=as_of))
+        return e["assessments"][0]["value"], e
+    v, e = value("2026-12-01T00:00:00Z")
+    assert v == "lapsang"
+    assert e["memories"][a["id"]]["observed_at"].startswith("2026-01-01")
+    assert e["memories"][a["id"]]["last_observed_at"].startswith("2026-03-01")
+    assert value("2026-02-15T00:00:00Z")[0] == "rooibos"
+    assert value("2026-01-15T00:00:00Z")[0] == "lapsang"
+    # world time also bounds undated restatements
+    e = query.evidence(store, dict(subject="Marlo", attribute="tea",
+                                   as_of="2026-12-01T00:00:00Z",
+                                   at="2026-02-15T00:00:00Z"))
+    assert e["assessments"][0]["value"] == "rooibos"
+
+
+def test_dated_values_ignore_restatement_order(store):
+    put(store, "Quessel", observed="2026-01-01", valid_from="2020-01-01",
+        source={"ref": "a"})
+    put(store, "Harrowby", observed="2026-02-01", valid_from="2025-01-01",
+        source={"ref": "b"})
+    put(store, "Quessel", observed="2026-03-01", valid_from="2020-01-01",
+        source={"ref": "c"})
+    assert ev(store)["assessments"][0]["value"] == "Harrowby"

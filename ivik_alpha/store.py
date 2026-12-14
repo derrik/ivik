@@ -27,6 +27,7 @@ Lifecycle guarantees:
   are never blocked.
 """
 
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -126,6 +127,32 @@ def _new_id(prefix):
 
 
 # -- store -----------------------------------------------------------------------
+class Watch:
+    """Deletions observed during one in-flight query (``Store.watch``)."""
+
+    def __init__(self):
+        self.deleted = set()
+        self.event = threading.Event()
+        self._ids = set()
+        self._lock = threading.Lock()
+
+    def notify(self, deleted):
+        with self._lock:
+            self.deleted.update(deleted)
+            if self._ids & self.deleted:
+                self.event.set()
+
+    def watch_ids(self, ids):
+        with self._lock:
+            self._ids = set(ids)
+            if self._ids & self.deleted:
+                self.event.set()
+
+    def hit(self, ids):
+        with self._lock:
+            return sorted(set(ids) & self.deleted)
+
+
 class Store:
     def __init__(self, path):
         self.path = path
@@ -135,6 +162,7 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.lock = threading.RLock()
         self.on_forget = []          # callbacks(memory_id) for derived data
+        self._watches = set()        # in-flight queries (see watch)
         with self.lock:
             self.db.execute("PRAGMA journal_mode=WAL")
             self.db.execute("PRAGMA synchronous=FULL")
@@ -148,6 +176,21 @@ class Store:
                 self._set_meta("salt", secrets.token_hex(16))
                 self._set_meta("generation", "0")
         self.salt = self._meta("salt")
+
+    @contextlib.contextmanager
+    def watch(self):
+        """Track deletions while a query is in flight. Register before
+        reading evidence; set ``ids`` once the delivered memories are
+        known. ``deleted`` collects every memory forgotten meanwhile;
+        ``event`` is set when one of ``ids`` is."""
+        w = Watch()
+        with self.lock:
+            self._watches.add(w)
+        try:
+            yield w
+        finally:
+            with self.lock:
+                self._watches.discard(w)
 
     def close(self):
         with self.lock:
@@ -421,6 +464,8 @@ class Store:
                 raise
             if deleted:      # drop pre-delete page images from the WAL
                 self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            for w in list(self._watches):
+                w.notify(deleted)
         for mid in deleted:
             for fn in self.on_forget:
                 fn(mid)
@@ -493,9 +538,22 @@ class Store:
             return self.public(row) if row else None
 
     def all_active(self):
+        """Every memory, with ``observations``: the observation times of
+        every submission that added or merged into it (a statement made
+        again later is observed again)."""
         with self.lock:
-            return [self.public(r) for r in self.db.execute(
-                "SELECT * FROM memories ORDER BY created_at, id")]
+            obs = {}
+            for r in self.db.execute(
+                    "SELECT memory_id, observed_at FROM sources WHERE "
+                    "outcome IN ('added', 'merged', 'revised')"):
+                obs.setdefault(r[0], set()).add(r[1])
+            out = []
+            for r in self.db.execute(
+                    "SELECT * FROM memories ORDER BY created_at, id"):
+                m = self.public(r)
+                m["observations"] = sorted(obs.get(m["id"], ()))
+                out.append(m)
+            return out
 
     def inspect(self, mid):
         with self.lock:

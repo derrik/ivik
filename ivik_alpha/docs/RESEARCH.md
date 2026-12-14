@@ -9,6 +9,32 @@ analysis output is in `summary.json`, both produced by
 probes**: 110 items, 5 held-out worlds, one 4B reader, CPU and greedy
 decoding.
 
+> **Erratum (2026-12-14, Alpha.1).** The scorer audit below was
+> incomplete. I audited only text labels that were not correct, and
+> missed the opposite error: the frozen scorer counts an answer correct
+> whenever the gold value appears and the first sentence does not
+> abstain, even when the answer concludes something else ("works as a
+> herbalist … the correction stating rope maker is overridden"). Its
+> "102/110" for text is wrong.
+>
+> All 330 archived answers have since been hand-labelled, blind to
+> backend (`research/probes-heldout/RESCORE.md`).
+>
+> | | text | c2 | untrained |
+> |---|---|---|---|
+> | Frozen scorer (tables below) | 94 | 59 | 41 |
+> | Hand labels | **95** | **60** | **44** |
+>
+> - **C2 − text:** −31.8 points [−41.8, −21.8] under both scorings.
+> - **C2 − untrained:** +14.5 [+0.9, +27.3] by hand, against +16.4
+>   frozen.
+> - **The scorer's errors largely cancelled in the totals.** That
+>   cancellation is a coincidence.
+> - **Per-cell figures for text change materially.** Correction is
+>   7/10, not 10; recency 6/10, not 9; conflict 5/10, not 6;
+>   temporal_old 10/10, not 5.
+> - **The tables below are kept as the frozen scorer produced them.**
+
 ## What was run
 
 - **Run.** 2026-12-13 23:55 to 2026-12-14 00:50 PST on weaver, 4 threads, no GPU.

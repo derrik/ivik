@@ -144,11 +144,14 @@ class Reader:
             ids += self.layout.doc_ids(d)
         return ids + self.layout.question_ids(question)
 
-    def generate(self, ids, past=None, deadline=None, max_new=None):
+    def generate(self, ids, past=None, deadline=None, max_new=None,
+                 cancel=None):
         """Greedy reply to ``ids`` (``past``: KV covering a prefix).
+        ``cancel`` (a threading.Event) stops generation at the next token,
+        or before prefill if it is already set.
 
         Returns dict(text, ttft_s, total_s, new_tokens, tok_per_s,
-        prompt_tokens, timed_out).
+        prompt_tokens, timed_out, truncated, cancelled).
         """
         import torch
         from transformers import DynamicCache
@@ -157,6 +160,12 @@ class Reader:
         with self.lock, torch.no_grad(), tel.span(
                 "generate", **{"tokens.prompt": len(ids)}) as sp:
             t0 = time.perf_counter()
+            if cancel is not None and cancel.is_set():
+                sp.set(cancelled=True)
+                return {"text": "", "ttft_s": 0.0, "total_s": 0.0,
+                        "new_tokens": 0, "prompt_tokens": len(ids),
+                        "tok_per_s": 0.0, "timed_out": False,
+                        "truncated": False, "cancelled": True}
             if past:
                 cache = DynamicCache(ddp_cache_data=[(k, v) for k, v in past])
             else:
@@ -170,10 +179,13 @@ class Reader:
             ttft = time.perf_counter() - t0
             eos = self.model.generation_config.eos_token_id
             eos = set(eos if isinstance(eos, list) else [eos])
-            new, p, timed_out = [token], len(ids), False
+            new, p, timed_out, cancelled = [token], len(ids), False, False
             while token not in eos and len(new) < max_new:
                 if deadline and time.monotonic() > deadline:
                     timed_out = True
+                    break
+                if cancel is not None and cancel.is_set():
+                    cancelled = True
                     break
                 out = self.model(input_ids=torch.tensor([[token]]),
                                  position_ids=torch.tensor([[p]]),
@@ -183,15 +195,15 @@ class Reader:
                 p += 1
             total = time.perf_counter() - t0
             sp.set(ttft_s=round(ttft, 3), timed_out=timed_out,
-                   **{"tokens.new": len(new)})
+                   cancelled=cancelled, **{"tokens.new": len(new)})
         n = len(new)
         return {"text": self.tok.decode(new, skip_special_tokens=True).strip(),
                 "ttft_s": round(ttft, 3), "total_s": round(total, 3),
                 "new_tokens": n, "prompt_tokens": len(ids),
                 "tok_per_s": round((n - 1) / max(total - ttft, 1e-6), 2),
-                "timed_out": timed_out,
+                "timed_out": timed_out, "cancelled": cancelled,
                 "truncated": n >= max_new and token not in eos}
 
-    def answer_text(self, docs, question, deadline=None):
+    def answer_text(self, docs, question, deadline=None, cancel=None):
         return self.generate(self.prompt_ids(docs, question),
-                             deadline=deadline)
+                             deadline=deadline, cancel=cancel)

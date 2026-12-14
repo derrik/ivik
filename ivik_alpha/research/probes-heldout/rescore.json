@@ -1,0 +1,316 @@
+{
+ "v1": {
+  "totals": {
+   "text": {
+    "correct": 94,
+    "abstained": 9,
+    "wrong": 7
+   },
+   "c2": {
+    "correct": 59,
+    "wrong": 45,
+    "abstained": 6
+   },
+   "untrained": {
+    "wrong": 20,
+    "abstained": 49,
+    "correct": 41
+   }
+  },
+  "correct_by_cell": {
+   "text": {
+    "absent": 10,
+    "composition": 10,
+    "conflict": 6,
+    "correction": 10,
+    "deleted": 9,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 9,
+    "recency": 9,
+    "temporal_new": 7,
+    "temporal_old": 5
+   },
+   "c2": {
+    "absent": 10,
+    "composition": 6,
+    "conflict": 0,
+    "correction": 6,
+    "deleted": 3,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 2,
+    "recency": 3,
+    "temporal_new": 8,
+    "temporal_old": 2
+   },
+   "untrained": {
+    "absent": 10,
+    "composition": 1,
+    "conflict": 5,
+    "correction": 0,
+    "deleted": 6,
+    "direct": 1,
+    "false_premise": 10,
+    "hedged": 8,
+    "recency": 0,
+    "temporal_new": 0,
+    "temporal_old": 0
+   }
+  },
+  "paired": {
+   "c2_vs_text": {
+    "n": 110,
+    "difference": -0.318,
+    "ci95": [
+     -0.418,
+     -0.218
+    ],
+    "only_c2_correct": 4,
+    "only_text_correct": 39,
+    "mcnemar_p": 0.0
+   },
+   "c2_vs_untrained": {
+    "n": 110,
+    "difference": 0.164,
+    "ci95": [
+     0.036,
+     0.291
+    ],
+    "only_c2_correct": 35,
+    "only_untrained_correct": 17,
+    "mcnemar_p": 0.0175
+   },
+   "text_vs_untrained": {
+    "n": 110,
+    "difference": 0.482,
+    "ci95": [
+     0.373,
+     0.582
+    ],
+    "only_text_correct": 57,
+    "only_untrained_correct": 4,
+    "mcnemar_p": 0.0
+   }
+  }
+ },
+ "v2": {
+  "totals": {
+   "text": {
+    "correct": 95,
+    "wrong": 14,
+    "abstained": 1
+   },
+   "c2": {
+    "correct": 60,
+    "wrong": 42,
+    "abstained": 8
+   },
+   "untrained": {
+    "wrong": 17,
+    "abstained": 49,
+    "correct": 44
+   }
+  },
+  "correct_by_cell": {
+   "text": {
+    "absent": 10,
+    "composition": 10,
+    "conflict": 5,
+    "correction": 7,
+    "deleted": 9,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 9,
+    "recency": 6,
+    "temporal_new": 10,
+    "temporal_old": 10
+   },
+   "c2": {
+    "absent": 10,
+    "composition": 6,
+    "conflict": 0,
+    "correction": 6,
+    "deleted": 4,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 2,
+    "recency": 3,
+    "temporal_new": 8,
+    "temporal_old": 2
+   },
+   "untrained": {
+    "absent": 10,
+    "composition": 1,
+    "conflict": 8,
+    "correction": 0,
+    "deleted": 7,
+    "direct": 1,
+    "false_premise": 8,
+    "hedged": 9,
+    "recency": 0,
+    "temporal_new": 0,
+    "temporal_old": 0
+   }
+  },
+  "paired": {
+   "c2_vs_text": {
+    "n": 110,
+    "difference": -0.318,
+    "ci95": [
+     -0.418,
+     -0.218
+    ],
+    "only_c2_correct": 4,
+    "only_text_correct": 39,
+    "mcnemar_p": 0.0
+   },
+   "c2_vs_untrained": {
+    "n": 110,
+    "difference": 0.145,
+    "ci95": [
+     0.009,
+     0.273
+    ],
+    "only_c2_correct": 36,
+    "only_untrained_correct": 20,
+    "mcnemar_p": 0.044
+   },
+   "text_vs_untrained": {
+    "n": 110,
+    "difference": 0.464,
+    "ci95": [
+     0.345,
+     0.573
+    ],
+    "only_text_correct": 58,
+    "only_untrained_correct": 7,
+    "mcnemar_p": 0.0
+   }
+  }
+ },
+ "hand": {
+  "totals": {
+   "text": {
+    "correct": 95,
+    "wrong": 14,
+    "abstained": 1
+   },
+   "c2": {
+    "correct": 60,
+    "wrong": 42,
+    "abstained": 8
+   },
+   "untrained": {
+    "wrong": 17,
+    "abstained": 49,
+    "correct": 44
+   }
+  },
+  "correct_by_cell": {
+   "text": {
+    "absent": 10,
+    "composition": 10,
+    "conflict": 5,
+    "correction": 7,
+    "deleted": 9,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 9,
+    "recency": 6,
+    "temporal_new": 10,
+    "temporal_old": 10
+   },
+   "c2": {
+    "absent": 10,
+    "composition": 6,
+    "conflict": 0,
+    "correction": 6,
+    "deleted": 4,
+    "direct": 9,
+    "false_premise": 10,
+    "hedged": 2,
+    "recency": 3,
+    "temporal_new": 8,
+    "temporal_old": 2
+   },
+   "untrained": {
+    "absent": 10,
+    "composition": 1,
+    "conflict": 8,
+    "correction": 0,
+    "deleted": 7,
+    "direct": 1,
+    "false_premise": 8,
+    "hedged": 9,
+    "recency": 0,
+    "temporal_new": 0,
+    "temporal_old": 0
+   }
+  },
+  "paired": {
+   "c2_vs_text": {
+    "n": 110,
+    "difference": -0.318,
+    "ci95": [
+     -0.418,
+     -0.218
+    ],
+    "only_c2_correct": 4,
+    "only_text_correct": 39,
+    "mcnemar_p": 0.0
+   },
+   "c2_vs_untrained": {
+    "n": 110,
+    "difference": 0.145,
+    "ci95": [
+     0.009,
+     0.273
+    ],
+    "only_c2_correct": 36,
+    "only_untrained_correct": 20,
+    "mcnemar_p": 0.044
+   },
+   "text_vs_untrained": {
+    "n": 110,
+    "difference": 0.464,
+    "ci95": [
+     0.345,
+     0.573
+    ],
+    "only_text_correct": 58,
+    "only_untrained_correct": 7,
+    "mcnemar_p": 0.0
+   }
+  }
+ },
+ "agreement_with_hand": {
+  "v1": {
+   "agreement": 0.9242,
+   "n": 330,
+   "confusion_scorer_vs_hand": {
+    "abstained|abstained": 56,
+    "abstained|correct": 8,
+    "correct|correct": 185,
+    "correct|wrong": 9,
+    "wrong|abstained": 2,
+    "wrong|correct": 6,
+    "wrong|wrong": 64
+   }
+  },
+  "v2": {
+   "agreement": 1.0,
+   "n": 330,
+   "confusion_scorer_vs_hand": {
+    "abstained|abstained": 58,
+    "correct|correct": 199,
+    "wrong|wrong": 73
+   }
+  }
+ },
+ "false_premise_explicit_by_hand": {
+  "text": 1,
+  "c2": 0,
+  "untrained": 4
+ }
+}

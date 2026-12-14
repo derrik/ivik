@@ -146,8 +146,30 @@ Result:
   `abstained`, `delivered`, `withheld`, `ttft_s`, `total_s`,
   `new_tokens`, `tok_per_s`, `prompt_tokens`, `timed_out`, `truncated`)
   and `verification` (`outcome`: `pass`, `fail`, `disagrees`,
-  `not_applicable`, `not_checked`; `checks[]`). Verification reports. It
-  never replaces the reader's answer.
+  `not_applicable`, `not_checked`; `version`; `checks[]`). Verification
+  reports. It never replaces the reader's answer. See *Verification*
+  below;
+* `evidence.query` echoes the structured key and premise the query asked
+  about (`subject`, `attribute`, `presumed`). Added in Alpha.1;
+* `evidence.memories[id].last_observed_at`: the latest time the statement
+  was made, up to `as_of`. A statement made again (merged into the
+  existing memory) counts as the later statement when competing values
+  are ordered by recency: A, then B, then A again means A. Visibility
+  still uses the first observation (`observed_at`). Dated memories
+  (`valid_from`) are ordered by their dates. Added in Alpha.1;
+* **Deletion during a query.**
+  - **Answer withheld.** If a memory delivered to a reader is deleted
+    while the query runs, generation is cancelled. The reader record
+    keeps its timing but has `answer: null`, `raw: null` and
+    `answer_withheld: "memory_deleted_during_query"`.
+  - **Outcome.** Verification is
+    `{"outcome": "invalidated_by_deletion"}`. The response carries
+    `invalidated` (`reason`, `deleted` ids, `note`).
+  - **Evidence.** `evidence` and `status` are read again after the
+    deletion. A memory deleted while evidence-only results are being
+    read is also handled by reading again.
+  - **HTTP status.** Still 200. The withheld answer is an explicit
+    outcome, not an error.
 * `neural` delivers the same selected memories as KV compiled by the
   006.7 C2 compiler. `reader` adds `prepare_s` (artifact fetch, inline
   compile and assembly), `artifacts` (how many came from `ram`, `disk`
@@ -160,6 +182,55 @@ Result:
   `same_values`, `same_abstention`, per-backend `verification`, `ttft_s`,
   `total_s`). One matched pair is a demonstration, not evidence that
   either backend is better.
+
+### Verification (v2, Alpha.1)
+
+Each entry in `checks[]` has `check`, `ok`, and sometimes `severity`.
+The severity decides the outcome:
+
+| Severity | Effect on `outcome` |
+|---|---|
+| (none) | a failed check makes the outcome `fail` |
+| `disagreement` | `disagrees`, unless another check fails |
+| `note` | none. Recorded for observability only |
+
+| Check | Fails when |
+|---|---|
+| `citations_delivered` | the answer cites a memory it was not given |
+| `answer_cites_source` | a non-abstaining answer cites nothing |
+| `citations_visible` | it cites a memory not yet observed at `as_of` |
+| `conflict_not_resolved_silently` | a conflicting key is answered with one candidate, in the body or in the conclusion, without saying it is disputed |
+| `uses_only_established_values` | the conclusion asserts a superseded, denied, expired or (unhedged) weak value, or the answer uses one without the established value. `where: conclusion` marks the first case |
+| `hedged_values_reported_as_uncertain` | never fails. Records that a weak value was restated with a hedge |
+| `states_established_value` | *disagreement*: a queried known key is answered without its value |
+| `addresses_queried_key` | *disagreement*: a queried uncertain or conflicting key is answered without mentioning it |
+| `abstention_consistent` | *disagreement*: the answer abstains although the key is known |
+| `rejects_false_premise` | the answer accepts a premise the contract found false |
+| `does_not_affirm_false_premise` | the answer states the presumed value as fact, even while abstaining |
+| `link_consistent` | for a link (P's sister is Q), the answer names another subject in Q's place |
+| `no_evidence_for_queried_key` | a queried key has no visible memories, and the answer does not abstain |
+| `values_bound_to_subject` | the answer gives a value from one subject's memories as a fact about another |
+| `cites_queried_evidence` | *note*: the answer is about a queried known key but cites none of its memories |
+
+Clients should treat an unknown check name, or an unknown `outcome`,
+as "not verified".
+
+**How sentences are read.** A value counts only in sentences about its
+key's subject. A sentence is about the subjects it names (the full name,
+a name token unique to one subject, or *you / your* for `user`);
+otherwise it is about the subjects of the sentence before. Abstention
+and the conclusion are read from the conclusion, not the first
+sentence:
+
+1. an `Answer:` line;
+2. a plain final statement;
+3. the latest sentence with a conclusion marker (*therefore*, *so*,
+   *the answer is*, *as of DATE,* …);
+4. an opening "I do not know …";
+5. the first sentence.
+
+A value that is negated where it appears ("…is overridden", "not X",
+"previously X") does not count as asserted.
 
 ### `GET /v1/export` · `ivik-alpha export [--out FILE]`
 `{"records": [...]}`: memories with revisions and provenance, then

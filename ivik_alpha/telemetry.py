@@ -34,7 +34,8 @@ ENUMS = {
     "outcome": {"ok", "client_error", "unauthorized", "not_found",
                 "unavailable", "error", "added", "revised", "merged",
                 "suppressed", "rejected", "pass", "fail", "disagrees",
-                "not_applicable", "not_checked", "done", "retry", "failed"},
+                "not_applicable", "not_checked", "done", "retry", "failed",
+                "invalidated_by_deletion"},
     "reason": {"source_deleted", "observed_before_deletion", "blocked",
                "none"},
     "origin": {"explicit", "automatic"},
@@ -43,6 +44,15 @@ ENUMS = {
     "status": {"known", "inferred", "uncertain", "conflicting",
                "false_premise", "unknown", "evidence"},
     "verify": {"none", "light", "contract"},
+    "check": {"citations_delivered", "answer_cites_source",
+              "citations_visible", "conflict_not_resolved_silently",
+              "uses_only_established_values", "states_established_value",
+              "cites_queried_evidence", "abstention_consistent",
+              "does_not_affirm_false_premise", "addresses_queried_key",
+              "rejects_false_premise", "link_consistent",
+              "no_evidence_for_queried_key", "values_bound_to_subject",
+              "hedged_values_reported_as_uncertain", "other"},
+    "severity": {"failure", "disagreement", "note"},
     "source": {"ram", "disk", "compiled"},
     "trigger": {"background", "inline"},
     "component": {"reader", "neural"},
@@ -60,6 +70,7 @@ NUMERIC = {"http.response.status_code", "memories.retrieved",
            "batch.size", "deleted", "tokens.prompt", "tokens.new",
            "ttft_s", "tokens_per_s", "artifacts", "attempts", "seconds"}
 BOOLEAN = {"abstained", "truncated", "timed_out", "block_future",
+           "cancelled", "invalidated",
            "replayed", "capabilities.ablated", "same_values"}
 
 
@@ -174,6 +185,9 @@ def _instruments(m):
         "forget": c("ivik_alpha.forgotten", description="memories forgotten"),
         "query_status": c("ivik_alpha.query.status"),
         "verification": c("ivik_alpha.verification"),
+        "verification_checks": c("ivik_alpha.verification.failed_checks",
+                                 description="failed verification checks "
+                                 "by check name and severity"),
         "reader_ttft": h("ivik_alpha.reader.ttft", unit="s"),
         "reader_duration": h("ivik_alpha.reader.duration", unit="s"),
         "reader_tps": h("ivik_alpha.reader.tokens_per_second"),

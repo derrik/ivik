@@ -60,8 +60,13 @@ httpx client is instrumented, appears inside Lisa's trace.
 | `ivik_alpha_forgotten_total` | `block_future` |
 | `ivik_alpha_query_status_total` | `mode`, `status` |
 | `ivik_alpha_verification_total` | `backend`, `verify`, `outcome` |
+| `ivik_alpha_verification_failed_checks_total` | `backend`, `verify`, `check` (fixed set, see API.md), `severity` (failure, disagreement, note) |
 | `ivik_alpha_reader_ttft_seconds`, `ivik_alpha_reader_duration_seconds`, `ivik_alpha_reader_tokens_per_second` (histograms) | `backend` |
 | `ivik_alpha_reader_tokens_total`, `ivik_alpha_reader_answers_total` | `backend` (+ `abstained`, `truncated`, `timed_out`) |
+
+A query whose answer is withheld because a delivered memory was deleted
+logs `query invalidated by deletion` (`mode`, `deleted` count). Its
+`generate` span carries `cancelled=true`.
 | `ivik_alpha_compile_duration_seconds` (histogram) | `trigger` |
 | `ivik_alpha_compile_jobs_total` | `outcome` (done, retry, failed) |
 | `ivik_alpha_artifact_fetches_total` | `source` (ram, disk, compiled) |

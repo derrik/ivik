@@ -234,7 +234,11 @@ The full list, with measured evidence and recommendations, is in
   first sentence. See `docs/RESEARCH.md`.
 * **Compare mode is one matched pair per question:** a demonstration,
   not a measurement.
-* **One query in flight can still use a memory deleted while it runs**
-  (its evidence was read before the delete). Later queries cannot.
+* **Deletion during a query (Alpha.1).** If a memory a reader was given
+  is deleted while the query runs, generation stops and the answer is
+  withheld (`verification.outcome = invalidated_by_deletion`, with an
+  `invalidated` block). The evidence is read again without the memory.
+  One window is left: a deletion that lands after that final check but
+  before the response is written.
 * **Telemetry has no dashboard yet** (by decision). Data goes to
   Prometheus, Jaeger and Loki through the existing collector.
