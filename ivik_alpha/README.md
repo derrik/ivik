@@ -8,13 +8,13 @@ stores them, forgets them on request, and answers queries with assessed
 evidence and, optionally, a local reader's answer that is independently
 verified.
 
-Status: **step 1 of 4**.
+Status: **step 2 of 4**.
 
 | Step | Scope | State |
 |---|---|---|
 | 0 | CPU feasibility spike (006.7 C2 compiler + Qwen3-4B on CPU) | done: see `docs/STEP0-SPIKE.md` |
 | 1 | store, lifecycle, API, CLI, systemd unit, evidence + text modes, epistemic layer, tests | done |
-| 2 | neural backend (006.7 C2 compiled memories), compare mode, compile worker | — |
+| 2 | neural backend (006.7 C2 compiled memories), compare mode, compile worker | done |
 | 3 | OpenTelemetry metrics, traces, logs into the existing collector | — |
 | 4 | demo, fictional research probes, performance report | — |
 
@@ -31,9 +31,40 @@ Status: **step 1 of 4**.
                    subject/attribute with a hit comes along)
      epistemic.py  deterministic contract from Experiment 007:
                    visibility, modality, supersession, conflict, premise
-     query.py      modes: evidence (default) | text; verification
+     query.py      modes: evidence (default) | text | neural | compare;
+                   verification of every reader answer
      reader.py     Qwen3-4B-Instruct-2507, bf16, CPU, frozen; 006.7 layout
+     neural.py     006.7 C2 compiler (joint.pt) bound to the same model:
+                   per-memory KV artifacts (RAM LRU + disk, 1 GiB),
+                   background compile worker draining the durable queue
 ```
+
+### Neural delivery
+
+Each memory version is compiled once, alone, after the shared header, by
+the 006.7 C2 compiler (`interfaces.load`, rank-16 LoRA on q/k/v/o,
+enabled only while compiling). At query time the selected memories' KV
+is re-rotated to its bundle offsets and concatenated (006.7
+`Engine.assemble_at`), and the unmodified reader generates from it. Only
+the question is prefilled. The code is imported from
+`samples/experiment-006.7`, not copied. Its file digests, the compiler
+digest and the backbone digest are checked at load and reported in every
+neural result. **Deviation:** the header is the alpha memory-reader
+prompt, not 006.7's integer-answer prompt (see `docs/STEP0-SPIKE.md`).
+
+Artifacts are disposable. The key covers memory id, version, rendered
+text, header and compiler, so a stale artifact cannot match. Revising or
+deleting a memory removes its artifacts from RAM and disk. A memory
+deleted while it is being compiled leaves nothing behind. Start-up
+sweeps artifacts that are not current, and `doctor` checks that none
+remain. The compile queue lives in SQLite: an interrupted job returns to
+`pending` on restart, failures are retried 3 times, and queries compile
+any missing artifact inline.
+
+Background compilation yields to queries (it waits while any query
+wants the model, and pauses between jobs). This is cooperative
+scheduling inside one process. The OS-level priority is the unit's
+`Nice=5`/`CPUWeight=50` for the whole service.
 
 * **Knowledge lives in SQLite.** Readers and (in step 2) compiled
   artifacts are disposable views, keyed by memory version and store
@@ -106,7 +137,9 @@ Configuration: `~/.config/ivik-alpha/config.json`, overridden by
 `IVIK_ALPHA_<KEY>` environment variables. Keys: `host` (loopback only),
 `port` (8097), `data_dir`, `token_file`, `model_dir`, `threads` (4),
 `max_memories_per_query` (6), `max_new_tokens` (96),
-`request_timeout_s` (120), `max_waiting_queries` (4), `load_reader`.
+`request_timeout_s` (120), `max_waiting_queries` (4), `load_reader`,
+`load_neural`, `c2_path` (`~/.local/share/ivik/exp0067/joint.pt`),
+`artifact_cache_mib` (1024), `compile_pause_s` (0.05).
 
 Resources: the unit caps memory at 16 GiB with `CPUWeight=50` and
 `Nice=5`. The reader uses `threads` CPU threads, and generation is
@@ -114,10 +147,12 @@ serialised (one at a time; at most `max_waiting_queries` wait, the rest
 get 503 `busy`). No GPU: CUDA is hidden and the venv's torch is the CPU
 build. The weights are memory-mapped, so systemd's `MemoryCurrent` may
 not count them (page cache charged elsewhere); watch RSS in `status`.
-Measured on Weaver: about 8.5 GiB resident with the reader loaded,
-about 0.45 GiB without.
+Measured on Weaver: about 8.1–8.4 GiB resident with the reader loaded,
+8.7 GiB after 27 compiled memories and 9 compare queries (step-2 smoke),
+about 0.45 GiB without the reader.
 
-Data: `~/.local/share/ivik-alpha/data/store.db` (SQLite). Back it up with
+Data: `~/.local/share/ivik-alpha/data/store.db` (SQLite) and
+`data/artifacts/` (compiled KV, about 140 KiB per token, rebuildable). Back it up with
 `sqlite3 .backup` or `ivik-alpha export`.
 
 ## Tests
@@ -127,8 +162,10 @@ cd ~/Code/ivik
 CUDA_VISIBLE_DEVICES= ~/.local/share/ivik-alpha/venv/bin/python -m pytest ivik_alpha/tests -q
 ```
 
-The suite runs without the model (it starts real service processes with
-the reader disabled).
+The suite runs without the model: it starts real service processes with
+the reader disabled, and uses a stand-in compiler for the artifact
+lifecycle. `IVIK_ALPHA_SLOW=1` adds an integration test with the real
+reader and C2 compiler (about 20 s).
 
 ## Limitations (step 1)
 
@@ -146,5 +183,15 @@ the reader disabled).
 * **Experiment 007's guarantees were measured on synthetic worlds** with
   a closed question grammar. Here the caller supplies the structure; how
   well real extraction fills it is untested.
-* **The neural backend, telemetry, demo and probes are not built yet**
-  (steps 2–4).
+* **Neural answers are worse than text on the step-2 smoke set** (8
+  questions, fictional). Neural missed a direct fact and a dated question,
+  and resolved a conflict silently, where text handled all three. C2 was
+  trained on synthetic procedural documents under another header; how
+  far it transfers to personal memories is what the step-4 probes
+  measure. Its advantage is the time to first token: 0.23–0.27 s vs
+  1.6–1.8 s for text with 6 memories.
+* **Compare mode is one matched pair per question:** a demonstration,
+  not a measurement.
+* **One query in flight can still use a memory deleted while it runs**
+  (its evidence was read before the delete). Later queries cannot.
+* **Telemetry, demo and probes are not built yet** (steps 3–4).

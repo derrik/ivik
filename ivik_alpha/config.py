@@ -22,10 +22,16 @@ DEFAULTS = {
     "request_timeout_s": 120,
     "max_waiting_queries": 4,
     "load_reader": True,
+    "load_neural": True,
+    "c2_path": os.path.join(HOME, ".local", "share", "ivik", "exp0067",
+                            "joint.pt"),
+    "artifact_cache_mib": 1024,
+    "compile_pause_s": 0.05,
 }
 INT_KEYS = {"port", "threads", "max_memories_per_query", "max_new_tokens",
-            "request_timeout_s", "max_waiting_queries"}
-BOOL_KEYS = {"load_reader"}
+            "request_timeout_s", "max_waiting_queries", "artifact_cache_mib"}
+FLOAT_KEYS = {"compile_pause_s"}
+BOOL_KEYS = {"load_reader", "load_neural"}
 
 
 def config_path():
@@ -46,6 +52,8 @@ def load(overrides=None):
             continue
         if k in INT_KEYS:
             v = int(v)
+        elif k in FLOAT_KEYS:
+            v = float(v)
         elif k in BOOL_KEYS:
             v = v.lower() in ("1", "true", "yes", "on")
         cfg[k] = v

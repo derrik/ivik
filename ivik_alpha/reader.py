@@ -15,6 +15,7 @@ The reader is never trusted for epistemic status: its answers are
 checked by the deterministic contract (``query.verify``).
 """
 
+import contextlib
 import hashlib
 import os
 import threading
@@ -76,7 +77,12 @@ class Reader:
         self.error = None
         self.load_seconds = None
         self.identity = {"model_dir": model_dir}
-        self.lock = threading.Lock()       # one generation at a time
+        # One model user at a time (generation, or the neural compiler,
+        # whose LoRA hooks are live while it encodes). Queries announce
+        # themselves in ``waiting`` so background compilation yields.
+        self.lock = threading.RLock()
+        self.waiting = 0
+        self._wlock = threading.Lock()
         self.model = self.tok = self.layout = None
 
     def load(self):
@@ -116,6 +122,21 @@ class Reader:
                 "dtype": "bfloat16", "device": "cpu",
                 "threads": self.threads, "system_sha256": hashlib.sha256(
                     SYSTEM.encode()).hexdigest()}
+
+    @contextlib.contextmanager
+    def turn(self):
+        """Exclusive use of the model, ahead of background compilation."""
+        with self._wlock:
+            self.waiting += 1
+        try:
+            self.lock.acquire()
+        finally:
+            with self._wlock:
+                self.waiting -= 1
+        try:
+            yield
+        finally:
+            self.lock.release()
 
     def prompt_ids(self, docs, question):
         ids = list(self.layout.header_ids)

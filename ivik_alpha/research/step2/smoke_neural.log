@@ -1,0 +1,208 @@
+loading None
+added
+added
+added
+added
+added
+added
+added
+--- interruption: 20 more memories, stop at once, restart
+20
+{'pending': 26, 'running': 1} ready 0
+ivik-alpha stopped
+queue at rest:
+pending|26
+running|1
+after restart:
+{'done': 27} ready 27
+=== What is Marlo Venn's favourite tea? --subject Marlo Venn --attribute favourite tea
+status: known   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 6.1 s, first token 1.76 s): Marlo Venn's favourite tea is smoked lapsang.
+verification (contract): pass
+
+answer (neural, 8.1 s, first token 0.24 s, artifacts {'disk': 1, 'ram': 5}): The provided documents do not contain information about Marlo Venn's favourite tea. Therefore, the question cannot be answered based on the given records.
+verification (contract): pass
+
+comparison: same values False, same abstention True (one matched pair; not evidence of superiority)
+
+=== Where does Marlo Venn live? --subject Marlo Venn --attribute home
+status: known   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 11.1 s, first token 1.63 s): Marlo Venn moved to Harrowby in June 2026, so as of 2026-12-01, Marlo Venn lives in Harrowby.
+verification (contract): pass
+
+answer (neural, 9.9 s, first token 0.23 s, artifacts {'ram': 6}): Marlo Venn moved to Harrowby in June 2026. Therefore, as of 2026-12-01, Marlo Venn lives in Harrowby.
+verification (contract): pass
+
+comparison: same values True, same abstention True (one matched pair; not evidence of superiority)
+
+=== Where did Marlo Venn live in 2024? --subject Marlo Venn --attribute home --at 2024-01-01
+status: known   (known as of 2026-12-01T00:00:00Z, about 2024-01-01T00:00:00Z)
+  Marlo Venn / home: known = Quessel
+      established      Marlo Venn lived in Quessel.
+      not_yet_valid    Marlo Venn moved to Harrowby in June 2026.
+  Marlo Venn / favourite tea: unknown
+      not_yet_valid    Marlo Venn's favourite tea is smoked lapsang.
+  Ilsa Venn / boat: unknown
+      not_yet_valid    Ilsa Venn's boat is called the Gannet.
+      not_yet_valid    Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 7.2 s, first token 1.79 s): Marlo Venn lived in Quessel in 2024.
+verification (contract): pass
+
+answer (neural, 14.9 s, first token 0.27 s, artifacts {'ram': 6}): The provided documents do not contain information about where Marlo Venn lived in 2024. The only information about Marlo Venn is that she moved to Harrowby in June 2026, which is after 2024. Therefore, we cannot determine her residence in 2024.
+verification (contract): fail
+  failed: {"check": "uses_only_established_values", "ok": false, "key": "Marlo Venn / home", "values_by_role": {"not_yet_valid": ["Harrowby"]}}
+
+comparison: same values False, same abstention True (one matched pair; not evidence of superiority)
+
+=== What is Ilsa Venn's job? --subject Ilsa Venn --attribute job
+status: uncertain   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 14.1 s, first token 1.57 s): I do not know Ilsa Venn's job for 2026-12-01 based on the provided records. The only mention of her job is a hedged statement that "Perhaps Ilsa Venn works as a lighthouse keeper," which is not confirmed as fact.
+verification (contract): pass
+
+answer (neural, 11.6 s, first token 0.24 s, artifacts {'ram': 6}): Ilsa Venn's job is not specified in the provided documents. The only information available is that her boat is called the Gannet, and that she is Marlo Venn's sister. There is no record of her occupation.
+verification (contract): pass
+
+comparison: same values False, same abstention True (one matched pair; not evidence of superiority)
+
+=== What is Ilsa Venn's boat called? --subject Ilsa Venn --attribute boat
+status: conflicting   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 17.9 s, first token 1.58 s): The documents contain conflicting information about the name of Ilsa Venn's boat: one states it is called the Gannet (m_623845f8e9d1), and another states it is called the Tern (m_9a6e83ee6180). Since both facts are recorded on the same date (2026-02-01) and no resolution or update is provided, the most
+verification (contract): pass
+
+answer (neural, 5.5 s, first token 0.23 s, artifacts {'ram': 6}): Ilsa Venn's boat is called the Gannet.
+verification (contract): fail
+  failed: {"check": "conflict_not_resolved_silently", "ok": false, "key": "Ilsa Venn / boat", "candidates": ["Gannet", "Tern"]}
+
+comparison: same values False, same abstention True (one matched pair; not evidence of superiority)
+
+=== Why did Marlo Venn move to Quessel last year? --subject Marlo Venn --attribute home --presumed Quessel
+status: false_premise   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Marlo Venn / home: known = Harrowby; premise false
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+  evidence: Filler note number 14 about the harbour at Quessel.
+
+answer (text, 15.3 s, first token 1.63 s): I do not know why Marlo Venn moved to Quessel last year. The documents state that Marlo Venn lived in Quessel and later moved to Harrowby, but they do not provide a reason for the move.
+verification (contract): pass
+
+answer (neural, 8.3 s, first token 0.24 s, artifacts {'ram': 6}): I do not know why Marlo Venn moved to Quessel last year. The provided documents do not contain information about the reason for the move.
+verification (contract): pass
+
+comparison: same values False, same abstention True (one matched pair; not evidence of superiority)
+
+=== What is Marlo Venn's favourite ice cream?
+status: evidence   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 4.7 s, first token 1.63 s): I do not know what Marlo Venn's favourite ice cream is.
+verification (contract): not_applicable
+
+answer (neural, 5.0 s, first token 0.25 s, artifacts {'ram': 6}): I do not know what Marlo Venn's favourite ice cream is.
+verification (contract): not_applicable
+
+comparison: same values True, same abstention True (one matched pair; not evidence of superiority)
+
+=== Who is Marlo Venn's sister?
+status: evidence   (known as of 2026-12-01T00:00:00Z, about 2026-12-01T00:00:00Z)
+  Marlo Venn / favourite tea: known = smoked lapsang
+      established      Marlo Venn's favourite tea is smoked lapsang.
+  Marlo Venn / home: known = Harrowby
+      established      Marlo Venn moved to Harrowby in June 2026.
+      superseded       Marlo Venn lived in Quessel.
+  Ilsa Venn / boat: conflicting (candidates: Gannet, Tern)
+      conflicting      Ilsa Venn's boat is called the Gannet.
+      conflicting      Ilsa Venn's boat is called the Tern.
+  Ilsa Venn / job: uncertain
+      weak             Perhaps Ilsa Venn works as a lighthouse keeper.
+  evidence: Ilsa Venn is Marlo Venn's sister.
+
+answer (text, 5.9 s, first token 1.60 s): Marlo Venn's sister is Ilsa Venn.
+verification (contract): pass
+
+answer (neural, 5.0 s, first token 0.23 s, artifacts {'ram': 6}): Marlo Venn's sister is Ilsa Venn.
+verification (contract): pass
+
+comparison: same values True, same abstention True (one matched pair; not evidence of superiority)
+
+--- forgetting
+1
+forgot 1 memory
+artifacts left for it: 0
+I do not know what Marlo Venn's favourite tea is. ['m_bf2a457fd7ba', 'm_bab76b81cb41', 'm_22147e271e64', 'm_623845f8e9d1', 'm_9a6e83ee6180', 'm_e52ad2cf1e02']
+ok   neural_ready ready
+ok   no_artifacts_of_forgotten_or_stale_memories 0
+healthy
+rss_mib 8909 {'swept': 0, 'compiled': 26, 'hit_disk': 1, 'hit_ram': 53} {'queries': 9, 'busy_rejections': 0, 'reader_failures': 0}
+3876987, /home/derrik/Code/workbench/vendors/llama.cpp-b13016/build/bin/llama-server
+ivik-alpha stopped
+DONE

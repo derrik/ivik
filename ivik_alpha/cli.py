@@ -142,17 +142,19 @@ def cmd_start(args, cfg, client):
         deadline = time.time() + args.timeout
         while True:
             _, st = client.call("GET", "/v1/status")
-            state = (st["result"]["reader"] or {}).get("state")
-            if state in (None, "ready", "failed") or time.time() > deadline:
+            states = [(st["result"].get(k) or {}).get("state")
+                      for k in ("reader", "neural")]
+            if all(x in (None, "ready", "failed") for x in states) or \
+                    time.time() > deadline:
                 break
             time.sleep(1)
     _, st = client.call("GET", "/v1/status")
     out = {"ok": True, "result": {"already_running": already, "via": how,
                                   "status": st.get("result")}}
-    emit(args, out, lambda p: print("ivik-alpha %s (via %s); reader %s" % (
-        "already running" if already else "started", how,
-        ((p["result"]["status"] or {}).get("reader") or {}).get(
-            "state", "disabled"))))
+    emit(args, out, lambda p: print("ivik-alpha %s (via %s); %s" % (
+        "already running" if already else "started", how, ", ".join(
+            "%s %s" % (k, ((p["result"]["status"] or {}).get(k) or {}).get(
+                "state", "disabled")) for k in ("reader", "neural")))))
     return 0
 
 
@@ -304,15 +306,27 @@ def cmd_query(args, cfg, client):
                     print("      %-16s %s" % (role, ev["memories"][i]["text"]))
         for u in ev["unstructured"]:
             print("  evidence: %s" % ev["memories"][u["id"]]["text"])
+        pairs = []
         if "reader" in r:
-            rd = r["reader"]
-            print("\nanswer (%s, %.1f s): %s" % (rd["delivery"],
-                                                 rd["total_s"], rd["answer"]))
-            v = r["verification"]
+            pairs = [(r["reader"], r["verification"])]
+        elif "readers" in r:
+            pairs = [(r["readers"][k], r["verifications"][k])
+                     for k in ("text", "neural")]
+        for rd, v in pairs:
+            extra = ""
+            if rd["delivery"] == "neural":
+                extra = ", artifacts %s" % rd["artifacts"]
+            print("\nanswer (%s, %.1f s, first token %.2f s%s): %s" % (
+                rd["delivery"], rd["total_s"], rd["ttft_s"], extra,
+                rd["answer"]))
             print("verification (%s): %s" % (v["level"], v["outcome"]))
             for c in v["checks"]:
                 if not c["ok"]:
                     print("  failed: %s" % json.dumps(c))
+        if "comparison" in r:
+            c = r["comparison"]
+            print("\ncomparison: same values %s, same abstention %s (%s)" % (
+                c["same_values"], c["same_abstention"], c["note"]))
     return result(args, client, "POST", "/v1/query", body, human)
 
 
@@ -328,6 +342,15 @@ def cmd_status(args, cfg, client):
         if r:
             print("reader %s%s" % (r["state"], " (%s)" % r["error"]
                                    if r.get("error") else ""))
+        n = s.get("neural")
+        if n:
+            print("neural %s%s" % (n["state"], " (%s)" % n["error"]
+                                   if n.get("error") else ""))
+            if n.get("cache"):
+                c = n["cache"]
+                print("artifacts %d on disk (%.1f of %d MiB), %d in RAM" % (
+                    c["artifacts"], c["bytes"] / 2**20,
+                    c["limit_bytes"] // 2**20, c["ram_artifacts"]))
     return result(args, client, "GET", "/v1/status", human=human)
 
 
@@ -414,7 +437,8 @@ def parser():
     p.add_argument("--actor")
     p = cmd("query", cmd_query, "ask the memory")
     p.add_argument("question", nargs="?")
-    p.add_argument("--mode", choices=("evidence", "text"))
+    p.add_argument("--mode", choices=("evidence", "text", "neural",
+                                      "compare"))
     p.add_argument("--verify", choices=("none", "light", "contract"))
     p.add_argument("--subject")
     p.add_argument("--attribute")

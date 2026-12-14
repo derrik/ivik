@@ -257,3 +257,19 @@ def test_recency_replacement_is_flagged(store):
     put(store, "Quessel", valid_from="2020-01-01")
     put(store, "Harrowby", valid_from="2025-06-01")
     assert "assumption" not in ev(store)["assessments"][0]
+
+
+def test_unrecognised_non_answer_is_a_disagreement(store):
+    a = put(store, "Quessel")
+    v = verify_answer(store, "The records are silent on this matter.\n"
+                      "Sources: %s" % a)
+    assert v["outcome"] == "disagrees"
+    assert [c["check"] for c in v["checks"] if not c["ok"]] == [
+        "states_established_value"]
+
+
+def test_more_abstention_phrasings():
+    for t in ("The provided documents do not contain information about it.",
+              "This cannot be answered from the records.",
+              "Her job is not specified in the documents."):
+        assert query.parse_answer(t)[2], t

@@ -46,6 +46,7 @@ class Service:
         self.store = Store(cfg["db_path"])
         self.token = config.read_token(cfg, create=True)
         self.reader = None
+        self.neural = None
         self.queries = threading.BoundedSemaphore(
             cfg["max_waiting_queries"] + 1)
         self.counts = {"queries": 0, "busy_rejections": 0,
@@ -54,12 +55,32 @@ class Service:
             from ivik_alpha.reader import Reader
             self.reader = Reader(cfg["model_dir"], cfg["threads"],
                                  cfg["max_new_tokens"])
-            threading.Thread(target=self.reader.load, daemon=True,
-                             name="reader-load").start()
+            if cfg["load_neural"]:
+                from ivik_alpha.neural import Neural
+                self.neural = Neural(
+                    self.reader, self.store, cfg["c2_path"],
+                    os.path.join(cfg["data_dir"], "artifacts"),
+                    cfg["artifact_cache_mib"], cfg["compile_pause_s"])
+            threading.Thread(target=self._load, daemon=True,
+                             name="model-load").start()
+
+    def _load(self):
+        self.reader.load()
+        if self.neural is None:
+            return
+        if self.reader.state != "ready":
+            self.neural.state = "failed"
+            self.neural.error = "reader not ready"
+            return
+        self.neural.load()
+        if self.neural.state == "ready":
+            self.neural.start_worker()
 
     # -- operations (each returns a JSON-serialisable result) ----------------
     def status(self):
-        r = self.reader
+        r, n = self.reader, self.neural
+        text_state = "disabled" if r is None else r.state
+        neural_state = "disabled" if n is None else n.state
         return {
             "service": "ivik-alpha", "version": __version__,
             "pid": os.getpid(), "uptime_s": round(time.time() - self.started),
@@ -70,11 +91,14 @@ class Service:
                 "state": r.state, "error": r.error,
                 "load_seconds": r.load_seconds, "threads": r.threads,
                 "identity": r.identity},
-            "backends": {"evidence": "ready",
-                         "text": "ready" if r and r.state == "ready" else
-                         ("disabled" if r is None else r.state),
-                         "neural": "not_implemented",
-                         "compare": "not_implemented"},
+            "neural": None if n is None else {
+                "state": n.state, "error": n.error, "identity": n.identity,
+                "cache": n.disk_usage() if n.state == "ready" else None,
+                "counters": dict(n.counts)},
+            "backends": {"evidence": "ready", "text": text_state,
+                         "neural": neural_state,
+                         "compare": neural_state if text_state == "ready"
+                         else text_state},
             "limits": {k: self.cfg[k] for k in (
                 "max_memories_per_query", "max_new_tokens",
                 "request_timeout_s", "max_waiting_queries", "threads")},
@@ -84,7 +108,9 @@ class Service:
 
     def add(self, body):
         if "memories" not in body:
-            return self.store.add(body)          # errors map to 400/404
+            out = self.store.add(body)           # errors map to 400/404
+            self._wake()
+            return out
         items = body["memories"]
         if not isinstance(items, list) or not items:
             raise StoreError("give a memory object or {\"memories\": [...]}")
@@ -96,7 +122,12 @@ class Service:
                 results.append(self.store.add(m))
             except (StoreError, NotFound) as exc:
                 results.append({"outcome": "rejected", "error": str(exc)})
+        self._wake()
         return {"results": results}
+
+    def _wake(self):
+        if self.neural is not None:
+            self.neural.wake.set()
 
     def delete(self, body):
         return self.store.delete(
@@ -113,7 +144,8 @@ class Service:
         try:
             self.counts["queries"] += 1
             try:
-                return query.run(self.store, self.reader, self.cfg, body)
+                return query.run(self.store, self.reader, self.cfg, body,
+                                 self.neural)
             except query.Unavailable:
                 raise
             except (StoreError, NotFound):
@@ -164,6 +196,24 @@ def run_doctor(cfg, svc=None):
         add("store_exists", False, "no store yet", "warning")
     model_cfg = os.path.join(cfg["model_dir"], "config.json")
     add("model_present", os.path.isfile(model_cfg), cfg["model_dir"])
+    add("compiler_present", os.path.isfile(cfg["c2_path"]) and
+        os.path.isfile(cfg["c2_path"] + ".json"), cfg["c2_path"],
+        "warning" if not cfg["load_neural"] else "error")
+    if svc and svc.neural:
+        n = svc.neural
+        add("neural_ready", n.state == "ready", n.error or n.state,
+            "error" if n.state == "failed" else "warning")
+    art_dir = os.path.join(cfg["data_dir"], "artifacts")
+    if store is not None and os.path.isdir(art_dir):
+        current = store.active_versions()
+        orphans = 0
+        for name in os.listdir(art_dir):
+            mid, _, rest = name.partition(".")
+            ver = rest.split(".")[0][1:]
+            if not ver.isdigit() or current.get(mid) != int(ver):
+                orphans += 1
+        add("no_artifacts_of_forgotten_or_stale_memories", orphans == 0,
+            orphans)
     if svc and svc.reader:
         add("reader_ready", svc.reader.state == "ready",
             svc.reader.error or svc.reader.state,
@@ -333,6 +383,8 @@ def serve(cfg):
         httpd.serve_forever()
     finally:
         httpd.server_close()
+        if svc.neural is not None:
+            svc.neural.shutdown()
         with svc.store.lock:
             svc.store.close()
         try:

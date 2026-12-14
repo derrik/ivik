@@ -108,8 +108,11 @@ def test_auth_and_errors(env):
     assert http(env, "POST", "/v1/memories", {"text": ""})[0] == 400
     assert http(env, "GET", "/v1/nowhere")[0] == 404
     code, out = http(env, "POST", "/v1/query", {"question": "x",
-                                                "mode": "neural"})
+                                                "mode": "psychic"})
     assert code == 400
+    code, out = http(env, "POST", "/v1/query", {"question": "x",
+                                                "mode": "neural"})
+    assert code == 503 and out["error"]["code"] == "reader_not_ready"
 
 
 def test_batch_add_reports_each(env):

@@ -580,6 +580,71 @@ class Store:
                             "block_lifted_at": t["block_lifted_at"]})
             return out
 
+    # -- compile queue (durable; drained by the neural worker) -------------
+    def recover_compile_queue(self):
+        """Jobs left 'running' by an interrupted process go back to
+        'pending'. Returns how many were recovered."""
+        with self.lock:
+            return self.db.execute(
+                "UPDATE compile_queue SET state='pending', updated_at=? "
+                "WHERE state='running'", (now(),)).rowcount
+
+    def claim_compile(self):
+        """The oldest pending job, marked running, with its memory; or
+        None."""
+        with self.lock:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                job = self.db.execute(
+                    "SELECT q.memory_id, q.version, q.attempts FROM "
+                    "compile_queue q JOIN memories m ON m.id=q.memory_id AND "
+                    "m.version=q.version WHERE q.state='pending' ORDER BY "
+                    "q.enqueued_at, q.rowid LIMIT 1").fetchone()
+                if job is None:
+                    self.db.execute("COMMIT")
+                    return None
+                self.db.execute(
+                    "UPDATE compile_queue SET state='running', attempts="
+                    "attempts+1, updated_at=? WHERE memory_id=? AND "
+                    "version=?", (now(), job["memory_id"], job["version"]))
+                self.db.execute("COMMIT")
+            except BaseException:
+                self.db.execute("ROLLBACK")
+                raise
+            return {"memory": self.public(self._row(job["memory_id"])),
+                    "attempts": job["attempts"] + 1}
+
+    def finish_compile(self, mid, version, ok=True, error=None,
+                       max_attempts=3):
+        """Mark a job done, or failed (retried while attempts remain).
+        A job whose memory was deleted or revised meanwhile is gone and
+        this is a no-op."""
+        with self.lock:
+            if ok:
+                state = "done"
+            else:
+                row = self.db.execute(
+                    "SELECT attempts FROM compile_queue WHERE memory_id=? "
+                    "AND version=?", (mid, version)).fetchone()
+                state = "failed" if row is None or \
+                    row["attempts"] >= max_attempts else "pending"
+            self.db.execute(
+                "UPDATE compile_queue SET state=?, error=?, updated_at=? "
+                "WHERE memory_id=? AND version=?",
+                (state, (error or "")[:300] or None, now(), mid, version))
+            return state
+
+    def is_current(self, mid, version):
+        with self.lock:
+            row = self.db.execute("SELECT version FROM memories WHERE id=?",
+                                  (mid,)).fetchone()
+            return row is not None and row["version"] == version
+
+    def active_versions(self):
+        with self.lock:
+            return {r["id"]: r["version"] for r in self.db.execute(
+                "SELECT id, version FROM memories")}
+
     def integrity(self):
         with self.lock:
             return self.db.execute("PRAGMA integrity_check").fetchone()[0]

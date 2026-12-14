@@ -19,14 +19,15 @@ from ivik_alpha import epistemic
 from ivik_alpha.retrieval import retrieve
 from ivik_alpha.store import StoreError, norm, now, ts
 
-MODES = ("evidence", "text")
+MODES = ("evidence", "text", "neural", "compare")
 VERIFY_LEVELS = ("none", "light", "contract")
 _ID = re.compile(r"\bm_[0-9a-f]{12}\b")
 _ABSTAIN = re.compile(
     r"\b(do not know|don't know|not (?:mentioned|stated|specified|provided|"
-    r"recorded|known)|no (?:information|record|mention)|cannot (?:determine|"
-    r"be determined|say)|unknown|unclear|not sure|does not (?:say|state|"
-    r"mention|contain|provide|specify))\b", re.I)
+    r"recorded|known|contain(?:ed)?|include(?:d)?|available)|no (?:information|"
+    r"record|mention|data)|cannot (?:determine|be determined|be answered|"
+    r"say|tell)|unknown|unclear|not sure|(?:does|do) not (?:say|state|"
+    r"mention|contain|provide|specify|include|indicate))\b", re.I)
 ROLE_ORDER = ("established", "conflicting", "weak", "denied",
               "open_questions", "superseded", "expired", "not_yet_valid",
               "not_yet_observed")
@@ -182,6 +183,11 @@ def verify(level, answer, cited, abstained, delivered, ev, as_of):
             elif used.get("established"):
                 add("uses_only_established_values", True, key=key)
             premise_false = a.get("premise", {}).get("result") == "false"
+            if a.get("queried") and not abstained and a["status"] in (
+                    "known", "inferred") and not premise_false and \
+                    not _mentions(answer, a["value"]):
+                add("states_established_value", False, key=key,
+                    established=a["value"], severity="disagreement")
             if abstained and a.get("queried", True):
                 consistent = premise_false or a["status"] not in (
                     "known", "inferred")
@@ -210,11 +216,54 @@ def verify(level, answer, cited, abstained, delivered, ev, as_of):
     return {"level": level, "outcome": outcome, "checks": checks}
 
 
-def run(store, reader, cfg, req):
+def _values_mentioned(answer, ev, delivered):
+    vals = set()
+    for i in delivered:
+        v = ev["memories"][i].get("value")
+        if v and _mentions(answer, v):
+            vals.add(norm(v))
+    return sorted(vals)
+
+
+def _deliver(kind, reader, neural, ev, ids, withheld, q, cfg, level):
+    """One reader pass (text or neural) over the same selection."""
+    deadline = time.monotonic() + cfg["request_timeout_s"]
+    mems = [ev["memories"][i] for i in ids]
+    if kind == "text":
+        from ivik_alpha.reader import render_memory
+        with reader.turn():
+            gen = reader.answer_text([render_memory(m) for m in mems], q,
+                                     deadline)
+    else:
+        gen = neural.answer(mems, q, deadline)
+    body, cited, abstained = parse_answer(gen["text"])
+    rd = {"delivery": kind, "answer": body, "raw": gen["text"],
+          "cited": cited, "abstained": abstained, "delivered": ids,
+          "withheld": withheld,
+          **{k: gen[k] for k in ("ttft_s", "total_s", "new_tokens",
+                                 "tok_per_s", "prompt_tokens", "timed_out",
+                                 "truncated")}}
+    if kind == "neural":
+        rd["prepare_s"] = gen["prepare_s"]
+        rd["artifacts"] = gen["artifacts"]
+        rd["identity"] = neural.identity
+    return rd, verify(level, body, cited, abstained, ids, ev, ev["as_of"])
+
+
+def _require(reader, neural, mode):
+    if reader is None or reader.state != "ready":
+        raise Unavailable("reader_not_ready", "local reader is %s" % (
+            "disabled" if reader is None else reader.state))
+    if mode in ("neural", "compare") and (neural is None or
+                                          neural.state != "ready"):
+        raise Unavailable("neural_not_ready", "neural backend is %s" % (
+            "disabled" if neural is None else neural.state))
+
+
+def run(store, reader, cfg, req, neural=None):
     mode = req.get("mode") or "evidence"
     if mode not in MODES:
-        raise StoreError("mode must be one of %s (neural and compare arrive "
-                         "in step 2)" % ", ".join(MODES))
+        raise StoreError("mode must be one of %s" % ", ".join(MODES))
     level = req.get("verify") or "contract"
     if level not in VERIFY_LEVELS:
         raise StoreError("verify must be one of %s" % ", ".join(VERIFY_LEVELS))
@@ -224,34 +273,43 @@ def run(store, reader, cfg, req):
         if c not in caps:
             raise StoreError("unknown capability %s" % c)
         caps[c] = False
+    if mode != "evidence":
+        _require(reader, neural, mode)
     ev = evidence(store, req, caps)
     out = {"mode": mode, "status": ev["status"], "evidence": ev,
            "generation": store.generation()}
     if any(not v for v in caps.values()):
         out["disabled_capabilities"] = [c for c, v in caps.items() if not v]
-    if mode == "text":
-        if reader is None or reader.state != "ready":
-            raise Unavailable("reader_not_ready", "local reader is %s" % (
-                "disabled" if reader is None else reader.state))
+    if mode != "evidence":
         limit = min(int(req.get("limit") or cfg["max_memories_per_query"]),
                     cfg["max_memories_per_query"])
         ids, withheld = select_for_reader(ev, limit)
-        from ivik_alpha.reader import render_memory
-        docs = [render_memory(ev["memories"][i]) for i in ids]
         q = req.get("question") or "What is recorded about %s%s?" % (
             req.get("subject"), (" (" + req["attribute"] + ")")
             if req.get("attribute") else "")
         q = "%s (Answer for %s.)" % (q, ev["at"][:10])
-        deadline = time.monotonic() + cfg["request_timeout_s"]
-        gen = reader.answer_text(docs, q, deadline)
-        body, cited, abstained = parse_answer(gen["text"])
-        out["reader"] = {"delivery": "text", "answer": body, "raw": gen["text"],
-                         "cited": cited, "abstained": abstained,
-                         "delivered": ids, "withheld": withheld,
-                         **{k: gen[k] for k in (
-                             "ttft_s", "total_s", "new_tokens", "tok_per_s",
-                             "prompt_tokens", "timed_out", "truncated")}}
-        out["verification"] = verify(level, body, cited, abstained, ids, ev,
-                                     ev["as_of"])
+        kinds = ["text", "neural"] if mode == "compare" else [mode]
+        runs = {}
+        for kind in kinds:
+            runs[kind] = _deliver(kind, reader, neural, ev, ids, withheld, q,
+                                  cfg, level)
+        if mode == "compare":
+            out["readers"] = {k: v[0] for k, v in runs.items()}
+            out["verifications"] = {k: v[1] for k, v in runs.items()}
+            t, n = runs["text"][0], runs["neural"][0]
+            vt = _values_mentioned(t["answer"], ev, ids)
+            vn = _values_mentioned(n["answer"], ev, ids)
+            out["comparison"] = {
+                "matched": {"delivered": ids, "question": q},
+                "same_abstention": t["abstained"] == n["abstained"],
+                "values_text": vt, "values_neural": vn,
+                "same_values": vt == vn,
+                "verification": {k: v[1]["outcome"] for k, v in runs.items()},
+                "ttft_s": {k: v[0]["ttft_s"] for k, v in runs.items()},
+                "total_s": {k: v[0]["total_s"] for k, v in runs.items()},
+                "note": "one matched pair; not evidence of superiority",
+            }
+        else:
+            out["reader"], out["verification"] = runs[mode]
     out["elapsed_s"] = round(time.perf_counter() - t0, 3)
     return out

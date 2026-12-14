@@ -17,7 +17,7 @@ objects of at most 1 MiB. Every response is JSON:
 | 401 | `unauthorized` | missing or wrong token |
 | 404 | `not_found`, `no_route` | unknown memory, tombstone or path |
 | 413 | `too_large` | body over 1 MiB |
-| 503 | `reader_not_ready`, `busy`, `backend_failed` | **service failure**: the backend could not answer. Never an answer and never "unknown" |
+| 503 | `reader_not_ready`, `neural_not_ready`, `busy`, `backend_failed` | **service failure**: the backend could not answer. Never an answer and never "unknown" |
 | 500 | `internal` | bug; message holds only the exception type |
 
 Each endpoint has a CLI equivalent (`ivik-alpha <command> --json` prints
@@ -53,13 +53,22 @@ A service failure is an HTTP 503, never one of these.
 ### `GET /v1/status` · `ivik-alpha status`
 Version, pid, uptime, RSS, store counts (memories by kind and modality,
 tombstones, active blocks, compile queue by state), reader state and
-identity (parameter digest, config digest, threads), backend readiness
-(`evidence`, `text`, `neural`, `compare`), limits and counters.
+identity (parameter digest, config digest, threads), neural backend
+state, identity, artifact cache (`artifacts`, `bytes`, `limit_bytes`,
+`ram_artifacts`) and counters (`compiled`, `hit_ram`, `hit_disk`,
+`evicted`, `swept`, `compile_errors`), backend readiness (`evidence`,
+`text`, `neural`, `compare`), limits and counters.
+
+Compile queue states: `pending` (waiting, including after an interrupted
+run), `running`, `done` (compiled at least once; an evicted artifact is
+recompiled inline when next needed), `failed` (after 3 attempts; the
+error is in `inspect`).
 
 ### `GET /v1/doctor` · `ivik-alpha doctor`
 `{"healthy": bool, "checks": [{"check", "ok", "detail", "level"}]}`:
 loopback bind, token file permissions, store integrity and WAL mode,
-model presence, reader state, CPU-only torch, free disk. The CLI runs the
+model and compiler presence, reader and neural state, **no artifacts of
+forgotten or outdated memories on disk**, CPU-only torch, free disk. The CLI runs the
 checks locally when the service is down.
 
 ### `POST /v1/memories` · `ivik-alpha add`
@@ -118,7 +127,7 @@ Ends a `block_future`.
 | `presumed` | — | value the question presupposes; checked (premise) |
 | `as_of` | now | knowledge time: only memories observed by then are visible |
 | `at` | `as_of` | world time the question is about |
-| `mode` | `evidence` | `evidence` or `text` (`neural`, `compare` arrive in step 2) |
+| `mode` | `evidence` | `evidence`, `text`, `neural` or `compare` |
 | `verify` | `contract` | `none`, `light` (citation checks), `contract` (plus epistemic checks) |
 | `limit` | 6 | memories delivered to a reader (capped by config) |
 
@@ -133,10 +142,24 @@ Result:
   statements are always present;
 * `evidence.unstructured[]`: retrieved memories without a key;
 * `evidence.memories`: the retrieved memories by id;
-* text mode adds `reader` (`answer`, `cited`, `abstained`, `delivered`,
-  `withheld`, timing) and `verification` (`outcome`: `pass`, `fail`,
-  `disagrees`, `not_applicable`, `not_checked`; `checks[]`).
-  Verification reports. It never replaces the reader's answer.
+* `text` and `neural` add `reader` (`delivery`, `answer`, `cited`,
+  `abstained`, `delivered`, `withheld`, `ttft_s`, `total_s`,
+  `new_tokens`, `tok_per_s`, `prompt_tokens`, `timed_out`, `truncated`)
+  and `verification` (`outcome`: `pass`, `fail`, `disagrees`,
+  `not_applicable`, `not_checked`; `checks[]`). Verification reports. It
+  never replaces the reader's answer.
+* `neural` delivers the same selected memories as KV compiled by the
+  006.7 C2 compiler. `reader` adds `prepare_s` (artifact fetch, inline
+  compile and assembly), `artifacts` (how many came from `ram`, `disk`
+  or were `compiled` inline) and `identity` (compiler, backbone, code and
+  header digests, and the header deviation from 006.7). If anything in
+  the neural path fails, the query is a 503. It never falls back to text.
+* `compare` runs `text` and then `neural` on the identical selection and
+  question. It returns `readers.{text,neural}`,
+  `verifications.{text,neural}` and `comparison` (`matched`,
+  `same_values`, `same_abstention`, per-backend `verification`, `ttft_s`,
+  `total_s`). One matched pair is a demonstration, not evidence that
+  either backend is better.
 
 ### `GET /v1/export` · `ivik-alpha export [--out FILE]`
 `{"records": [...]}`: memories with revisions and provenance, then
