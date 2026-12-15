@@ -37,6 +37,9 @@ def render_memory(m):
     if m["basis"] == "inferred":
         bits.append("inferred")
     when = "recorded " + m["observed_at"][:10]
+    again = m.get("last_observed_at") or ""
+    if again[:10] > m["observed_at"][:10]:   # said again later (Alpha.1)
+        when += ", restated " + again[:10]
     if m.get("valid_from"):
         when += ", valid from " + m["valid_from"][:10]
     if m.get("valid_to"):
@@ -64,8 +67,12 @@ class Layout:
     def doc_ids(self, text):
         return self.ids("Document:\n" + text.rstrip("\n") + "\n\n")
 
-    def question_ids(self, question):
-        return self.ids("Question: " + question + self.tail)
+    def question_ids(self, question, preamble=None):
+        """The live part of the prompt, prefilled at query time: an
+        optional preamble (for example the contract's assessment), then
+        the question. Never part of a compiled artifact."""
+        pre = preamble.rstrip("\n") + "\n\n" if preamble else ""
+        return self.ids(pre + "Question: " + question + self.tail)
 
 
 class Reader:
@@ -138,11 +145,11 @@ class Reader:
         finally:
             self.lock.release()
 
-    def prompt_ids(self, docs, question):
+    def prompt_ids(self, docs, question, preamble=None):
         ids = list(self.layout.header_ids)
         for d in docs:
             ids += self.layout.doc_ids(d)
-        return ids + self.layout.question_ids(question)
+        return ids + self.layout.question_ids(question, preamble)
 
     def generate(self, ids, past=None, deadline=None, max_new=None,
                  cancel=None):
@@ -204,6 +211,8 @@ class Reader:
                 "timed_out": timed_out, "cancelled": cancelled,
                 "truncated": n >= max_new and token not in eos}
 
-    def answer_text(self, docs, question, deadline=None, cancel=None):
-        return self.generate(self.prompt_ids(docs, question),
-                             deadline=deadline, cancel=cancel)
+    def answer_text(self, docs, question, deadline=None, cancel=None,
+                    preamble=None, max_new=None):
+        return self.generate(self.prompt_ids(docs, question, preamble),
+                             deadline=deadline, cancel=cancel,
+                             max_new=max_new)

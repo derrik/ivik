@@ -1,0 +1,72 @@
+{
+ "labelled": 320,
+ "agree": 314,
+ "per_condition": {
+  "h0067/c2": "20/20",
+  "ledger_only/text": "20/20",
+  "ledger_r+rules/c2": "19/20",
+  "ledger_r+rules/text": "20/20",
+  "ledger_r/c2": "20/20",
+  "ledger_r/text": "20/20",
+  "ledger_r/untrained": "20/20",
+  "ledger_v+rules/c2": "19/20",
+  "ledger_v+rules/text": "20/20",
+  "ledger_v/c2": "20/20",
+  "ledger_v/text": "18/20",
+  "ledger_v/untrained": "20/20",
+  "order/c2": "20/20",
+  "order/text": "18/20",
+  "rules/c2": "20/20",
+  "rules/text": "20/20"
+ },
+ "disagreements": [
+  {
+   "sample": "a0013",
+   "item": "s7401-direct-1",
+   "arm": "ledger_v+rules",
+   "backend": "c2",
+   "hand": "unclear",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0052",
+   "item": "s7404-conflict-1",
+   "arm": "ledger_v",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0133",
+   "item": "s7405-conflict-1",
+   "arm": "order",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0246",
+   "item": "s7405-conflict-0",
+   "arm": "order",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0279",
+   "item": "s7405-conflict-0",
+   "arm": "ledger_v",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0284",
+   "item": "s7404-correction-0",
+   "arm": "ledger_r+rules",
+   "backend": "c2",
+   "hand": "unclear",
+   "scorer": "abstained"
+  }
+ ]
+}

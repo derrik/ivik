@@ -156,7 +156,9 @@ Result:
   existing memory) counts as the later statement when competing values
   are ordered by recency: A, then B, then A again means A. Visibility
   still uses the first observation (`observed_at`). Dated memories
-  (`valid_from`) are ordered by their dates. Added in Alpha.1;
+  (`valid_from`) are ordered by their dates. The reader sees the
+  restatement too: "(recorded 2026-02-01, restated 2026-05-01)".
+  Added in Alpha.1;
 * **Deletion during a query.**
   - **Answer withheld.** If a memory delivered to a reader is deleted
     while the query runs, generation is cancelled. The reader record
@@ -183,7 +185,25 @@ Result:
   `total_s`). One matched pair is a demonstration, not evidence that
   either backend is better.
 
-### Verification (v2, Alpha.1)
+### Verification (v2.1, Alpha.1)
+
+`version` is `2.1`. Its checks and outcomes are the same as v2's. It
+reads answers better in these ways:
+- **Set-aside records.** A value named only as a set-aside record
+  ("supersedes the earlier record stating X") or inside a quoted
+  record is not treated as asserted.
+- **Abstention wording.** Passive abstentions count ("No records
+  indicate …", "… is not recorded").
+- **Values bind to the nearest person.** A value binds to the nearest
+  person named before it ("P's sister is Q, who works as V" binds V to
+  Q), so a misbound value fails `values_bound_to_subject`.
+
+On the 330 archived step-4 answers, v2.1's outcomes are identical to
+v2's. On the fresh Alpha.1 held-out suite (432 hand-labelled answers),
+it flagged 107 of 123 non-correct answers and 3 of 309 correct ones.
+Most misses are on **unkeyed** questions (no `subject`/`attribute`).
+Supply the structured key when you have it
+(`research/probes-alpha1/RESULTS.md`).
 
 Each entry in `checks[]` has `check`, `ok`, and sometimes `severity`.
 The severity decides the outcome:

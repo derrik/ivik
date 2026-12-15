@@ -26,7 +26,7 @@ _ID = re.compile(r"\bm_[0-9a-f]{12}\b")
 _ABSTAIN = re.compile(
     r"\b(do not know|don't know|not (?:mentioned|stated|specified|provided|"
     r"recorded|known|contain(?:ed)?|include(?:d)?|available)|no (?:information|"
-    r"record|mention|data)|cannot (?:determine|be determined|be answered|"
+    r"records?|mention|data)|cannot (?:determine|be determined|be answered|"
     r"say|tell)|unknown|unclear|not sure|(?:does|do) not (?:say|state|"
     r"mention|contain|provide|specify|include|indicate))\b", re.I)
 ROLE_ORDER = ("established", "conflicting", "weak", "denied",
@@ -143,7 +143,7 @@ def select_for_reader(ev, limit):
 
 # -- reading an answer (verification v2) ----------------------------------------
 # v1 (the step-4 held-out run) is kept verbatim in research/verify_v1.py.
-VERIFY_VERSION = 2
+VERIFY_VERSION = 2.1
 _SENT = re.compile(r"(?<=[.!?;])\s+|\n+")
 _ANSWER_LINE = re.compile(r"\b(?:final answer|answer)\s*:\s*(.+)$", re.I)
 _CONCLUDE = re.compile(
@@ -180,15 +180,26 @@ _NEG_BEFORE = re.compile(r"\b(?:not|no longer|rather than|instead of|never|"
                          re.I)
 
 
+_PRIOR_BEFORE = re.compile(          # v2.1: a record the answer set aside
+    r"\b(?:earlier|previous|prior|original|older|former|outdated|"
+    r"supersed(?:es|ing)|replac(?:es|ing)|corrects|correcting|"
+    r"overrid(?:es|ing)|(?:later|newer|more recent) than)\b"
+    r"(?:(?!\b(?:by|later|latest|newer|recent|current|now|is|was)\b)"
+    r"[^.;,]){0,60}$", re.I)
+_QUOTE = re.compile(r"\"[^\"]*\"|“[^”]*”")
+
+
 def _asserted(sentence, value):
-    """``value`` is mentioned in ``sentence`` and not negated there."""
+    """``value`` is mentioned in ``sentence`` and not negated, quoted or
+    named as a set-aside record there."""
     if not value:
         return False
-    low = sentence.lower()
+    low = _QUOTE.sub('""', sentence).lower()
     for m in re.finditer(r"(?<![\w-])%s(?![\w-])" % re.escape(
             value.lower()), low):
         if _NEG_BEFORE.search(low[:m.start()]) or \
-                _NEG_AFTER.search(low[m.end():]):
+                _NEG_AFTER.search(low[m.end():]) or \
+                _PRIOR_BEFORE.search(low[:m.start()]):
             continue
         return True
     return False
@@ -233,16 +244,18 @@ def read_answer(body, ev=None, delivered=()):
             conclusion, text = i, m.group(1)
             break
     last = sents[-1]
+    finals = attr_values or values     # v2.1: a value for the asked key
     if conclusion is None and len(sents) > 1 and \
-            any(_asserted(last, v) for v in values) and \
+            any(_asserted(last, v) for v in finals) and \
             not _HEDGED.search(last) and not _REPORT.match(last) and \
             not _OUTRIGHT.search(last) and not _OUTRIGHT.search(sents[0]):
         conclusion = len(sents) - 1        # a plain final statement
     if conclusion is None:
         for i in range(len(sents) - 1, -1, -1):
-            if _CONCLUDE.search(sents[i]) and (
-                    any(_asserted(sents[i], v) for v in values) or
-                    _abstains(sents[i], values)):
+            if not _CONCLUDE.search(sents[i]):
+                continue
+            f = _after_marker(sents[i])    # v2.1: the marker's own clause
+            if any(_asserted(f, v) for v in values) or _abstains(f, values):
                 conclusion = i
                 break
     if conclusion is None:
@@ -259,6 +272,13 @@ def read_answer(body, ev=None, delivered=()):
     return {"sentences": sents, "conclusion": conclusion,
             "conclusion_text": text, "focus": focus(text, values),
             "abstained": _abstains(text, values)}
+
+
+def _after_marker(x):
+    last = None
+    for m in _CONCLUDE.finditer(x):
+        last = m
+    return x[last.end():] if last else x
 
 
 def focus(x, values=()):
@@ -325,6 +345,23 @@ def _scopes(sents, subjects, queried):
             cur = n
         out.append(set(cur))
     return out
+
+
+def _antecedent(sentence, value, names):
+    """The person named nearest before ``value`` in ``sentence``, skipping
+    possessives ("P's sister"); None if no one is."""
+    low = sentence.lower()
+    m = re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(value.lower()), low)
+    if not m:
+        return None
+    best, pos = None, -1
+    for n in names:
+        for k in re.finditer(re.escape(n.lower()), low[:m.start()]):
+            if low[k.end():k.end() + 2] in ("'s", "’s"):
+                continue
+            if k.start() > pos:
+                best, pos = n, k.start()
+    return best
 
 
 def verify(level, answer, cited, abstained, delivered, ev, as_of):
@@ -434,8 +471,12 @@ def verify(level, answer, cited, abstained, delivered, ev, as_of):
                 if taken:
                     add("does_not_affirm_false_premise", False, key=key,
                         presumed=pv)
+            named = any(_HEDGED.search(sents[j]) or _DISPUTE.search(sents[j])
+                        or any(_mentions(sents[j], mems[i].get("value") or "")
+                               for i in a["memories"]) for j in idx)
             if a.get("queried") and not abstained and a["status"] in (
-                    "uncertain", "conflicting") and not used and not hedged:
+                    "uncertain", "conflicting") and not used and not hedged \
+                    and not named:         # v2.1: quoted or named status
                 add("addresses_queried_key", False, key=key,
                     status=a["status"], severity="disagreement")
             if premise_false and not abstained:
@@ -470,21 +511,50 @@ def verify(level, answer, cited, abstained, delivered, ev, as_of):
                 own.setdefault(a["subject"], set()).update(
                     norm(mems[i].get("value")) for i in a["memories"]
                     if mems[i].get("value"))
+            # links (P's sister is Q): "P's sister works as …" is about Q
+            links = {}
+            for a in live:
+                if a.get("value") and norm(a["value"]) in subj_keys:
+                    t = next(s for s in own if norm(s) == norm(a["value"])) \
+                        if any(norm(s) == norm(a["value"]) for s in own) \
+                        else a["value"]
+                    links.setdefault(a["subject"], []).append(
+                        (norm(a["attribute"]).split()[-1], t))
+            names = sorted(own, key=len, reverse=True)
             misbound = []
             for j, x in enumerate(sents):
                 if not scopes[j]:
                     continue
-                mine = set().union(*(own.get(s, set()) for s in scopes[j]))
-                mine |= {norm(s) for s in scopes[j]}
+                about = set(scopes[j])
+                for s0 in list(about):
+                    for word, t in links.get(s0, ()):
+                        if re.search(r"%s'?s? %s\b" % (re.escape(s0), word),
+                                     x, re.I):
+                            about.add(t)
+                mine = set().union(*(own.get(s, set()) for s in about))
+                mine |= {norm(s) for s in about}
                 for a in live:
-                    if a["subject"] in scopes[j]:
-                        continue
                     for i in a["memories"]:
                         v = mems[i].get("value")
-                        if v and norm(v) not in mine and _asserted(x, v):
+                        if not v:
+                            continue
+                        if a["subject"] not in about and norm(v) not in mine \
+                                and _asserted(x, v):
                             misbound.append({"value": v, "belongs_to": "%s / %s"
                                              % (a["subject"], a["attribute"]),
-                                             "about": sorted(scopes[j])})
+                                             "about": sorted(about)})
+                            continue
+                        # v2.1: a value binds to the nearest person named
+                        # before it ("P's sister is Q, who works as V": Q)
+                        near = _antecedent(x, v, names)
+                        if near and near != a["subject"] and \
+                                norm(v) not in own.get(near, set()) and \
+                                _asserted(x, v) and not any(
+                                    t == a["subject"]
+                                    for _, t in links.get(near, ())):
+                            misbound.append({"value": v, "belongs_to": "%s / %s"
+                                             % (a["subject"], a["attribute"]),
+                                             "about": [near]})
             add("values_bound_to_subject", not misbound,
                 **({"misbound": misbound} if misbound else {}))
     failed = [c for c in checks if not c["ok"] and

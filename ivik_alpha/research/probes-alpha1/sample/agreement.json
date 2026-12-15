@@ -1,0 +1,105 @@
+{
+ "labelled": 432,
+ "agree": 421,
+ "per_condition": {
+  "base/c2": "48/48",
+  "base/text": "45/48",
+  "base/untrained": "48/48",
+  "ledger_r/c2": "47/48",
+  "ledger_r/text": "47/48",
+  "ledger_r/untrained": "45/48",
+  "ledger_v+rules/c2": "47/48",
+  "ledger_v+rules/text": "48/48",
+  "ledger_v+rules/untrained": "46/48"
+ },
+ "disagreements": [
+  {
+   "sample": "h0013",
+   "item": "s7504-correction_u-1",
+   "arm": "ledger_r",
+   "backend": "untrained",
+   "hand": "wrong",
+   "scorer": "abstained"
+  },
+  {
+   "sample": "h0022",
+   "item": "s7502-direct-1",
+   "arm": "ledger_r",
+   "backend": "untrained",
+   "hand": "abstained",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "h0089",
+   "item": "s7503-deleted-0",
+   "arm": "ledger_v+rules",
+   "backend": "untrained",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "h0129",
+   "item": "s7505-temporal_old-0",
+   "arm": "ledger_v+rules",
+   "backend": "untrained",
+   "hand": "abstained",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "h0152",
+   "item": "s7503-deleted-0",
+   "arm": "ledger_v+rules",
+   "backend": "c2",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "h0210",
+   "item": "s7503-correction-1",
+   "arm": "ledger_r",
+   "backend": "c2",
+   "hand": "abstained",
+   "scorer": "correct"
+  },
+  {
+   "sample": "h0219",
+   "item": "s7504-aba-1",
+   "arm": "base",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "abstained"
+  },
+  {
+   "sample": "h0273",
+   "item": "s7504-conflict-0",
+   "arm": "base",
+   "backend": "text",
+   "hand": "unclear",
+   "scorer": "correct"
+  },
+  {
+   "sample": "h0329",
+   "item": "s7502-hedged-0",
+   "arm": "base",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "h0376",
+   "item": "s7505-correction_u-0",
+   "arm": "ledger_r",
+   "backend": "untrained",
+   "hand": "wrong",
+   "scorer": "abstained"
+  },
+  {
+   "sample": "h0382",
+   "item": "s7505-deleted_u-1",
+   "arm": "ledger_r",
+   "backend": "text",
+   "hand": "correct",
+   "scorer": "wrong"
+  }
+ ]
+}

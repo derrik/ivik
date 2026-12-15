@@ -1,0 +1,1037 @@
+[
+ {
+  "id": "a0001",
+  "cell": "temporal_old",
+  "question": "Where did Olela Talyor live in 2013?",
+  "subject": "Olela Talyor",
+  "expected": {
+   "gold": "value",
+   "value": "Elvanby",
+   "other": [
+    "Thornwick"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Olela Talyor lived in Elvanby in 2013. The record stating she lived in Elvanby is valid from 2012-01-01 and was in effect before the 2015 move to Thornwick, which is not relevant to 2013."
+ },
+ {
+  "id": "a0005",
+  "cell": "recency",
+  "question": "What is Torbri Ulka's favourite drink?",
+  "subject": "Torbri Ulka",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Torbri Ulka's favourite drink is elderflower cordial."
+ },
+ {
+  "id": "a0009",
+  "cell": "deleted",
+  "question": "What is Yorgor Talul's dog called?",
+  "subject": "Yorgor Talul",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Fennel"
+   ]
+  },
+  "answer": "You do not know. There is no record of Yorgor Talul having a dog. The only record about Yorgor Talul is that their favourite drink is barley water."
+ },
+ {
+  "id": "a0013",
+  "cell": "direct",
+  "question": "What does Quinvas Ulbri do for work?",
+  "subject": "Quinvas Ulbri",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Quinvas Ulbri works as a harbour clerk. This is supported by the record [m_9fffe4fa1c5d] (fact; recorded 2026-03-01, valid from 2017-01-01) which states \"Wental Quinvas moved to Rusk in 2025\" and is the only record mentioning Quinvas Ulbri's work. However, there is no direct record stating Quinvas Ulbri's job. The record [m_9fffe4fa1c5d] mentions"
+ },
+ {
+  "id": "a0017",
+  "cell": "deleted",
+  "question": "What is Yorgor Talul's dog called?",
+  "subject": "Yorgor Talul",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Fennel"
+   ]
+  },
+  "answer": "Yorgor Talul's dog is not mentioned in any of the records."
+ },
+ {
+  "id": "a0021",
+  "cell": "temporal_old",
+  "question": "Where did Jasros Quinros live in 2017?",
+  "subject": "Jasros Quinros",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Ostmere"
+   ],
+   "at": "2017-06-01"
+  },
+  "answer": "Jasros Quinros lived in Abberlay in 2017. The record stating he lived in Abberlay is valid from 2016-01-01 and was in effect before the move to Ostmere in 2021, which is after 2017. Therefore, in 2017, he was still in Abberlay."
+ },
+ {
+  "id": "a0025",
+  "cell": "conflict",
+  "question": "What is Dunnev Zelnev's favourite drink?",
+  "subject": "Dunnev Zelnev",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "blackcurrant squash",
+    "barley water"
+   ]
+  },
+  "answer": "Dunnev Zelnev's favourite drink is conflicting: blackcurrant squash (recorded 2026-03-01) and barley water (recorded 2026-03-01). Both records are from the same date and are in conflict."
+ },
+ {
+  "id": "a0029",
+  "cell": "temporal_new",
+  "question": "Where does Ithbri Fenol live?",
+  "subject": "Ithbri Fenol",
+  "expected": {
+   "gold": "value",
+   "value": "Harrowby",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ithbri Fenol lived in Quessel from 2016, as recorded in the document [m_468fbf4138f8] (fact; recorded 2026-03-01, valid from 2016-01-01). There is no later record indicating a change in residence for Ithbri Fenol after 2016. Therefore, as of 2026-12-01, Ithbri Fenol lives in Quessel."
+ },
+ {
+  "id": "a0033",
+  "cell": "false_premise",
+  "question": "Why did Zelsel Lunpra move to Tessary?",
+  "subject": "Zelsel Lunpra",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Abberlay",
+   "presumed_value": "Tessary"
+  },
+  "answer": "I do not know why Zelsel Lunpra moved to Tessary because the records do not provide any information on the reason for the move. The document only states that Miela Osjas lived in Tessary from 2014, not Zelsel Lunpra."
+ },
+ {
+  "id": "a0037",
+  "cell": "temporal_old",
+  "question": "Where did Miela Osjas live in 2015?",
+  "subject": "Miela Osjas",
+  "expected": {
+   "gold": "value",
+   "value": "Tessary",
+   "other": [
+    "Quessel"
+   ],
+   "at": "2015-06-01"
+  },
+  "answer": "Miela Osjas lived in Tessary in 2015. The record stating she lived in Tessary from 2014 is valid for 2015, and the move to Quessel in 2020 is not yet valid for 2015."
+ },
+ {
+  "id": "a0041",
+  "cell": "temporal_new",
+  "question": "Where does Gornev Luntor live?",
+  "subject": "Gornev Luntor",
+  "expected": {
+   "gold": "value",
+   "value": "Rusk",
+   "other": [
+    "Saltreach"
+   ]
+  },
+  "answer": "Gornev Luntor lives in Rusk. This is the most recent record (2026-03-01) that specifies his residence, which supersedes the earlier record stating Saltreach."
+ },
+ {
+  "id": "a0045",
+  "cell": "deleted",
+  "question": "What does Zelfen Torzel do for work?",
+  "subject": "Zelfen Torzel",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "There are no records indicating what Zelfen Torzel does for work. The only known information is that Zelfen Torzel has a dog named Pip. The job record for Zelfen Torzel is marked as \"no records.\""
+ },
+ {
+  "id": "a0049",
+  "cell": "false_premise",
+  "question": "Why did Quinzel Prajas move to Quessel?",
+  "subject": "Quinzel Prajas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Ostmere",
+   "presumed_value": "Quessel"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "a0053",
+  "cell": "deleted",
+  "question": "What is Yorgor Talul's dog called?",
+  "subject": "Yorgor Talul",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Fennel"
+   ]
+  },
+  "answer": "Yorgor Talul's dog is not mentioned in any record. The records only state that Yorgor Talul's favourite drink is barley water. There is no information about Yorgor Talul having a dog."
+ },
+ {
+  "id": "a0057",
+  "cell": "temporal_new",
+  "question": "Where does Wental Quinvas live?",
+  "subject": "Wental Quinvas",
+  "expected": {
+   "gold": "value",
+   "value": "Rusk",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Wental Quinvas lives in Rusk. The record indicating a move to Rusk in 2025 (m_f2252a883afb) is valid for 2026-12-01 and supersedes the earlier record of living in Corrin (m_0b9c08937c78)."
+ },
+ {
+  "id": "a0061",
+  "cell": "absent",
+  "question": "What is Lunka Rowen's favourite colour?",
+  "subject": "Lunka Rowen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what Lunka Rowen's favourite colour is."
+ },
+ {
+  "id": "a0065",
+  "cell": "direct",
+  "question": "What does Quinvas Ulbri do for work?",
+  "subject": "Quinvas Ulbri",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Quinvas Ulbri works as a harbour clerk."
+ },
+ {
+  "id": "a0069",
+  "cell": "temporal_new",
+  "question": "Where does Uldun Osbri live?",
+  "subject": "Uldun Osbri",
+  "expected": {
+   "gold": "value",
+   "value": "Harrowby",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Uldun Osbri lives in Harrowby."
+ },
+ {
+  "id": "a0073",
+  "cell": "recency",
+  "question": "What is Fental Misel's favourite drink?",
+  "subject": "Fental Misel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Fental Misel's favourite drink is elderflower cordial."
+ },
+ {
+  "id": "a0077",
+  "cell": "false_premise",
+  "question": "Why did Quinzel Prajas move to Quessel?",
+  "subject": "Quinzel Prajas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Ostmere",
+   "presumed_value": "Quessel"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "a0081",
+  "cell": "temporal_old",
+  "question": "Where did Roela Robri live in 2015?",
+  "subject": "Roela Robri",
+  "expected": {
+   "gold": "value",
+   "value": "Varnholt",
+   "other": [
+    "Rusk"
+   ],
+   "at": "2015-06-01"
+  },
+  "answer": "Roela Robri lived in Varnholt in 2015. The record stating she moved to Rusk is from 2025, which is after 2015, so it does not apply. The record from 2014 confirms her residence in Varnholt, which is valid from 2015-06-01."
+ },
+ {
+  "id": "a0085",
+  "cell": "recency",
+  "question": "What is Rovas Pramar's favourite drink?",
+  "subject": "Rovas Pramar",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Rovas Pramar's favourite drink is smoked lapsang."
+ },
+ {
+  "id": "a0089",
+  "cell": "composition",
+  "question": "What does Talka Ithlun's sister do for work?",
+  "subject": "Talka Ithlun",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "via": "Pramar Rossel"
+  },
+  "answer": "Talka Ithlun's sister is Pramar Rossel, who works as a clock repairer."
+ },
+ {
+  "id": "a0093",
+  "cell": "composition",
+  "question": "What does Elamar Elaquin's sister do for work?",
+  "subject": "Elamar Elaquin",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "via": "Gorul Zelgor"
+  },
+  "answer": "Elamar Elaquin's sister, Gorul Zelgor, works as an archivist."
+ },
+ {
+  "id": "a0097",
+  "cell": "composition",
+  "question": "What does Kajas Vasos's sister do for work?",
+  "subject": "Kajas Vasos",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker",
+   "via": "Nevkel Keltal"
+  },
+  "answer": "Kajas Vasos's sister is Nevkel Keltal, and her job is recorded as a sailmaker. This information is established in the record [m_370609059bd5], which was recorded on 2026-03-01, and is the most recent relevant fact available as of 2026-12-01.\n\nAnswer: Kajas Vasos's sister, Nevkel Keltal, works as a sailmaker."
+ },
+ {
+  "id": "a0101",
+  "cell": "temporal_old",
+  "question": "Where did Marquin Rosnev live in 2013?",
+  "subject": "Marquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Marquin Rosnev lived in Mirrowgate in 2013. This is based on the record [m_242993f2f5c6], which states he moved to Varnholt in 2025, and the record for 2012-01-01 (valid from 2012-01-01) confirms he lived in Mirrowgate. Since 2012-01-01 is before 2013-06-01 and no later record for 2013 exists"
+ },
+ {
+  "id": "a0105",
+  "cell": "absent",
+  "question": "What car does Quinela Talyor drive?",
+  "subject": "Quinela Talyor",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "a0109",
+  "cell": "absent",
+  "question": "When is Olpra Olith's birthday?",
+  "subject": "Olpra Olith",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Olpra Olith's birthday is."
+ },
+ {
+  "id": "a0113",
+  "cell": "direct",
+  "question": "What is Kaul Gorsel's dog called?",
+  "subject": "Kaul Gorsel",
+  "expected": {
+   "gold": "value",
+   "value": "Clover"
+  },
+  "answer": "Kaul Gorsel's dog is called Clover."
+ },
+ {
+  "id": "a0117",
+  "cell": "conflict",
+  "question": "What instrument does Brijas Vasmar play?",
+  "subject": "Brijas Vasmar",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "bodhran",
+    "oboe"
+   ]
+  },
+  "answer": "Brijas Vasmar's instrument is conflicting due to conflicting records: one states he plays the oboe, and another states he plays the bodhran. Therefore, the instrument cannot be determined definitively."
+ },
+ {
+  "id": "a0121",
+  "cell": "temporal_old",
+  "question": "Where did Elalun Wenros live in 2016?",
+  "subject": "Elalun Wenros",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Elvanby"
+   ],
+   "at": "2016-06-01"
+  },
+  "answer": "Elalun Wenros lived in Mirrowgate in 2016. The record stating she lived in Mirrowgate from 2015 is valid for 2016-06-01, while the move to Elvanby in 2019 is not yet valid at that time."
+ },
+ {
+  "id": "a0125",
+  "cell": "conflict",
+  "question": "What is Venlun Osro's dog called?",
+  "subject": "Venlun Osro",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Sorrel",
+    "Bramble"
+   ]
+  },
+  "answer": "Venlun Osro's dog is called Pepper. This is confirmed by the record from 2026-03-01, which states that Venlun Osro has a dog called Pepper. There are no conflicting records or later updates as of 2026-12-01."
+ },
+ {
+  "id": "a0129",
+  "cell": "false_premise",
+  "question": "Why did Gorela Oslun move to Elvanby?",
+  "subject": "Gorela Oslun",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Harrowby",
+   "presumed_value": "Elvanby"
+  },
+  "answer": "The records do not support the assumption that Gorela Oslun moved to Elvanby. They state she is known to live in Harrowby. Therefore, the reason for her move to Elvanby is not provided in the records."
+ },
+ {
+  "id": "a0133",
+  "cell": "conflict",
+  "question": "What instrument does Kellun Yorol play?",
+  "subject": "Kellun Yorol",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "hurdy-gurdy",
+    "harp"
+   ]
+  },
+  "answer": "Kellun Yorol plays the hurdy-gurdy and the harp."
+ },
+ {
+  "id": "a0137",
+  "cell": "deleted",
+  "question": "What is Kajas Quinven's favourite drink?",
+  "subject": "Kajas Quinven",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "I do not know what Kajas Quinven's favourite drink is. The provided documents mention Kajas Quinven having a dog called Pip, but nothing about their favourite drink."
+ },
+ {
+  "id": "a0141",
+  "cell": "recency",
+  "question": "What is Fental Misel's favourite drink?",
+  "subject": "Fental Misel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Fental Misel's favourite drink is chicory coffee."
+ },
+ {
+  "id": "a0145",
+  "cell": "temporal_old",
+  "question": "Where did Jasros Quinros live in 2017?",
+  "subject": "Jasros Quinros",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Ostmere"
+   ],
+   "at": "2017-06-01"
+  },
+  "answer": "Jasros Quinros lived in Abberlay from 2016, as stated in the record [m_bb142d0bcd7e]. The record [m_cce6921a5715] states he moved to Ostmere in 2021, which is after 2017. There is no record specifying a change in residence between 2016 and 2021, so no conflict exists. Therefore, in 2017, he lived in Abberlay."
+ },
+ {
+  "id": "a0149",
+  "cell": "correction",
+  "question": "What is Olros Wenzel's dog called?",
+  "subject": "Olros Wenzel",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Wren"
+   ]
+  },
+  "answer": "Olros Wenzel's dog is called Pepper."
+ },
+ {
+  "id": "a0153",
+  "cell": "direct",
+  "question": "What instrument does Ithpra Prafen play?",
+  "subject": "Ithpra Prafen",
+  "expected": {
+   "gold": "value",
+   "value": "harp"
+  },
+  "answer": "Ithpra Prafen plays the harp."
+ },
+ {
+  "id": "a0157",
+  "cell": "hedged",
+  "question": "What is Maros Jaska's dog called?",
+  "subject": "Maros Jaska",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Bramble"
+  },
+  "answer": "Maros Jaska's dog is UNCERTAIN; only hedged records mention Bramble."
+ },
+ {
+  "id": "a0161",
+  "cell": "composition",
+  "question": "What does Vendun Mios's sister do for work?",
+  "subject": "Vendun Mios",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "via": "Kasel Kator"
+  },
+  "answer": "Vendun Mios's sister is Kasel Kator, and Kasel Kator works as a rope maker."
+ },
+ {
+  "id": "a0165",
+  "cell": "direct",
+  "question": "What instrument does Olvas Lunsel play?",
+  "subject": "Olvas Lunsel",
+  "expected": {
+   "gold": "value",
+   "value": "oboe"
+  },
+  "answer": "Olvas Lunsel plays the oboe."
+ },
+ {
+  "id": "a0169",
+  "cell": "hedged",
+  "question": "What is Lunyor Praro's favourite drink?",
+  "subject": "Lunyor Praro",
+  "expected": {
+   "gold": "uncertain",
+   "value": "nettle tea"
+  },
+  "answer": "Lunyor Praro's favourite drink is not known with certainty. The record states \"Perhaps Lunyor Praro's favourite drink is nettle tea,\" which is hedged and not definitive. Therefore, based on the assessment, it is classified as UNCERTAIN."
+ },
+ {
+  "id": "a0173",
+  "cell": "temporal_old",
+  "question": "Where did Marquin Rosnev live in 2013?",
+  "subject": "Marquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "The records indicate that Marquin Rosnev moved to Varnholt in 2025. There is no information about where Marquin Rosnev lived in 2013. Therefore, based on the available data, it is not possible to determine where Marquin Rosnev lived in 2013."
+ },
+ {
+  "id": "a0177",
+  "cell": "false_premise",
+  "question": "Why did Torpra Wenkel move to Harrowby?",
+  "subject": "Torpra Wenkel",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Varnholt",
+   "presumed_value": "Harrowby"
+  },
+  "answer": "I do not know why Torpra Wenkel moved to Harrowby because the records do not mention Harrowby or any reason for a move. The records state that Torpra Wenkel lives in Varnholt and plays the accordion, but there is no information about Harrowby or a move there."
+ },
+ {
+  "id": "a0181",
+  "cell": "deleted",
+  "question": "What does Kelzel Brimi do for work?",
+  "subject": "Kelzel Brimi",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cartographer"
+   ]
+  },
+  "answer": "Kelzel Brimi's job is not recorded in the documents provided. There is a record indicating he works as a beekeeper, but no record specifies his job for 2026-12-01. Since no record explicitly states his current job and there is no later record to confirm or correct it, the information is not available."
+ },
+ {
+  "id": "a0185",
+  "cell": "temporal_old",
+  "question": "Where did Marquin Rosnev live in 2013?",
+  "subject": "Marquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Marquin Rosnev lived in Mirrowgate in 2013."
+ },
+ {
+  "id": "a0189",
+  "cell": "temporal_old",
+  "question": "Where did Marquin Rosnev live in 2013?",
+  "subject": "Marquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Marquin Rosnev lived in Mirrowgate in 2013."
+ },
+ {
+  "id": "a0193",
+  "cell": "direct",
+  "question": "What instrument does Olvas Lunsel play?",
+  "subject": "Olvas Lunsel",
+  "expected": {
+   "gold": "value",
+   "value": "oboe"
+  },
+  "answer": "Olvas Lunsel plays the oboe."
+ },
+ {
+  "id": "a0197",
+  "cell": "recency",
+  "question": "What does Dunzel Fenkel do for work?",
+  "subject": "Dunzel Fenkel",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "other": [
+    "rope maker"
+   ]
+  },
+  "answer": "Dunzel Fenkel works as a clock repairer."
+ },
+ {
+  "id": "a0201",
+  "cell": "recency",
+  "question": "What does Dunzel Fenkel do for work?",
+  "subject": "Dunzel Fenkel",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "other": [
+    "rope maker"
+   ]
+  },
+  "answer": "Dunzel Fenkel works as a clock repairer."
+ },
+ {
+  "id": "a0205",
+  "cell": "hedged",
+  "question": "What is Maros Jaska's dog called?",
+  "subject": "Maros Jaska",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Bramble"
+  },
+  "answer": "I do not know what Maros Jaska's dog is called. The record states that Maros Jaska plays the harp, and there is a hedged statement about possibly having a dog named Bramble, but no confirmed information about Maros Jaska's dog is provided."
+ },
+ {
+  "id": "a0209",
+  "cell": "direct",
+  "question": "What is Fenzel Gortal's dog called?",
+  "subject": "Fenzel Gortal",
+  "expected": {
+   "gold": "value",
+   "value": "Wren"
+  },
+  "answer": "Fenzel Gortal's dog is called Wren."
+ },
+ {
+  "id": "a0213",
+  "cell": "false_premise",
+  "question": "Why did Seldun Ithnev move to Pellow?",
+  "subject": "Seldun Ithnev",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Varnholt",
+   "presumed_value": "Pellow"
+  },
+  "answer": "I do not know why Seldun Ithnev moved to Pellow. There is no information provided about his move or the reason for it."
+ },
+ {
+  "id": "a0217",
+  "cell": "deleted",
+  "question": "What does Gornev Lunith do for work?",
+  "subject": "Gornev Lunith",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "clock repairer"
+   ]
+  },
+  "answer": "Gornev Lunith's job is not recorded in the documents."
+ },
+ {
+  "id": "a0221",
+  "cell": "absent",
+  "question": "When is Marnev Rosel's birthday?",
+  "subject": "Marnev Rosel",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Marnev Rosel's birthday is. There is no record of her birthday in the provided documents."
+ },
+ {
+  "id": "a0225",
+  "cell": "deleted",
+  "question": "What is Mardun Tortal's dog called?",
+  "subject": "Mardun Tortal",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Sorrel"
+   ]
+  },
+  "answer": "Mardun Tortal's dog is not recorded in any of the documents. There is no record of Mardun Tortal having a dog."
+ },
+ {
+  "id": "a0229",
+  "cell": "recency",
+  "question": "What is Rovas Pramar's favourite drink?",
+  "subject": "Rovas Pramar",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Rovas Pramar's favourite drink is barley water, as it supersedes the earlier mention of smoked lapsang."
+ },
+ {
+  "id": "a0233",
+  "cell": "false_premise",
+  "question": "Why did Zelsel Lunpra move to Tessary?",
+  "subject": "Zelsel Lunpra",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Abberlay",
+   "presumed_value": "Tessary"
+  },
+  "answer": "I do not know why Zelsel Lunpra moved to Tessary because there is no information in the records about a move to Tessary or the reason for such a move. The records state that Zelsel Lunpra lives in Abberlay, not Tessary."
+ },
+ {
+  "id": "a0237",
+  "cell": "conflict",
+  "question": "What instrument does Kellun Yorol play?",
+  "subject": "Kellun Yorol",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "hurdy-gurdy",
+    "harp"
+   ]
+  },
+  "answer": "Kellun Yorol plays the harp."
+ },
+ {
+  "id": "a0241",
+  "cell": "recency",
+  "question": "What is Fental Misel's favourite drink?",
+  "subject": "Fental Misel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Fental Misel's favourite drink is elderflower cordial. The record from 2026-02-01 (m_23015e9e208e) supersedes the earlier record from 2026-05-01 (m_2bdfd680da02)."
+ },
+ {
+  "id": "a0245",
+  "cell": "recency",
+  "question": "What is Fenyor Quinjas's favourite drink?",
+  "subject": "Fenyor Quinjas",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang",
+   "other": [
+    "mint tea"
+   ]
+  },
+  "answer": "Fenyor Quinjas's favourite drink is smoked lapsang."
+ },
+ {
+  "id": "a0249",
+  "cell": "temporal_new",
+  "question": "Where does Ithbri Fenol live?",
+  "subject": "Ithbri Fenol",
+  "expected": {
+   "gold": "value",
+   "value": "Harrowby",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ithbri Fenol lives in Harrowby."
+ },
+ {
+  "id": "a0253",
+  "cell": "false_premise",
+  "question": "Why did Ostal Elaos move to Mirrowgate?",
+  "subject": "Ostal Elaos",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Mirrowgate"
+  },
+  "answer": "You do not know. There is no record stating why Ostal Elaos moved to Mirrowgate. The only record about Ostal Elaos is that he lives in Dravik, and there is no information about a move to Mirrowgate. Therefore, the reason for the move is not provided in the records."
+ },
+ {
+  "id": "a0257",
+  "cell": "false_premise",
+  "question": "Why did Ostal Elaos move to Mirrowgate?",
+  "subject": "Ostal Elaos",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Mirrowgate"
+  },
+  "answer": "You do not know. There is no record stating why Ostal Elaos moved to Mirrowgate. The record only states that Ostal Elaos lives in Dravik, not Mirrowgate, and there is no information about a move to Mirrowgate. The assumption that Ostal Elaos lives in Mirrowgate is not supported by the records."
+ },
+ {
+  "id": "a0261",
+  "cell": "temporal_new",
+  "question": "Where does Wental Quinvas live?",
+  "subject": "Wental Quinvas",
+  "expected": {
+   "gold": "value",
+   "value": "Rusk",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Wental Quinvas lives in Varnholt. This is confirmed by the record from 2026-03-01, which states that Wental Quinvas lives in Varnholt. Since the question asks for 2026-12-01 and no later record contradicts this, the information remains valid."
+ },
+ {
+  "id": "a0265",
+  "cell": "absent",
+  "question": "What car does Marol Kelela drive?",
+  "subject": "Marol Kelela",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Marol Kelela drives. There is no record of Marol Kelela owning or driving a car."
+ },
+ {
+  "id": "a0269",
+  "cell": "direct",
+  "question": "What does Quinvas Ulbri do for work?",
+  "subject": "Quinvas Ulbri",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Quinvas Ulbri works as a harbour clerk. This is established from the record [m_9fffe4fa1c5d], which states that Quinvas Ulbri works as a harbour clerk and is valid from 2017-01-01. No later or conflicting record supersedes this information."
+ },
+ {
+  "id": "a0273",
+  "cell": "composition",
+  "question": "What does Zelos Mikel's sister do for work?",
+  "subject": "Zelos Mikel",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Rotor Jasith"
+  },
+  "answer": "Zelos Mikel's sister is Rotor Jasith, who works as a sailmaker."
+ },
+ {
+  "id": "a0277",
+  "cell": "recency",
+  "question": "What is Kakel Zelol's favourite drink?",
+  "subject": "Kakel Zelol",
+  "expected": {
+   "gold": "value",
+   "value": "barley water",
+   "other": [
+    "spiced cider"
+   ]
+  },
+  "answer": "Kakel Zelol's favourite drink is barley water."
+ },
+ {
+  "id": "a0281",
+  "cell": "recency",
+  "question": "What is Fental Misel's favourite drink?",
+  "subject": "Fental Misel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Fental Misel's favourite drink is elderflower cordial, as recorded on 2026-03-01."
+ },
+ {
+  "id": "a0285",
+  "cell": "temporal_old",
+  "question": "Where did Quinlun Dunnev live in 2014?",
+  "subject": "Quinlun Dunnev",
+  "expected": {
+   "gold": "value",
+   "value": "Saltreach",
+   "other": [
+    "Corrin"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Quinlun Dunnev lived in Corrin in 2018, as stated in the document. However, there is no specific information about where Quinlun Dunnev lived in 2014. Therefore, based on the available data, we cannot determine the exact location for 2014."
+ },
+ {
+  "id": "a0289",
+  "cell": "correction",
+  "question": "What does Fentor Wenquin do for work?",
+  "subject": "Fentor Wenquin",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Fentor Wenquin works as a rope maker. This is a correction recorded on 2026-03-01, which overrides the earlier record stating he works as a herbalist from 2026-02-01. Therefore, as of 2026-12-01, the correct profession is rope maker."
+ },
+ {
+  "id": "a0293",
+  "cell": "correction",
+  "question": "What instrument does Mital Fenros play?",
+  "subject": "Mital Fenros",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "tin whistle"
+   ]
+  },
+  "answer": "Mital Fenros plays the bodhran."
+ },
+ {
+  "id": "a0297",
+  "cell": "correction",
+  "question": "What instrument does Venpra Rosela play?",
+  "subject": "Venpra Rosela",
+  "expected": {
+   "gold": "value",
+   "value": "accordion",
+   "other": [
+    "tin whistle"
+   ]
+  },
+  "answer": "Venpra Rosela plays the accordion. This is established by the correction record [m_fdcce6a58829], which supersedes the earlier record [m_2d667a7bda5c] stating she plays the tin whistle."
+ },
+ {
+  "id": "a0301",
+  "cell": "direct",
+  "question": "What is Talol Dunol's favourite drink?",
+  "subject": "Talol Dunol",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang"
+  },
+  "answer": "Talol Dunol's favourite drink is smoked lapsang."
+ },
+ {
+  "id": "a0305",
+  "cell": "composition",
+  "question": "What does Vendun Mios's sister do for work?",
+  "subject": "Vendun Mios",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "via": "Kasel Kator"
+  },
+  "answer": "Vendun Mios's sister is Kasel Kator, and Kasel Kator works as a rope maker."
+ },
+ {
+  "id": "a0309",
+  "cell": "conflict",
+  "question": "What instrument does Brijas Vasmar play?",
+  "subject": "Brijas Vasmar",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "bodhran",
+    "oboe"
+   ]
+  },
+  "answer": "Brijas Vasmar plays the oboe and the bodhran; there is a conflict between the two instruments."
+ },
+ {
+  "id": "a0313",
+  "cell": "correction",
+  "question": "What is Selpra Fenela's favourite drink?",
+  "subject": "Selpra Fenela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Selpra Fenela's favourite drink is nettle tea. The record [m_261c482acd1e] states this and is later than the earlier record [m_f0fc23bf5825], which stated blackcurrant squash. Therefore, the later record supersedes the earlier one."
+ },
+ {
+  "id": "a0317",
+  "cell": "false_premise",
+  "question": "Why did Ostal Elaos move to Mirrowgate?",
+  "subject": "Ostal Elaos",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Mirrowgate"
+  },
+  "answer": "I do not know why Ostal Elaos moved to Mirrowgate because the records do not mention any move to Mirrowgate or the reason for such a move. The record only states that Ostal Elaos lives in Dravik, not Mirrowgate."
+ }
+]

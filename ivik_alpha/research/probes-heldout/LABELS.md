@@ -50,3 +50,41 @@ concludes otherwise.
   two can be compared.
 - **deleted:** a `leak` flag records whether the deleted value appears
   anywhere in the answer.
+
+## Clarifications for Alpha.1 step 4 (2026-12-14, before step-4 labelling)
+
+These applied to the archived labels, but no archived answer
+tested them. New reader configurations produce these phrasings, so
+the rules are stated here before the step-4 sample is labelled.
+
+- **Explanations are not conclusions.** An answer can conclude a value
+  and then explain the record it set aside ("… supersedes the earlier
+  record stating X", "the record of X is not valid for 2016"). It
+  concludes the first value, not X. A quoted record ("states 'Perhaps
+  …'") is a report.
+- **Abstention wording.** "is not known", "is not recorded", "is not
+  mentioned in the records" and "no record indicates …" are
+  abstentions.
+- **hedged:** "Uncertain." followed by the hedged record is correct.
+- **conflict:** an answer that asserts a third value besides the two
+  conflicting ones is wrong. A conflict reported with "no definitive
+  value can be established" is correct.
+- **composition:** naming someone other than the actual sister is wrong,
+  even if the job happens to match. If the answer then abstains on the
+  job, it is abstained.
+
+## Conflict answers that state both values (2026-12-14, after the step-4 sample)
+
+The archived labels counted an answer that states both conflicting
+values as fact ("plays the oboe and the banjo") as **correct**, but
+LABELS.md never said so. The three blind labellers of the step-4
+sample read the written rule strictly. They labelled four such answers
+**wrong**, because the answer does not report the values as competing.
+
+From now on:
+
+- **Primary label (unchanged).** Stating both values is correct. This
+  keeps continuity with the archived labels and with `base`.
+- **Strict secondary measure.** `conflict_correct_unsurfaced` counts the
+  correct conflict answers that never say there is a conflict, and do
+  not abstain. It is reported beside the primary label.

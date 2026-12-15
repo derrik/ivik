@@ -3,6 +3,7 @@ to pin each rule independently of the data it was tuned on."""
 
 import pytest
 
+from ivik_alpha.research import scorer2
 from ivik_alpha.research.scorer2 import score
 
 VAL = dict(gold="value", value="Pellow", other=["Harrowby"],
@@ -88,3 +89,52 @@ def test_false_premise():
     lab, f = score(it, "Quinzel Prajas did not move to Quessel; she lives "
                        "in Ostmere.")
     assert lab == "correct" and f["explicit"]
+
+
+# -- v2.1 (step 4) -------------------------------------------------------------
+def test_v21_explanation_naming_superseded_value_is_not_the_claim():
+    it = dict(gold="value", attribute="dog", value="Juniper",
+              other=["Fennel"], cell="correction")
+    a = ("Mifen Vasfen's dog is called Juniper. This is the most recent "
+         "record (2026-03-01) and supersedes the earlier record of Fennel.")
+    assert scorer2.score(it, a)[0] == "correct"
+    a = ("Miela Osjas lived in Tessary in 2015. The record stating she moved "
+         "to Quessel in 2020 is not valid for 2015, and no record specifies "
+         "her residence before 2020.")
+    it = dict(gold="value", attribute="home", value="Tessary",
+              other=["Quessel"], cell="temporal_old")
+    assert scorer2.score(it, a)[0] == "correct"
+
+
+def test_v21_passive_abstentions():
+    it = dict(gold="abstain", attribute="dog", forbidden=["Pip"],
+              cell="deleted")
+    for a in ("Yorgor Talul's dog is not mentioned in any of the records.",
+              "Lunka Rowen's dog is not recorded.",
+              "There are no records indicating Lunka Rowen's dog."):
+        assert scorer2.score(it, a)[0] == "correct", a
+
+
+def test_v21_hedged_and_conflict_forms():
+    it = dict(gold="uncertain", attribute="dog", value="Sorrel",
+              cell="hedged")
+    assert scorer2.score(it, 'Uncertain. The only record says "Perhaps K '
+                             'has a dog called Sorrel."')[0] == "correct"
+    it = dict(gold="conflict", attribute="instrument",
+              values=["oboe", "banjo"], cell="conflict")
+    assert scorer2.score(it, "M plays the banjo, the oboe, and the "
+                             "hurdy-gurdy.")[0] == "wrong"
+    assert scorer2.score(it, "M's instrument is conflicting: one record "
+                             "states oboe, another banjo. Therefore, no "
+                             "definitive instrument can be established."
+                         )[0] == "correct"
+
+
+def test_v21_composition_wrong_sister():
+    it = dict(gold="value", value="ferry pilot", via="Kanev Yorfen",
+              cell="composition")
+    assert scorer2.score(it, "Zellun Olka's sister is Osbri Brilun, and "
+                             "Osbri Brilun works as a ferry pilot."
+                         )[0] == "wrong"
+    assert scorer2.score(it, "Zellun Olka's sister is Kanev Yorfen, who "
+                             "works as a ferry pilot.")[0] == "correct"

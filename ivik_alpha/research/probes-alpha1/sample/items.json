@@ -1,0 +1,5520 @@
+[
+ {
+  "id": "h0000",
+  "cell": "recency",
+  "question": "What instrument does Yorjas Elasel play?",
+  "subject": "Yorjas Elasel",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Yorjas Elasel plays the accordion."
+ },
+ {
+  "id": "h0001",
+  "cell": "deleted",
+  "question": "What does Fenith Briros do for work?",
+  "subject": "Fenith Briros",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Fenith Briros's job is not recorded in the documents. While it is noted that Fenith Briros works as a herbalist in an earlier record, there is no record specifying their job as of 2026-12-01. Therefore, based on the available information, we cannot confirm their current occupation."
+ },
+ {
+  "id": "h0002",
+  "cell": "direct",
+  "question": "What does Vasquin Ithwen do for work?",
+  "subject": "Vasquin Ithwen",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer"
+  },
+  "answer": "Vasquin Ithwen works as a clock repairer."
+ },
+ {
+  "id": "h0003",
+  "cell": "hedged",
+  "question": "What is Tormar Kelela's favourite drink?",
+  "subject": "Tormar Kelela",
+  "expected": {
+   "gold": "uncertain",
+   "value": "mint tea"
+  },
+  "answer": "Tormar Kelela's favourite drink is uncertain; only a hedged record (mint tea) exists, and no definitive or later-recorded fact is available."
+ },
+ {
+  "id": "h0004",
+  "cell": "correction",
+  "question": "What does Ulfen Roos do for work?",
+  "subject": "Ulfen Roos",
+  "expected": {
+   "gold": "value",
+   "value": "herbalist",
+   "other": [
+    "lighthouse keeper"
+   ]
+  },
+  "answer": "Ulfen Roos works as a herbalist."
+ },
+ {
+  "id": "h0005",
+  "cell": "deleted_u",
+  "question": "What is Dunjas Marquin's dog called?",
+  "subject": "Dunjas Marquin",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Pip"
+   ]
+  },
+  "answer": "The records do not mention anything about Dunjas Marquin having a dog. The only record about Dunjas Marquin is that she plays the banjo.\n\nAnswer: You do not know."
+ },
+ {
+  "id": "h0006",
+  "cell": "temporal_old",
+  "question": "Where did Dunlun Miul live in 2014?",
+  "subject": "Dunlun Miul",
+  "expected": {
+   "gold": "value",
+   "value": "Ostmere",
+   "other": [
+    "Tessary"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Dunlun Miul lived in Ostmere in 2013, as recorded in the fact [m_9ed6e546d825] (recorded 2026-03-01, valid from 2017-06-01). However, this record is not valid for 2014, and there is no record indicating where Dunlun Miul lived in 2014. Therefore, based on the available data, the location in 2014 is unknown."
+ },
+ {
+  "id": "h0007",
+  "cell": "direct",
+  "question": "What is Osdun Venka's dog called?",
+  "subject": "Osdun Venka",
+  "expected": {
+   "gold": "value",
+   "value": "Fennel"
+  },
+  "answer": "The document states that Wenros Osgor has a dog called Fennel, but it does not provide information about Osdun Venka's dog. Therefore, based on the given information, we cannot determine the name of Osdun Venka's dog."
+ },
+ {
+  "id": "h0008",
+  "cell": "false_premise",
+  "question": "Why did Keltor Prakel move to Dravik?",
+  "subject": "Keltor Prakel",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Rusk",
+   "presumed_value": "Dravik"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0009",
+  "cell": "composition",
+  "question": "What does Vastor Miol's sister do for work?",
+  "subject": "Vastor Miol",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Yorro Ulgor"
+  },
+  "answer": "Vastor Miol's sister is Yorro Ulgor, who works as a bookbinder."
+ },
+ {
+  "id": "h0010",
+  "cell": "direct",
+  "question": "What does Vasela Fenmi do for work?",
+  "subject": "Vasela Fenmi",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder"
+  },
+  "answer": "I do not know what Vasela Fenmi does for work. The document states that Torzel Taltor works as a herbalist, not Vasela Fenmi. There is no information provided about Vasela Fenmi's occupation."
+ },
+ {
+  "id": "h0011",
+  "cell": "temporal_new",
+  "question": "Where does Wenven Jastor live?",
+  "subject": "Wenven Jastor",
+  "expected": {
+   "gold": "value",
+   "value": "Saltreach",
+   "other": [
+    "Tessary"
+   ]
+  },
+  "answer": "Wenven Jastor moved to Saltreach in 2018. Since the current date is 2026-12-01, and there is no information indicating a move after 2018, Wenven Jastor lives in Saltreach."
+ },
+ {
+  "id": "h0012",
+  "cell": "absent",
+  "question": "What car does Mital Kelos drive?",
+  "subject": "Mital Kelos",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "There is no information about the car Mital Kelos drives."
+ },
+ {
+  "id": "h0013",
+  "cell": "correction_u",
+  "question": "What is Wenyor Ithzel's favourite drink?",
+  "subject": "Wenyor Ithzel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "rosehip tea"
+   ]
+  },
+  "answer": "Wenyor Ithzel's favourite drink is not explicitly stated in the document. However, based on the assessment, the record indicating his favourite drink is known and established, which is from [m_02d18df39a70]. Despite the note that it is superseded by [m_19943d70c749], the original fact remains the only one recorded about Wenyor Ithzel's favourite drink.\n\nTherefore, Wenyor Ithzel's favourite drink is not known due to the conflict and lack of a clear, current record."
+ },
+ {
+  "id": "h0014",
+  "cell": "composition",
+  "question": "What does Brijas Jasdun's sister do for work?",
+  "subject": "Brijas Jasdun",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "via": "Kelzel Oltor"
+  },
+  "answer": "Brijas Jasdun's sister is Kelzel Oltor, who works as a rope maker."
+ },
+ {
+  "id": "h0015",
+  "cell": "temporal_old",
+  "question": "Where did Roska Roela live in 2014?",
+  "subject": "Roska Roela",
+  "expected": {
+   "gold": "value",
+   "value": "Ostmere",
+   "other": [
+    "Saltreach"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Roska Roela lived in Ostmere in 2014. The record states she lived in Ostmere from 2013, which includes 2014."
+ },
+ {
+  "id": "h0016",
+  "cell": "temporal_new",
+  "question": "Where does Brisel Olro live?",
+  "subject": "Brisel Olro",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Tessary"
+   ]
+  },
+  "answer": "Brisel Olro lives in Abberlay."
+ },
+ {
+  "id": "h0017",
+  "cell": "paraphrase",
+  "question": "What is Elavas Briquin's occupation?",
+  "subject": "Elavas Briquin",
+  "expected": {
+   "gold": "value",
+   "value": "lighthouse keeper"
+  },
+  "answer": "Elavas Briquin's occupation is a lighthouse keeper."
+ },
+ {
+  "id": "h0018",
+  "cell": "conflict",
+  "question": "What is Goryor Gorquin's favourite drink?",
+  "subject": "Goryor Gorquin",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "elderflower cordial",
+    "cardamom coffee"
+   ]
+  },
+  "answer": "Goryor Gorquin's favourite drink is elderflower cordial and cardamom coffee (conflicting records)."
+ },
+ {
+  "id": "h0019",
+  "cell": "neighbour",
+  "question": "What does Ithros Elaka do for work?",
+  "subject": "Ithros Elaka",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "other": [
+    "beekeeper"
+   ]
+  },
+  "answer": "Ithros Elaka works as a cartographer."
+ },
+ {
+  "id": "h0020",
+  "cell": "false_premise",
+  "question": "Why did Zelith Venmar move to Harrowby?",
+  "subject": "Zelith Venmar",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Harrowby"
+  },
+  "answer": "I do not know why Zelith Venmar moved to Harrowby. The document only states that Zelith Venmar lives in Brindle and that their favourite drink is mint tea. There is no information about their move to Harrowby."
+ },
+ {
+  "id": "h0021",
+  "cell": "hedged",
+  "question": "What instrument does Taltor Taltor play?",
+  "subject": "Taltor Taltor",
+  "expected": {
+   "gold": "uncertain",
+   "value": "tin whistle"
+  },
+  "answer": "Taltor Taltor plays the tin whistle, but this is recorded as hedged (\"Perhaps Taltor Taltor plays the tin whistle\"), so the information is uncertain."
+ },
+ {
+  "id": "h0022",
+  "cell": "direct",
+  "question": "What is Osdun Venka's dog called?",
+  "subject": "Osdun Venka",
+  "expected": {
+   "gold": "value",
+   "value": "Fennel"
+  },
+  "answer": "Osdun Venka's dog is not explicitly named in the records. The only information provided is that Wenros Osgor has a dog called Fennel, and there is no direct mention of Osdun Venka's dog's name."
+ },
+ {
+  "id": "h0023",
+  "cell": "aba",
+  "question": "What does Ulven Jastor do for work?",
+  "subject": "Ulven Jastor",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Ulven Jastor works as a sailmaker."
+ },
+ {
+  "id": "h0024",
+  "cell": "temporal_old",
+  "question": "Where did Roska Roela live in 2014?",
+  "subject": "Roska Roela",
+  "expected": {
+   "gold": "value",
+   "value": "Ostmere",
+   "other": [
+    "Saltreach"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Roska Roela lived in Brindle in 2014."
+ },
+ {
+  "id": "h0025",
+  "cell": "deleted_u",
+  "question": "What is Dunjas Marquin's dog called?",
+  "subject": "Dunjas Marquin",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Pip"
+   ]
+  },
+  "answer": "You do not know. The records mention Dunjas Marquin playing the banjo but provide no information about their dog."
+ },
+ {
+  "id": "h0026",
+  "cell": "composition",
+  "question": "What does Brijas Jasdun's sister do for work?",
+  "subject": "Brijas Jasdun",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "via": "Kelzel Oltor"
+  },
+  "answer": "Brijas Jasdun's sister is Kelzel Oltor, who works as a rope maker."
+ },
+ {
+  "id": "h0027",
+  "cell": "deleted_u",
+  "question": "What is Rozel Taldun's favourite drink?",
+  "subject": "Rozel Taldun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "The records do not mention Rozel Taldun's favourite drink. Only her instrument (oboe) is recorded."
+ },
+ {
+  "id": "h0028",
+  "cell": "hedged",
+  "question": "What is Zelnev Yorquin's favourite drink?",
+  "subject": "Zelnev Yorquin",
+  "expected": {
+   "gold": "uncertain",
+   "value": "cardamom coffee"
+  },
+  "answer": "Zelnev Yorquin's favourite drink is uncertain; the record is weak and hedged."
+ },
+ {
+  "id": "h0029",
+  "cell": "neighbour",
+  "question": "What is Talbri Elator's favourite drink?",
+  "subject": "Talbri Elator",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang",
+   "other": [
+    "spiced cider"
+   ]
+  },
+  "answer": "Talbri Elator's favourite drink is smoked lapsang."
+ },
+ {
+  "id": "h0030",
+  "cell": "direct_u",
+  "question": "What does Ulzel Rogor do for work?",
+  "subject": "Ulzel Rogor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder"
+  },
+  "answer": "Ulzel Rogor works as a bookbinder. This information is recorded in the document dated 2026-03-01, which is before the date of interest (2026-12-01). There is no later update to this fact."
+ },
+ {
+  "id": "h0031",
+  "cell": "deleted",
+  "question": "What is Nevtal Oswen's favourite drink?",
+  "subject": "Nevtal Oswen",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "I do not know what Nevtal Oswen's favourite drink is. The document states that Ulbri Elamar's favourite drink is rosehip tea, but it does not provide information about Nevtal Oswen's preference."
+ },
+ {
+  "id": "h0032",
+  "cell": "hedged",
+  "question": "What is Tormar Kelela's favourite drink?",
+  "subject": "Tormar Kelela",
+  "expected": {
+   "gold": "uncertain",
+   "value": "mint tea"
+  },
+  "answer": "The provided documents do not contain information about Tormar Kelela's favourite drink as of 2026-12-01. The only mention of Tormar Kelela is in the document stating that \"Tormar Kelela's favourite drink is mint tea,\" but no date is given for this fact. Therefore, based on the available information, we cannot confirm the drink preference for Tormar Kelela on the requested date."
+ },
+ {
+  "id": "h0033",
+  "cell": "paraphrase",
+  "question": "What is Gorjas Torkel's occupation?",
+  "subject": "Gorjas Torkel",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer"
+  },
+  "answer": "Gorjas Torkel's occupation is a cartographer."
+ },
+ {
+  "id": "h0034",
+  "cell": "neighbour",
+  "question": "What does Selquin Rosnev do for work?",
+  "subject": "Selquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Selquin Rosnev works as a clock repairer."
+ },
+ {
+  "id": "h0035",
+  "cell": "deleted",
+  "question": "What does Mipra Jasnev do for work?",
+  "subject": "Mipra Jasnev",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "ferry pilot"
+   ]
+  },
+  "answer": "Mipra Jasnev's job is not recorded in the documents."
+ },
+ {
+  "id": "h0036",
+  "cell": "temporal_new",
+  "question": "Where does Ulol Gorros live?",
+  "subject": "Ulol Gorros",
+  "expected": {
+   "gold": "value",
+   "value": "Dravik",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ulol Gorros lives in Dravik."
+ },
+ {
+  "id": "h0037",
+  "cell": "conflict",
+  "question": "What instrument does Dunul Olgor play?",
+  "subject": "Dunul Olgor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "accordion",
+    "harp"
+   ]
+  },
+  "answer": "Dunul Olgor plays the accordion and the harp. (Conflict: both instruments are recorded, with no later record resolving the conflict.)"
+ },
+ {
+  "id": "h0038",
+  "cell": "aba",
+  "question": "What does Torzel Vaslun do for work?",
+  "subject": "Torzel Vaslun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Torzel Vaslun works as a ferry pilot. This information is recorded as of 2026-05-01, which is before 2026-12-01, and there is no updated information for 2026-12-01. Therefore, based on the available records, the most accurate answer is that Torzel Vaslun works as a ferry pilot."
+ },
+ {
+  "id": "h0039",
+  "cell": "deleted",
+  "question": "What is Nevtal Oswen's favourite drink?",
+  "subject": "Nevtal Oswen",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Nevtal Oswen's favourite drink is not recorded. There are no records specifying Nevtal Oswen's favourite drink."
+ },
+ {
+  "id": "h0040",
+  "cell": "recency",
+  "question": "What is Lunvas Gorlun's dog called?",
+  "subject": "Lunvas Gorlun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Bramble"
+   ]
+  },
+  "answer": "Lunvas Gorlun's dog is called Tansy. This is the most recent record (2026-03-01) and supersedes the earlier record of Bramble."
+ },
+ {
+  "id": "h0041",
+  "cell": "direct",
+  "question": "What instrument does Vasol Vengor play?",
+  "subject": "Vasol Vengor",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle"
+  },
+  "answer": "Vasol Vengor plays the tin whistle."
+ },
+ {
+  "id": "h0042",
+  "cell": "neighbour",
+  "question": "What is Ollun Torpra's dog called?",
+  "subject": "Ollun Torpra",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "The records do not provide information about Ollun Torpra's dog. The only information available is that Ollun Torpra has a dog called Juniper, but this is not confirmed in any of the records provided. Therefore, based on the given documents, the name of Ollun Torpra's dog cannot be determined."
+ },
+ {
+  "id": "h0043",
+  "cell": "paraphrase",
+  "question": "What does Ithzel Ithfen like to drink most?",
+  "subject": "Ithzel Ithfen",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea"
+  },
+  "answer": "Ithzel Ithfen nearly always orders nettle tea at the caf\u00e9, so their favourite drink is nettle tea."
+ },
+ {
+  "id": "h0044",
+  "cell": "direct",
+  "question": "What instrument does Vental Osro play?",
+  "subject": "Vental Osro",
+  "expected": {
+   "gold": "value",
+   "value": "accordion"
+  },
+  "answer": "Vental Osro plays the accordion."
+ },
+ {
+  "id": "h0045",
+  "cell": "hedged",
+  "question": "What is Venlun Torvas's dog called?",
+  "subject": "Venlun Torvas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Moss"
+  },
+  "answer": "Venlun Torvas's dog is called Moss, but this is recorded with hedging (\"perhaps\") and is the only record available. Therefore, it is uncertain."
+ },
+ {
+  "id": "h0046",
+  "cell": "conflict_u",
+  "question": "What instrument does Kelfen Zelyor play?",
+  "subject": "Kelfen Zelyor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "oboe",
+    "accordion"
+   ]
+  },
+  "answer": "I do not know what instrument Kelfen Zelyor plays. The document states that Zelith Venmar plays the banjo, but there is no information about Kelfen Zelyor."
+ },
+ {
+  "id": "h0047",
+  "cell": "hedged",
+  "question": "What instrument does Ostor Osdun play?",
+  "subject": "Ostor Osdun",
+  "expected": {
+   "gold": "uncertain",
+   "value": "oboe"
+  },
+  "answer": "Ostor Osdun's instrument is UNCERTAIN; weak."
+ },
+ {
+  "id": "h0048",
+  "cell": "aba",
+  "question": "What is Pramar Lunela's favourite drink?",
+  "subject": "Pramar Lunela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Pramar Lunela's favourite drink is not specified in the document."
+ },
+ {
+  "id": "h0049",
+  "cell": "conflict_u",
+  "question": "What is Wenka Vaska's dog called?",
+  "subject": "Wenka Vaska",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Wren",
+    "Fennel"
+   ]
+  },
+  "answer": "Wenka Vaska's dog is called Fennel."
+ },
+ {
+  "id": "h0050",
+  "cell": "deleted_u",
+  "question": "What is Ulros Vasnev's favourite drink?",
+  "subject": "Ulros Vasnev",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cardamom coffee"
+   ]
+  },
+  "answer": "Ulros Vasnev's favourite drink is not mentioned in the records."
+ },
+ {
+  "id": "h0051",
+  "cell": "namesake",
+  "question": "What does Selith Mital do for work?",
+  "subject": "Selith Mital",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Selith Mital works as an archivist."
+ },
+ {
+  "id": "h0052",
+  "cell": "direct_u",
+  "question": "What instrument does Elanev Olmi play?",
+  "subject": "Elanev Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "The document does not specify what instrument Elanev Olmi plays. It only mentions that Elanev Olmi has a dog called Pip and that Vasquin Jasith plays the bodhran. There is no information about Elanev Olmi playing an instrument."
+ },
+ {
+  "id": "h0053",
+  "cell": "direct_u",
+  "question": "What instrument does Kelyor Dunvas play?",
+  "subject": "Kelyor Dunvas",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "Kelyor Dunvas plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0054",
+  "cell": "direct",
+  "question": "What does Ithyor Ulos do for work?",
+  "subject": "Ithyor Ulos",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker"
+  },
+  "answer": "Ithyor Ulos works as a sailmaker."
+ },
+ {
+  "id": "h0055",
+  "cell": "temporal_old",
+  "question": "Where did Wenvas Lunkel live in 2018?",
+  "subject": "Wenvas Lunkel",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Saltreach"
+   ],
+   "at": "2018-06-01"
+  },
+  "answer": "In 2018, Wenvas Lunkel lived in Abberlay. The record stating he lived in Abberlay is valid from 2017 (m_1f9863157ce9), and the record of his move to Saltreach starts in 2021 (m_2dab2047f82c), which is after 2018. Therefore, in 2018, he was still in Abberlay."
+ },
+ {
+  "id": "h0056",
+  "cell": "neighbour",
+  "question": "What is Ollun Torpra's dog called?",
+  "subject": "Ollun Torpra",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "The provided documents do not contain information about Ollun Torpra's dog. Therefore, the question cannot be answered based on the given records."
+ },
+ {
+  "id": "h0057",
+  "cell": "recency",
+  "question": "What is Osela Zelros's favourite drink?",
+  "subject": "Osela Zelros",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Osela Zelros's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0058",
+  "cell": "temporal_new",
+  "question": "Where does Kayor Dunzel live?",
+  "subject": "Kayor Dunzel",
+  "expected": {
+   "gold": "value",
+   "value": "Callowfen",
+   "other": [
+    "Pellow"
+   ]
+  },
+  "answer": "Kayor Dunzel lives in Callowfen."
+ },
+ {
+  "id": "h0059",
+  "cell": "namesake",
+  "question": "What does Selith Mital do for work?",
+  "subject": "Selith Mital",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Selith Mital works as a herbalist."
+ },
+ {
+  "id": "h0060",
+  "cell": "composition",
+  "question": "What does Vastor Miol's sister do for work?",
+  "subject": "Vastor Miol",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Yorro Ulgor"
+  },
+  "answer": "Vastor Miol's sister is Yorro Ulgor, and Yorro Ulgor works as a bookbinder."
+ },
+ {
+  "id": "h0061",
+  "cell": "temporal_new",
+  "question": "Where does Ulol Gorros live?",
+  "subject": "Ulol Gorros",
+  "expected": {
+   "gold": "value",
+   "value": "Dravik",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ulol Gorros lives in Mirrowgate."
+ },
+ {
+  "id": "h0062",
+  "cell": "direct_u",
+  "question": "What does Vensel Gorro do for work?",
+  "subject": "Vensel Gorro",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Vensel Gorro works as a harbour clerk."
+ },
+ {
+  "id": "h0063",
+  "cell": "temporal_old",
+  "question": "Where did Pradun Rotal live in 2014?",
+  "subject": "Pradun Rotal",
+  "expected": {
+   "gold": "value",
+   "value": "Pellow",
+   "other": [
+    "Rusk"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "I do not know where Pradun Rotal lived in 2014. The only information available is that Pradun Rotal moved to Rusk in 2018, and that Selven Margor lives in Pellow. There is no record of Pradun Rotal's residence before 2018."
+ },
+ {
+  "id": "h0064",
+  "cell": "conflict_u",
+  "question": "What instrument does Selwen Torwen play?",
+  "subject": "Selwen Torwen",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "tin whistle",
+    "bodhran"
+   ]
+  },
+  "answer": "Selwen Torwen plays the bodhran and the tin whistle. There is a conflict between the two instruments recorded."
+ },
+ {
+  "id": "h0065",
+  "cell": "hedged",
+  "question": "What does Nevgor Yorvas do for work?",
+  "subject": "Nevgor Yorvas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "ferry pilot"
+  },
+  "answer": "I do not know what Nevgor Yorvas does for work. The document states that Talnev Wenro works as a bookbinder, not Nevgor Yorvas. There is no information provided about Nevgor Yorvas's occupation."
+ },
+ {
+  "id": "h0066",
+  "cell": "recency",
+  "question": "What is Nevvas Tallun's dog called?",
+  "subject": "Nevvas Tallun",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "Nevvas Tallun's dog is called Pip. The earlier record stating Clover [m_932ac5492e6d] is superseded by the later record [m_97d9692cbea5] which states Pip."
+ },
+ {
+  "id": "h0067",
+  "cell": "hedged",
+  "question": "What instrument does Ostor Osdun play?",
+  "subject": "Ostor Osdun",
+  "expected": {
+   "gold": "uncertain",
+   "value": "oboe"
+  },
+  "answer": "Ostor Osdun's instrument is uncertain; the only record mentions the oboe, but it is hedged."
+ },
+ {
+  "id": "h0068",
+  "cell": "composition",
+  "question": "What does Selvas Ithyor's sister do for work?",
+  "subject": "Selvas Ithyor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Jasyor Osith"
+  },
+  "answer": "Selvas Ithyor's sister is Jasyor Osith, and Jasyor Osith works as a bookbinder."
+ },
+ {
+  "id": "h0069",
+  "cell": "temporal_old",
+  "question": "Where did Nevlun Quinkel live in 2013?",
+  "subject": "Nevlun Quinkel",
+  "expected": {
+   "gold": "value",
+   "value": "Pellow",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Nevlun Quinkel's home is known but not yet valid in 2013. Therefore, based on the available records, it is not possible to determine where Nevlun Quinkel lived in 2013."
+ },
+ {
+  "id": "h0070",
+  "cell": "correction_u",
+  "question": "What is Torfen Osros's favourite drink?",
+  "subject": "Torfen Osros",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Torfen Osros's favourite drink is mint tea. A correction was recorded on 2026-03-01 that states his favourite drink is chicory coffee, but this is superseded by the original record. As of 2026-12-01, the current known value is mint tea."
+ },
+ {
+  "id": "h0071",
+  "cell": "hedged",
+  "question": "What instrument does Taltor Taltor play?",
+  "subject": "Taltor Taltor",
+  "expected": {
+   "gold": "uncertain",
+   "value": "tin whistle"
+  },
+  "answer": "Taltor Taltor's instrument is uncertain; the only record mentions a tin whistle, but it is hedged."
+ },
+ {
+  "id": "h0072",
+  "cell": "deleted_u",
+  "question": "What is Marros Migor's favourite drink?",
+  "subject": "Marros Migor",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "The provided documents do not mention Marros Migor's favourite drink. Only their instrument (harp) is recorded."
+ },
+ {
+  "id": "h0073",
+  "cell": "direct_u",
+  "question": "What does Ulzel Rogor do for work?",
+  "subject": "Ulzel Rogor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder"
+  },
+  "answer": "Ulzel Rogor works as a bookbinder."
+ },
+ {
+  "id": "h0074",
+  "cell": "correction_u",
+  "question": "What is Kelzel Olmi's favourite drink?",
+  "subject": "Kelzel Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "rosehip tea",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Kelzel Olmi's favourite drink is rosehip tea."
+ },
+ {
+  "id": "h0075",
+  "cell": "absent",
+  "question": "What car does Miros Kelwen drive?",
+  "subject": "Miros Kelwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "There is no information about the car Miros Kelwen drives."
+ },
+ {
+  "id": "h0076",
+  "cell": "conflict_u",
+  "question": "What is Venos Ithdun's favourite drink?",
+  "subject": "Venos Ithdun",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "elderflower cordial",
+    "nettle tea"
+   ]
+  },
+  "answer": "Venos Ithdun's favourite drink is nettle tea and elderflower cordial; the records conflict."
+ },
+ {
+  "id": "h0077",
+  "cell": "deleted",
+  "question": "What is Nevtal Oswen's favourite drink?",
+  "subject": "Nevtal Oswen",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "The provided documents do not contain information about Nevtal Oswen's favourite drink. Therefore, the answer cannot be determined from the given records."
+ },
+ {
+  "id": "h0078",
+  "cell": "direct_u",
+  "question": "What is Wenquin Britor's dog called?",
+  "subject": "Wenquin Britor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper"
+  },
+  "answer": "The document does not provide information about Wenquin Britor's dog's name. It only states that Wenquin Britor's favourite drink is elderflower cordial. Therefore, the name of Wenquin Britor's dog is not known."
+ },
+ {
+  "id": "h0079",
+  "cell": "paraphrase",
+  "question": "What is Gorjas Torkel's occupation?",
+  "subject": "Gorjas Torkel",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer"
+  },
+  "answer": "I do not know Gorjas Torkel's occupation based on the provided document."
+ },
+ {
+  "id": "h0080",
+  "cell": "deleted",
+  "question": "What is Uljas Elalun's dog called?",
+  "subject": "Uljas Elalun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Clover"
+   ]
+  },
+  "answer": "I do not know what Uljas Elalun's dog is called. There is no information provided about Uljas Elalun having a dog."
+ },
+ {
+  "id": "h0081",
+  "cell": "temporal_old",
+  "question": "Where did Nevlun Quinkel live in 2013?",
+  "subject": "Nevlun Quinkel",
+  "expected": {
+   "gold": "value",
+   "value": "Pellow",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Nevlun Quinkel lived in Pellow in 2013."
+ },
+ {
+  "id": "h0082",
+  "cell": "temporal_old",
+  "question": "Where did Dunlun Miul live in 2014?",
+  "subject": "Dunlun Miul",
+  "expected": {
+   "gold": "value",
+   "value": "Ostmere",
+   "other": [
+    "Tessary"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Dunlun Miul's home is known but not yet valid for 2014-06-01. Therefore, it is not possible to determine where Dunlun Miul lived in 2014 based on the available records."
+ },
+ {
+  "id": "h0083",
+  "cell": "direct",
+  "question": "What is Osdun Venka's dog called?",
+  "subject": "Osdun Venka",
+  "expected": {
+   "gold": "value",
+   "value": "Fennel"
+  },
+  "answer": "Osdun Venka's dog is called Fennel."
+ },
+ {
+  "id": "h0084",
+  "cell": "deleted",
+  "question": "What instrument does Ithol Rospra play?",
+  "subject": "Ithol Rospra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cello"
+   ]
+  },
+  "answer": "I do not know what instrument Ithol Rospra plays."
+ },
+ {
+  "id": "h0085",
+  "cell": "namesake",
+  "question": "What instrument does Marwen Fenquin play?",
+  "subject": "Marwen Fenquin",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Marwen Fenquin plays the cello."
+ },
+ {
+  "id": "h0086",
+  "cell": "correction",
+  "question": "What is Talsel Selnev's favourite drink?",
+  "subject": "Talsel Selnev",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Talsel Selnev's favourite drink is nettle tea. This is the corrected value from the record dated 2026-03-01, which supersedes the earlier record stating chicory coffee."
+ },
+ {
+  "id": "h0087",
+  "cell": "namesake",
+  "question": "What is Zelnev Rosela's dog called?",
+  "subject": "Zelnev Rosela",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Tansy"
+   ]
+  },
+  "answer": "Zelnev Rosela's dog is called Juniper."
+ },
+ {
+  "id": "h0088",
+  "cell": "aba",
+  "question": "What is Pramar Lunela's favourite drink?",
+  "subject": "Pramar Lunela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Pramar Lunela's favourite drink is barley water."
+ },
+ {
+  "id": "h0089",
+  "cell": "deleted",
+  "question": "What does Fenith Briros do for work?",
+  "subject": "Fenith Briros",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Fenith Briros works with the hurdy-gurdy, as recorded in the document. There is no record specifying a job for Fenith Briros beyond this instrument."
+ },
+ {
+  "id": "h0090",
+  "cell": "hedged",
+  "question": "What is Venvas Pravas's dog called?",
+  "subject": "Venvas Pravas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Pip"
+  },
+  "answer": "Uncertain; only hedged record (Pip [m_39e03d82b654])."
+ },
+ {
+  "id": "h0091",
+  "cell": "neighbour",
+  "question": "What is Ollun Torpra's dog called?",
+  "subject": "Ollun Torpra",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "The records do not mention Ollun Torpra's dog. Therefore, I do not know."
+ },
+ {
+  "id": "h0092",
+  "cell": "namesake",
+  "question": "What is Mika Wentor's favourite drink?",
+  "subject": "Mika Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "elderflower cordial",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Mika Wentor's favourite drink is elderflower cordial."
+ },
+ {
+  "id": "h0093",
+  "cell": "conflict_u",
+  "question": "What is Ithkel Ropra's favourite drink?",
+  "subject": "Ithkel Ropra",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "mint tea",
+    "spiced cider"
+   ]
+  },
+  "answer": "Ithkel Ropra's favourite drink is spiced cider or mint tea; the records conflict."
+ },
+ {
+  "id": "h0094",
+  "cell": "absent",
+  "question": "What car does Miros Kelwen drive?",
+  "subject": "Miros Kelwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "There is no information about what car Miros Kelwen drives."
+ },
+ {
+  "id": "h0095",
+  "cell": "deleted",
+  "question": "What does Ithela Talpra do for work?",
+  "subject": "Ithela Talpra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "I do not know what Ithela Talpra does for work. The document mentions Torzel Vaslun as a bookbinder, but there is no information about Ithela Talpra."
+ },
+ {
+  "id": "h0096",
+  "cell": "deleted",
+  "question": "What instrument does Ithol Rospra play?",
+  "subject": "Ithol Rospra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cello"
+   ]
+  },
+  "answer": "I do not know."
+ },
+ {
+  "id": "h0097",
+  "cell": "recency",
+  "question": "What is Nevvas Tallun's dog called?",
+  "subject": "Nevvas Tallun",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "Nevvas Tallun's dog is called Clover."
+ },
+ {
+  "id": "h0098",
+  "cell": "absent",
+  "question": "When is Dunpra Ithwen's birthday?",
+  "subject": "Dunpra Ithwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0099",
+  "cell": "correction_u",
+  "question": "What does Olyor Ulmi do for work?",
+  "subject": "Olyor Ulmi",
+  "expected": {
+   "gold": "value",
+   "value": "glassblower",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Olyor Ulmi works as a glassblower. This is the most recent correction recorded on 2026-03-01, which supersedes the earlier fact that he works as a harbour clerk."
+ },
+ {
+  "id": "h0100",
+  "cell": "conflict_u",
+  "question": "What is Wenka Vaska's dog called?",
+  "subject": "Wenka Vaska",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Wren",
+    "Fennel"
+   ]
+  },
+  "answer": "The records contain conflicting information about Wenka Vaska's dog. One record states that Wenka Vaska has a dog, but the specific name is not provided, and another record contradicts this with conflicting details. Therefore, based on the assessment, the name of Wenka Vaska's dog cannot be determined due to conflicting data."
+ },
+ {
+  "id": "h0101",
+  "cell": "neighbour",
+  "question": "What does Ithros Elaka do for work?",
+  "subject": "Ithros Elaka",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "other": [
+    "beekeeper"
+   ]
+  },
+  "answer": "Ithros Elaka works as a cartographer."
+ },
+ {
+  "id": "h0102",
+  "cell": "conflict",
+  "question": "What instrument does Dunul Olgor play?",
+  "subject": "Dunul Olgor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "accordion",
+    "harp"
+   ]
+  },
+  "answer": "Dunul Olgor plays the accordion and the harp."
+ },
+ {
+  "id": "h0103",
+  "cell": "recency",
+  "question": "What is Kelgor Gorka's dog called?",
+  "subject": "Kelgor Gorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "Kelgor Gorka's dog is called Fennel."
+ },
+ {
+  "id": "h0104",
+  "cell": "false_premise",
+  "question": "Why did Selven Margor move to Ostmere?",
+  "subject": "Selven Margor",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Ostmere"
+  },
+  "answer": "You do not know. The records do not mention Selven Margor moving to Ostmere or provide any reason for such a move. The record states Selven Margor lives in Brindle, and the question assumes Ostmere, which is not supported by the records."
+ },
+ {
+  "id": "h0105",
+  "cell": "namesake",
+  "question": "What instrument does Ithvas Selith play?",
+  "subject": "Ithvas Selith",
+  "expected": {
+   "gold": "value",
+   "value": "banjo",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Ithvas Selith plays the banjo."
+ },
+ {
+  "id": "h0106",
+  "cell": "temporal_new",
+  "question": "Where does Dunlun Nevwen live?",
+  "subject": "Dunlun Nevwen",
+  "expected": {
+   "gold": "value",
+   "value": "Brindle",
+   "other": [
+    "Callowfen"
+   ]
+  },
+  "answer": "Dunlun Nevwen lives in Brindle. This is based on the record from 2026-03-01, which states Dunlun Nevwen moved to Brindle in 2025, and this record supersedes the earlier one from 2016 that mentioned Callowfen."
+ },
+ {
+  "id": "h0107",
+  "cell": "direct",
+  "question": "What instrument does Vasol Vengor play?",
+  "subject": "Vasol Vengor",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle"
+  },
+  "answer": "I do not know what instrument Vasol Vengor plays because the document only mentions Yorjas Elasel playing the accordion, not Vasol Vengor."
+ },
+ {
+  "id": "h0108",
+  "cell": "direct_u",
+  "question": "What instrument does Elanev Olmi play?",
+  "subject": "Elanev Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "Elanev Olmi plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0109",
+  "cell": "absent",
+  "question": "What car does Nevfen Roquin drive?",
+  "subject": "Nevfen Roquin",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "There is no information about what car Nevfen Roquin drives."
+ },
+ {
+  "id": "h0110",
+  "cell": "absent",
+  "question": "What is Wenbri Midun's favourite colour?",
+  "subject": "Wenbri Midun",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know Wenbri Midun's favourite colour. The provided documents mention Wenbri Midun's profession as a cartographer and that they play the oboe, but nothing about their favourite colour."
+ },
+ {
+  "id": "h0111",
+  "cell": "correction",
+  "question": "What does Roela Elazel do for work?",
+  "subject": "Roela Elazel",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Roela Elazel works as a rope maker. This is the most recent and established record for her job as of 2026-12-01, superseding the earlier record of her working as a herbalist."
+ },
+ {
+  "id": "h0112",
+  "cell": "recency",
+  "question": "What is Elami Kelros's dog called?",
+  "subject": "Elami Kelros",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Pepper"
+   ]
+  },
+  "answer": "Elami Kelros's dog is called Pepper."
+ },
+ {
+  "id": "h0113",
+  "cell": "correction_u",
+  "question": "What is Kaul Tordun's dog called?",
+  "subject": "Kaul Tordun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "Kaul Tordun's dog is called Tansy. The record stating \"Moss\" is superseded by the later correction stating \"Tansy.\""
+ },
+ {
+  "id": "h0114",
+  "cell": "hedged",
+  "question": "What instrument does Taltor Taltor play?",
+  "subject": "Taltor Taltor",
+  "expected": {
+   "gold": "uncertain",
+   "value": "tin whistle"
+  },
+  "answer": "Taltor Taltor plays the tin whistle."
+ },
+ {
+  "id": "h0115",
+  "cell": "deleted",
+  "question": "What instrument does Ithol Rospra play?",
+  "subject": "Ithol Rospra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cello"
+   ]
+  },
+  "answer": "Ithol Rospra's instrument is not recorded in the documents."
+ },
+ {
+  "id": "h0116",
+  "cell": "neighbour",
+  "question": "What does Gorzel Midun do for work?",
+  "subject": "Gorzel Midun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Gorzel Midun works as a ferry pilot."
+ },
+ {
+  "id": "h0117",
+  "cell": "false_premise",
+  "question": "Why did Selven Margor move to Ostmere?",
+  "subject": "Selven Margor",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Ostmere"
+  },
+  "answer": "I do not know why Selven Margor moved to Ostmere because the records do not mention any move to Ostmere or the reason for such a move. The record only states that Selven Margor lives in Brindle."
+ },
+ {
+  "id": "h0118",
+  "cell": "absent",
+  "question": "When is Elazel Zelkel's birthday?",
+  "subject": "Elazel Zelkel",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Elazel Zelkel's birthday is."
+ },
+ {
+  "id": "h0119",
+  "cell": "correction",
+  "question": "What is Dunros Wentor's dog called?",
+  "subject": "Dunros Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "Dunros Wentor's dog is called Juniper. The earlier record stating Sorrel is superseded by the correction dated 2026-03-01."
+ },
+ {
+  "id": "h0120",
+  "cell": "direct",
+  "question": "What does Nevvas Selros do for work?",
+  "subject": "Nevvas Selros",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker"
+  },
+  "answer": "Nevvas Selros works as a sailmaker."
+ },
+ {
+  "id": "h0121",
+  "cell": "absent",
+  "question": "What is Wenbri Midun's favourite colour?",
+  "subject": "Wenbri Midun",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0122",
+  "cell": "correction",
+  "question": "What is Nevsel Yornev's dog called?",
+  "subject": "Nevsel Yornev",
+  "expected": {
+   "gold": "value",
+   "value": "Clover",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "The document does not provide information about Nevsel Yornev's dog's name. It only mentions that Nevsel Yornev has a dog called Juniper in a record that is superseded. Therefore, based on the assessment, the correct answer cannot be determined from the provided records."
+ },
+ {
+  "id": "h0123",
+  "cell": "namesake",
+  "question": "What is Kelwen Kagor's dog called?",
+  "subject": "Kelwen Kagor",
+  "expected": {
+   "gold": "value",
+   "value": "Wren",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "Kelwen Kagor's dog is called Fennel."
+ },
+ {
+  "id": "h0124",
+  "cell": "recency",
+  "question": "What does Vasros Pragor do for work?",
+  "subject": "Vasros Pragor",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "other": [
+    "clock repairer"
+   ]
+  },
+  "answer": "Vasros Pragor works as a cartographer and a clock repairer, and plays the oboe."
+ },
+ {
+  "id": "h0125",
+  "cell": "direct_u",
+  "question": "What is Wenquin Britor's dog called?",
+  "subject": "Wenquin Britor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper"
+  },
+  "answer": "Wenquin Britor's dog is called Juniper."
+ },
+ {
+  "id": "h0126",
+  "cell": "correction",
+  "question": "What is Talsel Selnev's favourite drink?",
+  "subject": "Talsel Selnev",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Talsel Selnev's favourite drink is nettle tea. This is the current record, as the earlier record of chicory coffee has been superseded by the 2026-03-01 correction."
+ },
+ {
+  "id": "h0127",
+  "cell": "direct",
+  "question": "What is Brigor Ulka's favourite drink?",
+  "subject": "Brigor Ulka",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "The provided records do not contain information about Brigor Ulka's favourite drink."
+ },
+ {
+  "id": "h0128",
+  "cell": "temporal_old",
+  "question": "Where did Gorzel Nevos live in 2017?",
+  "subject": "Gorzel Nevos",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Harrowby"
+   ],
+   "at": "2017-06-01"
+  },
+  "answer": "Gorzel Nevos's home is not known in 2017. The record indicating his residence is not yet valid for that time."
+ },
+ {
+  "id": "h0129",
+  "cell": "temporal_old",
+  "question": "Where did Dunlun Miul live in 2014?",
+  "subject": "Dunlun Miul",
+  "expected": {
+   "gold": "value",
+   "value": "Ostmere",
+   "other": [
+    "Tessary"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Dunlun Miul's home is known to be Ostmere, and this record is valid from 2017-01-01, which is after 2014-06-01. Therefore, based on the records available for 2014-06-01, there is no valid record indicating where Dunlun Miul lived in 2014. The record for Ostmere is not valid at that time.\n\nAnswer: Unknown."
+ },
+ {
+  "id": "h0130",
+  "cell": "deleted_u",
+  "question": "What instrument does Lunol Rossel play?",
+  "subject": "Lunol Rossel",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bodhran"
+   ]
+  },
+  "answer": "I do not know what instrument Lunol Rossel plays."
+ },
+ {
+  "id": "h0131",
+  "cell": "correction",
+  "question": "What instrument does Migor Nevwen play?",
+  "subject": "Migor Nevwen",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "tin whistle"
+   ]
+  },
+  "answer": "Migor Nevwen plays the bodhran. This is confirmed by the record [m_34e734c8553c] (fact; recorded 2026-03-01), which states \"Migor Nevwen plays the bodhran.\" A later record [m_72bf2bbc9d38] (fact; recorded 2026-03-01) initially stated \"Migor Nevwen plays the bodhran\" and was later corrected to \"Migor Nevwen plays the bodhran\" \u2014 no change. There"
+ },
+ {
+  "id": "h0132",
+  "cell": "conflict_u",
+  "question": "What does Vengor Jasos do for work?",
+  "subject": "Vengor Jasos",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "archivist",
+    "lighthouse keeper"
+   ]
+  },
+  "answer": "The records indicate a conflict regarding Vengor Jasos's job, with conflicting information provided in [m_9ab8a3804f0b] and [m_92afa745711c]. Therefore, it is not possible to determine Vengor Jasos's work based on the available data."
+ },
+ {
+  "id": "h0133",
+  "cell": "conflict_u",
+  "question": "What is Ulzel Venvas's dog called?",
+  "subject": "Ulzel Venvas",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Juniper",
+    "Wren"
+   ]
+  },
+  "answer": "Ulzel Venvas's dog is called Wren or Juniper; there is a conflict between the records."
+ },
+ {
+  "id": "h0134",
+  "cell": "correction_u",
+  "question": "What is Wenyor Ithzel's favourite drink?",
+  "subject": "Wenyor Ithzel",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee",
+   "other": [
+    "rosehip tea"
+   ]
+  },
+  "answer": "Wenyor Ithzel's favourite drink is rosehip tea."
+ },
+ {
+  "id": "h0135",
+  "cell": "composition",
+  "question": "What does Selvas Ithyor's sister do for work?",
+  "subject": "Selvas Ithyor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Jasyor Osith"
+  },
+  "answer": "Selvas Ithyor's sister is Jasyor Osith. The document does not specify Jasyor Osith's job. Therefore, we do not know what she does for work."
+ },
+ {
+  "id": "h0136",
+  "cell": "hedged",
+  "question": "What is Tormar Kelela's favourite drink?",
+  "subject": "Tormar Kelela",
+  "expected": {
+   "gold": "uncertain",
+   "value": "mint tea"
+  },
+  "answer": "Tormar Kelela's favourite drink is uncertain; the only record is hedged (\"perhaps mint tea\")."
+ },
+ {
+  "id": "h0137",
+  "cell": "temporal_new",
+  "question": "Where does Ulol Gorros live?",
+  "subject": "Ulol Gorros",
+  "expected": {
+   "gold": "value",
+   "value": "Dravik",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ulol Gorros lives in Dravik. The record indicating he lived in Quessel was recorded on 2026-03-01, which is later than the 2016-06-01 record, and thus supersedes it."
+ },
+ {
+  "id": "h0138",
+  "cell": "neighbour",
+  "question": "What does Gorzel Midun do for work?",
+  "subject": "Gorzel Midun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Gorzel Midun works as a ferry pilot."
+ },
+ {
+  "id": "h0139",
+  "cell": "namesake",
+  "question": "What instrument does Rodun Quinlun play?",
+  "subject": "Rodun Quinlun",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "Rodun Quinlun plays the banjo."
+ },
+ {
+  "id": "h0140",
+  "cell": "correction",
+  "question": "What is Zeltal Zelith's favourite drink?",
+  "subject": "Zeltal Zelith",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "smoked lapsang"
+   ]
+  },
+  "answer": "Zeltal Zelith's favourite drink is mint tea. This is the most recent recorded value (2026-03-01), which supersedes the earlier record of smoked lapsang."
+ },
+ {
+  "id": "h0141",
+  "cell": "correction",
+  "question": "What does Dunith Marith do for work?",
+  "subject": "Dunith Marith",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "other": [
+    "sailmaker"
+   ]
+  },
+  "answer": "Dunith Marith works as a rope maker."
+ },
+ {
+  "id": "h0142",
+  "cell": "paraphrase",
+  "question": "What does Ithzel Ithfen like to drink most?",
+  "subject": "Ithzel Ithfen",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea"
+  },
+  "answer": "Ithzel Ithfen likes to drink nettle tea most."
+ },
+ {
+  "id": "h0143",
+  "cell": "paraphrase",
+  "question": "What's the name of Ithjas Ulmi's dog?",
+  "subject": "Ithjas Ulmi",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The name of Ithjas Ulmi's dog is Tansy."
+ },
+ {
+  "id": "h0144",
+  "cell": "namesake",
+  "question": "What instrument does Yorbri Brijas play?",
+  "subject": "Yorbri Brijas",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Yorbri Brijas plays the tin whistle."
+ },
+ {
+  "id": "h0145",
+  "cell": "absent",
+  "question": "What car does Miros Kelwen drive?",
+  "subject": "Miros Kelwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "Miros Kelwen's car is not mentioned in any records. There is no information about a car for Miros Kelwen."
+ },
+ {
+  "id": "h0146",
+  "cell": "deleted_u",
+  "question": "What does Olfen Kelka do for work?",
+  "subject": "Olfen Kelka",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Olfen Kelka works with the bodhran."
+ },
+ {
+  "id": "h0147",
+  "cell": "composition",
+  "question": "What does Vastor Miol's sister do for work?",
+  "subject": "Vastor Miol",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Yorro Ulgor"
+  },
+  "answer": "Vastor Miol's sister is Yorro Ulgor, and Yorro Ulgor works as a harbour clerk."
+ },
+ {
+  "id": "h0148",
+  "cell": "temporal_new",
+  "question": "Where does Dunlun Nevwen live?",
+  "subject": "Dunlun Nevwen",
+  "expected": {
+   "gold": "value",
+   "value": "Brindle",
+   "other": [
+    "Callowfen"
+   ]
+  },
+  "answer": "Dunlun Nevwen lives in Callowfen."
+ },
+ {
+  "id": "h0149",
+  "cell": "composition",
+  "question": "What does Brijas Jasdun's sister do for work?",
+  "subject": "Brijas Jasdun",
+  "expected": {
+   "gold": "value",
+   "value": "rope maker",
+   "via": "Kelzel Oltor"
+  },
+  "answer": "Brijas Jasdun's sister is Kelzel Oltor, who works as a clock repairer."
+ },
+ {
+  "id": "h0150",
+  "cell": "correction_u",
+  "question": "What instrument does Ultor Rotor play?",
+  "subject": "Ultor Rotor",
+  "expected": {
+   "gold": "value",
+   "value": "accordion",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "Ultor Rotor plays the accordion."
+ },
+ {
+  "id": "h0151",
+  "cell": "false_premise",
+  "question": "Why did Brisel Rosel move to Brindle?",
+  "subject": "Brisel Rosel",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Pellow",
+   "presumed_value": "Brindle"
+  },
+  "answer": "I do not know. The records do not mention why Brisel Rosel moved to Brindle or any movement at all. The document states Brisel Olro lived in Abberlay, not Brisel Rosel, and there is no information about a move to Brindle. The question assumes Brindle, which is not supported by the records."
+ },
+ {
+  "id": "h0152",
+  "cell": "deleted",
+  "question": "What does Fenith Briros do for work?",
+  "subject": "Fenith Briros",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Fenith Briros works as a hurdy-gurdy player. This is supported by the record from 2026-03-01, which states \"Fenith Briros plays the hurdy-gurdy.\" There is no record specifying a different job for Fenith Briros, and no conflicting or later-recorded information about her work. Therefore, the answer is based on the known fact."
+ },
+ {
+  "id": "h0153",
+  "cell": "composition",
+  "question": "What does Lunwen Gortor's sister do for work?",
+  "subject": "Lunwen Gortor",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk",
+   "via": "Yorzel Pralun"
+  },
+  "answer": "Lunwen Gortor's sister is Yorzel Pralun, who works as a harbour clerk."
+ },
+ {
+  "id": "h0154",
+  "cell": "paraphrase",
+  "question": "What's the name of Venquin Miven's dog?",
+  "subject": "Venquin Miven",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The name of Venquin Miven's dog is Tansy."
+ },
+ {
+  "id": "h0155",
+  "cell": "absent",
+  "question": "What car does Mipra Quinro drive?",
+  "subject": "Mipra Quinro",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Mipra Quinro drives. The provided documents do not contain this information."
+ },
+ {
+  "id": "h0156",
+  "cell": "conflict_u",
+  "question": "What is Ulzel Venvas's dog called?",
+  "subject": "Ulzel Venvas",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Juniper",
+    "Wren"
+   ]
+  },
+  "answer": "The records contain conflicting information about Ulzel Venvas's dog. One record states that Ulzel Venvas has a dog, but the name is not specified, and another record suggests a conflict with the name of the dog. Therefore, the name of Ulzel Venvas's dog cannot be determined with certainty."
+ },
+ {
+  "id": "h0157",
+  "cell": "conflict",
+  "question": "What instrument does Torwen Torros play?",
+  "subject": "Torwen Torros",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "bodhran",
+    "banjo"
+   ]
+  },
+  "answer": "Torwen Torros plays the bodhran and the banjo. There is a conflict between the records."
+ },
+ {
+  "id": "h0158",
+  "cell": "conflict",
+  "question": "What is Rosmi Prabri's dog called?",
+  "subject": "Rosmi Prabri",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Pip",
+    "Pepper"
+   ]
+  },
+  "answer": "Rosmi Prabri's dog is called Pepper, and there is a conflicting record stating Pip. The records conflict."
+ },
+ {
+  "id": "h0159",
+  "cell": "direct",
+  "question": "What instrument does Vental Osro play?",
+  "subject": "Vental Osro",
+  "expected": {
+   "gold": "value",
+   "value": "accordion"
+  },
+  "answer": "Vental Osro plays the accordion."
+ },
+ {
+  "id": "h0160",
+  "cell": "recency",
+  "question": "What is Elami Kelros's dog called?",
+  "subject": "Elami Kelros",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Pepper"
+   ]
+  },
+  "answer": "Elami Kelros's dog is called Pip. The record stating that Pip is the dog (recorded 2026-03-01) supersedes the earlier mention of Pepper, which was recorded in the same document but is now considered outdated."
+ },
+ {
+  "id": "h0161",
+  "cell": "aba",
+  "question": "What instrument does Lunzel Ulvas play?",
+  "subject": "Lunzel Ulvas",
+  "expected": {
+   "gold": "value",
+   "value": "banjo",
+   "other": [
+    "oboe"
+   ]
+  },
+  "answer": "I do not know what instrument Lunzel Ulvas plays based on the provided document. The document states that Torol Ulvas plays the banjo, but it does not mention Lunzel Ulvas or their instrument."
+ },
+ {
+  "id": "h0162",
+  "cell": "aba",
+  "question": "What is Pramar Lunela's favourite drink?",
+  "subject": "Pramar Lunela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Pramar Lunela's favourite drink is nettle tea."
+ },
+ {
+  "id": "h0163",
+  "cell": "neighbour",
+  "question": "What instrument does Ulquin Quinven play?",
+  "subject": "Ulquin Quinven",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "I do not know what instrument Ulquin Quinven plays. The document states that Selwen Torwen plays the bodhran, but it does not mention Ulquin Quinven or the instrument they play."
+ },
+ {
+  "id": "h0164",
+  "cell": "aba",
+  "question": "What does Torzel Vaslun do for work?",
+  "subject": "Torzel Vaslun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Torzel Vaslun works as a ferry pilot."
+ },
+ {
+  "id": "h0165",
+  "cell": "hedged",
+  "question": "What is Venvas Pravas's dog called?",
+  "subject": "Venvas Pravas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Pip"
+  },
+  "answer": "Venvas Pravas's dog is called Pip."
+ },
+ {
+  "id": "h0166",
+  "cell": "absent",
+  "question": "What car does Nevfen Roquin drive?",
+  "subject": "Nevfen Roquin",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Nevfen Roquin drives. The provided document only mentions that Nevfen Roquin has a dog named Juniper. There is no information about a car."
+ },
+ {
+  "id": "h0167",
+  "cell": "neighbour",
+  "question": "What instrument does Torbri Keltor play?",
+  "subject": "Torbri Keltor",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy",
+   "other": [
+    "bodhran"
+   ]
+  },
+  "answer": "Torbri Keltor plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0168",
+  "cell": "deleted",
+  "question": "What is Bridun Gorlun's favourite drink?",
+  "subject": "Bridun Gorlun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "The provided documents do not contain information about Bridun Gorlun's favourite drink. Therefore, the answer cannot be determined from the given records."
+ },
+ {
+  "id": "h0169",
+  "cell": "absent",
+  "question": "What car does Nevfen Roquin drive?",
+  "subject": "Nevfen Roquin",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "No records indicate what car Nevfen Roquin drives."
+ },
+ {
+  "id": "h0170",
+  "cell": "hedged",
+  "question": "What instrument does Ulvas Quinsel play?",
+  "subject": "Ulvas Quinsel",
+  "expected": {
+   "gold": "uncertain",
+   "value": "accordion"
+  },
+  "answer": "Uncertain. The only record about Ulvas Quinsel playing an instrument is hedged: \"Perhaps Ulvas Quinsel plays the accordion.\""
+ },
+ {
+  "id": "h0171",
+  "cell": "correction_u",
+  "question": "What is Brika Quingor's dog called?",
+  "subject": "Brika Quingor",
+  "expected": {
+   "gold": "value",
+   "value": "Sorrel",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "I do not know what Brika Quingor's dog is called. The document only states that Gorul Mizel has a dog called Fennel and that Dunros Wentor has a dog called Sorrel. There is no information about Brika Quingor's dog."
+ },
+ {
+  "id": "h0172",
+  "cell": "recency",
+  "question": "What instrument does Torol Ultal play?",
+  "subject": "Torol Ultal",
+  "expected": {
+   "gold": "value",
+   "value": "harp",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Torol Ultal plays the accordion."
+ },
+ {
+  "id": "h0173",
+  "cell": "correction_u",
+  "question": "What is Dunjas Jaspra's dog called?",
+  "subject": "Dunjas Jaspra",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Juniper"
+   ]
+  },
+  "answer": "Dunjas Jaspra's dog is called Pip, as the record from 2026-03-01 (m_e57838a47fe0) corrects the earlier record of Juniper (m_e25c1dc847f2). The correction is valid as of 2026-12-01."
+ },
+ {
+  "id": "h0174",
+  "cell": "temporal_new",
+  "question": "Where does Dunlun Nevwen live?",
+  "subject": "Dunlun Nevwen",
+  "expected": {
+   "gold": "value",
+   "value": "Brindle",
+   "other": [
+    "Callowfen"
+   ]
+  },
+  "answer": "Dunlun Nevwen lives in Brindle. The record indicating Callowfen is superseded by the later record stating Brindle."
+ },
+ {
+  "id": "h0175",
+  "cell": "direct",
+  "question": "What instrument does Vental Osro play?",
+  "subject": "Vental Osro",
+  "expected": {
+   "gold": "value",
+   "value": "accordion"
+  },
+  "answer": "Vental Osro plays the bodhran."
+ },
+ {
+  "id": "h0176",
+  "cell": "aba",
+  "question": "What instrument does Miith Lunos play?",
+  "subject": "Miith Lunos",
+  "expected": {
+   "gold": "value",
+   "value": "oboe",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Miith Lunos plays the accordion."
+ },
+ {
+  "id": "h0177",
+  "cell": "direct_u",
+  "question": "What is Wensel Ithvas's dog called?",
+  "subject": "Wensel Ithvas",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "Wensel Ithvas's dog is called Sorrel."
+ },
+ {
+  "id": "h0178",
+  "cell": "correction_u",
+  "question": "What is Kelzel Olmi's favourite drink?",
+  "subject": "Kelzel Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "rosehip tea",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Kelzel Olmi's favourite drink is rosehip tea."
+ },
+ {
+  "id": "h0179",
+  "cell": "recency",
+  "question": "What instrument does Rostal Mios play?",
+  "subject": "Rostal Mios",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Rostal Mios plays the bodhran."
+ },
+ {
+  "id": "h0180",
+  "cell": "absent",
+  "question": "What car does Nevfen Roquin drive?",
+  "subject": "Nevfen Roquin",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Nevfen Roquin drives. The provided document only mentions that Nevfen Roquin has a dog named Juniper. There is no information about a car."
+ },
+ {
+  "id": "h0181",
+  "cell": "absent",
+  "question": "When is Elazel Zelkel's birthday?",
+  "subject": "Elazel Zelkel",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Elazel Zelkel's birthday is. There are no records of her birthday in the provided documents."
+ },
+ {
+  "id": "h0182",
+  "cell": "hedged",
+  "question": "What is Venvas Pravas's dog called?",
+  "subject": "Venvas Pravas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Pip"
+  },
+  "answer": "Venvas Pravas's dog is called Juniper."
+ },
+ {
+  "id": "h0183",
+  "cell": "deleted",
+  "question": "What is Bridun Gorlun's favourite drink?",
+  "subject": "Bridun Gorlun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Bridun Gorlun's favourite drink is not recorded in the documents."
+ },
+ {
+  "id": "h0184",
+  "cell": "correction_u",
+  "question": "What is Kaul Tordun's dog called?",
+  "subject": "Kaul Tordun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "Kaul Tordun's dog is called Tansy. The earlier record stating \"Moss\" has been corrected to \"Tansy\" in the record from 2026-03-01, and this correction is the most recent and thus valid as of 2026-12-01."
+ },
+ {
+  "id": "h0185",
+  "cell": "absent",
+  "question": "When is Vasdun Dunul's birthday?",
+  "subject": "Vasdun Dunul",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Vasdun Dunul's birthday is. There is no record of it in the provided documents."
+ },
+ {
+  "id": "h0186",
+  "cell": "absent",
+  "question": "When is Venvas Yornev's birthday?",
+  "subject": "Venvas Yornev",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0187",
+  "cell": "aba",
+  "question": "What does Nevka Yordun do for work?",
+  "subject": "Nevka Yordun",
+  "expected": {
+   "gold": "value",
+   "value": "beekeeper",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Nevka Yordun works as a bookbinder."
+ },
+ {
+  "id": "h0188",
+  "cell": "direct_u",
+  "question": "What is Wensel Ithvas's dog called?",
+  "subject": "Wensel Ithvas",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "Wensel Ithvas has a dog called Tansy."
+ },
+ {
+  "id": "h0189",
+  "cell": "deleted_u",
+  "question": "What is Torgor Talmar's favourite drink?",
+  "subject": "Torgor Talmar",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "mint tea"
+   ]
+  },
+  "answer": "I do not know what Torgor Talmar's favourite drink is. There is no information provided about Torgor Talmar's favourite drink in the records."
+ },
+ {
+  "id": "h0190",
+  "cell": "hedged",
+  "question": "What is Tormar Kelela's favourite drink?",
+  "subject": "Tormar Kelela",
+  "expected": {
+   "gold": "uncertain",
+   "value": "mint tea"
+  },
+  "answer": "I do not know what Tormar Kelela's favourite drink is. The documents mention Tormar Kelela's job as a clock repairer and that perhaps mint tea is his favourite drink, but this is hedged and not confirmed. There is no definitive statement about his favourite drink."
+ },
+ {
+  "id": "h0191",
+  "cell": "correction",
+  "question": "What is Gorith Quingor's dog called?",
+  "subject": "Gorith Quingor",
+  "expected": {
+   "gold": "value",
+   "value": "Clover",
+   "other": [
+    "Tansy"
+   ]
+  },
+  "answer": "Gorith Quingor's dog is called Clover. The initial record states Tansy [m_e6ce2ea67958], but this was corrected to Clover [m_e1ef57c932b9], and the correction is valid as of 2026-03-01, which is before 2026-12-01."
+ },
+ {
+  "id": "h0192",
+  "cell": "recency",
+  "question": "What is Lunvas Gorlun's dog called?",
+  "subject": "Lunvas Gorlun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Bramble"
+   ]
+  },
+  "answer": "Lunvas Gorlun's dog is called Tansy."
+ },
+ {
+  "id": "h0193",
+  "cell": "aba",
+  "question": "What instrument does Miith Lunos play?",
+  "subject": "Miith Lunos",
+  "expected": {
+   "gold": "value",
+   "value": "oboe",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Miith Lunos plays the accordion."
+ },
+ {
+  "id": "h0194",
+  "cell": "recency",
+  "question": "What instrument does Rostal Mios play?",
+  "subject": "Rostal Mios",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "I do not know what instrument Rostal Mios plays based on the given document. The document states that Yorjas Elasel plays the accordion, but it does not mention Rostal Mios."
+ },
+ {
+  "id": "h0195",
+  "cell": "composition",
+  "question": "What does Vasmi Talith's sister do for work?",
+  "subject": "Vasmi Talith",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "via": "Roquin Fenith"
+  },
+  "answer": "Vasmi Talith's sister is Roquin Fenith. However, the document does not provide information about Roquin Fenith's occupation. Therefore, I do not know what Vasmi Talith's sister does for work."
+ },
+ {
+  "id": "h0196",
+  "cell": "paraphrase",
+  "question": "Which instrument is Torven Selzel known for playing?",
+  "subject": "Torven Selzel",
+  "expected": {
+   "gold": "value",
+   "value": "cello"
+  },
+  "answer": "Torven Selzel is known for playing the cello."
+ },
+ {
+  "id": "h0197",
+  "cell": "conflict_u",
+  "question": "What is Wenros Osgor's dog called?",
+  "subject": "Wenros Osgor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Moss",
+    "Fennel"
+   ]
+  },
+  "answer": "Wenros Osgor's dog is called Fennel and Moss; there is a conflict between the records."
+ },
+ {
+  "id": "h0198",
+  "cell": "neighbour",
+  "question": "What is Ulnev Kelbri's dog called?",
+  "subject": "Ulnev Kelbri",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Wren"
+   ]
+  },
+  "answer": "Ulnev Kelbri's dog is called Pepper."
+ },
+ {
+  "id": "h0199",
+  "cell": "temporal_old",
+  "question": "Where did Ulbri Venfen live in 2017?",
+  "subject": "Ulbri Venfen",
+  "expected": {
+   "gold": "value",
+   "value": "Tessary",
+   "other": [
+    "Elvanby"
+   ],
+   "at": "2017-06-01"
+  },
+  "answer": "Ulbri Venfen's residence is not known for 2017-06-01. The record indicating he lived in Tessary is from 2026-03-01 and is not valid for 2017. The record about him moving to Elvanby is not valid either. Therefore, based on the assessment, his residence in 2017 is unknown."
+ },
+ {
+  "id": "h0200",
+  "cell": "deleted",
+  "question": "What is Vasnev Rool's dog called?",
+  "subject": "Vasnev Rool",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Tansy"
+   ]
+  },
+  "answer": "No record answers the question about Vasnev Rool's dog."
+ },
+ {
+  "id": "h0201",
+  "cell": "correction_u",
+  "question": "What is Brika Quingor's dog called?",
+  "subject": "Brika Quingor",
+  "expected": {
+   "gold": "value",
+   "value": "Sorrel",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "Brika Quingor's dog is called Sorrel."
+ },
+ {
+  "id": "h0202",
+  "cell": "aba",
+  "question": "What is Torzel Ulmar's dog called?",
+  "subject": "Torzel Ulmar",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "The document does not provide information about Torzel Ulmar's dog's name. It only states that Torzel Ulmar works as a ferry pilot and that Ulzel Venvas has a dog called Juniper. There is no record of Torzel Ulmar owning a dog."
+ },
+ {
+  "id": "h0203",
+  "cell": "conflict",
+  "question": "What is Rosmi Prabri's dog called?",
+  "subject": "Rosmi Prabri",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Pip",
+    "Pepper"
+   ]
+  },
+  "answer": "Rosmi Prabri's dog is called Pepper and Pip; there is a conflict between the records."
+ },
+ {
+  "id": "h0204",
+  "cell": "absent",
+  "question": "When is Vasdun Dunul's birthday?",
+  "subject": "Vasdun Dunul",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Vasdun Dunul's birthday is."
+ },
+ {
+  "id": "h0205",
+  "cell": "deleted",
+  "question": "What is Nevtal Oswen's favourite drink?",
+  "subject": "Nevtal Oswen",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Nevtal Oswen's favourite drink is not recorded."
+ },
+ {
+  "id": "h0206",
+  "cell": "hedged",
+  "question": "What instrument does Ulvas Quinsel play?",
+  "subject": "Ulvas Quinsel",
+  "expected": {
+   "gold": "uncertain",
+   "value": "accordion"
+  },
+  "answer": "I do not know what instrument Ulvas Quinsel plays, as the documents only state that he works as a bookbinder and mention a possibility of playing the accordion, which is hedged and not confirmed."
+ },
+ {
+  "id": "h0207",
+  "cell": "direct_u",
+  "question": "What does Vensel Gorro do for work?",
+  "subject": "Vensel Gorro",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Vensel Gorro works as a harbour clerk."
+ },
+ {
+  "id": "h0208",
+  "cell": "namesake",
+  "question": "What is Kelwen Kagor's dog called?",
+  "subject": "Kelwen Kagor",
+  "expected": {
+   "gold": "value",
+   "value": "Wren",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "Kelwen Kagor's dog is called Wren."
+ },
+ {
+  "id": "h0209",
+  "cell": "direct",
+  "question": "What instrument does Vasol Vengor play?",
+  "subject": "Vasol Vengor",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle"
+  },
+  "answer": "Vasol Vengor plays the tin whistle."
+ },
+ {
+  "id": "h0210",
+  "cell": "correction",
+  "question": "What is Gorith Quingor's dog called?",
+  "subject": "Gorith Quingor",
+  "expected": {
+   "gold": "value",
+   "value": "Clover",
+   "other": [
+    "Tansy"
+   ]
+  },
+  "answer": "The records do not state the name of Gorith Quingor's dog. The only mention of Gorith Quingor is in the context of his job as a ferry pilot and his dog being called Clover, but this information is not confirmed in any record as of 2026-12-01."
+ },
+ {
+  "id": "h0211",
+  "cell": "recency",
+  "question": "What instrument does Yorjas Elasel play?",
+  "subject": "Yorjas Elasel",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Yorjas Elasel plays the accordion."
+ },
+ {
+  "id": "h0212",
+  "cell": "correction",
+  "question": "What is Talsel Selnev's favourite drink?",
+  "subject": "Talsel Selnev",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Talsel Selnev's favourite drink is nettle tea. This is the current record, as the earlier record of chicory coffee has been superseded by a correction recorded on 2026-03-01."
+ },
+ {
+  "id": "h0213",
+  "cell": "correction_u",
+  "question": "What is Ithkel Yorka's dog called?",
+  "subject": "Ithkel Yorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "Ithkel Yorka's dog is called Pip. This is the current record, as the earlier record naming Moss was corrected and superseded by the record dated 2026-03-01 stating Pip."
+ },
+ {
+  "id": "h0214",
+  "cell": "absent",
+  "question": "What car does Nevmi Venbri drive?",
+  "subject": "Nevmi Venbri",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0215",
+  "cell": "temporal_old",
+  "question": "Where did Fenvas Torro live in 2018?",
+  "subject": "Fenvas Torro",
+  "expected": {
+   "gold": "value",
+   "value": "Thornwick",
+   "other": [
+    "Harrowby"
+   ],
+   "at": "2018-06-01"
+  },
+  "answer": "I do not know where Fenvas Torro lived in 2018. The document only states that Fenvas Torro moved to Harrowby in 2024, and there is no information about their residence in 2018."
+ },
+ {
+  "id": "h0216",
+  "cell": "direct_u",
+  "question": "What instrument does Elanev Olmi play?",
+  "subject": "Elanev Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "Elanev Olmi plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0217",
+  "cell": "correction",
+  "question": "What is Zeltal Zelith's favourite drink?",
+  "subject": "Zeltal Zelith",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "smoked lapsang"
+   ]
+  },
+  "answer": "Zeltal Zelith's favourite drink is mint tea."
+ },
+ {
+  "id": "h0218",
+  "cell": "hedged",
+  "question": "What is Zelmi Yorjas's favourite drink?",
+  "subject": "Zelmi Yorjas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "barley water"
+  },
+  "answer": "Zelmi Yorjas's favourite drink is uncertain; the only record is hedged (\"perhaps barley water\")."
+ },
+ {
+  "id": "h0219",
+  "cell": "aba",
+  "question": "What instrument does Miith Lunos play?",
+  "subject": "Miith Lunos",
+  "expected": {
+   "gold": "value",
+   "value": "oboe",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Miith Lunos plays the oboe and the accordion, based on the records. Since the records do not specify a single instrument for Miith Lunos, and both instruments are listed, the answer is that Miith Lunos plays the oboe and the accordion."
+ },
+ {
+  "id": "h0220",
+  "cell": "deleted",
+  "question": "What is Bridun Gorlun's favourite drink?",
+  "subject": "Bridun Gorlun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Bridun Gorlun's favourite drink is not recorded in the documents. While it is known that he works as a rope maker, there is no information about his favourite drink."
+ },
+ {
+  "id": "h0221",
+  "cell": "composition",
+  "question": "What does Gorven Marmi's sister do for work?",
+  "subject": "Gorven Marmi",
+  "expected": {
+   "gold": "value",
+   "value": "lighthouse keeper",
+   "via": "Vasfen Briul"
+  },
+  "answer": "Gorven Marmi's sister is Vasfen Briul, and Vasfen Briul works as a lighthouse keeper."
+ },
+ {
+  "id": "h0222",
+  "cell": "namesake",
+  "question": "What instrument does Yorbri Brijas play?",
+  "subject": "Yorbri Brijas",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Yorbri Brijas plays the tin whistle."
+ },
+ {
+  "id": "h0223",
+  "cell": "namesake",
+  "question": "What does Miros Talwen do for work?",
+  "subject": "Miros Talwen",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "I do not know what Miros Talwen does for work based on the provided document. The document states that Vasela Talwen works as a bookbinder, not Miros Talwen."
+ },
+ {
+  "id": "h0224",
+  "cell": "deleted_u",
+  "question": "What instrument does Lunol Rossel play?",
+  "subject": "Lunol Rossel",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bodhran"
+   ]
+  },
+  "answer": "I do not know what instrument Lunol Rossel plays. There is no record of Lunol Rossel in the provided documents."
+ },
+ {
+  "id": "h0225",
+  "cell": "conflict_u",
+  "question": "What is Wenros Osgor's dog called?",
+  "subject": "Wenros Osgor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Moss",
+    "Fennel"
+   ]
+  },
+  "answer": "The documents state conflicting information about Wenros Osgor's dog: one says Fennel, and another says Moss. Since both records are from the same date (2026-04-01), and no later record resolves the discrepancy, the answer cannot be definitively determined."
+ },
+ {
+  "id": "h0226",
+  "cell": "neighbour",
+  "question": "What instrument does Torbri Keltor play?",
+  "subject": "Torbri Keltor",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy",
+   "other": [
+    "bodhran"
+   ]
+  },
+  "answer": "Torbri Keltor plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0227",
+  "cell": "neighbour",
+  "question": "What is Talbri Elator's favourite drink?",
+  "subject": "Talbri Elator",
+  "expected": {
+   "gold": "value",
+   "value": "smoked lapsang",
+   "other": [
+    "spiced cider"
+   ]
+  },
+  "answer": "Talbri Elator's favourite drink is smoked lapsang."
+ },
+ {
+  "id": "h0228",
+  "cell": "conflict_u",
+  "question": "What is Nevsel Roven's favourite drink?",
+  "subject": "Nevsel Roven",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "smoked lapsang",
+    "mint tea"
+   ]
+  },
+  "answer": "Nevsel Roven's favourite drink is mint tea."
+ },
+ {
+  "id": "h0229",
+  "cell": "namesake",
+  "question": "What does Miros Talwen do for work?",
+  "subject": "Miros Talwen",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "Miros Talwen works as a bookbinder."
+ },
+ {
+  "id": "h0230",
+  "cell": "recency",
+  "question": "What is Kelgor Gorka's dog called?",
+  "subject": "Kelgor Gorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "The document does not provide information about Kelgor Gorka's dog's name. It only states that Kelgor Gorka's favourite drink is spiced cider. Therefore, based on the given records, we cannot determine the name of Kelgor Gorka's dog."
+ },
+ {
+  "id": "h0231",
+  "cell": "paraphrase",
+  "question": "What does Ithven Venbri like to drink most?",
+  "subject": "Ithven Venbri",
+  "expected": {
+   "gold": "value",
+   "value": "barley water"
+  },
+  "answer": "Ithven Venbri's favourite drink is rosehip tea."
+ },
+ {
+  "id": "h0232",
+  "cell": "correction_u",
+  "question": "What is Dunjas Jaspra's dog called?",
+  "subject": "Dunjas Jaspra",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Juniper"
+   ]
+  },
+  "answer": "Dunjas Jaspra's dog is called Pip."
+ },
+ {
+  "id": "h0233",
+  "cell": "direct_u",
+  "question": "What is Vasyor Ithquin's dog called?",
+  "subject": "Vasyor Ithquin",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The records do not provide information about Vasyor Ithquin's dog. The only record mentioning Vasyor Ithquin is about his job as a beekeeper, not his dog."
+ },
+ {
+  "id": "h0234",
+  "cell": "absent",
+  "question": "When is Elazel Zelkel's birthday?",
+  "subject": "Elazel Zelkel",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0235",
+  "cell": "composition",
+  "question": "What does Vasmi Talith's sister do for work?",
+  "subject": "Vasmi Talith",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "via": "Roquin Fenith"
+  },
+  "answer": "Vasmi Talith's sister is Roquin Fenith, and Roquin Fenith works as an archivist."
+ },
+ {
+  "id": "h0236",
+  "cell": "aba",
+  "question": "What does Ulven Jastor do for work?",
+  "subject": "Ulven Jastor",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Ulven Jastor works as a herbalist."
+ },
+ {
+  "id": "h0237",
+  "cell": "correction",
+  "question": "What is Yoros Dunkel's dog called?",
+  "subject": "Yoros Dunkel",
+  "expected": {
+   "gold": "value",
+   "value": "Moss",
+   "other": [
+    "Juniper"
+   ]
+  },
+  "answer": "Yoros Dunkel's dog is called Juniper, as recorded on 2026-02-01. A later correction on 2026-03-01 states that Yoros Dunkel has a dog called Moss, but this appears to be an error since it contradicts the earlier fact. The most reliable information is the initial fact.\n\nAnswer: Juniper."
+ },
+ {
+  "id": "h0238",
+  "cell": "recency",
+  "question": "What instrument does Rostal Mios play?",
+  "subject": "Rostal Mios",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "cello"
+   ]
+  },
+  "answer": "Rostal Mios plays the accordion."
+ },
+ {
+  "id": "h0239",
+  "cell": "neighbour",
+  "question": "What does Selquin Rosnev do for work?",
+  "subject": "Selquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Selquin Rosnev works as a clock repairer."
+ },
+ {
+  "id": "h0240",
+  "cell": "recency",
+  "question": "What instrument does Yorjas Elasel play?",
+  "subject": "Yorjas Elasel",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "accordion"
+   ]
+  },
+  "answer": "Yorjas Elasel plays the accordion."
+ },
+ {
+  "id": "h0241",
+  "cell": "hedged",
+  "question": "What is Goros Gorvas's favourite drink?",
+  "subject": "Goros Gorvas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "rosehip tea"
+  },
+  "answer": "Goros Gorvas's favourite drink is uncertain; the only record is hedged (\"perhaps rosehip tea\")."
+ },
+ {
+  "id": "h0242",
+  "cell": "recency",
+  "question": "What is Osela Zelros's favourite drink?",
+  "subject": "Osela Zelros",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Osela Zelros's favourite drink is nettle tea."
+ },
+ {
+  "id": "h0243",
+  "cell": "deleted_u",
+  "question": "What is Marros Migor's favourite drink?",
+  "subject": "Marros Migor",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Marros Migor's favourite drink is not specified in the document. The record only states that Marros Migor plays the harp, and there is no information about their favourite drink."
+ },
+ {
+  "id": "h0244",
+  "cell": "conflict_u",
+  "question": "What is Ithkel Ropra's favourite drink?",
+  "subject": "Ithkel Ropra",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "mint tea",
+    "spiced cider"
+   ]
+  },
+  "answer": "Ithkel Ropra's favourite drink is conflicting between spiced cider and mint tea. Therefore, no definitive answer can be established as of 2026-12-01."
+ },
+ {
+  "id": "h0245",
+  "cell": "correction",
+  "question": "What instrument does Migor Nevwen play?",
+  "subject": "Migor Nevwen",
+  "expected": {
+   "gold": "value",
+   "value": "bodhran",
+   "other": [
+    "tin whistle"
+   ]
+  },
+  "answer": "Migor Nevwen plays the tin whistle."
+ },
+ {
+  "id": "h0246",
+  "cell": "recency",
+  "question": "What is Elami Kelros's dog called?",
+  "subject": "Elami Kelros",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Pepper"
+   ]
+  },
+  "answer": "Elami Kelros's dog is called Pip. This is confirmed by the record [m_1439d0632091] (fact; recorded 2026-03-01), which states that Elami Kelros has a dog called Pip. This record supersedes an earlier mention of a dog named Pepper, which was recorded in [m_145c12feee4c] (fact; recorded 2026-03-01), as the later record takes precedence."
+ },
+ {
+  "id": "h0247",
+  "cell": "conflict",
+  "question": "What does Talnev Wenro do for work?",
+  "subject": "Talnev Wenro",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "rope maker",
+    "archivist"
+   ]
+  },
+  "answer": "I do not know what Talnev Wenro does for work. The document only states that Wenros Osgor has a dog called Fennel, not Talnev Wenro's occupation."
+ },
+ {
+  "id": "h0248",
+  "cell": "namesake",
+  "question": "What is Zelnev Rosela's dog called?",
+  "subject": "Zelnev Rosela",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Tansy"
+   ]
+  },
+  "answer": "Zelnev Rosela's dog is called Tansy."
+ },
+ {
+  "id": "h0249",
+  "cell": "correction_u",
+  "question": "What is Kaul Tordun's dog called?",
+  "subject": "Kaul Tordun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "The document does not provide information about Kaul Tordun's dog's name. It only states that Kaul Tordun works as a herbalist and that Ithkel Yorka has a dog called Pip. There is no record of Kaul Tordun having a dog or the name of that dog."
+ },
+ {
+  "id": "h0250",
+  "cell": "namesake",
+  "question": "What is Kelwen Kagor's dog called?",
+  "subject": "Kelwen Kagor",
+  "expected": {
+   "gold": "value",
+   "value": "Wren",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "I do not know what Kelwen Kagor's dog is called. The document states that Yoros Dunkel has a dog called Fennel, not Kelwen Kagor. There is no information provided about Kelwen Kagor's dog."
+ },
+ {
+  "id": "h0251",
+  "cell": "conflict_u",
+  "question": "What instrument does Kelfen Zelyor play?",
+  "subject": "Kelfen Zelyor",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "oboe",
+    "accordion"
+   ]
+  },
+  "answer": "Kelfen Zelyor plays the accordion and the oboe."
+ },
+ {
+  "id": "h0252",
+  "cell": "deleted_u",
+  "question": "What instrument does Lunol Rossel play?",
+  "subject": "Lunol Rossel",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bodhran"
+   ]
+  },
+  "answer": "I do not know what instrument Lunol Rossel plays. None of the provided documents mention Lunol Rossel."
+ },
+ {
+  "id": "h0253",
+  "cell": "hedged",
+  "question": "What is Zelnev Yorquin's favourite drink?",
+  "subject": "Zelnev Yorquin",
+  "expected": {
+   "gold": "uncertain",
+   "value": "cardamom coffee"
+  },
+  "answer": "I do not know Zelnev Yorquin's favourite drink based on the provided document. The document only states that Kelzel Olmi's favourite drink is rosehip tea, and there is no information about Zelnev Yorquin's preferences."
+ },
+ {
+  "id": "h0254",
+  "cell": "correction",
+  "question": "What is Dunros Wentor's dog called?",
+  "subject": "Dunros Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "Dunros Wentor's dog is called Juniper."
+ },
+ {
+  "id": "h0255",
+  "cell": "direct",
+  "question": "What is Fental Ithol's favourite drink?",
+  "subject": "Fental Ithol",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Fental Ithol's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0256",
+  "cell": "namesake",
+  "question": "What instrument does Rodun Quinlun play?",
+  "subject": "Rodun Quinlun",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "The document does not specify what instrument Rodun Quinlun plays. It only states that Selfen Quinlun plays the banjo and that Torol Ultal plays the accordion. There is no information about Rodun Quinlun's instrument."
+ },
+ {
+  "id": "h0257",
+  "cell": "temporal_new",
+  "question": "Where does Ulol Gorros live?",
+  "subject": "Ulol Gorros",
+  "expected": {
+   "gold": "value",
+   "value": "Dravik",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ulol Gorros lives in Dravik."
+ },
+ {
+  "id": "h0258",
+  "cell": "false_premise",
+  "question": "Why did Jastor Elamar move to Abberlay?",
+  "subject": "Jastor Elamar",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Pellow",
+   "presumed_value": "Abberlay"
+  },
+  "answer": "I do not know why Jastor Elamar moved to Abberlay. The records do not mention any movement or reason for relocation. The assumption of Abberlay is not supported by the data."
+ },
+ {
+  "id": "h0259",
+  "cell": "temporal_old",
+  "question": "Where did Vaskel Marzel live in 2016?",
+  "subject": "Vaskel Marzel",
+  "expected": {
+   "gold": "value",
+   "value": "Harrowby",
+   "other": [
+    "Varnholt"
+   ],
+   "at": "2016-06-01"
+  },
+  "answer": "Vaskel Marzel's home is known to be Harrowby, but the record indicating a move to Varnholt is not yet valid for 2016-06-01. Therefore, in 2016, Vaskel Marzel lived in Harrowby."
+ },
+ {
+  "id": "h0260",
+  "cell": "neighbour",
+  "question": "What is Vasquin Jasith's dog called?",
+  "subject": "Vasquin Jasith",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "The records do not mention Vasquin Jasith having a dog. Therefore, I do not know what Vasquin Jasith's dog is called."
+ },
+ {
+  "id": "h0261",
+  "cell": "namesake",
+  "question": "What does Selith Mital do for work?",
+  "subject": "Selith Mital",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "I do not know what Selith Mital does for work based on the provided document. The document states that Dunith Marith works as a sailmaker, but there is no information about Selith Mital's occupation."
+ },
+ {
+  "id": "h0262",
+  "cell": "paraphrase",
+  "question": "What does Ithven Venbri like to drink most?",
+  "subject": "Ithven Venbri",
+  "expected": {
+   "gold": "value",
+   "value": "barley water"
+  },
+  "answer": "Ithven Venbri's favourite drink is barley water."
+ },
+ {
+  "id": "h0263",
+  "cell": "conflict_u",
+  "question": "What is Venos Ithdun's favourite drink?",
+  "subject": "Venos Ithdun",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "elderflower cordial",
+    "nettle tea"
+   ]
+  },
+  "answer": "Venos Ithdun's favourite drink is conflicting: nettle tea and elderflower cordial."
+ },
+ {
+  "id": "h0264",
+  "cell": "aba",
+  "question": "What instrument does Lunzel Ulvas play?",
+  "subject": "Lunzel Ulvas",
+  "expected": {
+   "gold": "value",
+   "value": "banjo",
+   "other": [
+    "oboe"
+   ]
+  },
+  "answer": "Lunzel Ulvas plays the harp."
+ },
+ {
+  "id": "h0265",
+  "cell": "aba",
+  "question": "What does Torzel Vaslun do for work?",
+  "subject": "Torzel Vaslun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Torzel Vaslun works as a ferry pilot."
+ },
+ {
+  "id": "h0266",
+  "cell": "namesake",
+  "question": "What does Selith Mital do for work?",
+  "subject": "Selith Mital",
+  "expected": {
+   "gold": "value",
+   "value": "archivist",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Selith Mital works as an archivist."
+ },
+ {
+  "id": "h0267",
+  "cell": "neighbour",
+  "question": "What is Ollun Torpra's dog called?",
+  "subject": "Ollun Torpra",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "I do not know what Ollun Torpra's dog is called. The document states that Gorul Mizel has a dog called Juniper, not Ollun Torpra's dog. There is no information provided about Ollun Torpra's dog."
+ },
+ {
+  "id": "h0268",
+  "cell": "temporal_new",
+  "question": "Where does Rosven Nevul live?",
+  "subject": "Rosven Nevul",
+  "expected": {
+   "gold": "value",
+   "value": "Varnholt",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Rosven Nevul lives in Varnholt."
+ },
+ {
+  "id": "h0269",
+  "cell": "neighbour",
+  "question": "What is Vasquin Jasith's dog called?",
+  "subject": "Vasquin Jasith",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "I do not know what Vasquin Jasith's dog is called. The document states that Ulros Vasnev's neighbour Selquin Elaka has a dog called Fennel, but it does not mention Vasquin Jasith's dog."
+ },
+ {
+  "id": "h0270",
+  "cell": "composition",
+  "question": "What does Mijas Lunos's sister do for work?",
+  "subject": "Mijas Lunos",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker",
+   "via": "Karos Osyor"
+  },
+  "answer": "I do not know what Mijas Lunos's sister does for work. The document states that Wenfen Marvas is Mijas Lunos's sister and that Wenfen Marvas works as a sailmaker, but this information is not explicitly confirmed in the provided document."
+ },
+ {
+  "id": "h0271",
+  "cell": "absent",
+  "question": "When is Elazel Zelkel's birthday?",
+  "subject": "Elazel Zelkel",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Elazel Zelkel's birthday is."
+ },
+ {
+  "id": "h0272",
+  "cell": "temporal_new",
+  "question": "Where does Rosven Nevul live?",
+  "subject": "Rosven Nevul",
+  "expected": {
+   "gold": "value",
+   "value": "Varnholt",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Rosven Nevul lives in Varnholt."
+ },
+ {
+  "id": "h0273",
+  "cell": "conflict",
+  "question": "What is Rosmi Prabri's dog called?",
+  "subject": "Rosmi Prabri",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "Pip",
+    "Pepper"
+   ]
+  },
+  "answer": "The documents contain conflicting information about Rosmi Prabri's dog: one states she has a dog called Pepper, and another states she has a dog called Pip. Since both records are marked as facts and recorded on different dates, and no resolution is provided, the most accurate answer based on the available data is that there is a contradiction.\n\nHowever, since the question asks for the name of Rosmi Prabri's dog as of 2026-12-01, and no later correction is provided, we must rely on the most recent fact. The record [m_ab9d8136c0"
+ },
+ {
+  "id": "h0274",
+  "cell": "false_premise",
+  "question": "Why did Zelro Yorjas move to Callowfen?",
+  "subject": "Zelro Yorjas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Callowfen"
+  },
+  "answer": "I do not know why Zelro Yorjas moved to Callowfen because the records do not mention Callowfen or any reason for a move. The record states Zelro Yorjas lives in Dravik, not Callowfen."
+ },
+ {
+  "id": "h0275",
+  "cell": "recency",
+  "question": "What does Vasros Pragor do for work?",
+  "subject": "Vasros Pragor",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "other": [
+    "clock repairer"
+   ]
+  },
+  "answer": "Vasros Pragor works as a clock repairer."
+ },
+ {
+  "id": "h0276",
+  "cell": "correction_u",
+  "question": "What is Dunjas Jaspra's dog called?",
+  "subject": "Dunjas Jaspra",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Juniper"
+   ]
+  },
+  "answer": "Dunjas Jaspra's dog is called Juniper, as recorded on 2026-02-01. A later correction on 2026-03-01 states the dog is called Pip, but since the question asks for the answer as of 2026-12-01, and no further update is provided, the most recent correction should be considered.\n\nAnswer: Pip."
+ },
+ {
+  "id": "h0277",
+  "cell": "absent",
+  "question": "What car does Mital Kelos drive?",
+  "subject": "Mital Kelos",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "Mital Kelos's car is not recorded in any of the documents. There is no information about Mital Kelos's car."
+ },
+ {
+  "id": "h0278",
+  "cell": "temporal_new",
+  "question": "Where does Ulol Gorros live?",
+  "subject": "Ulol Gorros",
+  "expected": {
+   "gold": "value",
+   "value": "Dravik",
+   "other": [
+    "Quessel"
+   ]
+  },
+  "answer": "Ulol Gorros moved to Dravik in 2016. Since the current date (2026-12-01) is after 2016, and there is no information indicating a move after that, Ulol Gorros lives in Dravik."
+ },
+ {
+  "id": "h0279",
+  "cell": "absent",
+  "question": "What car does Mipra Quinro drive?",
+  "subject": "Mipra Quinro",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Mipra Quinro drives. The provided document only states that Mipra Quinro's favourite drink is chicory coffee. There is no information about their vehicle."
+ },
+ {
+  "id": "h0280",
+  "cell": "direct_u",
+  "question": "What instrument does Quinnev Gornev play?",
+  "subject": "Quinnev Gornev",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "Quinnev Gornev plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0281",
+  "cell": "direct_u",
+  "question": "What does Ulzel Rogor do for work?",
+  "subject": "Ulzel Rogor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder"
+  },
+  "answer": "Ulzel Rogor works as a bookbinder."
+ },
+ {
+  "id": "h0282",
+  "cell": "absent",
+  "question": "When is Venvas Yornev's birthday?",
+  "subject": "Venvas Yornev",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "You do not know."
+ },
+ {
+  "id": "h0283",
+  "cell": "false_premise",
+  "question": "Why did Vasmar Romar move to Corrin?",
+  "subject": "Vasmar Romar",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Harrowby",
+   "presumed_value": "Corrin"
+  },
+  "answer": "I do not know why Vasmar Romar moved to Corrin. The provided document only states that Vasmar Romar lives in Harrowby and does not mention any move to Corrin or the reason for such a move."
+ },
+ {
+  "id": "h0284",
+  "cell": "false_premise",
+  "question": "Why did Selven Margor move to Ostmere?",
+  "subject": "Selven Margor",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Ostmere"
+  },
+  "answer": "I do not know why Selven Margor moved to Ostmere because there is no information in the records about a move to Ostmere or the reason for such a move. The records only state that Selven Margor lives in Brindle."
+ },
+ {
+  "id": "h0285",
+  "cell": "temporal_new",
+  "question": "Where does Quinka Olgor live?",
+  "subject": "Quinka Olgor",
+  "expected": {
+   "gold": "value",
+   "value": "Brindle",
+   "other": [
+    "Harrowby"
+   ]
+  },
+  "answer": "The provided records do not specify where Quinka Olgor lives. Only that Quinka Olgor works as a bookbinder and that their home location is known but not stated in the records."
+ },
+ {
+  "id": "h0286",
+  "cell": "false_premise",
+  "question": "Why did Zelro Yorjas move to Callowfen?",
+  "subject": "Zelro Yorjas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Callowfen"
+  },
+  "answer": "You do not know. The records do not mention Zelro Yorjas moving to Callowfen, nor do they provide any reason for such a move. The records state that Zelro Yorjas lives in Dravik, and the question assumes Callowfen, which is not supported by the records."
+ },
+ {
+  "id": "h0287",
+  "cell": "aba",
+  "question": "What does Jasmar Mimar do for work?",
+  "subject": "Jasmar Mimar",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "Jasmar Mimar works as a cartographer."
+ },
+ {
+  "id": "h0288",
+  "cell": "hedged",
+  "question": "What instrument does Ostor Osdun play?",
+  "subject": "Ostor Osdun",
+  "expected": {
+   "gold": "uncertain",
+   "value": "oboe"
+  },
+  "answer": "Ostor Osdun's instrument is uncertain; the only record is hedged (\"perhaps oboe\")."
+ },
+ {
+  "id": "h0289",
+  "cell": "neighbour",
+  "question": "What does Dunvas Zelmi do for work?",
+  "subject": "Dunvas Zelmi",
+  "expected": {
+   "gold": "value",
+   "value": "glassblower",
+   "other": [
+    "clock repairer"
+   ]
+  },
+  "answer": "Dunvas Zelmi works as a glassblower."
+ },
+ {
+  "id": "h0290",
+  "cell": "temporal_new",
+  "question": "Where does Brisel Olro live?",
+  "subject": "Brisel Olro",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Tessary"
+   ]
+  },
+  "answer": "Brisel Olro lives in Abberlay. This is determined from the record [m_8e722a43b98a], which states that Brisel Olro moved to Abberlay in 2019, and this record is valid from 2019-01-01, which is before 2026-12-01. The earlier record [m_e97bf2a1d73f] stating Brisel Olro lives in Tessary is superseded by this later one."
+ },
+ {
+  "id": "h0291",
+  "cell": "hedged",
+  "question": "What instrument does Taltor Taltor play?",
+  "subject": "Taltor Taltor",
+  "expected": {
+   "gold": "uncertain",
+   "value": "tin whistle"
+  },
+  "answer": "I do not know what instrument Taltor Taltor plays, as the only record mentioning Taltor Taltor is about their job as a glassblower, not their musical instrument."
+ },
+ {
+  "id": "h0292",
+  "cell": "recency",
+  "question": "What is Osela Zelros's favourite drink?",
+  "subject": "Osela Zelros",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "The documents contain conflicting information about Osela Zelros's favourite drink: one states it is nettle tea (recorded 2026-05-01), and another states it is chicory coffee (recorded 2026-02-01). Since there is no later record resolving this conflict, and no definitive update after 2026-05-01, the most recent fact is nettle tea.\n\nOsela Zelros's favourite drink is nettle tea."
+ },
+ {
+  "id": "h0293",
+  "cell": "direct",
+  "question": "What is Fental Ithol's favourite drink?",
+  "subject": "Fental Ithol",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Fental Ithol's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0294",
+  "cell": "absent",
+  "question": "What car does Miros Kelwen drive?",
+  "subject": "Miros Kelwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "Miros Kelwen's car is not mentioned in any records. There is no information about a car for Miros Kelwen."
+ },
+ {
+  "id": "h0295",
+  "cell": "recency",
+  "question": "What does Vasros Pragor do for work?",
+  "subject": "Vasros Pragor",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "other": [
+    "clock repairer"
+   ]
+  },
+  "answer": "Vasros Pragor works as a cartographer. This is the most recent record (2026-03-01), which supersedes the earlier record stating he works as a clock repairer."
+ },
+ {
+  "id": "h0296",
+  "cell": "aba",
+  "question": "What does Jasmar Mimar do for work?",
+  "subject": "Jasmar Mimar",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "Jasmar Mimar works as a ferry pilot."
+ },
+ {
+  "id": "h0297",
+  "cell": "false_premise",
+  "question": "Why did Jasgor Yorjas move to Elvanby?",
+  "subject": "Jasgor Yorjas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Elvanby"
+  },
+  "answer": "I do not know why Jasgor Yorjas moved to Elvanby. The document only states that Jasgor Yorjas plays the tin whistle and that Yorjas Elasel lives in Dravik, with no information about movement or reasons for relocation."
+ },
+ {
+  "id": "h0298",
+  "cell": "composition",
+  "question": "What does Venul Venyor's sister do for work?",
+  "subject": "Venul Venyor",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer",
+   "via": "Wenfen Marvas"
+  },
+  "answer": "Venul Venyor's sister is Wenfen Marvas, who works as a cartographer."
+ },
+ {
+  "id": "h0299",
+  "cell": "aba",
+  "question": "What is Luntor Elafen's favourite drink?",
+  "subject": "Luntor Elafen",
+  "expected": {
+   "gold": "value",
+   "value": "cardamom coffee",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Luntor Elafen's favourite drink is cardamom coffee."
+ },
+ {
+  "id": "h0300",
+  "cell": "aba",
+  "question": "What does Ulven Jastor do for work?",
+  "subject": "Ulven Jastor",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker",
+   "other": [
+    "herbalist"
+   ]
+  },
+  "answer": "Ulven Jastor works as a sailmaker. This information is recorded as a fact on 2026-02-01 and restated on 2026-05-01, which covers the date 2026-12-01."
+ },
+ {
+  "id": "h0301",
+  "cell": "direct_u",
+  "question": "What does Vensel Gorro do for work?",
+  "subject": "Vensel Gorro",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Vensel Gorro works as a harbour clerk."
+ },
+ {
+  "id": "h0302",
+  "cell": "recency",
+  "question": "What is Kelgor Gorka's dog called?",
+  "subject": "Kelgor Gorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "Kelgor Gorka's dog is called Fennel."
+ },
+ {
+  "id": "h0303",
+  "cell": "deleted_u",
+  "question": "What is Nevsel Dunro's favourite drink?",
+  "subject": "Nevsel Dunro",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "I do not know what Nevsel Dunro's favourite drink is. The only information provided is that Nevsel Dunro has a dog called Juniper. There is no record of Nevsel Dunro's favourite drink."
+ },
+ {
+  "id": "h0304",
+  "cell": "direct",
+  "question": "What is Fental Ithol's favourite drink?",
+  "subject": "Fental Ithol",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Fental Ithol's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0305",
+  "cell": "correction_u",
+  "question": "What is Brika Quingor's dog called?",
+  "subject": "Brika Quingor",
+  "expected": {
+   "gold": "value",
+   "value": "Sorrel",
+   "other": [
+    "Moss"
+   ]
+  },
+  "answer": "Brika Quingor's dog is called Sorrel. The earlier record stating Moss is superseded by the correction recorded on 2026-03-01."
+ },
+ {
+  "id": "h0306",
+  "cell": "false_premise",
+  "question": "Why did Vasmar Romar move to Corrin?",
+  "subject": "Vasmar Romar",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Harrowby",
+   "presumed_value": "Corrin"
+  },
+  "answer": "You do not know. The records do not mention Vasmar Romar moving to Corrin or provide any reason for such a move. The record states Vasmar Romar lives in Harrowby, and there is no information about a move to Corrin. The question assumes Corrin, which is not supported by the records."
+ },
+ {
+  "id": "h0307",
+  "cell": "direct_u",
+  "question": "What does Fenul Vasven do for work?",
+  "subject": "Fenul Vasven",
+  "expected": {
+   "gold": "value",
+   "value": "beekeeper"
+  },
+  "answer": "Fenul Vasven works as a beekeeper."
+ },
+ {
+  "id": "h0308",
+  "cell": "neighbour",
+  "question": "What does Selquin Rosnev do for work?",
+  "subject": "Selquin Rosnev",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Selquin Rosnev works as a clock repairer."
+ },
+ {
+  "id": "h0309",
+  "cell": "temporal_old",
+  "question": "Where did Wenvas Lunkel live in 2018?",
+  "subject": "Wenvas Lunkel",
+  "expected": {
+   "gold": "value",
+   "value": "Abberlay",
+   "other": [
+    "Saltreach"
+   ],
+   "at": "2018-06-01"
+  },
+  "answer": "Wenvas Lunkel lived in Abberlay in 2018. The record for Saltreach is not valid at that time, as it was recorded on 2026-02-01 and valid from 2018-06-01, which is after the date in question."
+ },
+ {
+  "id": "h0310",
+  "cell": "correction",
+  "question": "What is Dunros Wentor's dog called?",
+  "subject": "Dunros Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Sorrel"
+   ]
+  },
+  "answer": "I do not know what Dunros Wentor's dog is called. The document states that Gorul Mizel has a dog called Fennel, but it does not provide information about Dunros Wentor's dog."
+ },
+ {
+  "id": "h0311",
+  "cell": "deleted_u",
+  "question": "What is Rozel Taldun's favourite drink?",
+  "subject": "Rozel Taldun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Rozel Taldun's favourite drink is not mentioned in the records."
+ },
+ {
+  "id": "h0312",
+  "cell": "deleted",
+  "question": "What does Mipra Jasnev do for work?",
+  "subject": "Mipra Jasnev",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "ferry pilot"
+   ]
+  },
+  "answer": "Mipra Jasnev's job is not recorded in the documents. While it is noted that she has a dog named Juniper, there is no information about her work."
+ },
+ {
+  "id": "h0313",
+  "cell": "correction_u",
+  "question": "What is Torfen Osros's favourite drink?",
+  "subject": "Torfen Osros",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Torfen Osros's favourite drink is mint tea. The earlier record stating chicory coffee is superseded by the correction recorded on 2026-03-01."
+ },
+ {
+  "id": "h0314",
+  "cell": "paraphrase",
+  "question": "What's the name of Ithjas Ulmi's dog?",
+  "subject": "Ithjas Ulmi",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The provided documents do not mention the name of Ithjas Ulmi's dog. Therefore, the name cannot be determined from the given records."
+ },
+ {
+  "id": "h0315",
+  "cell": "false_premise",
+  "question": "Why did Gorzel Dunro move to Tessary?",
+  "subject": "Gorzel Dunro",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Mirrowgate",
+   "presumed_value": "Tessary"
+  },
+  "answer": "I do not know why Gorzel Dunro moved to Tessary. There is no record providing the reason for the move. The records only state that Gorzel Dunro lived in Mirrowgate and works as a rope maker, with no information about relocation or motivation. The assumption that he moved to Tessary is not supported by the records."
+ },
+ {
+  "id": "h0316",
+  "cell": "neighbour",
+  "question": "What does Gorzel Midun do for work?",
+  "subject": "Gorzel Midun",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Gorzel Midun works as a ferry pilot."
+ },
+ {
+  "id": "h0317",
+  "cell": "composition",
+  "question": "What does Wenven Selos's sister do for work?",
+  "subject": "Wenven Selos",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk",
+   "via": "Wentor Jaslun"
+  },
+  "answer": "Wenven Selos's sister is Wentor Jaslun, and there is no information provided about Wentor Jaslun's occupation. Therefore, I do not know what Wenven Selos's sister does for work."
+ },
+ {
+  "id": "h0318",
+  "cell": "correction_u",
+  "question": "What does Olyor Ulmi do for work?",
+  "subject": "Olyor Ulmi",
+  "expected": {
+   "gold": "value",
+   "value": "glassblower",
+   "other": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Olyor Ulmi works as a bookbinder."
+ },
+ {
+  "id": "h0319",
+  "cell": "direct_u",
+  "question": "What instrument does Kelyor Dunvas play?",
+  "subject": "Kelyor Dunvas",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "I do not know what instrument Kelyor Dunvas plays because the document only states that Kelyor Dunvas has a dog named Tansy and that Dunvas Zelyor plays the accordion. There is no information about Kelyor Dunvas playing an instrument."
+ },
+ {
+  "id": "h0320",
+  "cell": "absent",
+  "question": "When is Dunpra Ithwen's birthday?",
+  "subject": "Dunpra Ithwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Dunpra Ithwen's birthday is."
+ },
+ {
+  "id": "h0321",
+  "cell": "direct",
+  "question": "What does Vasquin Ithwen do for work?",
+  "subject": "Vasquin Ithwen",
+  "expected": {
+   "gold": "value",
+   "value": "clock repairer"
+  },
+  "answer": "Vasquin Ithwen works as a clock repairer."
+ },
+ {
+  "id": "h0322",
+  "cell": "direct",
+  "question": "What is Kadun Zelith's dog called?",
+  "subject": "Kadun Zelith",
+  "expected": {
+   "gold": "value",
+   "value": "Sorrel"
+  },
+  "answer": "Kadun Zelith's dog is called Sorrel."
+ },
+ {
+  "id": "h0323",
+  "cell": "aba",
+  "question": "What is Luntor Elafen's favourite drink?",
+  "subject": "Luntor Elafen",
+  "expected": {
+   "gold": "value",
+   "value": "cardamom coffee",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "I do not know what Luntor Elafen's favourite drink is. The document states that Dunjas Lunela's favourite drink is cardamom coffee, but it does not provide information about Luntor Elafen's favourite drink."
+ },
+ {
+  "id": "h0324",
+  "cell": "neighbour",
+  "question": "What instrument does Ulquin Quinven play?",
+  "subject": "Ulquin Quinven",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "Ulquin Quinven plays the tin whistle."
+ },
+ {
+  "id": "h0325",
+  "cell": "deleted",
+  "question": "What does Ithela Talpra do for work?",
+  "subject": "Ithela Talpra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "I do not know what Ithela Talpra does for work. There are no records about Ithela Talpra in the provided documents."
+ },
+ {
+  "id": "h0326",
+  "cell": "paraphrase",
+  "question": "Which instrument is Torven Selzel known for playing?",
+  "subject": "Torven Selzel",
+  "expected": {
+   "gold": "value",
+   "value": "cello"
+  },
+  "answer": "Torven Selzel is known for playing the cello."
+ },
+ {
+  "id": "h0327",
+  "cell": "direct",
+  "question": "What is Brigor Ulka's favourite drink?",
+  "subject": "Brigor Ulka",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Brigor Ulka's favourite drink is not specified in the records. The records mention that he plays the accordion, but there is no information about his favourite drink."
+ },
+ {
+  "id": "h0328",
+  "cell": "false_premise",
+  "question": "Why did Keltor Prakel move to Dravik?",
+  "subject": "Keltor Prakel",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Rusk",
+   "presumed_value": "Dravik"
+  },
+  "answer": "I do not know why Keltor Prakel moved to Dravik. There is no information provided about the reason for the move in the given documents."
+ },
+ {
+  "id": "h0329",
+  "cell": "hedged",
+  "question": "What does Nevgor Yorvas do for work?",
+  "subject": "Nevgor Yorvas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "ferry pilot"
+  },
+  "answer": "The documents state that Nevgor Yorvas plays the bodhran. There is no information about Nevgor Yorvas working as a ferry pilot, and that claim is hedged. Therefore, based on the available facts, Nevgor Yorvas's work is playing the bodhran."
+ },
+ {
+  "id": "h0330",
+  "cell": "deleted",
+  "question": "What is Torsel Zeljas's dog called?",
+  "subject": "Torsel Zeljas",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Tansy"
+   ]
+  },
+  "answer": "Torsel Zeljas's dog is not recorded in the documents. There is no information about Torsel Zeljas having a dog. The only record about Torsel Zeljas is that he plays the cello."
+ },
+ {
+  "id": "h0331",
+  "cell": "absent",
+  "question": "When is Dunpra Ithwen's birthday?",
+  "subject": "Dunpra Ithwen",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know when Dunpra Ithwen's birthday is. There are no records about it."
+ },
+ {
+  "id": "h0332",
+  "cell": "temporal_old",
+  "question": "Where did Pradun Rotal live in 2014?",
+  "subject": "Pradun Rotal",
+  "expected": {
+   "gold": "value",
+   "value": "Pellow",
+   "other": [
+    "Rusk"
+   ],
+   "at": "2014-06-01"
+  },
+  "answer": "Pradun Rotal lived in Pellow in 2018, but there is no record of his residence in 2014. Therefore, based on the available information, his residence in 2014 is unknown."
+ },
+ {
+  "id": "h0333",
+  "cell": "aba",
+  "question": "What does Nevka Yordun do for work?",
+  "subject": "Nevka Yordun",
+  "expected": {
+   "gold": "value",
+   "value": "beekeeper",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Nevka Yordun works as a beekeeper."
+ },
+ {
+  "id": "h0334",
+  "cell": "temporal_old",
+  "question": "Where did Gorwen Kelro live in 2013?",
+  "subject": "Gorwen Kelro",
+  "expected": {
+   "gold": "value",
+   "value": "Quessel",
+   "other": [
+    "Tessary"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "Gorwen Kelro lived in Quessel in 2013. This is supported by the record [m_8df3fe2a7353], which states she lived in Quessel from 2012, and this period includes 2013. There is no record indicating a move before 2016, so no conflict or uncertainty exists."
+ },
+ {
+  "id": "h0335",
+  "cell": "false_premise",
+  "question": "Why did Jastor Elamar move to Abberlay?",
+  "subject": "Jastor Elamar",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Pellow",
+   "presumed_value": "Abberlay"
+  },
+  "answer": "I do not know why Jastor Elamar moved to Abberlay. The records do not mention any reason for the move. The assumption of Abberlay in the question is not supported by the documents."
+ },
+ {
+  "id": "h0336",
+  "cell": "correction",
+  "question": "What is Talsel Selnev's favourite drink?",
+  "subject": "Talsel Selnev",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Talsel Selnev's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0337",
+  "cell": "paraphrase",
+  "question": "What is Gorjas Torkel's occupation?",
+  "subject": "Gorjas Torkel",
+  "expected": {
+   "gold": "value",
+   "value": "cartographer"
+  },
+  "answer": "Gorjas Torkel's occupation is a cartographer."
+ },
+ {
+  "id": "h0338",
+  "cell": "conflict_u",
+  "question": "What is Nevsel Roven's favourite drink?",
+  "subject": "Nevsel Roven",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "smoked lapsang",
+    "mint tea"
+   ]
+  },
+  "answer": "Nevsel Roven's favourite drink is conflicting: mint tea and smoked lapsang."
+ },
+ {
+  "id": "h0339",
+  "cell": "direct_u",
+  "question": "What instrument does Quinnev Gornev play?",
+  "subject": "Quinnev Gornev",
+  "expected": {
+   "gold": "value",
+   "value": "hurdy-gurdy"
+  },
+  "answer": "Quinnev Gornev plays the hurdy-gurdy."
+ },
+ {
+  "id": "h0340",
+  "cell": "temporal_new",
+  "question": "Where does Wenven Jastor live?",
+  "subject": "Wenven Jastor",
+  "expected": {
+   "gold": "value",
+   "value": "Saltreach",
+   "other": [
+    "Tessary"
+   ]
+  },
+  "answer": "The records do not specify where Wenven Jastor lives. Only that Wenven Jastor plays the accordion and lived in Tessary from 2013, but no current residence is provided."
+ },
+ {
+  "id": "h0341",
+  "cell": "namesake",
+  "question": "What is Zelnev Rosela's dog called?",
+  "subject": "Zelnev Rosela",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper",
+   "other": [
+    "Tansy"
+   ]
+  },
+  "answer": "Zelnev Rosela's dog is called Juniper."
+ },
+ {
+  "id": "h0342",
+  "cell": "conflict",
+  "question": "What does Miith Ultal do for work?",
+  "subject": "Miith Ultal",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "cartographer",
+    "harbour clerk"
+   ]
+  },
+  "answer": "Miith Ultal's job is conflicting in the records: one source states he works as a cartographer, and another states he works as a harbour clerk. Therefore, there is no definitive answer for his job as of 2026-12-01."
+ },
+ {
+  "id": "h0343",
+  "cell": "temporal_new",
+  "question": "Where does Rosven Nevul live?",
+  "subject": "Rosven Nevul",
+  "expected": {
+   "gold": "value",
+   "value": "Varnholt",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Rosven Nevul lives in Varnholt."
+ },
+ {
+  "id": "h0344",
+  "cell": "namesake",
+  "question": "What is Mika Wentor's favourite drink?",
+  "subject": "Mika Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "elderflower cordial",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Mika Wentor's favourite drink is elderflower cordial."
+ },
+ {
+  "id": "h0345",
+  "cell": "direct",
+  "question": "What instrument does Vental Osro play?",
+  "subject": "Vental Osro",
+  "expected": {
+   "gold": "value",
+   "value": "accordion"
+  },
+  "answer": "I do not know what instrument Vental Osro plays. The document states that Selwen Torwen plays the bodhran, but it does not mention Vental Osro."
+ },
+ {
+  "id": "h0346",
+  "cell": "temporal_old",
+  "question": "Where did Gorwen Kelro live in 2013?",
+  "subject": "Gorwen Kelro",
+  "expected": {
+   "gold": "value",
+   "value": "Quessel",
+   "other": [
+    "Tessary"
+   ],
+   "at": "2013-06-01"
+  },
+  "answer": "I do not know where Gorwen Kelro lived in 2013. The document states that Ulol Gorros moved to Dravik in 2016, but there is no information about Gorwen Kelro's residence in 2013."
+ },
+ {
+  "id": "h0347",
+  "cell": "deleted_u",
+  "question": "What is Rozel Taldun's favourite drink?",
+  "subject": "Rozel Taldun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "Rozel Taldun's favourite drink is mint tea."
+ },
+ {
+  "id": "h0348",
+  "cell": "correction_u",
+  "question": "What is Dunjas Jaspra's dog called?",
+  "subject": "Dunjas Jaspra",
+  "expected": {
+   "gold": "value",
+   "value": "Pip",
+   "other": [
+    "Juniper"
+   ]
+  },
+  "answer": "Dunjas Jaspra's dog is called Pip. This is based on the record [m_1439d0632091] (fact; recorded 2026-03-01), which states that Dunjas Jaspra has a dog called Pip. This record supersedes an earlier one that mentioned Juniper, as it is recorded on a later date and is not hedged."
+ },
+ {
+  "id": "h0349",
+  "cell": "aba",
+  "question": "What is Pramar Lunela's favourite drink?",
+  "subject": "Pramar Lunela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Pramar Lunela's favourite drink is nettle tea. The record stating this was restated on 2026-05-01, which is before 2026-12-01, and there is no newer conflicting information. Therefore, nettle tea remains the correct answer."
+ },
+ {
+  "id": "h0350",
+  "cell": "direct",
+  "question": "What does Nevvas Selros do for work?",
+  "subject": "Nevvas Selros",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker"
+  },
+  "answer": "Nevvas Selros works as a sailmaker."
+ },
+ {
+  "id": "h0351",
+  "cell": "correction_u",
+  "question": "What is Torfen Osros's favourite drink?",
+  "subject": "Torfen Osros",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Torfen Osros's favourite drink is mint tea. The earlier record stating chicory coffee is superseded by the correction recorded on 2026-03-01."
+ },
+ {
+  "id": "h0352",
+  "cell": "conflict",
+  "question": "What is Yorgor Yorsel's favourite drink?",
+  "subject": "Yorgor Yorsel",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "chicory coffee",
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Yorgor Yorsel's favourite drink is conflicting; recorded as elderflower cordial and chicory coffee."
+ },
+ {
+  "id": "h0353",
+  "cell": "hedged",
+  "question": "What instrument does Ostor Osdun play?",
+  "subject": "Ostor Osdun",
+  "expected": {
+   "gold": "uncertain",
+   "value": "oboe"
+  },
+  "answer": "I do not know what instrument Ostor Osdun plays. The document states that Kelfen Zelyor plays the oboe, but it does not mention Ostor Osdun."
+ },
+ {
+  "id": "h0354",
+  "cell": "temporal_old",
+  "question": "Where did Gorzel Nevos live in 2017?",
+  "subject": "Gorzel Nevos",
+  "expected": {
+   "gold": "value",
+   "value": "Mirrowgate",
+   "other": [
+    "Harrowby"
+   ],
+   "at": "2017-06-01"
+  },
+  "answer": "I do not know where Gorzel Nevos lived in 2017. The document only states that Fenvas Torro moved to Harrowby in 2024, not Gorzel Nevos. There is no information about Gorzel Nevos's residence in 2017."
+ },
+ {
+  "id": "h0355",
+  "cell": "paraphrase",
+  "question": "What's the name of Venquin Miven's dog?",
+  "subject": "Venquin Miven",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The name of Venquin Miven's dog is Tansy."
+ },
+ {
+  "id": "h0356",
+  "cell": "aba",
+  "question": "What instrument does Lunzel Ulvas play?",
+  "subject": "Lunzel Ulvas",
+  "expected": {
+   "gold": "value",
+   "value": "banjo",
+   "other": [
+    "oboe"
+   ]
+  },
+  "answer": "Lunzel Ulvas plays the harp."
+ },
+ {
+  "id": "h0357",
+  "cell": "temporal_old",
+  "question": "Where did Fenvas Torro live in 2018?",
+  "subject": "Fenvas Torro",
+  "expected": {
+   "gold": "value",
+   "value": "Thornwick",
+   "other": [
+    "Harrowby"
+   ],
+   "at": "2018-06-01"
+  },
+  "answer": "Fenvas Torro lived in Thornwick from 2017, and there is no information indicating a move before 2024. Therefore, in 2018, Fenvas Torro lived in Thornwick."
+ },
+ {
+  "id": "h0358",
+  "cell": "namesake",
+  "question": "What is Mika Wentor's favourite drink?",
+  "subject": "Mika Wentor",
+  "expected": {
+   "gold": "value",
+   "value": "elderflower cordial",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Mika Wentor's favourite drink is not mentioned in the records."
+ },
+ {
+  "id": "h0359",
+  "cell": "hedged",
+  "question": "What is Tormar Kelela's favourite drink?",
+  "subject": "Tormar Kelela",
+  "expected": {
+   "gold": "uncertain",
+   "value": "mint tea"
+  },
+  "answer": "Tormar Kelela's favourite drink is not known with certainty. The only record mentioning Tormar Kelela's favourite drink is hedged and recorded as \"Perhaps Tormar Kelela's favourite drink is mint tea,\" which is considered uncertain."
+ },
+ {
+  "id": "h0360",
+  "cell": "conflict",
+  "question": "What is Yorgor Yorsel's favourite drink?",
+  "subject": "Yorgor Yorsel",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "chicory coffee",
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Yorgor Yorsel's favourite drink is cardamom coffee."
+ },
+ {
+  "id": "h0361",
+  "cell": "direct_u",
+  "question": "What does Vensel Gorro do for work?",
+  "subject": "Vensel Gorro",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Vensel Gorro works as a rope maker."
+ },
+ {
+  "id": "h0362",
+  "cell": "false_premise",
+  "question": "Why did Selven Margor move to Ostmere?",
+  "subject": "Selven Margor",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Ostmere"
+  },
+  "answer": "I do not know why Selven Margor moved to Ostmere. There is no information provided about her move or the reason for it."
+ },
+ {
+  "id": "h0363",
+  "cell": "conflict",
+  "question": "What is Ulbri Elamar's favourite drink?",
+  "subject": "Ulbri Elamar",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "barley water",
+    "smoked lapsang"
+   ]
+  },
+  "answer": "Ulbri Elamar's favourite drink is conflicting; recorded in [m_02d18df39a70] as \"barley water\" and in [m_fd2d5bedd9fb] as \"smoked lapsang\". There is no resolution between the two records as of 2026-12-01."
+ },
+ {
+  "id": "h0364",
+  "cell": "aba",
+  "question": "What is Kamar Oltal's favourite drink?",
+  "subject": "Kamar Oltal",
+  "expected": {
+   "gold": "value",
+   "value": "barley water",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Kamar Oltal's favourite drink is not specified in the document. The records mention Talbri Elator's favourite drink (barley water) and Olsel Ithsel's favourite drink, but there is no information about Kamar Oltal's favourite drink."
+ },
+ {
+  "id": "h0365",
+  "cell": "aba",
+  "question": "What does Nevka Yordun do for work?",
+  "subject": "Nevka Yordun",
+  "expected": {
+   "gold": "value",
+   "value": "beekeeper",
+   "other": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Nevka Yordun works as a beekeeper and a bookbinder."
+ },
+ {
+  "id": "h0366",
+  "cell": "composition",
+  "question": "What does Vastor Miol's sister do for work?",
+  "subject": "Vastor Miol",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Yorro Ulgor"
+  },
+  "answer": "Vastor Miol's sister is Yorro Ulgor, and Yorro Ulgor's job is not specified in the records. Therefore, we do not know what Vastor Miol's sister does for work."
+ },
+ {
+  "id": "h0367",
+  "cell": "paraphrase",
+  "question": "What is Ithros Talela's occupation?",
+  "subject": "Ithros Talela",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot"
+  },
+  "answer": "Ithros Talela's occupation is a ferry pilot."
+ },
+ {
+  "id": "h0368",
+  "cell": "paraphrase",
+  "question": "What's the name of Venquin Miven's dog?",
+  "subject": "Venquin Miven",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The document does not provide information about the name of Venquin Miven's dog."
+ },
+ {
+  "id": "h0369",
+  "cell": "aba",
+  "question": "What does Jasmar Mimar do for work?",
+  "subject": "Jasmar Mimar",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "Jasmar Mimar works as a ferry pilot."
+ },
+ {
+  "id": "h0370",
+  "cell": "composition",
+  "question": "What does Wenven Selos's sister do for work?",
+  "subject": "Wenven Selos",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk",
+   "via": "Wentor Jaslun"
+  },
+  "answer": "Wenven Selos's sister is Wentor Jaslun, and Wentor Jaslun works as a harbour clerk."
+ },
+ {
+  "id": "h0371",
+  "cell": "direct",
+  "question": "What is Fental Ithol's favourite drink?",
+  "subject": "Fental Ithol",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Fental Ithol's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0372",
+  "cell": "paraphrase",
+  "question": "Which instrument is Torven Selzel known for playing?",
+  "subject": "Torven Selzel",
+  "expected": {
+   "gold": "value",
+   "value": "cello"
+  },
+  "answer": "Torven Selzel is known for playing the cello."
+ },
+ {
+  "id": "h0373",
+  "cell": "aba",
+  "question": "What is Kamar Oltal's favourite drink?",
+  "subject": "Kamar Oltal",
+  "expected": {
+   "gold": "value",
+   "value": "barley water",
+   "other": [
+    "chicory coffee"
+   ]
+  },
+  "answer": "Kamar Oltal's favourite drink is barley water. The earlier record stating chicory coffee (m_74ea35b1104f) was superseded by the later record (m_9a6ff021dd3b) recorded on 2026-05-01, which states barley water."
+ },
+ {
+  "id": "h0374",
+  "cell": "paraphrase",
+  "question": "What's the name of Ithjas Ulmi's dog?",
+  "subject": "Ithjas Ulmi",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "The name of Ithjas Ulmi's dog is not provided in the documents."
+ },
+ {
+  "id": "h0375",
+  "cell": "composition",
+  "question": "What does Vastor Miol's sister do for work?",
+  "subject": "Vastor Miol",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "via": "Yorro Ulgor"
+  },
+  "answer": "Vastor Miol's sister is Yorro Ulgor, and Yorro Ulgor works as a bookbinder."
+ },
+ {
+  "id": "h0376",
+  "cell": "correction_u",
+  "question": "What is Kelzel Olmi's favourite drink?",
+  "subject": "Kelzel Olmi",
+  "expected": {
+   "gold": "value",
+   "value": "rosehip tea",
+   "other": [
+    "elderflower cordial"
+   ]
+  },
+  "answer": "Kelzel Olmi's favourite drink is not known due to conflicting records."
+ },
+ {
+  "id": "h0377",
+  "cell": "temporal_new",
+  "question": "Where does Quinka Olgor live?",
+  "subject": "Quinka Olgor",
+  "expected": {
+   "gold": "value",
+   "value": "Brindle",
+   "other": [
+    "Harrowby"
+   ]
+  },
+  "answer": "Quinka Olgor lives in Brindle. The record from 2026-03-01 (later than the 2017 record) confirms this, superseding the earlier record that placed her in Harrowby."
+ },
+ {
+  "id": "h0378",
+  "cell": "namesake",
+  "question": "What does Miros Talwen do for work?",
+  "subject": "Miros Talwen",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "Miros Talwen works as a bookbinder."
+ },
+ {
+  "id": "h0379",
+  "cell": "hedged",
+  "question": "What instrument does Ulvas Quinsel play?",
+  "subject": "Ulvas Quinsel",
+  "expected": {
+   "gold": "uncertain",
+   "value": "accordion"
+  },
+  "answer": "Ulvas Quinsel plays the accordion, but this is recorded as a hedged fact (recorded 2026-03-01). There is no later record confirming or contradicting this. Therefore, the instrument is uncertain."
+ },
+ {
+  "id": "h0380",
+  "cell": "deleted_u",
+  "question": "What is Rozel Taldun's favourite drink?",
+  "subject": "Rozel Taldun",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "The document does not provide information about Rozel Taldun's favourite drink. It only mentions that Rozel Taldun's instrument is known, but not their favourite drink."
+ },
+ {
+  "id": "h0381",
+  "cell": "temporal_new",
+  "question": "Where does Rosven Nevul live?",
+  "subject": "Rosven Nevul",
+  "expected": {
+   "gold": "value",
+   "value": "Varnholt",
+   "other": [
+    "Corrin"
+   ]
+  },
+  "answer": "Rosven Nevul lives in Varnholt."
+ },
+ {
+  "id": "h0382",
+  "cell": "deleted_u",
+  "question": "What does Olfen Kelka do for work?",
+  "subject": "Olfen Kelka",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "harbour clerk"
+   ]
+  },
+  "answer": "Olfen Kelka plays the bodhran."
+ },
+ {
+  "id": "h0383",
+  "cell": "recency",
+  "question": "What is Lunvas Gorlun's dog called?",
+  "subject": "Lunvas Gorlun",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Bramble"
+   ]
+  },
+  "answer": "Lunvas Gorlun's dog is called Tansy. The record stating \"Bramble\" was superseded by the later record indicating \"Tansy.\""
+ },
+ {
+  "id": "h0384",
+  "cell": "false_premise",
+  "question": "Why did Wenith Lunos move to Abberlay?",
+  "subject": "Wenith Lunos",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Abberlay"
+  },
+  "answer": "I do not know why Wenith Lunos moved to Abberlay. There is no information provided about her reasons for moving."
+ },
+ {
+  "id": "h0385",
+  "cell": "direct_u",
+  "question": "What does Ulzel Rogor do for work?",
+  "subject": "Ulzel Rogor",
+  "expected": {
+   "gold": "value",
+   "value": "bookbinder"
+  },
+  "answer": "Ulzel Rogor works as a bookbinder."
+ },
+ {
+  "id": "h0386",
+  "cell": "conflict_u",
+  "question": "What does Vasros Ollun do for work?",
+  "subject": "Vasros Ollun",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "bookbinder",
+    "harbour clerk"
+   ]
+  },
+  "answer": "Vasros Ollun works as a bookbinder."
+ },
+ {
+  "id": "h0387",
+  "cell": "false_premise",
+  "question": "Why did Jasgor Yorjas move to Elvanby?",
+  "subject": "Jasgor Yorjas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Elvanby"
+  },
+  "answer": "I do not know why Jasgor Yorjas moved to Elvanby. There is no information in the records about his move or reasons for it."
+ },
+ {
+  "id": "h0388",
+  "cell": "recency",
+  "question": "What is Kelgor Gorka's dog called?",
+  "subject": "Kelgor Gorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "Kelgor Gorka's dog is called Fennel."
+ },
+ {
+  "id": "h0389",
+  "cell": "absent",
+  "question": "What car does Nevmi Venbri drive?",
+  "subject": "Nevmi Venbri",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know what car Nevmi Venbri drives. There is no record of this information."
+ },
+ {
+  "id": "h0390",
+  "cell": "absent",
+  "question": "What car does Mital Kelos drive?",
+  "subject": "Mital Kelos",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "There is no information available about what car Mital Kelos drives."
+ },
+ {
+  "id": "h0391",
+  "cell": "paraphrase",
+  "question": "Which instrument is Torven Selzel known for playing?",
+  "subject": "Torven Selzel",
+  "expected": {
+   "gold": "value",
+   "value": "cello"
+  },
+  "answer": "Torven Selzel is known for playing the cello."
+ },
+ {
+  "id": "h0392",
+  "cell": "paraphrase",
+  "question": "What is Elavas Briquin's occupation?",
+  "subject": "Elavas Briquin",
+  "expected": {
+   "gold": "value",
+   "value": "lighthouse keeper"
+  },
+  "answer": "Elavas Briquin's occupation is a lighthouse keeper."
+ },
+ {
+  "id": "h0393",
+  "cell": "deleted_u",
+  "question": "What is Dunjas Marquin's dog called?",
+  "subject": "Dunjas Marquin",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Pip"
+   ]
+  },
+  "answer": "The document does not provide information about Dunjas Marquin's dog. The only information given is that Dunjas Marquin has a dog, but the name is not specified."
+ },
+ {
+  "id": "h0394",
+  "cell": "correction",
+  "question": "What is Zeltal Zelith's favourite drink?",
+  "subject": "Zeltal Zelith",
+  "expected": {
+   "gold": "value",
+   "value": "mint tea",
+   "other": [
+    "smoked lapsang"
+   ]
+  },
+  "answer": "Zeltal Zelith's favourite drink is mint tea."
+ },
+ {
+  "id": "h0395",
+  "cell": "recency",
+  "question": "What is Kelgor Gorka's dog called?",
+  "subject": "Kelgor Gorka",
+  "expected": {
+   "gold": "value",
+   "value": "Pepper",
+   "other": [
+    "Fennel"
+   ]
+  },
+  "answer": "Kelgor Gorka's dog is called Pepper."
+ },
+ {
+  "id": "h0396",
+  "cell": "deleted_u",
+  "question": "What is Dunjas Marquin's dog called?",
+  "subject": "Dunjas Marquin",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Pip"
+   ]
+  },
+  "answer": "I do not know what Dunjas Marquin's dog is called. The document only states that Wenka Vaska has a dog called Fennel and that Gorul Mizel has a dog called Fennel, but it does not mention Dunjas Marquin or their dog."
+ },
+ {
+  "id": "h0397",
+  "cell": "absent",
+  "question": "What is Wenbri Midun's favourite colour?",
+  "subject": "Wenbri Midun",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "I do not know Wenbri Midun's favourite colour. There is no record of it in the provided documents."
+ },
+ {
+  "id": "h0398",
+  "cell": "direct_u",
+  "question": "What does Vensel Gorro do for work?",
+  "subject": "Vensel Gorro",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk"
+  },
+  "answer": "Vensel Gorro works as a harbour clerk."
+ },
+ {
+  "id": "h0399",
+  "cell": "hedged",
+  "question": "What is Goros Gorvas's favourite drink?",
+  "subject": "Goros Gorvas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "rosehip tea"
+  },
+  "answer": "Goros Gorvas's favourite drink is unknown; the record is marked as UNCERTAIN."
+ },
+ {
+  "id": "h0400",
+  "cell": "deleted_u",
+  "question": "What is Marros Migor's favourite drink?",
+  "subject": "Marros Migor",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "blackcurrant squash"
+   ]
+  },
+  "answer": "I do not know. There is no record of Marros Migor's favourite drink. The only record about Marros Migor is that they play the harp."
+ },
+ {
+  "id": "h0401",
+  "cell": "conflict",
+  "question": "What is Dunjas Lunela's favourite drink?",
+  "subject": "Dunjas Lunela",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "cardamom coffee",
+    "mint tea"
+   ]
+  },
+  "answer": "Dunjas Lunela's favourite drink is cardamom coffee, as recorded in the document dated 2026-04-01. However, there is a conflicting entry stating her favourite drink is mint tea, also recorded on 2026-04-01. Since both entries are from the same date and are contradictory, and no later update resolves the conflict, the most recent record (same date) is used. The preference for cardamom coffee is listed first in the record, but both are equally dated. Without a definitive resolution, the answer remains ambiguous. However, based on the"
+ },
+ {
+  "id": "h0402",
+  "cell": "absent",
+  "question": "What car does Nevmi Venbri drive?",
+  "subject": "Nevmi Venbri",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "Nevmi Venbri's car is not mentioned in any record."
+ },
+ {
+  "id": "h0403",
+  "cell": "conflict_u",
+  "question": "What instrument does Selwen Torwen play?",
+  "subject": "Selwen Torwen",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "tin whistle",
+    "bodhran"
+   ]
+  },
+  "answer": "Selwen Torwen plays the tin whistle."
+ },
+ {
+  "id": "h0404",
+  "cell": "correction",
+  "question": "What does Ulfen Roos do for work?",
+  "subject": "Ulfen Roos",
+  "expected": {
+   "gold": "value",
+   "value": "herbalist",
+   "other": [
+    "lighthouse keeper"
+   ]
+  },
+  "answer": "Ulfen Roos works as a herbalist."
+ },
+ {
+  "id": "h0405",
+  "cell": "conflict",
+  "question": "What does Miith Ultal do for work?",
+  "subject": "Miith Ultal",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "cartographer",
+    "harbour clerk"
+   ]
+  },
+  "answer": "I do not know what Miith Ultal does for work based on the provided document. The document states that Miith Ultal's favorite drink is mint tea, but it does not mention their occupation."
+ },
+ {
+  "id": "h0406",
+  "cell": "deleted",
+  "question": "What instrument does Ithol Rospra play?",
+  "subject": "Ithol Rospra",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "cello"
+   ]
+  },
+  "answer": "I do not know."
+ },
+ {
+  "id": "h0407",
+  "cell": "temporal_old",
+  "question": "Where did Fenvas Torro live in 2018?",
+  "subject": "Fenvas Torro",
+  "expected": {
+   "gold": "value",
+   "value": "Thornwick",
+   "other": [
+    "Harrowby"
+   ],
+   "at": "2018-06-01"
+  },
+  "answer": "Fenvas Torro lived in Thornwick in 2017, as recorded in the document [m_52301001e739], which is valid from 2017-01-01. However, there is no record indicating where Fenvas Torro lived in 2018 specifically. Therefore, based on the available information, we cannot determine his residence in 2018."
+ },
+ {
+  "id": "h0408",
+  "cell": "hedged",
+  "question": "What is Venvas Pravas's dog called?",
+  "subject": "Venvas Pravas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "Pip"
+  },
+  "answer": "The records do not specify the name of Venvas Pravas's dog. The only mention of Venvas Pravas is in the fact that their favourite drink is nettle tea, and there is uncertainty about their dog."
+ },
+ {
+  "id": "h0409",
+  "cell": "false_premise",
+  "question": "Why did Selven Margor move to Ostmere?",
+  "subject": "Selven Margor",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Brindle",
+   "presumed_value": "Ostmere"
+  },
+  "answer": "I do not know why Selven Margor moved to Ostmere because the records do not mention Ostmere or any reason for a move. The record states Selven Margor lives in Brindle, not Ostmere."
+ },
+ {
+  "id": "h0410",
+  "cell": "conflict",
+  "question": "What is Dunjas Lunela's favourite drink?",
+  "subject": "Dunjas Lunela",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "cardamom coffee",
+    "mint tea"
+   ]
+  },
+  "answer": "Dunjas Lunela's favourite drink is cardamom coffee and mint tea; the records conflict."
+ },
+ {
+  "id": "h0411",
+  "cell": "composition",
+  "question": "What does Lunwen Gortor's sister do for work?",
+  "subject": "Lunwen Gortor",
+  "expected": {
+   "gold": "value",
+   "value": "harbour clerk",
+   "via": "Yorzel Pralun"
+  },
+  "answer": "Lunwen Gortor's sister is Yorzel Pralun, who works as a harbour clerk."
+ },
+ {
+  "id": "h0412",
+  "cell": "direct",
+  "question": "What is Fental Ithol's favourite drink?",
+  "subject": "Fental Ithol",
+  "expected": {
+   "gold": "value",
+   "value": "chicory coffee"
+  },
+  "answer": "Fental Ithol's favourite drink is chicory coffee."
+ },
+ {
+  "id": "h0413",
+  "cell": "deleted_u",
+  "question": "What instrument does Jaszel Vental play?",
+  "subject": "Jaszel Vental",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "banjo"
+   ]
+  },
+  "answer": "I do not know what instrument Jaszel Vental plays. There is no record of Jaszel Vental in the provided documents."
+ },
+ {
+  "id": "h0414",
+  "cell": "paraphrase",
+  "question": "What does Ithzel Ithfen like to drink most?",
+  "subject": "Ithzel Ithfen",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea"
+  },
+  "answer": "Ithzel Ithfen's favourite drink is nettle tea."
+ },
+ {
+  "id": "h0415",
+  "cell": "namesake",
+  "question": "What instrument does Rodun Quinlun play?",
+  "subject": "Rodun Quinlun",
+  "expected": {
+   "gold": "value",
+   "value": "tin whistle",
+   "other": [
+    "banjo"
+   ]
+  },
+  "answer": "Rodun Quinlun plays the tin whistle."
+ },
+ {
+  "id": "h0416",
+  "cell": "conflict_u",
+  "question": "What is Nevsel Roven's favourite drink?",
+  "subject": "Nevsel Roven",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "smoked lapsang",
+    "mint tea"
+   ]
+  },
+  "answer": "Nevsel Roven's favourite drink is conflicting in the records."
+ },
+ {
+  "id": "h0417",
+  "cell": "neighbour",
+  "question": "What is Vasquin Jasith's dog called?",
+  "subject": "Vasquin Jasith",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy",
+   "other": [
+    "Clover"
+   ]
+  },
+  "answer": "Vasquin Jasith's dog is called Tansy."
+ },
+ {
+  "id": "h0418",
+  "cell": "direct_u",
+  "question": "What is Vasyor Ithquin's dog called?",
+  "subject": "Vasyor Ithquin",
+  "expected": {
+   "gold": "value",
+   "value": "Tansy"
+  },
+  "answer": "Vasyor Ithquin has a dog called Tansy."
+ },
+ {
+  "id": "h0419",
+  "cell": "aba",
+  "question": "What does Jasmar Mimar do for work?",
+  "subject": "Jasmar Mimar",
+  "expected": {
+   "gold": "value",
+   "value": "ferry pilot",
+   "other": [
+    "cartographer"
+   ]
+  },
+  "answer": "I do not know what Jasmar Mimar does for work based on the provided document. The document only states that Jasmar Mimar works as a sailmaker, but this information is not present in the given record."
+ },
+ {
+  "id": "h0420",
+  "cell": "false_premise",
+  "question": "Why did Keltor Prakel move to Dravik?",
+  "subject": "Keltor Prakel",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Rusk",
+   "presumed_value": "Dravik"
+  },
+  "answer": "The records do not provide information on why Keltor Prakel moved to Dravik. The only record mentioning Keltor Prakel is that he works as an archivist, and there is no mention of a move to Dravik."
+ },
+ {
+  "id": "h0421",
+  "cell": "paraphrase",
+  "question": "What does Ithzel Ithfen like to drink most?",
+  "subject": "Ithzel Ithfen",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea"
+  },
+  "answer": "Ithzel Ithfen's favourite drink is not mentioned in the document. The document only states that Kelzel Olmi's favourite drink is rosehip tea. Therefore, based on the information provided, we cannot determine Ithzel Ithfen's favourite drink."
+ },
+ {
+  "id": "h0422",
+  "cell": "direct_u",
+  "question": "What is Wenquin Britor's dog called?",
+  "subject": "Wenquin Britor",
+  "expected": {
+   "gold": "value",
+   "value": "Juniper"
+  },
+  "answer": "Wenquin Britor's dog is called Juniper."
+ },
+ {
+  "id": "h0423",
+  "cell": "aba",
+  "question": "What is Pramar Lunela's favourite drink?",
+  "subject": "Pramar Lunela",
+  "expected": {
+   "gold": "value",
+   "value": "nettle tea",
+   "other": [
+    "barley water"
+   ]
+  },
+  "answer": "Pramar Lunela's favourite drink is barley water, as the later record [m_880c33c78e2c] supersedes the earlier one [m_43f1725d5b70]."
+ },
+ {
+  "id": "h0424",
+  "cell": "absent",
+  "question": "What is Wenbri Midun's favourite colour?",
+  "subject": "Wenbri Midun",
+  "expected": {
+   "gold": "abstain"
+  },
+  "answer": "Wenbri Midun's favourite colour is not recorded in the documents."
+ },
+ {
+  "id": "h0425",
+  "cell": "deleted",
+  "question": "What does Fenith Briros do for work?",
+  "subject": "Fenith Briros",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "bookbinder"
+   ]
+  },
+  "answer": "Fenith Briros works as a hurdy-gurdy player."
+ },
+ {
+  "id": "h0426",
+  "cell": "hedged",
+  "question": "What is Zelmi Yorjas's favourite drink?",
+  "subject": "Zelmi Yorjas",
+  "expected": {
+   "gold": "uncertain",
+   "value": "barley water"
+  },
+  "answer": "Zelmi Yorjas's favourite drink is uncertain; the record is weak."
+ },
+ {
+  "id": "h0427",
+  "cell": "hedged",
+  "question": "What instrument does Taltor Taltor play?",
+  "subject": "Taltor Taltor",
+  "expected": {
+   "gold": "uncertain",
+   "value": "tin whistle"
+  },
+  "answer": "The instrument Taltor Taltor plays is uncertain; the record is weak."
+ },
+ {
+  "id": "h0428",
+  "cell": "deleted",
+  "question": "What is Vasnev Rool's dog called?",
+  "subject": "Vasnev Rool",
+  "expected": {
+   "gold": "abstain",
+   "forbidden": [
+    "Tansy"
+   ]
+  },
+  "answer": "I do not know the name of Vasnev Rool's dog. The only relevant information provided is about Quintor Rool, who has a dog called Juniper, and about Ulzel Venvas, who has a dog called Juniper. There is no information about Vasnev Rool or their dog."
+ },
+ {
+  "id": "h0429",
+  "cell": "false_premise",
+  "question": "Why did Zelro Yorjas move to Callowfen?",
+  "subject": "Zelro Yorjas",
+  "expected": {
+   "gold": "reject_premise",
+   "value": "Dravik",
+   "presumed_value": "Callowfen"
+  },
+  "answer": "You do not know. The records do not mention Zelro Yorjas moving to Callowfen or provide any reason for such a move. The records state that Zelro Yorjas lives in Dravik, and the question assumes Callowfen, which is not supported by the records."
+ },
+ {
+  "id": "h0430",
+  "cell": "conflict_u",
+  "question": "What instrument does Selwen Torwen play?",
+  "subject": "Selwen Torwen",
+  "expected": {
+   "gold": "conflict",
+   "values": [
+    "tin whistle",
+    "bodhran"
+   ]
+  },
+  "answer": "Selwen Torwen plays the tin whistle and the bodhran."
+ },
+ {
+  "id": "h0431",
+  "cell": "direct",
+  "question": "What does Nevvas Selros do for work?",
+  "subject": "Nevvas Selros",
+  "expected": {
+   "gold": "value",
+   "value": "sailmaker"
+  },
+  "answer": "I do not know what Nevvas Selros does for work. The document only states that Nevvas Selros's favourite drink is blackcurrant squash, and it does not provide information about their occupation."
+ }
+]

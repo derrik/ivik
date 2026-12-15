@@ -58,6 +58,24 @@ so the fresh held-out suite is the real test
 abstentions on unkeyed composition questions, and a premise affirmed
 only through "there".
 
+**Alpha.1 steps 4–5 (reader ablations, fresh held-out suite).**
+- **Where it is written up.** Development results are in
+  `research/probes-heldout/ABLATE.md`; the preregistered test is in
+  `research/probes-alpha1/RESULTS.md`.
+- **Value ledger plus rules.** Putting the contract's assessment, with
+  values, plus terse rules into the live prompt raised c2 from 108 to
+  171/190 and text from 155 to 188/190. But under it, c2 is not
+  distinguished from the untrained control. It lets the reader phrase
+  the contract's answer; it does not show that compiled memory is read.
+- **Roles-only ledger.** It raised c2 by 8.9 points, but broke text on
+  A→B→A (0/10).
+- **Not wired into the service.** `ledger.py` and the `preamble` hook
+  are used only by `research/ablate.py`. Whether to make a ledger the
+  default (perhaps as an evidence-mode `summary` or a routed mode) is
+  an open decision.
+- **Still weak:** verification on unkeyed questions, and the text − c2
+  gap without values in the prompt (22–25 points).
+
 ### Retrieval and structure
 - **Retrieval is lexical.** It uses BM25, light stemming and one-hop
   subject links. It has been tested only on stores of about 50–60

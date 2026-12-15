@@ -35,6 +35,12 @@ decoding.
 >   temporal_old 10/10, not 5.
 > - **The tables below are kept as the frozen scorer produced them.**
 
+> **Alpha.1 follow-up.** Reader ablations and a preregistered fresh
+> held-out suite (190 items, 19 cells, scorer v2.2 validated on 432
+> blind hand labels at 97.5%). See `research/probes-heldout/ABLATE.md`
+> and `research/probes-alpha1/RESULTS.md`. The frozen results below
+> are unchanged.
+
 ## What was run
 
 - **Run.** 2026-12-13 23:55 to 2026-12-14 00:50 PST on weaver, 4 threads, no GPU.

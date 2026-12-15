@@ -1,0 +1,70 @@
+{
+ "hand_correct": {
+  "base/c2": "28/48",
+  "base/text": "39/48",
+  "base/untrained": "16/48",
+  "ledger_r/c2": "29/48",
+  "ledger_r/text": "43/48",
+  "ledger_r/untrained": "20/48",
+  "ledger_v+rules/c2": "43/48",
+  "ledger_v+rules/text": "48/48",
+  "ledger_v+rules/untrained": "43/48"
+ },
+ "comparisons": {
+  "ledger_v+rules/text vs base/text": {
+   "hand": "48/48 vs 39/48",
+   "difference": 0.188,
+   "fisher_p": 0.0026,
+   "paired_common_items": 11,
+   "paired_only": [
+    1,
+    0
+   ],
+   "paired_mcnemar_p": 1.0
+  },
+  "ledger_r/text vs base/text": {
+   "hand": "43/48 vs 39/48",
+   "difference": 0.083,
+   "fisher_p": 0.3864,
+   "paired_common_items": 10,
+   "paired_only": [
+    0,
+    2
+   ],
+   "paired_mcnemar_p": 0.5
+  },
+  "base/text vs base/c2": {
+   "hand": "39/48 vs 28/48",
+   "difference": 0.229,
+   "fisher_p": 0.0253,
+   "paired_common_items": 13,
+   "paired_only": [
+    4,
+    0
+   ],
+   "paired_mcnemar_p": 0.125
+  },
+  "ledger_r/c2 vs ledger_r/untrained": {
+   "hand": "29/48 vs 20/48",
+   "difference": 0.187,
+   "fisher_p": 0.1019,
+   "paired_common_items": 11,
+   "paired_only": [
+    1,
+    1
+   ],
+   "paired_mcnemar_p": 1.0
+  },
+  "ledger_r/untrained vs base/untrained": {
+   "hand": "20/48 vs 16/48",
+   "difference": 0.083,
+   "fisher_p": 0.5274,
+   "paired_common_items": 10,
+   "paired_only": [
+    1,
+    0
+   ],
+   "paired_mcnemar_p": 1.0
+  }
+ }
+}

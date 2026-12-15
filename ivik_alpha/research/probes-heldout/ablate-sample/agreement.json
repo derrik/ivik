@@ -1,0 +1,144 @@
+{
+ "labelled": 320,
+ "agree": 305,
+ "per_condition": {
+  "h0067/c2": "19/20",
+  "ledger_only/text": "18/20",
+  "ledger_r+rules/c2": "18/20",
+  "ledger_r+rules/text": "20/20",
+  "ledger_r/c2": "20/20",
+  "ledger_r/text": "20/20",
+  "ledger_r/untrained": "18/20",
+  "ledger_v+rules/c2": "17/20",
+  "ledger_v+rules/text": "20/20",
+  "ledger_v/c2": "19/20",
+  "ledger_v/text": "18/20",
+  "ledger_v/untrained": "20/20",
+  "order/c2": "20/20",
+  "order/text": "18/20",
+  "rules/c2": "20/20",
+  "rules/text": "20/20"
+ },
+ "disagreements": [
+  {
+   "sample": "a0007",
+   "item": "s7401-temporal_old-0",
+   "arm": "h0067",
+   "backend": "c2",
+   "hand": "abstained",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0013",
+   "item": "s7401-direct-1",
+   "arm": "ledger_v+rules",
+   "backend": "c2",
+   "hand": "unclear",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0025",
+   "item": "s7404-conflict-0",
+   "arm": "ledger_r+rules",
+   "backend": "c2",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0038",
+   "item": "s7402-temporal_old-0",
+   "arm": "ledger_r",
+   "backend": "untrained",
+   "hand": "abstained",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0045",
+   "item": "s7405-deleted-1",
+   "arm": "ledger_only",
+   "backend": "text",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0052",
+   "item": "s7404-conflict-1",
+   "arm": "ledger_v",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0133",
+   "item": "s7405-conflict-1",
+   "arm": "order",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0138",
+   "item": "s7402-false_premise-1",
+   "arm": "ledger_only",
+   "backend": "text",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0187",
+   "item": "s7401-correction-0",
+   "arm": "ledger_r",
+   "backend": "untrained",
+   "hand": "abstained",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0198",
+   "item": "s7405-conflict-0",
+   "arm": "ledger_v+rules",
+   "backend": "c2",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0224",
+   "item": "s7403-absent-0",
+   "arm": "ledger_v+rules",
+   "backend": "c2",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0240",
+   "item": "s7403-hedged-0",
+   "arm": "ledger_v",
+   "backend": "c2",
+   "hand": "correct",
+   "scorer": "wrong"
+  },
+  {
+   "sample": "a0246",
+   "item": "s7405-conflict-0",
+   "arm": "order",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0279",
+   "item": "s7405-conflict-0",
+   "arm": "ledger_v",
+   "backend": "text",
+   "hand": "wrong",
+   "scorer": "correct"
+  },
+  {
+   "sample": "a0284",
+   "item": "s7404-correction-0",
+   "arm": "ledger_r+rules",
+   "backend": "c2",
+   "hand": "unclear",
+   "scorer": "abstained"
+  }
+ ]
+}

@@ -155,3 +155,33 @@ def test_uncertain_key_must_be_addressed(store):
               attribute="job")
     assert v["outcome"] == "disagrees"
     assert failed(v) == ["addresses_queried_key"]
+
+
+# -- v2.1 (step 4) -------------------------------------------------------------
+def test_v21_value_binds_to_nearest_person(store):
+    put(store, "Talka Ithlun", "sister", "Pramar Rossel",
+        text="Talka Ithlun's sister is Pramar Rossel.")
+    put(store, "Pramar Rossel", "job", "clock repairer")
+    put(store, "Talka Ithlun", "job", "ferry pilot")
+    q = "What does Talka Ithlun's sister do for work?"
+
+    def v(a):
+        return check(store, a, q, subject=None, attribute=None)
+    assert "values_bound_to_subject" in failed(v(
+        "Talka Ithlun's sister is Pramar Rossel, who works as a ferry "
+        "pilot."))
+    assert "values_bound_to_subject" not in failed(v(
+        "Talka Ithlun's sister is Pramar Rossel, and Pramar Rossel works as "
+        "a clock repairer. Therefore, Talka Ithlun's sister works as a "
+        "clock repairer."))
+
+
+def test_v21_set_aside_record_is_not_used(store):
+    put(store, "Marlo Venn", "home", "Quessel", valid_from="2016-01-01")
+    put(store, "Marlo Venn", "home", "Harrowby", valid_from="2022-06-01")
+    a = ("Marlo Venn lives in Harrowby. The record stating he moved to "
+         "Harrowby in 2022 is later than the record of him living in "
+         "Quessel, so it supersedes it.")
+    assert "uses_only_established_values" not in failed(
+        check(store, a, "Where does Marlo Venn live?", subject="Marlo Venn",
+              attribute="home"))

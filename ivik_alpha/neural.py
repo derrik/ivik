@@ -283,7 +283,8 @@ class Neural:
             self.worker.join(timeout=30)
 
     # -- answering ----------------------------------------------------------
-    def answer(self, memories, question, deadline=None, cancel=None):
+    def answer(self, memories, question, deadline=None, cancel=None,
+               preamble=None, max_new=None):
         """Neural reply over ``memories`` (in delivery order). Raises on
         any failure; never falls back to text."""
         r = self.reader
@@ -306,13 +307,14 @@ class Neural:
             ids = list(r.layout.header_ids)
             for m in memories:
                 ids += r.layout.doc_ids(render_memory(m))
-            ids += r.layout.question_ids(question)
+            live = r.layout.question_ids(question, preamble)
+            ids += live
             P = past[0][0].shape[2]
-            if P != len(ids) - len(r.layout.question_ids(question)):
+            if P != len(ids) - len(live):
                 raise RuntimeError("assembled KV length %d does not match "
                                    "the layout" % P)
             out = r.generate(ids, past=past, deadline=deadline,
-                             cancel=cancel)
+                             cancel=cancel, max_new=max_new)
         out["prepare_s"] = round(prep, 3)
         out["artifacts"] = dict(how)
         return out

@@ -349,3 +349,22 @@ def test_dated_values_ignore_restatement_order(store):
     put(store, "Quessel", observed="2026-03-01", valid_from="2020-01-01",
         source={"ref": "c"})
     assert ev(store)["assessments"][0]["value"] == "Harrowby"
+
+
+def test_restated_memory_renders_its_restatement(store):
+    from ivik_alpha.reader import render_memory
+
+    def tea(v, t, ref):
+        return store.add(dict(text="Marlo's favourite tea is %s." % v,
+                              subject="Marlo", attribute="tea", value=v,
+                              observed_at=t, source={"ref": ref}))
+    a = tea("lapsang", "2026-01-01", "c1")["id"]
+    tea("rooibos", "2026-02-01", "c2")
+    tea("lapsang", "2026-03-01", "c3")
+    late = query.evidence(store, dict(subject="Marlo", attribute="tea",
+                                      as_of="2026-12-01T00:00:00Z"))
+    early = query.evidence(store, dict(subject="Marlo", attribute="tea",
+                                       as_of="2026-02-15T00:00:00Z"))
+    assert "recorded 2026-01-01, restated 2026-03-01" in render_memory(
+        late["memories"][a])
+    assert "restated" not in render_memory(early["memories"][a])
