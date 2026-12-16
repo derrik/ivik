@@ -1,0 +1,55 @@
+funes-memory: BM25
+  indexed 38703 messages of 139 sessions
+  11s
+sharegpt-en: BM25
+  indexed 6738 messages of 2000 sessions
+  31s
+sharegpt-zh: BM25
+  indexed 6738 messages of 2000 sessions
+  31s
+swe-chat-pt: BM25
+  indexed 38476 messages of 153 sessions
+  6s
+swe-chat-zh: BM25
+  indexed 103760 messages of 635 sessions
+  23s
+thomasmustier-pi-sessions: BM25
+  indexed 161048 messages of 715 sessions
+  84s
+funes-memory: BAAI/bge-reranker-v2-m3
+  2884s
+sharegpt-en: BAAI/bge-reranker-v2-m3
+  1204s
+sharegpt-zh: BAAI/bge-reranker-v2-m3
+  1197s
+swe-chat-pt: BAAI/bge-reranker-v2-m3
+  435s
+swe-chat-zh: BAAI/bge-reranker-v2-m3
+  1197s
+thomasmustier-pi-sessions: BAAI/bge-reranker-v2-m3
+  1200s
+	Command being timed: "uv run --python 3.11 --with sentence-transformers==6.3.0 --with transformers==5.25.1 baseline.py --out /home/derrik/.local/share/ivik-research/008/runs/official-baseline/hits"
+	User time (seconds): 56229.61
+	System time (seconds): 5355.95
+	Percent of CPU this job got: 729%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:20:47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4026740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 31149
+	Minor (reclaiming a frame) page faults: 4543007797
+	Voluntary context switches: 1338624
+	Involuntary context switches: 290077
+	Swaps: 0
+	File system inputs: 2481184
+	File system outputs: 16603776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0 8447s
+DONE
