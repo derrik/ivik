@@ -285,7 +285,7 @@ def cmd_lift(args, cfg, client):
 def cmd_query(args, cfg, client):
     body = {k: getattr(args, k) for k in (
         "question", "mode", "verify", "subject", "attribute", "presumed",
-        "as_of", "at", "limit") if getattr(args, k) is not None}
+        "as_of", "at", "limit", "assist") if getattr(args, k) is not None}
 
     def human(r):
         ev = r["evidence"]
@@ -306,6 +306,11 @@ def cmd_query(args, cfg, client):
                     print("      %-16s %s" % (role, ev["memories"][i]["text"]))
         for u in ev["unstructured"]:
             print("  evidence: %s" % ev["memories"][u["id"]]["text"])
+        if ev.get("summary", {}).get("queried_key_without_records"):
+            print("  (no records for the queried key)")
+        if r.get("assist"):
+            print("\nassist: %s. %s" % (r["assist"]["mode"],
+                                       r["assist"]["note"]))
         pairs = []
         if "reader" in r:
             pairs = [(r["reader"], r["verification"])]
@@ -445,6 +450,10 @@ def parser():
     p.add_argument("--mode", choices=("evidence", "text", "neural",
                                       "compare"))
     p.add_argument("--verify", choices=("none", "light", "contract"))
+    p.add_argument("--assist", choices=("none", "assessment"),
+                   help="reader modes only: give the reader the contract's "
+                        "assessment with values (labelled in the answer; "
+                        "not evidence of reading memory)")
     p.add_argument("--subject")
     p.add_argument("--attribute")
     p.add_argument("--presumed", help="value the question presupposes")

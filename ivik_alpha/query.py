@@ -22,6 +22,10 @@ from ivik_alpha.store import StoreError, norm, now, ts
 
 MODES = ("evidence", "text", "neural", "compare")
 VERIFY_LEVELS = ("none", "light", "contract")
+ASSISTS = ("none", "assessment")
+ASSIST_NOTE = ("the reader was given the contract's assessment, with values; "
+               "this answer rewords that assessment and is not evidence that "
+               "the reader (or neural memory) read the memories")
 _ID = re.compile(r"\bm_[0-9a-f]{12}\b")
 _ABSTAIN = re.compile(
     r"\b(do not know|don't know|not (?:mentioned|stated|specified|provided|"
@@ -99,7 +103,7 @@ def evidence(store, req, caps=epistemic.FULL):
             status = "false_premise"
     for a in assessments:
         a["score"] = None if a["score"] == float("inf") else round(a["score"], 3)
-    return {
+    ev = {
         "as_of": as_of, "at": at, "status": status,
         "query": {"subject": subject, "attribute": attribute,
                   "presumed": req.get("presumed")},
@@ -118,6 +122,9 @@ def evidence(store, req, caps=epistemic.FULL):
                                       if o <= as_of])}
             for i, m in by_id.items()},
     }
+    from ivik_alpha.ledger import summary
+    ev["summary"] = summary(ev)       # Alpha.1: deterministic, no reader
+    return ev
 
 
 def select_for_reader(ev, limit):
@@ -143,7 +150,7 @@ def select_for_reader(ev, limit):
 
 # -- reading an answer (verification v2) ----------------------------------------
 # v1 (the step-4 held-out run) is kept verbatim in research/verify_v1.py.
-VERIFY_VERSION = 2.1
+VERIFY_VERSION = 2.2
 _SENT = re.compile(r"(?<=[.!?;])\s+|\n+")
 _ANSWER_LINE = re.compile(r"\b(?:final answer|answer)\s*:\s*(.+)$", re.I)
 _CONCLUDE = re.compile(
@@ -169,6 +176,11 @@ _HEDGED = re.compile(r"\b(perhaps|possibly|probably|maybe|may|might|"
 _DISPUTE = re.compile(r"\b(conflict\w*|contradict\w*|disagree\w*|"
                       r"inconsistent|ambiguous|both|either|two (?:different )?"
                       r"(?:records|sources|statements|values))\b", re.I)
+_ACKNOWLEDGES = re.compile(        # v2.2: names the conflict as such
+    r"\b(conflict\w*|contradict\w*|inconsistent|disagree\w*|ambiguous|"
+    r"discrepan\w*|competing|unresolved|(?:unclear|not clear|cannot tell|"
+    r"can't tell) which|which (?:one|of the two) is (?:correct|current|"
+    r"true))\b", re.I)
 _RESIDES = re.compile(r"\b(lived|lives|living|moved|moving|relocated|"
                       r"settled)\b", re.I)
 _DENIES = re.compile(r"\b(not|no|never|without|why|nor)\b|n't\b", re.I)
@@ -427,6 +439,10 @@ def verify(level, answer, cited, abstained, delivered, ev, as_of):
                         len(cpick) == 1 and
                         not _DISPUTE.search(ra["conclusion_text"])),
                     key=key, candidates=a.get("candidates"))
+                if len(picked) >= 2:   # v2.2: both stated, conflict unnamed
+                    add("conflict_acknowledged", any(
+                        _ACKNOWLEDGES.search(sents[j]) for j in idx),
+                        key=key, candidates=a.get("candidates"))
             bad = {r: sorted(v) for r, v in used.items()
                    if r not in ("established", "conflicting")}
             cbad = {r: sorted(v) for r, v in cused.items()
@@ -586,21 +602,29 @@ def _values_mentioned(answer, ev, delivered):
 
 
 def _deliver(kind, reader, neural, ev, ids, withheld, q, cfg, level,
-             cancel=None):
+             cancel=None, assist="none"):
     """One reader pass (text or neural) over the same selection.
     ``cancel`` stops generation early (a delivered memory was deleted)."""
     deadline = time.monotonic() + cfg["request_timeout_s"]
     mems = [ev["memories"][i] for i in ids]
+    pre = None
+    if assist == "assessment":            # explicit, labelled (Alpha.1)
+        from ivik_alpha import ledger
+        pre = "\n\n".join(x for x in (ledger.ledger(ev, ids, values=True),
+                                       ledger.RULES) if x)
     with tel.span("reader." + kind, backend=kind,
+                  assisted=assist != "none",
                   **{"memories.delivered": len(ids),
                      "memories.withheld": len(withheld)}) as sp:
         if kind == "text":
             from ivik_alpha.reader import render_memory
             with reader.turn():
                 gen = reader.answer_text([render_memory(m) for m in mems],
-                                         q, deadline, cancel=cancel)
+                                         q, deadline, cancel=cancel,
+                                         **({"preamble": pre} if pre else {}))
         else:
-            gen = neural.answer(mems, q, deadline, cancel=cancel)
+            gen = neural.answer(mems, q, deadline, cancel=cancel,
+                                **({"preamble": pre} if pre else {}))
         body, cited, abstained = parse_answer(gen["text"], ev, ids)
         sp.set(abstained=abstained, truncated=gen["truncated"],
                timed_out=gen["timed_out"], ttft_s=gen["ttft_s"],
@@ -619,6 +643,9 @@ def _deliver(kind, reader, neural, ev, ids, withheld, q, cfg, level,
           **{k: gen[k] for k in ("ttft_s", "total_s", "new_tokens",
                                  "tok_per_s", "prompt_tokens", "timed_out",
                                  "truncated")}}
+    if assist != "none":
+        rd["assist"] = assist
+        rd["assist_note"] = ASSIST_NOTE
     if kind == "neural":
         rd["prepare_s"] = gen["prepare_s"]
         rd["artifacts"] = gen["artifacts"]
@@ -661,6 +688,13 @@ def run(store, reader, cfg, req, neural=None):
     if mode not in MODES:
         raise StoreError("mode must be one of %s" % ", ".join(MODES))
     level = req.get("verify") or "contract"
+    assist = req.get("assist") or "none"
+    if assist not in ASSISTS:
+        raise StoreError("assist must be one of %s" % ", ".join(ASSISTS))
+    if assist != "none" and mode == "evidence":
+        raise StoreError("assist applies to reader modes; evidence mode "
+                         "already returns the assessment as "
+                         "evidence.summary")
     if level not in VERIFY_LEVELS:
         raise StoreError("verify must be one of %s" % ", ".join(VERIFY_LEVELS))
     t0 = time.perf_counter()
@@ -692,6 +726,8 @@ def run(store, reader, cfg, req, neural=None):
         tel.count("query_status", mode=mode, status=ev["status"])
         out = {"mode": mode, "status": ev["status"], "evidence": ev,
                "generation": store.generation()}
+        if assist != "none":
+            out["assist"] = {"mode": assist, "note": ASSIST_NOTE}
         if any(not v for v in caps.values()):
             out["disabled_capabilities"] = [c for c, v in caps.items()
                                             if not v]
@@ -710,7 +746,7 @@ def run(store, reader, cfg, req, neural=None):
             for kind in kinds:
                 runs[kind] = _deliver(kind, reader, neural, ev, ids,
                                       withheld, q, cfg, level,
-                                      cancel=w.event)
+                                      cancel=w.event, assist=assist)
             gone = w.hit(ids)
             if gone:
                 runs = {k: _invalidate(k, rd, v, level)

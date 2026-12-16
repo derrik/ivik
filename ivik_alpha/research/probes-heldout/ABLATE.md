@@ -109,3 +109,20 @@ both conflict values without saying they conflict 10 times. With
   had 103, so this is not a tie.
 - **Candidate 2: `ledger_r`.** It is the best arm without values in
   the prompt (c2 74, ahead of `order` and `ledger_r+rules` at 71).
+
+## Strict conflict rescoring (2026-12-15; secondary)
+
+`ablate-strict.json` (scorer v2.3, verification v2.2). Results that do
+not change are omitted. Correct out of 110, lenient → strict:
+
+| arm | text | c2 | untrained |
+|---|---|---|---|
+| base | 95 → 91 | | |
+| `ledger_v` | 110 → **100** (conflict 0/10) | 103 → 98 | 101 → 100 |
+| `ledger_only` | 104 → 98 | | |
+| `order` | 104 → 97 | | |
+
+`ledger_v+rules`, `ledger_r`, `ledger_r+rules` and `rules` are
+unchanged. The rules are what make the value-ledger reader name
+conflicts. Under strict scoring, the step-4 selection would still have
+chosen `ledger_v+rules` (c2 104 vs `ledger_v` 98).

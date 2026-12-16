@@ -67,6 +67,11 @@ httpx client is instrumented, appears inside Lisa's trace.
 A query whose answer is withheld because a delivered memory was deleted
 logs `query invalidated by deletion` (`mode`, `deleted` count). Its
 `generate` span carries `cancelled=true`.
+
+Reader spans carry `assisted` (true when the request used
+`assist: "assessment"`). `conflict_acknowledged` (verification v2.2) is
+one of the `check` label values of
+`ivik_alpha_verification_failed_checks_total`.
 | `ivik_alpha_compile_duration_seconds` (histogram) | `trigger` |
 | `ivik_alpha_compile_jobs_total` | `outcome` (done, retry, failed) |
 | `ivik_alpha_artifact_fetches_total` | `source` (ram, disk, compiled) |

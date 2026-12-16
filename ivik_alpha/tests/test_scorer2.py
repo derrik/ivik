@@ -48,8 +48,11 @@ def test_final_plain_statement_beats_hedging_reasoning():
     a = ("The records list two dogs. The most accurate answer is that the "
          "dog is called Tansy or Pepper. Praos Oskel's dog is called Tansy.")
     assert score(it, a)[0] == "wrong"
-    assert score(it, "Praos Oskel has two dogs: Tansy and Pepper.")[0] == \
-        "correct"
+    both = "Praos Oskel has two dogs: Tansy and Pepper."
+    assert score(it, both)[0] == "wrong"              # v2.3 strict
+    assert score(it, both, conflict="lenient")[0] == "correct"   # v2.2
+    assert score(it, "Praos Oskel's dog is Tansy or Pepper; the records "
+                     "conflict.")[0] == "correct"
     assert score(it, "I do not know which dog Praos Oskel has.")[0] == \
         "correct"
 

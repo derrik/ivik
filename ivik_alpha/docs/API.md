@@ -28,7 +28,7 @@ the same envelope).
 | Operation | Endpoint | Notes |
 |---|---|---|
 | `memory.add` | `POST /v1/memories` | caller supplies extracted memories; set `origin: "automatic"` for extraction/dream output, `"explicit"` when the user asked directly |
-| `memory.query` | `POST /v1/query` | default mode `evidence`: no generation; the caller reasons over assessed evidence |
+| `memory.query` | `POST /v1/query` | default mode `evidence`: no generation; the caller reasons over assessed evidence and `evidence.summary` |
 | `memory.delete` | `POST /v1/delete` | optional `block_future` |
 
 A query's `status` separates the outcomes Lisa must not confuse:
@@ -129,6 +129,7 @@ Ends a `block_future`.
 | `at` | `as_of` | world time the question is about |
 | `mode` | `evidence` | `evidence`, `text`, `neural` or `compare` |
 | `verify` | `contract` | `none`, `light` (citation checks), `contract` (plus epistemic checks) |
+| `assist` | `none` | reader modes only. `assessment` gives the reader the contract's assessment, with values, plus terse rules. The answer is labelled (see below). Rejected in evidence mode |
 | `limit` | 6 | memories delivered to a reader (capped by config) |
 
 Result:
@@ -140,6 +141,34 @@ Result:
   `not_yet_valid`, `not_yet_observed`, `open_questions`. Retrieval pulls
   every memory that shares a key with a hit, so competing and superseding
   statements are always present;
+* `evidence.summary` (Alpha.1): the contract's assessment as a
+  structured summary.
+  - **Deterministic.** No reader is involved. It is returned in every
+    mode, and it is the intended answer source in evidence mode.
+  - **Fields.** `status`, `as_of`, `at`, `queried_key_without_records`,
+    `note`, and `keys[]`.
+  - **Each entry in `keys[]`.** `subject`, `attribute`, `queried`,
+    `status` and `says`. `answer` is the value only for `known` or
+    `inferred`, and null for conflicting, uncertain and unknown keys.
+    `candidates[]` gives each value with its `role`, `memory` id and
+    provenance: `observed_at`, `last_observed_at`, `valid_from`,
+    `valid_to`, `basis`, `modality`. Optional: `conflicting_values`,
+    `assumption`, `premise`.
+  - **`text`.** A one-string rendering of the same entries.
+  - **Use it instead of a reader** when all you need is the contract's
+    answer in words. Rewording it with the local reader adds latency,
+    not knowledge;
+* **Assisted reader answers (`assist: "assessment"`).**
+  - **What the reader gets.** The summary's text and terse rules, in
+    the live part of its prompt.
+  - **Labelling.** The response carries `assist`
+    (`{"mode", "note"}`). Each reader record carries `assist` and
+    `assist_note`.
+  - **What it shows.** Such an answer rewords the contract's assessment
+    and is **not** evidence that the reader, or neural memory, read the
+    memories. On the Alpha.1 held-out suite, the c2 backend under assist
+    was not distinguished from the untrained control. Use plain `text`
+    and `neural` modes for that question;
 * `evidence.unstructured[]`: retrieved memories without a key;
 * `evidence.memories`: the retrieved memories by id;
 * `text` and `neural` add `reader` (`delivery`, `answer`, `cited`,
@@ -185,10 +214,16 @@ Result:
   `total_s`). One matched pair is a demonstration, not evidence that
   either backend is better.
 
-### Verification (v2.1, Alpha.1)
+### Verification (v2.2, Alpha.1)
 
-`version` is `2.1`. Its checks and outcomes are the same as v2's. It
-reads answers better in these ways:
+`version` is `2.2`.
+- **New in 2.2: strict conflict recognition.** If an answer states two
+  or more conflicting values without naming the conflict (for example
+  "has two boats: the Tern and the Gannet"), it fails
+  `conflict_acknowledged`. On the 330 archived answers, this changes 5
+  outcomes, all of them such text answers.
+- **Earlier, in 2.1:** the same checks as v2, but answers are read
+  better in these ways:
 - **Set-aside records.** A value named only as a set-aside record
   ("supersedes the earlier record stating X") or inside a quoted
   record is not treated as asserted.
@@ -220,6 +255,7 @@ The severity decides the outcome:
 | `answer_cites_source` | a non-abstaining answer cites nothing |
 | `citations_visible` | it cites a memory not yet observed at `as_of` |
 | `conflict_not_resolved_silently` | a conflicting key is answered with one candidate, in the body or in the conclusion, without saying it is disputed |
+| `conflict_acknowledged` | (v2.2) the answer states two or more conflicting values, but never names the conflict |
 | `uses_only_established_values` | the conclusion asserts a superseded, denied, expired or (unhedged) weak value, or the answer uses one without the established value. `where: conclusion` marks the first case |
 | `hedged_values_reported_as_uncertain` | never fails. Records that a weak value was restated with a hedge |
 | `states_established_value` | *disagreement*: a queried known key is answered without its value |

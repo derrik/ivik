@@ -69,12 +69,37 @@ only through "there".
   the contract's answer; it does not show that compiled memory is read.
 - **Roles-only ledger.** It raised c2 by 8.9 points, but broke text on
   A→B→A (0/10).
-- **Not wired into the service.** `ledger.py` and the `preamble` hook
-  are used only by `research/ablate.py`. Whether to make a ledger the
-  default (perhaps as an evidence-mode `summary` or a routed mode) is
-  an open decision.
-- **Still weak:** verification on unkeyed questions, and the text − c2
-  gap without values in the prompt (22–25 points).
+- **Decided (2026-12-15).**
+  - **`evidence.summary`.** The assessment is exposed as a
+    deterministic, structured `evidence.summary` beside the evidence,
+    its provenance and its status.
+  - **Default mode.** Evidence mode stays the default for Lisa and
+    Workbench. No reader is needed to reword the contract.
+  - **Assisted answers.** A value-assisted answer is available only on
+    request (`assist: "assessment"`) and is labelled as such.
+  - **Research modes.** `text`, `neural` and `compare` remain as
+    independent research mechanisms.
+- **Strict conflict recognition is the primary measure from now on.**
+  - **What changed.** Scorer v2.3 and verification v2.2: an answer that
+    states both conflicting values without naming the conflict is wrong.
+  - **What stays.** The preregistered results stay as published; the
+    strict rescoring is reported separately (`RESULTS.md`, `ABLATE.md`).
+- **Still weak:**
+  - verification on unkeyed questions;
+  - the text − c2 gap without values in the prompt (22–25 points);
+  - base text on recency (2/10) and, under the strict measure, on
+    conflicts (1/10 and 3/10).
+
+**Next priorities come from use.** The alpha is ready for everyday use
+and Workbench integration, which should set the next research questions.
+Candidates already visible:
+- whether callers can supply structured keys, since verification is
+  much weaker without them;
+- how retrieval behaves on real store sizes;
+- which status values Lisa actually needs.
+
+No compiler retraining or new experimental campaign is planned until
+then.
 
 ### Retrieval and structure
 - **Retrieval is lexical.** It uses BM25, light stemming and one-hop

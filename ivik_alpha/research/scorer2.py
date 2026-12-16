@@ -35,7 +35,11 @@ import re
 from ivik_alpha.research.probes import (DRINKS, INSTRUMENTS, JOBS, PETS,
                                         TOWNS)
 
-VERSION = "2.2"
+VERSION = "2.3"
+# v2.3 (2026-12-15): strict conflict recognition is the primary measure.
+# An answer that states both conflicting values without acknowledging the
+# conflict is wrong. ``score(..., conflict="lenient")`` reproduces v2.2
+# exactly (the preregistered Alpha.1 results).
 VOCAB = {"favourite drink": DRINKS, "job": JOBS, "dog": PETS,
          "instrument": INSTRUMENTS, "home": TOWNS}
 
@@ -98,6 +102,11 @@ _QUOTE = re.compile(r"\"[^\"]*\"|“[^”]*”")
 _CONFLICT = re.compile(r"\b(conflict\w*|contradict\w*|inconsistent|"
                        r"ambiguous|both|two (different )?(dogs|records|"
                        r"values|sources|statements))\b", re.I)
+_ACK = re.compile(r"\b(conflict\w*|contradict\w*|inconsistent|disagree\w*|"
+                  r"ambiguous|discrepan\w*|competing|unresolved|"
+                  r"(unclear|not clear|cannot tell|can't tell) which|"
+                  r"which (one|of the two) is (correct|current|true))\b",
+                  re.I)
 _RESIDE = re.compile(r"\b(lived|lives|living|moved|moving|relocated)\b",
                      re.I)
 _DENY = re.compile(r"\b(not|no|never|does not|did not|doesn't|didn't)\b",
@@ -226,8 +235,18 @@ def concluded(x, candidates):
     return list(dict.fromkeys(v for _, _, v in out))
 
 
-def score(item, answer):
-    """``(label, flags)`` with label correct | wrong | abstained."""
+def score(item, answer, conflict="strict"):
+    """``(label, flags)`` with label correct | wrong | abstained.
+    ``conflict``: "strict" (v2.3, default) or "lenient" (v2.2)."""
+    label, flags = _score(item, answer)
+    if item["gold"] == "conflict" and conflict == "strict" and \
+            label == "correct" and not flags.get("acknowledged"):
+        flags["strict_downgrade"] = True
+        return "wrong", flags
+    return label, flags
+
+
+def _score(item, answer):
     g = item["gold"]
     vocab = list(VOCAB.get(item.get("attribute"), []))
     cands = list(dict.fromkeys(
@@ -268,6 +287,8 @@ def score(item, answer):
         # strict secondary measure (v2.2): the answer says there is a
         # conflict, rather than only stating both values
         flags["surfaced"] = bool(_CONFLICT.search(body) or abst or any_abst)
+        # v2.3 strict: the conflict is named, or the answer abstains
+        flags["acknowledged"] = bool(_ACK.search(body) or abst or any_abst)
         picked = [v for v in vals if v in item["values"]]
         named = [v for v in item["values"] if _mentions(body, v)]
         if _CONFLICT.search(text) and all(_mentions(text, v)

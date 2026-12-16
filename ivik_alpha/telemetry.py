@@ -46,6 +46,7 @@ ENUMS = {
     "verify": {"none", "light", "contract"},
     "check": {"citations_delivered", "answer_cites_source",
               "citations_visible", "conflict_not_resolved_silently",
+              "conflict_acknowledged",
               "uses_only_established_values", "states_established_value",
               "cites_queried_evidence", "abstention_consistent",
               "does_not_affirm_false_premise", "addresses_queried_key",
@@ -70,7 +71,7 @@ NUMERIC = {"http.response.status_code", "memories.retrieved",
            "batch.size", "deleted", "tokens.prompt", "tokens.new",
            "ttft_s", "tokens_per_s", "artifacts", "attempts", "seconds"}
 BOOLEAN = {"abstained", "truncated", "timed_out", "block_future",
-           "cancelled", "invalidated",
+           "cancelled", "invalidated", "assisted",
            "replayed", "capabilities.ablated", "same_values"}
 
 

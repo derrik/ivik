@@ -185,3 +185,20 @@ def test_v21_set_aside_record_is_not_used(store):
     assert "uses_only_established_values" not in failed(
         check(store, a, "Where does Marlo Venn live?", subject="Marlo Venn",
               attribute="home"))
+
+
+# -- v2.2 (strict conflict) ----------------------------------------------------
+def test_v22_both_conflict_values_must_be_acknowledged(store):
+    put(store, "Ilsa Venn", "boat", "Tern", source={"ref": "a"})
+    put(store, "Ilsa Venn", "boat", "Gannet", source={"ref": "b"})
+
+    def v(a):
+        return check(store, a, "What is Ilsa Venn's boat called?",
+                     subject="Ilsa Venn", attribute="boat")
+    assert "conflict_acknowledged" in failed(
+        v("Ilsa Venn has two boats: the Tern and the Gannet."))
+    ok = v("The records conflict: one says Ilsa Venn's boat is the Tern, "
+           "another the Gannet.")
+    assert "conflict_acknowledged" not in failed(ok)
+    assert any(c["check"] == "conflict_acknowledged" and c["ok"]
+               for c in ok["checks"])

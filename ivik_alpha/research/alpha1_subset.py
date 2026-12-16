@@ -25,7 +25,9 @@ def fisher(a, n1, b, n2):
                         if p(x) <= obs * (1 + 1e-9)))
 
 
-def main(sample_dir, pairs):
+def main(sample_dir, pairs, strict=False, items=None):
+    """``strict``: a hand-labelled conflict answer that is correct but not
+    ``surfaced`` counts as wrong (strict conflict recognition, v2.3)."""
     key = json.load(open(os.path.join(sample_dir, "key.json")))["key"]
     hand = {}
     for f in sorted(os.listdir(sample_dir)):
@@ -34,7 +36,10 @@ def main(sample_dir, pairs):
     by = {}
     for sid, k in key.items():
         c = "%s/%s" % (k["arm"], k["backend"])
-        by.setdefault(c, {})[k["item"]] = hand[sid]["label"] == "correct"
+        ok = hand[sid]["label"] == "correct"
+        if strict and hand[sid].get("surfaced") is False:
+            ok = False
+        by.setdefault(c, {})[k["item"]] = ok
     out = {"hand_correct": {c: "%d/%d" % (sum(v.values()), len(v))
                             for c, v in sorted(by.items())}, "comparisons": {}}
     for y, x in pairs:
@@ -54,5 +59,6 @@ def main(sample_dir, pairs):
 
 
 if __name__ == "__main__":
-    pairs = [p.split(" vs ") for p in sys.argv[2:]]
-    print(json.dumps(main(sys.argv[1], pairs), indent=1))
+    strict = "--strict" in sys.argv
+    pairs = [p.split(" vs ") for p in sys.argv[2:] if p != "--strict"]
+    print(json.dumps(main(sys.argv[1], pairs, strict), indent=1))

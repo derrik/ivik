@@ -18,6 +18,7 @@ Status: **all four steps done** (alpha complete). Results: `docs/RESEARCH.md`,
 | 2 | neural backend (006.7 C2 compiled memories), compare mode, compile worker | done |
 | 3 | OpenTelemetry metrics, traces, logs into the existing collector | done: see `docs/TELEMETRY.md` |
 | 4 | demo, fictional research probes, performance report | done: see `docs/RESEARCH.md`, `docs/PERFORMANCE.md`, `docs/NEXT.md` |
+| Alpha.1 | verification v2.2, in-flight deletion, A→B→A recency, `evidence.summary`, labelled `assist` mode, reader ablations, preregistered fresh held-out suite | done: see `research/probes-alpha1/RESULTS.md` |
 
 ## Architecture
 

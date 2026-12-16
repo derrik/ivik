@@ -92,3 +92,62 @@ def ledger(ev, ids, values=True):
         return None
     return ("Assessment of these records for %s (computed from their dates "
             "and wording):\n" % ev["at"][:10]) + "\n".join(lines)
+
+
+# -- evidence-mode summary (Alpha.1) -----------------------------------------
+_ANSWERS = ("known", "inferred")
+_SAYS = {
+    "known": "established",
+    "inferred": "established by inference",
+    "conflicting": "conflicting; do not choose between the values",
+    "uncertain": "uncertain; only hedged records",
+    "unknown": "no usable record",
+}
+
+
+def summary(ev):
+    """The contract's assessment as a structured summary: one entry per
+    assessed key, with the answer the contract supports (or none), every
+    competing value with its role and provenance, and the assumption or
+    premise result behind it. Deterministic: no reader is involved, and
+    nothing here is generated text about the memories.
+
+    ``text`` is a short rendering of the same entries (the value ledger
+    of research/ablate.py), for callers that want one string."""
+    mems = ev["memories"]
+    keys = []
+    for a in ev["assessments"]:
+        cands = []
+        for role in _ORDER:
+            for i in a["roles"].get(role, []):
+                m = mems.get(i)
+                if not m:
+                    continue
+                cands.append({
+                    "value": m.get("value"), "role": role, "memory": i,
+                    "observed_at": m["observed_at"],
+                    "last_observed_at": m.get("last_observed_at"),
+                    "valid_from": m.get("valid_from"),
+                    "valid_to": m.get("valid_to"),
+                    "basis": m["basis"], "modality": m["modality"]})
+        k = {"subject": a["subject"], "attribute": a["attribute"],
+             "queried": bool(a.get("queried")), "status": a["status"],
+             "answer": a["value"] if a["status"] in _ANSWERS else None,
+             "says": _SAYS.get(a["status"], a["status"]),
+             "candidates": cands}
+        if a["status"] == "conflicting":
+            k["conflicting_values"] = list(a.get("candidates") or [])
+        if a.get("assumption"):
+            k["assumption"] = a["assumption"]
+        p = a.get("premise") or {}
+        if p.get("result"):
+            k["premise"] = {"presumed": p.get("presumed"),
+                            "result": p["result"]}
+        keys.append(k)
+    q = ev.get("query") or {}
+    missing = bool(q.get("subject") and q.get("attribute") and not any(
+        k["queried"] for k in keys))
+    return {"status": ev["status"], "as_of": ev["as_of"], "at": ev["at"],
+            "keys": keys, "queried_key_without_records": missing,
+            "text": ledger(ev, list(mems), values=True),
+            "note": "the contract's own assessment; no reader was used"}

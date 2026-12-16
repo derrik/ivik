@@ -81,10 +81,18 @@ LABELS.md never said so. The three blind labellers of the step-4
 sample read the written rule strictly. They labelled four such answers
 **wrong**, because the answer does not report the values as competing.
 
-From now on:
+For the Alpha.1 step-4 and step-5 results, as preregistered:
 
-- **Primary label (unchanged).** Stating both values is correct. This
-  keeps continuity with the archived labels and with `base`.
+- **Primary label.** Stating both values is correct. This keeps
+  continuity with the archived labels and with `base`.
 - **Strict secondary measure.** `conflict_correct_unsurfaced` counts the
   correct conflict answers that never say there is a conflict, and do
   not abstain. It is reported beside the primary label.
+
+**From 2026-12-15, for all future evaluations: strict is primary.**
+- **The rule.** A conflict answer is correct only if it names the
+  conflict (conflicting, contradictory, inconsistent, unclear which …)
+  or abstains. Merely stating both incompatible values is wrong.
+- **The scorer.** This is scorer v2.3's default. `conflict="lenient"`
+  reproduces v2.2.
+- **Labellers** record `surfaced` for every conflict answer.

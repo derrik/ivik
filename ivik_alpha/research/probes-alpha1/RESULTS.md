@@ -130,3 +130,45 @@ fixed.
 **Distractors cost C2 under both ledgers.** On neighbour, namesake and
 paraphrase, C2 scores 5–8/10 under both ledgers, while text stays at
 10/10.
+
+## Strict conflict rescoring (2026-12-15; secondary, not preregistered)
+
+From now on, strict conflict recognition is the primary measure for
+future evaluations (`LABELS.md`). An answer that states both conflicting
+values without naming the conflict is wrong.
+
+**The preregistered results above are unchanged.**
+- `report.json` is scorer v2.2 (lenient).
+- `scorer2.score(..., conflict="lenient")` reproduces all 1,710 of its
+  labels.
+- The strict rescoring is `report-strict.json` (scorer v2.3,
+  verification v2.2) and `subset-strict.json`.
+
+**Strict agreement with the blind sample.** A hand-labelled correct
+conflict answer with `surfaced: false` becomes wrong. On that basis
+the strict scorer agrees on 421/432 overall and on 34/35 conflict
+answers; the one miss is a cut-off answer.
+
+Correct out of 190, lenient → strict:
+
+| condition | text | c2 | untrained | strict conflict / conflict_u (text) |
+|---|---|---|---|---|
+| `base` | 155 → **150** | 108 → 108 | 67 → 67 | 1/10, 3/10 (lenient 4, 5) |
+| `ledger_v+rules` | 188 → 188 | 171 → 171 | 175 → 175 | 10/10, 10/10 |
+| `ledger_r` | 166 → 166 | 125 → 125 | 81 → 81 | 10/10, 9/10 |
+
+Only base text changes. Its conflict answers mostly state both values
+as fact. Strict comparisons:
+
+| comparison | strict difference | 95% CI | p |
+|---|---|---|---|
+| `ledger_v+rules` text vs base text | +20.0 | [+14.2, +25.8] | <0.001 (hand subset: 48/48 vs 36/48, Fisher p = 0.0002) |
+| `ledger_r` text vs base text | +8.4 | [+2.1, +15.3] | 0.020 by scorer; **hand subset 43/48 vs 36/48, p = 0.11** |
+| c2 comparisons | unchanged | | |
+
+**`ledger_r` text vs base.** Base text's scorer agreement is below
+95%, so the hand subset governs, and this stays *not distinguished*.
+
+**Conclusion under strict scoring.** The preregistered verdicts stand,
+and base text's weakness on conflicts is larger than the lenient
+measure showed: 4/20 conflict answers name the conflict.
