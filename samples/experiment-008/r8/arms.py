@@ -266,7 +266,8 @@ def t2_supersede(ctx, rows):
 
 def neighbours(ctx, r, mode):
     """Conventional context windows (no exchange structure): win1 = the adjacent message on each
-    side; winp = the nearest prose message before and the two after (as many extras as E shows)."""
+    side; winp = the nearest prose message before and the two after. Message counts per hit differ
+    from E's exchange frame; comparisons with E are made at matched character budgets."""
     c, st = ctx.c, _st(ctx)
     same = lambda x: 0 <= x < len(c) and c.sid[x] == c.sid[r]
     if mode == "win1":

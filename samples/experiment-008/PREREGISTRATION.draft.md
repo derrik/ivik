@@ -1,10 +1,17 @@
 # Experiment 008: Reality. Preregistration (DRAFT, not in force)
 
-**Status.** This is a draft for the user's review. It takes effect only when it is:
-1. approved by the user;
-2. renamed to `PREREGISTRATION.md`, with `freeze.json` written by
-   `python -m r8.freeze write`;
-3. committed.
+**Status.** Approved in principle by the user on 2026-12-18, subject to five
+corrections, all applied in this text and in `r8/confirm.py` and
+`r8/freeze.py`:
+- the verdict sign;
+- the cluster bootstrap denominator;
+- a stronger freeze;
+- how the official baseline touched the test questions;
+- the wording of H3.
+
+It takes effect when it is renamed to `PREREGISTRATION.md`, with
+`freeze.json` written by `python -m r8.freeze write` after the held-out
+ingestion, and committed. That commit comes before unlocking.
 
 The test questions unlock only with `R8_UNLOCK_TEST` = sha256 of the
 committed `PREREGISTRATION.md` (enforced in `r8/common.py`).
@@ -14,10 +21,19 @@ committed `PREREGISTRATION.md` (enforced in `r8/common.py`).
 - about 40 arms explored;
 - the analysis code `r8/confirm.py`, already run on dev.
 
-**What has not been read.** As of writing, no test question, gold answer
-or per-question test result has been read. The held-out corpus has been
-sized, timed (20 extraction windows, whose claims were not read) and
-ingested structurally (exchanges, BM25), all without questions.
+**What the test questions have and have not been through.**
+- **Processed by the official baseline.** Reproducing the official
+  baseline (`runs/official-baseline/`, 2026-12-15) ran recall-eval's own
+  `baseline.py` and `score.py` over the full benchmark, test questions
+  included. Only the aggregate tables were compared with the published
+  numbers. Its per-question hits file is archived unread.
+- **Never inspected or used for development.** No test question text,
+  gold answer or per-question outcome was inspected or used for
+  development. The harness's checks against the official hits
+  (`r8/check_official.py`) compared dev ids only.
+- **The held-out corpus** was sized, timed (20 extraction windows, whose
+  claims were not read) and ingested structurally (exchanges, BM25), all
+  without questions.
 
 ## 1. Questions
 
@@ -31,9 +47,13 @@ conventional retrieval when the context budget is held fixed?
 - **H2. Evidence completeness.** Does showing each hit with its exchange
   (the ask, the agent's report and the next user turn) improve
   retrieval over a bare hit at matched budgets?
-- **H3. Exchange structure.** Does the IVIK exchange frame beat a
-  conventional neighbour window that shows the same number of extra
-  messages?
+- **H3. Exchange framing vs conventional neighbour framing.** At matched
+  character budgets, does framing each hit with its exchange beat
+  framing it with a conventional neighbour window (the nearest prose
+  messages around it)?
+  - The two frames need not show the same number of messages per hit.
+  - The comparison is fair because it is made at equal character
+    budgets, not equal message counts.
 
 **Predicted direction.** On dev, every one of these was positive (§5).
 The tests are two-sided.
@@ -60,6 +80,12 @@ session lists alone.
 - The held-out corpus's claims are extracted by the frozen prompt
   (`r8-acquire-v1`, sha `8a73be6a85672727`) before unlock, with no
   question in view, and are not read before the analysis.
+- **The extraction model.** Qwen4-35B-A3B Q4_K_M (GGUF sha256
+  `064e8f1c…`), served by llama.cpp b13016 on the shared coder, at
+  temperature 0 with seed 0. The dev corpora were extracted by the same
+  model file, binary and settings, in the same service, before a reboot
+  on 2026-12-18. Their file hashes were first recorded at that reboot,
+  not during the dev extraction.
 
 ## 3. Arms (frozen; code in `r8/arms.py`, hashes in `freeze.json`)
 
@@ -128,6 +154,10 @@ draws, seed 8008.
 **Multiplicity.** Holm over H1, H2 and H3, familywise α = 0.05.
 
 **Interval.** Cluster bootstrap 95% CI: 10,000 draws, seed 8008.
+- Clusters are resampled with replacement.
+- Cluster sizes vary (1 question, or 2 for a sharegpt pair), so each
+  resample's mean is its summed difference divided by the number of
+  questions in the clusters drawn, not by a fixed n.
 
 **Contrasts:**
 
@@ -168,9 +198,10 @@ The dev effects are inflated by selection, so H1 and H3 are
 underpowered. A miss on either is not evidence of no effect.
 
 **Decision rules:**
-- **A hypothesis is supported** when its Holm-adjusted p ≤ 0.05 and its
-  difference is positive.
-- **A negative significant difference** is reported as contrary evidence.
+- **Verdict.** A primary hypothesis whose Holm-adjusted p ≤ 0.05 is:
+  - **supported** when its difference is positive;
+  - **contrary evidence** when its difference is negative. It is never
+    "supported".
 - **Not significant** is reported as "not distinguished" with its CI,
   never as "equivalent" or "no effect".
 - **Per-set results.** A per-set reversal is described, but does not
@@ -180,20 +211,37 @@ underpowered. A miss on either is not evidence of no effect.
 
 ## 6. Procedure (`run-test.sh`, frozen)
 
-0. **Check the freeze.** `python -m r8.freeze check` must pass: code,
-   models, prompt, split, packages and arm list unchanged.
-1. **Ingest the held-out corpus.**
+1. **Ingest the held-out corpus (before the freeze).**
    - Extract claims with the frozen prompt on the shared coder. This is
      about 19.5 GPU-hours. It is resumable, and it yields to anvil and
      other clients with a 2-minute idle cool-down.
-   - Build its dense index on CPU, about 45 minutes.
+   - Build its dense indexes for messages and claims on CPU.
    - Nothing reads a question.
-2. **Unlock and run.** Set `R8_UNLOCK_TEST`, then run every frozen arm
-   once on the 388 test questions. Each hits file is scored by the
-   official `score.py`. funes's published hits are rescored on the same
-   questions.
-3. **Analyse.** Run `python -m r8.confirm --split test`.
-4. **Report.** `RESULTS.md` reports every primary and secondary result,
+2. **Freeze and commit.** `python -m r8.freeze write` records the
+   following, then this file (as `PREREGISTRATION.md`) and `freeze.json`
+   are committed:
+   - **code:** sha256 of `r8/`, `tests/`, `pyproject.toml`, `uv.lock` and
+     `run-test.sh`;
+   - **models:** every file of the dense and reranker snapshots, with their
+     revisions;
+   - **extraction:** the extraction GGUF and llama-server binary, and the
+     server's reported build, context and chat template;
+   - **extraction cache:** a content digest and window count per set;
+   - **caches:** the corpus, structure, BM25 and dense files;
+   - **sources:** every benchmark and published-run file against
+     `provenance/src-sha256.txt`, recall-eval's `score.py` and
+     `baseline.py`, and the Hub parquet files of the held-out corpus;
+   - **everything else:** the split, package versions, arms and contrasts.
+3. **Check the freeze** (`run-test.sh` step 0). `python -m r8.freeze check`
+   must pass. The run is offline (`HF_HUB_OFFLINE=1`), so the hashed
+   model files are the ones loaded.
+4. **Unlock and run.**
+   - Set `R8_UNLOCK_TEST` and run every frozen arm once on the 388 test
+     questions.
+   - Each hits file is scored by the official `score.py`.
+   - funes's published hits are rescored on the same questions.
+5. **Analyse.** Run `python -m r8.confirm --split test`.
+6. **Report.** `RESULTS.md` reports every primary and secondary result,
    whatever it shows, plus costs, latency and a test-set failure
    analysis, with the same categories as dev.
 
@@ -203,8 +251,11 @@ underpowered. A miss on either is not evidence of no effect.
   unlock.**
 - **A crash or infrastructure fault** (a lost process, a disk error, an
   unreachable coder) may be fixed only in code that does not change any
-  ranking. The run then resumes. Any such fix is recorded in `RESULTS.md`
-  with its diff.
+  ranking.
+  - The fix is committed separately and `freeze.json` is not rewritten.
+  - The run resumes past the freeze check, with that check's output
+    recorded.
+  - Any such fix is recorded in `RESULTS.md` with its diff.
 - **A ranking bug found after unlock is not fixed in the confirmatory
   run.** It is reported, and a corrected rerun may be shown only as
   exploratory, labelled as such.

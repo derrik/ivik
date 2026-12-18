@@ -10,9 +10,16 @@
 | swe-chat-zh | 50 |
 | swe-chat-pt | 18 |
 
-**What has not been touched.** No test question, gold answer or per-question
-test result has been read. The held-out corpus (thomasmustier-pi-sessions)
-has been sized and timed only. Its claims have not been read.
+**What has not been touched.**
+- **The official baseline did process the test questions.** Reproducing
+  it ran recall-eval's own `baseline.py` and `score.py` over the full
+  benchmark, test questions included. Only its aggregate tables were
+  compared with the published numbers, and its per-question hits are
+  archived unread.
+- **No test question was inspected or used for development:** no question
+  text, gold answer or per-question outcome.
+- **The held-out corpus** (thomasmustier-pi-sessions) has been sized and
+  timed only. Its claims have not been read.
 
 **These results are exploratory.**
 - About 40 arms were compared on the same 288 questions. The arms carried
@@ -274,7 +281,8 @@ uncontended. Output tokens dominate the time.
 
 **For the test run:** see `PREREGISTRATION.draft.md`.
 - The primary contrasts are K at a matched budget, evidence completeness,
-  and exchange structure vs a conventional window.
+  and exchange framing vs conventional neighbour framing at matched
+  character budgets.
 - The power for K is modest (about 55–75% at the dev effect, much less if
   the dev effect is inflated). A null on test would not show that K has
   no effect.
