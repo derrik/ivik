@@ -1,0 +1,7 @@
+{"step": "corpus", "wall_s": 0.3, "cpu_s": 0.4, "messages": 38703, "sessions": 139, "chars": 47255651, "set": "funes-memory", "at": "2026-12-16T15:09:30Z", "host": "weaver"}
+{"step": "bm25_index", "wall_s": 2.0, "cpu_s": 1.9, "rows": 38703, "bytes": 62644224, "set": "funes-memory", "at": "2026-12-16T15:09:32Z", "host": "weaver"}
+{"step": "structure", "wall_s": 0.8, "identifiers": 1498, "prose_rows": 8223, "set": "funes-memory", "at": "2026-12-16T15:14:55Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:messages", "wall_s": 704.6, "cpu_s": 7938.2, "rows": 38703, "bytes": 29724032, "threads": 12, "set": "funes-memory", "at": "2026-12-16T15:22:20Z", "host": "weaver"}
+{"step": "successors", "wall_s": 1.1, "links": 98, "set": "funes-memory", "at": "2026-12-16T18:14:51Z", "host": "weaver"}
+{"step": "acquire:8a73be6a85672727", "exchanges": 1983, "windows": 2251, "claims": 13480, "parse_errors": 0, "dropped": 43, "truncated": 0, "gpu_s_total": 26514.5, "yielded_s_total": 0, "wall_s_this_run": 25846.6, "set": "funes-memory", "at": "2026-12-17T02:32:42Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:claims-8a73be6a85672727-13480", "wall_s": 95.5, "cpu_s": 1137.4, "rows": 13480, "bytes": 10352768, "threads": 12, "set": "funes-memory", "at": "2026-12-18T19:35:10Z", "host": "weaver"}

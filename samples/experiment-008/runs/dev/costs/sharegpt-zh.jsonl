@@ -1,0 +1,7 @@
+{"step": "corpus", "wall_s": 0.0, "cpu_s": 0.0, "messages": 6738, "sessions": 2000, "chars": 3152866, "set": "sharegpt-zh", "at": "2026-12-16T15:09:35Z", "host": "weaver"}
+{"step": "bm25_index", "wall_s": 0.3, "cpu_s": 0.3, "rows": 6738, "bytes": 11915264, "set": "sharegpt-zh", "at": "2026-12-16T15:09:36Z", "host": "weaver"}
+{"step": "structure", "wall_s": 0.2, "identifiers": 159, "prose_rows": 6738, "set": "sharegpt-zh", "at": "2026-12-16T15:14:59Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:messages", "wall_s": 112.5, "cpu_s": 1292.4, "rows": 6738, "bytes": 5174912, "threads": 12, "set": "sharegpt-zh", "at": "2026-12-16T16:12:56Z", "host": "weaver"}
+{"step": "successors", "wall_s": 0.2, "links": 477, "set": "sharegpt-zh", "at": "2026-12-16T18:31:39Z", "host": "weaver"}
+{"step": "acquire:8a73be6a85672727", "exchanges": 3370, "windows": 3370, "claims": 5364, "parse_errors": 0, "dropped": 0, "truncated": 0, "gpu_s_total": 10185.5, "yielded_s_total": 0, "wall_s_this_run": 10461.0, "set": "sharegpt-zh", "at": "2026-12-17T14:12:19Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:claims-8a73be6a85672727-5364", "wall_s": 44.7, "cpu_s": 531.8, "rows": 5364, "bytes": 4119680, "threads": 12, "set": "sharegpt-zh", "at": "2026-12-18T20:50:33Z", "host": "weaver"}

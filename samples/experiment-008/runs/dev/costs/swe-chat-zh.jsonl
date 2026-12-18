@@ -1,0 +1,7 @@
+{"step": "corpus", "wall_s": 0.6, "cpu_s": 0.8, "messages": 104646, "sessions": 635, "chars": 113184108, "set": "swe-chat-zh", "at": "2026-12-16T15:09:36Z", "host": "weaver"}
+{"step": "bm25_index", "wall_s": 5.2, "cpu_s": 5.1, "rows": 103760, "bytes": 159834112, "set": "swe-chat-zh", "at": "2026-12-16T15:09:42Z", "host": "weaver"}
+{"step": "structure", "wall_s": 1.7, "identifiers": 3635, "prose_rows": 22210, "set": "swe-chat-zh", "at": "2026-12-16T15:15:01Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:messages", "wall_s": 1557.4, "cpu_s": 17713.6, "rows": 103760, "bytes": 79687808, "threads": 12, "set": "swe-chat-zh", "at": "2026-12-16T16:50:13Z", "host": "weaver"}
+{"step": "successors", "wall_s": 2.6, "links": 454, "set": "swe-chat-zh", "at": "2026-12-16T18:39:55Z", "host": "weaver"}
+{"step": "acquire:8a73be6a85672727", "exchanges": 5191, "windows": 6187, "claims": 27301, "parse_errors": 2, "dropped": 20, "truncated": 2, "gpu_s_total": 52286.4, "yielded_s_total": 0, "wall_s_this_run": 53666.2, "set": "swe-chat-zh", "at": "2026-12-18T05:06:46Z", "host": "weaver"}
+{"step": "dense_index:intfloat/multilingual-e5-small:claims-8a73be6a85672727-27301", "wall_s": 222.4, "cpu_s": 2646.2, "rows": 27301, "bytes": 20967296, "threads": 12, "set": "swe-chat-zh", "at": "2026-12-18T21:12:34Z", "host": "weaver"}

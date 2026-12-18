@@ -1,0 +1,508 @@
+{
+ "prompt": "8a73be6a85672727",
+ "sets": {
+  "funes-memory": {
+   "exchanges": 1983,
+   "windows": 2251,
+   "est_tokens": 4704428,
+   "messages": 38703,
+   "sample_exchanges": 34,
+   "sample_windows": 48,
+   "sample_est_tokens": 152414,
+   "in_tokens": 215928,
+   "out_tokens": 44080,
+   "gpu_s": 765.6,
+   "s_per_window_p50": 16.0,
+   "claims": 356,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 20,
+   "gold_first_cited": 19,
+   "gold_any_cited": 19,
+   "wall_s": 769.2,
+   "projected_gpu_h": 6.6,
+   "coverage": [
+    {
+     "id": "q114",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q233",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q196",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q141",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q137",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q180",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q080",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q067",
+     "first_cited": false,
+     "any_cited": false
+    },
+    {
+     "id": "q032",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q028",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q066",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q205",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q046",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q010",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q034",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q146",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q220",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q235",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q242",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "q106",
+     "first_cited": true,
+     "any_cited": true
+    }
+   ]
+  },
+  "sharegpt-en": {
+   "exchanges": 3370,
+   "windows": 3370,
+   "est_tokens": 1316348,
+   "messages": 6738,
+   "sample_exchanges": 25,
+   "sample_windows": 25,
+   "sample_est_tokens": 12109,
+   "in_tokens": 21752,
+   "out_tokens": 5544,
+   "gpu_s": 89.4,
+   "s_per_window_p50": 3.5,
+   "claims": 44,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 10,
+   "gold_first_cited": 10,
+   "gold_any_cited": 10,
+   "wall_s": 89.8,
+   "projected_gpu_h": 2.7,
+   "coverage": [
+    {
+     "id": "s33",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s84",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s03",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s50",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s67",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s19",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s15",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s42",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s27",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s32",
+     "first_cited": true,
+     "any_cited": true
+    }
+   ]
+  },
+  "sharegpt-zh": {
+   "exchanges": 3370,
+   "windows": 3370,
+   "est_tokens": 1357449,
+   "messages": 6738,
+   "sample_exchanges": 25,
+   "sample_windows": 25,
+   "sample_est_tokens": 11041,
+   "in_tokens": 18704,
+   "out_tokens": 4873,
+   "gpu_s": 77.8,
+   "s_per_window_p50": 2.6,
+   "claims": 40,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 10,
+   "gold_first_cited": 10,
+   "gold_any_cited": 10,
+   "wall_s": 79.0,
+   "projected_gpu_h": 2.7,
+   "coverage": [
+    {
+     "id": "s12",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s88",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s68",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s72",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s40",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s19",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s54",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s10",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s02",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "s26",
+     "first_cited": true,
+     "any_cited": true
+    }
+   ]
+  },
+  "swe-chat-zh": {
+   "exchanges": 5191,
+   "windows": 6187,
+   "est_tokens": 12013463,
+   "messages": 104646,
+   "sample_exchanges": 35,
+   "sample_windows": 41,
+   "sample_est_tokens": 88942,
+   "in_tokens": 112235,
+   "out_tokens": 20019,
+   "gpu_s": 358.6,
+   "s_per_window_p50": 7.6,
+   "claims": 192,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 20,
+   "gold_first_cited": 19,
+   "gold_any_cited": 19,
+   "wall_s": 360.7,
+   "projected_gpu_h": 13.5,
+   "coverage": [
+    {
+     "id": "z038",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z068",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z050",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z061",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z040",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z025",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z046",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z060",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z028",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z099",
+     "first_cited": false,
+     "any_cited": false
+    },
+    {
+     "id": "z014",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z062",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z037",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z073",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z059",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z005",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z029",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z032",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z004",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "z049",
+     "first_cited": true,
+     "any_cited": true
+    }
+   ]
+  },
+  "swe-chat-pt": {
+   "exchanges": 1242,
+   "windows": 1721,
+   "est_tokens": 4691418,
+   "messages": 39414,
+   "sample_exchanges": 27,
+   "sample_windows": 41,
+   "sample_est_tokens": 136874,
+   "in_tokens": 178388,
+   "out_tokens": 31448,
+   "gpu_s": 558.7,
+   "s_per_window_p50": 15.4,
+   "claims": 288,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 12,
+   "gold_first_cited": 10,
+   "gold_any_cited": 12,
+   "wall_s": 562.0,
+   "projected_gpu_h": 5.3,
+   "coverage": [
+    {
+     "id": "p021",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p009",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p022",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p035",
+     "first_cited": false,
+     "any_cited": true
+    },
+    {
+     "id": "p027",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p006",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p017",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p029",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p008",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p020",
+     "first_cited": false,
+     "any_cited": true
+    },
+    {
+     "id": "p003",
+     "first_cited": true,
+     "any_cited": true
+    },
+    {
+     "id": "p024",
+     "first_cited": true,
+     "any_cited": true
+    }
+   ]
+  },
+  "thomasmustier-pi-sessions": {
+   "exchanges": 5137,
+   "windows": 6874,
+   "est_tokens": 18585476,
+   "messages": 161068,
+   "sample_exchanges": 15,
+   "sample_windows": 20,
+   "sample_est_tokens": 58934,
+   "in_tokens": 75081,
+   "out_tokens": 12194,
+   "gpu_s": 222.3,
+   "s_per_window_p50": 11.4,
+   "claims": 109,
+   "parse_errors": 0,
+   "dropped_claims": 0,
+   "truncated": 0,
+   "gold_questions": 0,
+   "gold_first_cited": 0,
+   "gold_any_cited": 0,
+   "wall_s": 222.6,
+   "projected_gpu_h": 19.5,
+   "coverage": []
+  }
+ }
+}

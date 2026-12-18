@@ -243,10 +243,18 @@ counterpart, and the reverse.
    - Copies kept in this directory: the split (`split/`), the source
      checksums (`provenance/`), and the hits, tables and log
      (`runs/official-baseline/`).
-2. **Dev.** Build the harness and controls C0–C4 and A0, then the
-   failure analysis. Develop K, L, E and T on dev only.
+2. **Dev. Done (2026-12-16 to 18).**
+   - Controls C0–C7 and A0; factors K, L, E and T; neighbour-window
+     controls; funes 1.14.0 rescored. All on dev only.
+   - K was extracted for all five dev corpora: 33.6 GPU-hours on the
+     shared coder.
+   - Findings: `DEV-FINDINGS.md`. Artifacts: `runs/dev/`.
+   - The arms and analysis that went forward differ from §3 above: C5 and
+     the Wp window were added as controls, and the budget curve became
+     the primary measure. See the preregistration draft.
 3. **Preregister.** Hypotheses, primary contrasts, frozen code hashes,
    and the test procedure. User approval comes before the test run.
+   Draft: `PREREGISTRATION.draft.md`.
 4. **Test.** One run on 388 test questions, scored by the official
    score.py.
 5. **Write-up.** `RESULTS.md`: what generalizes, what does not, and how
