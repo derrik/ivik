@@ -1,4 +1,4 @@
-# Experiment 008: Reality. Preregistration (DRAFT, not in force)
+# Experiment 008: Reality. Preregistration (in force)
 
 **Status.** Approved in principle by the user on 2026-12-18, subject to five
 corrections, all applied in this text and in `r8/confirm.py` and
@@ -9,9 +9,14 @@ corrections, all applied in this text and in `r8/confirm.py` and
 - how the official baseline touched the test questions;
 - the wording of H3.
 
-It takes effect when it is renamed to `PREREGISTRATION.md`, with
-`freeze.json` written by `python -m r8.freeze write` after the held-out
-ingestion, and committed. That commit comes before unlocking.
+In force from the commit that adds this file as `PREREGISTRATION.md`
+together with `freeze.json` (written by `python -m r8.freeze write` after
+the held-out ingestion, 2026-12-19). That commit comes before unlocking.
+
+**Held-out ingestion record** (question-independent, completed before the
+freeze): thomasmustier-pi-sessions, 5,137 exchanges, 6,874 extraction
+windows, 40,113 claims, 21.6 GPU-hours on the shared coder; claim index
+built with 0 windows missing.
 
 The test questions unlock only with `R8_UNLOCK_TEST` = sha256 of the
 committed `PREREGISTRATION.md` (enforced in `r8/common.py`).

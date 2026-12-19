@@ -279,7 +279,7 @@ uncontended. Output tokens dominate the time.
 - Exchange-framed results: show the ask and the report with a hit.
 - Claim-expanded indexing for coding-agent traces.
 
-**For the test run:** see `PREREGISTRATION.draft.md`.
+**For the test run:** see `PREREGISTRATION.md`.
 - The primary contrasts are K at a matched budget, evidence completeness,
   and exchange framing vs conventional neighbour framing at matched
   character budgets.

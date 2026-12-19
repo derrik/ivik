@@ -254,7 +254,7 @@ counterpart, and the reverse.
      the primary measure. See the preregistration draft.
 3. **Preregister.** Hypotheses, primary contrasts, frozen code hashes,
    and the test procedure. User approval comes before the test run.
-   Draft: `PREREGISTRATION.draft.md`.
+   In force: `PREREGISTRATION.md` (frozen 2026-12-19).
 4. **Test.** One run on 388 test questions, scored by the official
    score.py.
 5. **Write-up.** `RESULTS.md`: what generalizes, what does not, and how
