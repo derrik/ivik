@@ -1,0 +1,31 @@
+== funes reply length: as published by funes vs as charged by IVIK's rescoring (test questions)
+  funes-memory               n=120 published p50    19608  charged p50    33926   p90    29260 vs    71410
+  sharegpt-en                n= 50 published p50    12470  charged p50     7058   p90    16916 vs    11547
+  sharegpt-zh                n= 50 published p50     8420  charged p50     5789   p90    12821 vs     7950
+  swe-chat-zh                n= 50 published p50    10702  charged p50    12232   p90    17085 vs    41408
+  swe-chat-pt                n= 18 published p50    16680  charged p50    24674   p90    32492 vs    84475
+  thomasmustier-pi-sessions  n=100 published p50    15656  charged p50    21746   p90    23586 vs    69334
+  pooled median published 14840, charged 16390; mean 16029 vs 27383
+   share of replies within 8000: published 0.12 charged 0.26
+   share of replies within 16000: published 0.59 charged 0.50
+   share of replies within 32000: published 0.97 charged 0.71
+
+== dev/test dependence inside the five shared corpora
+  funes-memory   test 120: gold session also gold in dev  83 (69%); same exchange  39 (32%); same gold message  32 (27%); sessions in corpus 139
+  sharegpt-en    test  50: gold session also gold in dev   0 (0%); same exchange   0 (0%); same gold message   0 (0%); sessions in corpus 2000
+  sharegpt-zh    test  50: gold session also gold in dev   0 (0%); same exchange   0 (0%); same gold message   0 (0%); sessions in corpus 2000
+  swe-chat-zh    test  50: gold session also gold in dev   2 (4%); same exchange   0 (0%); same gold message   0 (0%); sessions in corpus 635
+  swe-chat-pt    test  18: gold session also gold in dev  12 (67%); same exchange   6 (33%); same gold message   2 (11%); sessions in corpus 153
+
+== gold-message lengths (first gold) on test, by set: p50/p90; questions whose shortest gold > 8k chars / > 32k
+  funes-memory                  1128    3659   shortest gold >2k 20 >4k 2 >8k 0
+  sharegpt-en                   1578    2246   shortest gold >2k 14 >4k 0 >8k 0
+  sharegpt-zh                    966    1500   shortest gold >2k 3 >4k 0 >8k 0
+  swe-chat-zh                    251    1672   shortest gold >2k 2 >4k 0 >8k 0
+  swe-chat-pt                    312    1447   shortest gold >2k 0 >4k 0 >8k 0
+  thomasmustier-pi-sessions     1204    3547   shortest gold >2k 23 >4k 3 >8k 1
+
+== found by budget: gains/losses per budget for each primary contrast
+  H1 @2k +53 -34 net +19 McNemar p=0.053 |  H1 @4k +43 -36 net +7 McNemar p=0.500 |  H1 @8k +41 -28 net +13 McNemar p=0.148 |  H1 @16k +36 -13 net +23 McNemar p=0.001 |  H1 @32k +26 -6 net +20 McNemar p=0.001 |
+  H2 @2k +22 -3 net +19 McNemar p=0.000 |  H2 @4k +23 -10 net +13 McNemar p=0.035 |  H2 @8k +29 -6 net +23 McNemar p=0.000 |  H2 @16k +28 -3 net +25 McNemar p=0.000 |  H2 @32k +29 -2 net +27 McNemar p=0.000 |
+  H3 @2k +15 -3 net +12 McNemar p=0.008 |  H3 @4k +16 -6 net +10 McNemar p=0.052 |  H3 @8k +15 -5 net +10 McNemar p=0.041 |  H3 @16k +12 -6 net +6 McNemar p=0.238 |  H3 @32k +7 -6 net +1 McNemar p=1.000 |

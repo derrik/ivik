@@ -1,0 +1,12 @@
+C4     - C1     add dense+RRF pool (same 30 reranked)    +0.0031 [-0.0155,+0.0221] p=0.7877  found@8 294->294 (+13/-13)
+       per set {'funes-memory': 0.033, 'sharegpt-en': 0.0, 'sharegpt-zh': 0.0, 'swe-chat-zh': 0.004, 'swe-chat-pt': 0.056, 'thomasmustier-pi-sessions': -0.04}
+C5     - C4     prose filter + deeper pool               +0.0567 [+0.0303,+0.0841] p=0.0001  found@8 294->316 (+29/-7)
+       per set {'funes-memory': 0.04, 'sharegpt-en': 0.0, 'sharegpt-zh': 0.0, 'swe-chat-zh': 0.136, 'swe-chat-pt': 0.044, 'thomasmustier-pi-sessions': 0.096}
+C5     - C1     both                                     +0.0598 [+0.0336,+0.0873] p=0.0000  found@8 294->316 (+30/-8)
+       per set {'funes-memory': 0.073, 'sharegpt-en': 0.0, 'sharegpt-zh': 0.0, 'swe-chat-zh': 0.14, 'swe-chat-pt': 0.1, 'thomasmustier-pi-sessions': 0.056}
+C1     - C0     rerank BM25                              +0.1088 [+0.0764,+0.1419] p=0.0000  found@8 258->294 (+46/-10)
+       per set {'funes-memory': 0.07, 'sharegpt-en': 0.044, 'sharegpt-zh': 0.18, 'swe-chat-zh': 0.068, 'swe-chat-pt': 0.111, 'thomasmustier-pi-sessions': 0.172}
+C5+Wp  - C5     neighbour frame                          +0.0351 [+0.0136,+0.0580] p=0.0022  found@8 316->343 (+27/-0)
+       per set {'funes-memory': 0.057, 'sharegpt-en': -0.008, 'sharegpt-zh': 0.012, 'swe-chat-zh': 0.044, 'swe-chat-pt': 0.022, 'thomasmustier-pi-sessions': 0.04}
+C5+E   - C1     E on C5 vs C1                            +0.1149 [+0.0848,+0.1472] p=0.0000  found@8 294->345 (+55/-4)
+       per set {'funes-memory': 0.135, 'sharegpt-en': -0.008, 'sharegpt-zh': 0.008, 'swe-chat-zh': 0.232, 'swe-chat-pt': 0.133, 'thomasmustier-pi-sessions': 0.144}

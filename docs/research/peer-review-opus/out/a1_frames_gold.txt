@@ -1,0 +1,26 @@
+set | hits | frame identical | funes frame == E minus non-text | hits with empty funes frame
+funes-memory                 1920    681 (35.5%)  funes⊆E 1526 (79.5%)  empty 608
+   prose base rates: {'user turn': '1983 (24.1%)', 'other assistant prose': '4443 (54.0%)', 'exchange report (last prose assistant)': '1797 (21.9%)'}
+sharegpt-en                   800    238 (29.8%)  funes⊆E 799 (99.9%)  empty 509
+   prose base rates: {'user turn': '3370 (50.0%)', 'exchange report (last prose assistant)': '3368 (50.0%)'}
+sharegpt-zh                   800    296 (37.0%)  funes⊆E 798 (99.8%)  empty 443
+   prose base rates: {'user turn': '3370 (50.0%)', 'exchange report (last prose assistant)': '3368 (50.0%)'}
+swe-chat-zh                   800    363 (45.4%)  funes⊆E 776 (97.0%)  empty 305
+   prose base rates: {'user turn': '5182 (23.3%)', 'exchange report (last prose assistant)': '3785 (17.0%)', 'other assistant prose': '13243 (59.6%)'}
+swe-chat-pt                   288    120 (41.7%)  funes⊆E 276 (95.8%)  empty 117
+   prose base rates: {'user turn': '1242 (16.8%)', 'other assistant prose': '5354 (72.3%)', 'exchange report (last prose assistant)': '806 (10.9%)'}
+thomasmustier-pi-sessions     800    394 (49.2%)  funes⊆E 796 (99.5%)  empty 305
+   prose base rates: {'user turn': '5137 (30.1%)', 'other assistant prose': '7615 (44.6%)', 'exchange report (last prose assistant)': '4312 (25.3%)'}
+TOTAL {'n': 5408, 'same': 2092, 'sub': 4971, 'empt': 2287} identical 38.7% subset 91.9%
+
+ALL test, first gold 388 {'exchange report (last prose assistant)': '260 (67.0%)', 'user turn': '90 (23.2%)', 'other assistant prose': '33 (8.5%)', 'other (assistant)': '3 (0.8%)', 'other (tool)': '2 (0.5%)'}
+ALL test, any gold msg 1064 {'exchange report (last prose assistant)': '514 (48.3%)', 'other (assistant)': '295 (27.7%)', 'other assistant prose': '120 (11.3%)', 'user turn': '112 (10.5%)', 'other (tool)': '19 (1.8%)', 'other (system)': '4 (0.4%)'}
+thomasmustier first gold 100 {'exchange report (last prose assistant)': '75 (75.0%)', 'user turn': '21 (21.0%)', 'other assistant prose': '4 (4.0%)'}
+funes-memory test first gold 120 {'exchange report (last prose assistant)': '58 (48.3%)', 'user turn': '37 (30.8%)', 'other assistant prose': '20 (16.7%)', 'other (assistant)': '3 (2.5%)', 'other (tool)': '2 (1.7%)'}
+
+decision 92 {'user turn': '90 (97.8%)', 'other (tool)': '2 (2.2%)'}
+investigation 138 {'exchange report (last prose assistant)': '120 (87.0%)', 'other assistant prose': '18 (13.0%)'}
+verdict 58 {'exchange report (last prose assistant)': '40 (69.0%)', 'other assistant prose': '15 (25.9%)', 'other (assistant)': '3 (5.2%)'}
+opening 30 {'exchange report (last prose assistant)': '30 (100.0%)'}
+follow-up 50 {'exchange report (last prose assistant)': '50 (100.0%)'}
+correction 20 {'exchange report (last prose assistant)': '20 (100.0%)'}

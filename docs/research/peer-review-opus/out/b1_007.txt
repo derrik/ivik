@@ -1,0 +1,45 @@
+worlds 10 items 865
+
+== package
+mechanism                         decision                unsupported             over-abstention         wrong value on answerable
+L0                                0.747 [0.728,0.767]     0.340 [0.304,0.377]     0.133 [0.100,0.165]     0.013 [0.003,0.024]     
+L1                                0.887 [0.861,0.911]     0.140 [0.106,0.171]     0.079 [0.043,0.115]     0.003 [0.000,0.008]     
+H-light                           0.855 [0.827,0.883]     0.106 [0.081,0.135]     0.191 [0.134,0.246]     0.003 [0.000,0.008]     
+H-full (archived)                 0.853 [0.824,0.882]     0.017 [0.004,0.031]     0.306 [0.245,0.368]     0.003 [0.000,0.008]     
+H-full (re-derived)               0.859 [0.829,0.888]     0.017 [0.004,0.031]     0.293 [0.231,0.359]     0.003 [0.000,0.008]     
+H-full, LLM question parser       0.857 [0.827,0.885]     0.015 [0.004,0.029]     0.301 [0.239,0.367]     0.003 [0.000,0.008]     
+L1+D-ext w/o H-light gate         0.896 [0.876,0.915]     0.017 [0.004,0.031]     0.210 [0.171,0.253]     0.003 [0.000,0.008]     
+D-ext                             0.895 [0.877,0.913]     0.029 [0.017,0.046]     0.190 [0.152,0.227]     0.010 [0.003,0.018]     
+D-ext-qp                          0.867 [0.848,0.888]     0.073 [0.054,0.094]     0.198 [0.159,0.236]     0.010 [0.003,0.018]     
+    H-full (archived) - D-ext {'decision': '-0.041 [-0.055,-0.028]', 'unsupported': '-0.012 [-0.019,-0.006]', 'over_abstention': '0.116 [0.084,0.148]'}
+    H-full, LLM question parser - D-ext-qp {'decision': '-0.010 [-0.031,0.009]', 'unsupported': '-0.058 [-0.081,-0.042]', 'over_abstention': '0.103 [0.072,0.138]'}
+    H-full, LLM question parser - H-full (archived) {'decision': '0.003 [-0.005,0.013]', 'unsupported': '-0.002 [-0.006,0.000]', 'over_abstention': '-0.005 [-0.026,0.013]'}
+
+== retrieved
+mechanism                         decision                unsupported             over-abstention         wrong value on answerable
+L0                                0.624 [0.607,0.640]     0.333 [0.308,0.358]     0.338 [0.298,0.375]     0.093 [0.067,0.126]     
+L1                                0.723 [0.698,0.750]     0.194 [0.163,0.225]     0.304 [0.266,0.344]     0.077 [0.058,0.098]     
+H-light                           0.702 [0.678,0.728]     0.167 [0.133,0.200]     0.408 [0.360,0.457]     0.054 [0.028,0.083]     
+H-full (archived)                 0.709 [0.680,0.741]     0.073 [0.056,0.087]     0.531 [0.473,0.596]     0.031 [0.013,0.050]     
+H-full (re-derived)               0.709 [0.680,0.741]     0.073 [0.056,0.087]     0.531 [0.473,0.596]     0.031 [0.013,0.050]     
+H-full, LLM question parser       0.708 [0.680,0.739]     0.069 [0.050,0.085]     0.539 [0.484,0.599]     0.031 [0.013,0.050]     
+L1+D-ext w/o H-light gate         0.735 [0.710,0.764]     0.075 [0.058,0.090]     0.469 [0.423,0.518]     0.033 [0.016,0.051]     
+D-ext                             0.731 [0.704,0.762]     0.087 [0.073,0.102]     0.453 [0.404,0.505]     0.041 [0.023,0.058]     
+D-ext-qp                          0.716 [0.692,0.743]     0.108 [0.087,0.131]     0.461 [0.415,0.510]     0.041 [0.023,0.058]     
+    H-full (archived) - D-ext {'decision': '-0.022 [-0.027,-0.017]', 'unsupported': '-0.015 [-0.027,-0.004]', 'over_abstention': '0.078 [0.057,0.103]'}
+    H-full, LLM question parser - D-ext-qp {'decision': '-0.008 [-0.017,0.001]', 'unsupported': '-0.040 [-0.065,-0.019]', 'over_abstention': '0.078 [0.057,0.103]'}
+    H-full, LLM question parser - H-full (archived) {'decision': '-0.001 [-0.006,0.003]', 'unsupported': '-0.004 [-0.010,0.000]', 'over_abstention': '0.008 [0.000,0.015]'}
+
+== unsupported answers by cell (pooled counts), package
+L0                                 {'hedged': 58, 'conflict': 43, 'absent': 5, 'before': 30, 'link_removed': 12, 'false_premise': 15} total 163 / 480
+L1                                 {'hedged': 14, 'conflict': 22, 'absent': 6, 'before': 6, 'link_removed': 5, 'false_premise': 14} total 67 / 480
+H-full (archived)                  {'hedged': 0, 'conflict': 8, 'absent': 0, 'before': 0, 'link_removed': 0, 'false_premise': 0} total 8 / 480
+H-full, LLM question parser        {'hedged': 0, 'conflict': 7, 'absent': 0, 'before': 0, 'link_removed': 0, 'false_premise': 0} total 7 / 480
+D-ext                              {'hedged': 0, 'conflict': 14, 'absent': 0, 'before': 0, 'link_removed': 0, 'false_premise': 0} total 14 / 480
+D-ext-qp                           {'hedged': 0, 'conflict': 12, 'absent': 0, 'before': 0, 'link_removed': 0, 'false_premise': 23} total 35 / 480
+
+== ablation effect vs. share of the benchmark owned by the dedicated cell
+   each non-answerable cell is 1/6 = 0.1667 of the unsupported denominator;  80/865 = 0.0925 of decisions
+
+== token budget / schema differences L0 vs L1: 96 600 ['status', 'value'] ['check', 'status', 'answer', 'citations', 'confidence']
+   output tokens median: {'L0': 12, 'L1': 108}

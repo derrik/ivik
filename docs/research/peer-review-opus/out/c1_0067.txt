@@ -1,0 +1,16 @@
+w6 accuracy   frozen +0.001 [-0.015, +0.018]  t(11) 95% [-0.017,+0.020]  worlds 12
+w6 CF follow  frozen +0.001 [-0.008, +0.011]  t(11) 95% [-0.010,+0.013]  worlds 12
+w24 accuracy   frozen -0.019 [-0.039, +0.003]  t(11) 95% [-0.044,+0.005]  worlds 12
+w24 CF follow  frozen -0.013 [-0.025, -0.001]  t(11) 95% [-0.027,+0.002]  worlds 12
+w48 accuracy   frozen -0.075 [-0.107, -0.041]  t(11) 95% [-0.116,-0.035]  worlds 12
+w48 CF follow  frozen -0.075 [-0.103, -0.043]  t(11) 95% [-0.112,-0.039]  worlds 12
+
+== all controls (as frozen)
+  gpu4         ratio<=0.8: 4/12   p95 ok 1/12  | by width {6: (0, 0), 24: (2, 1), 48: (2, 0)} | best control counts {'text': 4, 'exact': 0, 'radix': 0, 'radix-canon-name': 0, 'radix-canon-pop': 8}
+  gpu4+host32  ratio<=0.8: 8/12   p95 ok 5/12  | by width {6: (0, 0), 24: (4, 2), 48: (4, 3)} | best control counts {'text': 2, 'exact': 0, 'radix': 0, 'radix-canon-name': 0, 'radix-canon-pop': 10}
+
+== without the popularity ORACLE
+  gpu4         ratio<=0.8: 4/12   p95 ok 2/12  | by width {6: (0, 0), 24: (2, 2), 48: (2, 0)} | best control counts {'text': 6, 'exact': 0, 'radix': 0, 'radix-canon-name': 6}
+       ratios [('hybrid', 6, 'inter', 1.94), ('hybrid', 6, 'sessi', 1.38), ('hybrid', 24, 'inter', 1.83), ('hybrid', 24, 'sessi', 0.51), ('hybrid', 48, 'inter', 2.06), ('hybrid', 48, 'sessi', 0.38), ('sqlite', 6, 'inter', 1.96), ('sqlite', 6, 'sessi', 1.54), ('sqlite', 24, 'inter', 1.7), ('sqlite', 24, 'sessi', 0.45), ('sqlite', 48, 'inter', 2.08), ('sqlite', 48, 'sessi', 0.32)]
+  gpu4+host32  ratio<=0.8: 8/12   p95 ok 5/12  | by width {6: (0, 0), 24: (4, 3), 48: (4, 2)} | best control counts {'text': 4, 'exact': 3, 'radix': 0, 'radix-canon-name': 5}
+       ratios [('hybrid', 6, 'inter', 1.4), ('hybrid', 6, 'sessi', 1.38), ('hybrid', 24, 'inter', 0.67), ('hybrid', 24, 'sessi', 0.53), ('hybrid', 48, 'inter', 0.54), ('hybrid', 48, 'sessi', 0.31), ('sqlite', 6, 'inter', 1.48), ('sqlite', 6, 'sessi', 1.54), ('sqlite', 24, 'inter', 0.57), ('sqlite', 24, 'sessi', 0.47), ('sqlite', 48, 'inter', 0.45), ('sqlite', 48, 'sessi', 0.3)]

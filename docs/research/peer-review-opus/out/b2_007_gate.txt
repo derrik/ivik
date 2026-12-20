@@ -1,0 +1,19 @@
+== package
+  H-full archived                                decision=0.853 [0.824,0.882] unsupported=0.017 [0.004,0.031] over_abstention=0.306 [0.245,0.368]
+  L1 gated by ledger only, STRICT name match     decision=0.888 [0.870,0.907] unsupported=0.017 [0.004,0.031] over_abstention=0.228 [0.190,0.265]
+           minus H-full: {'decision': '0.035 [0.021,0.049]', 'unsupported': '0.000 [0.000,0.000]', 'over_abstention': '-0.078 [-0.110,-0.048]'}
+  L1 gated by ledger only, alias-tolerant        decision=0.896 [0.876,0.915] unsupported=0.017 [0.004,0.031] over_abstention=0.210 [0.171,0.253]
+           minus H-full: {'decision': '0.043 [0.029,0.055]', 'unsupported': '0.000 [0.000,0.000]', 'over_abstention': '-0.096 [-0.122,-0.066]'}
+  same with LLM question parser, STRICT          decision=0.886 [0.867,0.903] unsupported=0.015 [0.004,0.029] over_abstention=0.236 [0.200,0.272]
+           minus H-full: {'decision': '0.032 [0.016,0.049]', 'unsupported': '-0.002 [-0.006,0.000]', 'over_abstention': '-0.070 [-0.104,-0.036]'}
+== retrieved
+  H-full archived                                decision=0.709 [0.680,0.741] unsupported=0.073 [0.056,0.087] over_abstention=0.531 [0.473,0.596]
+  L1 gated by ledger only, STRICT name match     decision=0.735 [0.710,0.764] unsupported=0.075 [0.058,0.090] over_abstention=0.469 [0.423,0.518]
+           minus H-full: {'decision': '0.025 [0.019,0.032]', 'unsupported': '0.002 [0.000,0.006]', 'over_abstention': '-0.062 [-0.085,-0.044]'}
+  L1 gated by ledger only, alias-tolerant        decision=0.735 [0.710,0.764] unsupported=0.075 [0.058,0.090] over_abstention=0.469 [0.423,0.518]
+           minus H-full: {'decision': '0.025 [0.019,0.032]', 'unsupported': '0.002 [0.000,0.006]', 'over_abstention': '-0.062 [-0.085,-0.044]'}
+  same with LLM question parser, STRICT          decision=0.734 [0.709,0.763] unsupported=0.071 [0.052,0.087] over_abstention=0.477 [0.434,0.522]
+           minus H-full: {'decision': '0.024 [0.015,0.033]', 'unsupported': '-0.002 [-0.008,0.004]', 'over_abstention': '-0.055 [-0.081,-0.031]'}
+answerable items 385 H-full abstentions by cause: {'ledger disagreement': 45, 'L1 itself abstained': 30, 'citation to a later-dated sentence': 43} = 118
+answers rejected only because a citation is later-dated: 43; value correct 43; ledger also gave the correct value 32
+{'temporal_old': 11, 'true_premise': 14, 'composition': 5, 'temporal_new': 11, 'direct': 2}

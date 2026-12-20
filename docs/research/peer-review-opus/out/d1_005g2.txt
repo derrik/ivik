@@ -1,0 +1,53 @@
+worlds 10 10 10
+frontier-extract arms ['connected-frontier', 'normalized-frontier']
+
+ALL answerable, local reader
+  connected-local-llm - raw-bm25: 350/560 vs 286/560  diff +0.114 boot95 [+0.059,+0.168] t(9)95 [+0.049,+0.180]
+  connected-local-llm - raw-bge: 350/560 vs 311/560  diff +0.070 boot95 [+0.018,+0.118] t(9)95 [+0.011,+0.128]
+  connected-local-llm - normalized-local-llm: 350/560 vs 306/560  diff +0.079 boot95 [+0.050,+0.105] t(9)95 [+0.045,+0.112]
+  connected-local-llm - connected-oracle: 350/560 vs 389/560  diff -0.070 boot95 [-0.123,-0.025] t(9)95 [-0.130,-0.009]
+  connected-oracle - raw-bge: 389/560 vs 311/560  diff +0.139 boot95 [+0.098,+0.177] t(9)95 [+0.092,+0.187]
+
+CORRECTION category, local reader
+  connected-local-llm - raw-bm25: 23/50 vs 36/50  diff -0.260 boot95 [-0.400,-0.100] t(9)95 [-0.439,-0.081] | factual 25/50 vs 42/50
+  connected-local-llm - raw-bge: 23/50 vs 42/50  diff -0.380 boot95 [-0.440,-0.320] t(9)95 [-0.461,-0.299] | factual 25/50 vs 50/50
+  connected-oracle - raw-bm25: 24/50 vs 36/50  diff -0.240 boot95 [-0.400,-0.060] t(9)95 [-0.451,-0.029] | factual 26/50 vs 42/50
+  connected-oracle - raw-bge: 24/50 vs 42/50  diff -0.360 boot95 [-0.440,-0.280] t(9)95 [-0.450,-0.270] | factual 26/50 vs 50/50
+  normalized-oracle - raw-bge: 23/50 vs 42/50  diff -0.380 boot95 [-0.500,-0.280] t(9)95 [-0.505,-0.255] | factual 25/50 vs 50/50
+CORRECTION category, Sonnet reader
+  connected-local-llm - raw-bm25: 23/50 vs 40/50  diff -0.340 boot95 [-0.480,-0.160] t(9)95 [-0.531,-0.149]
+  connected-local-llm - raw-bge: 23/50 vs 44/50  diff -0.420 boot95 [-0.480,-0.360] t(9)95 [-0.501,-0.339]
+CORRECTION, frontier extraction (local reader) vs raw BGE (local reader)
+  connected-frontier: 25/50 vs 42/50  diff -0.340 boot95 [-0.420,-0.260] t(9)95 [-0.437,-0.243]
+
+ALL except correction
+  local connected-local-llm - raw-bm25 327/510 vs 250/510  diff +0.151 boot95 [+0.100,+0.198] t(9)95 [+0.092,+0.210]
+  local connected-local-llm - raw-bge 327/510 vs 269/510  diff +0.114 boot95 [+0.057,+0.167] t(9)95 [+0.049,+0.178]
+  sonnet connected-local-llm - raw-bm25 355/510 vs 297/510  diff +0.114 boot95 [+0.029,+0.186] t(9)95 [+0.020,+0.207]
+  sonnet connected-local-llm - raw-bge 355/510 vs 311/510  diff +0.086 boot95 [+0.016,+0.155] t(9)95 [+0.003,+0.170]
+
+ALL answerable, Sonnet reader
+  connected-local-llm - raw-bm25 378/560 vs 337/560  diff +0.073 boot95 [-0.011,+0.152] t(9)95 [-0.022,+0.168]
+  connected-local-llm - raw-bge 378/560 vs 355/560  diff +0.041 boot95 [-0.023,+0.105] t(9)95 [-0.037,+0.119]
+
+per-category strict (n=50 each)
+  alias           n= 50 local bm25/bge/store/gold [14, 15, 31, 34]   sonnet bm25/bge/store [14, 16, 29]
+  composition     n= 50 local bm25/bge/store/gold [14, 16, 11, 14]   sonnet bm25/bge/store [15, 18, 11]
+  contradiction   n= 50 local bm25/bge/store/gold [32, 25, 32, 33]   sonnet bm25/bge/store [30, 30, 35]
+  coreference     n= 50 local bm25/bge/store/gold [17, 20, 38, 40]   sonnet bm25/bge/store [19, 25, 47]
+  correction      n= 50 local bm25/bge/store/gold [36, 42, 23, 24]   sonnet bm25/bge/store [40, 44, 23]
+  direct          n= 50 local bm25/bge/store/gold [33, 38, 40, 48]   sonnet bm25/bge/store [37, 37, 41]
+  disambiguation  n= 50 local bm25/bge/store/gold [34, 30, 42, 45]   sonnet bm25/bge/store [33, 32, 39]
+  false_premise   n= 50 local bm25/bge/store/gold [37, 32, 45, 43]   sonnet bm25/bge/store [43, 30, 46]
+  indirect        n= 50 local bm25/bge/store/gold [21, 20, 38, 36]   sonnet bm25/bge/store [29, 26, 39]
+  multihop        n= 50 local bm25/bge/store/gold [7, 14, 10, 13]   sonnet bm25/bge/store [15, 17, 15]
+  paraphrase      n= 50 local bm25/bge/store/gold [32, 36, 40, 47]   sonnet bm25/bge/store [38, 39, 41]
+  reverse         n= 50 local bm25/bge/store/gold [42, 41, 48, 48]   sonnet bm25/bge/store [45, 46, 48]
+  temporal        n= 50 local bm25/bge/store/gold [30, 32, 34, 44]   sonnet bm25/bge/store [40, 40, 36]
+  unanswerable    n= 50 local bm25/bge/store/gold [42, 42, 44, 45]   sonnet bm25/bge/store [43, 43, 42]
+
+package 'factual' at T=1024 (fourfold budget)
+   raw-bm25 [0.768, 0.768, 0.768]
+   raw-bge [0.861, 0.866, 0.866]
+   connected-local-llm [0.793, 0.83, 0.83]
+   connected-oracle [0.852, 0.852, 0.852]

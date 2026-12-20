@@ -1,0 +1,13 @@
+funes-memory               hits  1920  frames equal after de-dup  1386 (72.2%)   {'E only: user': 616, 'funes only: assistant': 261, 'funes only: user': 412, 'E only: assistant': 250}
+sharegpt-en                hits   800  frames equal after de-dup   799 (99.9%)   {'funes only: user': 1}
+sharegpt-zh                hits   800  frames equal after de-dup   798 (99.8%)   {'funes only: user': 2}
+swe-chat-zh                hits   800  frames equal after de-dup   762 (95.2%)   {'E only: user': 39, 'funes only: user': 25, 'E only: assistant': 6, 'funes only: assistant': 6}
+swe-chat-pt                hits   288  frames equal after de-dup   273 (94.8%)   {'E only: user': 17, 'funes only: user': 11, 'E only: assistant': 6, 'funes only: assistant': 6}
+thomasmustier-pi-sessions  hits   800  frames equal after de-dup   794 (99.2%)   {'E only: user': 6, 'funes only: user': 4, 'E only: assistant': 2, 'funes only: assistant': 3}
+TOTAL 5408 4812 89.0%
+('q001', [('assistant', 10, 570), ('user', 2, 50), ('user', 11, 212)], [('assistant', 10), ('user', 2), ('assistant', 52)])
+('q001', [('assistant', 84, 2558), ('user', 77, 381), ('assistant', 90, 2162), ('user', 91, 113)], [('assistant', 84), ('user', 40), ('assistant', 90), ('user', 91)])
+('q002', [('assistant', 84, 2558), ('user', 77, 381), ('assistant', 90, 2162), ('user', 91, 113)], [('assistant', 84), ('user', 40), ('assistant', 90), ('user', 91)])
+('q002', [('tool', 278, 9814), ('user', 270, 170), ('assistant', 397, 58), ('user', 398, 388)], [('tool', 278), ('user', 270), ('assistant', 423), ('user', 424)])
+('q003', [('tool', 486, 5376), ('user', 483, 147), ('assistant', 504, 1389), ('user', 505, 378)], [('tool', 486), ('user', 483), ('assistant', 513), ('user', 514)])
+('q003', [('assistant', 659, 1742), ('user', 658, 19), ('user', 660, 208)], [('assistant', 659), ('user', 658), ('assistant', 679), ('user', 680)])

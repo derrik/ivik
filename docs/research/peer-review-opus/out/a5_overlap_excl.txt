@@ -1,0 +1,33 @@
+funes-memory               n=120 session  83 exchange  39 any gold msg  32 FIRST gold msg is a dev gold msg   9
+sharegpt-en                n= 50 session   0 exchange   0 any gold msg   0 FIRST gold msg is a dev gold msg   0
+sharegpt-zh                n= 50 session   0 exchange   0 any gold msg   0 FIRST gold msg is a dev gold msg   0
+swe-chat-zh                n= 50 session   2 exchange   0 any gold msg   0 FIRST gold msg is a dev gold msg   0
+swe-chat-pt                n= 18 session  12 exchange   6 any gold msg   2 FIRST gold msg is a dev gold msg   1
+thomasmustier-pi-sessions  n=100 session   0 exchange   0 any gold msg   0 FIRST gold msg is a dev gold msg   0
+H1
+   all                                n=388 +0.0423 [+0.0121,+0.0725] p=0.0070
+   no dev gold message shared         n=354 +0.0463 [+0.0163,+0.0774] p=0.0042
+   no dev gold exchange shared        n=343 +0.0478 [+0.0173,+0.0793] p=0.0035
+   no dev gold session shared         n=291 +0.0351 [+0.0027,+0.0687] p=0.0428
+   funes-memory, session shared       n= 83 +0.0843 [+0.0072,+0.1614] p=0.0436
+   funes-memory, session not shared   n= 37 +0.1243 [+0.0000,+0.2541] p=0.0815
+   funes-memory, message shared       n= 32 +0.0125 [-0.1250,+0.1562] p=0.9329
+   funes-memory, message not shared   n= 88 +0.1273 [+0.0545,+0.2023] p=0.0016
+H2
+   all                                n=388 +0.0552 [+0.0340,+0.0779] p=0.0000
+   no dev gold message shared         n=354 +0.0588 [+0.0364,+0.0829] p=0.0000
+   no dev gold exchange shared        n=343 +0.0618 [+0.0389,+0.0873] p=0.0000
+   no dev gold session shared         n=291 +0.0550 [+0.0310,+0.0815] p=0.0000
+   funes-memory, session shared       n= 83 +0.0458 [+0.0048,+0.0940] p=0.0562
+   funes-memory, session not shared   n= 37 +0.0973 [+0.0162,+0.1946] p=0.0616
+   funes-memory, message shared       n= 32 +0.0188 [-0.0250,+0.0813] p=0.8109
+   funes-memory, message not shared   n= 88 +0.0773 [+0.0273,+0.1318] p=0.0051
+H3
+   all                                n=388 +0.0201 [+0.0031,+0.0370] p=0.0211
+   no dev gold message shared         n=354 +0.0237 [+0.0063,+0.0416] p=0.0096
+   no dev gold exchange shared        n=343 +0.0251 [+0.0071,+0.0434] p=0.0064
+   no dev gold session shared         n=291 +0.0268 [+0.0071,+0.0471] p=0.0083
+   funes-memory, session shared       n= 83 -0.0024 [-0.0410,+0.0313] p=1.0000
+   funes-memory, session not shared   n= 37 +0.0216 [+0.0000,+0.0486] p=0.2224
+   funes-memory, message shared       n= 32 -0.0187 [-0.0875,+0.0250] p=1.0000
+   funes-memory, message not shared   n= 88 +0.0136 [-0.0159,+0.0409] p=0.4425
