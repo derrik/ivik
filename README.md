@@ -2,6 +2,18 @@
 
 IVIK is a CLI tool for reproducible research in information retrieval within fictional universes.
 
+## Research synthesis
+
+The initial program concluded with Experiment 008. The synthesis covers
+Experiments 000–008, the neural-memory continuations and IVIK Alpha.
+It links to the final run records where earlier phase notes describe
+studies that were still pending.
+
+- [Executive summary](docs/research/EXECUTIVE-SUMMARY.md)
+- [Technical report and evidence register](docs/research/REPORT.md)
+- [Architectural recommendation for IVIK V0](docs/research/V0-RECOMMENDATION.md)
+- [Combined print edition (PDF)](docs/research/IVIK-Research.pdf)
+
 ## Installation
 
 IVIK uses Python 3.10+ standard library modules. World generation and validation
