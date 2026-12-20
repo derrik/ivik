@@ -1,0 +1,93 @@
+
+== pooled
+arm       curve    f8  hit1  hit5   mrr    2k     4k     8k    16k    32k    ch50    ch90     warm     cold
+C5+K2E    0.773   361   281   360 0.809   186    278    325    351    360   16045   37594      129    11387
+C5+K2Wp   0.760   362   278   358 0.803   180    269    316    348    361   18851   44740      129    11383
+C5+E      0.738   345   245   339 0.731   173    272    313    331    342   15702   33119       64     9814
+C5+L1E    0.730   338   241   333 0.721   172    271    307    329    338   13819   28294       65     9718
+C5+Wp     0.718   343   251   335 0.736   161    262    303    325    341   19672   43233       65     9791
+C5+K2     0.715   331   181   322 0.620   176    256    303    323    329   11887   27154    10244    11333
+X-funes   0.695   347   176   325 0.616   155    250    295    318    331   16501   62349        0        0
+C5+L1     0.687   316   151   302 0.552   154    256    293    313    316   10597   20210     4662     9673
+C5        0.682   316   156   300 0.557   154    259    290    306    315   11064   23961     1704     9766
+C5+T2     0.655   303   151   287 0.537   150    247    278    293    302   10895   23883       65     9813
+C4        0.626   294   136   278 0.506   148    232    258    284    292   12110   33379     4932     9938
+C1        0.623   294   137   277 0.504   143    228    261    284    292   13508   34814    10377    10360
+C5+K3     0.578   274   159   262 0.522   135    212    239    264    272   11529   25855     5789     5772
+C0        0.514   258    85   228 0.375   107    185    217    237    251   11923   33986        9        9
+A0        0.456   230    85   203 0.345    89    158    192    217    229   10977   30694        6        6
+
+== held_out
+arm       curve    f8  hit1  hit5   mrr    2k     4k     8k    16k    32k    ch50    ch90     warm     cold
+C5+K2E    0.730    94    68    93 0.792    36     64     81     90     94   20268   44695      181    11894
+C5+E      0.710    90    64    90 0.748    37     65     78     85     90   20635   38760      112    11210
+C5+K2Wp   0.692    95    70    93 0.796    32     58     75     86     95   30771   53840      177    11890
+C5+L1E    0.664    84    61    82 0.702    35     61     72     80     84   18001   33947      112    10850
+C5+Wp     0.662    88    64    87 0.731    34     58     71     80     88   32164   60089      110    11204
+C5+K2     0.638    82    43    79 0.580    32     54     72     80     81   15418   32791    10593    11863
+C5+T2     0.624    76    44    73 0.564    32     59     70     75     76   13033   23949      111    11204
+C5        0.622    76    44    73 0.563    32     60     68     75     76   13251   24722     6159    11216
+C5+L1     0.608    75    42    70 0.543    31     57     66     75     75   12701   22658     5788    10839
+X-funes   0.586    87    38    79 0.545    23     48     65     77     80   22049   74068        0        0
+C1        0.566    74    37    66 0.491    29     49     62     70     73   18706   50492    11440    11415
+C5+K3     0.530    71    36    65 0.484    26     46     56     66     71   13562   33126     5989     5972
+C4        0.526    66    35    62 0.465    29     48     57     63     66   15040   48098     4973    11181
+A0        0.408    58    25    51 0.347    19     32     43     53     57   15207   48606       53       53
+C0        0.394    58    27    51 0.369    18     33     44     50     52   17423   55813       80       80
+
+== shared
+arm       curve    f8  hit1  hit5   mrr    2k     4k     8k    16k    32k    ch50    ch90     warm     cold
+C5+K2E    0.788   267   213   267 0.815   150    214    244    261    266   14405   33497      129    10998
+C5+K2Wp   0.783   267   208   265 0.805   148    211    241    262    266   16136   35670      129    10988
+C5+L1E    0.753   254   180   251 0.727   137    210    235    249    254   11620   26880       65     9674
+C5+E      0.747   255   181   249 0.725   136    207    235    246    252   12019   29769       64     9423
+C5+K2     0.742   249   138   243 0.634   144    202    231    243    248   10880   25162     9895    10938
+C5+Wp     0.737   255   187   248 0.738   127    204    232    245    253   13948   31941       65     9420
+X-funes   0.733   260   138   246 0.641   132    202    230    241    251   14055   55533        0        0
+C5+L1     0.714   241   109   232 0.554   123    199    227    238    241    9632   19634     4450     9631
+C5        0.703   240   112   227 0.554   122    199    222    231    239    9855   23233     1649     9373
+C5+T2     0.665   227   107   214 0.528   118    188    208    218    226    9964   23233       65     9420
+C4        0.660   228   101   216 0.520   119    184    201    221    226   10784   31224     4890     9754
+C1        0.642   220   100   211 0.508   114    179    199    214    219   11656   31721     9353     9336
+C5+K3     0.595   203   123   197 0.535   109    166    183    198    201   11053   23582     5589     5572
+C0        0.556   200    58   177 0.377    89    152    173    187    199   10064   27567        8        8
+A0        0.473   172    60   152 0.344    70    126    149    164    172   10189   27524        4        4
+
+== held-out only contrasts (exploratory, uncorrected) and dev vs test pooled curve diff
+H1   C5+K2Wp  vs C5+Wp    held +0.0300 [-0.0300, +0.0940] p 0.3838 f8k 71->75 f8 88->95   dev +0.0340 test +0.0423
+H2   C5+E     vs C5       held +0.0880 [+0.0380, +0.1420] p 0.0008 f8k 68->78 f8 76->90   dev +0.0653 test +0.0552
+H3   C5+E     vs C5+Wp    held +0.0480 [+0.0120, +0.0880] p 0.0133 f8k 71->78 f8 88->90   dev +0.0215 test +0.0201
+S1   C5       vs C4       held +0.0960 [+0.0360, +0.1600] p 0.0034 f8k 57->68 f8 66->76   dev +0.0458 test +0.0567
+S2   C5+Wp    vs C5       held +0.0400 [-0.0040, +0.0880] p 0.1146 f8k 68->71 f8 76->88   dev +0.0438 test +0.0351
+S3   C5+K2    vs C5       held +0.0160 [-0.0500, +0.0820] p 0.6806 f8k 68->72 f8 76->82   dev +0.0326 test +0.0325
+S4   C5+K3    vs C5       held -0.0920 [-0.1760, -0.0100] p 0.0344 f8k 68->56 f8 76->71   dev -0.0715 test -0.1041
+S5   C5+K2E   vs C5+E     held +0.0200 [-0.0380, +0.0800] p 0.5581 f8k 78->81 f8 90->94   dev +0.0187 test +0.0356
+S6   C5+L1    vs C5       held -0.0140 [-0.0680, +0.0400] p 0.6722 f8k 68->66 f8 76->75   dev +0.0167 test +0.0041
+S7   C5+L1E   vs C5+E     held -0.0460 [-0.0880, -0.0100] p 0.0273 f8k 78->72 f8 90->84   dev +0.0014 test -0.0072
+S8   C5+T2    vs C5       held +0.0020 [-0.0120, +0.0180] p 1.0000 f8k 68->70 f8 76->76   dev -0.0181 test -0.0278
+S9   C5+Wp    vs C1       held +0.0960 [+0.0300, +0.1620] p 0.0072 f8k 62->71 f8 74->88   dev +0.1118 test +0.0948
+S10  A0       vs C0       held +0.0140 [-0.0340, +0.0640] p 0.6406 f8k 44->43 f8 58->58   dev -0.0653 test -0.0577
+S11  C5+Wp    vs X-funes  held +0.0760 [-0.0040, +0.1540] p 0.0736 f8k 65->71 f8 87->88   dev +0.0264 test +0.0222
+S12  C5+K2Wp  vs X-funes  held +0.1060 [+0.0300, +0.1840] p 0.0090 f8k 65->75 f8 87->95   dev +0.0604 test +0.0644
+
+== test failures (misses at found8)
+C5       funes-memory   n 120 miss  37 low  8 gold_in_bm25=10 hit_in_gold_=10 hit_is_gold_=8 hit_in_gold_=25 hit_in_gold_=36 gold_long=10 terse_ruling=14 time_phrase=9 script_misma=0 | all: long 43 terse 26 time 15
+C5       sharegpt-en    n  50 miss   1 low  1 gold_in_bm25=0 hit_in_gold_=0 hit_is_gold_=0 hit_in_gold_=1 hit_in_gold_=1 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 14 terse 0 time 1
+C5       sharegpt-zh    n  50 miss   1 low  1 gold_in_bm25=1 hit_in_gold_=0 hit_is_gold_=0 hit_in_gold_=1 hit_in_gold_=1 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 3 terse 0 time 0
+C5       swe-chat-zh    n  50 miss   6 low  3 gold_in_bm25=0 hit_in_gold_=3 hit_is_gold_=3 hit_in_gold_=5 hit_in_gold_=5 gold_long=0 terse_ruling=3 time_phrase=0 script_misma=2 | all: long 3 terse 22 time 0
+C5       swe-chat-pt    n  18 miss   3 low  0 gold_in_bm25=0 hit_in_gold_=2 hit_is_gold_=2 hit_in_gold_=3 hit_in_gold_=3 gold_long=0 terse_ruling=1 time_phrase=0 script_misma=0 | all: long 1 terse 2 time 1
+C5       thomasmustier- n 100 miss  24 low  3 gold_in_bm25=6 hit_in_gold_=12 hit_is_gold_=8 hit_in_gold_=19 hit_in_gold_=21 gold_long=6 terse_ruling=6 time_phrase=2 script_misma=0 | all: long 29 terse 14 time 9
+C5+E     funes-memory   n 120 miss  28 low  6 gold_in_bm25=7 hit_in_gold_=8 hit_is_gold_=9 hit_in_gold_=16 hit_in_gold_=27 gold_long=9 terse_ruling=8 time_phrase=8 script_misma=0 | all: long 43 terse 26 time 15
+C5+E     sharegpt-en    n  50 miss   1 low  0 gold_in_bm25=0 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=1 hit_in_gold_=1 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 14 terse 0 time 1
+C5+E     sharegpt-zh    n  50 miss   1 low  0 gold_in_bm25=1 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=1 hit_in_gold_=1 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 3 terse 0 time 0
+C5+E     swe-chat-zh    n  50 miss   1 low  0 gold_in_bm25=0 hit_in_gold_=0 hit_is_gold_=0 hit_in_gold_=0 hit_in_gold_=0 gold_long=0 terse_ruling=1 time_phrase=0 script_misma=0 | all: long 3 terse 22 time 0
+C5+E     swe-chat-pt    n  18 miss   2 low  0 gold_in_bm25=0 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=2 hit_in_gold_=2 gold_long=0 terse_ruling=1 time_phrase=0 script_misma=0 | all: long 1 terse 2 time 1
+C5+E     thomasmustier- n 100 miss  10 low  0 gold_in_bm25=3 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=5 hit_in_gold_=7 gold_long=2 terse_ruling=4 time_phrase=1 script_misma=0 | all: long 29 terse 14 time 9
+C5+K2Wp  funes-memory   n 120 miss  16 low  2 gold_in_bm25=3 hit_in_gold_=4 hit_is_gold_=4 hit_in_gold_=12 hit_in_gold_=16 gold_long=6 terse_ruling=5 time_phrase=5 script_misma=0 | all: long 43 terse 26 time 15
+C5+K2Wp  sharegpt-en    n  50 miss   2 low  0 gold_in_bm25=2 hit_in_gold_=0 hit_is_gold_=0 hit_in_gold_=0 hit_in_gold_=2 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 14 terse 0 time 1
+C5+K2Wp  sharegpt-zh    n  50 miss   0 low  0 gold_in_bm25=0 hit_in_gold_=0 hit_is_gold_=0 hit_in_gold_=0 hit_in_gold_=0 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 3 terse 0 time 0
+C5+K2Wp  swe-chat-zh    n  50 miss   2 low  0 gold_in_bm25=0 hit_in_gold_=2 hit_is_gold_=2 hit_in_gold_=2 hit_in_gold_=2 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=1 | all: long 3 terse 22 time 0
+C5+K2Wp  swe-chat-pt    n  18 miss   1 low  0 gold_in_bm25=0 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=1 hit_in_gold_=1 gold_long=0 terse_ruling=0 time_phrase=0 script_misma=0 | all: long 1 terse 2 time 1
+C5+K2Wp  thomasmustier- n 100 miss   5 low  2 gold_in_bm25=2 hit_in_gold_=1 hit_is_gold_=1 hit_in_gold_=3 hit_in_gold_=5 gold_long=2 terse_ruling=1 time_phrase=0 script_misma=0 | all: long 29 terse 14 time 9
+
+wrote /home/derrik/.local/share/ivik-research/008/analysis/report-test.json

@@ -257,5 +257,7 @@ counterpart, and the reverse.
    In force: `PREREGISTRATION.md` (frozen 2026-12-19).
 4. **Test.** One run on 388 test questions, scored by the official
    score.py.
+   Done 2026-12-19: freeze check passed, no deviations; artifacts in `runs/test/`.
 5. **Write-up.** `RESULTS.md`: what generalizes, what does not, and how
    real failures differ from synthetic ones.
+   Done 2026-12-19: H1, H2 and H3 supported after Holm.

@@ -1,0 +1,116 @@
+freeze check: unchanged
+funes-memory               A0       found8   65/120  hit1   21  mrr 0.298  chars p50   14868  found@8k   50  found@16k   57  lat p50 11 ms cold 11 ms
+funes-memory               C0       found8   62/120  hit1   24  mrr 0.292  chars p50   16352  found@8k   43  found@16k   51  lat p50 20 ms cold 20 ms
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 30023.16it/s]
+funes-memory               C1       found8   69/120  hit1   33  mrr 0.382  chars p50   18548  found@8k   54  found@16k   64  lat p50 12020 ms cold 12003 ms
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/intfloat/multilingual-e5-small: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'intfloat/multilingual-e5-small'.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 31147.76it/s]
+funes-memory               C4       found8   75/120  hit1   34  mrr 0.405  chars p50   16821  found@8k   55  found@16k   70  lat p50 5673 ms cold 11794 ms
+funes-memory               C5       found8   83/120  hit1   39  mrr 0.445  chars p50   15505  found@8k   66  found@16k   74  lat p50 6144 ms cold 11287 ms
+funes-memory               C5+E     found8   92/120  hit1   53  mrr 0.554  chars p50   21769  found@8k   74  found@16k   83  lat p50 62 ms cold 11310 ms
+funes-memory               C5+K2    found8   91/120  hit1   44  mrr 0.521  chars p50   15404  found@8k   79  found@16k   86  lat p50 11422 ms cold 12140 ms
+funes-memory               C5+K2E   found8  102/120  hit1   70  mrr 0.686  chars p50   20390  found@8k   83  found@16k   96  lat p50 128 ms cold 12186 ms
+funes-memory               C5+K2Wp  found8  104/120  hit1   68  mrr 0.684  chars p50   22433  found@8k   84  found@16k   99  lat p50 125 ms cold 12184 ms
+funes-memory               C5+K3    found8   68/120  hit1   34  mrr 0.388  chars p50   14975  found@8k   53  found@16k   64  lat p50 6106 ms cold 6089 ms
+funes-memory               C5+L1    found8   83/120  hit1   38  mrr 0.449  chars p50   14336  found@8k   70  found@16k   80  lat p50 6091 ms cold 10680 ms
+funes-memory               C5+L1E   found8   92/120  hit1   52  mrr 0.558  chars p50   17759  found@8k   75  found@16k   87  lat p50 64 ms cold 10698 ms
+funes-memory               C5+T2    found8   83/120  hit1   39  mrr 0.441  chars p50   15490  found@8k   64  found@16k   74  lat p50 65 ms cold 11321 ms
+funes-memory               C5+Wp    found8   92/120  hit1   55  mrr 0.567  chars p50   24302  found@8k   71  found@16k   82  lat p50 66 ms cold 11318 ms
+sharegpt-en                A0       found8   48/50  hit1   17  mrr 0.577  chars p50    8274  found@8k   47  found@16k   48  lat p50 1 ms cold 1 ms
+sharegpt-en                C0       found8   48/50  hit1   13  mrr 0.538  chars p50    8055  found@8k   47  found@16k   48  lat p50 4 ms cold 4 ms
+sharegpt-en                C1       found8   49/50  hit1   19  mrr 0.633  chars p50    9784  found@8k   48  found@16k   49  lat p50 9353 ms cold 9336 ms
+sharegpt-en                C4       found8   49/50  hit1   19  mrr 0.633  chars p50    9558  found@8k   48  found@16k   49  lat p50 4890 ms cold 10123 ms
+sharegpt-en                C5       found8   49/50  hit1   19  mrr 0.633  chars p50    9558  found@8k   48  found@16k   49  lat p50 1243 ms cold 10158 ms
+sharegpt-en                C5+E     found8   49/50  hit1   37  mrr 0.842  chars p50   10719  found@8k   47  found@16k   49  lat p50 64 ms cold 10205 ms
+sharegpt-en                C5+K2    found8   47/50  hit1   38  mrr 0.842  chars p50   11739  found@8k   47  found@16k   47  lat p50 11589 ms cold 11728 ms
+sharegpt-en                C5+K2E   found8   48/50  hit1   45  mrr 0.927  chars p50   13458  found@8k   48  found@16k   48  lat p50 130 ms cold 11775 ms
+sharegpt-en                C5+K2Wp  found8   48/50  hit1   47  mrr 0.950  chars p50   15184  found@8k   48  found@16k   48  lat p50 126 ms cold 11778 ms
+sharegpt-en                C5+K3    found8   47/50  hit1   35  mrr 0.794  chars p50   11524  found@8k   46  found@16k   47  lat p50 6292 ms cold 6276 ms
+sharegpt-en                C5+L1    found8   49/50  hit1   19  mrr 0.633  chars p50    9631  found@8k   48  found@16k   49  lat p50 527 ms cold 9226 ms
+sharegpt-en                C5+L1E   found8   49/50  hit1   37  mrr 0.842  chars p50   10166  found@8k   47  found@16k   49  lat p50 65 ms cold 9274 ms
+sharegpt-en                C5+T2    found8   43/50  hit1   18  mrr 0.581  chars p50    9809  found@8k   43  found@16k   43  lat p50 62 ms cold 10205 ms
+sharegpt-en                C5+Wp    found8   50/50  hit1   43  mrr 0.918  chars p50   12060  found@8k   48  found@16k   50  lat p50 64 ms cold 10161 ms
+sharegpt-zh                A0       found8   36/50  hit1   12  mrr 0.407  chars p50    4197  found@8k   35  found@16k   36  lat p50 0 ms cold 0 ms
+sharegpt-zh                C0       found8   41/50  hit1    7  mrr 0.403  chars p50    4119  found@8k   41  found@16k   41  lat p50 1 ms cold 1 ms
+sharegpt-zh                C1       found8   49/50  hit1   24  mrr 0.675  chars p50    5680  found@8k   49  found@16k   49  lat p50 8071 ms cold 8054 ms
+sharegpt-zh                C4       found8   49/50  hit1   24  mrr 0.675  chars p50    4543  found@8k   49  found@16k   49  lat p50 4859 ms cold 9393 ms
+sharegpt-zh                C5       found8   49/50  hit1   24  mrr 0.675  chars p50    4782  found@8k   49  found@16k   49  lat p50 781 ms cold 9315 ms
+sharegpt-zh                C5+E     found8   49/50  hit1   43  mrr 0.912  chars p50    6807  found@8k   49  found@16k   49  lat p50 65 ms cold 9329 ms
+sharegpt-zh                C5+K2    found8   50/50  hit1   30  mrr 0.773  chars p50    5548  found@8k   50  found@16k   50  lat p50 9749 ms cold 10938 ms
+sharegpt-zh                C5+K2E   found8   50/50  hit1   47  mrr 0.967  chars p50    7207  found@8k   50  found@16k   50  lat p50 129 ms cold 10998 ms
+sharegpt-zh                C5+K2Wp  found8   50/50  hit1   47  mrr 0.967  chars p50    7837  found@8k   50  found@16k   50  lat p50 129 ms cold 10988 ms
+sharegpt-zh                C5+K3    found8   44/50  hit1   31  mrr 0.738  chars p50    7368  found@8k   44  found@16k   44  lat p50 5459 ms cold 5438 ms
+sharegpt-zh                C5+L1    found8   49/50  hit1   24  mrr 0.675  chars p50    5106  found@8k   49  found@16k   49  lat p50 1359 ms cold 8922 ms
+sharegpt-zh                C5+L1E   found8   49/50  hit1   43  mrr 0.912  chars p50    6824  found@8k   49  found@16k   49  lat p50 65 ms cold 8960 ms
+sharegpt-zh                C5+T2    found8   43/50  hit1   21  mrr 0.602  chars p50    4433  found@8k   43  found@16k   43  lat p50 65 ms cold 9321 ms
+sharegpt-zh                C5+Wp    found8   50/50  hit1   44  mrr 0.928  chars p50    8256  found@8k   50  found@16k   50  lat p50 65 ms cold 9327 ms
+swe-chat-zh                A0       found8   10/50  hit1    2  mrr 0.088  chars p50   10082  found@8k    6  found@16k   10  lat p50 4 ms cold 4 ms
+swe-chat-zh                C0       found8   36/50  hit1    8  mrr 0.366  chars p50    5204  found@8k   31  found@16k   35  lat p50 8 ms cold 8 ms
+swe-chat-zh                C1       found8   39/50  hit1   16  mrr 0.494  chars p50    7014  found@8k   35  found@16k   38  lat p50 8228 ms cold 8203 ms
+swe-chat-zh                C4       found8   40/50  hit1   15  mrr 0.488  chars p50    5888  found@8k   35  found@16k   38  lat p50 5281 ms cold 9754 ms
+swe-chat-zh                C5       found8   44/50  hit1   20  mrr 0.571  chars p50    4421  found@8k   44  found@16k   44  lat p50 1760 ms cold 9373 ms
+swe-chat-zh                C5+E     found8   49/50  hit1   34  mrr 0.790  chars p50    6437  found@8k   49  found@16k   49  lat p50 65 ms cold 9423 ms
+swe-chat-zh                C5+K2    found8   45/50  hit1   18  mrr 0.561  chars p50    6974  found@8k   42  found@16k   44  lat p50 9062 ms cold 10307 ms
+swe-chat-zh                C5+K2E   found8   50/50  hit1   38  mrr 0.862  chars p50    9217  found@8k   50  found@16k   50  lat p50 130 ms cold 10344 ms
+swe-chat-zh                C5+K2Wp  found8   48/50  hit1   32  mrr 0.777  chars p50    9959  found@8k   46  found@16k   48  lat p50 129 ms cold 10334 ms
+swe-chat-zh                C5+K3    found8   33/50  hit1   16  mrr 0.443  chars p50   10045  found@8k   30  found@16k   32  lat p50 5589 ms cold 5572 ms
+swe-chat-zh                C5+L1    found8   45/50  hit1   19  mrr 0.577  chars p50    4171  found@8k   45  found@16k   45  lat p50 4450 ms cold 9715 ms
+swe-chat-zh                C5+L1E   found8   48/50  hit1   34  mrr 0.796  chars p50    5684  found@8k   48  found@16k   48  lat p50 65 ms cold 9763 ms
+swe-chat-zh                C5+T2    found8   44/50  hit1   20  mrr 0.571  chars p50    4421  found@8k   44  found@16k   44  lat p50 65 ms cold 9420 ms
+swe-chat-zh                C5+Wp    found8   47/50  hit1   31  mrr 0.744  chars p50    8977  found@8k   47  found@16k   47  lat p50 66 ms cold 9420 ms
+swe-chat-pt                A0       found8   13/18  hit1    8  mrr 0.537  chars p50   18855  found@8k   11  found@16k   13  lat p50 8 ms cold 8 ms
+swe-chat-pt                C0       found8   13/18  hit1    6  mrr 0.460  chars p50   17620  found@8k   11  found@16k   12  lat p50 10 ms cold 10 ms
+swe-chat-pt                C1       found8   14/18  hit1    8  mrr 0.569  chars p50   22300  found@8k   13  found@16k   14  lat p50 11402 ms cold 11385 ms
+swe-chat-pt                C4       found8   15/18  hit1    9  mrr 0.625  chars p50   15615  found@8k   14  found@16k   15  lat p50 2830 ms cold 8976 ms
+swe-chat-pt                C5       found8   15/18  hit1   10  mrr 0.685  chars p50    9596  found@8k   15  found@16k   15  lat p50 1649 ms cold 8950 ms
+swe-chat-pt                C5+E     found8   16/18  hit1   14  mrr 0.833  chars p50   13620  found@8k   16  found@16k   16  lat p50 63 ms cold 8987 ms
+swe-chat-pt                C5+K2    found8   16/18  hit1    8  mrr 0.634  chars p50   14689  found@8k   13  found@16k   16  lat p50 9895 ms cold 10623 ms
+swe-chat-pt                C5+K2E   found8   17/18  hit1   13  mrr 0.815  chars p50   19091  found@8k   13  found@16k   17  lat p50 127 ms cold 10692 ms
+swe-chat-pt                C5+K2Wp  found8   17/18  hit1   14  mrr 0.843  chars p50   19274  found@8k   13  found@16k   17  lat p50 130 ms cold 10676 ms
+swe-chat-pt                C5+K3    found8   11/18  hit1    7  mrr 0.486  chars p50   12127  found@8k   10  found@16k   11  lat p50 5488 ms cold 5471 ms
+swe-chat-pt                C5+L1    found8   15/18  hit1    9  mrr 0.643  chars p50    8074  found@8k   15  found@16k   15  lat p50 4875 ms cold 9631 ms
+swe-chat-pt                C5+L1E   found8   16/18  hit1   14  mrr 0.833  chars p50   13225  found@8k   16  found@16k   16  lat p50 62 ms cold 9674 ms
+swe-chat-pt                C5+T2    found8   14/18  hit1    9  mrr 0.630  chars p50    9068  found@8k   14  found@16k   14  lat p50 64 ms cold 8986 ms
+swe-chat-pt                C5+Wp    found8   16/18  hit1   14  mrr 0.833  chars p50   15416  found@8k   16  found@16k   16  lat p50 64 ms cold 8986 ms
+thomasmustier-pi-sessions  A0       found8   58/100  hit1   25  mrr 0.347  chars p50   15125  found@8k   43  found@16k   53  lat p50 53 ms cold 53 ms
+thomasmustier-pi-sessions  C0       found8   58/100  hit1   27  mrr 0.369  chars p50   17254  found@8k   44  found@16k   50  lat p50 80 ms cold 80 ms
+thomasmustier-pi-sessions  C1       found8   74/100  hit1   37  mrr 0.491  chars p50   18693  found@8k   62  found@16k   70  lat p50 11440 ms cold 11415 ms
+thomasmustier-pi-sessions  C4       found8   66/100  hit1   35  mrr 0.465  chars p50   15029  found@8k   57  found@16k   63  lat p50 4973 ms cold 11181 ms
+thomasmustier-pi-sessions  C5       found8   76/100  hit1   44  mrr 0.563  chars p50   13248  found@8k   68  found@16k   75  lat p50 6159 ms cold 11216 ms
+thomasmustier-pi-sessions  C5+E     found8   90/100  hit1   64  mrr 0.748  chars p50   20313  found@8k   78  found@16k   85  lat p50 112 ms cold 11210 ms
+thomasmustier-pi-sessions  C5+K2    found8   82/100  hit1   43  mrr 0.580  chars p50   15289  found@8k   72  found@16k   80  lat p50 10593 ms cold 11863 ms
+thomasmustier-pi-sessions  C5+K2E   found8   94/100  hit1   68  mrr 0.791  chars p50   20027  found@8k   81  found@16k   90  lat p50 181 ms cold 11894 ms
+thomasmustier-pi-sessions  C5+K2Wp  found8   95/100  hit1   70  mrr 0.796  chars p50   29851  found@8k   75  found@16k   86  lat p50 177 ms cold 11890 ms
+thomasmustier-pi-sessions  C5+K3    found8   71/100  hit1   36  mrr 0.484  chars p50   13536  found@8k   56  found@16k   66  lat p50 5989 ms cold 5972 ms
+thomasmustier-pi-sessions  C5+L1    found8   75/100  hit1   42  mrr 0.543  chars p50   12659  found@8k   66  found@16k   75  lat p50 5788 ms cold 10839 ms
+thomasmustier-pi-sessions  C5+L1E   found8   84/100  hit1   61  mrr 0.702  chars p50   17917  found@8k   72  found@16k   80  lat p50 112 ms cold 10850 ms
+thomasmustier-pi-sessions  C5+T2    found8   76/100  hit1   44  mrr 0.564  chars p50   13020  found@8k   70  found@16k   75  lat p50 111 ms cold 11204 ms
+thomasmustier-pi-sessions  C5+Wp    found8   88/100  hit1   64  mrr 0.731  chars p50   31841  found@8k   71  found@16k   80  lat p50 110 ms cold 11204 ms
+DONE
+funes-memory               X-funes found8 102/120 hit1 59 found@8k 75 chars p50 33925 unknown 0
+sharegpt-en                X-funes found8 49/50 hit1 29 found@8k 49 chars p50 7058 unknown 0
+sharegpt-zh                X-funes found8 49/50 hit1 14 found@8k 49 chars p50 5789 unknown 0
+swe-chat-zh                X-funes found8 44/50 hit1 24 found@8k 42 chars p50 12231 unknown 0
+swe-chat-pt                X-funes found8 16/18 hit1 12 found@8k 15 chars p50 24674 unknown 0
+thomasmustier-pi-sessions  X-funes found8 87/100 hit1 38 found@8k 65 chars p50 21745 unknown 0
+primary
+  H1   C5+K2Wp   vs C5+Wp   curve +0.0423 [+0.0121, +0.0721] p 0.0068  holm 0.0136 SUPPORTED   found@8k 303->316  found8 343->362
+  H2   C5+E      vs C5      curve +0.0552 [+0.0342, +0.0783] p 0.0000  holm 0.0000 SUPPORTED   found@8k 290->313  found8 316->345
+  H3   C5+E      vs C5+Wp   curve +0.0201 [+0.0031, +0.0372] p 0.0218  holm 0.0218 SUPPORTED   found@8k 303->313  found8 343->345
+secondary
+  S1   C5        vs C4      curve +0.0567 [+0.0302, +0.0835] p 0.0000   found@8k 258->290  found8 294->316
+  S2   C5+Wp     vs C5      curve +0.0351 [+0.0137, +0.0580] p 0.0020   found@8k 290->303  found8 316->343
+  S3   C5+K2     vs C5      curve +0.0325 [-0.0021, +0.0665] p 0.0738   found@8k 290->303  found8 316->331
+  S4   C5+K3     vs C5      curve -0.1041 [-0.1489, -0.0587] p 0.0000   found@8k 290->239  found8 316->274
+  S5   C5+K2E    vs C5+E    curve +0.0356 [+0.0052, +0.0668] p 0.0305   found@8k 313->325  found8 345->361
+  S6   C5+L1     vs C5      curve +0.0041 [-0.0166, +0.0249] p 0.7345   found@8k 290->293  found8 316->316
+  S7   C5+L1E    vs C5+E    curve -0.0072 [-0.0240, +0.0091] p 0.4322   found@8k 313->307  found8 345->338
+  S8   C5+T2     vs C5      curve -0.0278 [-0.0558, -0.0021] p 0.0446   found@8k 290->278  found8 316->303
+  S9   C5+Wp     vs C1      curve +0.0948 [+0.0640, +0.1266] p 0.0000   found@8k 261->303  found8 294->343
+  S10  A0        vs C0      curve -0.0577 [-0.0928, -0.0218] p 0.0015   found@8k 217->192  found8 258->230
+  S11  C5+Wp     vs X-funes curve +0.0222 [-0.0126, +0.0568] p 0.2273   found@8k 295->303  found8 347->343
+  S12  C5+K2Wp   vs X-funes curve +0.0644 [+0.0274, +0.1026] p 0.0010   found@8k 295->316  found8 347->362
+wrote /home/derrik/.local/share/ivik-research/008/analysis/confirm-test.json
+DONE
+EXIT 0

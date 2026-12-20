@@ -1,0 +1,2013 @@
+{
+ "split": "test",
+ "arms": {
+  "A0": {
+   "n": 388,
+   "curve": 0.4562,
+   "found8": 230,
+   "hit1": 85,
+   "found@2k": 89,
+   "found@4k": 158,
+   "found@8k": 192,
+   "found@16k": 217,
+   "found@32k": 229
+  },
+  "C0": {
+   "n": 388,
+   "curve": 0.5139,
+   "found8": 258,
+   "hit1": 85,
+   "found@2k": 107,
+   "found@4k": 185,
+   "found@8k": 217,
+   "found@16k": 237,
+   "found@32k": 251
+  },
+  "C1": {
+   "n": 388,
+   "curve": 0.6227,
+   "found8": 294,
+   "hit1": 137,
+   "found@2k": 143,
+   "found@4k": 228,
+   "found@8k": 261,
+   "found@16k": 284,
+   "found@32k": 292
+  },
+  "C4": {
+   "n": 388,
+   "curve": 0.6258,
+   "found8": 294,
+   "hit1": 136,
+   "found@2k": 148,
+   "found@4k": 232,
+   "found@8k": 258,
+   "found@16k": 284,
+   "found@32k": 292
+  },
+  "C5": {
+   "n": 388,
+   "curve": 0.6825,
+   "found8": 316,
+   "hit1": 156,
+   "found@2k": 154,
+   "found@4k": 259,
+   "found@8k": 290,
+   "found@16k": 306,
+   "found@32k": 315
+  },
+  "C5+E": {
+   "n": 388,
+   "curve": 0.7376,
+   "found8": 345,
+   "hit1": 245,
+   "found@2k": 173,
+   "found@4k": 272,
+   "found@8k": 313,
+   "found@16k": 331,
+   "found@32k": 342
+  },
+  "C5+K2": {
+   "n": 388,
+   "curve": 0.7149,
+   "found8": 331,
+   "hit1": 181,
+   "found@2k": 176,
+   "found@4k": 256,
+   "found@8k": 303,
+   "found@16k": 323,
+   "found@32k": 329
+  },
+  "C5+K2E": {
+   "n": 388,
+   "curve": 0.7732,
+   "found8": 361,
+   "hit1": 281,
+   "found@2k": 186,
+   "found@4k": 278,
+   "found@8k": 325,
+   "found@16k": 351,
+   "found@32k": 360
+  },
+  "C5+K2Wp": {
+   "n": 388,
+   "curve": 0.7598,
+   "found8": 362,
+   "hit1": 278,
+   "found@2k": 180,
+   "found@4k": 269,
+   "found@8k": 316,
+   "found@16k": 348,
+   "found@32k": 361
+  },
+  "C5+K3": {
+   "n": 388,
+   "curve": 0.5784,
+   "found8": 274,
+   "hit1": 159,
+   "found@2k": 135,
+   "found@4k": 212,
+   "found@8k": 239,
+   "found@16k": 264,
+   "found@32k": 272
+  },
+  "C5+L1": {
+   "n": 388,
+   "curve": 0.6866,
+   "found8": 316,
+   "hit1": 151,
+   "found@2k": 154,
+   "found@4k": 256,
+   "found@8k": 293,
+   "found@16k": 313,
+   "found@32k": 316
+  },
+  "C5+L1E": {
+   "n": 388,
+   "curve": 0.7304,
+   "found8": 338,
+   "hit1": 241,
+   "found@2k": 172,
+   "found@4k": 271,
+   "found@8k": 307,
+   "found@16k": 329,
+   "found@32k": 338
+  },
+  "C5+T2": {
+   "n": 388,
+   "curve": 0.6546,
+   "found8": 303,
+   "hit1": 151,
+   "found@2k": 150,
+   "found@4k": 247,
+   "found@8k": 278,
+   "found@16k": 293,
+   "found@32k": 302
+  },
+  "C5+Wp": {
+   "n": 388,
+   "curve": 0.7175,
+   "found8": 343,
+   "hit1": 251,
+   "found@2k": 161,
+   "found@4k": 262,
+   "found@8k": 303,
+   "found@16k": 325,
+   "found@32k": 341
+  },
+  "X-funes": {
+   "n": 388,
+   "curve": 0.6954,
+   "found8": 347,
+   "hit1": 176,
+   "found@2k": 155,
+   "found@4k": 250,
+   "found@8k": 295,
+   "found@16k": 318,
+   "found@32k": 331
+  }
+ },
+ "primary": [
+  {
+   "id": "H1",
+   "what": "knowledge acquisition at matched budget",
+   "base": "C5+Wp",
+   "arm": "C5+K2Wp",
+   "curve": {
+    "diff": 0.042268041237113405,
+    "ci95": [
+     0.012073490813648289,
+     0.07214854111405833
+    ],
+    "p": 0.006779932200677993,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 303,
+    "arm": 316,
+    "gain": 41,
+    "loss": 28,
+    "mcnemar_p": 0.14803218069275836
+   },
+   "found8": {
+    "base": 343,
+    "arm": 362,
+    "gain": 25,
+    "loss": 6,
+    "mcnemar_p": 0.0008779102936387062
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.535,
+      0.6317
+     ],
+     "found@8k": [
+      71,
+      84
+     ],
+     "found8": [
+      92,
+      104
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.852,
+      0.888
+     ],
+     "found@8k": [
+      48,
+      48
+     ],
+     "found8": [
+      50,
+      48
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.944,
+      0.972
+     ],
+     "found@8k": [
+      50,
+      50
+     ],
+     "found8": [
+      50,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.872,
+      0.868
+     ],
+     "found@8k": [
+      47,
+      46
+     ],
+     "found8": [
+      47,
+      48
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.8111,
+      0.7444
+     ],
+     "found@8k": [
+      16,
+      13
+     ],
+     "found8": [
+      16,
+      17
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.662,
+      0.692
+     ],
+     "found@8k": [
+      71,
+      75
+     ],
+     "found8": [
+      88,
+      95
+     ]
+    }
+   },
+   "holm_p": 0.013559864401355986,
+   "holm_rejected": true,
+   "verdict": "supported"
+  },
+  {
+   "id": "H2",
+   "what": "evidence completeness (exchange frame vs bare hit)",
+   "base": "C5",
+   "arm": "C5+E",
+   "curve": {
+    "diff": 0.05515463917525773,
+    "ci95": [
+     0.03424317617866006,
+     0.0783068783068783
+    ],
+    "p": 9.99990000099999e-06,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 313,
+    "gain": 29,
+    "loss": 6,
+    "mcnemar_p": 0.0001168418675661087
+   },
+   "found8": {
+    "base": 316,
+    "arm": 345,
+    "gain": 29,
+    "loss": 0,
+    "mcnemar_p": 3.725290298461914e-09
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.54
+     ],
+     "found@8k": [
+      66,
+      74
+     ],
+     "found8": [
+      83,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.852
+     ],
+     "found@8k": [
+      48,
+      47
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.94
+     ],
+     "found@8k": [
+      49,
+      49
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.92
+     ],
+     "found@8k": [
+      44,
+      49
+     ],
+     "found8": [
+      44,
+      49
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.8222
+     ],
+     "found@8k": [
+      15,
+      16
+     ],
+     "found8": [
+      15,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.71
+     ],
+     "found@8k": [
+      68,
+      78
+     ],
+     "found8": [
+      76,
+      90
+     ]
+    }
+   },
+   "holm_p": 2.999970000299997e-05,
+   "holm_rejected": true,
+   "verdict": "supported"
+  },
+  {
+   "id": "H3",
+   "what": "exchange framing vs conventional neighbour framing at matched budgets",
+   "base": "C5+Wp",
+   "arm": "C5+E",
+   "curve": {
+    "diff": 0.02010309278350516,
+    "ci95": [
+     0.0031413612565445023,
+     0.03724489795918366
+    ],
+    "p": 0.02179978200217998,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 303,
+    "arm": 313,
+    "gain": 15,
+    "loss": 5,
+    "mcnemar_p": 0.04138946533203125
+   },
+   "found8": {
+    "base": 343,
+    "arm": 345,
+    "gain": 7,
+    "loss": 5,
+    "mcnemar_p": 0.7744140625
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.535,
+      0.54
+     ],
+     "found@8k": [
+      71,
+      74
+     ],
+     "found8": [
+      92,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.852,
+      0.852
+     ],
+     "found@8k": [
+      48,
+      47
+     ],
+     "found8": [
+      50,
+      49
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.944,
+      0.94
+     ],
+     "found@8k": [
+      50,
+      49
+     ],
+     "found8": [
+      50,
+      49
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.872,
+      0.92
+     ],
+     "found@8k": [
+      47,
+      49
+     ],
+     "found8": [
+      47,
+      49
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.8111,
+      0.8222
+     ],
+     "found@8k": [
+      16,
+      16
+     ],
+     "found8": [
+      16,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.662,
+      0.71
+     ],
+     "found@8k": [
+      71,
+      78
+     ],
+     "found8": [
+      88,
+      90
+     ]
+    }
+   },
+   "holm_p": 0.02179978200217998,
+   "holm_rejected": true,
+   "verdict": "supported"
+  }
+ ],
+ "secondary": [
+  {
+   "id": "S1",
+   "what": "prose-only pool vs all messages",
+   "base": "C4",
+   "arm": "C5",
+   "curve": {
+    "diff": 0.05670103092783503,
+    "ci95": [
+     0.030179028132992326,
+     0.08346456692913388
+    ],
+    "p": 3.999960000399996e-05,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 258,
+    "arm": 290,
+    "gain": 43,
+    "loss": 11,
+    "mcnemar_p": 1.4013057456185862e-05
+   },
+   "found8": {
+    "base": 294,
+    "arm": 316,
+    "gain": 29,
+    "loss": 7,
+    "mcnemar_p": 0.00031255115754902363
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4383,
+      0.4783
+     ],
+     "found@8k": [
+      55,
+      66
+     ],
+     "found8": [
+      75,
+      83
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.86
+     ],
+     "found@8k": [
+      48,
+      48
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.932
+     ],
+     "found@8k": [
+      49,
+      49
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.692,
+      0.828
+     ],
+     "found@8k": [
+      35,
+      44
+     ],
+     "found8": [
+      40,
+      44
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7444,
+      0.7889
+     ],
+     "found@8k": [
+      14,
+      15
+     ],
+     "found8": [
+      15,
+      15
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.526,
+      0.622
+     ],
+     "found@8k": [
+      57,
+      68
+     ],
+     "found8": [
+      66,
+      76
+     ]
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "what": "neighbour window vs bare hit",
+   "base": "C5",
+   "arm": "C5+Wp",
+   "curve": {
+    "diff": 0.035051546391752585,
+    "ci95": [
+     0.013720316622691289,
+     0.05797872340425531
+    ],
+    "p": 0.002039979600203998,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 303,
+    "gain": 24,
+    "loss": 11,
+    "mcnemar_p": 0.04095959151163697
+   },
+   "found8": {
+    "base": 316,
+    "arm": 343,
+    "gain": 27,
+    "loss": 0,
+    "mcnemar_p": 1.4901161193847656e-08
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.535
+     ],
+     "found@8k": [
+      66,
+      71
+     ],
+     "found8": [
+      83,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.852
+     ],
+     "found@8k": [
+      48,
+      48
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.944
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.872
+     ],
+     "found@8k": [
+      44,
+      47
+     ],
+     "found8": [
+      44,
+      47
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.8111
+     ],
+     "found@8k": [
+      15,
+      16
+     ],
+     "found8": [
+      15,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.662
+     ],
+     "found@8k": [
+      68,
+      71
+     ],
+     "found8": [
+      76,
+      88
+     ]
+    }
+   }
+  },
+  {
+   "id": "S3",
+   "what": "claim-expanded reranking, no frame",
+   "base": "C5",
+   "arm": "C5+K2",
+   "curve": {
+    "diff": 0.032474226804123714,
+    "ci95": [
+     -0.0020512820512820495,
+     0.06649999999999996
+    ],
+    "p": 0.07380926190738092,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 303,
+    "gain": 42,
+    "loss": 29,
+    "mcnemar_p": 0.1539127693264563
+   },
+   "found8": {
+    "base": 316,
+    "arm": 331,
+    "gain": 29,
+    "loss": 14,
+    "mcnemar_p": 0.03153949735315109
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.5633
+     ],
+     "found@8k": [
+      66,
+      79
+     ],
+     "found8": [
+      83,
+      91
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.868
+     ],
+     "found@8k": [
+      48,
+      47
+     ],
+     "found8": [
+      49,
+      47
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.972
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.816
+     ],
+     "found@8k": [
+      44,
+      42
+     ],
+     "found8": [
+      44,
+      45
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.7333
+     ],
+     "found@8k": [
+      15,
+      13
+     ],
+     "found8": [
+      15,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.638
+     ],
+     "found@8k": [
+      68,
+      72
+     ],
+     "found8": [
+      76,
+      82
+     ]
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "what": "claim store alone vs messages",
+   "base": "C5",
+   "arm": "C5+K3",
+   "curve": {
+    "diff": -0.10412371134020616,
+    "ci95": [
+     -0.14886075949367072,
+     -0.05867346938775514
+    ],
+    "p": 3.999960000399996e-05,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 239,
+    "gain": 32,
+    "loss": 83,
+    "mcnemar_p": 2.1594312802256026e-06
+   },
+   "found8": {
+    "base": 316,
+    "arm": 274,
+    "gain": 28,
+    "loss": 70,
+    "mcnemar_p": 2.6402449757572133e-05
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.4117
+     ],
+     "found@8k": [
+      66,
+      53
+     ],
+     "found8": [
+      83,
+      68
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.828
+     ],
+     "found@8k": [
+      48,
+      46
+     ],
+     "found8": [
+      49,
+      47
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.856
+     ],
+     "found@8k": [
+      49,
+      44
+     ],
+     "found8": [
+      49,
+      44
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.564
+     ],
+     "found@8k": [
+      44,
+      30
+     ],
+     "found8": [
+      44,
+      33
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.5333
+     ],
+     "found@8k": [
+      15,
+      10
+     ],
+     "found8": [
+      15,
+      11
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.53
+     ],
+     "found@8k": [
+      68,
+      56
+     ],
+     "found8": [
+      76,
+      71
+     ]
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "what": "claims with exchange frame vs exchange frame",
+   "base": "C5+E",
+   "arm": "C5+K2E",
+   "curve": {
+    "diff": 0.03556701030927835,
+    "ci95": [
+     0.005194805194805194,
+     0.06683673469387755
+    ],
+    "p": 0.03049969500304997,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 313,
+    "arm": 325,
+    "gain": 37,
+    "loss": 25,
+    "mcnemar_p": 0.16188140552559765
+   },
+   "found8": {
+    "base": 345,
+    "arm": 361,
+    "gain": 24,
+    "loss": 8,
+    "mcnemar_p": 0.0070003666914999485
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.54,
+      0.615
+     ],
+     "found@8k": [
+      74,
+      83
+     ],
+     "found8": [
+      92,
+      102
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.852,
+      0.888
+     ],
+     "found@8k": [
+      47,
+      48
+     ],
+     "found8": [
+      49,
+      48
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.94,
+      0.98
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.92,
+      0.928
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.8222,
+      0.7444
+     ],
+     "found@8k": [
+      16,
+      13
+     ],
+     "found8": [
+      16,
+      17
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.71,
+      0.73
+     ],
+     "found@8k": [
+      78,
+      81
+     ],
+     "found8": [
+      90,
+      94
+     ]
+    }
+   }
+  },
+  {
+   "id": "S6",
+   "what": "connected retrieval (exchange links) vs base",
+   "base": "C5",
+   "arm": "C5+L1",
+   "curve": {
+    "diff": 0.004123711340206184,
+    "ci95": [
+     -0.016580310880829008,
+     0.024937655860349135
+    ],
+    "p": 0.7345426545734542,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 293,
+    "gain": 15,
+    "loss": 12,
+    "mcnemar_p": 0.7011080384254456
+   },
+   "found8": {
+    "base": 316,
+    "arm": 316,
+    "gain": 13,
+    "loss": 13,
+    "mcnemar_p": 1.0
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.4983
+     ],
+     "found@8k": [
+      66,
+      70
+     ],
+     "found8": [
+      83,
+      83
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.86
+     ],
+     "found@8k": [
+      48,
+      48
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.932
+     ],
+     "found@8k": [
+      49,
+      49
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.848
+     ],
+     "found@8k": [
+      44,
+      45
+     ],
+     "found8": [
+      44,
+      45
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.7667
+     ],
+     "found@8k": [
+      15,
+      15
+     ],
+     "found8": [
+      15,
+      15
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.608
+     ],
+     "found@8k": [
+      68,
+      66
+     ],
+     "found8": [
+      76,
+      75
+     ]
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "what": "connected retrieval with frame vs frame",
+   "base": "C5+E",
+   "arm": "C5+L1E",
+   "curve": {
+    "diff": -0.007216494845360827,
+    "ci95": [
+     -0.023958333333333328,
+     0.009068010075566752
+    ],
+    "p": 0.43216567834321656,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 313,
+    "arm": 307,
+    "gain": 6,
+    "loss": 12,
+    "mcnemar_p": 0.237884521484375
+   },
+   "found8": {
+    "base": 345,
+    "arm": 338,
+    "gain": 7,
+    "loss": 14,
+    "mcnemar_p": 0.18924713134765625
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.54,
+      0.5567
+     ],
+     "found@8k": [
+      74,
+      75
+     ],
+     "found8": [
+      92,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.852,
+      0.852
+     ],
+     "found@8k": [
+      47,
+      47
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.94,
+      0.94
+     ],
+     "found@8k": [
+      49,
+      49
+     ],
+     "found8": [
+      49,
+      49
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.92,
+      0.916
+     ],
+     "found@8k": [
+      49,
+      48
+     ],
+     "found8": [
+      49,
+      48
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.8222,
+      0.8222
+     ],
+     "found@8k": [
+      16,
+      16
+     ],
+     "found8": [
+      16,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.71,
+      0.664
+     ],
+     "found@8k": [
+      78,
+      72
+     ],
+     "found8": [
+      90,
+      84
+     ]
+    }
+   }
+  },
+  {
+   "id": "S8",
+   "what": "supersession vs base",
+   "base": "C5",
+   "arm": "C5+T2",
+   "curve": {
+    "diff": -0.027835051546391754,
+    "ci95": [
+     -0.05583756345177665,
+     -0.0020942408376963357
+    ],
+    "p": 0.04458955410445896,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 290,
+    "arm": 278,
+    "gain": 4,
+    "loss": 16,
+    "mcnemar_p": 0.01181793212890625
+   },
+   "found8": {
+    "base": 316,
+    "arm": 303,
+    "gain": 4,
+    "loss": 17,
+    "mcnemar_p": 0.007197380065917969
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.4783,
+      0.4717
+     ],
+     "found@8k": [
+      66,
+      64
+     ],
+     "found8": [
+      83,
+      83
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.776
+     ],
+     "found@8k": [
+      48,
+      43
+     ],
+     "found8": [
+      49,
+      43
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.832
+     ],
+     "found@8k": [
+      49,
+      43
+     ],
+     "found8": [
+      49,
+      43
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.828,
+      0.828
+     ],
+     "found@8k": [
+      44,
+      44
+     ],
+     "found8": [
+      44,
+      44
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7889,
+      0.7333
+     ],
+     "found@8k": [
+      15,
+      14
+     ],
+     "found8": [
+      15,
+      14
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.622,
+      0.624
+     ],
+     "found@8k": [
+      68,
+      70
+     ],
+     "found8": [
+      76,
+      76
+     ]
+    }
+   }
+  },
+  {
+   "id": "S9",
+   "what": "strongest conventional vs official reranker baseline",
+   "base": "C1",
+   "arm": "C5+Wp",
+   "curve": {
+    "diff": 0.09484536082474228,
+    "ci95": [
+     0.06395939086294417,
+     0.12656250000000005
+    ],
+    "p": 9.99990000099999e-06,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 261,
+    "arm": 303,
+    "gain": 56,
+    "loss": 14,
+    "mcnemar_p": 4.3028401315359276e-07
+   },
+   "found8": {
+    "base": 294,
+    "arm": 343,
+    "gain": 54,
+    "loss": 5,
+    "mcnemar_p": 1.9067358802971057e-11
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.405,
+      0.535
+     ],
+     "found@8k": [
+      54,
+      71
+     ],
+     "found8": [
+      69,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.86,
+      0.852
+     ],
+     "found@8k": [
+      48,
+      48
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.944
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.688,
+      0.872
+     ],
+     "found@8k": [
+      35,
+      47
+     ],
+     "found8": [
+      39,
+      47
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.6889,
+      0.8111
+     ],
+     "found@8k": [
+      13,
+      16
+     ],
+     "found8": [
+      14,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.566,
+      0.662
+     ],
+     "found@8k": [
+      62,
+      71
+     ],
+     "found8": [
+      74,
+      88
+     ]
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "what": "alpha lexical retrieval vs official BM25",
+   "base": "C0",
+   "arm": "A0",
+   "curve": {
+    "diff": -0.057731958762886615,
+    "ci95": [
+     -0.09282051282051285,
+     -0.02177215189873419
+    ],
+    "p": 0.0015099849001509985,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 217,
+    "arm": 192,
+    "gain": 22,
+    "loss": 47,
+    "mcnemar_p": 0.0035448128470210523
+   },
+   "found8": {
+    "base": 258,
+    "arm": 230,
+    "gain": 22,
+    "loss": 50,
+    "mcnemar_p": 0.0012935849626762883
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.335,
+      0.3767
+     ],
+     "found@8k": [
+      43,
+      50
+     ],
+     "found8": [
+      62,
+      65
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.816,
+      0.824
+     ],
+     "found@8k": [
+      47,
+      47
+     ],
+     "found8": [
+      48,
+      48
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.752,
+      0.644
+     ],
+     "found@8k": [
+      41,
+      35
+     ],
+     "found8": [
+      41,
+      36
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.62,
+      0.132
+     ],
+     "found@8k": [
+      31,
+      6
+     ],
+     "found8": [
+      36,
+      10
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.5778,
+      0.6111
+     ],
+     "found@8k": [
+      11,
+      11
+     ],
+     "found8": [
+      13,
+      13
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.394,
+      0.408
+     ],
+     "found@8k": [
+      44,
+      43
+     ],
+     "found8": [
+      58,
+      58
+     ]
+    }
+   }
+  },
+  {
+   "id": "S11",
+   "what": "strongest conventional vs funes 1.14.0 (published hits)",
+   "base": "X-funes",
+   "arm": "C5+Wp",
+   "curve": {
+    "diff": 0.022164948453608252,
+    "ci95": [
+     -0.012631578947368428,
+     0.05684210526315787
+    ],
+    "p": 0.22730772692273077,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 295,
+    "arm": 303,
+    "gain": 43,
+    "loss": 35,
+    "mcnemar_p": 0.4282070357175808
+   },
+   "found8": {
+    "base": 347,
+    "arm": 343,
+    "gain": 25,
+    "loss": 29,
+    "mcnemar_p": 0.6834892282353375
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.555,
+      0.535
+     ],
+     "found@8k": [
+      75,
+      71
+     ],
+     "found8": [
+      102,
+      92
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.888,
+      0.852
+     ],
+     "found@8k": [
+      49,
+      48
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.944
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.792,
+      0.872
+     ],
+     "found@8k": [
+      42,
+      47
+     ],
+     "found8": [
+      44,
+      47
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7778,
+      0.8111
+     ],
+     "found@8k": [
+      15,
+      16
+     ],
+     "found8": [
+      16,
+      16
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.586,
+      0.662
+     ],
+     "found@8k": [
+      65,
+      71
+     ],
+     "found8": [
+      87,
+      88
+     ]
+    }
+   }
+  },
+  {
+   "id": "S12",
+   "what": "knowledge acquisition arm vs funes 1.14.0 (published hits)",
+   "base": "X-funes",
+   "arm": "C5+K2Wp",
+   "curve": {
+    "diff": 0.06443298969072166,
+    "ci95": [
+     0.02739018087855298,
+     0.10257731958762886
+    ],
+    "p": 0.0009599904000959991,
+    "questions": 388,
+    "clusters": 338
+   },
+   "found@8k": {
+    "base": 295,
+    "arm": 316,
+    "gain": 58,
+    "loss": 37,
+    "mcnemar_p": 0.03960823767054589
+   },
+   "found8": {
+    "base": 347,
+    "arm": 362,
+    "gain": 31,
+    "loss": 16,
+    "mcnemar_p": 0.03998605682605216
+   },
+   "per_set": {
+    "funes-memory": {
+     "n": 120,
+     "curve": [
+      0.555,
+      0.6317
+     ],
+     "found@8k": [
+      75,
+      84
+     ],
+     "found8": [
+      102,
+      104
+     ]
+    },
+    "sharegpt-en": {
+     "n": 50,
+     "curve": [
+      0.888,
+      0.888
+     ],
+     "found@8k": [
+      49,
+      48
+     ],
+     "found8": [
+      49,
+      48
+     ]
+    },
+    "sharegpt-zh": {
+     "n": 50,
+     "curve": [
+      0.932,
+      0.972
+     ],
+     "found@8k": [
+      49,
+      50
+     ],
+     "found8": [
+      49,
+      50
+     ]
+    },
+    "swe-chat-zh": {
+     "n": 50,
+     "curve": [
+      0.792,
+      0.868
+     ],
+     "found@8k": [
+      42,
+      46
+     ],
+     "found8": [
+      44,
+      48
+     ]
+    },
+    "swe-chat-pt": {
+     "n": 18,
+     "curve": [
+      0.7778,
+      0.7444
+     ],
+     "found@8k": [
+      15,
+      13
+     ],
+     "found8": [
+      16,
+      17
+     ]
+    },
+    "thomasmustier-pi-sessions": {
+     "n": 100,
+     "curve": [
+      0.586,
+      0.692
+     ],
+     "found@8k": [
+      65,
+      75
+     ],
+     "found8": [
+      87,
+      95
+     ]
+    }
+   }
+  }
+ ]
+}
