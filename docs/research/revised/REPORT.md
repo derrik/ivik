@@ -2,7 +2,11 @@
 
 **From retrieving a source to justifying an answer**
 
-Experiments 000–008 and IVIK Alpha · Revised technical report · 20 December 2026
+**By Derrik Sakima**
+
+Experiments 000–008 and IVIK Alpha · Publication edition 1.0 · 21 December 2026
+
+This openly available, AI-assisted technical research report documents the completed initial IVIK program. It has not undergone formal academic peer review. Appendix C describes contributions and the role of AI.
 
 [Executive summary](EXECUTIVE-SUMMARY.md) · [V0 recommendation](IVIK-V0-RECOMMENDATION.md) · [Print edition](IVIK-Research.pdf) · [Response](RESPONSE-TO-REVIEWERS.md) · [Changes](CHANGELOG.md)
 
@@ -353,7 +357,7 @@ The baseline (L0) already had an as-of date and an instruction to abstain. L1 su
 | Missing link | 12 | 5 | 0 | 0 | 0 |
 | False premise | 15 | 14 | 0 | 0 | 23 |
 
-Hedges, conflicts and time account for 89 of the 96 fewer unsupported answers between L0 and L1. All eight remaining H-full errors here were conflicts. On answerable true-premise questions, decision accuracy was 0.85 for L1, 0.57 for D-ext and 0.47 for H-full. Requiring both questions in a false-premise pair to be decided correctly gave 0.57 for L0, 0.71 for L1 and 0.28 for D-ext-qp. The last number is a pair measure. [Cell and pair tables][r7]
+Hedges, conflicts and time account for 89 of the 96 fewer unsupported answers between L0 and L1. All eight remaining H-full errors here were conflicts. On answerable true-premise questions, decision accuracy was 0.85 for L1, 0.57 for D-ext and 0.47 for H-full. For false-premise pairs, the fraction of pairs with both questions decided correctly was 0.57 for L0, 0.71 for L1 and 0.28 for D-ext-qp. [Cell and pair tables][r7]
 
 **Confirmatory H4.** Relative to L1, H-full changed unsupported answers by −0.123 [−0.158, −0.085]. The decision change was −0.033 [−0.068, −0.001]. An exploratory paired world t interval [−0.074, +0.008] includes zero. The coverage cost is clearer than the net decision change. [Frozen estimates][t7] · [Sensitivity][sens7]
 
@@ -671,9 +675,13 @@ The [008 protocol][p8] and [freeze][freeze] precede [test results][git8]. The [0
 
 ### Authorship, model use and review
 
-This report draws on the IVIK project archive. Git credits Derrik Sakima and anvil as commit authors. The project owner should confirm any personal byline and contributions before submission. Claude Opus 5.5 is credited on study commits, including the [008 results][git8]. Sonnet and local models served as experimental components. Claude-family models supplied [Alpha labels][pname] and [Alpha.1 judgments][sample1]. The [rubric][labels] mentions a human check. We found no archived record confirming one. No result relies on independent human validation.
+**Human contribution.** Derrik Sakima conceived and directed the IVIK research program, set its goals and scope, supervised the AI-assisted work, and approved this report for open publication. He takes responsibility for the published report.
 
-OpenAI Codex drafted the [original synthesis][orig] and prepared this revision, including archival checks, statistical replay, references and presentation. [Claude Opus][opus] and [Gemini Carbon][carbon] produced separate reviews. Opus disclosed overlap with the family involved in study development and labelling. Agreement among these systems adds no experimental replication. The response records disagreements and outstanding limits.
+**Research and implementation.** The [Anvil development record][anvilroles] credits Claude with software design, Claude and Qwen with implementation, and Codex with writing tests. Claude Opus 5.5 assisted with study design, experiment code and analysis, as recorded in the commits for [008 development][devcredit] and [results][git8].
+
+**Evaluation.** Sonnet and local models served as experimental components. Claude-family models supplied [Alpha labels][pname] and [Alpha.1 judgments][sample1]. The [rubric][labels] mentions a human check. We found no archived record confirming one. No result relies on independent human validation.
+
+**Analysis, writing and review.** OpenAI Codex checked the archive, replayed statistics, drafted the [original synthesis][orig], prepared the revision and response, and produced the print edition. [Claude Opus][opus] and [Gemini Carbon][carbon] reviewed both editions. Opus disclosed shared model lineage with study development and labelling. AI review supplies neither independent replication nor formal academic peer review.
 
 ## Appendix D. Reproduction guide
 
@@ -734,6 +742,8 @@ Bibliographic entries link to the publisher, release, archived manuscript or ver
 ### Editorial record
 
 [Original manuscript][orig] · [Opus review][opus] · [Carbon review][carbon] · [Review calculations][scripts]
+
+[Reviewed revision][reviewed] · [Response to reviewers][response] · [Final Opus review][finalopus] · [Final Carbon review][finalcarbon]
 
 [r5e4]: https://github.com/derrik/ivik/blob/0e9ff7a4511ff84511af3eed6837102898f09624/samples/experiment-005/005e/005e4/REPORT.md
 [t7]: https://github.com/derrik/ivik/blob/1fdb83b07f5f6d9ff84d27685807305e08e1821e/samples/experiment-007/runs/heldout/summary.txt
@@ -1037,3 +1047,9 @@ Bibliographic entries link to the publisher, release, archived manuscript or ver
 [read5]: https://github.com/derrik/ivik/blob/24d09630a35170ed768e640757476516cb0f8472/samples/experiment-005/005e/README.md
 [q4model]: https://huggingface.co/loom-fun/Qwen4-35B-A3B-GGUF/blob/900d704785a9c33062361bf7d773655f99d30fe6/Qwen4-35B-A3B-Q4_K_M.gguf
 [q3model]: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554
+[anvilroles]: https://github.com/derrik/ivik/blob/40529185c12ab292aacd0cefb232930a1bbb70cf/docs/anvil/report.md
+[devcredit]: https://github.com/derrik/ivik/commit/6e761eb1a21cab466228dcf31dd8ea9848ef36e2
+[reviewed]: https://github.com/derrik/ivik/tree/75bdcc473d63f5604834ed8535bf6a9ec816f869/docs/research/revised
+[response]: https://github.com/derrik/ivik/blob/75bdcc473d63f5604834ed8535bf6a9ec816f869/docs/research/revised/RESPONSE-TO-REVIEWERS.md
+[finalopus]: https://github.com/derrik/ivik/blob/47591952e519be53a5c872702dedd40e4adc4b7e/docs/research/FINAL-REVIEW-OPUS.md
+[finalcarbon]: https://github.com/derrik/ivik/blob/3ae69882a004cead281554dc08efe41b0a1c6ee4/docs/research/FINAL-REVIEW-CARBON.md

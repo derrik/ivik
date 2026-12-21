@@ -2,23 +2,30 @@
 
 IVIK is a CLI tool for reproducible research in information retrieval within fictional universes.
 
-## Research synthesis
+## Canonical publication
 
-The revised report covers Experiments 000–008, the neural-memory
-continuations and IVIK Alpha. The initial research program has concluded.
-The proposed V0 design remains untested as a whole.
+**[IVIK research report — From retrieving a source to justifying an answer](docs/research/revised/REPORT.md)**
 
-- [Executive summary](docs/research/revised/EXECUTIVE-SUMMARY.md)
-- [Revised manuscript and evidence register](docs/research/revised/REPORT.md)
-- [IVIK V0 recommendation](docs/research/revised/IVIK-V0-RECOMMENDATION.md)
-- [Combined print edition (PDF)](docs/research/revised/IVIK-Research.pdf)
-- [Response to both reviewers](docs/research/revised/RESPONSE-TO-REVIEWERS.md)
-- [Revision changelog](docs/research/revised/CHANGELOG.md)
+Derrik Sakima · 21 December 2026 · [PDF](docs/research/revised/IVIK-Research.pdf) · [Executive summary](docs/research/revised/EXECUTIVE-SUMMARY.md)
+
+The revised report is the canonical account of the completed initial research
+program, covering Experiments 000–008, the neural-memory continuations and
+IVIK Alpha. It is an openly available, AI-assisted technical research report.
+The two rounds of AI review do not constitute formal academic peer review.
+
+- [Release notes for the research report, edition 1.0](docs/research/revised/RELEASE-NOTES.md)
 - [Reproduction guide and offline checks](docs/research/revised/reproduction/README.md)
+- [IVIK V0 recommendation](docs/research/revised/IVIK-V0-RECOMMENDATION.md) · The combined design remains untested.
 
-The archive retains the [original manuscript](docs/research/REPORT.md),
-[Opus review](docs/research/PEER-REVIEW-OPUS.md) and
-[Carbon audit](docs/research/PEER-REVIEW-CARBON.md).
+### Research archive
+
+| Stage | Documents |
+|---|---|
+| Original edition | [Manuscript](docs/research/REPORT.md) · [PDF](docs/research/IVIK-Research.pdf) |
+| Initial AI reviews | [Claude Opus](docs/research/PEER-REVIEW-OPUS.md) · [Gemini Carbon](docs/research/PEER-REVIEW-CARBON.md) |
+| Revision | [Response to reviewers](docs/research/revised/RESPONSE-TO-REVIEWERS.md) · [Changelog](docs/research/revised/CHANGELOG.md) · [Version reviewed](https://github.com/derrik/ivik/tree/75bdcc473d63f5604834ed8535bf6a9ec816f869/docs/research/revised) |
+| Final AI reviews | [Claude Opus](docs/research/FINAL-REVIEW-OPUS.md) · [Gemini Carbon](docs/research/FINAL-REVIEW-CARBON.md) |
+
 The [founding brief](https://github.com/derrik/ivik/blob/65491db042ade2b61a8598644e561455b304f00b/.anvil/intent.md)
 defines the local-first, architecture-neutral objective. The working copy
 of that file describes the later Experiment 006.4 task.
