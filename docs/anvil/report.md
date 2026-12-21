@@ -1,66 +1,94 @@
-# Anvil report: IVIK Experiment 006.4: neural knowledge compilation on a frozen model
+# Anvil report: IVIK V0: versioned evidence store with scoped assessment
 
-**Project:** p191c582 · **Status:** succeeded · **anvil/p191c582:** `50c60655484a`
+**Project:** p49ec5da · **Status:** succeeded · **anvil/p49ec5da:** `99746c765319`
 
 all tasks verified and final acceptance passed
 
-**Intent:** IVIK — Experiment 006.4: Neural Knowledge Compilation
+**Intent:** # IVIK V0 — Independent Versioned Information and Knowledge
 
-Investigate whether knowledge can be compiled into reusable neural representations that participate directly in a frozen language model’s inference, providing advantages over conventional text-based knowledge delivery.
+## Intent
 
-Review Experiments 006 through 006.3 and the relevant KBLaM and KV-cache reuse research. Move beyond associative storage and output-logit injection toward intermediate-layer attention or continuous knowledge representations.
+Build a standalone, local-first knowledge engine based on the completed IVIK research program.
 
-Implement a bounded, genuine neural-interface proof of concept on Weaver. Compare it against text prompting, conventional prefix/KV caching, and appropriate symbolic controls using identical acquired knowledge and the same frozen model.
+IVIK provides persistent, mutable, provenance-preserving knowledge to intelligent consumers without requiring a particular language model, knowledge representation or storage architecture.
 
-Use the existing application workloads where useful, but strengthen them to test genuine generalization: varying rules, unseen inputs, independent knowledge packs, revisions and conflicting information. Avoid invariant rules and repeated identical questions.
+The canonical architectural guidance is:
 
-Investigate accuracy, composition, generalization, compilation cost, inference latency, memory consumption, interference and knowledge invalidation.
+https://github.com/derrik/ivik/blob/9b4bb76dbd6e09f077fb82b933a8b1a42bbe3572/docs/research/revised/IVIK-V0-RECOMMENDATION.md
 
-Keep conventional storage authoritative during this experiment. Treat neural representations as disposable, reproducible compiled artifacts rather than a second source of truth.
+## Desired capabilities
 
-Preserve our scientific methodology, historical results and architectural neutrality. Execute real model inference on Weaver outside the implementation sandbox if necessary, without weakening isolation. Mock results are infrastructure tests only.
+- Durable ingestion and preservation of authoritative source knowledge.
+- Versioning, temporal visibility, revision, deletion and provenance.
+- Language-aware evidence retrieval with bounded context and replaceable retrieval mechanisms.
+- Contextual evidence delivery appropriate to the source material, including conversational exchange framing.
+- Separate, explicitly scoped assessment of structured knowledge.
+- Clear distinctions between retrieved evidence, assessed knowledge and generated answers.
+- Observable, reliable operation suitable for long-running agent integrations.
 
-Keep the investigation bounded. The objective is to determine whether neural knowledge compilation offers a measurable capability or efficiency advantage.
+## Constraints
 
-**Extends existing code** from `8bf67eb835ae`: its tests that passed then (in tests/anvil/p191463e, tests/anvil/p47bbd65, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
+- Preserve IVIK's independence from Workbench, Anvil and individual LLM providers.
+- Evidence retrieval is the default. Free-text retrieval must not imply epistemic certainty.
+- Assessment requires explicit structured inputs and declared evidence coverage.
+- Original sources remain authoritative. Derived representations must be replaceable and rebuildable.
+- No mandatory LLM inference for foundational functionality.
+- Follow the final research recommendation regarding optional, experimental and excluded mechanisms.
+- Preserve the completed research archive.
+- Leave the running IVIK Alpha service and its personal knowledge store untouched.
+- Do not reopen the experimental research program as part of implementation.
+
+## Initial assignment
+
+Review the completed research and propose the IVIK V0 architecture, public contracts, implementation milestones and measurable acceptance criteria.
+
+Evaluate which existing IVIK and Alpha components can be reused safely without inheriting research-specific complexity or unsupported architectural assumptions.
+
+Identify consequential design decisions requiring owner input before implementation begins.
+
+## Success
+
+A coherent, independently deployable knowledge engine that faithfully implements the evidence-backed architectural recommendation, with explicit correctness guarantees, reproducible tests, measured operational performance and a clean integration boundary for future consumers such as Lisa.
+
+**Extends existing code** from `9b4bb76dbd6e`: its tests that passed then (in ivik_alpha/tests, samples/experiment-007, samples/experiment-008/report, samples/experiment-008/tests, tests/anvil/p191463e, tests/anvil/p191c582, tests/anvil/p47bbd65, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
 
 Run it: `python3 ivik.py ...` — see `docs/anvil/spec.md` for usage.
 
-Anvil fast-forwards `main` to this branch as the project finishes. If it could not (for example, `main` had new commits), `anvil status` says why; then merge it yourself: `git merge anvil/p191c582`.
+Review it on GitHub: Anvil opens a pull request for this branch.
 
 ## Tasks
 
 | Task | Title | State | Implementation attempts |
 |---|---|---|---|
-| T1 | Offline compiled-knowledge suite with authoritative store | verified | 3 |
-| T2 | Freeze the compiled protocol and run held-out worlds | verified | 1 |
-| T3 | Neural worker client, compiled artifact lifecycle, Weaver harness and findings | verified | 1 |
+| T1 | Versioned source store and source command | verified | 1 |
+| T2 | Language-aware evidence retrieval command | verified | 1 |
+| T3 | Scoped structured assessment command | verified | 1 |
 
 ## Final acceptance (verdict: pass)
 
 | Criterion | Status | Checks | Failed | Text |
 |---|---|---|---|---|
-| AC1 | satisfied | 1 | 0 | Given a fresh IVIK_HOME, when 'run-retrieval --compiled --seeds 3' runs, then it exits 0 with empty stderr and stdout has exactly 9 lines: 'COMPILED nc-0001 protocol=development backend=offline worlds=1 questions=36', one line matching 'WORLD 3 questions=36 packs=<p> revisions=<r> corpus_hash=<64 hex> benchmark_hash=<64 hex>' with p >= 12 and r >= 1, ARM/FAILURES/COST lines for none then symbolic (ARM keys in workload order plus overall, three decimals), and last 'REPORT <IVIK_HOME>/compiled/nc-0001/report.json', which exists. |
-| AC2 | satisfied | 2 | 0 | Given 'run-retrieval --compiled --seeds 3,7' in a fresh IVIK_HOME, then the header reads worlds=2 questions=72, WORLD lines appear for 3 then 7 with different corpus_hash values, the symbolic lines read 'ARM symbolic rule-application=1.000 procedural-execution=1.000 composition=1.000 revision=1.000 conflict=1.000 induction=1.000 overall=1.000' and 'FAILURES symbolic correct=72 abstained=0 stale=0 interference=0 wrong=0', the none lines have every rate 0.000 and 'FAILURES none correct=0 abstained=72 stale=0 interference=0 wrong=0', and both COST lines end 'compiles=0 invalidated=0 compile_ms=0.000 peak_artifact_bytes=0 prompt_tokens=- completion_tokens=- latency_ms=-'. |
-| AC3 | satisfied | 1 | 0 | Given a successful 'run-retrieval --compiled --seeds 3,7', then questions.json is a list of 72 objects with exactly the keys seed, question_id, workload, phase, question; each seed has 6 questions per workload; no two questions of one seed have the same question text; per seed exactly 3 questions have phase 'revised', all of workload revision, and every other question has phase 'initial'. |
-| AC4 | satisfied | 1 | 0 | Given a successful 'run-retrieval --compiled --seeds 3,7', then answer-key.json has 72 entries with exactly the keys seed, question_id, expected, gold, delivery, stale_answer, sibling_answer; every delivery lists at least 2 distinct documents and contains every gold document; every composition entry's gold spans at least 2 documents; every conflict entry and every revised-phase entry has a string stale_answer whose normalized form differs from expected; each gold line's text has no LF. |
-| AC5 | satisfied | 1 | 0 | Given separate successful runs with seeds 1, 2 and 3, then the sets of gold line texts of the rule-application entries are pairwise disjoint between the three worlds, and so are those of the induction entries. |
-| AC6 | satisfied | 1 | 0 | Given a successful 'run-retrieval --compiled --seeds 3', then $IVIK_HOME/compiled/nc-0001/store/3/ holds exactly p files (p from the WORLD line), every gold document of every answer-key entry is one of them, and for every revised-phase entry each gold {document, line, text} equals line <line> (1-based) of the current store file, i.e. the store holds the revised version while symbolic answers those questions correctly. |
-| AC7 | satisfied | 1 | 0 | Given a successful run with seed 3, then report.json has schema 'ivik.compiled-report/v1', run 'nc-0001', backend 'offline', seeds [3], arms ['none','symbolic'], model_identity null, artifacts [], comparison null and 72 records with the specified fields; stage is null exactly when correct is true; per-arm stage and correct counts equal the FAILURES lines; prompt_tokens, completion_tokens and latency_ms are null; questions_sha256 and answer_key_sha256 equal the SHA-256 of the two files' bytes; intervals[arm][workload] = {low, high} with 0 <= low <= rate <= high <= 1 (1e-9 tolerance) for the exact rate from records. |
-| AC8 | satisfied | 1 | 0 | Given 'run-retrieval --compiled --seeds 3,7' run in two different fresh IVIK_HOMEs, then both stdouts are identical except for the IVIK_HOME prefix of the REPORT path, and the records arrays, the questions.json bytes and the answer-key.json bytes of the two runs are equal. |
-| AC9 | satisfied | 1 | 0 | Given one completed --compiled run, when a second run is made in the same IVIK_HOME, then it prints run nc-0002 and 'REPORT .../compiled/nc-0002/report.json', and the bytes of nc-0001/report.json are unchanged. |
-| AC10 | satisfied | 2 | 0 | In a fresh IVIK_HOME each exits 2 with empty stdout, the exact stderr line and no compiled directory: 'run-retrieval --compiled' -> 'error: choose --seeds or --config with --fresh-worlds'; '--compiled --seeds 1,1', '--seeds 1,2,3,4,5,6' and '--seeds -1' -> 'error: --seeds must contain 1 to 5 distinct integers in 0..2147483647'; '--compiled --seeds 1 --size 5' -> 'error: option not allowed with --compiled: --size'; '--compiled --seeds 1 --reader local' -> 'error: option not allowed with --compiled: --reader'; '--compiled --seeds 1 --backend gpu' -> 'error: --backend must be offline or weaver'. |
-| AC11 | satisfied | 1 | 0 | In a fresh IVIK_HOME, 'run-retrieval --compiled --application --seeds 1' and 'run-retrieval --compiled --workloads --seeds 1' exit 2 with empty stdout and stderr exactly 'error: choose only one of --workloads, --application or --compiled'; 'run-retrieval --seeds 1 --backend weaver' exits 2 with stderr exactly 'error: option requires --compiled: --backend'; none of them creates a compiled, applied or beyond-facts directory. |
-| AC12 | satisfied | 2 | 0 | Given a fresh IVIK_HOME, 'freeze-retrieval --compiled' exits 0 and prints one line 'FROZEN <IVIK_HOME>/compiled/configs/<d>.json sha256=<d>' where d is the SHA-256 of that file, whose JSON has exactly the keys schema, backend, workloads, arms, bootstrap, code_fingerprint with schema 'ivik.compiled-config/v1', backend 'offline', arms ['none','symbolic'] and bootstrap {replicates 2000, seed 20261208}; rerunning prints the identical line; with '--backend weaver' the arms are ['none','text','prefix-cache','neural','symbolic'] and the digest differs; '--backend x' -> 'error: --backend must be offline or weaver'; '--out x' -> 'error: option not allowed with --compiled: --out'; '--compiled --workloads' -> 'error: choose only one of --workloads, --application or --compiled' (exit 2, empty stdout). |
-| AC13 | satisfied | 1 | 0 | Given a digest d from 'freeze-retrieval --compiled', when 'run-retrieval --compiled --config d --fresh-worlds 2' runs, then it exits 0, the header reads 'protocol=frozen backend=offline worlds=2 questions=72', the two WORLD seeds are distinct integers in 6..2147483647, the symbolic ARM line has overall=1.000, and the run's config.json has input_config_digest equal to d. |
-| AC14 | satisfied | 1 | 0 | With --compiled each exits 2 with empty stdout and the exact stderr line (prefixed 'error: '): '--config abc --fresh-worlds 1' -> '--config must be a SHA-256 digest'; an unknown 64-hex digest -> 'compiled config not found: <digest>'; a frozen file edited after freezing -> 'invalid compiled config: <digest>'; a copy with a different 64-hex code_fingerprint saved under its own SHA-256 -> 'frozen compiled inputs changed'; a valid digest with '--fresh-worlds 0' or '11' -> '--fresh-worlds must be between 1 and 10'; '--config d --fresh-worlds 1 --backend weaver' -> 'option not allowed with --compiled: --backend'. |
-| AC15 | satisfied | 1 | 0 | Given IVIK_NEURAL_URL unset, or http://example.com:8090, or a loopback port with nothing listening, when 'run-retrieval --compiled --seeds 1 --backend weaver' runs, then it exits 2 with empty stdout, stderr exactly 'error: neural worker unavailable', and no compiled directory exists. |
-| AC16 | satisfied | 2 | 0 | With a loopback mock worker whose /v1/identity is {model 'weaver-test', model_sha256 <64 hex>, interface 'ivik.neural-worker/v1', methods ['none','text','prefix-cache','neural']}, each of these makes '--compiled --seeds 1 --backend weaver' exit 2 with empty stdout, stderr 'error: neural worker identity unverified' and no compiled directory: interface 'other/v1'; methods lacking 'neural'; IVIK_NEURAL_SHA256 set to a different digest. With IVIK_NEURAL_SHA256 equal to model_sha256 the run exits 0 and config.json model_identity has model 'weaver-test', that model_sha256 and sha256_verified true. |
-| AC17 | satisfied | 1 | 0 | Given the AC16 mock whose compile returns a new artifact id with bytes 1000 and compile_ms 5 and whose generate returns text '42', prompt_tokens 100, completion_tokens 2, latency_ms 10, when '--compiled --seeds 3 --backend weaver' runs, then it exits 0 with 21 stdout lines: header with backend=weaver, the WORLD line, ARM/FAILURES/COST for none, text, prefix-cache, neural, symbolic, two COMPARE lines, VERDICT, REPORT; every generate body has model 'weaver-test', temperature 0 and method equal to its arm; none and neural/prefix-cache bodies have context ''; text bodies have non-empty context and artifacts []; symbolic still has overall=1.000; COST of none, text, prefix-cache and neural shows prompt_tokens=3600 completion_tokens=72 latency_ms=360.000. |
-| AC18 | satisfied | 1 | 0 | With the AC17 mock and run, where p and r come from the WORLD line, the prefix-cache and neural COST lines each show compiles=<p+r> invalidated=<r> compile_ms=<5*(p+r)>.000 peak_artifact_bytes=<1000*p>; the mock receives exactly 2*(p+r) compile and 2*(p+r) release calls, each artifact released once; no generate call names an artifact before it was compiled or after it was released; report.json artifacts has 2*(p+r) entries, exactly 2*r with invalidated true; each non-invalidated entry's source_sha256 equals the SHA-256 of its store file at the end of the run. |
-| AC19 | satisfied | 2 | 0 | With the AC17 mock and run, the output contains 'COMPARE neural text delta=0.000 low=0.000 high=0.000 prompt_tokens_ratio=1.000 latency_ratio=<(360+5*(p+r))/360 to three decimals>', 'COMPARE neural prefix-cache delta=0.000 low=0.000 high=0.000 prompt_tokens_ratio=1.000 latency_ratio=1.000' and 'VERDICT capability=no efficiency=no'; report.json comparison is non-null and model_identity.model is 'weaver-test'. |
-| AC20 | satisfied | 2 | 0 | Given a mock as in AC17 except that for method 'neural' generate returns the expected answer of the matching question (looked up through the run's questions.json and answer-key.json by question text) with latency_ms 1, and 'ABSTAIN' for every other method, when '--compiled --seeds 3 --backend weaver' runs, then the neural ARM line has overall=1.000, the text and prefix-cache FAILURES lines have abstained=36, both COMPARE lines have delta=1.000 low=1.000 high=1.000, and the last two lines are 'VERDICT capability=yes efficiency=yes' and the REPORT line. |
-| AC21 | satisfied | 1 | 0 | With a mock as in AC17 except that generate replies carry model 'other-model', or compile returns HTTP 500, or generate replies omit prompt_tokens, '--compiled --seeds 1 --backend weaver' exits 2 with empty stdout and stderr exactly 'error: neural worker identity changed', 'error: neural worker call failed' and 'error: neural worker call failed' respectively, and no report.json exists under $IVIK_HOME/compiled. |
+| AC1 | satisfied | 1 | 0 | Given an empty IVIK_V0_STORE and a file containing 'Alpha launch is proposed.\n', when 'source put plan --file F --author dana --observed 2026-01-01T00:00:00Z' runs, then it exits 0, stderr is empty and stdout is exactly 'STORED plan revision=1 sha256=<SHA-256 hex of the file bytes> bytes=<file size>'; and $IVIK_V0_STORE/sources/plan/1.txt has the same bytes. |
+| AC2 | satisfied | 1 | 0 | Given plan at revision 1, when put again with different text and --observed 2026-02-01T00:00:00Z it prints 'STORED plan revision=2 ...'; a further put of identical text prints exactly 'UNCHANGED plan revision=2'; then 'source show plan --revision 1' prints first line 'SOURCE plan kind=document revision=1 of=2 observed=2026-01-01T00:00:00Z effective=- author=dana sha256=<hex> bytes=<n>' followed by the revision-1 text, and 'source show plan' shows revision=2 of=2 with the new text. |
+| AC3 | satisfied | 3 | 0 | 'source put Bad_ID --file F' exits 2 with stderr 'error: invalid source id: Bad_ID' and empty stdout; 'source show nosuch' exits 2 with 'error: source not found: nosuch'; 'source put c --file F --kind conversation' where line 2 is 'no separator here' exits 2 with 'error: invalid conversation line 2' and stores nothing (source list then prints only 'SOURCES active=0 deleted=0'). |
+| AC4 | satisfied | 1 | 0 | Given plan revisions observed 2026-01-01T00:00:00Z and 2026-02-01T00:00:00Z, 'source show plan --as-of 2026-01-15T00:00:00Z' shows revision=1; '--as-of 2025-12-31T00:00:00Z' exits 2 with 'error: source not visible at 2025-12-31T00:00:00Z: plan'; a put of new text with --observed 2026-01-10T00:00:00Z exits 2 with 'error: observed time precedes revision 2 of plan' and 'source show plan' still shows of=2. |
+| AC5 | satisfied | 1 | 0 | Given plan with 2 revisions whose text contains the token zqxwunique, 'source delete plan' prints exactly 'DELETED plan revisions=2'; afterwards no file under $IVIK_V0_STORE contains zqxwunique, 'source show plan' and 'source put plan --file F' each exit 2 with 'error: source deleted: plan', and 'source list' prints 'plan kind=document revisions=2 status=deleted' and 'SOURCES active=0 deleted=1'. |
+| AC6 | satisfied | 1 | 0 | Given two active sources with 1 revision each, 'source check' exits 0 printing exactly 'CHECK sources=2 revisions=2 deleted=0 status=ok'; after appending a byte to $IVIK_V0_STORE/sources/plan/1.txt it exits 1 with stdout 'CORRUPT plan revision=1' then 'CHECK sources=2 revisions=2 deleted=0 status=corrupt', and 'source show plan' exits 2 with 'error: source corrupted: plan revision 1'. |
+| AC7 | satisfied | 2 | 0 | Given document sources a ('The launch was approved.') and b ('Weather report.'), 'evidence launch' exits 0, its first line is 'EVIDENCE status=unassessed as_of=latest sources=2 segments=2 matched=1 hits=1 chars=24 budget=2000 truncated=no', followed by 'HIT 1 source=a revision=1 observed=<TS> hit=1-1 context=1-1 score=<positive, 4 decimals>' and '  1| The launch was approved.'. |
+| AC8 | satisfied | 1 | 0 | Language-aware matching: with sources x ('CAFÉ opening'), y ('東京都庁の会議') and z ('unrelated'), 'evidence café' returns exactly one HIT, with source=x, and 'evidence 東京' returns exactly one HIT, with source=y; 'evidence "?!"' exits 2 with 'error: query has no searchable terms'. |
+| AC9 | satisfied | 1 | 0 | Given plan revision 1 'launch proposed' (observed 2026-01-01T00:00:00Z) and revision 2 'launch approved' (observed 2026-02-01T00:00:00Z), 'evidence launch' prints one HIT with revision=2 and text 'launch approved' only, while 'evidence launch --as-of 2026-01-15T00:00:00Z' prints as_of=2026-01-15T00:00:00Z and one HIT with revision=1 and text 'launch proposed'. |
+| AC10 | satisfied | 2 | 0 | Given conversation source chat with lines 'alice: when do we ship', 'bob: the launch is friday', 'alice: great thanks', 'bob: bye', 'evidence launch' prints 'HIT 1 source=chat revision=1 ... hit=2-2 context=1-3 ...' followed by exactly the context lines '  1| alice: when do we ship', '  2| bob: the launch is friday', '  3| alice: great thanks'. |
+| AC11 | satisfied | 1 | 0 | Given conversation chat with lines 'alice: launch plan?', 'bob: launch friday', when 'evidence launch' runs, then matched=2 but hits=1 (the second-ranked turn lies inside the first hit's printed context and is skipped), and truncated=no. |
+| AC12 | satisfied | 1 | 0 | Given three document sources each containing 'launch' once, 'evidence launch --limit 1' prints hits=1 matched=3 truncated=limit and exactly one HIT line; 'evidence launch --limit 0' exits 2 with 'error: --limit must be between 1 and 50' and '--budget 99' exits 2 with 'error: --budget must be between 100 and 100000'. |
+| AC13 | satisfied | 2 | 0 | Given source a with one 60-character paragraph containing 'launch' twice and source b with one 80-character paragraph containing 'launch' once (a ranks first), 'evidence launch --budget 100' prints hits=1 chars=60 budget=100 truncated=budget and only source a's HIT. |
+| AC14 | satisfied | 1 | 0 | Given one active source without the word, 'evidence zebra' exits 0 with stdout exactly 'EVIDENCE status=unassessed as_of=latest sources=1 segments=<g> matched=0 hits=0 chars=0 budget=2000 truncated=no' and 'NOMATCH sources=1 segments=<g> absence not established'. |
+| AC15 | satisfied | 2 | 0 | Given sources indexed by a prior 'evidence' call, removing the directory $IVIK_V0_STORE/index and repeating the same evidence query gives byte-identical stdout and exit 0; after 'source delete' of a source containing zqxwunique (previously returned by evidence), 'evidence zqxwunique' reports matched=0 and no file under $IVIK_V0_STORE contains zqxwunique. |
+| AC16 | satisfied | 1 | 0 | Given source rel stored and a records file with scope subjects ['launch'], relations ['date'], coverage complete true, missing [], and one assertion record r1 (value '2026-03-01', source rel, revision 1), 'assess --records F --subject launch --relation date' exits 0 with stdout exactly 'ASSESSMENT status=supported subject=launch relation=date as_of=latest value=2026-03-01' and 'SUPPORT r1 modality=assertion source=rel revision=1 value=2026-03-01'. |
+| AC17 | satisfied | 1 | 0 | With the AC16 file, '--subject launch --relation owner' prints 'ASSESSMENT status=unassessed subject=launch relation=owner as_of=latest value=-' then 'REASON outside-scope'; with coverage complete false and missing ['q4-notes'] the AC16 query prints status=unassessed and 'REASON coverage-incomplete missing=q4-notes'; both exit 0. |
+| AC18 | satisfied | 2 | 0 | With complete coverage: two current assertion records with values '2026-03-01' and '2026-04-01' give status=conflict value=- and two SUPPORT lines; one proposal record only gives status=unconfirmed value=-; no relevant record gives status=unknown value=- with no further lines. A records file that is not JSON exits 2 with stderr starting 'error: invalid records: ' and a missing file exits 2 with 'error: cannot read file: <path>'. |
+| AC19 | satisfied | 1 | 0 | Given proposal record p1 on source prop and assertion record a1 on source appr, assess prints status=supported; after 'source delete appr' the same assess prints exactly three lines in this order: 'ASSESSMENT status=unconfirmed subject=launch relation=date as_of=latest value=-', 'EXCLUDED a1 reason=deleted-source source=appr revision=1', 'SUPPORT p1 modality=proposal source=prop revision=1 value=<p1 value>'. A record on a never-stored source is 'EXCLUDED <id> reason=missing-source ...'. |
+| AC20 | satisfied | 1 | 0 | Given source s with revision 1 (observed 2026-01-01T00:00:00Z) and revision 2 (observed 2026-02-01T00:00:00Z) and only assertion record r1 citing s revision 1, assess prints status=unknown and 'EXCLUDED r1 reason=stale-revision source=s revision=1'; with --as-of 2026-01-15T00:00:00Z it prints status=supported and 'SUPPORT r1 ...'. A record r2 citing revision 2 with --as-of 2026-01-15T00:00:00Z is 'EXCLUDED r2 reason=not-visible ...'. |
+| AC21 | satisfied | 2 | 0 | Given current assertion records r1 (value 'A') and r2 (value 'B', supersedes ['r1']), assess prints status=supported value=B, then 'EXCLUDED r1 reason=superseded source=...' and then 'SUPPORT r2 ...'; given instead assertion r1 'A' and denial d1 'A', it prints status=conflict. |
 
 _Passing means the candidate behaved as the listed tests check, for the inputs they exercise, in an isolated sandbox. It is evidence, not proof of correctness; criteria without tests are not judged._
 
@@ -68,16 +96,14 @@ _Passing means the candidate behaved as the listed tests check, for the inputs t
 
 | Role | Harness | Model | Attempts | Succeeded | Input tokens | Output tokens | Reported cost | Time |
 |---|---|---|---|---|---|---|---|---|
-| architect | claude |  | 1 | 1 | 1149015 | 38346 | $1.80 | 355s |
-| implementer | pi | qwen4-35b-a3b | 4 | 2 | 14923644 | 202945 | $0.00 | 4847s |
-| implementer | claude |  | 1 | 1 | 361165 | 4720 | $0.45 | 199s |
-| test_author | codex |  | 1 | 1 | 562148 | 14411 | $0.00 | 335s |
-| verifier | verifier |  | 5 | 5 | 0 | 0 | $0.00 | 1020s |
+| architect | claude |  | 2 | 2 | 988738 | 36060 | $1.59 | 351s |
+| implementer | agy | gemini-4-neon-medium | 3 | 3 | 3195659 | 83432 | $0.00 | 1141s |
+| test_author | codex |  | 1 | 1 | 201819 | 8789 | $0.00 | 219s |
+| verifier | verifier |  | 5 | 5 | 0 | 0 | $0.00 | 1244s |
 
 ## Issues
 
-- **worker_failed** T1 attempt 1 failed: implement task produced no commit
-- **worker_failed** T1 attempt 2 timed_out: agent exceeded 2700s; sandbox stopped
-- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_compiled.py, tests/unit/test_explorer_audit.py, tests/unit/test_graph_candidates.py
-- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_compiled_frozen.py
-- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_compiled_worker.py
+- **invalid_output**  architect output rejected
+- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_v0_source.py
+- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_v0_evidence.py
+- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_v0_assess.py
