@@ -4,15 +4,24 @@ IVIK is a CLI tool for reproducible research in information retrieval within fic
 
 ## Research synthesis
 
-The initial program concluded with Experiment 008. The synthesis covers
-Experiments 000–008, the neural-memory continuations and IVIK Alpha.
-It links to the final run records where earlier phase notes describe
-studies that were still pending.
+The revised report covers Experiments 000–008, the neural-memory
+continuations and IVIK Alpha. The initial research program has concluded.
+The proposed V0 design remains untested as a whole.
 
-- [Executive summary](docs/research/EXECUTIVE-SUMMARY.md)
-- [Technical report and evidence register](docs/research/REPORT.md)
-- [Architectural recommendation for IVIK V0](docs/research/V0-RECOMMENDATION.md)
-- [Combined print edition (PDF)](docs/research/IVIK-Research.pdf)
+- [Executive summary](docs/research/revised/EXECUTIVE-SUMMARY.md)
+- [Revised manuscript and evidence register](docs/research/revised/REPORT.md)
+- [IVIK V0 recommendation](docs/research/revised/IVIK-V0-RECOMMENDATION.md)
+- [Combined print edition (PDF)](docs/research/revised/IVIK-Research.pdf)
+- [Response to both reviewers](docs/research/revised/RESPONSE-TO-REVIEWERS.md)
+- [Revision changelog](docs/research/revised/CHANGELOG.md)
+- [Reproduction guide and offline checks](docs/research/revised/reproduction/README.md)
+
+The archive retains the [original manuscript](docs/research/REPORT.md),
+[Opus review](docs/research/PEER-REVIEW-OPUS.md) and
+[Carbon audit](docs/research/PEER-REVIEW-CARBON.md).
+The [founding brief](https://github.com/derrik/ivik/blob/65491db042ade2b61a8598644e561455b304f00b/.anvil/intent.md)
+defines the local-first, architecture-neutral objective. The working copy
+of that file describes the later Experiment 006.4 task.
 
 ## Installation
 
