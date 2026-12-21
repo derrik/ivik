@@ -1473,6 +1473,161 @@ def _cmd_export_results(args):
         raise CLIError("unknown format: %s" % args.format)
 
 
+def _cmd_source_put(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        status, rec = store.put(
+            args.id,
+            args.file,
+            kind=args.kind,
+            author=args.author,
+            observed=args.observed,
+            effective=args.effective,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    if status == "UNCHANGED":
+        return ["UNCHANGED %s revision=%d" % (rec.source_id, rec.revision)]
+    return [
+        "STORED %s revision=%d sha256=%s bytes=%d"
+        % (rec.source_id, rec.revision, rec.sha256, rec.bytes)
+    ]
+
+
+def _cmd_source_show(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        entry, rev, text = store.show(
+            args.id,
+            revision=args.revision,
+            as_of=args.as_of,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    effective = rev.effective if rev.effective is not None else "-"
+    author = rev.author if rev.author is not None else "-"
+    header = (
+        "SOURCE %s kind=%s revision=%d of=%d observed=%s effective=%s "
+        "author=%s sha256=%s bytes=%d"
+        % (
+            entry.source_id,
+            entry.kind,
+            rev.revision,
+            entry.revision_count,
+            rev.observed,
+            effective,
+            author,
+            rev.sha256,
+            rev.bytes,
+        )
+    )
+    body = text[:-1] if text.endswith("\n") else text
+    return [header, body]
+
+
+def _cmd_source_list(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        entries = store.list_sources()
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    lines = []
+    active = 0
+    deleted = 0
+    for entry in entries:
+        if entry.deleted:
+            deleted += 1
+            status = "deleted"
+        else:
+            active += 1
+            status = "active"
+        lines.append(
+            "%s kind=%s revisions=%d status=%s"
+            % (entry.source_id, entry.kind, entry.revision_count, status)
+        )
+    lines.append("SOURCES active=%d deleted=%d" % (active, deleted))
+    return lines
+
+
+def _cmd_source_delete(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        revisions = store.delete(args.id, observed=args.observed)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return ["DELETED %s revisions=%d" % (args.id, revisions)]
+
+
+def _cmd_source_check(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        report = store.check_integrity()
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    lines = [
+        "CORRUPT %s revision=%d" % (source_id, rev_num)
+        for source_id, rev_num in report.corrupt
+    ]
+    lines.extend("ORPHAN %s" % relpath for relpath in report.orphans)
+    lines.extend(
+        "RESIDUAL %s %s" % (source_id, detail)
+        for source_id, detail in report.residuals
+    )
+    status = "ok" if report.ok else "corrupt"
+    lines.append(
+        "CHECK sources=%d revisions=%d deleted=%d status=%s"
+        % (report.active_count, report.active_revisions, report.deleted_count, status)
+    )
+    return (lines, 0 if report.ok else 1)
+
+
+def _cmd_evidence(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.evidence import retrieve_evidence
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        response = retrieve_evidence(
+            store,
+            args.query,
+            limit=args.limit,
+            budget=args.budget,
+            as_of=args.as_of,
+            source_id=args.source,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return response.format_lines()
+
+
+def _cmd_assess(args):
+    from ivik.v0.assess import assess_records
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        response = assess_records(
+            store,
+            args.records,
+            subject=args.subject,
+            relation=args.relation,
+            as_of=args.as_of,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return response.format_lines()
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -1851,6 +2006,53 @@ def build_parser():
     modes.add_argument("--chronicle", metavar="RUN")
     modes.add_argument("--chronicle-scaling", action="store_true")
     p.set_defaults(func=_cmd_export_results)
+
+    p = sub.add_parser("source", help="manage versioned V0 sources")
+    src_sub = p.add_subparsers(dest="source_action", parser_class=_Parser,
+                               required=True)
+
+    sp = src_sub.add_parser("put", help="store a source revision")
+    sp.add_argument("id")
+    sp.add_argument("--file", required=True)
+    sp.add_argument("--kind", choices=["document", "conversation"])
+    sp.add_argument("--author")
+    sp.add_argument("--observed")
+    sp.add_argument("--effective")
+    sp.set_defaults(func=_cmd_source_put)
+
+    sp = src_sub.add_parser("show", help="show a source revision")
+    sp.add_argument("id")
+    sel = sp.add_mutually_exclusive_group()
+    sel.add_argument("--revision", type=int)
+    sel.add_argument("--as-of")
+    sp.set_defaults(func=_cmd_source_show)
+
+    sp = src_sub.add_parser("list", help="list sources")
+    sp.set_defaults(func=_cmd_source_list)
+
+    sp = src_sub.add_parser("delete", help="erase a source")
+    sp.add_argument("id")
+    sp.add_argument("--observed")
+    sp.set_defaults(func=_cmd_source_delete)
+
+    sp = src_sub.add_parser("check", help="verify source integrity")
+    sp.set_defaults(func=_cmd_source_check)
+
+    p = sub.add_parser("evidence", help="retrieve evidence spans from V0 sources")
+    p.add_argument("query")
+    p.add_argument("--limit", type=int, default=5)
+    p.add_argument("--budget", type=int, default=2000)
+    p.add_argument("--as-of")
+    p.add_argument("--source")
+    p.set_defaults(func=_cmd_evidence)
+
+    p = sub.add_parser("assess", help="assess a scoped subject/relation from structured records")
+    p.add_argument("--records", required=True)
+    p.add_argument("--subject", required=True)
+    p.add_argument("--relation", required=True)
+    p.add_argument("--as-of")
+    p.set_defaults(func=_cmd_assess)
+
     return parser
 
 

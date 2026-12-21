@@ -1,17 +1,45 @@
-IVIK — Experiment 006.4: Neural Knowledge Compilation
+# IVIK V0 — Independent Versioned Information and Knowledge
 
-Investigate whether knowledge can be compiled into reusable neural representations that participate directly in a frozen language model’s inference, providing advantages over conventional text-based knowledge delivery.
+## Intent
 
-Review Experiments 006 through 006.3 and the relevant KBLaM and KV-cache reuse research. Move beyond associative storage and output-logit injection toward intermediate-layer attention or continuous knowledge representations.
+Build a standalone, local-first knowledge engine based on the completed IVIK research program.
 
-Implement a bounded, genuine neural-interface proof of concept on Weaver. Compare it against text prompting, conventional prefix/KV caching, and appropriate symbolic controls using identical acquired knowledge and the same frozen model.
+IVIK provides persistent, mutable, provenance-preserving knowledge to intelligent consumers without requiring a particular language model, knowledge representation or storage architecture.
 
-Use the existing application workloads where useful, but strengthen them to test genuine generalization: varying rules, unseen inputs, independent knowledge packs, revisions and conflicting information. Avoid invariant rules and repeated identical questions.
+The canonical architectural guidance is:
 
-Investigate accuracy, composition, generalization, compilation cost, inference latency, memory consumption, interference and knowledge invalidation.
+https://github.com/derrik/ivik/blob/9b4bb76dbd6e09f077fb82b933a8b1a42bbe3572/docs/research/revised/IVIK-V0-RECOMMENDATION.md
 
-Keep conventional storage authoritative during this experiment. Treat neural representations as disposable, reproducible compiled artifacts rather than a second source of truth.
+## Desired capabilities
 
-Preserve our scientific methodology, historical results and architectural neutrality. Execute real model inference on Weaver outside the implementation sandbox if necessary, without weakening isolation. Mock results are infrastructure tests only.
+- Durable ingestion and preservation of authoritative source knowledge.
+- Versioning, temporal visibility, revision, deletion and provenance.
+- Language-aware evidence retrieval with bounded context and replaceable retrieval mechanisms.
+- Contextual evidence delivery appropriate to the source material, including conversational exchange framing.
+- Separate, explicitly scoped assessment of structured knowledge.
+- Clear distinctions between retrieved evidence, assessed knowledge and generated answers.
+- Observable, reliable operation suitable for long-running agent integrations.
 
-Keep the investigation bounded. The objective is to determine whether neural knowledge compilation offers a measurable capability or efficiency advantage.
+## Constraints
+
+- Preserve IVIK's independence from Workbench, Anvil and individual LLM providers.
+- Evidence retrieval is the default. Free-text retrieval must not imply epistemic certainty.
+- Assessment requires explicit structured inputs and declared evidence coverage.
+- Original sources remain authoritative. Derived representations must be replaceable and rebuildable.
+- No mandatory LLM inference for foundational functionality.
+- Follow the final research recommendation regarding optional, experimental and excluded mechanisms.
+- Preserve the completed research archive.
+- Leave the running IVIK Alpha service and its personal knowledge store untouched.
+- Do not reopen the experimental research program as part of implementation.
+
+## Initial assignment
+
+Review the completed research and propose the IVIK V0 architecture, public contracts, implementation milestones and measurable acceptance criteria.
+
+Evaluate which existing IVIK and Alpha components can be reused safely without inheriting research-specific complexity or unsupported architectural assumptions.
+
+Identify consequential design decisions requiring owner input before implementation begins.
+
+## Success
+
+A coherent, independently deployable knowledge engine that faithfully implements the evidence-backed architectural recommendation, with explicit correctness guarantees, reproducible tests, measured operational performance and a clean integration boundary for future consumers such as Lisa.
