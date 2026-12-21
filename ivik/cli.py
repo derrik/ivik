@@ -1605,6 +1605,24 @@ def _cmd_evidence(args):
     return response.format_lines()
 
 
+def _cmd_assess(args):
+    from ivik.v0.assess import assess_records
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        response = assess_records(
+            store,
+            args.records,
+            subject=args.subject,
+            relation=args.relation,
+            as_of=args.as_of,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return response.format_lines()
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -2022,6 +2040,13 @@ def build_parser():
     p.add_argument("--as-of")
     p.add_argument("--source")
     p.set_defaults(func=_cmd_evidence)
+
+    p = sub.add_parser("assess", help="assess a scoped subject/relation from structured records")
+    p.add_argument("--records", required=True)
+    p.add_argument("--subject", required=True)
+    p.add_argument("--relation", required=True)
+    p.add_argument("--as-of")
+    p.set_defaults(func=_cmd_assess)
 
     return parser
 
