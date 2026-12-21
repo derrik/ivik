@@ -1586,6 +1586,25 @@ def _cmd_source_check(args):
     return (lines, 1 if corrupt else 0)
 
 
+def _cmd_evidence(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.evidence import retrieve_evidence
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        response = retrieve_evidence(
+            store,
+            args.query,
+            limit=args.limit,
+            budget=args.budget,
+            as_of=args.as_of,
+            source_id=args.source,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return response.format_lines()
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -1995,6 +2014,14 @@ def build_parser():
 
     sp = src_sub.add_parser("check", help="verify source integrity")
     sp.set_defaults(func=_cmd_source_check)
+
+    p = sub.add_parser("evidence", help="retrieve evidence spans from V0 sources")
+    p.add_argument("query")
+    p.add_argument("--limit", type=int, default=5)
+    p.add_argument("--budget", type=int, default=2000)
+    p.add_argument("--as-of")
+    p.add_argument("--source")
+    p.set_defaults(func=_cmd_evidence)
 
     return parser
 
