@@ -3,16 +3,16 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Strengthened workloads, authoritative store and symbolic control",
+      "title": "Authoritative versioned source store",
       "tasks": [
-        "T1",
-        "T2"
+        "T1"
       ]
     },
     {
       "id": "M2",
-      "title": "Neural worker, compiled artifacts and Weaver comparison",
+      "title": "Evidence retrieval and scoped assessment",
       "tasks": [
+        "T2",
         "T3"
       ]
     }
@@ -20,9 +20,9 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Offline compiled-knowledge suite with authoritative store",
+      "title": "Versioned source store and source command",
       "kind": "implement",
-      "description": "Add the run-retrieval --compiled development mode (--seeds, --backend offline|weaver parsing; only offline executes in this task) in ivik/cli.py: new --compiled and --backend flags on run-retrieval (freeze-retrieval gets them in T2), argv validation before any write in the specified order ('choose only one of --workloads, --application or --compiled' first, then 'option not allowed with --compiled: \u003cflag\u003e', 'option requires --compiled: --backend', seeds/config choice, backend value, seeds format); keep 'choose --workloads or --application' and every existing mode unchanged. Create package ivik/compiled/: __init__.py (WORKLOADS, ARMS per backend, CompiledError); generator.py (seeded worlds: per-world/per-pack rule families and parameters, unseen inputs, distinct question texts, independent packs with confusable siblings, composition across two packs, revision documents with v1/v2 text, conflicting sources with a stated precedence, example-only induction with varying rules; answer key with gold, delivery, stale_answer, sibling_answer; development and held-out templates; corpus/benchmark hashes); store.py (authoritative run store under store/\u003cseed\u003e/, revision rewrite, SHA-256 of current bytes); symbolic.py (executor of stated rules plus enumerative inducer reading only the store); study.py (nc-NNNN runs under $IVIK_HOME/compiled, config.json first, store and questions.json/answer-key.json before any arm, phase ordering initial/revision/revised, stage attribution, ARM/FAILURES/COST lines, world-cluster bootstrap via ivik/evaluation/uncertainty.py, report.json last). Add tests/unit/test_compiled.py.",
+      "description": "Create package ivik/v0/ with store.py: store root from IVIK_V0_STORE (default ./.ivik_v0); append-only ledger.jsonl (put, delete tombstone events; metadata only, never text); revision files sources/\u003cid\u003e/\u003cn\u003e.txt holding exact bytes; atomic writes (temp file + os.replace); validation of ids, TS/DATE formats, author, conversation turn format; revision numbering, UNCHANGED detection, monotonic observed time, kind immutability; as-of visibility; erasing delete (remove revision files and the derived index/ directory contents for the source); integrity check by SHA-256. Add an errors module (V0Error mapped to CLIError) and wire the 'source' command with actions put, show, list, delete, check into ivik/cli.py (build_parser and dispatch; check returns exit 1 when corrupt) with output exactly as in the spec usage. Leave all existing commands untouched. Add unit tests under tests/unit/test_v0_source.py.",
       "depends_on": [],
       "criteria": [
         "AC1",
@@ -30,59 +30,57 @@
         "AC3",
         "AC4",
         "AC5",
-        "AC6",
-        "AC7",
-        "AC8",
-        "AC9",
-        "AC10",
-        "AC11"
+        "AC6"
       ],
       "commands": [
-        "run-retrieval"
+        "source"
       ],
       "files": [
+        "ivik/v0/__init__.py",
+        "ivik/v0/store.py",
         "ivik/cli.py",
-        "ivik/compiled/__init__.py",
-        "ivik/compiled/generator.py",
-        "ivik/compiled/store.py",
-        "ivik/compiled/symbolic.py",
-        "ivik/compiled/study.py",
-        "tests/unit/test_compiled.py"
+        "tests/unit/test_v0_source.py"
       ]
     },
     {
       "id": "T2",
-      "title": "Freeze the compiled protocol and run held-out worlds",
+      "title": "Language-aware evidence retrieval command",
       "kind": "implement",
-      "description": "Add freeze-retrieval --compiled [--backend] in ivik/cli.py (no --out; other options -\u003e 'option not allowed with --compiled: \u003cflag\u003e'; mode conflict message as in T1). Create ivik/compiled/config.py: canonical config (schema ivik.compiled-config/v1, sorted keys, trailing LF, arms per backend, bootstrap, code fingerprint over ivik/compiled and reused modules, no timestamps or host paths), digest-addressed storage under $IVIK_HOME/compiled/configs, loading and verification with the specified messages. Extend run-retrieval --compiled with --config DIGEST --fresh-worlds N: entropy seeds in 6..2147483647 recorded in config.json before generation, held-out templates, backend from the config, input_config_digest recorded. Add tests/unit/test_compiled_frozen.py.",
+      "description": "Add ivik/v0/text.py (NFKC+casefold tokenizer with CJK single-character tokens; document paragraph and conversation turn segmentation; exchange frame), ivik/v0/index.py (derived, disposable BM25 index under $IVIK_V0_STORE/index/ keyed by a digest of the ledger, rebuilt when absent, unreadable or stale; deletes remove the source's postings) behind a small retriever interface, and ivik/v0/evidence.py (scope by as-of/--source, BM25 ranking with the specified tie-break, dedup of hits inside printed contexts, limit and budget truncation, EVIDENCE/HIT/context/NOMATCH output, SHA-256 verification of delivered revisions). Wire the 'evidence' command into ivik/cli.py. Add tests/unit/test_v0_evidence.py.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
         "AC12",
         "AC13",
-        "AC14"
+        "AC14",
+        "AC15"
       ],
       "commands": [
-        "freeze-retrieval"
+        "evidence"
       ],
       "files": [
+        "ivik/v0/text.py",
+        "ivik/v0/index.py",
+        "ivik/v0/evidence.py",
         "ivik/cli.py",
-        "ivik/compiled/config.py",
-        "ivik/compiled/study.py",
-        "tests/unit/test_compiled_frozen.py"
+        "tests/unit/test_v0_evidence.py"
       ]
     },
     {
       "id": "T3",
-      "title": "Neural worker client, compiled artifact lifecycle, Weaver harness and findings",
+      "title": "Scoped structured assessment command",
       "kind": "implement",
-      "description": "Implement --backend weaver. Create ivik/compiled/worker.py: loopback preflight of IVIK_NEURAL_URL (reuse ivik/llm/http_provider.loopback, no proxies), /v1/identity verification incl. IVIK_NEURAL_SHA256, JSON POST client for /v1/compile, /v1/generate, /v1/release with reply validation and the fail-closed messages. Create ivik/compiled/artifacts.py: per-arm artifact manager keyed by (method, document, source SHA-256 from the store), compile on first use, reuse, invalidate+release on revision, release at world end, peak live bytes. Extend study.py with the none/text/prefix-cache/neural arms, per-record tokens/latency/artifacts, report artifacts and comparison, COMPARE lines (paired world-cluster bootstrap) and VERDICT. Add tests/unit/test_compiled_worker.py with a loopback mock worker. Write samples/experiment-006.4/weaver_worker.py: trusted harness run on Weaver outside the sandbox (torch/transformers, the pinned frozen Qwen2.5-0.5B checkpoint from the 006 continuation) implementing the protocol: none/text plain greedy generation, prefix-cache = exact KV cache of each document reused across questions, neural = training-free per-document knowledge key/value states injected only into intermediate-layer attention (KBLaM-style rectangular attention, no prompt text), reporting artifact bytes/sha256, compile and generation latency; plus samples/experiment-006.4/mock_worker.py and README.md. Write docs/experiment-006.4.md (review of 006-006.3 and KBLaM/KV-reuse research, design, integrity, offline results, accuracy/composition/generalization/cost/latency/memory/interference/invalidation findings, Weaver results only if actually executed, otherwise exact reproduction commands and mock results labelled infrastructure-only) and add the mode to README.md.",
+      "description": "Add ivik/v0/assess.py: load and validate the records JSON (scope, coverage, records with unique ids, modality enum, source id, revision, optional supersedes) raising 'invalid records: \u003cdetail\u003e'; scope and coverage gating to unassessed with REASON lines; per-record exclusion in the specified order (missing-source, deleted-source, not-visible, stale-revision, superseded) using the T1 store and --as-of; status rules (supported, conflict, unconfirmed, unknown); ASSESSMENT/SUPPORT/EXCLUDED output sorted by record id. Wire the 'assess' command into ivik/cli.py. Add tests/unit/test_v0_assess.py.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC15",
         "AC16",
         "AC17",
         "AC18",
@@ -90,17 +88,13 @@
         "AC20",
         "AC21"
       ],
+      "commands": [
+        "assess"
+      ],
       "files": [
-        "ivik/compiled/worker.py",
-        "ivik/compiled/artifacts.py",
-        "ivik/compiled/study.py",
+        "ivik/v0/assess.py",
         "ivik/cli.py",
-        "tests/unit/test_compiled_worker.py",
-        "samples/experiment-006.4/weaver_worker.py",
-        "samples/experiment-006.4/mock_worker.py",
-        "samples/experiment-006.4/README.md",
-        "docs/experiment-006.4.md",
-        "README.md"
+        "tests/unit/test_v0_assess.py"
       ]
     }
   ]
