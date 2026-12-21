@@ -97,6 +97,7 @@ class SourceEntry:
     kind: str
     revisions: List[RevisionRecord] = field(default_factory=list)
     deleted: bool = False
+    delete_pending: bool = False
     deleted_at: Optional[str] = None
 
     @property
@@ -123,6 +124,39 @@ class SourceEntry:
             if rev.observed <= as_of:
                 chosen = rev
         return chosen
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    """Integrity report produced by SourceStore.check_integrity()."""
+
+    corrupt: List[Tuple[str, int]]
+    orphans: List[str]
+    residuals: List[Tuple[str, str]]
+    active_count: int
+    active_revisions: int
+    deleted_count: int
+
+    @property
+    def ok(self) -> bool:
+        return not (self.corrupt or self.orphans or self.residuals)
+
+
+def _fsync_dir(path: Path) -> None:
+    """Best-effort fsync of a directory to make renames/unlinks durable."""
+    try:
+        fd = os.open(str(path), os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:
+        pass
+    finally:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
 
 
 class SourceStore:
@@ -152,6 +186,7 @@ class SourceStore:
                 raise
             os.replace(tmp_path, target)
             tmp_path = None
+            _fsync_dir(target.parent)
         except OSError:
             if tmp_path is not None:
                 try:
@@ -238,12 +273,22 @@ class SourceStore:
                 if entry is None:
                     entry = SourceEntry(source_id=source_id, kind=rec.kind)
                     sources[source_id] = entry
+                elif entry.deleted:
+                    raise V0Error(f"cannot access store: {self.root_str}")
                 entry.revisions.append(rec)
+            elif kind_evt == "delete_pending":
+                entry = sources.get(source_id)
+                if entry is None:
+                    raise V0Error(f"cannot access store: {self.root_str}")
+                entry.deleted = True
+                entry.delete_pending = True
+                entry.deleted_at = event.get("observed")
             elif kind_evt == "delete":
                 entry = sources.get(source_id)
                 if entry is None:
                     raise V0Error(f"cannot access store: {self.root_str}")
                 entry.deleted = True
+                entry.delete_pending = False
                 entry.deleted_at = event.get("observed")
             else:
                 raise V0Error(f"cannot access store: {self.root_str}")
@@ -279,6 +324,73 @@ class SourceStore:
         except UnicodeDecodeError:
             raise V0Error(f"source corrupted: {source_id} revision {rev.revision}")
 
+    def _cleanup_tmp_files(self, directory: Path) -> None:
+        """Best-effort removal of leftover .tmp-* staging files in directory."""
+        try:
+            if not directory.is_dir():
+                return
+            for child in directory.iterdir():
+                if child.name.startswith(".tmp-") and child.is_file():
+                    try:
+                        child.unlink()
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+
+    def _remove_tree(self, target: Path) -> None:
+        """Remove a file or directory tree, raising V0Error on failure."""
+        if not target.exists() and not target.is_symlink():
+            return
+        try:
+            if target.is_dir() and not target.is_symlink():
+                shutil.rmtree(target)
+            else:
+                target.unlink()
+            _fsync_dir(target.parent)
+        except OSError:
+            raise V0Error(f"cannot access store: {self.root_str}")
+        if target.exists() or target.is_symlink():
+            raise V0Error(f"cannot access store: {self.root_str}")
+
+    def _index_has_residual_for_source(self, source_id: str) -> bool:
+        """Return True if index/ may still hold derived data for source_id."""
+        if not self.index_dir.exists() and not self.index_dir.is_symlink():
+            return False
+        if not self.index_dir.is_dir() or self.index_dir.is_symlink():
+            return True
+        prefix = f"{source_id}:"
+        try:
+            for dirpath, dirnames, filenames in os.walk(self.index_dir):
+                if dirnames:
+                    return True
+                for fname in filenames:
+                    fpath = Path(dirpath) / fname
+                    if fpath != self.index_dir / "bm25.json":
+                        return True
+                    try:
+                        data = json.loads(fpath.read_bytes().decode("utf-8"))
+                    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                        return True
+                    if not isinstance(data, dict) or not isinstance(data.get("revisions"), dict):
+                        return True
+                    if any(
+                        isinstance(key, str) and key.startswith(prefix)
+                        for key in data["revisions"]
+                    ):
+                        return True
+        except OSError:
+            return True
+        return False
+
+    def _source_has_residuals(self, source_id: str, entry: SourceEntry) -> bool:
+        if entry.delete_pending:
+            return True
+        src_dir = self.sources_dir / source_id
+        if src_dir.exists() or src_dir.is_symlink():
+            return True
+        return self._index_has_residual_for_source(source_id)
+
     def put(
         self,
         source_id: str,
@@ -289,6 +401,19 @@ class SourceStore:
         observed: Optional[str] = None,
         effective: Optional[str] = None,
     ) -> Tuple[str, RevisionRecord]:
+        """Store a source revision or return UNCHANGED for an idempotent retry.
+
+        Unchanged / metadata-only revision policy:
+        - When bytes match the latest revision, omitted metadata flags (author=None,
+          effective=None) or values equal to the latest revision return UNCHANGED,
+          regardless of whether --observed was defaulted to the current UTC second
+          or explicitly supplied. This preserves idempotent retries.
+        - When bytes match the latest revision AND an explicitly supplied --author
+          or --effective differs from the latest revision, a new revision is stored
+          to preserve the provenance/temporal correction. Omitted fields on a
+          metadata-only revision carry forward the latest revision's value so
+          correcting one metadata field does not erase the other.
+        """
         # 1. ID
         validate_source_id(source_id)
 
@@ -345,17 +470,28 @@ class SourceStore:
                     f"observed time precedes revision {latest.revision} of {source_id}"
                 )
 
-        # 10. Unchanged check
+        # 10. Unchanged vs. metadata-only revision check
         digest = hashlib.sha256(data).hexdigest()
         byte_count = len(data)
+        stored_author = author
+        stored_effective = effective
         if existing is not None:
             latest = existing.latest
             if digest == latest.sha256 and byte_count == latest.bytes:
-                return ("UNCHANGED", latest)
+                author_changed = author is not None and author != latest.author
+                effective_changed = effective is not None and effective != latest.effective
+                if not author_changed and not effective_changed:
+                    return ("UNCHANGED", latest)
+                # Preserve untouched provenance field on metadata-only correction.
+                if stored_author is None:
+                    stored_author = latest.author
+                if stored_effective is None:
+                    stored_effective = latest.effective
 
-        # 11. Store revision atomically
+        # 11. Store revision atomically and commit ledger event with rollback on failure
         rev_num = 1 if existing is None else existing.latest.revision + 1
         rev_path = self.revision_path(source_id, rev_num)
+        parent_existed = rev_path.parent.exists()
         self._atomic_write_bytes(rev_path, data)
         event = {
             "event": "put",
@@ -363,19 +499,36 @@ class SourceStore:
             "kind": effective_kind,
             "revision": rev_num,
             "observed": effective_observed,
-            "effective": effective,
-            "author": author,
+            "effective": stored_effective,
+            "author": stored_author,
             "sha256": digest,
             "bytes": byte_count,
         }
-        self._append_ledger_event(event)
+        try:
+            self._append_ledger_event(event)
+        except Exception:
+            try:
+                if rev_path.exists():
+                    rev_path.unlink()
+                    _fsync_dir(rev_path.parent)
+                if not parent_existed and rev_path.parent.is_dir():
+                    try:
+                        rev_path.parent.rmdir()
+                        _fsync_dir(self.sources_dir)
+                    except OSError:
+                        pass
+            except OSError:
+                pass
+            raise
+        self._cleanup_tmp_files(rev_path.parent)
+        self._cleanup_tmp_files(self.root)
         record = RevisionRecord(
             source_id=source_id,
             revision=rev_num,
             kind=effective_kind,
             observed=effective_observed,
-            effective=effective,
-            author=author,
+            effective=stored_effective,
+            author=stored_author,
             sha256=digest,
             bytes=byte_count,
         )
@@ -415,6 +568,20 @@ class SourceStore:
         return [sources[source_id] for source_id in sorted(sources)]
 
     def delete(self, source_id: str, *, observed: Optional[str] = None) -> int:
+        """Erase a source and its derived index copies with crash-safe recovery.
+
+        Deletion uses a recoverable two-phase ledger protocol:
+        1. Append ``delete_pending`` so readers immediately treat the source as
+           deleted before any files are removed.
+        2. Idempotently remove ``sources/<id>`` and ``index/``. Any failure raises
+           ``V0Error`` without reporting erasure success.
+        3. Append the finalizing ``delete`` tombstone once files and derived
+           copies are confirmed absent.
+
+        Retrying ``delete`` on a ``delete_pending`` source or a tombstoned source
+        with residual files/index entries finishes cleanup idempotently; once
+        cleanly erased, further calls raise ``source deleted: <id>``.
+        """
         validate_source_id(source_id)
         if observed is not None:
             validate_timestamp(observed)
@@ -425,43 +592,182 @@ class SourceStore:
         entry = sources.get(source_id)
         if entry is None:
             raise V0Error(f"source not found: {source_id}")
-        if entry.deleted:
+
+        has_residuals = self._source_has_residuals(source_id, entry)
+        if entry.deleted and not has_residuals:
             raise V0Error(f"source deleted: {source_id}")
 
-        self._append_ledger_event(
-            {
-                "event": "delete",
-                "id": source_id,
-                "observed": effective_observed,
-            }
-        )
+        if not entry.deleted:
+            tombstone_observed = effective_observed
+            self._append_ledger_event(
+                {
+                    "event": "delete_pending",
+                    "id": source_id,
+                    "observed": tombstone_observed,
+                }
+            )
+            needs_finalize = True
+        else:
+            tombstone_observed = entry.deleted_at or effective_observed
+            needs_finalize = entry.delete_pending
+
         src_dir = self.sources_dir / source_id
-        if src_dir.exists():
-            try:
-                shutil.rmtree(src_dir)
-            except OSError:
-                raise V0Error(f"cannot access store: {self.root_str}")
-        if self.index_dir.exists():
-            try:
-                shutil.rmtree(self.index_dir)
-            except OSError:
-                raise V0Error(f"cannot access store: {self.root_str}")
+        self._remove_tree(src_dir)
+        self._remove_tree(self.index_dir)
+
+        if needs_finalize:
+            self._append_ledger_event(
+                {
+                    "event": "delete",
+                    "id": source_id,
+                    "observed": tombstone_observed,
+                }
+            )
+        self._cleanup_tmp_files(self.root)
         return entry.revision_count
 
-    def check(self) -> Tuple[List[Tuple[str, int]], int, int, int]:
+    def _collect_paths(self, path: Path) -> List[str]:
+        """Collect sorted POSIX-style relative paths under path (or path itself if empty/file)."""
+        rel = path.relative_to(self.root).as_posix()
+        if path.is_symlink() or not path.is_dir():
+            return [rel]
+        collected: List[str] = []
+        for dirpath, dirnames, filenames in os.walk(path):
+            dirnames.sort()
+            filenames.sort()
+            cur = Path(dirpath)
+            for fname in filenames:
+                collected.append((cur / fname).relative_to(self.root).as_posix())
+            if not dirnames and not filenames and cur != path:
+                collected.append(cur.relative_to(self.root).as_posix())
+        if not collected:
+            collected.append(rel)
+        return sorted(collected)
+
+    def check_integrity(self) -> CheckResult:
+        """Verify active revisions, detect orphan files and residual deleted content."""
         sources = self.load_ledger()
         corrupt: List[Tuple[str, int]] = []
+        orphans: List[str] = []
+        residuals: List[Tuple[str, str]] = []
         active_count = 0
         active_revisions = 0
         deleted_count = 0
+
         for source_id in sorted(sources):
             entry = sources[source_id]
             if entry.deleted:
                 deleted_count += 1
+                if entry.delete_pending:
+                    residuals.append((source_id, "delete-incomplete"))
                 continue
             active_count += 1
             for rev in sorted(entry.revisions, key=lambda r: r.revision):
                 active_revisions += 1
                 if self._verify_revision_bytes(source_id, rev) is None:
                     corrupt.append((source_id, rev.revision))
-        return (corrupt, active_count, active_revisions, deleted_count)
+
+        # Detect leftover temporary files in store root.
+        try:
+            if self.root.is_dir():
+                for child in sorted(self.root.iterdir(), key=lambda p: p.name):
+                    if child.name.startswith(".tmp-"):
+                        orphans.extend(self._collect_paths(child))
+        except OSError:
+            raise V0Error(f"cannot access store: {self.root_str}")
+
+        # Scan sources/ for orphan revision files and residual deleted content.
+        try:
+            if self.sources_dir.exists() or self.sources_dir.is_symlink():
+                if not self.sources_dir.is_dir() or self.sources_dir.is_symlink():
+                    orphans.append("sources")
+                else:
+                    for child in sorted(self.sources_dir.iterdir(), key=lambda p: p.name):
+                        sid = child.name
+                        if not child.is_dir() or child.is_symlink():
+                            orphans.append(child.relative_to(self.root).as_posix())
+                            continue
+                        entry = sources.get(sid)
+                        if entry is None:
+                            orphans.extend(self._collect_paths(child))
+                        elif entry.deleted:
+                            for rel in self._collect_paths(child):
+                                residuals.append((sid, rel))
+                        else:
+                            expected = {f"{rev.revision}.txt" for rev in entry.revisions}
+                            for item in sorted(child.iterdir(), key=lambda p: p.name):
+                                if item.is_file() and not item.is_symlink() and item.name in expected:
+                                    continue
+                                orphans.extend(self._collect_paths(item))
+        except OSError:
+            raise V0Error(f"cannot access store: {self.root_str}")
+
+        # Scan index/ for leftover temp files and residual deleted-source entries.
+        deleted_ids = [sid for sid in sorted(sources) if sources[sid].deleted]
+        current_digest = self.ledger_digest() if deleted_ids else ""
+        try:
+            if self.index_dir.exists() or self.index_dir.is_symlink():
+                if not self.index_dir.is_dir() or self.index_dir.is_symlink():
+                    if deleted_ids:
+                        residuals.append(("*", "index"))
+                    else:
+                        orphans.append("index")
+                else:
+                    for dirpath, dirnames, filenames in os.walk(self.index_dir):
+                        dirnames.sort()
+                        filenames.sort()
+                        cur = Path(dirpath)
+                        for fname in filenames:
+                            fpath = cur / fname
+                            rel = fpath.relative_to(self.root).as_posix()
+                            if fname.startswith(".tmp-"):
+                                orphans.append(rel)
+                                continue
+                            if not deleted_ids:
+                                continue
+                            if fpath == self.index_dir / "bm25.json":
+                                try:
+                                    data = json.loads(fpath.read_bytes().decode("utf-8"))
+                                except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                                    residuals.append(("*", rel))
+                                    continue
+                                if not isinstance(data, dict) or not isinstance(data.get("revisions"), dict):
+                                    residuals.append(("*", rel))
+                                    continue
+                                rev_keys = [
+                                    k for k in data["revisions"] if isinstance(k, str)
+                                ]
+                                for sid in deleted_ids:
+                                    prefix = f"{sid}:"
+                                    if any(k.startswith(prefix) for k in rev_keys):
+                                        residuals.append((sid, rel))
+                                    elif (
+                                        sources[sid].delete_pending
+                                        and data.get("ledger_digest") != current_digest
+                                    ):
+                                        residuals.append((sid, rel))
+                            else:
+                                residuals.append(("*", rel))
+        except OSError:
+            raise V0Error(f"cannot access store: {self.root_str}")
+
+        corrupt.sort()
+        orphans.sort()
+        residuals.sort()
+        return CheckResult(
+            corrupt=corrupt,
+            orphans=orphans,
+            residuals=residuals,
+            active_count=active_count,
+            active_revisions=active_revisions,
+            deleted_count=deleted_count,
+        )
+
+    def check(self) -> Tuple[List[Tuple[str, int]], int, int, int]:
+        report = self.check_integrity()
+        return (
+            report.corrupt,
+            report.active_count,
+            report.active_revisions,
+            report.deleted_count,
+        )

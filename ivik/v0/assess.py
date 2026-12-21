@@ -1,4 +1,31 @@
-"""Scoped structured assessment command for IVIK V0."""
+"""Scoped structured assessment command for IVIK V0.
+
+Supersession policy:
+- Target existence: every ID in ``supersedes`` must reference an existing record
+  in the same records bundle.
+- No self-reference: a record cannot list its own ID in ``supersedes``.
+- Scope key match: a superseding record and its target must share the same
+  ``(subject, relation)`` key (cross-key supersession is rejected).
+- Acyclicity: the ``supersedes`` graph must be a DAG (cycles of any length are
+  rejected).
+- Modality / authority: ``assertion`` and ``denial`` are authoritative
+  modalities; ``proposal``, ``hedge``, and ``attribution`` are non-authoritative.
+  Authoritative records may supersede any modality; non-authoritative records
+  may only supersede non-authoritative records (a proposal/hedge/attribution
+  cannot suppress an assertion or denial).
+- Temporal validity: an eligible superseding record's source revision must be
+  observed at or after its target's source revision (``observed >= target.observed``)
+  and, within the same source, cannot have a lower revision number than its target.
+- Fail closed: any violation of these rules raises ``V0Error("invalid records: ...")``
+  (exit 2) so invalid or ambiguous supersession relationships never manufacture
+  a ``supported`` value or establish absence (``unknown``).
+
+Source integrity:
+- Active, visible revision files referenced by relevant records (and any newer
+  visible revision that makes a record stale) are verified by byte count,
+  SHA-256, and UTF-8 decoding before assessment completes. Missing or corrupted
+  files fail closed with ``V0Error("source corrupted: <id> revision <n>")``.
+"""
 
 from dataclasses import dataclass
 import json
@@ -8,6 +35,7 @@ from ivik.v0.errors import V0Error
 from ivik.v0.store import ID_RE, SourceEntry, SourceStore, validate_timestamp
 
 VALID_MODALITIES = ("assertion", "denial", "proposal", "hedge", "attribution")
+AUTHORITATIVE_MODALITIES = ("assertion", "denial")
 UNCONFIRMED_MODALITIES = ("proposal", "hedge", "attribution")
 
 
@@ -184,6 +212,8 @@ def load_records(records_path: str) -> RecordsBundle:
             )
         )
 
+    _validate_supersession_graph(parsed_records)
+
     return RecordsBundle(
         scope_subjects=scope_subjects,
         scope_relations=scope_relations,
@@ -191,6 +221,54 @@ def load_records(records_path: str) -> RecordsBundle:
         coverage_missing=coverage_missing,
         records=tuple(parsed_records),
     )
+
+
+def _validate_supersession_graph(records: List[StructuredRecord]) -> None:
+    """Validate static supersession invariants across a records bundle."""
+    by_id: Dict[str, StructuredRecord] = {rec.id: rec for rec in records}
+
+    for rec in records:
+        for target_id in rec.supersedes:
+            if target_id == rec.id:
+                raise V0Error(
+                    f"invalid records: record {rec.id} cannot supersede itself"
+                )
+            target = by_id.get(target_id)
+            if target is None:
+                raise V0Error(
+                    f"invalid records: record {rec.id} supersedes unknown record: {target_id}"
+                )
+            if target.subject != rec.subject or target.relation != rec.relation:
+                raise V0Error(
+                    f"invalid records: record {rec.id} cannot supersede cross-key record: {target_id}"
+                )
+            if (
+                rec.modality in UNCONFIRMED_MODALITIES
+                and target.modality in AUTHORITATIVE_MODALITIES
+            ):
+                raise V0Error(
+                    f"invalid records: {rec.modality} record {rec.id} cannot supersede "
+                    f"{target.modality} record {target_id}"
+                )
+
+    # Detect directed cycles of any length using 3-color DFS (0=unvisited, 1=visiting, 2=visited).
+    state: Dict[str, int] = {rec.id: 0 for rec in records}
+
+    def dfs(rec_id: str) -> None:
+        state[rec_id] = 1
+        for target_id in by_id[rec_id].supersedes:
+            target_state = state[target_id]
+            if target_state == 1:
+                raise V0Error(
+                    f"invalid records: supersession cycle involving {target_id}"
+                )
+            if target_state == 0:
+                dfs(target_id)
+        state[rec_id] = 2
+
+    for rec in records:
+        if state[rec.id] == 0:
+            dfs(rec.id)
 
 
 def _store_exclusion_reason(
@@ -255,14 +333,55 @@ def assess_records(
         (rec for rec in bundle.records if rec.subject == subject and rec.relation == relation),
         key=lambda rec: rec.id,
     )
+    relevant_by_id: Dict[str, StructuredRecord] = {rec.id: rec for rec in relevant}
+    verified_revisions: Set[Tuple[str, int]] = set()
+
+    def verify_revision(source_id: str, rev) -> None:
+        key = (source_id, rev.revision)
+        if key not in verified_revisions:
+            store.read_revision_text(source_id, rev)
+            verified_revisions.add(key)
 
     preliminary_reasons: Dict[str, Optional[str]] = {}
-    superseded_ids: Set[str] = set()
     for rec in relevant:
         reason = _store_exclusion_reason(rec, sources, as_of)
-        preliminary_reasons[rec.id] = reason
         if reason is None:
-            superseded_ids.update(rec.supersedes)
+            entry = sources[rec.source]
+            rev = entry.get_revision(rec.revision)
+            assert rev is not None
+            verify_revision(rec.source, rev)
+        elif reason == "stale-revision":
+            entry = sources[rec.source]
+            visible = entry.visible_revision(as_of)
+            if visible is not None:
+                verify_revision(rec.source, visible)
+        preliminary_reasons[rec.id] = reason
+
+    superseded_ids: Set[str] = set()
+    for rec in relevant:
+        if preliminary_reasons[rec.id] is not None:
+            continue
+        rec_entry = sources[rec.source]
+        rec_rev = rec_entry.get_revision(rec.revision)
+        assert rec_rev is not None
+        for target_id in rec.supersedes:
+            target_rec = relevant_by_id[target_id]
+            target_entry = sources.get(target_rec.source)
+            target_rev = (
+                target_entry.get_revision(target_rec.revision)
+                if target_entry is not None
+                else None
+            )
+            if target_rev is not None:
+                if rec_rev.observed < target_rev.observed or (
+                    rec.source == target_rec.source
+                    and rec.revision < target_rec.revision
+                ):
+                    raise V0Error(
+                        f"invalid records: record {rec.id} observed {rec_rev.observed} "
+                        f"cannot supersede later record {target_rec.id} observed {target_rev.observed}"
+                    )
+            superseded_ids.add(target_id)
 
     decisions: List[RecordDecision] = []
     current: List[StructuredRecord] = []

@@ -834,6 +834,259 @@ class AssessCLITest(unittest.TestCase):
         self.assertEqual(res.stdout, "")
         self.assertEqual(res.stderr, "error: invalid time: 2026-01-15\n")
 
+    def test_referenced_source_integrity_fails_closed(self):
+        self.put_source("rel", "Launch date is March 1.", observed="2026-01-01T00:00:00Z")
+        rec_file = self.write_records(
+            {
+                "scope": {"subjects": ["launch"], "relations": ["date"]},
+                "coverage": {"complete": True, "missing": []},
+                "records": [
+                    {
+                        "id": "r1",
+                        "subject": "launch",
+                        "relation": "date",
+                        "value": "2026-03-01",
+                        "modality": "assertion",
+                        "source": "rel",
+                        "revision": 1,
+                    }
+                ],
+            },
+            name="integrity.json",
+        )
+
+        # Tampered revision bytes must fail closed instead of returning supported
+        rev_path = self.store / "sources/rel/1.txt"
+        original_bytes = rev_path.read_bytes()
+        rev_path.write_bytes(original_bytes + b" tampered")
+        res = self.run_cli(
+            "assess", "--records", rec_file, "--subject", "launch", "--relation", "date"
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertEqual(res.stderr, "error: source corrupted: rel revision 1\n")
+
+        # Missing revision file on disk for an active source must also fail closed
+        rev_path.unlink()
+        res_missing = self.run_cli(
+            "assess", "--records", rec_file, "--subject", "launch", "--relation", "date"
+        )
+        self.assertEqual(res_missing.returncode, 2)
+        self.assertEqual(res_missing.stdout, "")
+        self.assertEqual(res_missing.stderr, "error: source corrupted: rel revision 1\n")
+
+        # Restore rev 1, add rev 2, then corrupt rev 2: stale-revision check must fail closed
+        rev_path.write_bytes(original_bytes)
+        self.put_source("rel", "Launch date updated to April 1.", observed="2026-02-01T00:00:00Z")
+        rev2_path = self.store / "sources/rel/2.txt"
+        rev2_path.write_bytes(b"corrupted rev 2")
+        res_stale = self.run_cli(
+            "assess", "--records", rec_file, "--subject", "launch", "--relation", "date"
+        )
+        self.assertEqual(res_stale.returncode, 2)
+        self.assertEqual(res_stale.stdout, "")
+        self.assertEqual(res_stale.stderr, "error: source corrupted: rel revision 2\n")
+
+        # At --as-of before rev 2, rev 1 is intact and visible so assessment still works
+        res_past = self.run_cli(
+            "assess",
+            "--records",
+            rec_file,
+            "--subject",
+            "launch",
+            "--relation",
+            "date",
+            "--as-of",
+            "2026-01-15T00:00:00Z",
+        )
+        self.assertEqual(res_past.returncode, 0, res_past.stderr)
+        self.assertIn("ASSESSMENT status=supported", res_past.stdout)
+
+    def test_supersession_safety_policy(self):
+        self.put_source("s1", "First source.", observed="2026-01-01T00:00:00Z")
+        self.put_source("s2", "Second source.", observed="2026-02-01T00:00:00Z")
+        self.put_source("s3", "Third source.", observed="2026-03-01T00:00:00Z")
+
+        def make_rec(rec_id, value="A", modality="assertion", source="s1", rev=1,
+                     subject="launch", relation="date", supersedes=None):
+            rec = {
+                "id": rec_id,
+                "subject": subject,
+                "relation": relation,
+                "value": value,
+                "modality": modality,
+                "source": source,
+                "revision": rev,
+            }
+            if supersedes is not None:
+                rec["supersedes"] = supersedes
+            return rec
+
+        def run_case(name, records, subjects=("launch",), relations=("date",)):
+            path = self.write_records(
+                {
+                    "scope": {"subjects": list(subjects), "relations": list(relations)},
+                    "coverage": {"complete": True, "missing": []},
+                    "records": records,
+                },
+                name=f"sup_{name}.json",
+            )
+            return self.run_cli(
+                "assess", "--records", path, "--subject", "launch", "--relation", "date"
+            )
+
+        # 1. Self-reference -> rejected fail closed
+        res = run_case("self", [make_rec("r1", supersedes=["r1"])])
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("cannot supersede itself", res.stderr)
+
+        # 2. 2-node cycle -> rejected fail closed
+        res = run_case(
+            "cycle2",
+            [
+                make_rec("r1", value="A", source="s1", supersedes=["r2"]),
+                make_rec("r2", value="B", source="s2", supersedes=["r1"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("supersession cycle", res.stderr)
+
+        # 3. 3-node cycle -> rejected fail closed
+        res = run_case(
+            "cycle3",
+            [
+                make_rec("r1", value="A", source="s1", supersedes=["r2"]),
+                make_rec("r2", value="B", source="s2", supersedes=["r3"]),
+                make_rec("r3", value="C", source="s3", supersedes=["r1"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("supersession cycle", res.stderr)
+
+        # 4. Missing target -> rejected fail closed
+        res = run_case("missing_target", [make_rec("r1", supersedes=["nonexistent"])])
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("unknown record: nonexistent", res.stderr)
+
+        # 5. Cross-key link (different relation) -> rejected fail closed
+        res = run_case(
+            "cross_relation",
+            [
+                make_rec("r1", relation="owner", value="dana", source="s1"),
+                make_rec("r2", relation="date", value="2026-03-01", source="s2", supersedes=["r1"]),
+            ],
+            relations=("date", "owner"),
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("cross-key record: r1", res.stderr)
+
+        # 6. Cross-key link (different subject) -> rejected fail closed
+        res = run_case(
+            "cross_subject",
+            [
+                make_rec("r1", subject="other", value="2026-03-01", source="s1"),
+                make_rec("r2", subject="launch", value="2026-04-01", source="s2", supersedes=["r1"]),
+            ],
+            subjects=("launch", "other"),
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("cross-key record: r1", res.stderr)
+
+        # 7. Non-authoritative modalities (proposal/hedge/attribution) cannot supersede assertion/denial
+        for low_mod in ("proposal", "hedge", "attribution"):
+            for high_mod in ("assertion", "denial"):
+                res = run_case(
+                    f"{low_mod}_vs_{high_mod}",
+                    [
+                        make_rec("a1", value="A", modality=high_mod, source="s1"),
+                        make_rec("p1", value="B", modality=low_mod, source="s2", supersedes=["a1"]),
+                    ],
+                )
+                self.assertEqual(res.returncode, 2, f"{low_mod} must not supersede {high_mod}")
+                self.assertEqual(res.stdout, "")
+                self.assertIn("cannot supersede", res.stderr)
+
+        # 8. Temporal violation: earlier-observed record cannot supersede strictly later-observed record
+        res = run_case(
+            "temporal_backwards",
+            [
+                make_rec("r_late", value="A", source="s2"),
+                make_rec("r_early", value="B", source="s1", supersedes=["r_late"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("cannot supersede later record", res.stderr)
+
+        # 9. Valid proposal superseding earlier proposal stays unconfirmed (never manufactures supported/unknown)
+        res = run_case(
+            "proposal_chain",
+            [
+                make_rec("p1", value="2026-03-01", modality="proposal", source="s1"),
+                make_rec("p2", value="2026-03-15", modality="proposal", source="s2", supersedes=["p1"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(
+            res.stdout,
+            "ASSESSMENT status=unconfirmed subject=launch relation=date as_of=latest value=-\n"
+            "EXCLUDED p1 reason=superseded source=s1 revision=1\n"
+            "SUPPORT p2 modality=proposal source=s2 revision=1 value=2026-03-15\n",
+        )
+
+        # 10. Valid authoritative assertion superseding earlier proposal -> supported
+        res = run_case(
+            "assertion_supersedes_proposal",
+            [
+                make_rec("p1", value="2026-03-01", modality="proposal", source="s1"),
+                make_rec("a1", value="2026-03-15", modality="assertion", source="s2", supersedes=["p1"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(
+            res.stdout,
+            "ASSESSMENT status=supported subject=launch relation=date as_of=latest value=2026-03-15\n"
+            "SUPPORT a1 modality=assertion source=s2 revision=1 value=2026-03-15\n"
+            "EXCLUDED p1 reason=superseded source=s1 revision=1\n",
+        )
+
+        # 11. Valid transitive DAG chain r3 -> r2 -> r1
+        res = run_case(
+            "transitive_dag",
+            [
+                make_rec("r1", value="A", source="s1"),
+                make_rec("r2", value="B", source="s2", supersedes=["r1"]),
+                make_rec("r3", value="C", source="s3", supersedes=["r2"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(
+            res.stdout,
+            "ASSESSMENT status=supported subject=launch relation=date as_of=latest value=C\n"
+            "EXCLUDED r1 reason=superseded source=s1 revision=1\n"
+            "EXCLUDED r2 reason=superseded source=s2 revision=1\n"
+            "SUPPORT r3 modality=assertion source=s3 revision=1 value=C\n",
+        )
+
+        # 12. Diamond supersession with conflicting values -> conflict (never manufactures supported)
+        res = run_case(
+            "diamond_conflict",
+            [
+                make_rec("r1", value="A", source="s1"),
+                make_rec("r2", value="B", source="s2", supersedes=["r1"]),
+                make_rec("r3", value="C", source="s3", supersedes=["r1"]),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("ASSESSMENT status=conflict subject=launch relation=date as_of=latest value=-\n", res.stdout)
+        self.assertIn("EXCLUDED r1 reason=superseded source=s1 revision=1\n", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

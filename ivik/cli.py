@@ -1571,19 +1571,24 @@ def _cmd_source_check(args):
     from ivik.v0.store import SourceStore
     try:
         store = SourceStore()
-        corrupt, active_count, active_revisions, deleted_count = store.check()
+        report = store.check_integrity()
     except V0Error as exc:
         raise CLIError(str(exc))
     lines = [
         "CORRUPT %s revision=%d" % (source_id, rev_num)
-        for source_id, rev_num in corrupt
+        for source_id, rev_num in report.corrupt
     ]
-    status = "corrupt" if corrupt else "ok"
+    lines.extend("ORPHAN %s" % relpath for relpath in report.orphans)
+    lines.extend(
+        "RESIDUAL %s %s" % (source_id, detail)
+        for source_id, detail in report.residuals
+    )
+    status = "ok" if report.ok else "corrupt"
     lines.append(
         "CHECK sources=%d revisions=%d deleted=%d status=%s"
-        % (active_count, active_revisions, deleted_count, status)
+        % (report.active_count, report.active_revisions, report.deleted_count, status)
     )
-    return (lines, 1 if corrupt else 0)
+    return (lines, 0 if report.ok else 1)
 
 
 def _cmd_evidence(args):

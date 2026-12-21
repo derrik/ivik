@@ -1,4 +1,12 @@
-"""Language-aware tokenization, segmentation, and exchange framing for IVIK V0."""
+"""Language-aware tokenization, segmentation, and adjacent-turn context framing for IVIK V0.
+
+For conversation sources, ``extract_context`` implements a lightweight initial
+heuristic: the matching turn plus the immediately preceding and/or immediately
+following turn whenever that adjacent turn has a different speaker label.
+This is not the role-aware ask / final-report / next-user-turn ("funes")
+exchange frame evaluated in Experiment 008, and makes no claim to Experiment
+008's measured effect sizes.
+"""
 
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
@@ -146,8 +154,12 @@ def extract_context(
     """Return (context_start_line, context_end_line, [(lineno, line_text), ...]).
 
     For documents, context is the segment lines start_line..end_line.
-    For conversations, context is the hit turn plus the immediately preceding
-    turn and immediately following turn when their speaker differs from the hit's.
+    For conversations, context uses an adjacent-turn different-speaker heuristic:
+    the hit turn plus the immediately preceding turn and immediately following
+    turn when their speaker label differs from the hit turn's speaker. This
+    heuristic does not infer user/assistant/tool roles and is distinct from the
+    role-aware ask/report/next-user-turn frame evaluated in Experiment 008 (no
+    Experiment 008 effect sizes are claimed for it).
     """
     lines = text.splitlines()
 

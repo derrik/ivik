@@ -12,6 +12,7 @@ from ivik.v0.errors import V0Error
 from ivik.v0.evidence import EvidenceHit, EvidenceResponse, retrieve_evidence
 from ivik.v0.index import BM25Retriever, RetrievalHit, RetrievalResult, Retriever
 from ivik.v0.store import (
+    CheckResult,
     RevisionRecord,
     SourceEntry,
     SourceStore,
@@ -26,6 +27,7 @@ from ivik.v0.text import Segment, extract_context, segment_text, tokenize
 __all__ = [
     "AssessmentResponse",
     "BM25Retriever",
+    "CheckResult",
     "EvidenceHit",
     "EvidenceResponse",
     "RecordDecision",
