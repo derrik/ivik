@@ -471,9 +471,11 @@ class AssessCLITest(unittest.TestCase):
             "assess", "--records", missing_rec, "--subject", "launch", "--relation", "date"
         )
         self.assertEqual(res.returncode, 0, res.stderr)
+        # Old AC19 semantics superseded: missing-source records invalidate coverage.
         self.assertEqual(
             res.stdout,
-            "ASSESSMENT status=unknown subject=launch relation=date as_of=latest value=-\n"
+            "ASSESSMENT status=unassessed subject=launch relation=date as_of=latest value=-\n"
+            "REASON coverage-invalid missing-source=m1,m2 stale-revision=-\n"
             "EXCLUDED m1 reason=missing-source source=ghost revision=1\n"
             "EXCLUDED m2 reason=missing-source source=appr revision=9\n",
         )
@@ -505,9 +507,11 @@ class AssessCLITest(unittest.TestCase):
             "assess", "--records", rec_r1, "--subject", "launch", "--relation", "date"
         )
         self.assertEqual(res.returncode, 0, res.stderr)
+        # Old AC20 semantics superseded: unreplaced stale-revision records invalidate coverage.
         self.assertEqual(
             res.stdout,
-            "ASSESSMENT status=unknown subject=launch relation=date as_of=latest value=-\n"
+            "ASSESSMENT status=unassessed subject=launch relation=date as_of=latest value=-\n"
+            "REASON coverage-invalid missing-source=- stale-revision=r1\n"
             "EXCLUDED r1 reason=stale-revision source=s revision=1\n",
         )
 
@@ -654,9 +658,11 @@ class AssessCLITest(unittest.TestCase):
             "assess", "--records", sup_excl, "--subject", "launch", "--relation", "date"
         )
         self.assertEqual(res.returncode, 0, res.stderr)
+        # Old AC19 semantics superseded: r2 still does not supersede r1, and missing-source r2 invalidates coverage.
         self.assertEqual(
             res.stdout,
-            "ASSESSMENT status=supported subject=launch relation=date as_of=latest value=A\n"
+            "ASSESSMENT status=unassessed subject=launch relation=date as_of=latest value=-\n"
+            "REASON coverage-invalid missing-source=r2 stale-revision=-\n"
             "SUPPORT r1 modality=assertion source=s1 revision=1 value=A\n"
             "EXCLUDED r2 reason=missing-source source=missing-src revision=1\n",
         )

@@ -91,7 +91,6 @@ class AssessmentResponse:
         ]
         if self.reason_line is not None:
             lines.append(self.reason_line)
-            return lines
         for decision in self.decisions:
             rec = decision.record
             if decision.excluded_reason is not None:
@@ -292,6 +291,44 @@ def _store_exclusion_reason(
     return None
 
 
+def _covered_stale_records(
+    relevant: List[StructuredRecord],
+    relevant_by_id: Dict[str, StructuredRecord],
+    preliminary_reasons: Dict[str, Optional[str]],
+    sources: Dict[str, SourceEntry],
+    as_of: Optional[str],
+) -> Set[str]:
+    """Return IDs of stale-revision records that have replacement coverage."""
+    covered: Set[str] = set()
+    visited: Set[str] = set()
+    stack: List[StructuredRecord] = []
+
+    for rec in relevant:
+        entry = sources.get(rec.source)
+        if entry is None or entry.deleted:
+            continue
+        visible = entry.visible_revision(as_of)
+        if visible is not None and rec.revision == visible.revision:
+            stack.append(rec)
+            visited.add(rec.id)
+
+    while stack:
+        cur = stack.pop()
+        for target_id in cur.supersedes:
+            target = relevant_by_id.get(target_id)
+            if target is None:
+                continue
+            if target.source != cur.source or target.revision > cur.revision:
+                continue
+            if preliminary_reasons.get(target.id) == "stale-revision":
+                covered.add(target.id)
+            if target.id not in visited:
+                visited.add(target.id)
+                stack.append(target)
+
+    return covered
+
+
 def assess_records(
     store: SourceStore,
     records_path: str,
@@ -392,6 +429,33 @@ def assess_records(
         decisions.append(RecordDecision(record=rec, excluded_reason=reason))
         if reason is None:
             current.append(rec)
+
+    covered_stale = _covered_stale_records(
+        relevant, relevant_by_id, preliminary_reasons, sources, as_of
+    )
+    missing_source_ids = [
+        d.record.id for d in decisions if d.excluded_reason == "missing-source"
+    ]
+    stale_revision_ids = [
+        d.record.id
+        for d in decisions
+        if d.excluded_reason == "stale-revision" and d.record.id not in covered_stale
+    ]
+    if missing_source_ids or stale_revision_ids:
+        missing_str = ",".join(missing_source_ids) if missing_source_ids else "-"
+        stale_str = ",".join(stale_revision_ids) if stale_revision_ids else "-"
+        return AssessmentResponse(
+            status="unassessed",
+            subject=subject,
+            relation=relation,
+            as_of=as_of_label,
+            value="-",
+            reason_line=(
+                f"REASON coverage-invalid missing-source={missing_str} "
+                f"stale-revision={stale_str}"
+            ),
+            decisions=tuple(decisions),
+        )
 
     assertion_values = {rec.value for rec in current if rec.modality == "assertion"}
     denial_values = {rec.value for rec in current if rec.modality == "denial"}
