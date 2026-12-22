@@ -1,6 +1,6 @@
 {
   "schema": "anvil.spec/v1",
-  "version": 1,
+  "version": 2,
   "title": "IVIK V0: independently deployable local knowledge service",
   "summary": "Adds a long-running local JSON API (HTTP/1.1 over a Unix-domain socket with bearer token, standard library only) over the existing V0 store, evidence and assess core, with an 'api' client, backup/restore and a synthetic benchmark. CLI and service share one directory lock, giving a total order of operations. The on-disk format is unchanged, so existing V0 test stores need no migration. Unix socket chosen over loopback TCP: filesystem permissions protect it, no port can collide with Alpha, nothing is network-reachable. Ships a systemd user unit, operator, observability and benchmark documentation; nothing is deployed automatically.",
   "language": "python",
@@ -237,5 +237,31 @@
     "Incremental indexing or performance optimisation; latency SLOs",
     "Forensic erasure or recall of delivered data",
     "An OTLP exporter or bundled collector"
+  ],
+  "clarifications": [
+    {
+      "id": "C1",
+      "version": 2,
+      "asked_by": "human",
+      "question": "This is a test fix, not a requirement change. The hidden acceptance tests' HTTP helper (request() in test_service.py) opens its connection with 'with http.client.HTTPConnection(\"localhost\", timeout=10) as conn:'. http.client.HTTPConnection is not a context manager (it has no __enter__/__exit__), so every check that calls the service raises TypeError before sending a request, and no implementation can pass AC5, AC7, AC8, AC10-AC14 or the service checks of AC15-AC21. Fix the helper (and any other test using the same pattern) to create the connection, make the request, and close it in a finally block. Do not change any requirement, acceptance criterion or interface.",
+      "decision": "Test-only correction; no requirement, acceptance criterion, interface or product behavior changes. http.client.HTTPConnection is not a context manager, so acceptance tests must not use it in a 'with' statement. The request() helper in the hidden test_service.py, and every other test using the same pattern, must create the connection object, send the request and read the complete response inside a try block, and call conn.close() in the matching finally block. The helper must keep its existing signature, return values, 10 second timeout, headers and assertions, and must still reach the service over the Unix-domain socket at IVIK_V0_SOCKET: 'localhost' is only the nominal HTTP host, and serve opens no TCP port. No check may be removed, skipped or weakened. Implementations must not work around the defect, for example by patching http.client or adding a TCP listener. interface.usage and all acceptance criteria remain authoritative exactly as in version 1.",
+      "criteria": [
+        "AC5",
+        "AC7",
+        "AC8",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21"
+      ]
+    }
   ]
 }
