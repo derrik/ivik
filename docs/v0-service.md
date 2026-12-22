@@ -157,12 +157,16 @@ python3 ivik.py api METHOD PATH [--data JSON | --data-file FILE]
 - **Idempotent `DELETE` & two-phase tombstone:**
   - `DELETE` first appends a `delete_pending` ledger event (making the source
     immediately unreadable as `410 deleted` and invisible to `evidence`),
-    removes the source's revision directory and invalidates the index, and
-    only then appends the final `delete` tombstone and returns `200 deleted`.
-  - If cleanup fails (e.g. permission fault), `DELETE` returns `500 incomplete`
-    and leaves `delete_pending` in the ledger. Once the fault is fixed,
-    retrying `DELETE` (or restarting `serve`) finishes cleanup and writes the
-    final tombstone.
+    confirms the tombstone is durable (`fsync` on `ledger.jsonl` and the store
+    root directory), removes the source's revision directory and invalidates
+    the index, and only then appends the final `delete` tombstone and returns
+    `200 deleted`.
+  - If tombstone durability cannot be confirmed (including on retries and
+    startup recovery), `DELETE` returns `500 incomplete` without removing
+    authoritative revision files. If cleanup fails (e.g. permission fault),
+    `DELETE` returns `500 incomplete` and leaves `delete_pending` in the
+    ledger. Once the fault is fixed, retrying `DELETE` (or restarting `serve`)
+    finishes cleanup and writes the final tombstone.
   - Repeating `DELETE` on an already-deleted source returns
     `200 already_deleted`.
 

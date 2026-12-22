@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
+import errno
 import fcntl
 import hashlib
 import json
@@ -11,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import tempfile
 import threading
 import time
@@ -165,6 +167,25 @@ def _fsync_dir(path: Path) -> None:
     """Fsync a directory so renames, links, and unlinks are durable."""
     fd = os.open(str(path), os.O_RDONLY | os.O_DIRECTORY)
     try:
+        os.fsync(fd)
+    except BaseException:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        raise
+    os.close(fd)
+
+
+def _fsync_file(path: Path) -> None:
+    """Fsync an existing regular file so its contents and metadata are durable."""
+    flags = os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(str(path), flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError(errno.EINVAL, "not a regular file", str(path))
         os.fsync(fd)
     except BaseException:
         try:
@@ -1021,16 +1042,24 @@ class SourceStore:
             sources = self.load_ledger()
             return [sources[source_id] for source_id in sorted(sources)]
 
+    def _confirm_ledger_durable(self) -> None:
+        """Confirm ledger.jsonl and its parent directory entry are durable."""
+        _fsync_file(self.ledger_path)
+        _fsync_dir(self.root)
+
     def delete(self, source_id: str, *, observed: Optional[str] = None) -> int:
         """Erase a source and its derived index copies with crash-safe recovery.
 
         Deletion uses a recoverable two-phase ledger protocol:
-        1. Append ``delete_pending`` so readers immediately treat the source as
-           deleted before any files are removed.
-        2. Idempotently remove ``sources/<id>`` and ``index/``. Any failure raises
-           ``V0Error`` without reporting erasure success.
+        1. Append ``delete_pending`` and confirm ledger/root directory durability
+           so readers immediately treat the source as deleted before any files
+           are removed.
+        2. After confirming tombstone durability (including on retries and
+           startup recovery), idempotently remove ``sources/<id>`` and
+           ``index/``. Any failure raises ``V0Error`` without reporting erasure
+           success.
         3. Append the finalizing ``delete`` tombstone once files and derived
-           copies are confirmed absent.
+           copies are confirmed absent and durable.
 
         Retrying ``delete`` on a ``delete_pending`` source or a tombstoned source
         with residual files/index entries finishes cleanup idempotently; once
@@ -1063,7 +1092,7 @@ class SourceStore:
                 try:
                     if self.sources_dir.is_dir() and not self.sources_dir.is_symlink():
                         _fsync_dir(self.sources_dir)
-                    _fsync_dir(self.root)
+                    self._confirm_ledger_durable()
                 except OSError:
                     raise self._durability_unknown_error()
                 return ("already_deleted", entry.revision_count)
@@ -1086,6 +1115,14 @@ class SourceStore:
                     raise
                 needs_finalize = True
             else:
+                # Confirm the existing tombstone (delete_pending or delete) in
+                # ledger.jsonl is durable before any destructive cleanup.
+                try:
+                    self._confirm_ledger_durable()
+                except OSError:
+                    err = self._durability_unknown_error()
+                    err.code = "incomplete"
+                    raise err
                 tombstone_observed = entry.deleted_at or effective_observed
                 needs_finalize = entry.delete_pending
 

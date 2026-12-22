@@ -269,6 +269,27 @@ class DurabilityBoundaryTests(unittest.TestCase):
         with self.assertRaises(OSError):
             v0_store._fsync_dir(self.root / "missing-dir")
 
+        # _fsync_file also propagates fsync errors, closes fd, and rejects non-regular files.
+        reg = self.store_dir / "sample.txt"
+        reg.write_bytes(b"data\n")
+        opened.clear()
+        closed.clear()
+        with (
+            mock.patch.object(v0_store.os, "open", side_effect=tracking_open),
+            mock.patch.object(v0_store.os, "close", side_effect=tracking_close),
+            mock.patch.object(v0_store.os, "fsync", side_effect=fail_fsync),
+        ):
+            with self.assertRaises(OSError):
+                v0_store._fsync_file(reg)
+        self.assertEqual(len(opened), 1)
+        self.assertEqual(closed, opened)
+        with self.assertRaises(OSError):
+            v0_store._fsync_file(self.store_dir)
+        link = self.store_dir / "link.txt"
+        os.symlink(reg, link)
+        with self.assertRaises(OSError):
+            v0_store._fsync_file(link)
+
     def test_put_dir_fsync_failure_before_ledger_commit_rolls_back(self):
         orig_fsync_dir = v0_store._fsync_dir
 
@@ -403,6 +424,7 @@ class DurabilityBoundaryTests(unittest.TestCase):
         # --- Boundary 1: root dir fsync fails right after delete_pending replace ---
         self.store.put_bytes("s1", b"secret one\n", observed="2026-01-01T00:00:00Z")
         retrieve_evidence(self.store, "secret")
+        s1_rev = self.store_dir / "sources/s1/1.txt"
 
         def fail_root(path: Path):
             if path == self.store_dir:
@@ -414,17 +436,40 @@ class DurabilityBoundaryTests(unittest.TestCase):
                 self.store.delete_idempotent("s1", observed="2026-01-02T00:00:00Z")
         self.assertEqual(ctx.exception.code, "incomplete")
         self.assertTrue(self.store.load_ledger()["s1"].delete_pending)
+        self.assertEqual(s1_rev.read_bytes(), b"secret one\n")
+        self.assertTrue((self.store_dir / "index/bm25.json").is_file())
         self.assertFalse(self.store.check_integrity().ok)
 
-        # Retry while root dir fsync still fails: removes files/index, still refuses to finalize.
+        # Retry while root dir fsync still fails: tombstone durability cannot be
+        # established, so authoritative revision bytes must remain intact.
         with mock.patch.object(v0_store, "_fsync_dir", side_effect=fail_root):
             with self.assertRaises(V0Error) as ctx:
                 self.store.delete_idempotent("s1")
         self.assertEqual(ctx.exception.code, "incomplete")
         self.assertTrue(self.store.load_ledger()["s1"].delete_pending)
+        self.assertEqual(s1_rev.read_bytes(), b"secret one\n")
+        self.assertTrue((self.store_dir / "index/bm25.json").is_file())
 
-        # Clear fault and retry: completes cleanly.
+        # Retry while ledger file fsync fails must also preserve authoritative bytes.
+        orig_fsync_file = v0_store._fsync_file
+
+        def fail_ledger_file(path: Path):
+            if path == self.store_dir / "ledger.jsonl":
+                raise OSError(errno.EIO, "ledger file fsync failure")
+            return orig_fsync_file(path)
+
+        with mock.patch.object(v0_store, "_fsync_file", side_effect=fail_ledger_file):
+            with self.assertRaises(V0Error) as ctx:
+                self.store.delete_idempotent("s1")
+        self.assertEqual(ctx.exception.code, "incomplete")
+        self.assertTrue(self.store.load_ledger()["s1"].delete_pending)
+        self.assertEqual(s1_rev.read_bytes(), b"secret one\n")
+
+        # Clear fault and retry: confirms durability and completes deletion safely.
         self.assertEqual(self.store.delete_idempotent("s1"), ("deleted", 1))
+        self.assertFalse((self.store_dir / "sources/s1").exists())
+        self.assertFalse((self.store_dir / "index").exists())
+        self.assertFalse(self.store.load_ledger()["s1"].delete_pending)
         self.assertTrue(self.store.check_integrity().ok)
 
         # --- Boundary 2: sources/ dir fsync fails right after rmtree(sources/s2) ---
@@ -480,6 +525,55 @@ class DurabilityBoundaryTests(unittest.TestCase):
         fail_on_final["active"] = False
         self.assertEqual(self.store.delete_idempotent("s3"), ("already_deleted", 1))
         self.assertTrue(self.store.check_integrity().ok)
+
+    def test_startup_recovery_requires_tombstone_durability_before_cleanup(self):
+        self.store.put_bytes("s1", b"authoritative bytes\n", observed="2026-01-01T00:00:00Z")
+        retrieve_evidence(self.store, "authoritative")
+        s1_rev = self.store_dir / "sources/s1/1.txt"
+        orig_fsync_dir = v0_store._fsync_dir
+        orig_fsync_file = v0_store._fsync_file
+
+        def fail_root(path: Path):
+            if path == self.store_dir:
+                raise OSError(errno.EIO, "root dir fsync failure")
+            return orig_fsync_dir(path)
+
+        def fail_ledger_file(path: Path):
+            if path == self.store_dir / "ledger.jsonl":
+                raise OSError(errno.EIO, "ledger file fsync failure")
+            return orig_fsync_file(path)
+
+        # Leave delete_pending in ledger.jsonl after a root dir fsync failure.
+        with mock.patch.object(v0_store, "_fsync_dir", side_effect=fail_root):
+            with self.assertRaises(V0Error) as ctx:
+                self.store.delete_idempotent("s1", observed="2026-01-02T00:00:00Z")
+        self.assertEqual(ctx.exception.code, "incomplete")
+        self.assertEqual(s1_rev.read_bytes(), b"authoritative bytes\n")
+
+        with mock.patch.dict(os.environ, {"IVIK_V0_STORE": str(self.store_dir)}):
+            svc_store = ServiceStore()
+
+        # Startup recovery while root dir fsync fails must preserve authoritative bytes.
+        with mock.patch.object(v0_store, "_fsync_dir", side_effect=fail_root):
+            svc_store.recover()
+        self.assertTrue(self.store.load_ledger()["s1"].delete_pending)
+        self.assertEqual(s1_rev.read_bytes(), b"authoritative bytes\n")
+        self.assertEqual(svc_store.sample()[0], "incomplete")
+
+        # Startup recovery while ledger file fsync fails must also preserve authoritative bytes.
+        with mock.patch.object(v0_store, "_fsync_file", side_effect=fail_ledger_file):
+            svc_store.recover()
+        self.assertTrue(self.store.load_ledger()["s1"].delete_pending)
+        self.assertEqual(s1_rev.read_bytes(), b"authoritative bytes\n")
+        self.assertEqual(svc_store.sample()[0], "incomplete")
+
+        # Once the fault clears, startup recovery confirms durability and completes deletion.
+        svc_store.recover()
+        self.assertFalse((self.store_dir / "sources/s1").exists())
+        self.assertFalse((self.store_dir / "index").exists())
+        self.assertFalse(self.store.load_ledger()["s1"].delete_pending)
+        self.assertTrue(self.store.check_integrity().ok)
+        self.assertEqual(svc_store.sample()[0], "ok")
 
     def test_disposable_index_and_telemetry_remain_best_effort(self):
         self.store.put_bytes("doc", b"searchable phrase here\n", observed="2026-01-01T00:00:00Z")
