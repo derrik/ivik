@@ -28,6 +28,7 @@ import time
 from typing import Any, Callable, Dict, Iterator, Optional, Set, Tuple
 from urllib.parse import unquote
 
+from ivik.v0.telemetry import Telemetry, log_event
 from ivik.v0.assess import AssessmentResponse, assess_bundle, parse_records
 from ivik.v0.errors import V0Error
 from ivik.v0.evidence import DEFAULT_BUDGET, DEFAULT_LIMIT, retrieve_evidence
@@ -65,6 +66,7 @@ HTTP_STATUS = {
     "corrupt": (500, "Internal Server Error"),
     "incomplete": (500, "Internal Server Error"),
     "unknown": (500, "Internal Server Error"),
+    "overloaded": (503, "Service Unavailable"),
     "busy": (503, "Service Unavailable"),
     "unavailable": (503, "Service Unavailable"),
 }
@@ -80,6 +82,13 @@ def socket_path_from_env() -> str:
 
 def token_path_from_env() -> str:
     return os.environ.get("IVIK_V0_TOKEN_FILE") or DEFAULT_TOKEN_FILE
+
+
+def _max_concurrency_from_env() -> int:
+    raw = os.environ.get("IVIK_V0_MAX_CONCURRENCY", "8")
+    if not re.fullmatch(r"[0-9]{1,18}", raw) or not 1 <= int(raw) <= 64:
+        raise V0Error(f"invalid IVIK_V0_MAX_CONCURRENCY: {raw}")
+    return int(raw)
 
 
 def _max_body_from_env() -> int:
@@ -271,7 +280,92 @@ class Request:
     body: Dict[str, Any]
 
 
-Result = Tuple[int, Dict[str, Any]]
+Result = Tuple[int, Dict[str, Any] | str]
+
+
+class ServiceStore(SourceStore):
+    distinguish_io_errors = True
+
+    def __init__(self):
+        super().__init__()
+        self.telemetry = Telemetry()
+        self.on_index_build = self.telemetry.index_built
+
+    def recover(self):
+        started = time.monotonic()
+        try:
+            with self.locked():
+                for directory, _, files in os.walk(self.root, onerror=_log_fault):
+                    for name in files:
+                        if name.startswith(".tmp-"):
+                            try:
+                                (Path(directory) / name).unlink()
+                            except OSError as exc:
+                                _log_fault(exc)
+                for entry in self.load_ledger().values():
+                    if entry.delete_pending:
+                        try:
+                            self.delete_idempotent(entry.source_id)
+                        except (V0Error, OSError) as exc:
+                            _log_fault(exc)
+                self.telemetry.recovery_seconds = time.monotonic() - started
+                self.sample()
+        except Exception as exc:
+            self.telemetry.recovery_seconds = time.monotonic() - started
+            _log_fault(exc)
+        self.telemetry.export()
+
+    def sample(self):
+        """Publish health in the same order as the integrity checks."""
+        try:
+            with self.locked():
+                if not self.root.is_dir():
+                    raise self._access_error()
+                report = self.check_integrity()
+                if report.corrupt:
+                    state = "corrupt"
+                elif report.residuals:
+                    state = "incomplete"
+                elif report.orphans:
+                    state = "orphans"
+                else:
+                    state = "ok"
+                self.telemetry.sample_health(state in ("ok", "orphans"))
+        except V0Error:
+            self.telemetry.sample_health(False)
+            raise
+        return state, report, {
+            "sources": report.active_count,
+            "revisions": report.active_revisions,
+            "deleted": report.deleted_count,
+        }
+
+
+def _health_ready(store: ServiceStore, req: Request) -> Result:
+    try:
+        state, _, counts = store.sample()
+    except V0Error as exc:
+        state = "corrupt" if exc.code == "corrupt" else "unavailable"
+        counts = {"sources": 0, "revisions": 0, "deleted": 0}
+    ready = state in ("ok", "orphans")
+    return (200 if ready else 503), {
+        "status": "ready" if ready else "unready", "store": state, **counts,
+    }
+
+
+def _check(store: ServiceStore, req: Request) -> Result:
+    _, report, counts = store.sample()
+    return 200, {
+        "ok": report.ok,
+        "corrupt": [{"id": sid, "revision": rev} for sid, rev in report.corrupt],
+        "orphans": report.orphans,
+        "residuals": [{"id": sid, "detail": detail} for sid, detail in report.residuals],
+        **counts,
+    }
+
+
+def _metrics(store: ServiceStore, req: Request) -> Result:
+    return 200, store.telemetry.render()
 
 
 def _health_live(store: SourceStore, req: Request) -> Result:
@@ -438,7 +532,7 @@ def _assess(store: SourceStore, req: Request) -> Result:
 @dataclass(frozen=True)
 class Route:
     label: str
-    run: Callable[[SourceStore, Request], Result]
+    run: Callable[[ServiceStore, Request], Result]
     fields: Dict[str, Field]
     query: Tuple[str, ...] = ()
 
@@ -447,6 +541,9 @@ SOURCE_PREFIX = "/v1/sources/"
 SOURCE_PATTERN = SOURCE_PREFIX + "{id}"
 
 ROUTES: Dict[str, Dict[str, Route]] = {
+    "/v1/health/ready": {"GET": Route("health_ready", _health_ready, {})},
+    "/v1/check": {"GET": Route("check", _check, {})},
+    "/v1/metrics": {"GET": Route("metrics", _metrics, {})},
     "/v1/health/live": {"GET": Route("health_live", _health_live, {})},
     "/v1/sources": {"GET": Route("sources_list", _sources_list, {})},
     SOURCE_PATTERN: {
@@ -510,14 +607,7 @@ def _match_path(path: str) -> Tuple[Optional[Dict[str, Route]], str]:
 
 def _log_fault(exc: Optional[BaseException]) -> None:
     """Record an unexpected fault by type only; messages may hold content."""
-    try:
-        sys.stderr.write(
-            json.dumps({"ts": utc_now(), "event": "fault", "type": type(exc).__name__})
-            + "\n"
-        )
-        sys.stderr.flush()
-    except (OSError, ValueError):
-        pass
+    log_event("fault", type=type(exc).__name__)
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -530,12 +620,17 @@ class _Handler(BaseHTTPRequestHandler):
     def handle(self) -> None:
         self.close_connection = True
         self.command = ""
+        self.label = "unmatched"
+        self.admitted = False
+        self.started = None
         self.unread_body = True
         self.expects_continue = False
         try:
             self.raw_requestline = self.rfile.readline(MAX_REQUEST_LINE + 1)
             if not self.raw_requestline:
                 return
+            self.started = time.monotonic()
+            self.server.store.telemetry.begin()
             if len(self.raw_requestline) > MAX_REQUEST_LINE:
                 self.send_error(400)
             elif self.parse_request():
@@ -549,6 +644,16 @@ class _Handler(BaseHTTPRequestHandler):
                 self._drain()
         except OSError:
             pass  # The peer went away or stopped sending or receiving.
+        finally:
+            if self.started is not None:
+                self._record(400, "invalid_request")
+
+    def _record(self, status, outcome):
+        elapsed = time.monotonic() - self.started
+        self.started = None
+        if self.admitted:
+            self.server.knowledge.release()
+        self.server.store.telemetry.finish(self.label, status, outcome, elapsed)
 
     def _process(self) -> Result:
         try:
@@ -568,15 +673,21 @@ class _Handler(BaseHTTPRequestHandler):
         return HTTP_STATUS[code][0], {"error": {"code": code, "message": message}}
 
     def _dispatch(self) -> Result:
-        if not self._authorized():
-            return self._error("unauthorized", "unauthorized")
         path, _, raw_query = self.path.partition("?")
         methods, source_id = _match_path(path)
+        route = methods.get(self.command) if methods else None
+        if route:
+            self.label = route.label
+        if not self._authorized():
+            return self._error("unauthorized", "unauthorized")
         if methods is None:
             return self._error("not_found", "route not found")
-        route = methods.get(self.command)
         if route is None:
             return self._error("method_not_allowed", "method not allowed")
+        if route.label not in ("health_live", "health_ready", "metrics"):
+            self.admitted = self.server.knowledge.acquire(blocking=False)
+            if not self.admitted:
+                return self._error("overloaded", "overloaded")
         if methods is ROUTES[SOURCE_PATTERN]:
             validate_source_id(source_id)
         query = _check_query(raw_query, route.query)
@@ -624,15 +735,24 @@ class _Handler(BaseHTTPRequestHandler):
         self.expects_continue = True
         return True
 
-    def _respond(self, status: int, payload: Dict[str, Any]) -> None:
-        body = json.dumps(payload, separators=(",", ":")).encode("ascii")
+    def _respond(self, status: int, payload: Dict[str, Any] | str) -> None:
+        if isinstance(payload, str):
+            content_type = "text/plain; version=0.0.4; charset=utf-8"
+            body = payload.encode("ascii")
+            outcome = "ok"
+        else:
+            content_type = "application/json"
+            body = json.dumps(payload, separators=(",", ":")).encode("ascii")
+            outcome = payload["error"]["code"] if "error" in payload else "ok"
+            if status == 503 and self.label == "health_ready" and "store" in payload:
+                outcome = payload["store"]
         reason = SUCCESS_REASON.get(status)
         if reason is None:
             reason = next(text for code, text in HTTP_STATUS.values() if code == status)
         head = (
             f"HTTP/1.1 {status} {reason}\r\n"
             f"Date: {self.date_time_string()}\r\n"
-            "Content-Type: application/json\r\n"
+            f"Content-Type: {content_type}\r\n"
             f"Content-Length: {len(body)}\r\n"
             "Cache-Control: no-store\r\n"
             "Connection: close\r\n"
@@ -642,6 +762,7 @@ class _Handler(BaseHTTPRequestHandler):
         data = head.encode("ascii") + b"\r\n"
         if self.command != "HEAD":
             data += body
+        self._record(status, outcome)
         self.wfile.write(data)
 
     def _drain(self) -> None:
@@ -675,11 +796,12 @@ class ServiceServer(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
     block_on_close = True
     request_queue_size = 256
 
-    def __init__(self, path: str, store: SourceStore, token: bytes, max_body: int):
+    def __init__(self, path: str, store: ServiceStore, token: bytes, max_body: int, max_concurrency: int):
         self.path = path
         self.store = store
         self.token = token
         self.max_body = max_body
+        self.knowledge = threading.BoundedSemaphore(max_concurrency)
         self._slots = threading.BoundedSemaphore(MAX_HANDLER_THREADS)
         self._stopping = threading.Event()
         self._reading: Set[socket.socket] = set()
@@ -766,7 +888,7 @@ class ServiceServer(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
             pass
 
 
-def _bind(path: str, store: SourceStore, token: bytes, max_body: int) -> ServiceServer:
+def _bind(path: str, store: ServiceStore, token: bytes, max_body: int, max_concurrency: int) -> ServiceServer:
     try:
         _ensure_private_dir(Path(os.path.abspath(path)).parent)
     except OSError:
@@ -775,7 +897,7 @@ def _bind(path: str, store: SourceStore, token: bytes, max_body: int) -> Service
         try:
             if _check_socket_free(path):
                 os.unlink(path)
-            return ServiceServer(path, store, token, max_body)
+            return ServiceServer(path, store, token, max_body, max_concurrency)
         except OSError:
             raise V0Error(f"cannot bind socket: {path}")
 
@@ -790,11 +912,13 @@ def serve() -> None:
         path = socket_path_from_env()
         _parse_lock_timeout()
         max_body = _max_body_from_env()
+        max_concurrency = _max_concurrency_from_env()
         _check_socket_free(path)
         token = load_or_create_token(token_path_from_env())
-        store = SourceStore()
+        store = ServiceStore()
         _prepare_store_dir(store)
-        server = _bind(path, store, token, max_body)
+        server = _bind(path, store, token, max_body, max_concurrency)
+        store.recover()
         accepting = threading.Thread(
             target=server.serve_forever, kwargs={"poll_interval": 0.1}, name="accept"
         )
@@ -806,5 +930,6 @@ def serve() -> None:
         finally:
             server.stop()
             accepting.join()
+            store.telemetry.export()
     finally:
         signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)

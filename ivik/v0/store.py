@@ -213,6 +213,9 @@ def _ensure_private_dir(path: Path) -> bool:
 class SourceStore:
     """Append-only metadata ledger and immutable revision files under IVIK_V0_STORE."""
 
+    # The CLI historically reports unreadable revisions as failed verification.
+    distinguish_io_errors = False
+
     def __init__(self, root: Optional[Union[str, Path]] = None):
         if root is None:
             env_root = os.environ.get("IVIK_V0_STORE")
@@ -222,6 +225,7 @@ class SourceStore:
         self.ledger_path = self.root / "ledger.jsonl"
         self.sources_dir = self.root / "sources"
         self.index_dir = self.root / "index"
+        self.on_index_build: Optional[Callable[[float], None]] = None
         self._lock_local = threading.local()
 
     def _access_error(self, code: str = "unavailable") -> V0Error:
@@ -436,13 +440,13 @@ class SourceStore:
                 continue
             try:
                 event = json.loads(line)
-            except ValueError:
+            except (ValueError, RecursionError):
                 raise self._access_error("corrupt")
             if not isinstance(event, dict):
                 raise self._access_error("corrupt")
             kind_evt = event.get("event")
             source_id = event.get("id")
-            if not isinstance(source_id, str):
+            if not isinstance(source_id, str) or not ID_RE.fullmatch(source_id):
                 raise self._access_error("corrupt")
             if kind_evt == "put":
                 try:
@@ -456,7 +460,7 @@ class SourceStore:
                         sha256=str(event["sha256"]),
                         bytes=int(event["bytes"]),
                     )
-                except (KeyError, TypeError, ValueError):
+                except (KeyError, TypeError, ValueError, OverflowError):
                     raise self._access_error("corrupt")
                 entry = sources.get(source_id)
                 if entry is None:
@@ -492,7 +496,11 @@ class SourceStore:
             if not path.is_file():
                 return None
             data = path.read_bytes()
+        except FileNotFoundError:
+            return None
         except OSError:
+            if self.distinguish_io_errors:
+                raise self._access_error()
             return None
         if len(data) != rev.bytes:
             return None
@@ -921,6 +929,8 @@ class SourceStore:
 
             src_dir = self.sources_dir / source_id
             try:
+                if self.sources_dir.is_symlink():
+                    raise self._access_error()
                 self._remove_tree(src_dir)
                 self._remove_tree(self.index_dir)
 

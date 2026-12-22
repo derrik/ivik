@@ -136,7 +136,9 @@ class LifecycleTests(ServiceCase):
         idle = self.connect()  # an idle client must not hold up the shutdown
         self.stop(server)
         idle.close()
-        self.assertEqual(server.stderr.read(), "")
+        logs = [json.loads(line) for line in server.stderr]
+        self.assertEqual([row["status"] for row in logs], [200, 404, 400])
+        self.assertTrue(all(row["event"] == "request" for row in logs))
         self.assertEqual(self.run_cli("api", "GET", "/v1/health/live"),
                          (2, "", f"error: service unavailable: {self.sock}\n"))
 
@@ -564,7 +566,9 @@ class BoundaryTests(ServiceCase):
         self.assertError(self.request("POST", "/v1/sources"), 405, "method_not_allowed")
         self.assertEqual(self.tree(), before)
         self.stop(server)
-        self.assertEqual(server.stderr.read(), "")
+        logs = [json.loads(line) for line in server.stderr]
+        self.assertEqual([row["status"] for row in logs], [400] * len(bad) + [404] * 7 + [405])
+        self.assertTrue(all(row["event"] == "request" for row in logs))
 
     def test_framing(self):
         self.start()

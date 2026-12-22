@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import tempfile
+import time
 from typing import Dict, List, Optional, Tuple
 
 from ivik.v0.store import (
@@ -165,6 +166,7 @@ class BM25Retriever(Retriever):
         query_terms = list(dict.fromkeys(tokenize(query)))
         digest = store.ledger_digest()
         index_data = self._load_index(store, digest)
+        started = time.monotonic()
         dirty = False
         if index_data is None:
             index_data = {
@@ -190,6 +192,8 @@ class BM25Retriever(Retriever):
 
         if dirty:
             self._save_index(store, index_data)
+            if store.on_index_build:
+                store.on_index_build(time.monotonic() - started)
 
         n_segments = len(in_scope_segments)
         if n_segments == 0 or not query_terms:
