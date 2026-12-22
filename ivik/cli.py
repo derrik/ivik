@@ -1628,6 +1628,36 @@ def _cmd_assess(args):
     return response.format_lines()
 
 
+def _cmd_backup(args):
+    from ivik.v0.backup import backup_store
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        summary = backup_store(store, args.out)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "BACKUP sources=%d revisions=%d deleted=%d"
+        % (summary.sources, summary.revisions, summary.deleted)
+    ]
+
+
+def _cmd_restore(args):
+    from ivik.v0.backup import restore_store
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        summary = restore_store(store, args.source)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "RESTORE sources=%d revisions=%d deleted=%d"
+        % (summary.sources, summary.revisions, summary.deleted)
+    ]
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -2052,6 +2082,14 @@ def build_parser():
     p.add_argument("--relation", required=True)
     p.add_argument("--as-of")
     p.set_defaults(func=_cmd_assess)
+
+    p = sub.add_parser("backup", help="back up a healthy V0 store")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=_cmd_backup)
+
+    p = sub.add_parser("restore", help="restore a V0 store from a backup")
+    p.add_argument("--from", dest="source", required=True)
+    p.set_defaults(func=_cmd_restore)
 
     return parser
 
