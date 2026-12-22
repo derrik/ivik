@@ -487,6 +487,33 @@ def _call_source_put(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, 
     return map_native_response(result, is_mutation=True)
 
 
+_SOURCE_DELETE_SPECS: Tuple[ArgSpec, ...] = (
+    ArgSpec("id", _is_str, "a string", required=True, is_source_id=True),
+    ArgSpec("observed", _is_str, "a string"),
+)
+
+
+def _call_source_delete(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, _SOURCE_DELETE_SPECS, is_mutation=True)
+    if err is not None:
+        return err
+    body = (
+        _encode_json_body({"observed": arguments["observed"]})
+        if "observed" in arguments
+        else None
+    )
+    result = exchange(
+        "DELETE",
+        _source_path(arguments["id"]),
+        body=body,
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=True)
+    return map_native_response(result, is_mutation=True)
+
+
 _ASSESS_BUNDLE_SCHEMA: Dict[str, Any] = {
     "type": "object",
     "description": (
@@ -774,6 +801,40 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             handler=_call_source_put,
         ),
     ]
+    if config.allow_delete:
+        tools.append(
+            ToolSpec(
+                name="ivik_source_delete",
+                description=(
+                    "Delete a stored source and all of its revisions from the local IVIK V0 store. "
+                    "Deletion is irreversible and idempotent; retry ambiguous deletes "
+                    "(outcome_unknown) with identical arguments."
+                ),
+                input_schema={
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "description": "Source identifier matching [a-z0-9][a-z0-9._-]{0,63}.",
+                        },
+                        "observed": {
+                            "type": "string",
+                            "description": "UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) when the deletion was observed.",
+                        },
+                    },
+                    "required": ["id"],
+                    "additionalProperties": False,
+                },
+                annotations={
+                    "readOnlyHint": False,
+                    "destructiveHint": True,
+                    "idempotentHint": True,
+                    "openWorldHint": False,
+                },
+                is_mutation=True,
+                handler=_call_source_delete,
+            )
+        )
     return {tool.name: tool for tool in tools}
 
 
