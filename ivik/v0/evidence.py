@@ -144,75 +144,76 @@ def retrieve_evidence(
     if not tokenize(query):
         raise V0Error("query has no searchable terms")
 
-    scope = _resolve_scope(store, as_of=as_of, source_id=source_id)
-    backend = retriever if retriever is not None else BM25Retriever()
-    result = backend.search(store, scope, query)
+    with store.locked():
+        scope = _resolve_scope(store, as_of=as_of, source_id=source_id)
+        backend = retriever if retriever is not None else BM25Retriever()
+        result = backend.search(store, scope, query)
 
-    rev_lookup: Dict[Tuple[str, int], RevisionRecord] = {
-        (entry.source_id, rev.revision): rev for entry, rev in scope
-    }
-    verified_texts: Dict[Tuple[str, int], str] = {}
-    printed_contexts: Dict[str, List[Tuple[int, int]]] = {}
-    selected_hits: List[EvidenceHit] = []
-    total_chars = 0
-    truncated = "no"
+        rev_lookup: Dict[Tuple[str, int], RevisionRecord] = {
+            (entry.source_id, rev.revision): rev for entry, rev in scope
+        }
+        verified_texts: Dict[Tuple[str, int], str] = {}
+        printed_contexts: Dict[str, List[Tuple[int, int]]] = {}
+        selected_hits: List[EvidenceHit] = []
+        total_chars = 0
+        truncated = "no"
 
-    for cand in result.candidates:
-        existing_ranges = printed_contexts.get(cand.source_id, ())
-        if any(
-            ctx_start <= cand.start_line and cand.end_line <= ctx_end
-            for ctx_start, ctx_end in existing_ranges
-        ):
-            continue
+        for cand in result.candidates:
+            existing_ranges = printed_contexts.get(cand.source_id, ())
+            if any(
+                ctx_start <= cand.start_line and cand.end_line <= ctx_end
+                for ctx_start, ctx_end in existing_ranges
+            ):
+                continue
 
-        if len(selected_hits) >= limit:
-            truncated = "limit"
-            break
+            if len(selected_hits) >= limit:
+                truncated = "limit"
+                break
 
-        key = (cand.source_id, cand.revision)
-        text = verified_texts.get(key)
-        if text is None:
-            rev = rev_lookup[key]
-            text = store.read_revision_text(cand.source_id, rev)
-            verified_texts[key] = text
+            key = (cand.source_id, cand.revision)
+            text = verified_texts.get(key)
+            if text is None:
+                rev = rev_lookup[key]
+                text = store.read_revision_text(cand.source_id, rev)
+                verified_texts[key] = text
 
-        ctx_start, ctx_end, ctx_lines = extract_context(
-            text,
-            cand.kind,
-            cand.start_line,
-            cand.end_line,
-            cand.turn_index,
-        )
-        ctx_chars = sum(len(line_text) for _, line_text in ctx_lines)
-        if total_chars + ctx_chars > budget:
-            truncated = "budget"
-            break
-
-        rank = len(selected_hits) + 1
-        selected_hits.append(
-            EvidenceHit(
-                rank=rank,
-                source_id=cand.source_id,
-                revision=cand.revision,
-                observed=cand.observed,
-                hit_start=cand.start_line,
-                hit_end=cand.end_line,
-                context_start=ctx_start,
-                context_end=ctx_end,
-                score=cand.score,
-                context_lines=ctx_lines,
+            ctx_start, ctx_end, ctx_lines = extract_context(
+                text,
+                cand.kind,
+                cand.start_line,
+                cand.end_line,
+                cand.turn_index,
             )
-        )
-        total_chars += ctx_chars
-        printed_contexts.setdefault(cand.source_id, []).append((ctx_start, ctx_end))
+            ctx_chars = sum(len(line_text) for _, line_text in ctx_lines)
+            if total_chars + ctx_chars > budget:
+                truncated = "budget"
+                break
 
-    return EvidenceResponse(
-        as_of=as_of if as_of is not None else "latest",
-        sources=result.source_count,
-        segments=result.segment_count,
-        matched=len(result.candidates),
-        hits=selected_hits,
-        chars=total_chars,
-        budget=budget,
-        truncated=truncated,
-    )
+            rank = len(selected_hits) + 1
+            selected_hits.append(
+                EvidenceHit(
+                    rank=rank,
+                    source_id=cand.source_id,
+                    revision=cand.revision,
+                    observed=cand.observed,
+                    hit_start=cand.start_line,
+                    hit_end=cand.end_line,
+                    context_start=ctx_start,
+                    context_end=ctx_end,
+                    score=cand.score,
+                    context_lines=ctx_lines,
+                )
+            )
+            total_chars += ctx_chars
+            printed_contexts.setdefault(cand.source_id, []).append((ctx_start, ctx_end))
+
+        return EvidenceResponse(
+            as_of=as_of if as_of is not None else "latest",
+            sources=result.source_count,
+            segments=result.segment_count,
+            matched=len(result.candidates),
+            hits=selected_hits,
+            chars=total_chars,
+            budget=budget,
+            truncated=truncated,
+        )

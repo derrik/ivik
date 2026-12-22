@@ -10,7 +10,13 @@ from pathlib import Path
 import tempfile
 from typing import Dict, List, Optional, Tuple
 
-from ivik.v0.store import RevisionRecord, SourceEntry, SourceStore
+from ivik.v0.store import (
+    RevisionRecord,
+    SourceEntry,
+    SourceStore,
+    _ensure_private_dir,
+    _fsync_dir,
+)
 from ivik.v0.text import segment_text, tokenize
 
 INDEX_VERSION = 1
@@ -106,15 +112,17 @@ class BM25Retriever(Retriever):
         try:
             if index_dir.exists() and not index_dir.is_dir():
                 index_dir.unlink()
-            os.makedirs(index_dir, exist_ok=True)
+            _ensure_private_dir(index_dir)
             payload = json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
             fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=str(index_dir))
             with os.fdopen(fd, "wb") as handle:
+                os.fchmod(handle.fileno(), 0o600)
                 handle.write(payload)
                 handle.flush()
                 os.fsync(handle.fileno())
             os.replace(tmp_path, target)
             tmp_path = None
+            _fsync_dir(index_dir)
         except OSError:
             if tmp_path is not None:
                 try:

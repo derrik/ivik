@@ -392,123 +392,124 @@ def assess_records(
             reason_line=f"REASON coverage-incomplete missing={missing_str}",
         )
 
-    sources = store.load_ledger()
-    relevant = sorted(
-        (rec for rec in bundle.records if rec.subject == subject and rec.relation == relation),
-        key=lambda rec: rec.id,
-    )
-    relevant_by_id: Dict[str, StructuredRecord] = {rec.id: rec for rec in relevant}
-    verified_revisions: Set[Tuple[str, int]] = set()
+    with store.locked():
+        sources = store.load_ledger()
+        relevant = sorted(
+            (rec for rec in bundle.records if rec.subject == subject and rec.relation == relation),
+            key=lambda rec: rec.id,
+        )
+        relevant_by_id: Dict[str, StructuredRecord] = {rec.id: rec for rec in relevant}
+        verified_revisions: Set[Tuple[str, int]] = set()
 
-    def verify_revision(source_id: str, rev) -> None:
-        key = (source_id, rev.revision)
-        if key not in verified_revisions:
-            store.read_revision_text(source_id, rev)
-            verified_revisions.add(key)
+        def verify_revision(source_id: str, rev) -> None:
+            key = (source_id, rev.revision)
+            if key not in verified_revisions:
+                store.read_revision_text(source_id, rev)
+                verified_revisions.add(key)
 
-    preliminary_reasons: Dict[str, Optional[str]] = {}
-    for rec in relevant:
-        reason = _store_exclusion_reason(rec, sources, as_of)
-        if reason is None:
-            entry = sources[rec.source]
-            rev = entry.get_revision(rec.revision)
-            assert rev is not None
-            verify_revision(rec.source, rev)
-        elif reason == "stale-revision":
-            entry = sources[rec.source]
-            rev = entry.get_revision(rec.revision)
-            assert rev is not None
-            verify_revision(rec.source, rev)
-            visible = entry.visible_revision(as_of)
-            if visible is not None:
-                verify_revision(rec.source, visible)
-        preliminary_reasons[rec.id] = reason
+        preliminary_reasons: Dict[str, Optional[str]] = {}
+        for rec in relevant:
+            reason = _store_exclusion_reason(rec, sources, as_of)
+            if reason is None:
+                entry = sources[rec.source]
+                rev = entry.get_revision(rec.revision)
+                assert rev is not None
+                verify_revision(rec.source, rev)
+            elif reason == "stale-revision":
+                entry = sources[rec.source]
+                rev = entry.get_revision(rec.revision)
+                assert rev is not None
+                verify_revision(rec.source, rev)
+                visible = entry.visible_revision(as_of)
+                if visible is not None:
+                    verify_revision(rec.source, visible)
+            preliminary_reasons[rec.id] = reason
 
-    superseded_ids: Set[str] = set()
-    for rec in relevant:
-        if preliminary_reasons[rec.id] is not None:
-            continue
-        rec_entry = sources[rec.source]
-        rec_rev = rec_entry.get_revision(rec.revision)
-        assert rec_rev is not None
-        for target_id in rec.supersedes:
-            target_rec = relevant_by_id[target_id]
-            target_entry = sources.get(target_rec.source)
-            target_rev = (
-                target_entry.get_revision(target_rec.revision)
-                if target_entry is not None
-                else None
+        superseded_ids: Set[str] = set()
+        for rec in relevant:
+            if preliminary_reasons[rec.id] is not None:
+                continue
+            rec_entry = sources[rec.source]
+            rec_rev = rec_entry.get_revision(rec.revision)
+            assert rec_rev is not None
+            for target_id in rec.supersedes:
+                target_rec = relevant_by_id[target_id]
+                target_entry = sources.get(target_rec.source)
+                target_rev = (
+                    target_entry.get_revision(target_rec.revision)
+                    if target_entry is not None
+                    else None
+                )
+                if target_rev is not None:
+                    if rec_rev.observed < target_rev.observed or (
+                        rec.source == target_rec.source
+                        and rec.revision < target_rec.revision
+                    ):
+                        raise V0Error(
+                            f"invalid records: record {rec.id} observed {rec_rev.observed} "
+                            f"cannot supersede later record {target_rec.id} observed {target_rev.observed}"
+                        )
+                superseded_ids.add(target_id)
+
+        decisions: List[RecordDecision] = []
+        current: List[StructuredRecord] = []
+        for rec in relevant:
+            reason = preliminary_reasons[rec.id]
+            if reason is None and rec.id in superseded_ids:
+                reason = "superseded"
+            decisions.append(RecordDecision(record=rec, excluded_reason=reason))
+            if reason is None:
+                current.append(rec)
+
+        covered_stale = _covered_stale_records(
+            relevant, relevant_by_id, preliminary_reasons, sources, as_of
+        )
+        missing_source_ids = [
+            d.record.id for d in decisions if d.excluded_reason == "missing-source"
+        ]
+        stale_revision_ids = [
+            d.record.id
+            for d in decisions
+            if d.excluded_reason == "stale-revision" and d.record.id not in covered_stale
+        ]
+        if missing_source_ids or stale_revision_ids:
+            missing_str = ",".join(missing_source_ids) if missing_source_ids else "-"
+            stale_str = ",".join(stale_revision_ids) if stale_revision_ids else "-"
+            return AssessmentResponse(
+                status="unassessed",
+                subject=subject,
+                relation=relation,
+                as_of=as_of_label,
+                value="-",
+                reason_line=(
+                    f"REASON coverage-invalid missing-source={missing_str} "
+                    f"stale-revision={stale_str}"
+                ),
+                decisions=tuple(decisions),
             )
-            if target_rev is not None:
-                if rec_rev.observed < target_rev.observed or (
-                    rec.source == target_rec.source
-                    and rec.revision < target_rec.revision
-                ):
-                    raise V0Error(
-                        f"invalid records: record {rec.id} observed {rec_rev.observed} "
-                        f"cannot supersede later record {target_rec.id} observed {target_rev.observed}"
-                    )
-            superseded_ids.add(target_id)
 
-    decisions: List[RecordDecision] = []
-    current: List[StructuredRecord] = []
-    for rec in relevant:
-        reason = preliminary_reasons[rec.id]
-        if reason is None and rec.id in superseded_ids:
-            reason = "superseded"
-        decisions.append(RecordDecision(record=rec, excluded_reason=reason))
-        if reason is None:
-            current.append(rec)
+        assertion_values = {rec.value for rec in current if rec.modality == "assertion"}
+        denial_values = {rec.value for rec in current if rec.modality == "denial"}
+        has_unconfirmed = any(rec.modality in UNCONFIRMED_MODALITIES for rec in current)
 
-    covered_stale = _covered_stale_records(
-        relevant, relevant_by_id, preliminary_reasons, sources, as_of
-    )
-    missing_source_ids = [
-        d.record.id for d in decisions if d.excluded_reason == "missing-source"
-    ]
-    stale_revision_ids = [
-        d.record.id
-        for d in decisions
-        if d.excluded_reason == "stale-revision" and d.record.id not in covered_stale
-    ]
-    if missing_source_ids or stale_revision_ids:
-        missing_str = ",".join(missing_source_ids) if missing_source_ids else "-"
-        stale_str = ",".join(stale_revision_ids) if stale_revision_ids else "-"
+        if len(assertion_values) >= 2 or bool(assertion_values & denial_values):
+            status = "conflict"
+            value = "-"
+        elif len(assertion_values) == 1:
+            status = "supported"
+            value = next(iter(assertion_values))
+        elif has_unconfirmed:
+            status = "unconfirmed"
+            value = "-"
+        else:
+            status = "unknown"
+            value = "-"
+
         return AssessmentResponse(
-            status="unassessed",
+            status=status,
             subject=subject,
             relation=relation,
             as_of=as_of_label,
-            value="-",
-            reason_line=(
-                f"REASON coverage-invalid missing-source={missing_str} "
-                f"stale-revision={stale_str}"
-            ),
+            value=value,
             decisions=tuple(decisions),
         )
-
-    assertion_values = {rec.value for rec in current if rec.modality == "assertion"}
-    denial_values = {rec.value for rec in current if rec.modality == "denial"}
-    has_unconfirmed = any(rec.modality in UNCONFIRMED_MODALITIES for rec in current)
-
-    if len(assertion_values) >= 2 or bool(assertion_values & denial_values):
-        status = "conflict"
-        value = "-"
-    elif len(assertion_values) == 1:
-        status = "supported"
-        value = next(iter(assertion_values))
-    elif has_unconfirmed:
-        status = "unconfirmed"
-        value = "-"
-    else:
-        status = "unknown"
-        value = "-"
-
-    return AssessmentResponse(
-        status=status,
-        subject=subject,
-        relation=relation,
-        as_of=as_of_label,
-        value=value,
-        decisions=tuple(decisions),
-    )

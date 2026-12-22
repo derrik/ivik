@@ -1,15 +1,20 @@
 """Authoritative versioned source store for IVIK V0."""
 
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
+import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
 import shutil
 import tempfile
-from typing import Dict, List, Optional, Tuple, Union
+import threading
+import time
+from typing import Dict, Iterator, List, Optional, Tuple, Union
 
 from ivik.v0.errors import V0Error
 
@@ -17,6 +22,20 @@ ID_RE = re.compile(r"\A[a-z0-9][a-z0-9._-]{0,63}\Z")
 TS_RE = re.compile(r"\A(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z\Z")
 DATE_RE = re.compile(r"\A(\d{4})-(\d{2})-(\d{2})\Z")
 VALID_KINDS = ("document", "conversation")
+DEFAULT_LOCK_TIMEOUT = 10.0
+
+
+def _parse_lock_timeout() -> float:
+    raw = os.environ.get("IVIK_V0_LOCK_TIMEOUT")
+    if raw is None:
+        return DEFAULT_LOCK_TIMEOUT
+    try:
+        value = float(raw)
+    except ValueError:
+        raise V0Error(f"invalid IVIK_V0_LOCK_TIMEOUT: {raw}")
+    if math.isnan(value) or math.isinf(value) or value < 0.0:
+        raise V0Error(f"invalid IVIK_V0_LOCK_TIMEOUT: {raw}")
+    return value
 
 
 def utc_now() -> str:
@@ -159,6 +178,38 @@ def _fsync_dir(path: Path) -> None:
             pass
 
 
+def _ensure_private_dir(path: Path) -> bool:
+    """Ensure directory exists, creating missing directories with mode 0700.
+
+    Returns True if `path` itself was created by this call.
+    """
+    if path.is_dir():
+        return False
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(f"Not a directory: {path}")
+    missing: List[Path] = []
+    cur = path
+    while not cur.exists() and not cur.is_symlink():
+        missing.append(cur)
+        parent = cur.parent
+        if parent == cur:
+            break
+        cur = parent
+    created_target = False
+    for directory in reversed(missing):
+        try:
+            os.mkdir(directory, 0o700)
+        except FileExistsError:
+            if not directory.is_dir():
+                raise
+            continue
+        os.chmod(directory, 0o700)
+        _fsync_dir(directory.parent)
+        if directory == path:
+            created_target = True
+    return created_target
+
+
 class SourceStore:
     """Append-only metadata ledger and immutable revision files under IVIK_V0_STORE."""
 
@@ -171,14 +222,138 @@ class SourceStore:
         self.ledger_path = self.root / "ledger.jsonl"
         self.sources_dir = self.root / "sources"
         self.index_dir = self.root / "index"
+        self._lock_local = threading.local()
+
+    @contextmanager
+    def locked(self, *, create: bool = False) -> Iterator[None]:
+        """Acquire a reentrant exclusive flock on the store directory."""
+        depth = getattr(self._lock_local, "depth", 0)
+        if depth > 0:
+            self._lock_local.depth = depth + 1
+            try:
+                yield
+            finally:
+                self._lock_local.depth = depth
+            return
+
+        timeout = _parse_lock_timeout()
+        deadline = time.monotonic() + timeout
+
+        fd: Optional[int] = None
+        created_root = False
+        while True:
+            created_root = False
+            if create:
+                try:
+                    created_root = _ensure_private_dir(self.root)
+                except OSError:
+                    raise V0Error(f"cannot access store: {self.root_str}")
+            try:
+                fd = os.open(str(self.root), os.O_RDONLY | os.O_DIRECTORY)
+            except FileNotFoundError:
+                if not create:
+                    yield
+                    return
+                if time.monotonic() >= deadline:
+                    raise V0Error(f"cannot access store: {self.root_str}")
+                time.sleep(0.005)
+                continue
+            except OSError:
+                raise V0Error(f"cannot access store: {self.root_str}")
+
+            acquired = False
+            sleep_s = 0.005
+            while True:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    acquired = True
+                    break
+                except BlockingIOError:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0.0:
+                        break
+                    time.sleep(min(sleep_s, remaining))
+                    sleep_s = min(sleep_s * 1.5, 0.05)
+                except OSError:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+                    raise V0Error(f"cannot access store: {self.root_str}")
+
+            if not acquired:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                raise V0Error(f"store busy: {self.root_str}")
+
+            # Verify the locked fd still refers to the current directory at self.root.
+            try:
+                fd_stat = os.fstat(fd)
+                path_stat = os.stat(self.root)
+            except OSError:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                if not create:
+                    yield
+                    return
+                if time.monotonic() >= deadline:
+                    raise V0Error(f"store busy: {self.root_str}")
+                continue
+
+            if (fd_stat.st_dev, fd_stat.st_ino) != (path_stat.st_dev, path_stat.st_ino):
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                if time.monotonic() >= deadline:
+                    raise V0Error(f"store busy: {self.root_str}")
+                continue
+            break
+
+        self._lock_local.depth = 1
+        failed = False
+        try:
+            yield
+        except BaseException:
+            failed = True
+            raise
+        finally:
+            self._lock_local.depth = 0
+            if failed and created_root:
+                try:
+                    os.rmdir(self.root)
+                    _fsync_dir(self.root.parent)
+                except OSError:
+                    pass
+            try:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            except OSError:
+                pass
+            try:
+                os.close(fd)
+            except OSError:
+                pass
 
     def _atomic_write_bytes(self, target: Path, data: bytes) -> None:
         tmp_path: Optional[str] = None
         try:
-            os.makedirs(target.parent, exist_ok=True)
+            _ensure_private_dir(target.parent)
             fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=str(target.parent))
             try:
                 with os.fdopen(fd, "wb") as handle:
+                    os.fchmod(handle.fileno(), 0o600)
                     handle.write(data)
                     handle.flush()
                     os.fsync(handle.fileno())
@@ -199,7 +374,7 @@ class SourceStore:
         try:
             if self.root.exists() and not self.root.is_dir():
                 raise V0Error(f"cannot access store: {self.root_str}")
-            os.makedirs(self.root, exist_ok=True)
+            _ensure_private_dir(self.root)
             existing = b""
             if self.ledger_path.exists():
                 if self.ledger_path.is_dir():
@@ -417,122 +592,130 @@ class SourceStore:
         # 1. ID
         validate_source_id(source_id)
 
-        # 2. Deleted
-        sources = self.load_ledger()
-        existing = sources.get(source_id)
-        if existing is not None and existing.deleted:
-            raise V0Error(f"source deleted: {source_id}")
+        with self.locked(create=True):
+            # 2. Deleted
+            sources = self.load_ledger()
+            existing = sources.get(source_id)
+            if existing is not None and existing.deleted:
+                raise V0Error(f"source deleted: {source_id}")
 
-        # 3. File
-        try:
-            with open(file_path, "rb") as handle:
-                data = handle.read()
-            text = data.decode("utf-8")
-        except (OSError, UnicodeDecodeError):
-            raise V0Error(f"cannot read file: {file_path}")
-
-        # 4. Empty text
-        if not text.strip():
-            raise V0Error("source text is empty")
-
-        # 5. Kind
-        if existing is None:
-            effective_kind = kind if kind is not None else "document"
-        else:
-            if kind is not None and kind != existing.kind:
-                raise V0Error(f"source kind cannot change: {source_id}")
-            effective_kind = existing.kind
-        if effective_kind not in VALID_KINDS:
-            raise V0Error(f"invalid source kind: {effective_kind}")
-
-        # 6. Author
-        if author is not None:
-            validate_author(author)
-
-        # 7. Time/date formats
-        if observed is not None:
-            validate_timestamp(observed)
-            effective_observed = observed
-        else:
-            effective_observed = utc_now()
-        if effective is not None:
-            validate_date(effective)
-
-        # 8. Conversation lines
-        if effective_kind == "conversation":
-            validate_conversation(text)
-
-        # 9. Observed order
-        if existing is not None:
-            latest = existing.latest
-            if effective_observed < latest.observed:
-                raise V0Error(
-                    f"observed time precedes revision {latest.revision} of {source_id}"
-                )
-
-        # 10. Unchanged vs. metadata-only revision check
-        digest = hashlib.sha256(data).hexdigest()
-        byte_count = len(data)
-        stored_author = author
-        stored_effective = effective
-        if existing is not None:
-            latest = existing.latest
-            if digest == latest.sha256 and byte_count == latest.bytes:
-                author_changed = author is not None and author != latest.author
-                effective_changed = effective is not None and effective != latest.effective
-                if not author_changed and not effective_changed:
-                    return ("UNCHANGED", latest)
-                # Preserve untouched provenance field on metadata-only correction.
-                if stored_author is None:
-                    stored_author = latest.author
-                if stored_effective is None:
-                    stored_effective = latest.effective
-
-        # 11. Store revision atomically and commit ledger event with rollback on failure
-        rev_num = 1 if existing is None else existing.latest.revision + 1
-        rev_path = self.revision_path(source_id, rev_num)
-        parent_existed = rev_path.parent.exists()
-        self._atomic_write_bytes(rev_path, data)
-        event = {
-            "event": "put",
-            "id": source_id,
-            "kind": effective_kind,
-            "revision": rev_num,
-            "observed": effective_observed,
-            "effective": stored_effective,
-            "author": stored_author,
-            "sha256": digest,
-            "bytes": byte_count,
-        }
-        try:
-            self._append_ledger_event(event)
-        except Exception:
+            # 3. File
             try:
-                if rev_path.exists():
-                    rev_path.unlink()
-                    _fsync_dir(rev_path.parent)
-                if not parent_existed and rev_path.parent.is_dir():
-                    try:
-                        rev_path.parent.rmdir()
-                        _fsync_dir(self.sources_dir)
-                    except OSError:
-                        pass
-            except OSError:
-                pass
-            raise
-        self._cleanup_tmp_files(rev_path.parent)
-        self._cleanup_tmp_files(self.root)
-        record = RevisionRecord(
-            source_id=source_id,
-            revision=rev_num,
-            kind=effective_kind,
-            observed=effective_observed,
-            effective=stored_effective,
-            author=stored_author,
-            sha256=digest,
-            bytes=byte_count,
-        )
-        return ("STORED", record)
+                with open(file_path, "rb") as handle:
+                    data = handle.read()
+                text = data.decode("utf-8")
+            except (OSError, UnicodeDecodeError):
+                raise V0Error(f"cannot read file: {file_path}")
+
+            # 4. Empty text
+            if not text.strip():
+                raise V0Error("source text is empty")
+
+            # 5. Kind
+            if existing is None:
+                effective_kind = kind if kind is not None else "document"
+            else:
+                if kind is not None and kind != existing.kind:
+                    raise V0Error(f"source kind cannot change: {source_id}")
+                effective_kind = existing.kind
+            if effective_kind not in VALID_KINDS:
+                raise V0Error(f"invalid source kind: {effective_kind}")
+
+            # 6. Author
+            if author is not None:
+                validate_author(author)
+
+            # 7. Time/date formats
+            if observed is not None:
+                validate_timestamp(observed)
+                effective_observed = observed
+            else:
+                effective_observed = utc_now()
+            if effective is not None:
+                validate_date(effective)
+
+            # 8. Conversation lines
+            if effective_kind == "conversation":
+                validate_conversation(text)
+
+            # 9. Observed order
+            if existing is not None:
+                latest = existing.latest
+                if effective_observed < latest.observed:
+                    raise V0Error(
+                        f"observed time precedes revision {latest.revision} of {source_id}"
+                    )
+
+            # 10. Unchanged vs. metadata-only revision check
+            digest = hashlib.sha256(data).hexdigest()
+            byte_count = len(data)
+            stored_author = author
+            stored_effective = effective
+            if existing is not None:
+                latest = existing.latest
+                if digest == latest.sha256 and byte_count == latest.bytes:
+                    author_changed = author is not None and author != latest.author
+                    effective_changed = effective is not None and effective != latest.effective
+                    if not author_changed and not effective_changed:
+                        return ("UNCHANGED", latest)
+                    # Preserve untouched provenance field on metadata-only correction.
+                    if stored_author is None:
+                        stored_author = latest.author
+                    if stored_effective is None:
+                        stored_effective = latest.effective
+
+            # 11. Store revision atomically and commit ledger event with rollback on failure
+            rev_num = 1 if existing is None else existing.latest.revision + 1
+            rev_path = self.revision_path(source_id, rev_num)
+            sources_dir_existed = self.sources_dir.exists()
+            parent_existed = rev_path.parent.exists()
+            self._atomic_write_bytes(rev_path, data)
+            event = {
+                "event": "put",
+                "id": source_id,
+                "kind": effective_kind,
+                "revision": rev_num,
+                "observed": effective_observed,
+                "effective": stored_effective,
+                "author": stored_author,
+                "sha256": digest,
+                "bytes": byte_count,
+            }
+            try:
+                self._append_ledger_event(event)
+            except Exception:
+                try:
+                    if rev_path.exists():
+                        rev_path.unlink()
+                        _fsync_dir(rev_path.parent)
+                    if not parent_existed and rev_path.parent.is_dir():
+                        try:
+                            rev_path.parent.rmdir()
+                            _fsync_dir(self.sources_dir)
+                        except OSError:
+                            pass
+                    if not sources_dir_existed and self.sources_dir.is_dir():
+                        try:
+                            self.sources_dir.rmdir()
+                            _fsync_dir(self.root)
+                        except OSError:
+                            pass
+                except OSError:
+                    pass
+                raise
+            self._cleanup_tmp_files(rev_path.parent)
+            self._cleanup_tmp_files(self.root)
+            record = RevisionRecord(
+                source_id=source_id,
+                revision=rev_num,
+                kind=effective_kind,
+                observed=effective_observed,
+                effective=stored_effective,
+                author=stored_author,
+                sha256=digest,
+                bytes=byte_count,
+            )
+            return ("STORED", record)
 
     def show(
         self,
@@ -544,28 +727,30 @@ class SourceStore:
         validate_source_id(source_id)
         if as_of is not None:
             validate_timestamp(as_of)
-        sources = self.load_ledger()
-        entry = sources.get(source_id)
-        if entry is None:
-            raise V0Error(f"source not found: {source_id}")
-        if entry.deleted:
-            raise V0Error(f"source deleted: {source_id}")
-        if revision is not None:
-            rev = entry.get_revision(revision)
-            if rev is None:
-                raise V0Error(f"revision not found: {source_id} {revision}")
-        elif as_of is not None:
-            rev = entry.visible_revision(as_of)
-            if rev is None:
-                raise V0Error(f"source not visible at {as_of}: {source_id}")
-        else:
-            rev = entry.latest
-        text = self.read_revision_text(source_id, rev)
-        return (entry, rev, text)
+        with self.locked():
+            sources = self.load_ledger()
+            entry = sources.get(source_id)
+            if entry is None:
+                raise V0Error(f"source not found: {source_id}")
+            if entry.deleted:
+                raise V0Error(f"source deleted: {source_id}")
+            if revision is not None:
+                rev = entry.get_revision(revision)
+                if rev is None:
+                    raise V0Error(f"revision not found: {source_id} {revision}")
+            elif as_of is not None:
+                rev = entry.visible_revision(as_of)
+                if rev is None:
+                    raise V0Error(f"source not visible at {as_of}: {source_id}")
+            else:
+                rev = entry.latest
+            text = self.read_revision_text(source_id, rev)
+            return (entry, rev, text)
 
     def list_sources(self) -> List[SourceEntry]:
-        sources = self.load_ledger()
-        return [sources[source_id] for source_id in sorted(sources)]
+        with self.locked():
+            sources = self.load_ledger()
+            return [sources[source_id] for source_id in sorted(sources)]
 
     def delete(self, source_id: str, *, observed: Optional[str] = None) -> int:
         """Erase a source and its derived index copies with crash-safe recovery.
@@ -585,46 +770,45 @@ class SourceStore:
         validate_source_id(source_id)
         if observed is not None:
             validate_timestamp(observed)
-            effective_observed = observed
-        else:
-            effective_observed = utc_now()
-        sources = self.load_ledger()
-        entry = sources.get(source_id)
-        if entry is None:
-            raise V0Error(f"source not found: {source_id}")
+        with self.locked():
+            effective_observed = observed if observed is not None else utc_now()
+            sources = self.load_ledger()
+            entry = sources.get(source_id)
+            if entry is None:
+                raise V0Error(f"source not found: {source_id}")
 
-        has_residuals = self._source_has_residuals(source_id, entry)
-        if entry.deleted and not has_residuals:
-            raise V0Error(f"source deleted: {source_id}")
+            has_residuals = self._source_has_residuals(source_id, entry)
+            if entry.deleted and not has_residuals:
+                raise V0Error(f"source deleted: {source_id}")
 
-        if not entry.deleted:
-            tombstone_observed = effective_observed
-            self._append_ledger_event(
-                {
-                    "event": "delete_pending",
-                    "id": source_id,
-                    "observed": tombstone_observed,
-                }
-            )
-            needs_finalize = True
-        else:
-            tombstone_observed = entry.deleted_at or effective_observed
-            needs_finalize = entry.delete_pending
+            if not entry.deleted:
+                tombstone_observed = effective_observed
+                self._append_ledger_event(
+                    {
+                        "event": "delete_pending",
+                        "id": source_id,
+                        "observed": tombstone_observed,
+                    }
+                )
+                needs_finalize = True
+            else:
+                tombstone_observed = entry.deleted_at or effective_observed
+                needs_finalize = entry.delete_pending
 
-        src_dir = self.sources_dir / source_id
-        self._remove_tree(src_dir)
-        self._remove_tree(self.index_dir)
+            src_dir = self.sources_dir / source_id
+            self._remove_tree(src_dir)
+            self._remove_tree(self.index_dir)
 
-        if needs_finalize:
-            self._append_ledger_event(
-                {
-                    "event": "delete",
-                    "id": source_id,
-                    "observed": tombstone_observed,
-                }
-            )
-        self._cleanup_tmp_files(self.root)
-        return entry.revision_count
+            if needs_finalize:
+                self._append_ledger_event(
+                    {
+                        "event": "delete",
+                        "id": source_id,
+                        "observed": tombstone_observed,
+                    }
+                )
+            self._cleanup_tmp_files(self.root)
+            return entry.revision_count
 
     def _collect_paths(self, path: Path) -> List[str]:
         """Collect sorted POSIX-style relative paths under path (or path itself if empty/file)."""
@@ -646,6 +830,10 @@ class SourceStore:
 
     def check_integrity(self) -> CheckResult:
         """Verify active revisions, detect orphan files and residual deleted content."""
+        with self.locked():
+            return self._check_integrity_unlocked()
+
+    def _check_integrity_unlocked(self) -> CheckResult:
         sources = self.load_ledger()
         corrupt: List[Tuple[str, int]] = []
         orphans: List[str] = []
