@@ -14,7 +14,7 @@ import shutil
 import tempfile
 import threading
 import time
-from typing import Dict, Iterator, List, Optional, Tuple, Union
+from typing import Callable, Dict, Iterator, List, Optional, Tuple, Union
 
 from ivik.v0.errors import V0Error
 
@@ -224,6 +224,18 @@ class SourceStore:
         self.index_dir = self.root / "index"
         self._lock_local = threading.local()
 
+    def _access_error(self, code: str = "unavailable") -> V0Error:
+        return V0Error(
+            f"cannot access store: {self.root_str}",
+            code=code,
+            public_message="cannot access store",
+        )
+
+    def _busy_error(self) -> V0Error:
+        return V0Error(
+            f"store busy: {self.root_str}", code="busy", public_message="store busy"
+        )
+
     @contextmanager
     def locked(self, *, create: bool = False) -> Iterator[None]:
         """Acquire a reentrant exclusive flock on the store directory."""
@@ -247,7 +259,7 @@ class SourceStore:
                 try:
                     created_root = _ensure_private_dir(self.root)
                 except OSError:
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error()
             try:
                 fd = os.open(str(self.root), os.O_RDONLY | os.O_DIRECTORY)
             except FileNotFoundError:
@@ -255,11 +267,11 @@ class SourceStore:
                     yield
                     return
                 if time.monotonic() >= deadline:
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error()
                 time.sleep(0.005)
                 continue
             except OSError:
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error()
 
             acquired = False
             sleep_s = 0.005
@@ -279,14 +291,14 @@ class SourceStore:
                         os.close(fd)
                     except OSError:
                         pass
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error()
 
             if not acquired:
                 try:
                     os.close(fd)
                 except OSError:
                     pass
-                raise V0Error(f"store busy: {self.root_str}")
+                raise self._busy_error()
 
             # Verify the locked fd still refers to the current directory at self.root.
             try:
@@ -305,7 +317,7 @@ class SourceStore:
                     yield
                     return
                 if time.monotonic() >= deadline:
-                    raise V0Error(f"store busy: {self.root_str}")
+                    raise self._busy_error()
                 continue
 
             if (fd_stat.st_dev, fd_stat.st_ino) != (path_stat.st_dev, path_stat.st_ino):
@@ -318,7 +330,7 @@ class SourceStore:
                 except OSError:
                     pass
                 if time.monotonic() >= deadline:
-                    raise V0Error(f"store busy: {self.root_str}")
+                    raise self._busy_error()
                 continue
             break
 
@@ -368,20 +380,20 @@ class SourceStore:
                     os.unlink(tmp_path)
                 except OSError:
                     pass
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
     def _append_ledger_event(self, event: dict) -> None:
         try:
             if self.root.exists() and not self.root.is_dir():
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error()
             _ensure_private_dir(self.root)
             existing = b""
             if self.ledger_path.exists():
                 if self.ledger_path.is_dir():
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error()
                 existing = self.ledger_path.read_bytes()
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
         line = (
             json.dumps(event, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -395,26 +407,28 @@ class SourceStore:
         """Return SHA-256 hex digest of ledger.jsonl (or empty bytes if absent)."""
         try:
             if self.root.exists() and not self.root.is_dir():
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error()
             if not self.ledger_path.exists():
                 return hashlib.sha256(b"").hexdigest()
             if self.ledger_path.is_dir():
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error()
             return hashlib.sha256(self.ledger_path.read_bytes()).hexdigest()
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
     def load_ledger(self) -> Dict[str, SourceEntry]:
         try:
             if self.root.exists() and not self.root.is_dir():
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error()
             if not self.ledger_path.exists():
                 return {}
             if self.ledger_path.is_dir():
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error("corrupt")
             raw = self.ledger_path.read_bytes().decode("utf-8")
-        except (OSError, UnicodeDecodeError):
-            raise V0Error(f"cannot access store: {self.root_str}")
+        except UnicodeDecodeError:
+            raise self._access_error("corrupt")
+        except OSError:
+            raise self._access_error()
 
         sources: Dict[str, SourceEntry] = {}
         for line in raw.splitlines():
@@ -422,14 +436,14 @@ class SourceStore:
                 continue
             try:
                 event = json.loads(line)
-            except json.JSONDecodeError:
-                raise V0Error(f"cannot access store: {self.root_str}")
+            except ValueError:
+                raise self._access_error("corrupt")
             if not isinstance(event, dict):
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error("corrupt")
             kind_evt = event.get("event")
             source_id = event.get("id")
             if not isinstance(source_id, str):
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error("corrupt")
             if kind_evt == "put":
                 try:
                     rec = RevisionRecord(
@@ -443,30 +457,30 @@ class SourceStore:
                         bytes=int(event["bytes"]),
                     )
                 except (KeyError, TypeError, ValueError):
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error("corrupt")
                 entry = sources.get(source_id)
                 if entry is None:
                     entry = SourceEntry(source_id=source_id, kind=rec.kind)
                     sources[source_id] = entry
                 elif entry.deleted:
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error("corrupt")
                 entry.revisions.append(rec)
             elif kind_evt == "delete_pending":
                 entry = sources.get(source_id)
                 if entry is None:
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error("corrupt")
                 entry.deleted = True
                 entry.delete_pending = True
                 entry.deleted_at = event.get("observed")
             elif kind_evt == "delete":
                 entry = sources.get(source_id)
                 if entry is None:
-                    raise V0Error(f"cannot access store: {self.root_str}")
+                    raise self._access_error("corrupt")
                 entry.deleted = True
                 entry.delete_pending = False
                 entry.deleted_at = event.get("observed")
             else:
-                raise V0Error(f"cannot access store: {self.root_str}")
+                raise self._access_error("corrupt")
         return sources
 
     def revision_path(self, source_id: str, revision: int) -> Path:
@@ -489,7 +503,7 @@ class SourceStore:
     def read_revision_bytes(self, source_id: str, rev: RevisionRecord) -> bytes:
         data = self._verify_revision_bytes(source_id, rev)
         if data is None:
-            raise V0Error(f"source corrupted: {source_id} revision {rev.revision}")
+            raise V0Error(f"source corrupted: {source_id} revision {rev.revision}", code="corrupt")
         return data
 
     def read_revision_text(self, source_id: str, rev: RevisionRecord) -> str:
@@ -497,7 +511,7 @@ class SourceStore:
         try:
             return data.decode("utf-8")
         except UnicodeDecodeError:
-            raise V0Error(f"source corrupted: {source_id} revision {rev.revision}")
+            raise V0Error(f"source corrupted: {source_id} revision {rev.revision}", code="corrupt")
 
     def _cleanup_tmp_files(self, directory: Path) -> None:
         """Best-effort removal of leftover .tmp-* staging files in directory."""
@@ -524,9 +538,9 @@ class SourceStore:
                 target.unlink()
             _fsync_dir(target.parent)
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
         if target.exists() or target.is_symlink():
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
     def _index_has_residual_for_source(self, source_id: str) -> bool:
         """Return True if index/ may still hold derived data for source_id."""
@@ -589,6 +603,81 @@ class SourceStore:
           metadata-only revision carry forward the latest revision's value so
           correcting one metadata field does not erase the other.
         """
+
+        def read_file() -> bytes:
+            try:
+                with open(file_path, "rb") as handle:
+                    data = handle.read()
+                data.decode("utf-8")
+            except (OSError, UnicodeDecodeError):
+                raise V0Error(f"cannot read file: {file_path}")
+            return data
+
+        return self._put(
+            source_id,
+            read_file,
+            kind=kind,
+            author=author,
+            observed=observed,
+            effective=effective,
+        )
+
+    def put_bytes(
+        self,
+        source_id: str,
+        data: bytes,
+        *,
+        kind: Optional[str] = None,
+        author: Optional[str] = None,
+        observed: Optional[str] = None,
+        effective: Optional[str] = None,
+        expected_revision: Optional[int] = None,
+    ) -> Tuple[str, RevisionRecord]:
+        """Store UTF-8 bytes under the same rules as ``put``.
+
+        ``expected_revision`` is the latest revision the caller saw (0 when the
+        source was absent) and is compared under the lock that covers the write.
+        If it differs from the latest revision L the call fails with a conflict,
+        unless it is L-1 and the request matches revision L: that is a retry of
+        the write that created L and returns UNCHANGED.
+        """
+        return self._put(
+            source_id,
+            lambda: data,
+            kind=kind,
+            author=author,
+            observed=observed,
+            effective=effective,
+            expected_revision=expected_revision,
+        )
+
+    @staticmethod
+    def _matches_latest(
+        latest: RevisionRecord,
+        digest: str,
+        byte_count: int,
+        author: Optional[str],
+        effective: Optional[str],
+    ) -> bool:
+        """Return True if a put of these bytes and metadata would change nothing."""
+        return (
+            digest == latest.sha256
+            and byte_count == latest.bytes
+            and (author is None or author == latest.author)
+            and (effective is None or effective == latest.effective)
+        )
+
+    def _put(
+        self,
+        source_id: str,
+        read_data: Callable[[], bytes],
+        *,
+        kind: Optional[str],
+        author: Optional[str],
+        observed: Optional[str],
+        effective: Optional[str],
+        expected_revision: Optional[int] = None,
+    ) -> Tuple[str, RevisionRecord]:
         # 1. ID
         validate_source_id(source_id)
 
@@ -597,26 +686,52 @@ class SourceStore:
             sources = self.load_ledger()
             existing = sources.get(source_id)
             if existing is not None and existing.deleted:
-                raise V0Error(f"source deleted: {source_id}")
+                raise V0Error(f"source deleted: {source_id}", code="deleted")
 
-            # 3. File
+            # 3. Content
+            data = read_data()
             try:
-                with open(file_path, "rb") as handle:
-                    data = handle.read()
                 text = data.decode("utf-8")
-            except (OSError, UnicodeDecodeError):
-                raise V0Error(f"cannot read file: {file_path}")
+            except UnicodeDecodeError:
+                raise V0Error("source text is not valid UTF-8")
+            digest = hashlib.sha256(data).hexdigest()
+            byte_count = len(data)
 
             # 4. Empty text
             if not text.strip():
                 raise V0Error("source text is empty")
+
+            # Optimistic concurrency (service only)
+            latest_num = 0 if existing is None else existing.latest.revision
+            if expected_revision is not None and expected_revision != latest_num:
+                if author is not None:
+                    validate_author(author)
+                if observed is not None:
+                    validate_timestamp(observed)
+                if effective is not None:
+                    validate_date(effective)
+                is_retry = (
+                    existing is not None
+                    and expected_revision == latest_num - 1
+                    and (kind is None or kind == existing.kind)
+                    and (observed or utc_now()) >= existing.latest.observed
+                    and self._matches_latest(
+                        existing.latest, digest, byte_count, author, effective
+                    )
+                )
+                if not is_retry:
+                    raise V0Error(
+                        f"revision conflict: {source_id} latest {latest_num}",
+                        code="conflict",
+                    )
+                return ("UNCHANGED", existing.latest)
 
             # 5. Kind
             if existing is None:
                 effective_kind = kind if kind is not None else "document"
             else:
                 if kind is not None and kind != existing.kind:
-                    raise V0Error(f"source kind cannot change: {source_id}")
+                    raise V0Error(f"source kind cannot change: {source_id}", code="conflict")
                 effective_kind = existing.kind
             if effective_kind not in VALID_KINDS:
                 raise V0Error(f"invalid source kind: {effective_kind}")
@@ -643,20 +758,17 @@ class SourceStore:
                 latest = existing.latest
                 if effective_observed < latest.observed:
                     raise V0Error(
-                        f"observed time precedes revision {latest.revision} of {source_id}"
+                        f"observed time precedes revision {latest.revision} of {source_id}",
+                        code="conflict",
                     )
 
             # 10. Unchanged vs. metadata-only revision check
-            digest = hashlib.sha256(data).hexdigest()
-            byte_count = len(data)
             stored_author = author
             stored_effective = effective
             if existing is not None:
                 latest = existing.latest
                 if digest == latest.sha256 and byte_count == latest.bytes:
-                    author_changed = author is not None and author != latest.author
-                    effective_changed = effective is not None and effective != latest.effective
-                    if not author_changed and not effective_changed:
+                    if self._matches_latest(latest, digest, byte_count, author, effective):
                         return ("UNCHANGED", latest)
                     # Preserve untouched provenance field on metadata-only correction.
                     if stored_author is None:
@@ -731,17 +843,17 @@ class SourceStore:
             sources = self.load_ledger()
             entry = sources.get(source_id)
             if entry is None:
-                raise V0Error(f"source not found: {source_id}")
+                raise V0Error(f"source not found: {source_id}", code="not_found")
             if entry.deleted:
-                raise V0Error(f"source deleted: {source_id}")
+                raise V0Error(f"source deleted: {source_id}", code="deleted")
             if revision is not None:
                 rev = entry.get_revision(revision)
                 if rev is None:
-                    raise V0Error(f"revision not found: {source_id} {revision}")
+                    raise V0Error(f"revision not found: {source_id} {revision}", code="not_found")
             elif as_of is not None:
                 rev = entry.visible_revision(as_of)
                 if rev is None:
-                    raise V0Error(f"source not visible at {as_of}: {source_id}")
+                    raise V0Error(f"source not visible at {as_of}: {source_id}", code="not_found")
             else:
                 rev = entry.latest
             text = self.read_revision_text(source_id, rev)
@@ -767,6 +879,18 @@ class SourceStore:
         with residual files/index entries finishes cleanup idempotently; once
         cleanly erased, further calls raise ``source deleted: <id>``.
         """
+        result, revisions = self.delete_idempotent(source_id, observed=observed)
+        if result == "already_deleted":
+            raise V0Error(f"source deleted: {source_id}", code="deleted")
+        return revisions
+
+    def delete_idempotent(
+        self, source_id: str, *, observed: Optional[str] = None
+    ) -> Tuple[str, int]:
+        """Like ``delete``, but report a finished deletion as a result.
+
+        Returns ("deleted" | "already_deleted", revision count).
+        """
         validate_source_id(source_id)
         if observed is not None:
             validate_timestamp(observed)
@@ -775,11 +899,11 @@ class SourceStore:
             sources = self.load_ledger()
             entry = sources.get(source_id)
             if entry is None:
-                raise V0Error(f"source not found: {source_id}")
+                raise V0Error(f"source not found: {source_id}", code="not_found")
 
             has_residuals = self._source_has_residuals(source_id, entry)
             if entry.deleted and not has_residuals:
-                raise V0Error(f"source deleted: {source_id}")
+                return ("already_deleted", entry.revision_count)
 
             if not entry.deleted:
                 tombstone_observed = effective_observed
@@ -796,19 +920,24 @@ class SourceStore:
                 needs_finalize = entry.delete_pending
 
             src_dir = self.sources_dir / source_id
-            self._remove_tree(src_dir)
-            self._remove_tree(self.index_dir)
+            try:
+                self._remove_tree(src_dir)
+                self._remove_tree(self.index_dir)
 
-            if needs_finalize:
-                self._append_ledger_event(
-                    {
-                        "event": "delete",
-                        "id": source_id,
-                        "observed": tombstone_observed,
-                    }
-                )
+                if needs_finalize:
+                    self._append_ledger_event(
+                        {
+                            "event": "delete",
+                            "id": source_id,
+                            "observed": tombstone_observed,
+                        }
+                    )
+            except V0Error as exc:
+                # The source already reads as deleted; only the cleanup is pending.
+                exc.code = "incomplete"
+                raise
             self._cleanup_tmp_files(self.root)
-            return entry.revision_count
+            return ("deleted", entry.revision_count)
 
     def _collect_paths(self, path: Path) -> List[str]:
         """Collect sorted POSIX-style relative paths under path (or path itself if empty/file)."""
@@ -862,7 +991,7 @@ class SourceStore:
                     if child.name.startswith(".tmp-"):
                         orphans.extend(self._collect_paths(child))
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
         # Scan sources/ for orphan revision files and residual deleted content.
         try:
@@ -888,7 +1017,7 @@ class SourceStore:
                                     continue
                                 orphans.extend(self._collect_paths(item))
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
         # Scan index/ for leftover temp files and residual deleted-source entries.
         deleted_ids = [sid for sid in sorted(sources) if sources[sid].deleted]
@@ -937,7 +1066,7 @@ class SourceStore:
                             else:
                                 residuals.append(("*", rel))
         except OSError:
-            raise V0Error(f"cannot access store: {self.root_str}")
+            raise self._access_error()
 
         corrupt.sort()
         orphans.sort()

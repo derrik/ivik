@@ -110,6 +110,10 @@ class AssessmentResponse:
     value: str
     reason_line: Optional[str] = None
     decisions: Tuple[RecordDecision, ...] = ()
+    reason_code: Optional[str] = None
+    coverage_missing: Tuple[str, ...] = ()
+    missing_source_ids: Tuple[str, ...] = ()
+    stale_revision_ids: Tuple[str, ...] = ()
 
     def format_lines(self) -> List[str]:
         lines = [
@@ -156,6 +160,11 @@ def load_records(records_path: str) -> RecordsBundle:
     except json.JSONDecodeError as exc:
         raise V0Error(f"invalid records: {exc.msg}")
 
+    return parse_records(data)
+
+
+def parse_records(data: object) -> RecordsBundle:
+    """Validate an already-parsed structured records object."""
     if not isinstance(data, dict):
         raise V0Error("invalid records: root must be a JSON object")
 
@@ -280,21 +289,27 @@ def _validate_supersession_graph(records: List[StructuredRecord]) -> None:
     # Detect directed cycles of any length using 3-color DFS (0=unvisited, 1=visiting, 2=visited).
     state: Dict[str, int] = {rec.id: 0 for rec in records}
 
-    def dfs(rec_id: str) -> None:
-        state[rec_id] = 1
-        for target_id in by_id[rec_id].supersedes:
-            target_state = state[target_id]
-            if target_state == 1:
-                raise V0Error(
-                    f"invalid records: supersession cycle involving {target_id}"
-                )
-            if target_state == 0:
-                dfs(target_id)
-        state[rec_id] = 2
-
-    for rec in records:
-        if state[rec.id] == 0:
-            dfs(rec.id)
+    # Iterative, so a long supersession chain cannot exhaust the Python stack.
+    for root in records:
+        if state[root.id] != 0:
+            continue
+        state[root.id] = 1
+        stack = [(root.id, iter(root.supersedes))]
+        while stack:
+            rec_id, targets = stack[-1]
+            for target_id in targets:
+                target_state = state[target_id]
+                if target_state == 1:
+                    raise V0Error(
+                        f"invalid records: supersession cycle involving {target_id}"
+                    )
+                if target_state == 0:
+                    state[target_id] = 1
+                    stack.append((target_id, iter(by_id[target_id].supersedes)))
+                    break
+            else:
+                state[rec_id] = 2
+                stack.pop()
 
 
 def _store_exclusion_reason(
@@ -367,9 +382,27 @@ def assess_records(
     """Assess one subject/relation from caller-supplied structured records."""
     if as_of is not None:
         validate_timestamp(as_of)
-    as_of_label = as_of if as_of is not None else "latest"
+    return assess_bundle(
+        store,
+        load_records(records_path),
+        subject=subject,
+        relation=relation,
+        as_of=as_of,
+    )
 
-    bundle = load_records(records_path)
+
+def assess_bundle(
+    store: SourceStore,
+    bundle: RecordsBundle,
+    *,
+    subject: str,
+    relation: str,
+    as_of: Optional[str] = None,
+) -> AssessmentResponse:
+    """Assess one subject/relation from an already-validated records bundle."""
+    if as_of is not None:
+        validate_timestamp(as_of)
+    as_of_label = as_of if as_of is not None else "latest"
 
     if subject not in bundle.scope_subjects or relation not in bundle.scope_relations:
         return AssessmentResponse(
@@ -379,6 +412,7 @@ def assess_records(
             as_of=as_of_label,
             value="-",
             reason_line="REASON outside-scope",
+            reason_code="outside-scope",
         )
 
     if not bundle.coverage_complete or len(bundle.coverage_missing) > 0:
@@ -390,6 +424,8 @@ def assess_records(
             as_of=as_of_label,
             value="-",
             reason_line=f"REASON coverage-incomplete missing={missing_str}",
+            reason_code="coverage-incomplete",
+            coverage_missing=bundle.coverage_missing,
         )
 
     with store.locked():
@@ -486,6 +522,9 @@ def assess_records(
                     f"stale-revision={stale_str}"
                 ),
                 decisions=tuple(decisions),
+                reason_code="coverage-invalid",
+                missing_source_ids=tuple(missing_source_ids),
+                stale_revision_ids=tuple(stale_revision_ids),
             )
 
         assertion_values = {rec.value for rec in current if rec.modality == "assertion"}

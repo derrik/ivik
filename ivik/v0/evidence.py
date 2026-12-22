@@ -102,9 +102,9 @@ def _resolve_scope(
     if source_id is not None:
         entry = sources.get(source_id)
         if entry is None:
-            raise V0Error(f"source not found: {source_id}")
+            raise V0Error(f"source not found: {source_id}", code="not_found")
         if entry.deleted:
-            raise V0Error(f"source deleted: {source_id}")
+            raise V0Error(f"source deleted: {source_id}", code="deleted")
         rev = entry.visible_revision(as_of)
         if rev is None:
             return []
