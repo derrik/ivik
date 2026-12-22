@@ -17,7 +17,7 @@ Native contract: docs/v0-service.md
 Adapter contract: docs/v0-mcp.md
 Review: https://github.com/derrik/ivik/pull/4#pullrequestreview-6469794474
 
-## Requirements and constraints
+## Constraints
 
 - Require an explicit nonnegative integer expected_revision for every ivik_source_put call, including creation (0) and revision of an existing source (its current revision). Reject absent, null, boolean, negative or otherwise invalid preconditions before contacting the native service. Advertise the requirement in MCP input schema and tool instructions. Never infer, fetch or refresh a precondition on the caller's behalf.
 - Make the tool annotation, description, server instructions, error messages and operator documentation consistent with the actual conditional write guarantee. An identical replay with the same precondition must not append stale content after an intervening writer; it may return unchanged or a conflict according to the native contract. Do not suggest that a conflict proves the original ambiguous request never committed. Explain that the caller must inspect and reconcile current source state before deciding whether a new write with a new precondition is appropriate.
@@ -25,7 +25,7 @@ Review: https://github.com/derrik/ivik/pull/4#pullrequestreview-6469794474
 - Keep the native service API, CLI, data format, knowledge and assessment semantics, authentication, credential-loading hardening, local stdio transport and independent optional adapter unchanged except for the necessary MCP contract correction. No Workbench/Lisa integration, live deployment or new runtime dependency.
 - Update affected existing MCP tests only where they embody the intentionally superseded contract; retain unrelated regression coverage. Record which historical assertions were superseded and why. Preserve historical intent/review records. Let Anvil derive a new specification and independently authored acceptance tests from this intent rather than modifying previous hidden acceptance artifacts.
 
-## Success and verification
+## Acceptance criteria
 
 Demonstrate through actual MCP subprocess calls to isolated V0 instances:
 - Schema requires expected_revision; invalid or omitted preconditions produce a structured invalid_request/not_applied outcome, make no native request, and create no source or revision.
