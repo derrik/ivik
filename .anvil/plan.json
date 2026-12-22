@@ -3,24 +3,55 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Correct assessment coverage semantics",
+      "title": "Safe shared store and local service",
       "tasks": [
         "T1",
-        "T2"
+        "T2",
+        "T3"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Operability: backup, benchmark and deployment",
+      "tasks": [
+        "T4",
+        "T5"
       ]
     }
   ],
   "tasks": [
     {
       "id": "T1",
-      "title": "Coverage check and replacement rule in assess",
+      "title": "Store-wide locking and private permissions",
       "kind": "implement",
-      "description": "In ivik/v0/assess.py, add the coverage check of interface.usage step 5 after the per-record exclusion reasons, integrity checks and temporal supersession checks, and before the status rules. A relevant record is a gap if its reason is missing-source, or stale-revision without replacement coverage. Implement replacement coverage as a small helper: start from relevant records citing the same source at entry.visible_revision(as_of), follow supersedes links only to records on the same source with an equal or lower revision number, and mark the stale records reached. With any gap return status unassessed, value '-', reason line 'REASON coverage-invalid missing-source=\u003cids|-\u003e stale-revision=\u003cids|-\u003e' and all record decisions. AssessmentResponse.format_lines currently returns right after reason_line; make it print the decisions as well (outside-scope and coverage-incomplete pass no decisions, so their output stays the same). Keep exclusion reason names, their order and all supersession validation.\n\nIn tests/unit/test_v0_assess.py change only the three expectations this contradicts: the last block of test_ac19_deleted_source_and_missing_source (now unassessed, missing-source=m1,m2), the first block of test_ac20_stale_revision_and_not_visible (now unassessed, stale-revision=r1) and the sup_excl block of test_ac21_supersession_and_denial_conflict (now unassessed, missing-source=r2), each with a comment that the old AC19/AC20 semantics are superseded. Add regression tests for the mixed valid/unavailable, replacement, chain, as-of, deletion and supersession cases in a new file tests/unit/test_v0_assess_coverage.py.",
+      "description": "In ivik/v0/store.py add SourceStore.locked(), a reentrant context manager taking fcntl.flock LOCK_EX on an fd of the store directory (poll LOCK_NB until IVIK_V0_LOCK_TIMEOUT, then V0Error 'store busy: \u003croot\u003e'). Hold it in put, show, list_sources, delete, check_integrity (all their reads and writes) and around the whole of retrieve_evidence and the store part of assess_records. Absent store: reads do not create it; put creates it 0700 and removes it again if it fails and it is still empty. Create directories 0700 (fsync the parent) and files 0600. Do not add files to the store. Keep existing error order and tests (they monkeypatch _remove_tree and _append_ledger_event).",
       "depends_on": [],
       "criteria": [
         "AC1",
         "AC2",
-        "AC3",
+        "AC3"
+      ],
+      "commands": [
+        "source",
+        "evidence",
+        "assess"
+      ],
+      "files": [
+        "ivik/v0/store.py",
+        "ivik/v0/evidence.py",
+        "ivik/v0/assess.py",
+        "tests/unit/test_v0_lock.py"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "JSON API service and api client",
+      "kind": "implement",
+      "description": "Create ivik/v0/service.py (socketserver ThreadingMixIn UnixStreamServer with http.server handlers; Connection: close; socket read timeout; bounded handler threads) and ivik/v0/client.py; register 'serve' and 'api' in ivik/cli.py. Refactor the core without changing CLI behaviour: put from bytes (put keeps reading the file), assess from an already-parsed bundle dict (load_records keeps reading the file), and expected_revision checked inside the same lock as the write. Give V0Error a code attribute so routes map errors without parsing text more than needed. Never accept file paths from clients; validate body schema, ids, Content-Length (reject chunked) and IVIK_V0_MAX_BODY before reading. Token via secrets, compare with hmac.compare_digest. Never print request content from handler exceptions (override log_message and handle_error). Follow interface.usage exactly.",
+      "depends_on": [
+        "T1"
+      ],
+      "criteria": [
         "AC4",
         "AC5",
         "AC6",
@@ -30,32 +61,90 @@
         "AC10",
         "AC11",
         "AC12",
-        "AC13"
+        "AC13",
+        "AC14"
       ],
       "commands": [
-        "assess"
+        "serve",
+        "api"
       ],
       "files": [
+        "ivik/v0/service.py",
+        "ivik/v0/client.py",
+        "ivik/cli.py",
+        "ivik/v0/store.py",
         "ivik/v0/assess.py",
-        "tests/unit/test_v0_assess.py",
-        "tests/unit/test_v0_assess_coverage.py"
+        "tests/unit/test_v0_service.py"
       ]
     },
     {
-      "id": "T2",
-      "title": "Integrity of stale citations and contract documentation",
+      "id": "T3",
+      "title": "Health, recovery, limits, logs and metrics",
       "kind": "implement",
-      "description": "In ivik/v0/assess.py, verify the bytes of a stale-revision record's own cited revision before those of the source's current visible revision, so that a missing or altered cited revision raises 'source corrupted: \u003cid\u003e revision \u003cn\u003e' even when the record has replacement coverage or other records are coverage gaps. Deleted-source, not-visible and missing-source records are still not read. Add regression tests to tests/unit/test_v0_assess_coverage.py for altered and removed files, with and without a replacement and with an added missing-source record.\n\nUpdate the assess.py module docstring to describe the coverage check, the replacement rule and the integrity order. Create docs/v0-assessment.md documenting the exact assess contract: statuses, exact output lines, coverage-invalid versus coverage-incomplete, the replacement-coverage rule with a worked example of a rebuilt bundle, expected exclusions, integrity precedence, and a section naming the superseded parts of the original AC19/AC20 and the three changed regression expectations, with links to the foundation merge and review from .anvil/intent.md. Link it from the README next to the IVIK V0 recommendation. Do not edit docs/research/, ivik_alpha/, samples/ or the generated files in docs/anvil/. Run the full available test suite and report any test that cannot run.",
+      "description": "Extend serve: IVIK_V0_MAX_CONCURRENCY admission with 503 overloaded (health/metrics exempt), graceful drain on SIGTERM/SIGINT, startup recovery (under the store lock: remove .tmp-* files, finish delete_pending deletions; never delete orphan revision files; log and continue on failure), readiness classification and /v1/check, incomplete vs unavailable vs corrupt codes, JSON request logs, and Prometheus metrics with optional IVIK_V0_METRICS_FILE in new ivik/v0/telemetry.py. Count and time index builds in index.py without changing results. Follow interface.usage exactly.",
+      "depends_on": [
+        "T2"
+      ],
+      "criteria": [
+        "AC15",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21"
+      ],
+      "files": [
+        "ivik/v0/service.py",
+        "ivik/v0/telemetry.py",
+        "ivik/v0/index.py",
+        "tests/unit/test_v0_service_ops.py"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Backup and restore commands",
+      "kind": "implement",
+      "description": "Create ivik/v0/backup.py and register 'backup' and 'restore'. Backup runs check_integrity and copies under one store lock. Restore validates the whole backup first, builds into a staging directory beside the target, fsyncs and renames into place. Modes 0700/0600. Never overwrite existing data. Follow interface.usage exactly.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC14"
+        "AC22",
+        "AC23"
+      ],
+      "commands": [
+        "backup",
+        "restore"
       ],
       "files": [
-        "ivik/v0/assess.py",
-        "tests/unit/test_v0_assess_coverage.py",
-        "docs/v0-assessment.md",
+        "ivik/v0/backup.py",
+        "ivik/cli.py",
+        "tests/unit/test_v0_backup.py"
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Benchmark, systemd unit and operator documentation",
+      "kind": "implement",
+      "description": "Create ivik/v0/bench.py and register 'bench'. Add a systemd user unit (distinct paths under ~/.local/share/ivik-v0 and %t/ivik-v0, UMask=0077, Restart=on-failure) and env example. docs/v0-service.md: API contract, design and transport/storage choices, lock ordering and idempotency, error outcomes, limits (same-user trust, serialized operations, shared flock only on local filesystems, restoring old backups revives later deletions, index rebuilt after every change), install, upgrade, stop/start, backup, restore, recovery, rollback, health check, journald-\u003eLoki and metrics file-\u003enode_exporter textfile/OTel collector-\u003ePrometheus/Grafana guidance, and a deployment checklist. Run bench at representative scales (for example 100 and 1000 sources, 1 and 8 clients) and record hardware, workload, percentiles, bottlenecks, caveats and Weaver repeat steps in docs/v0-benchmark.md, without SLOs. Run the whole existing test suite and record actual passes, failures and skips there. Link from README. Follow interface.usage exactly.",
+      "depends_on": [
+        "T3",
+        "T4"
+      ],
+      "criteria": [
+        "AC24"
+      ],
+      "commands": [
+        "bench"
+      ],
+      "files": [
+        "ivik/v0/bench.py",
+        "ivik/cli.py",
+        "deploy/ivik-v0.service",
+        "deploy/ivik-v0.env.example",
+        "docs/v0-service.md",
+        "docs/v0-benchmark.md",
         "README.md"
       ]
     }
