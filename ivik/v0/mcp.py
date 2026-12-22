@@ -14,6 +14,7 @@ import re
 import signal
 import sys
 from typing import Any, BinaryIO, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from urllib.parse import quote
 
 from ivik import __version__
 from ivik.v0.errors import V0Error
@@ -36,7 +37,7 @@ MAX_LINE_BYTES = 8388608
 KNOWN_METHODS = frozenset({"initialize", "ping", "tools/list", "tools/call"})
 UNKNOWN_MUTATION_SERVICE_CODES = frozenset({"unknown", "incomplete", "corrupt", "unavailable"})
 
-SOURCE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
+SOURCE_ID_RE = re.compile(r"\A[a-z0-9][a-z0-9._-]{0,63}\Z")
 _INT_ENV_RE = re.compile(r"^[0-9]{1,18}$")
 
 INSTRUCTIONS = (
@@ -321,6 +322,19 @@ class ToolSpec:
         }
 
 
+def _encode_json_body(payload: Dict[str, Any]) -> bytes:
+    """Serialize a native request body as compact UTF-8 JSON without ASCII escaping."""
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def _source_path(source_id: str, query: Sequence[Tuple[str, str]] = ()) -> str:
+    path = f"/v1/sources/{quote(source_id, safe='')}"
+    if query:
+        encoded = "&".join(f"{quote(k, safe='')}={quote(v, safe='')}" for k, v in query)
+        path = f"{path}?{encoded}"
+    return path
+
+
 def _call_health(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
     err = validate_arguments(arguments, (), is_mutation=False)
     if err is not None:
@@ -334,6 +348,229 @@ def _call_health(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]
     if isinstance(result, AdapterFailure):
         return map_adapter_failure(result, is_mutation=False)
     return map_native_response(result, is_mutation=False, allow_unready_503=True)
+
+
+def _call_source_list(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, (), is_mutation=False)
+    if err is not None:
+        return err
+    result = exchange(
+        "GET",
+        "/v1/sources",
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=False)
+    return map_native_response(result, is_mutation=False)
+
+
+_SOURCE_GET_SPECS: Tuple[ArgSpec, ...] = (
+    ArgSpec("id", _is_str, "a string", required=True, is_source_id=True),
+    ArgSpec("revision", _is_int, "an integer"),
+    ArgSpec("as_of", _is_str, "a string"),
+)
+
+
+def _call_source_get(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, _SOURCE_GET_SPECS, is_mutation=False)
+    if err is not None:
+        return err
+    query: List[Tuple[str, str]] = []
+    if "revision" in arguments:
+        query.append(("revision", str(arguments["revision"])))
+    if "as_of" in arguments:
+        query.append(("as_of", arguments["as_of"]))
+    result = exchange(
+        "GET",
+        _source_path(arguments["id"], query),
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=False)
+    return map_native_response(result, is_mutation=False)
+
+
+_EVIDENCE_SEARCH_SPECS: Tuple[ArgSpec, ...] = (
+    ArgSpec("query", _is_str, "a string", required=True),
+    ArgSpec("limit", _is_int, "an integer"),
+    ArgSpec("budget", _is_int, "an integer"),
+    ArgSpec("as_of", _is_str, "a string"),
+    ArgSpec("source", _is_str, "a string"),
+)
+
+
+def _call_evidence_search(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, _EVIDENCE_SEARCH_SPECS, is_mutation=False)
+    if err is not None:
+        return err
+    payload: Dict[str, Any] = {"query": arguments["query"]}
+    for key in ("limit", "budget", "as_of", "source"):
+        if key in arguments:
+            payload[key] = arguments[key]
+    result = exchange(
+        "POST",
+        "/v1/evidence",
+        body=_encode_json_body(payload),
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=False)
+    return map_native_response(result, is_mutation=False)
+
+
+_ASSESS_SPECS: Tuple[ArgSpec, ...] = (
+    ArgSpec("bundle", _is_object, "an object", required=True),
+    ArgSpec("subject", _is_str, "a string", required=True),
+    ArgSpec("relation", _is_str, "a string", required=True),
+    ArgSpec("as_of", _is_str, "a string"),
+)
+
+
+def _call_assess(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, _ASSESS_SPECS, is_mutation=False)
+    if err is not None:
+        return err
+    payload: Dict[str, Any] = {
+        "bundle": arguments["bundle"],
+        "subject": arguments["subject"],
+        "relation": arguments["relation"],
+    }
+    if "as_of" in arguments:
+        payload["as_of"] = arguments["as_of"]
+    result = exchange(
+        "POST",
+        "/v1/assess",
+        body=_encode_json_body(payload),
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=False)
+    return map_native_response(result, is_mutation=False)
+
+
+_SOURCE_PUT_SPECS: Tuple[ArgSpec, ...] = (
+    ArgSpec("id", _is_str, "a string", required=True, is_source_id=True),
+    ArgSpec("text", _is_str, "a string", required=True),
+    ArgSpec("kind", _is_str, "a string"),
+    ArgSpec("author", _is_str, "a string"),
+    ArgSpec("observed", _is_str, "a string"),
+    ArgSpec("effective", _is_str, "a string"),
+    ArgSpec("expected_revision", _is_nonneg_int, "an integer >= 0"),
+)
+
+
+def _call_source_put(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
+    err = validate_arguments(arguments, _SOURCE_PUT_SPECS, is_mutation=True)
+    if err is not None:
+        return err
+    payload: Dict[str, Any] = {"text": arguments["text"]}
+    for key in ("kind", "author", "observed", "effective", "expected_revision"):
+        if key in arguments:
+            payload[key] = arguments[key]
+    result = exchange(
+        "PUT",
+        _source_path(arguments["id"]),
+        body=_encode_json_body(payload),
+        timeout=config.timeout,
+        max_response=config.max_response,
+    )
+    if isinstance(result, AdapterFailure):
+        return map_adapter_failure(result, is_mutation=True)
+    return map_native_response(result, is_mutation=True)
+
+
+_ASSESS_BUNDLE_SCHEMA: Dict[str, Any] = {
+    "type": "object",
+    "description": (
+        "Caller-supplied structured records bundle with declared scope, coverage, and records. "
+        "Do not invent claims or claim complete coverage without justification."
+    ),
+    "properties": {
+        "scope": {
+            "type": "object",
+            "description": "Declared assessment scope.",
+            "properties": {
+                "subjects": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Subjects covered by this bundle.",
+                },
+                "relations": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Relations covered by this bundle.",
+                },
+            },
+            "required": ["subjects", "relations"],
+            "additionalProperties": False,
+        },
+        "coverage": {
+            "type": "object",
+            "description": "Caller-declared coverage status.",
+            "properties": {
+                "complete": {
+                    "type": "boolean",
+                    "description": "True only when extraction covered all relevant sources for the scope.",
+                },
+                "missing": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Identifiers or descriptions of sources or areas not covered.",
+                },
+            },
+            "required": ["complete", "missing"],
+            "additionalProperties": False,
+        },
+        "records": {
+            "type": "array",
+            "description": "Extracted structured records grounded in stored source revisions.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string", "description": "Unique record identifier within the bundle."},
+                    "subject": {"type": "string", "description": "Subject of the record."},
+                    "relation": {"type": "string", "description": "Relation of the record."},
+                    "value": {"type": "string", "description": "Claimed value for the subject and relation."},
+                    "modality": {
+                        "type": "string",
+                        "enum": ["assertion", "denial", "proposal", "hedge", "attribution"],
+                        "description": (
+                            "Epistemic modality: assertion and denial are authoritative; "
+                            "proposal, hedge, and attribution are non-authoritative."
+                        ),
+                    },
+                    "source": {"type": "string", "description": "Source identifier grounding this record."},
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "1-based source revision number grounding this record.",
+                    },
+                    "supersedes": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Optional list of record IDs in this bundle superseded by this record.",
+                    },
+                },
+                "required": [
+                    "id",
+                    "subject",
+                    "relation",
+                    "value",
+                    "modality",
+                    "source",
+                    "revision",
+                ],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["scope", "coverage", "records"],
+    "additionalProperties": False,
+}
 
 
 def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
@@ -353,6 +590,184 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             },
             is_mutation=False,
             handler=_call_health,
+        ),
+        ToolSpec(
+            name="ivik_source_list",
+            description=(
+                "List all sources in the local IVIK V0 store with their kind, revision count, "
+                "and active or deleted status."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": False,
+            },
+            annotations={
+                "readOnlyHint": True,
+                "openWorldHint": False,
+            },
+            is_mutation=False,
+            handler=_call_source_list,
+        ),
+        ToolSpec(
+            name="ivik_source_get",
+            description=(
+                "Read a stored source's text and provenance metadata (latest revision by default, "
+                "or a specific revision number or as_of UTC timestamp)."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Source identifier matching [a-z0-9][a-z0-9._-]{0,63}.",
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "description": "Specific 1-based revision number (cannot be combined with as_of).",
+                    },
+                    "as_of": {
+                        "type": "string",
+                        "description": "UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) for historical lookup.",
+                    },
+                },
+                "required": ["id"],
+                "additionalProperties": False,
+            },
+            annotations={
+                "readOnlyHint": True,
+                "openWorldHint": False,
+            },
+            is_mutation=False,
+            handler=_call_source_get,
+        ),
+        ToolSpec(
+            name="ivik_evidence_search",
+            description=(
+                "Search stored sources for unassessed evidence spans with provenance and line numbers. "
+                "Results are unassessed and a miss does not establish absence. "
+                "Use this tool when complete coverage cannot be justified."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Search query string.",
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "description": "Maximum number of evidence hits to return.",
+                    },
+                    "budget": {
+                        "type": "integer",
+                        "description": "Maximum character budget for returned evidence.",
+                    },
+                    "as_of": {
+                        "type": "string",
+                        "description": "UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) bounding visible revisions.",
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "Restrict search to a single source identifier.",
+                    },
+                },
+                "required": ["query"],
+                "additionalProperties": False,
+            },
+            annotations={
+                "readOnlyHint": True,
+                "openWorldHint": False,
+            },
+            is_mutation=False,
+            handler=_call_evidence_search,
+        ),
+        ToolSpec(
+            name="ivik_assess",
+            description=(
+                "Assess a caller-supplied structured records bundle for a subject and relation against stored sources. "
+                "Do not invent claims or complete coverage; if complete coverage cannot be justified, "
+                "use ivik_evidence_search instead."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "bundle": _ASSESS_BUNDLE_SCHEMA,
+                    "subject": {
+                        "type": "string",
+                        "description": "Subject to assess.",
+                    },
+                    "relation": {
+                        "type": "string",
+                        "description": "Relation to assess.",
+                    },
+                    "as_of": {
+                        "type": "string",
+                        "description": "UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) bounding visible revisions.",
+                    },
+                },
+                "required": ["bundle", "subject", "relation"],
+                "additionalProperties": False,
+            },
+            annotations={
+                "readOnlyHint": True,
+                "openWorldHint": False,
+            },
+            is_mutation=False,
+            handler=_call_assess,
+        ),
+        ToolSpec(
+            name="ivik_source_put",
+            description=(
+                "Store a new source or append a revision to an existing source. "
+                "Pass expected_revision (0 for a new source, or the latest revision) to guard against conflicts, "
+                "and retry ambiguous writes (outcome_unknown) with identical arguments."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Source identifier matching [a-z0-9][a-z0-9._-]{0,63}.",
+                    },
+                    "text": {
+                        "type": "string",
+                        "description": "Full UTF-8 text of the source revision.",
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "Source kind ('document' or 'conversation').",
+                    },
+                    "author": {
+                        "type": "string",
+                        "description": "Author metadata for the revision.",
+                    },
+                    "observed": {
+                        "type": "string",
+                        "description": "UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) when the revision was observed.",
+                    },
+                    "effective": {
+                        "type": "string",
+                        "description": "Effective date (YYYY-MM-DD) for the revision.",
+                    },
+                    "expected_revision": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Expected current revision (0 for a new source) for optimistic concurrency.",
+                    },
+                },
+                "required": ["id", "text"],
+                "additionalProperties": False,
+            },
+            annotations={
+                "readOnlyHint": False,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
+            is_mutation=True,
+            handler=_call_source_put,
         ),
     ]
     return {tool.name: tool for tool in tools}
