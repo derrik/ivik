@@ -20,11 +20,38 @@ Supersession policy:
   (exit 2) so invalid or ambiguous supersession relationships never manufacture
   a ``supported`` value or establish absence (``unknown``).
 
-Source integrity:
-- Active, visible revision files referenced by relevant records (and any newer
-  visible revision that makes a record stale) are verified by byte count,
-  SHA-256, and UTF-8 decoding before assessment completes. Missing or corrupted
-  files fail closed with ``V0Error("source corrupted: <id> revision <n>")``.
+Source integrity and verification order:
+- Before coverage evaluation or status determination, every relevant record that
+  is not ``missing-source``, ``deleted-source``, or ``not-visible`` has its cited
+  revision bytes verified (byte count, SHA-256, and UTF-8 decoding).
+- For a ``stale-revision`` record, its own cited revision is verified first, and
+  then the source's current visible revision at the requested snapshot is
+  verified.
+- ``deleted-source``, ``not-visible``, and ``missing-source`` records are not
+  read from disk.
+- Missing or altered revision bytes fail closed with
+  ``V0Error("source corrupted: <id> revision <n>")`` (exit 2). Both this
+  integrity error and temporal supersession errors take precedence over an
+  ``unassessed`` result from the coverage check.
+
+Coverage check and replacement-coverage rule:
+- Caller-declared ``coverage.complete=true`` (with empty ``coverage.missing``)
+  is necessary but not sufficient for a definitive status.
+- A relevant record of any modality is a coverage gap when its exclusion reason
+  is ``missing-source``, or when its reason is ``stale-revision`` and it lacks
+  replacement coverage.
+- A stale record ``X`` citing source ``Q`` has replacement coverage if and only
+  if some relevant record ``Y`` cites ``Q`` at ``Q``'s current visible revision
+  for the requested snapshot and reaches ``X`` via ``supersedes`` links along a
+  path where every record cites ``Q`` and no link goes from a lower to a higher
+  revision number.
+- ``deleted-source``, ``not-visible``, and ``superseded`` exclusions are
+  expected exclusions and are never coverage gaps, nor does supersession repair
+  a ``missing-source`` gap.
+- With one or more coverage gaps, ``assess`` returns ``status=unassessed`` with
+  ``value=-``, a ``REASON coverage-invalid missing-source=<ids|-> stale-revision=<ids|->``
+  line naming the sorted gap record IDs, and the ``SUPPORT``/``EXCLUDED`` line
+  of every relevant record.
 """
 
 from dataclasses import dataclass
@@ -389,6 +416,9 @@ def assess_records(
             verify_revision(rec.source, rev)
         elif reason == "stale-revision":
             entry = sources[rec.source]
+            rev = entry.get_revision(rec.revision)
+            assert rev is not None
+            verify_revision(rec.source, rev)
             visible = entry.visible_revision(as_of)
             if visible is not None:
                 verify_revision(rec.source, visible)

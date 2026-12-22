@@ -1,4 +1,4 @@
-"""Regression tests for IVIK V0 assess coverage semantics and replacement rules (AC1-AC13)."""
+"""Regression tests for IVIK V0 assess coverage semantics, replacement rules, and stale integrity (AC1-AC14)."""
 
 import json
 import os
@@ -533,6 +533,108 @@ class AssessCoverageCLITest(unittest.TestCase):
             "EXCLUDED b1 reason=missing-source source=ghost-b revision=1\n"
             "EXCLUDED r1 reason=stale-revision source=s revision=1\n"
             "EXCLUDED z1 reason=missing-source source=ghost-z revision=1\n",
+        )
+
+    def test_ac14_stale_cited_revision_altered_or_removed(self):
+        self.put_source("s", "Rev 1", observed="2026-01-01T00:00:00Z")
+        self.put_source("s", "Rev 2", observed="2026-02-01T00:00:00Z")
+
+        rev1_path = self.store / "sources/s/1.txt"
+        rev2_path = self.store / "sources/s/2.txt"
+        orig_rev1 = rev1_path.read_bytes()
+        orig_rev2 = rev2_path.read_bytes()
+
+        path_with_replacement = self.write_records(
+            [
+                self.rec("r1", "A", "s", 1),
+                self.rec("r2", "B", "s", 2, supersedes=["r1"]),
+            ]
+        )
+        path_without_replacement = self.write_records(
+            [
+                self.rec("r1", "A", "s", 1),
+            ]
+        )
+        path_with_missing_and_replacement = self.write_records(
+            [
+                self.rec("a0", "M", "ghost", 1),
+                self.rec("r1", "A", "s", 1),
+                self.rec("r2", "B", "s", 2, supersedes=["r1"]),
+            ]
+        )
+        path_with_missing_only = self.write_records(
+            [
+                self.rec("a0", "M", "ghost", 1),
+                self.rec("r1", "A", "s", 1),
+            ]
+        )
+
+        all_paths = (
+            path_with_replacement,
+            path_without_replacement,
+            path_with_missing_and_replacement,
+            path_with_missing_only,
+        )
+
+        # Altered rev 1 file -> exit 2, source corrupted: s revision 1
+        rev1_path.write_bytes(orig_rev1 + b" altered")
+        for path in all_paths:
+            res = self.run_cli(
+                "assess", "--records", path, "--subject", "launch", "--relation", "date"
+            )
+            self.assertEqual(res.returncode, 2)
+            self.assertEqual(res.stdout, "")
+            self.assertEqual(res.stderr, "error: source corrupted: s revision 1\n")
+
+        # Removed rev 1 file -> exit 2, source corrupted: s revision 1
+        rev1_path.unlink()
+        for path in all_paths:
+            res = self.run_cli(
+                "assess", "--records", path, "--subject", "launch", "--relation", "date"
+            )
+            self.assertEqual(res.returncode, 2)
+            self.assertEqual(res.stdout, "")
+            self.assertEqual(res.stderr, "error: source corrupted: s revision 1\n")
+
+        # When both rev 1 and rev 2 are corrupted, stale record's own cited rev 1 is verified first
+        rev1_path.write_bytes(orig_rev1 + b" altered")
+        rev2_path.write_bytes(orig_rev2 + b" altered")
+        res_order = self.run_cli(
+            "assess",
+            "--records",
+            path_without_replacement,
+            "--subject",
+            "launch",
+            "--relation",
+            "date",
+        )
+        self.assertEqual(res_order.returncode, 2)
+        self.assertEqual(res_order.stdout, "")
+        self.assertEqual(res_order.stderr, "error: source corrupted: s revision 1\n")
+
+        # Restore rev 1 while rev 2 stays altered:
+        # at --as-of before rev 2, r2 is not-visible so rev 2 is not read and r1 assesses normally
+        rev1_path.write_bytes(orig_rev1)
+        self.assertEqual(
+            self.assess(path_with_replacement, as_of="2026-01-15T00:00:00Z"),
+            "ASSESSMENT status=supported subject=launch relation=date as_of=2026-01-15T00:00:00Z value=A\n"
+            "SUPPORT r1 modality=assertion source=s revision=1 value=A\n"
+            "EXCLUDED r2 reason=not-visible source=s revision=2\n",
+        )
+
+        # Deleted-source record is also not read (even if its files are removed by deletion)
+        self.put_source("del_src", "Will be deleted", observed="2026-01-01T00:00:00Z")
+        del_res = self.run_cli("source", "delete", "del_src")
+        self.assertEqual(del_res.returncode, 0, del_res.stderr)
+        path_deleted = self.write_records(
+            [
+                self.rec("d1", "A", "del_src", 1),
+            ]
+        )
+        self.assertEqual(
+            self.assess(path_deleted),
+            "ASSESSMENT status=unknown subject=launch relation=date as_of=latest value=-\n"
+            "EXCLUDED d1 reason=deleted-source source=del_src revision=1\n",
         )
 
 
