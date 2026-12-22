@@ -1672,6 +1672,16 @@ def _cmd_serve(args):
     return []
 
 
+def _cmd_mcp(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.mcp import run_mcp
+    try:
+        code = run_mcp()
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return ([], code)
+
+
 def _cmd_api(args):
     from ivik.v0.client import OutcomeUnknown, read_token, send_request
     from ivik.v0.errors import V0Error
@@ -2152,6 +2162,9 @@ def build_parser():
 
     p = sub.add_parser("serve", help="serve the V0 store as a local JSON API")
     p.set_defaults(func=_cmd_serve)
+
+    p = sub.add_parser("mcp", help="serve the V0 API as an MCP server over stdio")
+    p.set_defaults(func=_cmd_mcp)
 
     p = sub.add_parser("api", help="send one request to the local JSON API")
     p.add_argument("method", metavar="METHOD")
