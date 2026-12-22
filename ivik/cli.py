@@ -17,6 +17,10 @@ class CLIError(Exception):
 _UNSET = object()
 
 
+class OutcomeUnknownError(CLIError):
+    """A request was sent but its result is not known: exit code 3."""
+
+
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         raise CLIError(message)
@@ -1628,6 +1632,99 @@ def _cmd_assess(args):
     return response.format_lines()
 
 
+def _cmd_backup(args):
+    from ivik.v0.backup import backup_store
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        summary = backup_store(store, args.out)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "BACKUP sources=%d revisions=%d deleted=%d"
+        % (summary.sources, summary.revisions, summary.deleted)
+    ]
+
+
+def _cmd_restore(args):
+    from ivik.v0.backup import restore_store
+    from ivik.v0.errors import V0Error
+    from ivik.v0.store import SourceStore
+    try:
+        store = SourceStore()
+        summary = restore_store(store, args.source)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "RESTORE sources=%d revisions=%d deleted=%d"
+        % (summary.sources, summary.revisions, summary.deleted)
+    ]
+
+
+def _cmd_serve(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.service import serve
+    try:
+        serve()
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return []
+
+
+def _cmd_api(args):
+    from ivik.v0.client import OutcomeUnknown, read_token, send_request
+    from ivik.v0.errors import V0Error
+    from ivik.v0.service import socket_path_from_env, token_path_from_env
+    if not re.fullmatch(r"[A-Za-z]+", args.method):
+        raise CLIError("invalid method: %s" % args.method)
+    socket_path = socket_path_from_env()
+    try:
+        token = read_token(token_path_from_env())
+        body = None
+        if args.data is not None:
+            body = args.data.encode("utf-8", "surrogateescape")
+        elif args.data_file is not None:
+            try:
+                with open(args.data_file, "rb") as handle:
+                    body = handle.read()
+            except OSError:
+                raise CLIError("cannot read file: %s" % args.data_file)
+        status, text = send_request(socket_path, token, args.method, args.path, body)
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    except OutcomeUnknown:
+        raise OutcomeUnknownError("outcome unknown: %s" % socket_path)
+    return ([text], 0 if 200 <= status < 300 else 1)
+
+
+def _parse_bench_int(raw, flag):
+    if not re.fullmatch(r"-?[0-9]+", str(raw)):
+        raise CLIError("invalid %s" % flag)
+    return int(raw)
+
+
+def _cmd_bench(args):
+    from ivik.v0.bench import run_benchmark
+    from ivik.v0.errors import V0Error
+    sources = _parse_bench_int(args.sources, "--sources")
+    clients = _parse_bench_int(args.clients, "--clients")
+    requests = _parse_bench_int(args.requests, "--requests")
+    try:
+        run_benchmark(
+            out_path=args.out,
+            sources=sources,
+            clients=clients,
+            requests=requests,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "BENCH sources=%d clients=%d requests=%d out=%s"
+        % (sources, clients, requests, args.out)
+    ]
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -2053,6 +2150,32 @@ def build_parser():
     p.add_argument("--as-of")
     p.set_defaults(func=_cmd_assess)
 
+    p = sub.add_parser("serve", help="serve the V0 store as a local JSON API")
+    p.set_defaults(func=_cmd_serve)
+
+    p = sub.add_parser("api", help="send one request to the local JSON API")
+    p.add_argument("method", metavar="METHOD")
+    p.add_argument("path", metavar="PATH")
+    payload = p.add_mutually_exclusive_group()
+    payload.add_argument("--data", metavar="JSON")
+    payload.add_argument("--data-file", metavar="FILE")
+    p.set_defaults(func=_cmd_api)
+
+    p = sub.add_parser("backup", help="back up a healthy V0 store")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=_cmd_backup)
+
+    p = sub.add_parser("restore", help="restore a V0 store from a backup")
+    p.add_argument("--from", dest="source", required=True)
+    p.set_defaults(func=_cmd_restore)
+
+    p = sub.add_parser("bench", help="run an isolated synthetic benchmark of the V0 service")
+    p.add_argument("--out", required=True)
+    p.add_argument("--sources", default="100")
+    p.add_argument("--clients", default="4")
+    p.add_argument("--requests", default="200")
+    p.set_defaults(func=_cmd_bench)
+
     return parser
 
 
@@ -2077,7 +2200,7 @@ def main(argv=None):
             lines, code = result, 0
     except CLIError as exc:
         sys.stderr.write("error: %s\n" % exc)
-        return 2
+        return 3 if isinstance(exc, OutcomeUnknownError) else 2
     for line in lines:
         sys.stdout.write(line + "\n")
     return code

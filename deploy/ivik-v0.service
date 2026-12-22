@@ -1,0 +1,42 @@
+# IVIK V0 local knowledge service — systemd user unit
+#
+# Install manually (never deployed automatically):
+#   mkdir -p ~/.config/systemd/user ~/.config/ivik-v0
+#   cp deploy/ivik-v0.service ~/.config/systemd/user/ivik-v0.service
+#   cp deploy/ivik-v0.env.example ~/.config/ivik-v0/env
+#   # Edit WorkingDirectory / ExecStart if your checkout is not at ~/ivik.
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now ivik-v0.service
+
+[Unit]
+Description=IVIK V0 Local Knowledge Service
+After=default.target
+
+[Service]
+Type=simple
+# Adjust %h/ivik to the absolute path of your IVIK repository checkout.
+WorkingDirectory=%h/ivik
+ExecStart=/usr/bin/python3 %h/ivik/ivik.py serve
+
+# Distinct paths from IVIK Alpha; socket stays under 100 bytes.
+Environment=IVIK_V0_STORE=%h/.local/share/ivik-v0/store
+Environment=IVIK_V0_TOKEN_FILE=%h/.local/share/ivik-v0/token
+Environment=IVIK_V0_SOCKET=%t/ivik-v0/ivik-v0.sock
+Environment=IVIK_V0_LOCK_TIMEOUT=10
+Environment=IVIK_V0_MAX_CONCURRENCY=8
+Environment=IVIK_V0_MAX_BODY=1048576
+
+# Optional per-host overrides (see deploy/ivik-v0.env.example).
+EnvironmentFile=-%h/.config/ivik-v0/env
+
+UMask=0077
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=30
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ivik-v0
+
+[Install]
+WantedBy=default.target

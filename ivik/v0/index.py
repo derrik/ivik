@@ -8,9 +8,16 @@ import math
 import os
 from pathlib import Path
 import tempfile
+import time
 from typing import Dict, List, Optional, Tuple
 
-from ivik.v0.store import RevisionRecord, SourceEntry, SourceStore
+from ivik.v0.store import (
+    RevisionRecord,
+    SourceEntry,
+    SourceStore,
+    _ensure_private_dir,
+    _fsync_dir,
+)
 from ivik.v0.text import segment_text, tokenize
 
 INDEX_VERSION = 1
@@ -106,15 +113,17 @@ class BM25Retriever(Retriever):
         try:
             if index_dir.exists() and not index_dir.is_dir():
                 index_dir.unlink()
-            os.makedirs(index_dir, exist_ok=True)
+            _ensure_private_dir(index_dir)
             payload = json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
             fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=str(index_dir))
             with os.fdopen(fd, "wb") as handle:
+                os.fchmod(handle.fileno(), 0o600)
                 handle.write(payload)
                 handle.flush()
                 os.fsync(handle.fileno())
             os.replace(tmp_path, target)
             tmp_path = None
+            _fsync_dir(index_dir)
         except OSError:
             if tmp_path is not None:
                 try:
@@ -157,6 +166,7 @@ class BM25Retriever(Retriever):
         query_terms = list(dict.fromkeys(tokenize(query)))
         digest = store.ledger_digest()
         index_data = self._load_index(store, digest)
+        started = time.monotonic()
         dirty = False
         if index_data is None:
             index_data = {
@@ -182,6 +192,8 @@ class BM25Retriever(Retriever):
 
         if dirty:
             self._save_index(store, index_data)
+            if store.on_index_build:
+                store.on_index_build(time.monotonic() - started)
 
         n_segments = len(in_scope_segments)
         if n_segments == 0 or not query_terms:
