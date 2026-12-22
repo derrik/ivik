@@ -1,94 +1,85 @@
-# Anvil report: IVIK V0: versioned evidence store with scoped assessment
+# Anvil report: IVIK V0: correct assessment coverage semantics
 
-**Project:** p49ec5da · **Status:** succeeded · **anvil/p49ec5da:** `99746c765319`
+**Project:** pb23ab45 · **Status:** succeeded · **anvil/intent/assessment-coverage/r1:** `621fb5aa02d4`
 
 all tasks verified and final acceptance passed
 
-**Intent:** # IVIK V0 — Independent Versioned Information and Knowledge
+**Intent:** Approved intent assessment-coverage, revision 1 (approved by Derrik).
 
-## Intent
+Specification (intents/assessment-coverage.md):
 
-Build a standalone, local-first knowledge engine based on the completed IVIK research program.
+---
+id: assessment-coverage
+title: IVIK V0 — Correct assessment coverage semantics
+---
+# IVIK V0 — Correct assessment coverage semantics
 
-IVIK provides persistent, mutable, provenance-preserving knowledge to intelligent consumers without requiring a particular language model, knowledge representation or storage architecture.
+## Goal
 
-The canonical architectural guidance is:
+Correct the epistemic coverage defect discovered during review of IVIK V0 PR #1. The merged foundation is valuable, but the original specification (especially AC19/AC20) permitted definitive assessment after excluding missing or stale evidence despite the caller's declaration of complete coverage. That contract is incorrect: an unavailable competing assertion can change the conclusion.
 
-https://github.com/derrik/ivik/blob/9b4bb76dbd6e09f077fb82b933a8b1a42bbe3572/docs/research/revised/IVIK-V0-RECOMMENDATION.md
+This is a new corrective intent, explicitly superseding the conflicting assessment semantics in the original specification; preserve the original intent and review history in Git.
 
-## Desired capabilities
-
-- Durable ingestion and preservation of authoritative source knowledge.
-- Versioning, temporal visibility, revision, deletion and provenance.
-- Language-aware evidence retrieval with bounded context and replaceable retrieval mechanisms.
-- Contextual evidence delivery appropriate to the source material, including conversational exchange framing.
-- Separate, explicitly scoped assessment of structured knowledge.
-- Clear distinctions between retrieved evidence, assessed knowledge and generated answers.
-- Observable, reliable operation suitable for long-running agent integrations.
+References:
+- Foundation merge: https://github.com/derrik/ivik/commit/7ceeec47b6b31211472f098381eb0554b48c783e
+- First review: https://github.com/derrik/ivik/pull/1#pullrequestreview-6449508293
+- Anvil response: https://github.com/derrik/ivik/pull/1#issuecomment-7928726616
+- Canonical research guidance: https://github.com/derrik/ivik/blob/9b4bb76dbd6e09f077fb82b933a8b1a42bbe3572/docs/research/revised/IVIK-V0-RECOMMENDATION.md
 
 ## Constraints
 
-- Preserve IVIK's independence from Workbench, Anvil and individual LLM providers.
-- Evidence retrieval is the default. Free-text retrieval must not imply epistemic certainty.
-- Assessment requires explicit structured inputs and declared evidence coverage.
-- Original sources remain authoritative. Derived representations must be replaceable and rebuildable.
-- No mandatory LLM inference for foundational functionality.
-- Follow the final research recommendation regarding optional, experimental and excluded mechanisms.
-- Preserve the completed research archive.
-- Leave the running IVIK Alpha service and its personal knowledge store untouched.
-- Do not reopen the experimental research program as part of implementation.
+- Caller-declared complete coverage is necessary but not sufficient. An assessment must remain relative to the explicit subject/relation, scope, and observation-time snapshot. Never confuse incomplete coverage with absence.
+- Intentional authorized deletion, records not yet visible at the requested snapshot, and valid supersession are expected exclusions; they do not by themselves invalidate coverage.
+- A missing required source or referenced revision invalidates coverage. A stale revision invalidates coverage unless the bundle establishes replacement coverage for the corresponding current visible revision and key under an explicit, documented rule. Do not infer completeness from the existence of newer source bytes, an unrelated replacement, or a surviving assertion.
+- Missing or corrupted bytes for an existing required revision remain an explicit integrity error, not an unknown answer. Preserve the first review round's integrity, deletion recovery, metadata revision and supersession safeguards.
+- Return unassessed, without a definitive value, for incomplete coverage; expose the cause and relevant exclusions in the assessment contract. Unknown is reserved for a genuinely complete scoped assessment with no supported value.
+- Keep this a bounded change to the existing standard-library CLI core. Preserve evidence retrieval as unassessed by default, all unrelated CLI behavior, the research archive and the running Alpha service and its store. No network service, migration, model dependencies or new research.
+- Update the new specification, documentation and tests consistently. Explicitly identify superseded assertions in old AC19/AC20 and any existing regression tests requiring legitimate changes; do not weaken unrelated requirements. Independently generate acceptance tests and rerun the full available regression and final acceptance gates. Report any tests that cannot run.
 
-## Initial assignment
+## Acceptance criteria
 
-Review the completed research and propose the IVIK V0 architecture, public contracts, implementation milestones and measurable acceptance criteria.
-
-Evaluate which existing IVIK and Alpha components can be reused safely without inheriting research-specific complexity or unsupported architectural assumptions.
-
-Identify consequential design decisions requiring owner input before implementation begins.
+- Two competing assertion records for the same key, one citing a missing source or nonexistent revision: even with coverage.complete=true, assessment is unassessed, not supported or conflict resolved; the unavailable record and coverage reason are visible. A bundle containing only such unavailable support is not unknown.
+- A record pointing at a stale revision with no adequate replacement coverage at the requested snapshot is unassessed, whether or not another valid assertion survives. A valid, explicitly established replacement for the same source/current visible revision and key permits assessment; unrelated records or metadata alone do not. Include a historical as-of case where the older revision is still current.
+- Deliberate deletion, future visibility and valid supersession retain their intended exclusion behavior when the remaining scope is complete; the previous proposal-plus-deleted-approval example remains unconfirmed. Missing revisions must not masquerade as authorized exclusions.
+- Missing or altered bytes for a known required revision fail closed with an explicit integrity error, preserving the existing integrity contract. Invalid supersession links cannot manufacture support or absence.
+- Complete, intact scoped evidence continues to distinguish supported, conflict, unconfirmed and unknown; incomplete or outside-scope requests remain unassessed. Document the exact output and replacement-coverage contract.
+- Add independently authored failing-before/fixed-after acceptance coverage and regression tests for the mixed valid/unavailable cases above. Demonstrate final acceptance and preserve unrelated regressions.
 
 ## Success
 
-A coherent, independently deployable knowledge engine that faithfully implements the evidence-backed architectural recommendation, with explicit correctness guarantees, reproducible tests, measured operational performance and a clean integration boundary for future consumers such as Lisa.
+A small, independently verified correction that prevents false certainty from incomplete evidence, with the original foundation and its history intact. Do not deploy as a trusted service or integrate Lisa as part of this intent.
 
-**Extends existing code** from `9b4bb76dbd6e`: its tests that passed then (in ivik_alpha/tests, samples/experiment-007, samples/experiment-008/report, samples/experiment-008/tests, tests/anvil/p191463e, tests/anvil/p191c582, tests/anvil/p47bbd65, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
+**Extends existing code** from `f336130ec919`: its tests that passed then (in ivik_alpha/tests, samples/experiment-007, samples/experiment-008/report, samples/experiment-008/tests, tests/anvil/p191463e, tests/anvil/p191c582, tests/anvil/p47bbd65, tests/anvil/p49ec5da, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
 
 Run it: `python3 ivik.py ...` — see `docs/anvil/spec.md` for usage.
 
-Review it on GitHub: Anvil opens a pull request for this branch.
+Merge it: `git merge anvil/intent/assessment-coverage/r1` (from the branch you want it on, e.g. `main`).
 
 ## Tasks
 
 | Task | Title | State | Implementation attempts |
 |---|---|---|---|
-| T1 | Versioned source store and source command | verified | 1 |
-| T2 | Language-aware evidence retrieval command | verified | 1 |
-| T3 | Scoped structured assessment command | verified | 1 |
+| T1 | Coverage check and replacement rule in assess | verified | 1 |
+| T2 | Integrity of stale citations and contract documentation | verified | 1 |
 
 ## Final acceptance (verdict: pass)
 
 | Criterion | Status | Checks | Failed | Text |
 |---|---|---|---|---|
-| AC1 | satisfied | 1 | 0 | Given an empty IVIK_V0_STORE and a file containing 'Alpha launch is proposed.\n', when 'source put plan --file F --author dana --observed 2026-01-01T00:00:00Z' runs, then it exits 0, stderr is empty and stdout is exactly 'STORED plan revision=1 sha256=<SHA-256 hex of the file bytes> bytes=<file size>'; and $IVIK_V0_STORE/sources/plan/1.txt has the same bytes. |
-| AC2 | satisfied | 1 | 0 | Given plan at revision 1, when put again with different text and --observed 2026-02-01T00:00:00Z it prints 'STORED plan revision=2 ...'; a further put of identical text prints exactly 'UNCHANGED plan revision=2'; then 'source show plan --revision 1' prints first line 'SOURCE plan kind=document revision=1 of=2 observed=2026-01-01T00:00:00Z effective=- author=dana sha256=<hex> bytes=<n>' followed by the revision-1 text, and 'source show plan' shows revision=2 of=2 with the new text. |
-| AC3 | satisfied | 3 | 0 | 'source put Bad_ID --file F' exits 2 with stderr 'error: invalid source id: Bad_ID' and empty stdout; 'source show nosuch' exits 2 with 'error: source not found: nosuch'; 'source put c --file F --kind conversation' where line 2 is 'no separator here' exits 2 with 'error: invalid conversation line 2' and stores nothing (source list then prints only 'SOURCES active=0 deleted=0'). |
-| AC4 | satisfied | 1 | 0 | Given plan revisions observed 2026-01-01T00:00:00Z and 2026-02-01T00:00:00Z, 'source show plan --as-of 2026-01-15T00:00:00Z' shows revision=1; '--as-of 2025-12-31T00:00:00Z' exits 2 with 'error: source not visible at 2025-12-31T00:00:00Z: plan'; a put of new text with --observed 2026-01-10T00:00:00Z exits 2 with 'error: observed time precedes revision 2 of plan' and 'source show plan' still shows of=2. |
-| AC5 | satisfied | 1 | 0 | Given plan with 2 revisions whose text contains the token zqxwunique, 'source delete plan' prints exactly 'DELETED plan revisions=2'; afterwards no file under $IVIK_V0_STORE contains zqxwunique, 'source show plan' and 'source put plan --file F' each exit 2 with 'error: source deleted: plan', and 'source list' prints 'plan kind=document revisions=2 status=deleted' and 'SOURCES active=0 deleted=1'. |
-| AC6 | satisfied | 1 | 0 | Given two active sources with 1 revision each, 'source check' exits 0 printing exactly 'CHECK sources=2 revisions=2 deleted=0 status=ok'; after appending a byte to $IVIK_V0_STORE/sources/plan/1.txt it exits 1 with stdout 'CORRUPT plan revision=1' then 'CHECK sources=2 revisions=2 deleted=0 status=corrupt', and 'source show plan' exits 2 with 'error: source corrupted: plan revision 1'. |
-| AC7 | satisfied | 2 | 0 | Given document sources a ('The launch was approved.') and b ('Weather report.'), 'evidence launch' exits 0, its first line is 'EVIDENCE status=unassessed as_of=latest sources=2 segments=2 matched=1 hits=1 chars=24 budget=2000 truncated=no', followed by 'HIT 1 source=a revision=1 observed=<TS> hit=1-1 context=1-1 score=<positive, 4 decimals>' and '  1| The launch was approved.'. |
-| AC8 | satisfied | 1 | 0 | Language-aware matching: with sources x ('CAFÉ opening'), y ('東京都庁の会議') and z ('unrelated'), 'evidence café' returns exactly one HIT, with source=x, and 'evidence 東京' returns exactly one HIT, with source=y; 'evidence "?!"' exits 2 with 'error: query has no searchable terms'. |
-| AC9 | satisfied | 1 | 0 | Given plan revision 1 'launch proposed' (observed 2026-01-01T00:00:00Z) and revision 2 'launch approved' (observed 2026-02-01T00:00:00Z), 'evidence launch' prints one HIT with revision=2 and text 'launch approved' only, while 'evidence launch --as-of 2026-01-15T00:00:00Z' prints as_of=2026-01-15T00:00:00Z and one HIT with revision=1 and text 'launch proposed'. |
-| AC10 | satisfied | 2 | 0 | Given conversation source chat with lines 'alice: when do we ship', 'bob: the launch is friday', 'alice: great thanks', 'bob: bye', 'evidence launch' prints 'HIT 1 source=chat revision=1 ... hit=2-2 context=1-3 ...' followed by exactly the context lines '  1| alice: when do we ship', '  2| bob: the launch is friday', '  3| alice: great thanks'. |
-| AC11 | satisfied | 1 | 0 | Given conversation chat with lines 'alice: launch plan?', 'bob: launch friday', when 'evidence launch' runs, then matched=2 but hits=1 (the second-ranked turn lies inside the first hit's printed context and is skipped), and truncated=no. |
-| AC12 | satisfied | 1 | 0 | Given three document sources each containing 'launch' once, 'evidence launch --limit 1' prints hits=1 matched=3 truncated=limit and exactly one HIT line; 'evidence launch --limit 0' exits 2 with 'error: --limit must be between 1 and 50' and '--budget 99' exits 2 with 'error: --budget must be between 100 and 100000'. |
-| AC13 | satisfied | 2 | 0 | Given source a with one 60-character paragraph containing 'launch' twice and source b with one 80-character paragraph containing 'launch' once (a ranks first), 'evidence launch --budget 100' prints hits=1 chars=60 budget=100 truncated=budget and only source a's HIT. |
-| AC14 | satisfied | 1 | 0 | Given one active source without the word, 'evidence zebra' exits 0 with stdout exactly 'EVIDENCE status=unassessed as_of=latest sources=1 segments=<g> matched=0 hits=0 chars=0 budget=2000 truncated=no' and 'NOMATCH sources=1 segments=<g> absence not established'. |
-| AC15 | satisfied | 2 | 0 | Given sources indexed by a prior 'evidence' call, removing the directory $IVIK_V0_STORE/index and repeating the same evidence query gives byte-identical stdout and exit 0; after 'source delete' of a source containing zqxwunique (previously returned by evidence), 'evidence zqxwunique' reports matched=0 and no file under $IVIK_V0_STORE contains zqxwunique. |
-| AC16 | satisfied | 1 | 0 | Given source rel stored and a records file with scope subjects ['launch'], relations ['date'], coverage complete true, missing [], and one assertion record r1 (value '2026-03-01', source rel, revision 1), 'assess --records F --subject launch --relation date' exits 0 with stdout exactly 'ASSESSMENT status=supported subject=launch relation=date as_of=latest value=2026-03-01' and 'SUPPORT r1 modality=assertion source=rel revision=1 value=2026-03-01'. |
-| AC17 | satisfied | 1 | 0 | With the AC16 file, '--subject launch --relation owner' prints 'ASSESSMENT status=unassessed subject=launch relation=owner as_of=latest value=-' then 'REASON outside-scope'; with coverage complete false and missing ['q4-notes'] the AC16 query prints status=unassessed and 'REASON coverage-incomplete missing=q4-notes'; both exit 0. |
-| AC18 | satisfied | 2 | 0 | With complete coverage: two current assertion records with values '2026-03-01' and '2026-04-01' give status=conflict value=- and two SUPPORT lines; one proposal record only gives status=unconfirmed value=-; no relevant record gives status=unknown value=- with no further lines. A records file that is not JSON exits 2 with stderr starting 'error: invalid records: ' and a missing file exits 2 with 'error: cannot read file: <path>'. |
-| AC19 | satisfied | 1 | 0 | Given proposal record p1 on source prop and assertion record a1 on source appr, assess prints status=supported; after 'source delete appr' the same assess prints exactly three lines in this order: 'ASSESSMENT status=unconfirmed subject=launch relation=date as_of=latest value=-', 'EXCLUDED a1 reason=deleted-source source=appr revision=1', 'SUPPORT p1 modality=proposal source=prop revision=1 value=<p1 value>'. A record on a never-stored source is 'EXCLUDED <id> reason=missing-source ...'. |
-| AC20 | satisfied | 1 | 0 | Given source s with revision 1 (observed 2026-01-01T00:00:00Z) and revision 2 (observed 2026-02-01T00:00:00Z) and only assertion record r1 citing s revision 1, assess prints status=unknown and 'EXCLUDED r1 reason=stale-revision source=s revision=1'; with --as-of 2026-01-15T00:00:00Z it prints status=supported and 'SUPPORT r1 ...'. A record r2 citing revision 2 with --as-of 2026-01-15T00:00:00Z is 'EXCLUDED r2 reason=not-visible ...'. |
-| AC21 | satisfied | 2 | 0 | Given current assertion records r1 (value 'A') and r2 (value 'B', supersedes ['r1']), assess prints status=supported value=B, then 'EXCLUDED r1 reason=superseded source=...' and then 'SUPPORT r2 ...'; given instead assertion r1 'A' and denial d1 'A', it prints status=conflict. |
+| AC1 | satisfied | 1 | 0 | Given source rel stored at revision 1 and a complete-coverage bundle with assertions a1 (value 'A', rel, revision 1) and m1 (value 'B', never-stored source ghost, revision 1), assess for launch/date exits 0 with empty stderr and stdout exactly 'ASSESSMENT status=unassessed subject=launch relation=date as_of=latest value=-', 'REASON coverage-invalid missing-source=m1 stale-revision=-', 'SUPPORT a1 modality=assertion source=rel revision=1 value=A', 'EXCLUDED m1 reason=missing-source source=ghost revision=1'. |
+| AC2 | satisfied | 1 | 0 | As AC1, but m1 cites the stored source rel at nonexistent revision 9: status=unassessed value=-, REASON coverage-invalid missing-source=m1 stale-revision=-, and 'EXCLUDED m1 reason=missing-source source=rel revision=9'. The status is also unassessed, not conflict, when a second current assertion a2 with value 'C' is present, and also unassessed when m1 is a proposal or a denial instead of an assertion. |
+| AC3 | satisfied | 1 | 0 | Given a complete-coverage bundle whose only relevant records are m1 (source ghost, revision 1) and m2 (deleted source appr, never-stored revision 9), assess prints status=unassessed value=-, 'REASON coverage-invalid missing-source=m1,m2 stale-revision=-' and both EXCLUDED reason=missing-source lines, not status=unknown. This changes the last block of test_ac19_deleted_source_and_missing_source in tests/unit/test_v0_assess.py, which expects unknown. |
+| AC4 | satisfied | 1 | 0 | Given source s with revisions 1 (observed 2026-01-01T00:00:00Z) and 2 (observed 2026-02-01T00:00:00Z) and only assertion r1 on revision 1, assess prints status=unassessed value=-, 'REASON coverage-invalid missing-source=- stale-revision=r1', 'EXCLUDED r1 reason=stale-revision source=s revision=1'; with --as-of 2026-01-15T00:00:00Z it prints status=supported and the SUPPORT r1 line with no REASON line. This supersedes old AC20 and changes the first block of test_ac20_stale_revision_and_not_visible, which expects unknown. |
+| AC5 | satisfied | 1 | 0 | Given the AC4 store, stale assertion r1 (s revision 1) and a valid current assertion t1 on another source t, assess prints status=unassessed value=-, 'REASON coverage-invalid missing-source=- stale-revision=r1', the EXCLUDED r1 line and the SUPPORT t1 line, whether t1 has the same value as r1 or another value, and also when t1 (observed 2026-03-01T00:00:00Z) lists r1 in supersedes: a record on another source is not replacement coverage. |
+| AC6 | satisfied | 2 | 0 | Given the AC4 store, r1 (value 'A', s revision 1) and assertion r2 (value 'B', s revision 2) without supersedes, assess prints status=unassessed with stale-revision=r1; when r2 has supersedes ['r1'] it prints exactly 'ASSESSMENT status=supported subject=launch relation=date as_of=latest value=B', 'EXCLUDED r1 reason=stale-revision source=s revision=1', 'SUPPORT r2 modality=assertion source=s revision=2 value=B'. |
+| AC7 | satisfied | 1 | 0 | Given only stale assertion r1 (s revision 1) for launch/date, assess stays status=unassessed with stale-revision=r1 when s revision 2 is a metadata-only revision (same bytes, put with another --author), and when the bundle also holds a record on s revision 2 for another in-scope relation (owner); that other record is not printed. |
+| AC8 | satisfied | 2 | 0 | Given s with revisions 1, 2, 3 and records r1, r2, r3 citing them with values 'A', 'B', 'C', r3 superseding ['r2'] and r2 superseding ['r1'], assess prints status=supported value=C with r1 and r2 EXCLUDED reason=stale-revision and no REASON line; when r2 has no supersedes it prints status=unassessed value=- and 'REASON coverage-invalid missing-source=- stale-revision=r1'. |
+| AC9 | satisfied | 1 | 0 | Replacement must reach the revision current at the snapshot: given s revisions observed 2026-01-01, 2026-02-01 and 2026-03-01 (T00:00:00Z) and only r1 (revision 1) and r2 (value 'B', revision 2, supersedes ['r1']), assess prints status=unassessed and 'REASON coverage-invalid missing-source=- stale-revision=r1,r2'; with --as-of 2026-02-15T00:00:00Z it prints status=supported value=B, EXCLUDED r1 reason=stale-revision and SUPPORT r2. |
+| AC10 | satisfied | 1 | 0 | Given proposal p1 (source prop) and assertion a1 (source appr, then deleted), assess still prints status=unconfirmed with EXCLUDED a1 reason=deleted-source, SUPPORT p1 and no REASON line; after adding assertion m1 citing never-stored revision 9 of the deleted appr, it prints status=unassessed value=-, 'REASON coverage-invalid missing-source=m1 stale-revision=-' and the EXCLUDED a1, EXCLUDED m1 (reason=missing-source) and SUPPORT p1 lines. |
+| AC11 | satisfied | 1 | 0 | Given the AC4 store, --as-of 2026-01-15T00:00:00Z, r1 (s revision 1) and r2 (s revision 2), assess still prints status=supported with EXCLUDED r2 reason=not-visible; after adding m1 on never-stored source ghost it prints status=unassessed value=- and 'REASON coverage-invalid missing-source=m1 stale-revision=-', and r2 keeps reason=not-visible and is not in the REASON line. |
+| AC12 | satisfied | 2 | 0 | With current assertion r1 (value 'A') and r2 on a never-stored source listing r1 in supersedes, assess prints status=unassessed with missing-source=r2, SUPPORT r1 and EXCLUDED r2 (this changes the 'sup_excl' block of test_ac21_supersession_and_denial_conflict, which expects supported). With r1 on a never-stored source and current r2 (value 'B') superseding it, assess is also unassessed, with missing-source=r1: supersession does not repair a missing reference. |
+| AC13 | satisfied | 1 | 0 | Given relevant records z1 and b1 on never-stored sources and stale, unreplaced r1, plus a record o1 for launch/owner on a never-stored source, assess for launch/date prints 'REASON coverage-invalid missing-source=b1,z1 stale-revision=r1' as its second line, then the EXCLUDED lines of b1, r1 and z1 in that order, and no line for o1. |
+| AC14 | satisfied | 2 | 0 | Given s revisions 1 and 2, r1 (revision 1) and r2 (revision 2, supersedes ['r1']), when $IVIK_V0_STORE/sources/s/1.txt is altered or removed, assess exits 2 with empty stdout and stderr exactly 'error: source corrupted: s revision 1'. The same error, not an unassessed result, is given when r2 is absent from the bundle or a record on a never-stored source is added. |
 
 _Passing means the candidate behaved as the listed tests check, for the inputs they exercise, in an isolated sandbox. It is evidence, not proof of correctness; criteria without tests are not judged._
 
@@ -96,14 +87,12 @@ _Passing means the candidate behaved as the listed tests check, for the inputs t
 
 | Role | Harness | Model | Attempts | Succeeded | Input tokens | Output tokens | Reported cost | Time |
 |---|---|---|---|---|---|---|---|---|
-| architect | claude |  | 2 | 2 | 988738 | 36060 | $1.59 | 351s |
-| implementer | agy | gemini-4-neon-medium | 3 | 3 | 3195659 | 83432 | $0.00 | 1141s |
-| test_author | codex |  | 1 | 1 | 201819 | 8789 | $0.00 | 219s |
-| verifier | verifier |  | 5 | 5 | 0 | 0 | $0.00 | 1244s |
+| architect | claude |  | 1 | 1 | 678846 | 17190 | $1.34 | 198s |
+| implementer | agy | gemini-4-neon-medium | 2 | 2 | 2280750 | 37187 | $0.00 | 686s |
+| test_author | codex |  | 1 | 1 | 208268 | 4531 | $0.00 | 157s |
+| verifier | verifier |  | 4 | 4 | 0 | 0 | $0.00 | 1088s |
 
 ## Issues
 
-- **invalid_output**  architect output rejected
-- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_v0_source.py
-- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_v0_evidence.py
-- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_v0_assess.py
+- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_v0_assess.py, tests/unit/test_v0_assess_coverage.py
+- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_v0_assess_coverage.py

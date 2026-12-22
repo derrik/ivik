@@ -20,11 +20,38 @@ Supersession policy:
   (exit 2) so invalid or ambiguous supersession relationships never manufacture
   a ``supported`` value or establish absence (``unknown``).
 
-Source integrity:
-- Active, visible revision files referenced by relevant records (and any newer
-  visible revision that makes a record stale) are verified by byte count,
-  SHA-256, and UTF-8 decoding before assessment completes. Missing or corrupted
-  files fail closed with ``V0Error("source corrupted: <id> revision <n>")``.
+Source integrity and verification order:
+- Before coverage evaluation or status determination, every relevant record that
+  is not ``missing-source``, ``deleted-source``, or ``not-visible`` has its cited
+  revision bytes verified (byte count, SHA-256, and UTF-8 decoding).
+- For a ``stale-revision`` record, its own cited revision is verified first, and
+  then the source's current visible revision at the requested snapshot is
+  verified.
+- ``deleted-source``, ``not-visible``, and ``missing-source`` records are not
+  read from disk.
+- Missing or altered revision bytes fail closed with
+  ``V0Error("source corrupted: <id> revision <n>")`` (exit 2). Both this
+  integrity error and temporal supersession errors take precedence over an
+  ``unassessed`` result from the coverage check.
+
+Coverage check and replacement-coverage rule:
+- Caller-declared ``coverage.complete=true`` (with empty ``coverage.missing``)
+  is necessary but not sufficient for a definitive status.
+- A relevant record of any modality is a coverage gap when its exclusion reason
+  is ``missing-source``, or when its reason is ``stale-revision`` and it lacks
+  replacement coverage.
+- A stale record ``X`` citing source ``Q`` has replacement coverage if and only
+  if some relevant record ``Y`` cites ``Q`` at ``Q``'s current visible revision
+  for the requested snapshot and reaches ``X`` via ``supersedes`` links along a
+  path where every record cites ``Q`` and no link goes from a lower to a higher
+  revision number.
+- ``deleted-source``, ``not-visible``, and ``superseded`` exclusions are
+  expected exclusions and are never coverage gaps, nor does supersession repair
+  a ``missing-source`` gap.
+- With one or more coverage gaps, ``assess`` returns ``status=unassessed`` with
+  ``value=-``, a ``REASON coverage-invalid missing-source=<ids|-> stale-revision=<ids|->``
+  line naming the sorted gap record IDs, and the ``SUPPORT``/``EXCLUDED`` line
+  of every relevant record.
 """
 
 from dataclasses import dataclass
@@ -91,7 +118,6 @@ class AssessmentResponse:
         ]
         if self.reason_line is not None:
             lines.append(self.reason_line)
-            return lines
         for decision in self.decisions:
             rec = decision.record
             if decision.excluded_reason is not None:
@@ -292,6 +318,44 @@ def _store_exclusion_reason(
     return None
 
 
+def _covered_stale_records(
+    relevant: List[StructuredRecord],
+    relevant_by_id: Dict[str, StructuredRecord],
+    preliminary_reasons: Dict[str, Optional[str]],
+    sources: Dict[str, SourceEntry],
+    as_of: Optional[str],
+) -> Set[str]:
+    """Return IDs of stale-revision records that have replacement coverage."""
+    covered: Set[str] = set()
+    visited: Set[str] = set()
+    stack: List[StructuredRecord] = []
+
+    for rec in relevant:
+        entry = sources.get(rec.source)
+        if entry is None or entry.deleted:
+            continue
+        visible = entry.visible_revision(as_of)
+        if visible is not None and rec.revision == visible.revision:
+            stack.append(rec)
+            visited.add(rec.id)
+
+    while stack:
+        cur = stack.pop()
+        for target_id in cur.supersedes:
+            target = relevant_by_id.get(target_id)
+            if target is None:
+                continue
+            if target.source != cur.source or target.revision > cur.revision:
+                continue
+            if preliminary_reasons.get(target.id) == "stale-revision":
+                covered.add(target.id)
+            if target.id not in visited:
+                visited.add(target.id)
+                stack.append(target)
+
+    return covered
+
+
 def assess_records(
     store: SourceStore,
     records_path: str,
@@ -352,6 +416,9 @@ def assess_records(
             verify_revision(rec.source, rev)
         elif reason == "stale-revision":
             entry = sources[rec.source]
+            rev = entry.get_revision(rec.revision)
+            assert rev is not None
+            verify_revision(rec.source, rev)
             visible = entry.visible_revision(as_of)
             if visible is not None:
                 verify_revision(rec.source, visible)
@@ -392,6 +459,33 @@ def assess_records(
         decisions.append(RecordDecision(record=rec, excluded_reason=reason))
         if reason is None:
             current.append(rec)
+
+    covered_stale = _covered_stale_records(
+        relevant, relevant_by_id, preliminary_reasons, sources, as_of
+    )
+    missing_source_ids = [
+        d.record.id for d in decisions if d.excluded_reason == "missing-source"
+    ]
+    stale_revision_ids = [
+        d.record.id
+        for d in decisions
+        if d.excluded_reason == "stale-revision" and d.record.id not in covered_stale
+    ]
+    if missing_source_ids or stale_revision_ids:
+        missing_str = ",".join(missing_source_ids) if missing_source_ids else "-"
+        stale_str = ",".join(stale_revision_ids) if stale_revision_ids else "-"
+        return AssessmentResponse(
+            status="unassessed",
+            subject=subject,
+            relation=relation,
+            as_of=as_of_label,
+            value="-",
+            reason_line=(
+                f"REASON coverage-invalid missing-source={missing_str} "
+                f"stale-revision={stale_str}"
+            ),
+            decisions=tuple(decisions),
+        )
 
     assertion_values = {rec.value for rec in current if rec.modality == "assertion"}
     denial_values = {rec.value for rec in current if rec.modality == "denial"}
