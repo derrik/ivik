@@ -3,6 +3,8 @@
 This document describes the architecture, HTTP/JSON API contract, locking and
 failure semantics, known limits, observability integration, and day-2 operator
 procedures for the IVIK V0 local knowledge service (`python3 ivik.py serve`).
+For the optional stdio Model Context Protocol adapter (`python3 ivik.py mcp`)
+that fronts this API, see [docs/v0-mcp.md](v0-mcp.md).
 
 Nothing in this repository is installed or deployed automatically.
 

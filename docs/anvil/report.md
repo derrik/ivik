@@ -1,105 +1,101 @@
-# Anvil report: IVIK V0: independently deployable local knowledge service
+# Anvil report: IVIK V0: optional MCP adapter
 
-**Project:** p3423c59 · **Status:** succeeded · **anvil/intent/service-readiness/r1:** `9210e2a313f3`
+**Project:** p9f3da88 · **Status:** succeeded · **anvil/intent/mcp-adapter/r1:** `fa23f56abd5c`
 
 all tasks verified and final acceptance passed
 
-**Intent:** Approved intent service-readiness, revision 1 (approved by Derrik).
+**Intent:** Approved intent mcp-adapter, revision 1 (approved by Derrik).
 
-Specification (intents/service-readiness.md):
+Specification (intents/mcp-adapter.md):
 
 ---
-id: service-readiness
-title: IVIK V0 — Independently deployable knowledge service
-depends_on: assessment-coverage
+id: mcp-adapter
+title: IVIK V0 — Optional MCP adapter
+depends_on: service-readiness
 ---
-# IVIK V0 — Independently deployable knowledge service
+# IVIK V0 — Optional MCP adapter
 
 ## Goal
 
-Turn the corrected IVIK V0 CLI knowledge engine into a dependable, long-running, independently deployable local service suitable for multiple intelligent consumers. Make the existing source, evidence and scoped assessment functionality accessible through a stable machine-readable interface while preserving its semantics, provenance, durability and privacy.
+Make the independently deployed IVIK V0 knowledge service available to MCP-capable assistants through a small, optional adapter maintained in IVIK's own repository. Lisa/Workbench will be the first intended consumer, but the adapter must be usable by any compatible MCP client. IVIK owns the tool definitions and epistemic contract; clients should not need to reinterpret its native API.
 
-This is an engineering increment, not a new research experiment. The next increment after this can integrate Lisa as the first customer.
+This increment is solely the adapter and its tests/documentation. The knowledge engine and native service remain independently usable without MCP. Installing and configuring the adapter on Weaver and integrating/evaluating Lisa are later operational and client-side work, not part of this intent.
 
 Authoritative inputs:
-- Corrected foundation: https://github.com/derrik/ivik/commit/4c4a89865b17b7db94f1dfa5c3c2df202d50ea93
-- Approved assessment correction: https://github.com/derrik/ivik/blob/main/intents/assessment-coverage.md
+- Reviewed service baseline: https://github.com/derrik/ivik/commit/ef090698dd42cf3fd0cdbe8e8c79de7a7767be1e
+- Native service API and operator guide: docs/v0-service.md
 - Assessment contract: docs/v0-assessment.md
-- Research guidance: https://github.com/derrik/ivik/blob/9b4bb76dbd6e09f077fb82b933a8b1a42bbe3572/docs/research/revised/IVIK-V0-RECOMMENDATION.md
+- Prior intents: intents/service-readiness.md and intents/assessment-coverage.md
+- Deployment context: https://github.com/derrik/project-index/blob/main/intents/ivik-deployment.md (V0 is reported running on Weaver; final operational checks remain separate).
 
 ## Constraints
 
-- Keep IVIK independent of Workbench, Anvil and model providers. Foundational operations require no LLM, GPU, external database service or internet access. Remain compatible with Anvil's Python standard-library, isolated verification environment.
-- Expose a documented, versioned, machine-readable local service interface covering ingestion, revision, listing, historical reads, deletion, integrity/health, bounded evidence retrieval and explicit scoped assessment. Prefer a simple local JSON API; justify transport and storage choices. Share the core implementation with the existing CLI; no second knowledge store or duplicated assessment logic. Preserve unrelated CLI behavior and the corrected coverage contract.
-- Authoritative sources and metadata remain durable and recoverable; derived indexes remain disposable and rebuildable. Do not assume a storage layout is superior without evidence. If changing the existing V0 format, provide explicit, tested, reversible or non-destructive migration of V0 test stores and explain compatibility; never silently reinterpret or discard stored records.
-- Define a clear transaction and concurrency contract for simultaneous clients, including access through the CLI. Prevent lost updates, duplicate revision IDs, stale or inconsistent snapshots, and index resurrection after deletion. Coordinate all access to a shared store or reject unsupported access safely. Define the ordering of concurrent reads, writes and deletes; a read begun after committed deletion must not return deleted evidence. Do not promise recall of data already delivered to a consumer or forensic erasure.
-- Mutations and retries must have documented idempotency semantics. Interrupted ingestion or deletion must recover to a coherent state, with failed cleanup detectable and retryable. Do not acknowledge durable success before the required persistence/cleanup boundary. Clearly distinguish unavailable, corrupt, incomplete, unauthorized, invalid and genuinely unknown outcomes.
-- Secure by default: bind only to a local protected endpoint (Unix-domain socket or loopback with authentication), restrict store/config/credential permissions, protect all knowledge operations, validate request schemas and bounds, and prevent client-controlled filesystem traversal or arbitrary host file reads. Never expose private source text or credentials through health checks, logs, metrics or traces. No public network exposure.
-- Provide explicit configuration, isolated data/runtime paths, graceful shutdown, bounded concurrency and resource usage, readiness/liveness semantics, restart recovery, and a documented Linux user-service deployment path suitable for Weaver (including a systemd unit or template, installation, upgrade, stop/start, backup, restore and rollback instructions). No destructive defaults or automatic deployment during the build.
-- Provide structured operational logs and useful bounded-cardinality metrics, including request outcomes and latency, ingestion/index/recovery costs, store health, errors, and queue/load where applicable. Make telemetry compatible with Weaver's existing OpenTelemetry/Prometheus/Grafana/Loki environment through a documented, optional export or collection path. Do not require a collector for core functionality. Never include source content, raw queries, assessment values or secrets in general telemetry.
-- Measure rather than assume performance. Provide a reproducible synthetic workload and report cold/warm retrieval and assessment latency, ingestion/update/deletion cost, throughput, storage and index rebuild cost, including concurrent clients at representative scales. State hardware, corpus size, workload, percentiles and limitations. Avoid unvalidated fixed latency promises or mandatory reranking; leave optional retrieval enhancements separate.
-- Keep the completed research archive, running IVIK Alpha service, Alpha personal knowledge store, and existing consumers untouched. Use a distinct V0 configuration, data path and endpoint; do not reuse Alpha credentials or port. No Lisa integration, personal memory migration, automatic claim extraction, neural memory, or new experimental mechanisms in this intent.
-- Address the PR #2 verification caveat: report actual baseline and final test outcomes, including pre-existing errors, skipped tests and unavailable dependencies; do not label baseline exceptions as all tests passed. Preserve and independently verify unrelated regression requirements.
+- Keep the adapter a separately runnable, opt-in component of IVIK. Prefer local MCP stdio transport for client-launched use; no new network listener, automatic service installation, model calls, Workbench dependency or modification of Lisa's tools/personas. Justify the simplest compatible implementation, verify the relevant MCP protocol/SDK version, and keep any adapter dependencies isolated and reproducibly installable. The existing standard-library V0 runtime and CLI must continue to work without them.
+- Use the authenticated, versioned native HTTP/JSON API over its Unix-domain socket as the only knowledge access path. Do not read or modify the store directly, duplicate the retrieval/assessment engine, launch the service implicitly, or bypass authentication. Resolve endpoint and credential configuration locally; no tool parameter for host paths, tokens, arbitrary HTTP routes or shell commands.
+- Provide a small, well-described, namespaced MCP tool surface for source ingestion/revision, listing and historical reads, free-text evidence retrieval and explicit structured assessment; provide service health/availability and a carefully separated deletion capability. Map existing inputs and bounded limits faithfully. Prefer clear read-only versus mutation semantics, with deletion disabled by default or explicitly enabled through local configuration. Document client authorization/confirmation responsibilities; MCP annotations alone are not enforcement. Do not invent an agent permission framework or give the adapter wider access than the native service.
+- Preserve exact revision identity, provenance, line spans, temporal scope, budget/truncation and structured results. Evidence retrieval is unassessed; a search miss does not establish absence. Assessment requires a caller-supplied structured bundle and explicit scope; do not extract claims, fabricate complete coverage, turn missing evidence into unknown, or produce a confident natural-language answer. Preserve supported, conflict, unconfirmed, unknown and unassessed as distinct outcomes, and the corrected missing/stale/replacement coverage rules. Tool descriptions should guide a model toward retrieval when structured coverage cannot be justified.
+- Preserve native errors and mutation outcomes, including invalid input, unauthorized, conflict, deleted, corrupt, incomplete, busy, unavailable and uncertain commit outcomes. Never silently retry an ambiguous mutation with changed arguments or imply a failed commit did not happen; retain expected_revision and idempotent retry semantics. Bound request size, response size and call duration without silently truncating evidence or misrepresenting results. Use structured tool errors/results compatible with the selected MCP version.
+- Keep credentials and private knowledge out of logs, diagnostics, telemetry and protocol stdout except intended MCP result content. Use the existing same-user trust boundary and protected token file; do not log auth headers, raw queries, source content or assessment values. Keep stdout reserved for the MCP transport.
+- Validate against a temporary real V0 service with its own store/socket/token, plus isolated fixtures as appropriate. Do not access the live Weaver service, Alpha, personal knowledge, or automatically deploy anything. No retrieval optimization, API redesign, research experiments, Alpha migration, generic tool-discovery system or Lisa integration.
 
 ## Acceptance criteria
 
-- From a clean checkout on a supported Linux host, an operator can start the service with a fresh isolated store, use the documented machine-readable interface, stop and restart it, and recover committed data. Supply install/configuration examples and a documented health/readiness check; no real Alpha or personal data is needed.
-- API and CLI agree on source revision IDs, provenance, historical visibility, deletion, evidence scope/budget/truncation and assessment outcomes for equivalent operations. Return structured results/errors without parsing human-readable CLI output. Exercise the corrected missing-source, stale/replacement coverage, conflict, supersession and corruption cases through the service interface. Free-text search remains unassessed.
-- Concurrent mutation/read tests exercise competing writes, idempotent retries, snapshot consistency, shared CLI/service access and deletion/index invalidation. No acknowledged write is lost and no completed delete is returned by subsequent reads. Document any restrictions enforced rather than supported.
-- Fault-injection and restart tests cover persistence and deletion interruption, corrupt authoritative bytes, incomplete cleanup, disposable index loss and rebuilding. Service reports unhealthy or explicit errors where appropriate and can recover safely; backup/restore and recovery procedures are tested against synthetic stores.
-- Unauthorized and malformed requests, path traversal attempts, over-limit requests and inappropriate host-file references cannot access or mutate knowledge or host files. Service is local-only by default; secrets and private contents are excluded from diagnostic output. Bounded resource behavior and graceful shutdown are exercised.
-- Operational instrumentation produces useful, testable outcome, duration and health observations without private content; an absent telemetry backend does not break knowledge operations. Include deployment/collector configuration guidance using the existing observability stack.
-- Provide a reproducible benchmark harness, run it in the available environment and report measured results with caveats; include instructions to repeat on Weaver before first trusted deployment. Establish measured bottlenecks, not invented SLOs.
-- Independent acceptance tests demonstrate the new behavior; final verification includes the existing regression gates with honest accounting of skips and pre-existing failures. Document the public contract, design decisions, remaining operational limits and a safe operator deployment checklist.
+- From a clean checkout, an operator can install or launch the optional adapter using documented configuration, with the core CLI/service still usable independently. A conforming MCP client can initialize, discover the documented tools and call them over the chosen transport; verify actual protocol interoperability, not only direct Python function calls.
+- Integration tests exercise the adapter against an isolated running V0 service: create and revise a source with expected_revision, read both historical and current versions, list sources, retrieve bounded evidence with provenance, and perform explicit structured assessments. Compare the structured outcomes to equivalent native API calls. Confirm missing/stale coverage stays unassessed, valid replacement coverage is recognized, and conflict and complete-scope unknown remain distinct. No-match evidence stays unassessed.
+- Test malformed/oversized input, missing or invalid credentials, unavailable service, corrupt source, conflict and ambiguous mutation failures. Preserve meaningful error categories without exposing local secrets or host paths. Demonstrate that credentials and endpoint configuration cannot be supplied or overridden by a tool caller.
+- Exercise configured deletion policy, including default denial/absence, explicit opt-in and deletion/idempotent retry through the native API. Ensure read-only operations never mutate knowledge. Confirm no arbitrary filesystem access or new listener.
+- Test protocol lifecycle, clean termination, concurrent or repeated calls where supported, bounded timeouts and response handling. Report limitations honestly. Include a client configuration example independent of Workbench and a brief handoff describing how a later Workbench intent can register the adapter with Lisa.
+- Independently authored acceptance tests and existing regression gates must pass where runnable. Report actual verification, baseline errors, unavailable dependencies and skipped tests; do not claim hidden acceptance reruns that did not occur.
 
 ## Success
 
-A standalone IVIK V0 service that can be installed and operated on Weaver independently of Alpha and Lisa, with reliable machine-readable access, explicit consistency and durability guarantees, secure local defaults, observable behavior and reproducible performance measurements. Deliver a reviewed deployment-ready candidate, not an automatic production cutover. Let Anvil choose the simplest architecture and task decomposition that satisfy these requirements.
+A reviewed, tested optional MCP adapter that exposes the existing IVIK V0 service contract faithfully, safely and without coupling IVIK to a particular assistant. The next step is an explicit Workbench integration and evaluation, not an automatic rollout. Leave architecture and task decomposition to Anvil.
 
-**Extends existing code** from `e1c0ff439ebb`: its tests that passed then (in ivik_alpha/tests, samples/experiment-007, samples/experiment-008/report, samples/experiment-008/tests, tests/anvil/p191463e, tests/anvil/p191c582, tests/anvil/p47bbd65, tests/anvil/p49ec5da, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pb23ab45, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
+**Extends existing code** from `06ec922b5898`: its tests that passed then (in ivik_alpha/tests, samples/experiment-007, samples/experiment-008/report, samples/experiment-008/tests, tests/anvil/p191463e, tests/anvil/p191c582, tests/anvil/p3423c59, tests/anvil/p47bbd65, tests/anvil/p49ec5da, tests/anvil/p4d372f0, tests/anvil/p60ae0f0, tests/anvil/p748f559, tests/anvil/p87540e9, tests/anvil/p8a4d7aa, tests/anvil/p9c873ad, tests/anvil/p9d31901, tests/anvil/pa1bf509, tests/anvil/pb23ab45, tests/anvil/pc869b43, tests/public, tests/unit) were required to keep passing. Changes to existing tests are listed under Issues.
 
 Run it: `python3 ivik.py ...` — see `docs/anvil/spec.md` for usage.
 
-Merge it: `git merge anvil/intent/service-readiness/r1` (from the branch you want it on, e.g. `main`).
+Merge it: `git merge anvil/intent/mcp-adapter/r1` (from the branch you want it on, e.g. `main`).
 
 ## Tasks
 
 | Task | Title | State | Implementation attempts |
 |---|---|---|---|
-| T1 | Store-wide locking and private permissions | verified | 1 |
-| T2 | JSON API service and api client | verified | 7 |
-| T3 | Health, recovery, limits, logs and metrics | verified | 1 |
-| T4 | Backup and restore commands | verified | 1 |
-| T5 | Benchmark, systemd unit and operator documentation | verified | 1 |
+| T1 | MCP stdio protocol core and health tool | verified | 1 |
+| T2 | Source, evidence and assessment tools | verified | 1 |
+| T3 | Failure mapping, bounds and isolation | verified | 1 |
+| T4 | Opt-in deletion, operator documentation and handoff | verified | 1 |
 
 ## Final acceptance (verdict: pass)
 
 | Criterion | Status | Checks | Failed | Text |
 |---|---|---|---|---|
-| AC1 | satisfied | 2 | 0 | While another process holds an exclusive flock on the store directory and IVIK_V0_LOCK_TIMEOUT=0.3, source put, show, list, delete, check, evidence and an in-scope assess each exit 2 with 'error: store busy: <store>' and change nothing; after release they succeed. IVIK_V0_LOCK_TIMEOUT=abc gives 'error: invalid IVIK_V0_LOCK_TIMEOUT: abc'. |
-| AC2 | satisfied | 1 | 0 | With IVIK_V0_LOCK_TIMEOUT=30, a source put started while the store directory lock is held stays running, and after release exits 0 with the usual STORED line. Concurrent puts of distinct texts to one id all succeed with distinct consecutive revision numbers and source check reports status=ok. |
-| AC3 | satisfied | 1 | 0 | After source put into a store that did not exist, even with umask 022, the store, sources/ and sources/<id>/ have mode 0700 and ledger.jsonl and revision files mode 0600. |
-| AC4 | satisfied | 2 | 0 | serve with a fresh store prints 'SERVING socket=<path>', creates socket and token file with mode 0600; api GET /v1/health/live prints {"status":"live"} and exits 0; SIGTERM makes serve exit 0 and remove the socket; api then exits 2 with 'error: service unavailable: <socket>'. |
-| AC5 | satisfied | 1 | 0 | api PUT/GET/list agree with the CLI: a source put by API is shown by 'source show' with the same revision, sha256, bytes and provenance, and one put by CLI is returned by GET /v1/sources/{id} and /v1/sources, including ?revision= and ?as_of= historical reads. |
-| AC6 | satisfied | 1 | 0 | Data committed through the API is returned after serve is stopped and started again with the same store and token. Starting a second serve on a live socket exits 2 with 'error: socket already in use: <path>' and the first keeps working; a socket left by a killed server is replaced. |
-| AC7 | satisfied | 2 | 0 | Repeating a PUT returns 200 'unchanged' with the same revision, also when it carried expected_revision. A PUT with a stale expected_revision and different text returns 409 conflict 'revision conflict: <id> latest <L>' and adds no revision. Of concurrent PUTs with expected_revision 0 and distinct texts exactly one stores. |
-| AC8 | satisfied | 1 | 0 | DELETE returns 'deleted'; a repeat returns 200 'already_deleted'; an unknown id returns 404. Afterwards GET returns 410, PUT returns 410, and POST /v1/evidence and CLI evidence return no hit from that source, including under concurrent evidence requests. |
-| AC9 | satisfied | 1 | 0 | api against a socket that accepts a request and closes without a complete response exits 3 with stderr 'error: outcome unknown: <socket>'. |
-| AC10 | satisfied | 1 | 0 | POST /v1/evidence returns the same sources, segments, matched, chars, budget, truncated, hit order, line ranges, scores and lines as CLI evidence for the same query, limit, budget, as_of and source, including limit and budget truncation. |
-| AC11 | satisfied | 1 | 0 | POST /v1/assess returns the same status, value and per-record decisions as CLI assess for supported, conflict, unconfirmed, unknown, outside-scope, coverage-incomplete, missing-source, stale-revision, replacement-coverage and superseded cases; free-text evidence always has status 'unassessed'. |
-| AC12 | satisfied | 1 | 0 | With an altered revision file, POST /v1/assess, GET of that source and evidence return 500 code corrupt 'source corrupted: <id> revision <n>', matching the CLI error; invalid supersession gives 400 with the CLI's 'invalid records: ...' message. |
-| AC13 | satisfied | 2 | 0 | A request without or with a wrong token gets 401 {"error":{"code":"unauthorized",...}} on every route, mutates nothing and reveals no content. serve exits 2 with 'error: insecure token file: <path>' when the token file is group/other readable. |
-| AC14 | satisfied | 1 | 0 | Ids such as '..', '%2e%2e' or 'a%2fb', unknown fields such as 'file', 'path' or 'records', wrong types, and bad JSON are rejected with 400 (or 404 for unmatched routes), and nothing is created outside or inside the store. A body over IVIK_V0_MAX_BODY gets 413 too_large and stores nothing. |
-| AC15 | satisfied | 1 | 0 | With IVIK_V0_MAX_CONCURRENCY=1 and the store lock held externally, a second knowledge request gets 503 overloaded while health/live still answers; with a short IVIK_V0_LOCK_TIMEOUT a blocked request gets 503 busy. After release requests succeed. |
-| AC16 | satisfied | 1 | 0 | SIGTERM sent while a PUT is waiting on the store lock: after the lock is released the client receives its 201, serve exits 0, and the revision is present. |
-| AC17 | satisfied | 2 | 0 | ready returns 200 store 'ok' for a healthy store; 503 'corrupt' for altered revision bytes or an unparsable ledger (serve still starts; mutations on an unparsable ledger return 500 corrupt); 503 'incomplete' while a deletion's cleanup cannot finish; 200 'orphans' when only an orphan file exists. GET /v1/check lists the matching entries. |
-| AC18 | satisfied | 1 | 0 | A store left with a delete_pending ledger event, source files, index and a '.tmp-' file is cleaned at serve start: source check then reports status=ok and the source stays deleted. Removing index/ while stopped or running leaves evidence results unchanged (rebuilt). |
-| AC19 | satisfied | 1 | 0 | When deletion cleanup fails (e.g. the source directory is not writable, non-root), DELETE returns 500 incomplete, the source already reads as 410, and after the fault is removed a repeated DELETE returns 'deleted'. |
-| AC20 | satisfied | 1 | 0 | Each request produces one JSON log line on serve's stderr with route label, status, outcome and duration_ms; after ingest, query, assess and errors, no stderr line contains the source text, query, assessed value, source id or token. |
-| AC21 | satisfied | 2 | 0 | GET /v1/metrics shows ivik_v0_requests_total per route and outcome, the duration histogram, ivik_v0_store_healthy (0 after corruption and a ready call), recovery and index build metrics, with no source ids or content. IVIK_V0_METRICS_FILE receives the same; an unwritable path does not affect requests. |
-| AC22 | satisfied | 2 | 0 | backup then restore into an absent store reproduces source list, show of every active revision and check status=ok, with BACKUP/RESTORE lines and matching counts; deleted sources stay deleted and no deleted text, index or token is in the backup. |
-| AC23 | satisfied | 2 | 0 | backup of a corrupt store or into a non-empty or in-store directory, and restore into a non-empty store or from a missing or tampered backup, exit 2 with the specified messages and leave existing data unchanged. |
-| AC24 | satisfied | 2 | 0 | bench --out FILE --sources 5 --clients 2 --requests 10 prints the BENCH line and writes JSON with every specified key, errors 0, leaving the configured store, socket and token untouched; --clients 0 exits 2 with 'error: invalid --clients'. |
+| AC1 | satisfied | 1 | 0 | Given mcp started with no service running, initialize with protocolVersion 2025-11-25 returns that version, capabilities.tools, serverInfo.name 'ivik-v0' and non-empty instructions; 2025-06-18 is returned when requested; an unsupported version such as 1999-01-01 gets 2025-11-25. notifications/initialized gets no reply and ping returns {}. Every stdout line is one JSON-RPC 2.0 message and stderr is empty. |
+| AC2 | satisfied | 1 | 0 | Before initialize, ping succeeds, tools/list gives error -32600 and server/discover gives -32601. After initialize, a second initialize gives -32600 and an unknown method gives -32601. An unknown notification gets no reply. The server still answers ping afterwards. |
+| AC3 | satisfied | 2 | 0 | After initialize, a line of invalid JSON gives -32700 with id null; a JSON array, and a request whose id is null, each give -32600 with id null; jsonrpc '1.0' gives -32600 with the request's id; tools/call with array arguments or an unknown tool gives -32602 (message 'Unknown tool' for the latter). A following ping on the same process succeeds. |
+| AC4 | satisfied | 2 | 0 | When a client writes initialize and several requests with string and integer ids and then closes stdin, mcp answers all of them in order with ids of the same value and type, then exits 0. When idle, SIGTERM makes it exit 0 with empty stderr. |
+| AC5 | satisfied | 1 | 0 | IVIK_MCP_ALLOW_DELETE=yes, IVIK_MCP_TIMEOUT=0, IVIK_MCP_TIMEOUT=abc and IVIK_MCP_MAX_RESPONSE=10 each make mcp exit 2 with empty stdout and stderr 'error: invalid <NAME>: <value>'. |
+| AC6 | satisfied | 1 | 0 | With a healthy service, ivik_health returns isError false and structuredContent equal to the body of api GET /v1/health/ready. With altered revision bytes it returns isError false with status 'unready' and store 'corrupt'. With no service it returns isError true, code 'unavailable', origin 'adapter', http_status null; when a service is then started, the same mcp process succeeds. |
+| AC7 | satisfied | 1 | 0 | With default configuration tools/list returns exactly ivik_health, ivik_source_list, ivik_source_get, ivik_evidence_search, ivik_assess and ivik_source_put, each with a description and the specified properties, required list, additionalProperties false and annotations. The search description contains 'unassessed' and 'does not establish absence'; the assess description contains 'coverage' and 'ivik_evidence_search'. |
+| AC8 | satisfied | 1 | 0 | ivik_source_put with expected_revision 0 returns result 'stored', revision 1; new text with expected_revision 1 returns revision 2; repeating that second call unchanged returns 'unchanged', revision 2. Text (non-ASCII and multi-line included), kind, author, observed and effective are then shown by the native API exactly as given. |
+| AC9 | satisfied | 1 | 0 | ivik_source_get without options returns the latest revision; revision 1, and as_of between the two observed times, return the old text with its own sha256, observed and author. ivik_source_get and ivik_source_list structuredContent equals the matching native GET body, and content[0].text parses to the same object. |
+| AC10 | satisfied | 1 | 0 | ivik_evidence_search structuredContent equals the native POST /v1/evidence body for the same query, limit, budget, as_of and source, including line spans, revision, and a budget small enough to set truncation. A query matching nothing returns isError false, status 'unassessed' and empty hits. |
+| AC11 | satisfied | 1 | 0 | ivik_assess structuredContent equals the native POST /v1/assess body for bundles giving supported, conflict, unconfirmed and unknown (complete scope, no records), which are four distinct statuses with isError false and a non-null value only for supported. |
+| AC12 | satisfied | 1 | 0 | ivik_assess returns status 'unassessed', isError false, with reason code outside-scope, coverage-incomplete (missing items kept), or coverage-invalid listing the missing-source and stale-revision record ids. When a record on the current revision supersedes the stale one, the result is 'supported' with the stale record still shown as excluded, as in the native API. |
+| AC13 | satisfied | 1 | 0 | Native errors keep category and message with origin 'service': get of an unknown id is not_found/404; put with a stale expected_revision and new text is conflict/409 'revision conflict: <id> latest <L>' with mutation_outcome 'not_applied' and adds no revision; an evidence limit of 51 and an assess bundle with an invalid modality are invalid_request/400 with the native message. |
+| AC14 | satisfied | 2 | 0 | Tool calls with an extra argument such as socket, token, token_file, path, url or store return isError true, code 'invalid_request', origin 'adapter', message 'unknown argument', and neither change knowledge nor redirect the call. Missing or wrongly typed arguments give the specified message. Ids '../x', 'a/b', 'a?revision=1' and '' give 'invalid source id: <id>'. |
+| AC15 | satisfied | 2 | 0 | An absent token file gives code 'credentials' 'cannot read token file'; a token file of mode 0644 gives 'insecure token file'; a well-formed wrong token gives 'unauthorized', origin 'service', http_status 401. A put in each case has mutation_outcome 'not_applied' and stores nothing. After the right token is restored the same process succeeds. |
+| AC16 | satisfied | 1 | 0 | With an altered revision file, ivik_source_get and an ivik_assess citing that revision return isError true, code 'corrupt', http_status 500 and message 'source corrupted: <id> revision <n>'. While the store lock is held longer than the service's IVIK_V0_LOCK_TIMEOUT, ivik_source_put returns 'busy', http_status 503, mutation_outcome 'not_applied'. |
+| AC17 | satisfied | 2 | 0 | Against a socket peer that reads the request and closes without a complete response, ivik_source_put returns 'outcome_unknown', origin 'adapter', mutation_outcome 'unknown', having opened exactly one connection; ivik_source_list returns 'unavailable' without mutation_outcome. A 500 error with code 'unknown' from the peer is relayed for put with mutation_outcome 'unknown'. |
+| AC18 | satisfied | 1 | 0 | With IVIK_MCP_TIMEOUT=1 and the store lock held externally (service lock timeout 30), ivik_source_put returns 'outcome_unknown' within 5 seconds. After the lock is released and the write has finished, repeating the call with identical arguments returns 'unchanged' and the source has exactly one new revision. |
+| AC19 | satisfied | 2 | 0 | With IVIK_MCP_TIMEOUT=1, against a peer that never answers, or that keeps sending single bytes slowly, ivik_source_list returns code 'timeout' within 5 seconds, and a following ping succeeds. |
+| AC20 | satisfied | 2 | 0 | With IVIK_MCP_MAX_RESPONSE=1024, reading a source of 5000 characters returns isError true, code 'response_too_large' and none of the source text, while a short source is returned whole. A peer answering 200 with a non-JSON body gives 'bad_response' for ivik_source_list and 'outcome_unknown' for ivik_source_put. |
+| AC21 | satisfied | 2 | 0 | An input line over 8388608 bytes gives -32600 with id null, and the next request on the same process succeeds. A put whose text exceeds the service's IVIK_V0_MAX_BODY but fits the line limit returns 'too_large', http_status 413, mutation_outcome 'not_applied', and stores nothing. |
+| AC22 | satisfied | 2 | 0 | Across successful calls and each kind of failure, mcp's stderr stays empty, no stdout byte is outside a JSON-RPC message, and no output contains the token or the socket, token file or store path. With IVIK_V0_STORE naming an absent directory in mcp's own environment, all tools work, that directory is not created, and mcp creates no files and has no listening socket. |
+| AC23 | satisfied | 1 | 0 | After a source exists, calling ivik_health, ivik_source_list, ivik_source_get, ivik_evidence_search and ivik_assess, including failing calls, leaves the store's ledger.jsonl and sources/ files byte-identical. |
+| AC24 | satisfied | 1 | 0 | With IVIK_MCP_ALLOW_DELETE unset, empty or 0, ivik_source_delete is not listed, and calling it gives error -32602 'Unknown tool' with the source still readable. With 1 it is listed as a seventh tool with readOnlyHint false, destructiveHint true and idempotentHint true. |
+| AC25 | satisfied | 1 | 0 | With IVIK_MCP_ALLOW_DELETE=1, ivik_source_delete returns result 'deleted' with the revision count; repeating it returns 'already_deleted'; an unknown id gives not_found. Afterwards ivik_source_get and ivik_source_put on that id return 'deleted' with http_status 410, evidence has no hit from it, and ivik_source_list shows status 'deleted'. |
+| AC26 | satisfied | 2 | 0 | With IVIK_MCP_ALLOW_DELETE=1, ivik_source_delete against a peer that closes without a response returns 'outcome_unknown' with mutation_outcome 'unknown' after one connection. A native 500 'incomplete' response to delete is relayed with code 'incomplete' and mutation_outcome 'unknown'. |
 
 _Passing means the candidate behaved as the listed tests check, for the inputs they exercise, in an isolated sandbox. It is evidence, not proof of correctness; criteria without tests are not judged._
 
@@ -107,30 +103,14 @@ _Passing means the candidate behaved as the listed tests check, for the inputs t
 
 | Role | Harness | Model | Attempts | Succeeded | Input tokens | Output tokens | Reported cost | Time |
 |---|---|---|---|---|---|---|---|---|
-| arbiter | codex |  | 1 | 1 | 45423 | 335 | $0.00 | 28s |
-| architect | claude |  | 2 | 2 | 972019 | 27103 | $1.18 | 227s |
-| implementer | agy | gemini-4-neon-medium | 7 | 7 | 17899020 | 366721 | $0.00 | 4181s |
-| implementer | claude |  | 2 | 2 | 2199846 | 104403 | $4.68 | 1251s |
-| implementer | codex |  | 1 | 1 | 1946119 | 10338 | $0.00 | 383s |
-| test_author | codex |  | 3 | 3 | 1108208 | 15819 | $0.00 | 458s |
-| verifier | verifier |  | 16 | 16 | 0 | 0 | $0.00 | 5180s |
+| architect | claude |  | 1 | 1 | 713582 | 21550 | $1.44 | 230s |
+| implementer | agy | gemini-4-neon-medium | 4 | 4 | 7165482 | 128799 | $0.00 | 1813s |
+| test_author | codex |  | 1 | 1 | 874988 | 12205 | $0.00 | 352s |
+| verifier | verifier |  | 6 | 6 | 0 | 0 | $0.00 | 2216s |
 
 ## Issues
 
-- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_v0_lock.py
-- **verification_failed** T2 attempt 1 failed verification: 9 acceptance criteria not satisfied
-- **verification_failed** T2 attempt 2 failed verification: 9 acceptance criteria not satisfied
-- **verification_failed** T2 attempt 3 failed verification: 8 acceptance criteria not satisfied
-- **existing_tests_changed** T4 T4 changed existing tests: tests/unit/test_v0_backup.py
-- **verification_failed** T2 attempt 5 failed verification: 1 acceptance criteria not satisfied
-- **verification_failed** T2 attempt 6 failed verification: 2 acceptance criteria not satisfied
-- **verification_failed** T2 attempt 7 failed verification: 1 acceptance criteria not satisfied
-- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_v0_service.py
-- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_v0_service.py, tests/unit/test_v0_service_ops.py
-- **budget_exceeded** T5 21571364 tokens exceed the budget 20000000
-- **existing_tests_changed** T5 T5 changed existing tests: tests/unit/test_v0_bench.py
-
-## Human decisions
-
-- Task T2 failed: 3 attempts without passing verification; last: attempt 3 failed verification: 8 acceptance criteria not satisfied → **revise**
-- Budget exceeded before the next paid attempt (T5, implementer #1): 21571364 tokens exceed the budget 20000000 → **raise**
+- **existing_tests_changed** T1 T1 changed existing tests: tests/unit/test_v0_mcp_protocol.py
+- **existing_tests_changed** T2 T2 changed existing tests: tests/unit/test_v0_mcp_tools.py
+- **existing_tests_changed** T3 T3 changed existing tests: tests/unit/test_v0_mcp_failures.py
+- **existing_tests_changed** T4 T4 changed existing tests: tests/unit/test_v0_mcp_delete.py, tests/unit/test_v0_mcp_interop.py

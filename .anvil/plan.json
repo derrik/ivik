@@ -3,148 +3,113 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Safe shared store and local service",
+      "title": "Working MCP adapter over the native API",
       "tasks": [
         "T1",
-        "T2",
-        "T3"
+        "T2"
       ]
     },
     {
       "id": "M2",
-      "title": "Operability: backup, benchmark and deployment",
+      "title": "Safe failures, opt-in deletion and documentation",
       "tasks": [
-        "T4",
-        "T5"
+        "T3",
+        "T4"
       ]
     }
   ],
   "tasks": [
     {
       "id": "T1",
-      "title": "Store-wide locking and private permissions",
+      "title": "MCP stdio protocol core and health tool",
       "kind": "implement",
-      "description": "In ivik/v0/store.py add SourceStore.locked(), a reentrant context manager taking fcntl.flock LOCK_EX on an fd of the store directory (poll LOCK_NB until IVIK_V0_LOCK_TIMEOUT, then V0Error 'store busy: \u003croot\u003e'). Hold it in put, show, list_sources, delete, check_integrity (all their reads and writes) and around the whole of retrieve_evidence and the store part of assess_records. Absent store: reads do not create it; put creates it 0700 and removes it again if it fails and it is still empty. Create directories 0700 (fsync the parent) and files 0600. Do not add files to the store. Keep existing error order and tests (they monkeypatch _remove_tree and _append_ledger_event).",
+      "description": "Create ivik/v0/mcp.py (configuration, bounded line reader, JSON-RPC dispatch, lifecycle, tool table) and register 'mcp' in ivik/cli.py with a lazy import like serve. Read stdin as bytes with a bounded readline, and discard the rest of an oversized line. Write ASCII-escaped compact JSON plus LF to stdout and flush. Handle SIGTERM/SIGINT and BrokenPipeError without a traceback, also at interpreter exit. Create ivik/v0/mcp_client.py: one native exchange over the Unix socket, with the token file read and checked on each call, returning status and parsed body or a typed adapter failure (credentials, not connected, no complete response, timeout, too large, bad response). It may reuse pieces of ivik/v0/client.py, but the 'api' command must behave as before (its 600 s per-read timeout and path-bearing messages do not suit the adapter). Implement the shared result/error envelope and ivik_health, including the 503 unready case. Follow interface.usage exactly. Unit tests drive a real subprocess over pipes.",
       "depends_on": [],
       "criteria": [
         "AC1",
         "AC2",
-        "AC3"
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6"
       ],
       "commands": [
-        "source",
-        "evidence",
-        "assess"
+        "mcp"
       ],
       "files": [
-        "ivik/v0/store.py",
-        "ivik/v0/evidence.py",
-        "ivik/v0/assess.py",
-        "tests/unit/test_v0_lock.py"
+        "ivik/v0/mcp.py",
+        "ivik/v0/mcp_client.py",
+        "ivik/cli.py",
+        "tests/unit/test_v0_mcp_protocol.py"
       ]
     },
     {
       "id": "T2",
-      "title": "JSON API service and api client",
+      "title": "Source, evidence and assessment tools",
       "kind": "implement",
-      "description": "Create ivik/v0/service.py (socketserver ThreadingMixIn UnixStreamServer with http.server handlers; Connection: close; socket read timeout; bounded handler threads) and ivik/v0/client.py; register 'serve' and 'api' in ivik/cli.py. Refactor the core without changing CLI behaviour: put from bytes (put keeps reading the file), assess from an already-parsed bundle dict (load_records keeps reading the file), and expected_revision checked inside the same lock as the write. Give V0Error a code attribute so routes map errors without parsing text more than needed. Never accept file paths from clients; validate body schema, ids, Content-Length (reject chunked) and IVIK_V0_MAX_BODY before reading. Token via secrets, compare with hmac.compare_digest. Never print request content from handler exceptions (override log_message and handle_error). Follow interface.usage exactly.",
+      "description": "Add ivik_source_list, ivik_source_get, ivik_evidence_search, ivik_assess and ivik_source_put to the tool table: schemas, annotations, descriptions and mapping to native requests. Percent-encode ids and query values; send bodies as UTF-8 JSON without ASCII escaping so text is not inflated towards IVIK_V0_MAX_BODY. Give the bundle a full nested inputSchema (scope, coverage, records, modality enum) following docs/v0-assessment.md, but leave validation of its contents to the service. Descriptions state that evidence is unassessed and a miss does not establish absence, that claims and complete coverage must not be invented, and that callers should pass expected_revision and retry ambiguous writes with identical arguments. Relay native errors with their code, message and status. Tests start a real 'serve' on a temporary store and compare each tool result with the equivalent native call.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC4",
-        "AC5",
-        "AC6",
         "AC7",
         "AC8",
         "AC9",
         "AC10",
         "AC11",
         "AC12",
-        "AC13",
-        "AC14"
-      ],
-      "commands": [
-        "serve",
-        "api"
+        "AC13"
       ],
       "files": [
-        "ivik/v0/service.py",
-        "ivik/v0/client.py",
-        "ivik/cli.py",
-        "ivik/v0/store.py",
-        "ivik/v0/assess.py",
-        "tests/unit/test_v0_service.py"
+        "ivik/v0/mcp.py",
+        "tests/unit/test_v0_mcp_tools.py"
       ]
     },
     {
       "id": "T3",
-      "title": "Health, recovery, limits, logs and metrics",
+      "title": "Failure mapping, bounds and isolation",
       "kind": "implement",
-      "description": "Extend serve: IVIK_V0_MAX_CONCURRENCY admission with 503 overloaded (health/metrics exempt), graceful drain on SIGTERM/SIGINT, startup recovery (under the store lock: remove .tmp-* files, finish delete_pending deletions; never delete orphan revision files; log and continue on failure), readiness classification and /v1/check, incomplete vs unavailable vs corrupt codes, JSON request logs, and Prometheus metrics with optional IVIK_V0_METRICS_FILE in new ivik/v0/telemetry.py. Count and time index builds in index.py without changing results. Follow interface.usage exactly.",
+      "description": "Complete strict argument checking, credential failures, mutation_outcome, outcome_unknown for any put without a complete valid response, and the read-tool codes timeout, unavailable, response_too_large and bad_response. Enforce one monotonic deadline over connect, send and receive, not a per-read timeout; check Content-Length and count received bytes against IVIK_MCP_MAX_RESPONSE. If the service answers before the whole request was sent (413), read that answer. Never retry. An unexpected internal exception must not print a traceback or content; during a sent mutation it is outcome_unknown. Map unencodable text (unpaired surrogates) to invalid_request before sending. Test with a real serve, an externally held store lock, corrupted revision files and small fake Unix-socket peers (close early, hang, drip bytes, non-JSON, 500 unknown). Follow interface.usage exactly.",
       "depends_on": [
         "T2"
       ],
       "criteria": [
+        "AC14",
         "AC15",
         "AC16",
         "AC17",
         "AC18",
         "AC19",
         "AC20",
-        "AC21"
+        "AC21",
+        "AC22",
+        "AC23"
       ],
       "files": [
-        "ivik/v0/service.py",
-        "ivik/v0/telemetry.py",
-        "ivik/v0/index.py",
-        "tests/unit/test_v0_service_ops.py"
+        "ivik/v0/mcp.py",
+        "ivik/v0/mcp_client.py",
+        "tests/unit/test_v0_mcp_failures.py"
       ]
     },
     {
       "id": "T4",
-      "title": "Backup and restore commands",
+      "title": "Opt-in deletion, operator documentation and handoff",
       "kind": "implement",
-      "description": "Create ivik/v0/backup.py and register 'backup' and 'restore'. Backup runs check_integrity and copies under one store lock. Restore validates the whole backup first, builds into a staging directory beside the target, fsyncs and renames into place. Modes 0700/0600. Never overwrite existing data. Follow interface.usage exactly.",
+      "description": "Add ivik_source_delete, present only when IVIK_MCP_ALLOW_DELETE=1. Write docs/v0-mcp.md: launching from a clean checkout, environment, a generic client configuration example (mcpServers JSON with command, args, absolute paths) independent of Workbench, tool and error tables, retry rules, why stdio and the standard library were chosen, supported MCP revisions and how they were checked, limitations (no 2026-07-28 revision, sequential calls, no cancellation, 8 MiB line limit, same-user trust, evidence may rebuild the disposable index), the client's authorization and confirmation duties (annotations are not enforcement), and a brief handoff for a later Workbench intent to register the adapter with Lisa. Link it from README.md and docs/v0-service.md. Add an interoperability test using the official 'mcp' Python SDK client that skips when the package is not installed. Run the full existing test suite and record actual passes, failures, skips and unavailable dependencies in docs/v0-mcp.md; do not claim checks that were not run.",
       "depends_on": [
-        "T1"
+        "T3"
       ],
       "criteria": [
-        "AC22",
-        "AC23"
-      ],
-      "commands": [
-        "backup",
-        "restore"
+        "AC24",
+        "AC25",
+        "AC26"
       ],
       "files": [
-        "ivik/v0/backup.py",
-        "ivik/cli.py",
-        "tests/unit/test_v0_backup.py"
-      ]
-    },
-    {
-      "id": "T5",
-      "title": "Benchmark, systemd unit and operator documentation",
-      "kind": "implement",
-      "description": "Create ivik/v0/bench.py and register 'bench'. Add a systemd user unit (distinct paths under ~/.local/share/ivik-v0 and %t/ivik-v0, UMask=0077, Restart=on-failure) and env example. docs/v0-service.md: API contract, design and transport/storage choices, lock ordering and idempotency, error outcomes, limits (same-user trust, serialized operations, shared flock only on local filesystems, restoring old backups revives later deletions, index rebuilt after every change), install, upgrade, stop/start, backup, restore, recovery, rollback, health check, journald-\u003eLoki and metrics file-\u003enode_exporter textfile/OTel collector-\u003ePrometheus/Grafana guidance, and a deployment checklist. Run bench at representative scales (for example 100 and 1000 sources, 1 and 8 clients) and record hardware, workload, percentiles, bottlenecks, caveats and Weaver repeat steps in docs/v0-benchmark.md, without SLOs. Run the whole existing test suite and record actual passes, failures and skips there. Link from README. Follow interface.usage exactly.",
-      "depends_on": [
-        "T3",
-        "T4"
-      ],
-      "criteria": [
-        "AC24"
-      ],
-      "commands": [
-        "bench"
-      ],
-      "files": [
-        "ivik/v0/bench.py",
-        "ivik/cli.py",
-        "deploy/ivik-v0.service",
-        "deploy/ivik-v0.env.example",
+        "ivik/v0/mcp.py",
+        "tests/unit/test_v0_mcp_delete.py",
+        "tests/unit/test_v0_mcp_interop.py",
+        "docs/v0-mcp.md",
         "docs/v0-service.md",
-        "docs/v0-benchmark.md",
         "README.md"
       ]
     }
