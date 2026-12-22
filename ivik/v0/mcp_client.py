@@ -62,17 +62,39 @@ def token_path_from_env() -> str:
 
 
 def read_checked_token(path: str) -> Union[str, AdapterFailure]:
-    """Read and validate the bearer token file without exposing its path."""
+    """Read and validate the bearer token file without exposing its path.
+
+    Opens with O_NONBLOCK so unsupported file types such as FIFOs with no
+    writer fail immediately after fstat without blocking the sequential
+    adapter.
+    """
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0)
     try:
-        with open(path, "rb") as handle:
-            info = os.fstat(handle.fileno())
-            if not stat.S_ISREG(info.st_mode):
-                return AdapterFailure("credentials", "cannot read token file")
-            raw = handle.read(65537)
+        fd = os.open(path, flags)
+    except (OSError, ValueError):
+        return AdapterFailure("credentials", "cannot read token file")
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            return AdapterFailure("credentials", "cannot read token file")
+        if stat.S_IMODE(info.st_mode) & 0o077:
+            return AdapterFailure("credentials", "insecure token file")
+        chunks: List[bytes] = []
+        total = 0
+        while total < 65537:
+            chunk = os.read(fd, 65537 - total)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+        raw = b"".join(chunks)
     except OSError:
         return AdapterFailure("credentials", "cannot read token file")
-    if stat.S_IMODE(info.st_mode) & 0o077:
-        return AdapterFailure("credentials", "insecure token file")
+    finally:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
     if len(raw) > 65536:
         return AdapterFailure("credentials", "cannot read token file")
     token_bytes = raw.strip()

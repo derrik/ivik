@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import select
 import signal
 import socket
 import subprocess
@@ -17,6 +18,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 import unittest
 
 from ivik.v0.mcp import McpConfig, McpServer, ToolSpec
+from ivik.v0.mcp_client import AdapterFailure, read_checked_token
 
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -1137,6 +1139,155 @@ class TestMcpFailures(unittest.TestCase):
         self.assertEqual(err_read["code"], "bad_response")
         self.assertNotIn("mutation_outcome", err_read)
         self.assertNotIn("secret_token_xyz", json.dumps(resp_read))
+
+    def test_fifo_token_file_fails_promptly_without_native_request_and_stays_responsive(self):
+        with tempfile.TemporaryDirectory(dir="/tmp") as root:
+            # Long exchange timeout so a blocking open would clearly exceed our prompt bound.
+            env = _clean_env(root, IVIK_MCP_TIMEOUT="10")
+            tok_path = env["IVIK_V0_TOKEN_FILE"]
+            sock_path = env["IVIK_V0_SOCKET"]
+            os.mkfifo(tok_path, 0o600)
+            os.chmod(tok_path, 0o600)
+
+            def ok_list_peer(conn: socket.socket) -> None:
+                _read_http_request(conn)
+                body = json.dumps({"sources": []}).encode("utf-8")
+                resp = (
+                    f"HTTP/1.1 200 OK\r\n"
+                    f"Content-Type: application/json\r\n"
+                    f"Content-Length: {len(body)}\r\n"
+                    f"Connection: close\r\n\r\n"
+                ).encode("ascii") + body
+                conn.sendall(resp)
+
+            peer = _FakeUnixPeer(sock_path, ok_list_peer)
+            mcp = _McpSession(env)
+
+            def _bounded_request(
+                method: str,
+                params: Optional[Dict[str, Any]] = None,
+                *,
+                wait_seconds: float = 3.0,
+            ) -> Tuple[Dict[str, Any], float]:
+                assert mcp.proc.stdin is not None and mcp.proc.stdout is not None
+                req_id = mcp._next_id
+                mcp._next_id += 1
+                msg: Dict[str, Any] = {"jsonrpc": "2.0", "id": req_id, "method": method}
+                if params is not None:
+                    msg["params"] = params
+                t0 = time.monotonic()
+                mcp.proc.stdin.write((json.dumps(msg) + "\n").encode("utf-8"))
+                mcp.proc.stdin.flush()
+                ready, _, _ = select.select([mcp.proc.stdout], [], [], wait_seconds)
+                if not ready:
+                    mcp.proc.kill()
+                    self.fail(f"mcp blocked for > {wait_seconds}s on {method} with FIFO token path")
+                line = mcp.proc.stdout.readline()
+                elapsed = time.monotonic() - t0
+                if not line:
+                    self.fail("unexpected EOF from mcp stdout")
+                mcp.raw_stdout_lines.append(line)
+                resp = json.loads(line.decode("ascii"))
+                self.assertEqual(resp["id"], req_id)
+                return resp, elapsed
+
+            try:
+                init_resp, _ = _bounded_request("initialize", {"protocolVersion": "2025-11-25"})
+                self.assertIn("result", init_resp)
+
+                # Read tool against FIFO with no writer must fail promptly with credentials error.
+                r_list_msg, elapsed_list = _bounded_request(
+                    "tools/call", {"name": "ivik_source_list", "arguments": {}}
+                )
+                self.assertLess(elapsed_list, 2.0)
+                r_list = r_list_msg["result"]
+                self.assertTrue(r_list["isError"])
+                self.assertEqual(
+                    r_list["structuredContent"]["error"],
+                    {
+                        "code": "credentials",
+                        "message": "cannot read token file",
+                        "origin": "adapter",
+                        "http_status": None,
+                    },
+                )
+
+                # Mutation tool against FIFO with no writer must also fail promptly with not_applied.
+                r_put_msg, elapsed_put = _bounded_request(
+                    "tools/call",
+                    {"name": "ivik_source_put", "arguments": {"id": "s1", "text": "hi"}},
+                )
+                self.assertLess(elapsed_put, 2.0)
+                r_put = r_put_msg["result"]
+                self.assertTrue(r_put["isError"])
+                self.assertEqual(
+                    r_put["structuredContent"]["error"],
+                    {
+                        "code": "credentials",
+                        "message": "cannot read token file",
+                        "origin": "adapter",
+                        "http_status": None,
+                        "mutation_outcome": "not_applied",
+                    },
+                )
+
+                # No native socket request was made.
+                self.assertEqual(peer.connections, 0)
+
+                # Adapter remains responsive immediately afterwards.
+                ping_msg, elapsed_ping = _bounded_request("ping")
+                self.assertLess(elapsed_ping, 2.0)
+                self.assertEqual(ping_msg["result"], {})
+
+                # Replacing the FIFO with a valid 0600 regular token file allows normal operation.
+                os.unlink(tok_path)
+                token = _write_token(tok_path, mode=0o600)
+                r_ok_msg, elapsed_ok = _bounded_request(
+                    "tools/call", {"name": "ivik_source_list", "arguments": {}}
+                )
+                self.assertLess(elapsed_ok, 2.0)
+                r_ok = r_ok_msg["result"]
+                self.assertFalse(r_ok["isError"])
+                self.assertEqual(r_ok["structuredContent"], {"sources": []})
+                self.assertEqual(peer.connections, 1)
+            finally:
+                if mcp.proc.poll() is None:
+                    code, stderr = mcp.close()
+                else:
+                    mcp.proc.wait(timeout=5)
+                    code = mcp.proc.returncode
+                    stderr = mcp.proc.stderr.read() if mcp.proc.stderr else b""
+                peer.close()
+
+            self.assertEqual((code, stderr), (0, b""))
+            all_stdout = b"".join(mcp.raw_stdout_lines).decode("ascii")
+            for secret in (tok_path, sock_path, token):
+                self.assertNotIn(secret, all_stdout)
+
+    def test_read_checked_token_rejects_fifo_and_directory_without_blocking(self):
+        with tempfile.TemporaryDirectory(dir="/tmp") as root:
+            fifo_600 = os.path.join(root, "fifo600")
+            os.mkfifo(fifo_600, 0o600)
+            os.chmod(fifo_600, 0o600)
+            t0 = time.monotonic()
+            res_fifo = read_checked_token(fifo_600)
+            self.assertLess(time.monotonic() - t0, 1.0)
+            self.assertEqual(res_fifo, AdapterFailure("credentials", "cannot read token file"))
+
+            fifo_644 = os.path.join(root, "fifo644")
+            os.mkfifo(fifo_644, 0o644)
+            os.chmod(fifo_644, 0o644)
+            res_fifo_644 = read_checked_token(fifo_644)
+            self.assertEqual(res_fifo_644, AdapterFailure("credentials", "cannot read token file"))
+
+            subdir = os.path.join(root, "dir_tok")
+            os.mkdir(subdir, 0o700)
+            res_dir = read_checked_token(subdir)
+            self.assertEqual(res_dir, AdapterFailure("credentials", "cannot read token file"))
+
+            reg_path = os.path.join(root, "good_tok")
+            expected = _write_token(reg_path, mode=0o600)
+            self.assertEqual(read_checked_token(reg_path), expected)
 
 
 if __name__ == "__main__":

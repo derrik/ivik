@@ -45,7 +45,10 @@ INSTRUCTIONS = (
     "Use ivik_evidence_search for unassessed evidence spans (a miss does not establish absence). "
     "Use ivik_assess only with caller-supplied records and justified coverage; "
     "if complete coverage cannot be justified, use ivik_evidence_search instead. "
-    "Pass expected_revision on ivik_source_put and retry ambiguous writes with identical arguments."
+    "Strongly prefer passing expected_revision (0 for creation, or the latest revision) on ivik_source_put: "
+    "retrying an ambiguous write with identical arguments is only safe when expected_revision was supplied; "
+    "if expected_revision was omitted, read the current source state with ivik_source_get and reconcile "
+    "before deciding whether another write is appropriate."
 )
 
 
@@ -752,8 +755,12 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             name="ivik_source_put",
             description=(
                 "Store a new source or append a revision to an existing source. "
-                "Pass expected_revision (0 for a new source, or the latest revision) to guard against conflicts, "
-                "and retry ambiguous writes (outcome_unknown) with identical arguments."
+                "Strongly recommended: pass expected_revision (0 for creation, or the latest revision) "
+                "to guard against conflicts and make identical retries safe after outcome_unknown. "
+                "Without expected_revision, writes are not unconditionally idempotent because an intervening "
+                "writer can cause a blind retry to append a new revision with stale content; if expected_revision "
+                "was omitted and the outcome is unknown, inspect the current source state with ivik_source_get "
+                "and reconcile before deciding whether another write is appropriate."
             ),
             input_schema={
                 "type": "object",
@@ -785,7 +792,10 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
                     "expected_revision": {
                         "type": "integer",
                         "minimum": 0,
-                        "description": "Expected current revision (0 for a new source) for optimistic concurrency.",
+                        "description": (
+                            "Strongly recommended: expected current revision (0 for creation, or the latest "
+                            "revision) for optimistic concurrency and safe identical retries."
+                        ),
                     },
                 },
                 "required": ["id", "text"],
@@ -794,6 +804,7 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             annotations={
                 "readOnlyHint": False,
                 "destructiveHint": False,
+                # Approved spec (.anvil/spec.json, AC7) requires idempotentHint: True on put.
                 "idempotentHint": True,
                 "openWorldHint": False,
             },

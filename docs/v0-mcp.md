@@ -112,6 +112,15 @@ Unmarked argument types are strings. Descriptions steer callers to use
 do not establish absence) whenever complete coverage cannot be justified for
 `ivik_assess`.
 
+> **Conditional idempotency of `ivik_source_put`:** Strongly prefer passing
+> `expected_revision` (`0` for creation, or the latest revision) on every
+> `ivik_source_put`. Retrying an ambiguous write with identical arguments is
+> only safe when `expected_revision` was supplied; omitting `expected_revision`
+> allows an intervening writer to cause a blind retry to append a new revision
+> containing stale content (see Section 6). `idempotentHint: true` is retained
+> on `ivik_source_put` solely to preserve compatibility with the approved
+> specification contract (`docs/anvil/spec.md`, AC7).
+
 ## 5. Error Tables
 
 Error messages never include the socket path, token file path, store path, or
@@ -170,13 +179,18 @@ Checked in order:
 | Code | Message | When | `mutation_outcome` (put/delete) |
 |---|---|---|---|
 | `invalid_request` | `unknown argument`, `missing argument: <name>`, `argument <name> must be <type>`, `invalid source id: <id>`, `arguments must be valid Unicode text` | Strict argument check failed before connecting; nothing sent. | `not_applied` |
-| `credentials` | `cannot read token file` or `insecure token file` | Token file missing/unreadable, group/other permissions set, or `< 32` chars; nothing sent. | `not_applied` |
+| `credentials` | `cannot read token file` or `insecure token file` | Token file missing, non-regular (e.g. FIFO or directory; rejected promptly via nonblocking open + `fstat`), unreadable, group/other permissions set, or `< 32` chars; nothing sent. | `not_applied` |
 | `unavailable` | `service unavailable` | Could not connect to `IVIK_V0_SOCKET`; nothing sent. | `not_applied` |
 | `outcome_unknown` | `outcome unknown: the change may have been applied; retry with identical arguments` | **Put/delete only:** connected, but no complete, valid response arrived within `IVIK_MCP_TIMEOUT` and `IVIK_MCP_MAX_RESPONSE` (disconnect, timeout, oversized body, malformed response, or unexpected internal error). | `unknown` |
 | `timeout` | `no response within the time limit` | **Read tools only:** monotonic deadline (`IVIK_MCP_TIMEOUT`) expired during send or receive. | *(n/a)* |
 | `unavailable` | `no complete response from service` | **Read tools only:** connection closed or broken before full response body arrived. | *(n/a)* |
 | `response_too_large` | `response exceeds IVIK_MCP_MAX_RESPONSE` | **Read tools only:** native body exceeded `IVIK_MCP_MAX_RESPONSE`; no partial body returned. | *(n/a)* |
 | `bad_response` | `invalid response from service` | **Read tools only:** malformed HTTP or unexpected non-object JSON body. | *(n/a)* |
+
+The `outcome_unknown` message text above is fixed by the approved specification
+(`docs/anvil/spec.md`); for `ivik_source_put`, only retry blindly with identical
+arguments when `expected_revision` was supplied (otherwise inspect and reconcile
+first — see Section 6).
 
 ### 5.5 Native Service Error Codes (`origin: "service"`)
 
@@ -208,18 +222,29 @@ Relayed unchanged from `serve` with the native `code`, `message`, and
   knowledge state and may be retried by the client on transient `unavailable`,
   `timeout`, `busy`, or `overloaded` errors.
 - **Mutations (`ivik_source_put`, `ivik_source_delete`):**
+  - Always prefer passing `expected_revision` (`0` for creation, or the latest
+    revision) on `ivik_source_put` so optimistic concurrency protects against
+    intervening writers and makes identical retries safe.
   - If `mutation_outcome` is `"not_applied"`, no change occurred in the store.
     Fix the request (e.g. refresh `expected_revision` after `conflict`) or retry
     once the transient condition (`busy`, `overloaded`, `unavailable`) clears.
   - If `mutation_outcome` is `"unknown"` (`outcome_unknown`, or service
     `unknown`/`incomplete`/`corrupt`/`unavailable`), the change may or may not
-    have been committed. **Retry with identical arguments** (including the same
-    `expected_revision` on `ivik_source_put`):
-    - Repeating an already-committed `ivik_source_put` with identical text and
-      `expected_revision` returns `200 {"result": "unchanged", ...}` instead of
-      creating a duplicate revision.
-    - Repeating an already-committed `ivik_source_delete` returns
-      `200 {"result": "already_deleted", ...}`.
+    have been committed:
+    - **`ivik_source_put` with `expected_revision` supplied:** **retry with
+      identical arguments** (including the same `expected_revision`). Repeating
+      an already-committed write returns `200 {"result": "unchanged", ...}`
+      instead of creating a duplicate revision; if an intervening writer
+      committed a different revision, the native service returns `409 conflict`
+      (`mutation_outcome: "not_applied"`) rather than appending stale content.
+    - **`ivik_source_put` with `expected_revision` omitted:** **do not blindly
+      retry.** Without a revision precondition, an intervening writer can cause
+      an identical retry to append a new revision containing stale content. Call
+      `ivik_source_get` (or `ivik_source_list`) to inspect and reconcile the
+      current source state before deciding whether another write (with an
+      explicit `expected_revision`) is appropriate.
+    - **`ivik_source_delete`:** **retry with identical arguments**; repeating an
+      already-committed delete returns `200 {"result": "already_deleted", ...}`.
 
 ## 7. Design Rationale: Stdio & Standard Library Only
 
@@ -251,7 +276,11 @@ Relayed unchanged from `serve` with the native `code`, `message`, and
   - An interoperability test using the official `mcp` Python SDK client
     (`tests/unit/test_v0_mcp_interop.py`) is included, and automatically skips
     when `mcp` is not installed. In this stdlib-only environment, the `mcp`
-    package was **not installed**, so that test was **skipped** (not executed).
+    package is **not installed**, so that test was **skipped** (not executed).
+  - **Separate host SDK verification (not an Anvil rerun):** Derrik
+    independently ran `python -m unittest discover -s tests/unit -p 'test_v0_mcp_interop.py' -v`
+    on Weaver in a separate review checkout and virtual environment with the
+    official MCP Python SDK installed: `1` test passed in `0.274s`, `0` skips.
 
 ## 9. Limitations
 
@@ -309,8 +338,17 @@ Workbench intent registering IVIK V0 with Lisa needs only to:
 
 ## 12. Test Suite & Verification Record
 
+- **Original Anvil hidden acceptance suite:** `36/36` passed in the original
+  Anvil run (not rerun in this bounded review-hardening round).
+- **Separate host SDK interoperability check (not an Anvil rerun):** Derrik
+  independently ran `python -m unittest discover -s tests/unit -p 'test_v0_mcp_interop.py' -v`
+  on Weaver in a separate review checkout and virtual environment with the
+  official MCP Python SDK installed: `1` test passed in `0.274s`, `0` skips.
+
 Recorded on this host (`Python 3.14.4`, Linux `x86_64`, stdlib-only environment)
-by running `python3 -m unittest discover -s <dir> -t <dir>` for every suite:
+by running `python3 -m unittest discover -s <dir> -t <dir>` across the runnable
+core suites (and retaining the unchanged pre-existing baseline status of the
+historical suites):
 
 | Suite | Exit | Ran | Outcome | Notes |
 |---|---:|---:|---|---|
@@ -335,12 +373,12 @@ by running `python3 -m unittest discover -s <dir> -t <dir>` for every suite:
 | `tests/anvil/pb23ab45` | 0 | 1 | OK | Passed. |
 | `tests/anvil/pc869b43` | 0 | 7 | OK | Passed. |
 | `tests/public` | 0 | 7 | OK | Passed. |
-| `tests/unit` | 0 | 703 | OK (`skipped=12`) | Includes all 34 MCP unit tests (`test_v0_mcp_protocol.py`, `test_v0_mcp_tools.py`, `test_v0_mcp_failures.py`, `test_v0_mcp_delete.py` — 33 passed) plus `test_v0_mcp_interop.py` (1 skipped). |
+| `tests/unit` | 0 | 707 | OK (`skipped=12`) | Includes all 38 MCP unit tests (`test_v0_mcp_protocol.py`, `test_v0_mcp_tools.py`, `test_v0_mcp_failures.py`, `test_v0_mcp_delete.py` — 37 passed) plus `test_v0_mcp_interop.py` (1 skipped on this stdlib-only host). |
 
 **Unavailable optional dependencies (not installed in this environment):**
-- `mcp` (official Python MCP SDK) — `tests/unit/test_v0_mcp_interop.py` skipped (`1` skip).
+- `mcp` (official Python MCP SDK) — `tests/unit/test_v0_mcp_interop.py` skipped (`1` skip on this host; separately verified on Weaver by Derrik as noted above).
 - `torch` / `numpy` / local model artifacts — `10` skips in pre-existing neural/memory unit tests, plus `1` pinned-revision skip in `test_model_registry.py`.
 - `pytest` and `r8` — pre-existing import errors in `ivik_alpha/tests` and `samples/experiment-008/*`.
 
 **Summary across runnable core suites (`tests/anvil/*`, `tests/public`, `tests/unit`):**
-`781` tests ran, `769` passed, `0` failures, `0` errors, `12` skipped.
+`785` tests ran, `773` passed, `0` failures, `0` errors, `12` skipped.
