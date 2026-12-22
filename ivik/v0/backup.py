@@ -132,7 +132,10 @@ def _commit_staging(
         if exc.errno in (errno.ENOTEMPTY, errno.EEXIST, errno.ENOTDIR):
             raise V0Error(f"target not empty: {target_str}")
         raise V0Error(io_error_msg)
-    _fsync_dir(abs_target.parent)
+    try:
+        _fsync_dir(abs_target.parent)
+    except OSError:
+        raise V0Error(io_error_msg)
 
 
 def _is_corrupt_ledger(store: SourceStore) -> bool:
@@ -163,8 +166,8 @@ def backup_store(store: SourceStore, out_dir: Union[str, Path]) -> BackupSummary
     with store.locked():
         try:
             sources = store.load_ledger()
-        except V0Error:
-            if _is_corrupt_ledger(store):
+        except V0Error as exc:
+            if exc.code == "corrupt" or _is_corrupt_ledger(store):
                 raise V0Error(f"store not healthy: {store.root_str}")
             raise
 

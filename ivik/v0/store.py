@@ -162,20 +162,17 @@ class CheckResult:
 
 
 def _fsync_dir(path: Path) -> None:
-    """Best-effort fsync of a directory to make renames/unlinks durable."""
-    try:
-        fd = os.open(str(path), os.O_RDONLY)
-    except OSError:
-        return
+    """Fsync a directory so renames, links, and unlinks are durable."""
+    fd = os.open(str(path), os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
-    except OSError:
-        pass
-    finally:
+    except BaseException:
         try:
             os.close(fd)
         except OSError:
             pass
+        raise
+    os.close(fd)
 
 
 def _ensure_private_dir(path: Path) -> bool:
@@ -203,8 +200,15 @@ def _ensure_private_dir(path: Path) -> bool:
             if not directory.is_dir():
                 raise
             continue
-        os.chmod(directory, 0o700)
-        _fsync_dir(directory.parent)
+        try:
+            os.chmod(directory, 0o700)
+            _fsync_dir(directory.parent)
+        except OSError:
+            try:
+                os.rmdir(directory)
+            except OSError:
+                pass
+            raise
         if directory == path:
             created_target = True
     return created_target
@@ -233,6 +237,20 @@ class SourceStore:
             f"cannot access store: {self.root_str}",
             code=code,
             public_message="cannot access store",
+        )
+
+    def _missing_ledger_error(self) -> V0Error:
+        return V0Error(
+            f"missing ledger: {self.root_str}",
+            code="corrupt",
+            public_message="missing ledger",
+        )
+
+    def _durability_unknown_error(self) -> V0Error:
+        return V0Error(
+            f"durability outcome unknown: {self.root_str}",
+            code="unknown",
+            public_message="durability outcome unknown",
         )
 
     def _busy_error(self) -> V0Error:
@@ -367,17 +385,13 @@ class SourceStore:
         try:
             _ensure_private_dir(target.parent)
             fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=str(target.parent))
-            try:
-                with os.fdopen(fd, "wb") as handle:
-                    os.fchmod(handle.fileno(), 0o600)
-                    handle.write(data)
-                    handle.flush()
-                    os.fsync(handle.fileno())
-            except Exception:
-                raise
+            with os.fdopen(fd, "wb") as handle:
+                os.fchmod(handle.fileno(), 0o600)
+                handle.write(data)
+                handle.flush()
+                os.fsync(handle.fileno())
             os.replace(tmp_path, target)
             tmp_path = None
-            _fsync_dir(target.parent)
         except OSError:
             if tmp_path is not None:
                 try:
@@ -386,15 +400,22 @@ class SourceStore:
                     pass
             raise self._access_error()
 
+        try:
+            _fsync_dir(target.parent)
+        except OSError:
+            raise self._durability_unknown_error()
+
     def _append_ledger_event(self, event: dict) -> None:
         try:
             if self.root.exists() and not self.root.is_dir():
                 raise self._access_error()
             _ensure_private_dir(self.root)
             existing = b""
+            if self.ledger_path.is_symlink():
+                raise self._access_error("corrupt")
             if self.ledger_path.exists():
                 if self.ledger_path.is_dir():
-                    raise self._access_error()
+                    raise self._access_error("corrupt")
                 existing = self.ledger_path.read_bytes()
         except OSError:
             raise self._access_error()
@@ -407,15 +428,38 @@ class SourceStore:
             existing += b"\n"
         self._atomic_write_bytes(self.ledger_path, existing + line)
 
+    def _validate_absent_ledger(self) -> None:
+        """Verify an absent ledger is genuine initialization, not lost metadata.
+
+        An absent ledger.jsonl is accepted only when the store root does not
+        exist, is an empty directory, or contains solely leftover '.tmp-*'
+        regular staging files from an uncommitted first-write interruption.
+        Any surviving sources/, index/, or other entries fail closed as corrupt.
+        """
+        if self.ledger_path.is_symlink():
+            raise self._missing_ledger_error()
+        if not self.root.exists() and not self.root.is_symlink():
+            return
+        if not self.root.is_dir():
+            raise self._access_error()
+        try:
+            entries = list(self.root.iterdir())
+        except OSError:
+            raise self._access_error()
+        for child in entries:
+            if child.is_symlink() or not child.is_file() or not child.name.startswith(".tmp-"):
+                raise self._missing_ledger_error()
+
     def ledger_digest(self) -> str:
         """Return SHA-256 hex digest of ledger.jsonl (or empty bytes if absent)."""
         try:
             if self.root.exists() and not self.root.is_dir():
                 raise self._access_error()
             if not self.ledger_path.exists():
+                self._validate_absent_ledger()
                 return hashlib.sha256(b"").hexdigest()
-            if self.ledger_path.is_dir():
-                raise self._access_error()
+            if self.ledger_path.is_symlink() or self.ledger_path.is_dir():
+                raise self._access_error("corrupt")
             return hashlib.sha256(self.ledger_path.read_bytes()).hexdigest()
         except OSError:
             raise self._access_error()
@@ -425,8 +469,9 @@ class SourceStore:
             if self.root.exists() and not self.root.is_dir():
                 raise self._access_error()
             if not self.ledger_path.exists():
+                self._validate_absent_ledger()
                 return {}
-            if self.ledger_path.is_dir():
+            if self.ledger_path.is_symlink() or self.ledger_path.is_dir():
                 raise self._access_error("corrupt")
             raw = self.ledger_path.read_bytes().decode("utf-8")
         except UnicodeDecodeError:
@@ -493,7 +538,7 @@ class SourceStore:
     def _verify_revision_bytes(self, source_id: str, rev: RevisionRecord) -> Optional[bytes]:
         path = self.revision_path(source_id, rev.revision)
         try:
-            if not path.is_file():
+            if path.is_symlink() or not path.is_file():
                 return None
             data = path.read_bytes()
         except FileNotFoundError:
@@ -675,6 +720,82 @@ class SourceStore:
             and (effective is None or effective == latest.effective)
         )
 
+    def _confirm_unchanged(
+        self, source_id: str, latest: RevisionRecord, data: bytes
+    ) -> Tuple[str, RevisionRecord]:
+        """Verify stored revision bytes and directory durability before returning UNCHANGED."""
+        stored = self.read_revision_bytes(source_id, latest)
+        if stored != data:
+            raise V0Error(
+                f"source corrupted: {source_id} revision {latest.revision}",
+                code="corrupt",
+            )
+        rev_dir = self.revision_path(source_id, latest.revision).parent
+        try:
+            _fsync_dir(rev_dir)
+            _fsync_dir(self.root)
+        except OSError:
+            raise self._durability_unknown_error()
+        return ("UNCHANGED", latest)
+
+    def _ledger_confirmed_unchanged(
+        self, pre_ledger_bytes: Optional[bytes], exc: BaseException
+    ) -> bool:
+        """Return True only when ledger.jsonl is confirmed unchanged after a failed append."""
+        if isinstance(exc, V0Error) and exc.code == "unknown":
+            return False
+        if pre_ledger_bytes is None:
+            return False
+        try:
+            if self.ledger_path.is_symlink() or not self.ledger_path.is_file():
+                return False
+            return self.ledger_path.read_bytes() == pre_ledger_bytes
+        except OSError:
+            return False
+
+    def _rollback_uncommitted_put(
+        self,
+        rev_path: Path,
+        *,
+        unlink_rev: bool,
+        parent_existed: bool,
+        sources_dir_existed: bool,
+        created_empty_ledger: bool,
+    ) -> None:
+        """Best-effort cleanup of an uncommitted put after confirming ledger did not advance."""
+        try:
+            if unlink_rev and rev_path.exists():
+                rev_path.unlink()
+                try:
+                    _fsync_dir(rev_path.parent)
+                except OSError:
+                    pass
+            if not parent_existed and rev_path.parent.is_dir():
+                try:
+                    rev_path.parent.rmdir()
+                    _fsync_dir(self.sources_dir)
+                except OSError:
+                    pass
+            if not sources_dir_existed and self.sources_dir.is_dir():
+                try:
+                    self.sources_dir.rmdir()
+                    _fsync_dir(self.root)
+                except OSError:
+                    pass
+            if (
+                created_empty_ledger
+                and not self.sources_dir.exists()
+                and self.ledger_path.is_file()
+                and self.ledger_path.stat().st_size == 0
+            ):
+                try:
+                    self.ledger_path.unlink()
+                    _fsync_dir(self.root)
+                except OSError:
+                    pass
+        except OSError:
+            pass
+
     def _put(
         self,
         source_id: str,
@@ -732,7 +853,7 @@ class SourceStore:
                         f"revision conflict: {source_id} latest {latest_num}",
                         code="conflict",
                     )
-                return ("UNCHANGED", existing.latest)
+                return self._confirm_unchanged(source_id, existing.latest, data)
 
             # 5. Kind
             if existing is None:
@@ -777,19 +898,53 @@ class SourceStore:
                 latest = existing.latest
                 if digest == latest.sha256 and byte_count == latest.bytes:
                     if self._matches_latest(latest, digest, byte_count, author, effective):
-                        return ("UNCHANGED", latest)
+                        return self._confirm_unchanged(source_id, latest, data)
                     # Preserve untouched provenance field on metadata-only correction.
                     if stored_author is None:
                         stored_author = latest.author
                     if stored_effective is None:
                         stored_effective = latest.effective
 
-            # 11. Store revision atomically and commit ledger event with rollback on failure
+            # 11. Initialize ledger durably before creating any sources/ entry so
+            #     an absent ledger with surviving sources/ is always distinguishable
+            #     from an uncommitted first-write interruption.
+            created_empty_ledger = False
+            if not self.ledger_path.exists():
+                try:
+                    self._atomic_write_bytes(self.ledger_path, b"")
+                except V0Error as exc:
+                    if exc.code == "unknown":
+                        try:
+                            if (
+                                self.ledger_path.is_file()
+                                and self.ledger_path.stat().st_size == 0
+                            ):
+                                self.ledger_path.unlink()
+                        except OSError:
+                            pass
+                        raise self._access_error()
+                    raise
+                created_empty_ledger = True
+
+            # 12. Store revision atomically and commit ledger event without
+            #     removing committed revision bytes if ledger replacement may have happened.
             rev_num = 1 if existing is None else existing.latest.revision + 1
             rev_path = self.revision_path(source_id, rev_num)
             sources_dir_existed = self.sources_dir.exists()
             parent_existed = rev_path.parent.exists()
-            self._atomic_write_bytes(rev_path, data)
+            rev_existed = rev_path.exists()
+            try:
+                self._atomic_write_bytes(rev_path, data)
+            except V0Error as exc:
+                self._rollback_uncommitted_put(
+                    rev_path,
+                    unlink_rev=(not rev_existed) or (exc.code == "unknown"),
+                    parent_existed=parent_existed,
+                    sources_dir_existed=sources_dir_existed,
+                    created_empty_ledger=created_empty_ledger,
+                )
+                raise self._access_error()
+
             event = {
                 "event": "put",
                 "id": source_id,
@@ -802,26 +957,20 @@ class SourceStore:
                 "bytes": byte_count,
             }
             try:
+                pre_ledger_bytes: Optional[bytes] = self.ledger_path.read_bytes()
+            except OSError:
+                pre_ledger_bytes = None
+            try:
                 self._append_ledger_event(event)
-            except Exception:
-                try:
-                    if rev_path.exists():
-                        rev_path.unlink()
-                        _fsync_dir(rev_path.parent)
-                    if not parent_existed and rev_path.parent.is_dir():
-                        try:
-                            rev_path.parent.rmdir()
-                            _fsync_dir(self.sources_dir)
-                        except OSError:
-                            pass
-                    if not sources_dir_existed and self.sources_dir.is_dir():
-                        try:
-                            self.sources_dir.rmdir()
-                            _fsync_dir(self.root)
-                        except OSError:
-                            pass
-                except OSError:
-                    pass
+            except Exception as exc:
+                if self._ledger_confirmed_unchanged(pre_ledger_bytes, exc):
+                    self._rollback_uncommitted_put(
+                        rev_path,
+                        unlink_rev=True,
+                        parent_existed=parent_existed,
+                        sources_dir_existed=sources_dir_existed,
+                        created_empty_ledger=created_empty_ledger,
+                    )
                 raise
             self._cleanup_tmp_files(rev_path.parent)
             self._cleanup_tmp_files(self.root)
@@ -911,17 +1060,30 @@ class SourceStore:
 
             has_residuals = self._source_has_residuals(source_id, entry)
             if entry.deleted and not has_residuals:
+                try:
+                    if self.sources_dir.is_dir() and not self.sources_dir.is_symlink():
+                        _fsync_dir(self.sources_dir)
+                    _fsync_dir(self.root)
+                except OSError:
+                    raise self._durability_unknown_error()
                 return ("already_deleted", entry.revision_count)
 
             if not entry.deleted:
                 tombstone_observed = effective_observed
-                self._append_ledger_event(
-                    {
-                        "event": "delete_pending",
-                        "id": source_id,
-                        "observed": tombstone_observed,
-                    }
-                )
+                try:
+                    self._append_ledger_event(
+                        {
+                            "event": "delete_pending",
+                            "id": source_id,
+                            "observed": tombstone_observed,
+                        }
+                    )
+                except V0Error as exc:
+                    if exc.code == "unknown":
+                        # delete_pending replaced ledger.jsonl, but dir fsync failed;
+                        # cleanup has not run yet so deletion is incomplete.
+                        exc.code = "incomplete"
+                    raise
                 needs_finalize = True
             else:
                 tombstone_observed = entry.deleted_at or effective_observed
@@ -932,19 +1094,35 @@ class SourceStore:
                 if self.sources_dir.is_symlink():
                     raise self._access_error()
                 self._remove_tree(src_dir)
+                if self.sources_dir.is_dir():
+                    try:
+                        _fsync_dir(self.sources_dir)
+                    except OSError:
+                        raise self._access_error()
                 self._remove_tree(self.index_dir)
+                try:
+                    _fsync_dir(self.root)
+                except OSError:
+                    raise self._access_error()
 
                 if needs_finalize:
-                    self._append_ledger_event(
-                        {
-                            "event": "delete",
-                            "id": source_id,
-                            "observed": tombstone_observed,
-                        }
-                    )
+                    try:
+                        self._append_ledger_event(
+                            {
+                                "event": "delete",
+                                "id": source_id,
+                                "observed": tombstone_observed,
+                            }
+                        )
+                    except V0Error as exc:
+                        if exc.code == "unknown":
+                            raise
+                        exc.code = "incomplete"
+                        raise
             except V0Error as exc:
-                # The source already reads as deleted; only the cleanup is pending.
-                exc.code = "incomplete"
+                if exc.code != "unknown":
+                    # The source already reads as deleted; only the cleanup is pending.
+                    exc.code = "incomplete"
                 raise
             self._cleanup_tmp_files(self.root)
             return ("deleted", entry.revision_count)

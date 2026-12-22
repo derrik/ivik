@@ -128,16 +128,31 @@ python3 ivik.py api METHOD PATH [--data JSON | --data-file FILE]
 - **Durability before acknowledgement:** Revision files and `ledger.jsonl` are
   written to temporary files, `fsync`'d, atomically linked/renamed, and their
   parent directories `fsync`'d before the lock is released or an HTTP response
-  is sent.
+  is sent. Directory `fsync` failures on authoritative writes, deletes, or
+  unlinks are never ignored:
+  - A failure *before* `ledger.jsonl` replacement rolls back uncommitted files
+    and returns `503 unavailable` (or `500 incomplete` during delete cleanup).
+  - A directory `fsync` failure *after* `ledger.jsonl` replacement preserves
+    committed revision bytes (never deleting them) and returns `500 unknown`
+    (`durability outcome unknown`). Retrying the idempotent `PUT` or `DELETE`
+    once the fault clears re-verifies revision integrity and directory
+    durability before returning `200 unchanged` or `200 already_deleted`.
+  - Disposable `index/` and `IVIK_V0_METRICS_FILE` updates remain best-effort.
 - **Idempotent `PUT` & optimistic concurrency (`expected_revision`):**
   - Repeating a `PUT` with identical text, kind, author, and effective date
-    returns `200 unchanged` with the existing revision.
+    returns `200 unchanged` with the existing revision only after verifying
+    that the stored revision bytes on disk match the ledger's byte length,
+    SHA-256, and payload (and confirming directory durability). Missing or
+    altered bytes fail closed with `500 corrupt`
+    (`source corrupted: <id> revision <n>`); unreadable bytes return
+    `503 unavailable`.
   - When `expected_revision` is supplied (where `0` means the source does not
     yet exist), it is checked inside the same exclusive store lock as the
     write. If it differs from the current latest revision `L`, the service
-    returns `200 unchanged` *only* when `expected_revision == L - 1` and the
-    payload matches revision `L` (safe retry after an `outcome unknown`
-    disconnect); otherwise it returns `409 conflict`
+    returns `200 unchanged` *only* when `expected_revision == L - 1`, the
+    payload matches revision `L`, and revision `L`'s bytes on disk pass
+    integrity verification (safe retry after an `outcome unknown` disconnect
+    or durability uncertainty); otherwise it returns `409 conflict`
     (`revision conflict: <id> latest <L>`) and writes nothing.
 - **Idempotent `DELETE` & two-phase tombstone:**
   - `DELETE` first appends a `delete_pending` ledger event (making the source
@@ -166,9 +181,9 @@ Host store paths are omitted from API error messages (`cannot access store`,
 | `409` | `conflict` | `expected_revision` mismatch, `observed` timestamp order violation, or kind change. |
 | `410` | `deleted` | Source has been deleted (`source deleted: <id>`). |
 | `413` | `too_large` | `Content-Length` exceeds `IVIK_V0_MAX_BODY`. |
-| `500` | `corrupt` | Unparsable ledger or SHA-256 mismatch on revision bytes. |
+| `500` | `corrupt` | Unparsable ledger, missing authoritative ledger in an existing store (`missing ledger`), or SHA-256 mismatch on revision bytes. |
 | `500` | `incomplete` | Deletion cleanup failed; retry `DELETE` after resolving filesystem fault. |
-| `500` | `unknown` | Unexpected internal fault. |
+| `500` | `unknown` | Unexpected internal fault or unconfirmed directory `fsync` after `ledger.jsonl` replacement (`durability outcome unknown`; retry the idempotent mutation). |
 | `503` | `busy` | Store directory `flock(2)` not acquired within `IVIK_V0_LOCK_TIMEOUT`. |
 | `503` | `unavailable` | Store I/O error (`cannot access store`). |
 | `503` | `overloaded` | `IVIK_V0_MAX_CONCURRENCY` knowledge requests already in flight. |
@@ -287,16 +302,34 @@ backup was taken.
 
 ### 7.6 Recovery
 
-- **Interrupted writes / pending deletions:** Restarting `serve` runs startup
-  recovery under the store lock: it deletes leftover `.tmp-*` files and
-  finishes any `delete_pending` deletions. Orphan revision files are never
-  automatically deleted.
+- **Interrupted writes / pending deletions:** On first write to an empty store,
+  `ledger.jsonl` is initialized durably before creating `sources/`, so an
+  uncommitted first-write interruption either leaves only `.tmp-*` files in the
+  store root or leaves an empty `ledger.jsonl` alongside an uncommitted orphan
+  revision. Restarting `serve` runs startup recovery under the store lock: on a
+  valid ledger (or genuine empty/`.tmp-*`-only initialization) it deletes
+  leftover `.tmp-*` files and finishes any `delete_pending` deletions. Orphan
+  revision files are never automatically deleted, and startup recovery never
+  modifies a corrupt or missing-ledger store.
+- **Missing authoritative ledger (`503 corrupt`, `missing ledger`):** If
+  `ledger.jsonl` is absent while `sources/`, `index/`, or other unexpected
+  entries exist in `IVIK_V0_STORE`, all reads, readiness checks, backups, and
+  mutations fail closed (`corrupt`), and surviving revision files are never
+  overwritten or auto-deleted. Safe recovery:
+  1. Stop `serve` (`systemctl --user stop ivik-v0.service`).
+  2. Move the damaged store aside (`mv ~/.local/share/ivik-v0/store ~/.local/share/ivik-v0/store.damaged`)
+     so surviving `sources/<id>/<rev>.txt` files remain preserved.
+  3. Restore from the last known-good backup (`python3 ivik.py restore --from /path/to/backup-dir`),
+     or if no backup exists, inspect the preserved revision files and explicitly
+     re-ingest them into a fresh store with their known provenance.
+  4. Start `serve` and verify `/v1/health/ready` and `/v1/check`.
 - **`incomplete` readiness (`503`):** Check filesystem permissions on
   `sources/<id>/`, fix the fault, and either retry `DELETE /v1/sources/{id}`
   or restart `serve`.
 - **`corrupt` readiness (`503`):** `serve` starts even on a corrupt store so
-  operators can inspect `/v1/check`. Inspect the `corrupt` entries, stop
-  `serve`, and restore from the last known-good backup.
+  operators can inspect `/v1/check` (or diagnose a missing/unparsable ledger).
+  Inspect the `corrupt` entries, stop `serve`, move the damaged store aside,
+  and restore from the last known-good backup.
 - **Corrupt or stale index:** Delete `$IVIK_V0_STORE/index/` (safe while
   stopped or running); the next `evidence` query rebuilds it automatically.
 

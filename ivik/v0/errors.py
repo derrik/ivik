@@ -7,7 +7,7 @@ class V0Error(Exception):
     """User-facing error raised by IVIK V0 commands and store operations.
 
     ``code`` is a stable machine-readable category: invalid_request, not_found,
-    deleted, conflict, corrupt, incomplete, busy or unavailable.
+    deleted, conflict, corrupt, incomplete, unknown, busy or unavailable.
     ``public_message`` is the text safe to return to service clients; it differs
     from ``str(error)`` only where the CLI message names a host path.
     """

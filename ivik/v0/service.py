@@ -36,6 +36,7 @@ from ivik.v0.store import (
     VALID_KINDS,
     SourceStore,
     _ensure_private_dir,
+    _fsync_dir,
     _parse_lock_timeout,
     utc_now,
     validate_source_id,
@@ -118,6 +119,7 @@ def _create_token_file(path: str) -> None:
                 pass
         finally:
             os.unlink(tmp_path)
+        _fsync_dir(Path(directory))
     except OSError:
         raise V0Error(f"cannot write token file: {path}")
 
@@ -295,14 +297,22 @@ class ServiceStore(SourceStore):
         started = time.monotonic()
         try:
             with self.locked():
+                sources = self.load_ledger()
                 for directory, _, files in os.walk(self.root, onerror=_log_fault):
+                    removed_any = False
                     for name in files:
                         if name.startswith(".tmp-"):
                             try:
                                 (Path(directory) / name).unlink()
+                                removed_any = True
                             except OSError as exc:
                                 _log_fault(exc)
-                for entry in self.load_ledger().values():
+                    if removed_any:
+                        try:
+                            _fsync_dir(Path(directory))
+                        except OSError as exc:
+                            _log_fault(exc)
+                for entry in sources.values():
                     if entry.delete_pending:
                         try:
                             self.delete_idempotent(entry.source_id)
@@ -311,6 +321,7 @@ class ServiceStore(SourceStore):
                 self.telemetry.recovery_seconds = time.monotonic() - started
                 self.sample()
         except Exception as exc:
+            self.telemetry.sample_health(False)
             self.telemetry.recovery_seconds = time.monotonic() - started
             _log_fault(exc)
         self.telemetry.export()
