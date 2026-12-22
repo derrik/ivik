@@ -15,7 +15,7 @@ The two rounds of AI review do not constitute formal academic peer review.
 
 - [Release notes for the research report, edition 1.0](docs/research/revised/RELEASE-NOTES.md)
 - [Reproduction guide and offline checks](docs/research/revised/reproduction/README.md)
-- [IVIK V0 recommendation](docs/research/revised/IVIK-V0-RECOMMENDATION.md) · The combined design remains untested. · [IVIK V0 assessment contract](docs/v0-assessment.md)
+- [IVIK V0 recommendation](docs/research/revised/IVIK-V0-RECOMMENDATION.md) · The combined design remains untested. · [IVIK V0 assessment contract](docs/v0-assessment.md) · [IVIK V0 local service & operator guide](docs/v0-service.md) · [IVIK V0 benchmark & test record](docs/v0-benchmark.md)
 
 ### Research archive
 

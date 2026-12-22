@@ -1698,6 +1698,33 @@ def _cmd_api(args):
     return ([text], 0 if 200 <= status < 300 else 1)
 
 
+def _parse_bench_int(raw, flag):
+    if not re.fullmatch(r"-?[0-9]+", str(raw)):
+        raise CLIError("invalid %s" % flag)
+    return int(raw)
+
+
+def _cmd_bench(args):
+    from ivik.v0.bench import run_benchmark
+    from ivik.v0.errors import V0Error
+    sources = _parse_bench_int(args.sources, "--sources")
+    clients = _parse_bench_int(args.clients, "--clients")
+    requests = _parse_bench_int(args.requests, "--requests")
+    try:
+        run_benchmark(
+            out_path=args.out,
+            sources=sources,
+            clients=clients,
+            requests=requests,
+        )
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return [
+        "BENCH sources=%d clients=%d requests=%d out=%s"
+        % (sources, clients, requests, args.out)
+    ]
+
+
 def build_parser():
     parser = _Parser(prog="ivik.py", description="IVIK research laboratory")
     sub = parser.add_subparsers(dest="command", parser_class=_Parser)
@@ -2141,6 +2168,13 @@ def build_parser():
     p = sub.add_parser("restore", help="restore a V0 store from a backup")
     p.add_argument("--from", dest="source", required=True)
     p.set_defaults(func=_cmd_restore)
+
+    p = sub.add_parser("bench", help="run an isolated synthetic benchmark of the V0 service")
+    p.add_argument("--out", required=True)
+    p.add_argument("--sources", default="100")
+    p.add_argument("--clients", default="4")
+    p.add_argument("--requests", default="200")
+    p.set_defaults(func=_cmd_bench)
 
     return parser
 
