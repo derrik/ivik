@@ -257,16 +257,17 @@ def validate_arguments(
                 mutation_outcome="not_applied",
             )
     for spec in specs:
+        if spec.required and spec.name not in arguments:
+            return tool_error(
+                "invalid_request",
+                f"missing argument: {spec.name}",
+                origin="adapter",
+                http_status=None,
+                is_mutation=is_mutation,
+                mutation_outcome="not_applied",
+            )
+    for spec in specs:
         if spec.name not in arguments:
-            if spec.required:
-                return tool_error(
-                    "invalid_request",
-                    f"missing argument: {spec.name}",
-                    origin="adapter",
-                    http_status=None,
-                    is_mutation=is_mutation,
-                    mutation_outcome="not_applied",
-                )
             continue
         value = arguments[spec.name]
         if not spec.check(value):
@@ -278,15 +279,18 @@ def validate_arguments(
                 is_mutation=is_mutation,
                 mutation_outcome="not_applied",
             )
-        if spec.is_source_id and not SOURCE_ID_RE.match(value):
-            return tool_error(
-                "invalid_request",
-                f"invalid source id: {value}",
-                origin="adapter",
-                http_status=None,
-                is_mutation=is_mutation,
-                mutation_outcome="not_applied",
-            )
+    for spec in specs:
+        if spec.is_source_id and spec.name in arguments:
+            value = arguments[spec.name]
+            if not SOURCE_ID_RE.match(value):
+                return tool_error(
+                    "invalid_request",
+                    f"invalid source id: {value}",
+                    origin="adapter",
+                    http_status=None,
+                    is_mutation=is_mutation,
+                    mutation_outcome="not_applied",
+                )
     try:
         json.dumps(arguments, ensure_ascii=False).encode("utf-8")
     except (UnicodeEncodeError, ValueError, TypeError):

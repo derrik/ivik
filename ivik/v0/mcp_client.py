@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import json
 import os
 import re
+import select
 import socket
 import stat
 import time
@@ -217,6 +218,26 @@ def _read_chunked_body(
         del buf[:need]
 
 
+def _read_eof_body(
+    sock: socket.socket,
+    initial: bytearray,
+    max_response: int,
+    deadline: float,
+) -> Union[bytes, AdapterFailure]:
+    if len(initial) > max_response:
+        return AdapterFailure("too_large", "response exceeds IVIK_MCP_MAX_RESPONSE")
+    body = initial
+    while True:
+        chunk = _recv_until_deadline(sock, 65536, deadline)
+        if isinstance(chunk, AdapterFailure):
+            return chunk
+        if not chunk:
+            return bytes(body)
+        body.extend(chunk)
+        if len(body) > max_response:
+            return AdapterFailure("too_large", "response exceeds IVIK_MCP_MAX_RESPONSE")
+
+
 def exchange(
     method: str,
     path: str,
@@ -239,6 +260,10 @@ def exchange(
 
     sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     try:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return AdapterFailure("not_connected", "service unavailable")
+        sock.settimeout(remaining)
         try:
             sock.connect(sock_path)
         except OSError:
@@ -268,9 +293,21 @@ def exchange(
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 return AdapterFailure("timeout", "no response within the time limit")
+            try:
+                rlist, wlist, _ = select.select([sock], [sock], [], remaining)
+            except OSError:
+                break
+            if rlist:
+                # The service may have answered early (e.g. 413) or closed; try reading.
+                break
+            if not wlist:
+                return AdapterFailure("timeout", "no response within the time limit")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return AdapterFailure("timeout", "no response within the time limit")
             sock.settimeout(remaining)
             try:
-                n = sock.send(view[sent:])
+                n = sock.send(view[sent : sent + 65536])
             except (TimeoutError, socket.timeout):
                 return AdapterFailure("timeout", "no response within the time limit")
             except OSError:
@@ -291,6 +328,8 @@ def exchange(
 
         if is_chunked:
             raw_body = _read_chunked_body(sock, remainder, max_response, deadline)
+        elif te_values:
+            return AdapterFailure("bad_response", "invalid response from service")
         elif cl_values:
             if len(cl_values) != 1 or not _CONTENT_LENGTH_RE.match(cl_values[0]):
                 return AdapterFailure("bad_response", "invalid response from service")
@@ -299,7 +338,7 @@ def exchange(
                 return AdapterFailure("too_large", "response exceeds IVIK_MCP_MAX_RESPONSE")
             raw_body = _read_fixed_body(sock, remainder, length, deadline)
         else:
-            return AdapterFailure("no_complete_response", "no complete response from service")
+            raw_body = _read_eof_body(sock, remainder, max_response, deadline)
 
         if isinstance(raw_body, AdapterFailure):
             return raw_body
