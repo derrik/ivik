@@ -45,10 +45,11 @@ INSTRUCTIONS = (
     "Use ivik_evidence_search for unassessed evidence spans (a miss does not establish absence). "
     "Use ivik_assess only with caller-supplied records and justified coverage; "
     "if complete coverage cannot be justified, use ivik_evidence_search instead. "
-    "Strongly prefer passing expected_revision (0 for creation, or the latest revision) on ivik_source_put: "
-    "retrying an ambiguous write with identical arguments is only safe when expected_revision was supplied; "
-    "if expected_revision was omitted, read the current source state with ivik_source_get and reconcile "
-    "before deciding whether another write is appropriate."
+    "Every ivik_source_put call requires expected_revision (0 for creation, or the current latest revision). "
+    "If its outcome is unknown, an identical retry with the same expected_revision never appends over a newer revision; "
+    "it may still fail with conflict. "
+    "A conflict rejects only the current attempt and does not prove that an earlier attempt never committed: "
+    "inspect the source with ivik_source_get and reconcile before deciding whether a new write with a new expected_revision is appropriate."
 )
 
 
@@ -777,12 +778,15 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             name="ivik_source_put",
             description=(
                 "Store a new source or append a revision to an existing source. "
-                "Strongly recommended: pass expected_revision (0 for creation, or the latest revision) "
-                "to guard against conflicts and make identical retries safe after outcome_unknown. "
-                "Without expected_revision, writes are not unconditionally idempotent because an intervening "
-                "writer can cause a blind retry to append a new revision with stale content; if expected_revision "
-                "was omitted and the outcome is unknown, inspect the current source state with ivik_source_get "
-                "and reconcile before deciding whether another write is appropriate."
+                "expected_revision is required: 0 for creation, or the current latest revision of an existing source. "
+                "The write applies only while the source is still at that revision, so an identical retry never appends "
+                "over a newer revision: it stores the text if nothing was written since, returns unchanged if that write "
+                "is already the latest revision, or fails with conflict. "
+                "A conflict means this attempt was not applied; it does not prove that an earlier attempt with an unknown "
+                "outcome never committed. "
+                "After a conflict, inspect the source with ivik_source_get and reconcile before deciding whether a new "
+                "write with a new expected_revision is appropriate. "
+                "The adapter never looks up expected_revision, changes arguments or retries."
             ),
             input_schema={
                 "type": "object",
@@ -815,8 +819,8 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
                         "type": "integer",
                         "minimum": 0,
                         "description": (
-                            "Strongly recommended: expected current revision (0 for creation, or the latest "
-                            "revision) for optimistic concurrency and safe identical retries."
+                            "Required precondition: 0 for creation, or the current latest revision of an existing "
+                            "source. Keep it unchanged when retrying the same write."
                         ),
                     },
                 },
@@ -826,7 +830,7 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
             annotations={
                 "readOnlyHint": False,
                 "destructiveHint": False,
-                # Approved spec (.anvil/spec.json, AC7) requires idempotentHint: True on put.
+                # Accurate with mandatory expected_revision: repeating an applied call has no further effect.
                 "idempotentHint": True,
                 "openWorldHint": False,
             },
