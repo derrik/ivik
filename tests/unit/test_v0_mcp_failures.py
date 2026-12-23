@@ -23,6 +23,11 @@ from ivik.v0.mcp_client import AdapterFailure, read_checked_token
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 IVIK_PY = os.path.join(REPO_ROOT, "ivik.py")
+PUT_OUTCOME_UNKNOWN = (
+    "outcome unknown: the change may have been applied; an identical retry with the same "
+    "expected_revision cannot append over a newer revision; if it conflicts, inspect and "
+    "reconcile the current source before deciding on a new write"
+)
 
 
 def _clean_env(root: str, **extra: str) -> Dict[str, str]:
@@ -318,7 +323,7 @@ class TestMcpFailures(unittest.TestCase):
                     ("ivik_source_put", {"id": "s1", "text": "x", "expected_revision": False}, "argument expected_revision must be an integer >= 0", True),
                     ("ivik_source_put", {"id": "s1", "text": "x", "expected_revision": None}, "argument expected_revision must be an integer >= 0", True),
                     # Type check takes precedence over source id check
-                    ("ivik_source_put", {"id": "bad/id", "text": 123}, "argument text must be a string", True),
+                    ("ivik_source_put", {"id": "bad/id", "text": 123, "expected_revision": 0}, "argument text must be a string", True),
                 ]
                 for tool, args, msg, is_mut in type_cases:
                     with self.subTest(tool=tool, args=args):
@@ -346,7 +351,7 @@ class TestMcpFailures(unittest.TestCase):
                                 "http_status": None,
                             },
                         )
-                        r_put = mcp.call_tool("ivik_source_put", {"id": bad_id, "text": "x"})
+                        r_put = mcp.call_tool("ivik_source_put", {"id": bad_id, "text": "x", "expected_revision": 0})
                         self.assertTrue(r_put["isError"])
                         self.assertEqual(
                             r_put["structuredContent"]["error"],
@@ -362,7 +367,7 @@ class TestMcpFailures(unittest.TestCase):
                 # Unpaired surrogate -> invalid_request before sending
                 raw_surrogate = (
                     b'{"jsonrpc":"2.0","id":9001,"method":"tools/call","params":'
-                    b'{"name":"ivik_source_put","arguments":{"id":"s1","text":"bad\\ud800text"}}}\n'
+                    b'{"name":"ivik_source_put","arguments":{"id":"s1","text":"bad\\ud800text","expected_revision":0}}}\n'
                 )
                 resp_sur = mcp.send_raw(raw_surrogate)["result"]
                 self.assertTrue(resp_sur["isError"])
@@ -408,7 +413,7 @@ class TestMcpFailures(unittest.TestCase):
                         "http_status": None,
                     },
                 )
-                r_absent_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1"})
+                r_absent_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1", "expected_revision": 0})
                 self.assertTrue(r_absent_put["isError"])
                 self.assertEqual(
                     r_absent_put["structuredContent"]["error"],
@@ -433,7 +438,7 @@ class TestMcpFailures(unittest.TestCase):
                         "http_status": None,
                     },
                 )
-                r_mode_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1"})
+                r_mode_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1", "expected_revision": 0})
                 self.assertEqual(
                     r_mode_put["structuredContent"]["error"],
                     {
@@ -447,7 +452,7 @@ class TestMcpFailures(unittest.TestCase):
 
                 # 3. Short token (< 32 chars) -> credentials 'insecure token file'
                 _write_token(tok_path, value="short_token", mode=0o600)
-                r_short_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1"})
+                r_short_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1", "expected_revision": 0})
                 self.assertEqual(
                     r_short_put["structuredContent"]["error"],
                     {
@@ -472,7 +477,7 @@ class TestMcpFailures(unittest.TestCase):
                         "http_status": 401,
                     },
                 )
-                r_wrong_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1"})
+                r_wrong_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "v1", "expected_revision": 0})
                 self.assertEqual(
                     r_wrong_put["structuredContent"]["error"],
                     {
@@ -596,13 +601,13 @@ class TestMcpFailures(unittest.TestCase):
             try:
                 mcp.initialize()
 
-                r_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hello"})
+                r_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hello", "expected_revision": 0})
                 self.assertTrue(r_put["isError"])
                 self.assertEqual(
                     r_put["structuredContent"]["error"],
                     {
                         "code": "outcome_unknown",
-                        "message": "outcome unknown: the change may have been applied; retry with identical arguments",
+                        "message": PUT_OUTCOME_UNKNOWN,
                         "origin": "adapter",
                         "http_status": None,
                         "mutation_outcome": "unknown",
@@ -640,7 +645,7 @@ class TestMcpFailures(unittest.TestCase):
 
             peer2 = _FakeUnixPeer(env["IVIK_V0_SOCKET"], return_500_unknown)
             try:
-                r_500 = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hello"})
+                r_500 = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hello", "expected_revision": 0})
                 self.assertTrue(r_500["isError"])
                 self.assertEqual(
                     r_500["structuredContent"]["error"],
@@ -702,7 +707,7 @@ class TestMcpFailures(unittest.TestCase):
                     r_timeout["structuredContent"]["error"],
                     {
                         "code": "outcome_unknown",
-                        "message": "outcome unknown: the change may have been applied; retry with identical arguments",
+                        "message": PUT_OUTCOME_UNKNOWN,
                         "origin": "adapter",
                         "http_status": None,
                         "mutation_outcome": "unknown",
@@ -874,13 +879,13 @@ class TestMcpFailures(unittest.TestCase):
                     },
                 )
 
-                r_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hi"})
+                r_put = mcp.call_tool("ivik_source_put", {"id": "s1", "text": "hi", "expected_revision": 0})
                 self.assertTrue(r_put["isError"])
                 self.assertEqual(
                     r_put["structuredContent"]["error"],
                     {
                         "code": "outcome_unknown",
-                        "message": "outcome unknown: the change may have been applied; retry with identical arguments",
+                        "message": PUT_OUTCOME_UNKNOWN,
                         "origin": "adapter",
                         "http_status": None,
                         "mutation_outcome": "unknown",
@@ -1215,7 +1220,10 @@ class TestMcpFailures(unittest.TestCase):
                 # Mutation tool against FIFO with no writer must also fail promptly with not_applied.
                 r_put_msg, elapsed_put = _bounded_request(
                     "tools/call",
-                    {"name": "ivik_source_put", "arguments": {"id": "s1", "text": "hi"}},
+                    {
+                        "name": "ivik_source_put",
+                        "arguments": {"id": "s1", "text": "hi", "expected_revision": 0},
+                    },
                 )
                 self.assertLess(elapsed_put, 2.0)
                 r_put = r_put_msg["result"]

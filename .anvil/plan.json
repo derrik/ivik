@@ -3,27 +3,19 @@
   "milestones": [
     {
       "id": "M1",
-      "title": "Working MCP adapter over the native API",
+      "title": "Safe, documented MCP source PUT contract",
       "tasks": [
         "T1",
         "T2"
-      ]
-    },
-    {
-      "id": "M2",
-      "title": "Safe failures, opt-in deletion and documentation",
-      "tasks": [
-        "T3",
-        "T4"
       ]
     }
   ],
   "tasks": [
     {
       "id": "T1",
-      "title": "MCP stdio protocol core and health tool",
+      "title": "Mandatory precondition and put outcome message",
       "kind": "implement",
-      "description": "Create ivik/v0/mcp.py (configuration, bounded line reader, JSON-RPC dispatch, lifecycle, tool table) and register 'mcp' in ivik/cli.py with a lazy import like serve. Read stdin as bytes with a bounded readline, and discard the rest of an oversized line. Write ASCII-escaped compact JSON plus LF to stdout and flush. Handle SIGTERM/SIGINT and BrokenPipeError without a traceback, also at interpreter exit. Create ivik/v0/mcp_client.py: one native exchange over the Unix socket, with the token file read and checked on each call, returning status and parsed body or a typed adapter failure (credentials, not connected, no complete response, timeout, too large, bad response). It may reuse pieces of ivik/v0/client.py, but the 'api' command must behave as before (its 600 s per-read timeout and path-bearing messages do not suit the adapter). Implement the shared result/error envelope and ivik_health, including the 503 unready case. Follow interface.usage exactly. Unit tests drive a real subprocess over pipes.",
+      "description": "In ivik/v0/mcp.py make expected_revision required for ivik_source_put, in both the ArgSpec table and the inputSchema 'required' list (order id, text, expected_revision). Keep the check order of validate_arguments. Give put its own outcome_unknown message, exactly as in interface.usage, in map_adapter_failure and in the unexpected-exception branch of tools/call; ivik_source_delete keeps the old message, so the shared is_mutation flag is not enough to choose the text. Do not add retries, lookups or envelope fields, and do not touch the service or store. Update the existing tests in test_v0_mcp_tools.py, test_v0_mcp_failures.py and test_v0_mcp_delete.py only where they omit expected_revision or assert the old put message or required list: supply a precondition so that each test still reaches the failure it is about (credentials, FIFO token, fake peers, 410 after delete, surrogates). Replace the omitted-precondition append case with a rejection. Add tests/unit/test_v0_mcp_write_safety.py, which uses real mcp and serve subprocesses, a small Unix-socket relay that forwards a request and drops the response, and recording peers. Cover creation and update races with the identical argument object, lost requests, timeouts and connection counts, and check store state through the native API.",
       "depends_on": [],
       "criteria": [
         "AC1",
@@ -31,86 +23,42 @@
         "AC3",
         "AC4",
         "AC5",
-        "AC6"
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC12"
       ],
       "commands": [
         "mcp"
       ],
       "files": [
         "ivik/v0/mcp.py",
-        "ivik/v0/mcp_client.py",
-        "ivik/cli.py",
-        "tests/unit/test_v0_mcp_protocol.py"
+        "tests/unit/test_v0_mcp_write_safety.py",
+        "tests/unit/test_v0_mcp_tools.py",
+        "tests/unit/test_v0_mcp_failures.py",
+        "tests/unit/test_v0_mcp_delete.py"
       ]
     },
     {
       "id": "T2",
-      "title": "Source, evidence and assessment tools",
+      "title": "Consistent guidance, operator docs and verification record",
       "kind": "implement",
-      "description": "Add ivik_source_list, ivik_source_get, ivik_evidence_search, ivik_assess and ivik_source_put to the tool table: schemas, annotations, descriptions and mapping to native requests. Percent-encode ids and query values; send bodies as UTF-8 JSON without ASCII escaping so text is not inflated towards IVIK_V0_MAX_BODY. Give the bundle a full nested inputSchema (scope, coverage, records, modality enum) following docs/v0-assessment.md, but leave validation of its contents to the service. Descriptions state that evidence is unassessed and a miss does not establish absence, that claims and complete coverage must not be invented, and that callers should pass expected_revision and retry ambiguous writes with identical arguments. Relay native errors with their code, message and status. Tests start a real 'serve' on a temporary store and compare each tool result with the equivalent native call.",
+      "description": "In ivik/v0/mcp.py set the ivik_source_put description, the expected_revision property description and the put part of INSTRUCTIONS to the exact texts in interface.usage. Keep idempotentHint true and replace its code comment with the actual reason. Update test_put_retry_guidance_and_spec_annotations. Revise docs/v0-mcp.md: tool table, conditional idempotency note, adapter error table with separate put and delete messages, retry rules, handoff and verification sections. Remove advice for an omitted expected_revision, 'refresh expected_revision after conflict', and claims that the old specification fixes the message or annotation. Explain that mutation_outcome describes only the current attempt; that a conflict does not prove an earlier ambiguous attempt never committed; that reading revision expected_revision+1 with ivik_source_get helps reconcile; that conflict can also mean a kind or observed-time conflict; and that restoring an older backup rewinds revision numbers, so preconditions from before the restore must not be replayed. List each superseded historical assertion and why. Extend tests/unit/test_v0_mcp_interop.py with a rejected put without expected_revision and an identical replay. Run all existing suites and record actual results. Try the SDK test in a temporary virtual environment outside the repository; if the SDK cannot be installed, record the test as unrun and give the exact command for the owner to rerun on Weaver.",
       "depends_on": [
         "T1"
       ],
       "criteria": [
-        "AC7",
-        "AC8",
-        "AC9",
-        "AC10",
-        "AC11",
-        "AC12",
-        "AC13"
+        "AC13",
+        "AC14"
       ],
       "files": [
         "ivik/v0/mcp.py",
-        "tests/unit/test_v0_mcp_tools.py"
-      ]
-    },
-    {
-      "id": "T3",
-      "title": "Failure mapping, bounds and isolation",
-      "kind": "implement",
-      "description": "Complete strict argument checking, credential failures, mutation_outcome, outcome_unknown for any put without a complete valid response, and the read-tool codes timeout, unavailable, response_too_large and bad_response. Enforce one monotonic deadline over connect, send and receive, not a per-read timeout; check Content-Length and count received bytes against IVIK_MCP_MAX_RESPONSE. If the service answers before the whole request was sent (413), read that answer. Never retry. An unexpected internal exception must not print a traceback or content; during a sent mutation it is outcome_unknown. Map unencodable text (unpaired surrogates) to invalid_request before sending. Test with a real serve, an externally held store lock, corrupted revision files and small fake Unix-socket peers (close early, hang, drip bytes, non-JSON, 500 unknown). Follow interface.usage exactly.",
-      "depends_on": [
-        "T2"
-      ],
-      "criteria": [
-        "AC14",
-        "AC15",
-        "AC16",
-        "AC17",
-        "AC18",
-        "AC19",
-        "AC20",
-        "AC21",
-        "AC22",
-        "AC23"
-      ],
-      "files": [
-        "ivik/v0/mcp.py",
-        "ivik/v0/mcp_client.py",
-        "tests/unit/test_v0_mcp_failures.py"
-      ]
-    },
-    {
-      "id": "T4",
-      "title": "Opt-in deletion, operator documentation and handoff",
-      "kind": "implement",
-      "description": "Add ivik_source_delete, present only when IVIK_MCP_ALLOW_DELETE=1. Write docs/v0-mcp.md: launching from a clean checkout, environment, a generic client configuration example (mcpServers JSON with command, args, absolute paths) independent of Workbench, tool and error tables, retry rules, why stdio and the standard library were chosen, supported MCP revisions and how they were checked, limitations (no 2026-07-28 revision, sequential calls, no cancellation, 8 MiB line limit, same-user trust, evidence may rebuild the disposable index), the client's authorization and confirmation duties (annotations are not enforcement), and a brief handoff for a later Workbench intent to register the adapter with Lisa. Link it from README.md and docs/v0-service.md. Add an interoperability test using the official 'mcp' Python SDK client that skips when the package is not installed. Run the full existing test suite and record actual passes, failures, skips and unavailable dependencies in docs/v0-mcp.md; do not claim checks that were not run.",
-      "depends_on": [
-        "T3"
-      ],
-      "criteria": [
-        "AC24",
-        "AC25",
-        "AC26"
-      ],
-      "files": [
-        "ivik/v0/mcp.py",
-        "tests/unit/test_v0_mcp_delete.py",
-        "tests/unit/test_v0_mcp_interop.py",
         "docs/v0-mcp.md",
-        "docs/v0-service.md",
-        "README.md"
+        "tests/unit/test_v0_mcp_tools.py",
+        "tests/unit/test_v0_mcp_interop.py"
       ]
     }
   ]

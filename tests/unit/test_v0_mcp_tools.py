@@ -182,7 +182,7 @@ class TestMcpTools(unittest.TestCase):
                     "ivik_assess": ({"bundle", "subject", "relation", "as_of"}, ["bundle", "subject", "relation"]),
                     "ivik_source_put": (
                         {"id", "text", "kind", "author", "observed", "effective", "expected_revision"},
-                        ["id", "text"],
+                        ["id", "text", "expected_revision"],
                     ),
                 }
 
@@ -805,23 +805,59 @@ class TestMcpTools(unittest.TestCase):
                 self.assertEqual((code, stderr), (0, b""))
 
     def test_put_retry_guidance_and_spec_annotations(self):
+        expected_put_desc = (
+            "Store a new source or append a revision to an existing source. "
+            "expected_revision is required: 0 for creation, or the current latest revision of an existing source. "
+            "The write applies only while the source is still at that revision, so an identical retry never appends "
+            "over a newer revision: it stores the text if nothing was written since, returns unchanged if that write "
+            "is already the latest revision, or fails with conflict. "
+            "A conflict means this attempt was not applied; it does not prove that an earlier attempt with an unknown "
+            "outcome never committed. "
+            "After a conflict, inspect the source with ivik_source_get and reconcile before deciding whether a new "
+            "write with a new expected_revision is appropriate. "
+            "The adapter never looks up expected_revision, changes arguments or retries."
+        )
+        expected_rev_desc = (
+            "Required precondition: 0 for creation, or the current latest revision of an existing source. "
+            "Keep it unchanged when retrying the same write."
+        )
+        expected_instructions_suffix = (
+            "Every ivik_source_put call requires expected_revision (0 for creation, or the current latest revision). "
+            "If its outcome is unknown, an identical retry with the same expected_revision never appends over a newer "
+            "revision; it may still fail with conflict. "
+            "A conflict rejects only the current attempt and does not prove that an earlier attempt never committed: "
+            "inspect the source with ivik_source_get and reconcile before deciding whether a new write with a new "
+            "expected_revision is appropriate."
+        )
+        forbidden_phrases = (
+            "strongly prefer",
+            "strongly recommended",
+            "was omitted",
+            "was supplied",
+            "without expected_revision",
+        )
         with tempfile.TemporaryDirectory(dir="/tmp") as root:
             env = _clean_env(root)
             mcp = _McpSession(env)
             try:
                 init = mcp.initialize()
                 instructions = init["instructions"]
-                self.assertIn("expected_revision", instructions)
-                self.assertIn("0 for creation", instructions.lower())
-                self.assertIn("reconcile", instructions.lower())
-                self.assertIn("ivik_source_get", instructions)
+                self.assertIn("a miss does not establish absence", instructions)
+                self.assertIn("use ivik_evidence_search instead", instructions)
+                self.assertTrue(
+                    instructions.endswith(
+                        "use ivik_evidence_search instead. " + expected_instructions_suffix
+                    ),
+                    instructions,
+                )
 
                 listed = mcp.list_tools()
                 by_name = {t["name"]: t for t in listed["tools"]}
                 put_tool = by_name["ivik_source_put"]
 
-                # Approved spec (.anvil/spec.json, AC7) keeps required=['id', 'text'] and idempotentHint=True.
-                self.assertEqual(put_tool["inputSchema"]["required"], ["id", "text"])
+                self.assertEqual(
+                    put_tool["inputSchema"]["required"], ["id", "text", "expected_revision"]
+                )
                 self.assertEqual(
                     put_tool["annotations"],
                     {
@@ -832,18 +868,18 @@ class TestMcpTools(unittest.TestCase):
                     },
                 )
 
-                # Tool and parameter descriptions accurately reflect conditional idempotency and retry safety.
-                put_desc = put_tool["description"]
-                self.assertIn("expected_revision", put_desc)
-                self.assertIn("0 for creation", put_desc.lower())
-                self.assertIn("not unconditionally idempotent", put_desc.lower())
-                self.assertIn("intervening", put_desc.lower())
-                self.assertIn("reconcile", put_desc.lower())
-                self.assertIn("ivik_source_get", put_desc)
+                # Tool and parameter descriptions match the conditional-precondition contract.
+                self.assertEqual(put_tool["description"], expected_put_desc)
+                rev_prop = put_tool["inputSchema"]["properties"]["expected_revision"]
+                self.assertEqual(rev_prop["type"], "integer")
+                self.assertEqual(rev_prop["minimum"], 0)
+                self.assertEqual(rev_prop["description"], expected_rev_desc)
 
-                rev_desc = put_tool["inputSchema"]["properties"]["expected_revision"]["description"]
-                self.assertIn("strongly recommended", rev_desc.lower())
-                self.assertIn("0 for creation", rev_desc.lower())
+                descriptor_lower = json.dumps(put_tool).lower()
+                instructions_lower = instructions.lower()
+                for phrase in forbidden_phrases:
+                    self.assertNotIn(phrase, instructions_lower)
+                    self.assertNotIn(phrase, descriptor_lower)
             finally:
                 code, stderr = mcp.close()
                 self.assertEqual((code, stderr), (0, b""))
@@ -921,10 +957,9 @@ class TestMcpTools(unittest.TestCase):
                 self.assertEqual(got_before["structuredContent"]["revision"], 3)
                 self.assertEqual(got_before["structuredContent"]["text"], "writer-b newer content")
 
-                # 2. Without expected_revision: blindly repeating Writer A's content after Writer B
-                #    appends a new revision (4) containing stale content, demonstrating why omitting
-                #    expected_revision requires reconciliation rather than blind retry.
-                r_stale_append = mcp.call_tool(
+                # 2. Without expected_revision: repeating Writer A's content is rejected before any
+                #    native request, so it cannot append stale content over Writer B.
+                r_omitted = mcp.call_tool(
                     "ivik_source_put",
                     {
                         "id": "doc",
@@ -932,14 +967,21 @@ class TestMcpTools(unittest.TestCase):
                         "observed": "2026-01-04T00:00:00Z",
                     },
                 )
-                self.assertFalse(r_stale_append["isError"])
-                self.assertEqual(r_stale_append["structuredContent"]["result"], "stored")
-                self.assertEqual(r_stale_append["structuredContent"]["revision"], 4)
+                self.assertTrue(r_omitted["isError"])
+                self.assertEqual(
+                    r_omitted["structuredContent"]["error"],
+                    {
+                        "code": "invalid_request",
+                        "message": "missing argument: expected_revision",
+                        "origin": "adapter",
+                        "http_status": None,
+                        "mutation_outcome": "not_applied",
+                    },
+                )
 
                 got_after = mcp.call_tool("ivik_source_get", {"id": "doc"})
                 self.assertFalse(got_after["isError"])
-                self.assertEqual(got_after["structuredContent"]["revision"], 4)
-                self.assertEqual(got_after["structuredContent"]["text"], "writer-a content")
+                self.assertEqual(got_after["structuredContent"], got_before["structuredContent"])
             finally:
                 code, stderr = mcp.close()
                 _stop_service(svc)

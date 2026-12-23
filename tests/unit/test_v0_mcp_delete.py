@@ -363,7 +363,7 @@ class TestMcpDeleteLifecycle(unittest.TestCase):
                     # Post-delete put -> deleted (410), mutation_outcome not_applied.
                     p = session.call_tool(
                         "ivik_source_put",
-                        {"id": "doc-del", "text": "cannot resurrect"},
+                        {"id": "doc-del", "text": "cannot resurrect", "expected_revision": 2},
                     )
                     self.assertTrue(p["isError"])
                     self.assertEqual(p["structuredContent"]["error"]["code"], "deleted")

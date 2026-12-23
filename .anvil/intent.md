@@ -1,47 +1,43 @@
-Approved intent mcp-adapter, revision 1 (approved by Derrik).
+Approved intent mcp-write-safety, revision 1 (approved by Derrik).
 
-Specification (intents/mcp-adapter.md):
+Specification (intents/mcp-write-safety.md):
 
 ---
-id: mcp-adapter
-title: IVIK V0 — Optional MCP adapter
-depends_on: service-readiness
+id: mcp-write-safety
+title: IVIK V0 — MCP write safety and retry contract correction
+depends_on: mcp-adapter
 ---
-# IVIK V0 — Optional MCP adapter
+# IVIK V0 — MCP write safety and retry contract correction
 
 ## Goal
 
-Make the independently deployed IVIK V0 knowledge service available to MCP-capable assistants through a small, optional adapter maintained in IVIK's own repository. Lisa/Workbench will be the first intended consumer, but the adapter must be usable by any compatible MCP client. IVIK owns the tool definitions and epistemic contract; clients should not need to reinterpret its native API.
+Correct the MCP adapter's write contract before autonomous assistants use it. PR #4 delivered the optional adapter and hardened credential loading, but its approved implementation specification required an unconditional idempotency annotation and retry message while allowing source PUT without a revision precondition. An intervening writer can make a blind replay without that precondition append stale knowledge. Documentation alone does not eliminate this risk.
 
-This increment is solely the adapter and its tests/documentation. The knowledge engine and native service remain independently usable without MCP. Installing and configuring the adapter on Weaver and integrating/evaluating Lisa are later operational and client-side work, not part of this intent.
+This corrective intent supersedes conflicting MCP PUT schema, annotation and retry requirements from the previous mcp-adapter intent and its generated acceptance contract. Preserve the historical approved intent and report; establish fresh acceptance criteria for this correction.
 
-Authoritative inputs:
-- Reviewed service baseline: https://github.com/derrik/ivik/commit/ef090698dd42cf3fd0cdbe8e8c79de7a7767be1e
-- Native service API and operator guide: docs/v0-service.md
-- Assessment contract: docs/v0-assessment.md
-- Prior intents: intents/service-readiness.md and intents/assessment-coverage.md
-- Deployment context: https://github.com/derrik/project-index/blob/main/intents/ivik-deployment.md (V0 is reported running on Weaver; final operational checks remain separate).
+Authoritative baseline: https://github.com/derrik/ivik/commit/406e271f11441ae5c6cedb7b96ce96f94cd12e7d
+Prior intent: intents/mcp-adapter.md
+Native contract: docs/v0-service.md
+Adapter contract: docs/v0-mcp.md
+Review: https://github.com/derrik/ivik/pull/4#pullrequestreview-6469794474
 
 ## Constraints
 
-- Keep the adapter a separately runnable, opt-in component of IVIK. Prefer local MCP stdio transport for client-launched use; no new network listener, automatic service installation, model calls, Workbench dependency or modification of Lisa's tools/personas. Justify the simplest compatible implementation, verify the relevant MCP protocol/SDK version, and keep any adapter dependencies isolated and reproducibly installable. The existing standard-library V0 runtime and CLI must continue to work without them.
-- Use the authenticated, versioned native HTTP/JSON API over its Unix-domain socket as the only knowledge access path. Do not read or modify the store directly, duplicate the retrieval/assessment engine, launch the service implicitly, or bypass authentication. Resolve endpoint and credential configuration locally; no tool parameter for host paths, tokens, arbitrary HTTP routes or shell commands.
-- Provide a small, well-described, namespaced MCP tool surface for source ingestion/revision, listing and historical reads, free-text evidence retrieval and explicit structured assessment; provide service health/availability and a carefully separated deletion capability. Map existing inputs and bounded limits faithfully. Prefer clear read-only versus mutation semantics, with deletion disabled by default or explicitly enabled through local configuration. Document client authorization/confirmation responsibilities; MCP annotations alone are not enforcement. Do not invent an agent permission framework or give the adapter wider access than the native service.
-- Preserve exact revision identity, provenance, line spans, temporal scope, budget/truncation and structured results. Evidence retrieval is unassessed; a search miss does not establish absence. Assessment requires a caller-supplied structured bundle and explicit scope; do not extract claims, fabricate complete coverage, turn missing evidence into unknown, or produce a confident natural-language answer. Preserve supported, conflict, unconfirmed, unknown and unassessed as distinct outcomes, and the corrected missing/stale/replacement coverage rules. Tool descriptions should guide a model toward retrieval when structured coverage cannot be justified.
-- Preserve native errors and mutation outcomes, including invalid input, unauthorized, conflict, deleted, corrupt, incomplete, busy, unavailable and uncertain commit outcomes. Never silently retry an ambiguous mutation with changed arguments or imply a failed commit did not happen; retain expected_revision and idempotent retry semantics. Bound request size, response size and call duration without silently truncating evidence or misrepresenting results. Use structured tool errors/results compatible with the selected MCP version.
-- Keep credentials and private knowledge out of logs, diagnostics, telemetry and protocol stdout except intended MCP result content. Use the existing same-user trust boundary and protected token file; do not log auth headers, raw queries, source content or assessment values. Keep stdout reserved for the MCP transport.
-- Validate against a temporary real V0 service with its own store/socket/token, plus isolated fixtures as appropriate. Do not access the live Weaver service, Alpha, personal knowledge, or automatically deploy anything. No retrieval optimization, API redesign, research experiments, Alpha migration, generic tool-discovery system or Lisa integration.
+- Require an explicit nonnegative integer expected_revision for every ivik_source_put call, including creation (0) and revision of an existing source (its current revision). Reject absent, null, boolean, negative or otherwise invalid preconditions before contacting the native service. Advertise the requirement in MCP input schema and tool instructions. Never infer, fetch or refresh a precondition on the caller's behalf.
+- Make the tool annotation, description, server instructions, error messages and operator documentation consistent with the actual conditional write guarantee. An identical replay with the same precondition must not append stale content after an intervening writer; it may return unchanged or a conflict according to the native contract. Do not suggest that a conflict proves the original ambiguous request never committed. Explain that the caller must inspect and reconcile current source state before deciding whether a new write with a new precondition is appropriate.
+- Preserve native mutation outcomes, including uncertain commits, and do not automatically retry or change arguments. Distinguish a rejected current attempt from uncertainty about an earlier attempt. Ensure any advice on ambiguous PUT outcomes is consistent with the mandatory precondition. Preserve deletion's existing opt-in policy and native retry semantics; this correction concerns source PUT, not a new revision precondition for DELETE.
+- Keep the native service API, CLI, data format, knowledge and assessment semantics, authentication, credential-loading hardening, local stdio transport and independent optional adapter unchanged except for the necessary MCP contract correction. No Workbench/Lisa integration, live deployment or new runtime dependency.
+- Update affected existing MCP tests only where they embody the intentionally superseded contract; retain unrelated regression coverage. Record which historical assertions were superseded and why. Preserve historical intent/review records. Let Anvil derive a new specification and independently authored acceptance tests from this intent rather than modifying previous hidden acceptance artifacts.
 
 ## Acceptance criteria
 
-- From a clean checkout, an operator can install or launch the optional adapter using documented configuration, with the core CLI/service still usable independently. A conforming MCP client can initialize, discover the documented tools and call them over the chosen transport; verify actual protocol interoperability, not only direct Python function calls.
-- Integration tests exercise the adapter against an isolated running V0 service: create and revise a source with expected_revision, read both historical and current versions, list sources, retrieve bounded evidence with provenance, and perform explicit structured assessments. Compare the structured outcomes to equivalent native API calls. Confirm missing/stale coverage stays unassessed, valid replacement coverage is recognized, and conflict and complete-scope unknown remain distinct. No-match evidence stays unassessed.
-- Test malformed/oversized input, missing or invalid credentials, unavailable service, corrupt source, conflict and ambiguous mutation failures. Preserve meaningful error categories without exposing local secrets or host paths. Demonstrate that credentials and endpoint configuration cannot be supplied or overridden by a tool caller.
-- Exercise configured deletion policy, including default denial/absence, explicit opt-in and deletion/idempotent retry through the native API. Ensure read-only operations never mutate knowledge. Confirm no arbitrary filesystem access or new listener.
-- Test protocol lifecycle, clean termination, concurrent or repeated calls where supported, bounded timeouts and response handling. Report limitations honestly. Include a client configuration example independent of Workbench and a brief handoff describing how a later Workbench intent can register the adapter with Lisa.
-- Independently authored acceptance tests and existing regression gates must pass where runnable. Report actual verification, baseline errors, unavailable dependencies and skipped tests; do not claim hidden acceptance reruns that did not occur.
+Demonstrate through actual MCP subprocess calls to isolated V0 instances:
+- Schema requires expected_revision; invalid or omitted preconditions produce a structured invalid_request/not_applied outcome, make no native request, and create no source or revision.
+- Creation and revision with valid preconditions work; identical replay of the latest committed write returns unchanged with the same revision.
+- Exact replay of writer A's original request after writer B commits a newer revision produces a conflict and leaves B's text, provenance and revision intact. Test the actual identical request, not a reconstructed request with a different timestamp or arguments. Exercise both creation and update cases as appropriate.
+- A lost response or timed-out mutation is reported as unknown rather than not_applied. Identical retry with the original precondition either converges safely or conflicts if another writer intervened; never overwrite the newer revision. Assert meaningful structured outcomes and authoritative store state, not just HTTP status.
+- Tool metadata and all retry/error guidance accurately express the guarantee; no contradictory unconditional advice or automatic refresh/retry. Existing read tools, assessment parity, deletion gating, privacy and FIFO credential-loading regressions remain intact.
+- Run fresh independent acceptance and runnable regression suites. Run the official MCP SDK interoperability test if available, using isolated test-only dependencies; otherwise report it as unrun and provide a command for the owner to rerun on Weaver. The prior successful SDK run was against the original PR #4 revision, not this corrected revision. Report all failures, baseline errors and skips accurately.
 
-## Success
-
-A reviewed, tested optional MCP adapter that exposes the existing IVIK V0 service contract faithfully, safely and without coupling IVIK to a particular assistant. The next step is an explicit Workbench integration and evaluation, not an automatic rollout. Leave architecture and task decomposition to Anvil.
+The deliverable is a safe, documented MCP PUT contract ready for a subsequent, separate Lisa integration intent. Leave implementation design and task decomposition to Anvil.
 

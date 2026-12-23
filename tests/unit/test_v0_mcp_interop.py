@@ -114,18 +114,46 @@ class TestMcpOfficialSdkInterop(unittest.TestCase):
                             health_body = json.loads(health.content[0].text)
                             self.assertEqual(health_body["status"], "ready")
 
-                            put_res = await session.call_tool(
+                            missing_rev = await session.call_tool(
                                 "ivik_source_put",
-                                {"id": "sdk-doc", "text": "hello from mcp sdk", "expected_revision": 0},
+                                {"id": "sdk-doc", "text": "hello from mcp sdk"},
                             )
+                            self.assertTrue(missing_rev.isError)
+                            missing_body = json.loads(missing_rev.content[0].text)
+                            self.assertEqual(
+                                missing_body["error"],
+                                {
+                                    "code": "invalid_request",
+                                    "message": "missing argument: expected_revision",
+                                    "origin": "adapter",
+                                    "http_status": None,
+                                    "mutation_outcome": "not_applied",
+                                },
+                            )
+
+                            put_args = {
+                                "id": "sdk-doc",
+                                "text": "hello from mcp sdk",
+                                "expected_revision": 0,
+                            }
+                            put_res = await session.call_tool("ivik_source_put", put_args)
                             self.assertFalse(put_res.isError)
                             put_body = json.loads(put_res.content[0].text)
                             self.assertEqual(put_body["result"], "stored")
+                            self.assertEqual(put_body["revision"], 1)
+
+                            replay_res = await session.call_tool("ivik_source_put", put_args)
+                            self.assertFalse(replay_res.isError)
+                            replay_body = json.loads(replay_res.content[0].text)
+                            self.assertEqual(replay_body["result"], "unchanged")
+                            self.assertEqual(replay_body["revision"], 1)
+                            self.assertEqual(replay_body["sha256"], put_body["sha256"])
 
                             get_res = await session.call_tool("ivik_source_get", {"id": "sdk-doc"})
                             self.assertFalse(get_res.isError)
                             get_body = json.loads(get_res.content[0].text)
                             self.assertEqual(get_body["text"], "hello from mcp sdk")
+                            self.assertEqual(get_body["revision"], 1)
 
                 asyncio.run(_exercise())
             finally:
