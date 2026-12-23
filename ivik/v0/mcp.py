@@ -150,7 +150,36 @@ def tool_error(
     }
 
 
-def map_adapter_failure(failure: AdapterFailure, *, is_mutation: bool = False) -> Dict[str, Any]:
+OUTCOME_UNKNOWN = "outcome unknown: the change may have been applied; retry with identical arguments"
+# Tools whose outcome_unknown advice differs from OUTCOME_UNKNOWN.
+OUTCOME_UNKNOWN_BY_TOOL = {
+    "ivik_source_put": (
+        "outcome unknown: the change may have been applied; "
+        "an identical retry with the same expected_revision cannot append over a newer revision; "
+        "if it conflicts, inspect and reconcile the current source before deciding on a new write"
+    ),
+}
+
+
+def outcome_unknown_error(tool_name: str) -> Dict[str, Any]:
+    """Error result for a mutation that may or may not have been applied."""
+    return tool_error(
+        "outcome_unknown",
+        OUTCOME_UNKNOWN_BY_TOOL.get(tool_name, OUTCOME_UNKNOWN),
+        origin="adapter",
+        http_status=None,
+        is_mutation=True,
+        mutation_outcome="unknown",
+    )
+
+
+def map_adapter_failure(
+    failure: AdapterFailure,
+    *,
+    mutation_tool: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Map a transport failure; ``mutation_tool`` names the calling tool if it changes the store."""
+    is_mutation = mutation_tool is not None
     if failure.kind == "credentials":
         return tool_error(
             "credentials",
@@ -169,15 +198,8 @@ def map_adapter_failure(failure: AdapterFailure, *, is_mutation: bool = False) -
             is_mutation=is_mutation,
             mutation_outcome="not_applied",
         )
-    if is_mutation:
-        return tool_error(
-            "outcome_unknown",
-            "outcome unknown: the change may have been applied; retry with identical arguments",
-            origin="adapter",
-            http_status=None,
-            is_mutation=True,
-            mutation_outcome="unknown",
-        )
+    if mutation_tool is not None:
+        return outcome_unknown_error(mutation_tool)
     code_map = {
         "timeout": ("timeout", "no response within the time limit"),
         "no_complete_response": ("unavailable", "no complete response from service"),
@@ -191,7 +213,7 @@ def map_adapter_failure(failure: AdapterFailure, *, is_mutation: bool = False) -
 def map_native_response(
     resp: NativeResponse,
     *,
-    is_mutation: bool = False,
+    mutation_tool: Optional[str] = None,
     allow_unready_503: bool = False,
 ) -> Dict[str, Any]:
     if 200 <= resp.status < 300:
@@ -205,11 +227,11 @@ def map_native_response(
             err["message"],
             origin="service",
             http_status=resp.status,
-            is_mutation=is_mutation,
+            is_mutation=mutation_tool is not None,
         )
     return map_adapter_failure(
         AdapterFailure("bad_response", "invalid response from service"),
-        is_mutation=is_mutation,
+        mutation_tool=mutation_tool,
     )
 
 
@@ -353,8 +375,8 @@ def _call_health(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=False)
-    return map_native_response(result, is_mutation=False, allow_unready_503=True)
+        return map_adapter_failure(result)
+    return map_native_response(result, allow_unready_503=True)
 
 
 def _call_source_list(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]:
@@ -368,8 +390,8 @@ def _call_source_list(arguments: Dict[str, Any], config: McpConfig) -> Dict[str,
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=False)
-    return map_native_response(result, is_mutation=False)
+        return map_adapter_failure(result)
+    return map_native_response(result)
 
 
 _SOURCE_GET_SPECS: Tuple[ArgSpec, ...] = (
@@ -395,8 +417,8 @@ def _call_source_get(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, 
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=False)
-    return map_native_response(result, is_mutation=False)
+        return map_adapter_failure(result)
+    return map_native_response(result)
 
 
 _EVIDENCE_SEARCH_SPECS: Tuple[ArgSpec, ...] = (
@@ -424,8 +446,8 @@ def _call_evidence_search(arguments: Dict[str, Any], config: McpConfig) -> Dict[
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=False)
-    return map_native_response(result, is_mutation=False)
+        return map_adapter_failure(result)
+    return map_native_response(result)
 
 
 _ASSESS_SPECS: Tuple[ArgSpec, ...] = (
@@ -455,8 +477,8 @@ def _call_assess(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, Any]
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=False)
-    return map_native_response(result, is_mutation=False)
+        return map_adapter_failure(result)
+    return map_native_response(result)
 
 
 _SOURCE_PUT_SPECS: Tuple[ArgSpec, ...] = (
@@ -466,7 +488,7 @@ _SOURCE_PUT_SPECS: Tuple[ArgSpec, ...] = (
     ArgSpec("author", _is_str, "a string"),
     ArgSpec("observed", _is_str, "a string"),
     ArgSpec("effective", _is_str, "a string"),
-    ArgSpec("expected_revision", _is_nonneg_int, "an integer >= 0"),
+    ArgSpec("expected_revision", _is_nonneg_int, "an integer >= 0", required=True),
 )
 
 
@@ -486,8 +508,8 @@ def _call_source_put(arguments: Dict[str, Any], config: McpConfig) -> Dict[str, 
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=True)
-    return map_native_response(result, is_mutation=True)
+        return map_adapter_failure(result, mutation_tool="ivik_source_put")
+    return map_native_response(result, mutation_tool="ivik_source_put")
 
 
 _SOURCE_DELETE_SPECS: Tuple[ArgSpec, ...] = (
@@ -513,8 +535,8 @@ def _call_source_delete(arguments: Dict[str, Any], config: McpConfig) -> Dict[st
         max_response=config.max_response,
     )
     if isinstance(result, AdapterFailure):
-        return map_adapter_failure(result, is_mutation=True)
-    return map_native_response(result, is_mutation=True)
+        return map_adapter_failure(result, mutation_tool="ivik_source_delete")
+    return map_native_response(result, mutation_tool="ivik_source_delete")
 
 
 _ASSESS_BUNDLE_SCHEMA: Dict[str, Any] = {
@@ -798,7 +820,7 @@ def build_tools(config: McpConfig) -> Dict[str, ToolSpec]:
                         ),
                     },
                 },
-                "required": ["id", "text"],
+                "required": ["id", "text", "expected_revision"],
                 "additionalProperties": False,
             },
             annotations={
@@ -991,14 +1013,7 @@ class McpServer:
             result = tool.handler(arguments, self.config)
         except Exception:
             if tool.is_mutation:
-                result = tool_error(
-                    "outcome_unknown",
-                    "outcome unknown: the change may have been applied; retry with identical arguments",
-                    origin="adapter",
-                    http_status=None,
-                    is_mutation=True,
-                    mutation_outcome="unknown",
-                )
+                result = outcome_unknown_error(name)
             else:
                 result = tool_error(
                     "bad_response",

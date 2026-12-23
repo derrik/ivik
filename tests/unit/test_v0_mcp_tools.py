@@ -182,7 +182,7 @@ class TestMcpTools(unittest.TestCase):
                     "ivik_assess": ({"bundle", "subject", "relation", "as_of"}, ["bundle", "subject", "relation"]),
                     "ivik_source_put": (
                         {"id", "text", "kind", "author", "observed", "effective", "expected_revision"},
-                        ["id", "text"],
+                        ["id", "text", "expected_revision"],
                     ),
                 }
 
@@ -820,8 +820,9 @@ class TestMcpTools(unittest.TestCase):
                 by_name = {t["name"]: t for t in listed["tools"]}
                 put_tool = by_name["ivik_source_put"]
 
-                # Approved spec (.anvil/spec.json, AC7) keeps required=['id', 'text'] and idempotentHint=True.
-                self.assertEqual(put_tool["inputSchema"]["required"], ["id", "text"])
+                self.assertEqual(
+                    put_tool["inputSchema"]["required"], ["id", "text", "expected_revision"]
+                )
                 self.assertEqual(
                     put_tool["annotations"],
                     {
@@ -921,10 +922,9 @@ class TestMcpTools(unittest.TestCase):
                 self.assertEqual(got_before["structuredContent"]["revision"], 3)
                 self.assertEqual(got_before["structuredContent"]["text"], "writer-b newer content")
 
-                # 2. Without expected_revision: blindly repeating Writer A's content after Writer B
-                #    appends a new revision (4) containing stale content, demonstrating why omitting
-                #    expected_revision requires reconciliation rather than blind retry.
-                r_stale_append = mcp.call_tool(
+                # 2. Without expected_revision: repeating Writer A's content is rejected before any
+                #    native request, so it cannot append stale content over Writer B.
+                r_omitted = mcp.call_tool(
                     "ivik_source_put",
                     {
                         "id": "doc",
@@ -932,14 +932,21 @@ class TestMcpTools(unittest.TestCase):
                         "observed": "2026-01-04T00:00:00Z",
                     },
                 )
-                self.assertFalse(r_stale_append["isError"])
-                self.assertEqual(r_stale_append["structuredContent"]["result"], "stored")
-                self.assertEqual(r_stale_append["structuredContent"]["revision"], 4)
+                self.assertTrue(r_omitted["isError"])
+                self.assertEqual(
+                    r_omitted["structuredContent"]["error"],
+                    {
+                        "code": "invalid_request",
+                        "message": "missing argument: expected_revision",
+                        "origin": "adapter",
+                        "http_status": None,
+                        "mutation_outcome": "not_applied",
+                    },
+                )
 
                 got_after = mcp.call_tool("ivik_source_get", {"id": "doc"})
                 self.assertFalse(got_after["isError"])
-                self.assertEqual(got_after["structuredContent"]["revision"], 4)
-                self.assertEqual(got_after["structuredContent"]["text"], "writer-a content")
+                self.assertEqual(got_after["structuredContent"], got_before["structuredContent"])
             finally:
                 code, stderr = mcp.close()
                 _stop_service(svc)
