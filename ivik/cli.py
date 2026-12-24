@@ -1662,6 +1662,25 @@ def _cmd_restore(args):
     ]
 
 
+def _cmd_snapshot(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.ops import snapshot
+    try:
+        return [snapshot()]
+    except (V0Error, OSError) as exc:
+        raise CLIError(str(exc))
+
+
+def _cmd_push_metrics(args):
+    from ivik.v0.errors import V0Error
+    from ivik.v0.ops import push_metrics
+    try:
+        line, healthy = push_metrics()
+    except V0Error as exc:
+        raise CLIError(str(exc))
+    return ([line], 0 if healthy else 1)
+
+
 def _cmd_serve(args):
     from ivik.v0.errors import V0Error
     from ivik.v0.service import serve
@@ -2181,6 +2200,12 @@ def build_parser():
     p = sub.add_parser("restore", help="restore a V0 store from a backup")
     p.add_argument("--from", dest="source", required=True)
     p.set_defaults(func=_cmd_restore)
+
+    p = sub.add_parser("snapshot", help="back up the V0 store into the backup folder and drop expired snapshots")
+    p.set_defaults(func=_cmd_snapshot)
+
+    p = sub.add_parser("push-metrics", help="send V0's metrics to the collector on this machine")
+    p.set_defaults(func=_cmd_push_metrics)
 
     p = sub.add_parser("bench", help="run an isolated synthetic benchmark of the V0 service")
     p.add_argument("--out", required=True)

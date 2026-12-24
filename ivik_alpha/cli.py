@@ -179,30 +179,6 @@ def cmd_stop(args, cfg, client):
     return 0 if stopped else 1
 
 
-def cmd_install(args, cfg, client):
-    """Write the user unit and the launcher symlink (does not start or
-    enable anything)."""
-    venv_py = sys.executable
-    os.makedirs(os.path.dirname(UNIT_PATH), exist_ok=True)
-    tpl = open(os.path.join(REPO, "ivik_alpha", "deploy", UNIT)).read()
-    unit = tpl.replace("@PYTHON@", venv_py).replace("@REPO@", REPO)
-    with open(UNIT_PATH, "w") as f:
-        f.write(unit)
-    _systemctl("daemon-reload")
-    link = os.path.join(config.HOME, ".local", "bin", "ivik-alpha")
-    os.makedirs(os.path.dirname(link), exist_ok=True)
-    target = os.path.join(REPO, "ivik_alpha", "scripts", "ivik-alpha")
-    if os.path.islink(link) or not os.path.exists(link):
-        if os.path.islink(link):
-            os.remove(link)
-        os.symlink(target, link)
-    config.read_token(cfg, create=True)
-    emit(args, {"ok": True, "result": {"unit": UNIT_PATH, "launcher": link,
-                                       "python": venv_py}},
-         lambda p: print("installed %s and %s" % (UNIT_PATH, link)))
-    return 0
-
-
 # -- knowledge commands -------------------------------------------------------
 def cmd_add(args, cfg, client):
     if args.file:
@@ -424,7 +400,6 @@ def parser():
     p.add_argument("--timeout", type=float, default=180)
     cmd("stop", cmd_stop, "stop the service (idempotent)")
     cmd("status", cmd_status, "service, store and backend status")
-    cmd("install", cmd_install, "write the systemd user unit and launcher")
     p = cmd("add", cmd_add, "add or revise a memory")
     p.add_argument("text", nargs="?")
     p.add_argument("--file", help="JSON lines of memories ('-' for stdin)")

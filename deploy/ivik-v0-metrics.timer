@@ -1,0 +1,10 @@
+[Unit]
+Description=IVIK V0 metrics to the local collector
+
+[Timer]
+OnActiveSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

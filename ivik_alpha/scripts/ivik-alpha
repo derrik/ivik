@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Launcher: resolves the repo from this script's real path.
+# Launcher: resolves the repo or release from this script's real path.
 set -euo pipefail
 here="$(dirname "$(readlink -f "$0")")"
 repo="$(dirname "$(dirname "$here")")"
-py="${IVIK_ALPHA_PYTHON:-$HOME/.local/share/ivik-alpha/venv/bin/python}"
+py="${IVIK_ALPHA_PYTHON:-$repo/venv/bin/python}"  # a release brings its own environment
+[ -x "$py" ] || py="$HOME/.local/share/ivik-alpha/venv/bin/python"
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m ivik_alpha.cli "$@"

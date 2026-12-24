@@ -1,0 +1,10 @@
+[Unit]
+Description=IVIK V0 daily snapshot
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
