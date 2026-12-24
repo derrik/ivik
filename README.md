@@ -37,6 +37,28 @@ are portable; candidate execution requires Linux x86_64 with Landlock ABI 6+
 and seccomp. Execution fails closed if the OS boundary cannot be established.
 Ripgrep is optional; the grep candidate retains its Python fallback.
 
+## Services
+
+Two services keep knowledge on this machine. Neither is reachable from the network.
+
+| Service | What it is |
+|---|---|
+| **IVIK V0** (`ivik-v0.service`) | The knowledge service: versioned sources, evidence search and scoped assessments over a Unix socket. [Operator guide](docs/v0-service.md). An optional [MCP adapter](docs/v0-mcp.md) gives assistants access to it. |
+| **IVIK Alpha** (`ivik-alpha.service`) | The research demonstrator with a local reader model. [Guide](ivik_alpha/README.md). |
+
+They run from a pinned release of `main`, never from a checkout, so editing or switching branches here
+does not affect them:
+
+```bash
+scripts/deploy.sh            # deploy the newest commit on origin/main
+scripts/deploy.sh COMMIT     # deploy that commit; also how to roll back
+```
+
+The script tests V0, builds a release in `~/.local/lib/ivik/`, takes a V0 snapshot, installs the units
+in [`deploy/`](deploy/), and restarts the services. If one of them isn't ready within two minutes, it
+puts the previous release back. It needs [`uv`](https://docs.astral.sh/uv/), and Alpha also needs
+[its model](ivik_alpha/README.md#install). Two timers run beside V0: a daily snapshot and its metrics.
+
 ## Usage
 
 ```bash

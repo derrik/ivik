@@ -6,7 +6,7 @@ procedures for the IVIK V0 local knowledge service (`python3 ivik.py serve`).
 For the optional stdio Model Context Protocol adapter (`python3 ivik.py mcp`)
 that fronts this API, see [docs/v0-mcp.md](v0-mcp.md).
 
-Nothing in this repository is installed or deployed automatically.
+Merging deploys nothing. `scripts/deploy.sh` installs a release when someone runs it ([7.1](#71-install-systemd-user-service)).
 
 ## 1. Design & Transport / Storage Choices
 
@@ -229,23 +229,24 @@ Paths are kept completely separate from IVIK Alpha:
 - Runtime socket & optional metrics file: `%t/ivik-v0/` (`$XDG_RUNTIME_DIR/ivik-v0/`)
 
 ```bash
-mkdir -p ~/.config/systemd/user ~/.config/ivik-v0
-cp deploy/ivik-v0.service ~/.config/systemd/user/ivik-v0.service
-cp deploy/ivik-v0.env.example ~/.config/ivik-v0/env
-chmod 0600 ~/.config/ivik-v0/env
-
-# Edit ~/.config/systemd/user/ivik-v0.service if the checkout is not at ~/ivik.
-systemctl --user daemon-reload
-systemctl --user enable --now ivik-v0.service
+scripts/deploy.sh
 ```
 
-Verify startup:
+This builds `~/.local/lib/ivik/release-<commit>/` from the newest commit on
+`origin/main`, points `~/.local/lib/ivik/current` at it, installs the units from
+`deploy/` and starts them. It also installs IVIK Alpha, which shares the release.
+Each service resolves `current` once, when it starts, so it never mixes two
+releases. Settings that differ from the unit's go in `~/.config/ivik-v0/env`
+(mode `0600`; see `deploy/ivik-v0.env.example`).
+
+The commands below run from a release and need the service's paths:
 
 ```bash
-systemctl --user status ivik-v0.service
-IVIK_V0_SOCKET="$XDG_RUNTIME_DIR/ivik-v0/ivik-v0.sock" \
-IVIK_V0_TOKEN_FILE="$HOME/.local/share/ivik-v0/token" \
-  python3 ivik.py api GET /v1/health/ready
+cd ~/.local/lib/ivik/current
+export IVIK_V0_STORE="$HOME/.local/share/ivik-v0/store"
+export IVIK_V0_SOCKET="$XDG_RUNTIME_DIR/ivik-v0/ivik-v0.sock"
+export IVIK_V0_TOKEN_FILE="$HOME/.local/share/ivik-v0/token"
+python3 ivik.py api GET /v1/health/ready
 ```
 
 ### 7.2 Stop, Start & Graceful Drain
@@ -286,6 +287,14 @@ IVIK_V0_STORE="$HOME/.local/share/ivik-v0/store" \
 Expected output: `BACKUP sources=<N> revisions=<M> deleted=<D>`.
 `backup` can safely run while `serve` is live (it coordinates via `flock(2)`).
 It refuses to back up a corrupt or incomplete store (`store not healthy`).
+
+**Daily snapshots.** `ivik-v0-backup.timer` runs `python3 ivik.py snapshot` every
+night. It puts a backup and a manifest with its hashes in
+`~/.local/share/ivik-v0-backups/ivik-v0-<time>/` (or `IVIK_V0_BACKUPS`), then keeps
+the newest snapshot of each of the last seven days that have one. It leaves
+everything else in that folder alone. The backup itself is in the snapshot's
+`snapshot/` folder, which is what `restore --from` takes. Snapshots are on the same
+disk as the store.
 
 ### 7.5 Restore
 
@@ -341,21 +350,18 @@ backup was taken.
 
 ### 7.7 Upgrade & Rollback
 
-**Upgrade:**
-1. Take a fresh backup (`python3 ivik.py backup --out ...`).
-2. `git pull` (or deploy the new checkout) and run unit/smoke tests.
-3. If `deploy/ivik-v0.service` changed, update `~/.config/systemd/user/ivik-v0.service`
-   and run `systemctl --user daemon-reload`.
-4. `systemctl --user restart ivik-v0.service`.
-5. Verify `/v1/health/ready` and `/v1/check`.
+**Upgrade:** `scripts/deploy.sh`. It runs V0's tests, takes a snapshot, switches,
+restarts what was running, and waits up to two minutes for each service to be ready.
+A service you had stopped stays stopped. If one isn't ready, the previous release and
+units come back by themselves.
 
-**Rollback:**
-1. `systemctl --user stop ivik-v0.service`.
-2. Check out the previous git revision (and revert unit file if changed).
-3. Because the V0 on-disk format is unchanged, existing stores remain readable;
-   if data rollback is also required, move the current store aside and
-   `restore --from` the pre-upgrade backup.
-4. `systemctl --user start ivik-v0.service` and verify `/v1/health/ready`.
+**Rollback:** `scripts/deploy.sh COMMIT`, with an earlier commit on `main`. A release
+that was already built is reused, so this takes seconds. If V0 is too broken to take
+a snapshot, add `NO_SNAPSHOT=1`.
+
+Neither touches stored data. The V0 on-disk format is unchanged, so existing stores
+remain readable. If the data must go back too, stop the service, move the store aside
+and `restore --from` the snapshot taken before the upgrade.
 
 ## 8. Observability
 
@@ -410,11 +416,17 @@ Exposed metrics (both via `GET /v1/metrics` and `IVIK_V0_METRICS_FILE`):
 - `ivik_v0_index_builds_total` (counter)
 - `ivik_v0_index_build_seconds_total` (counter)
 
-When `IVIK_V0_METRICS_FILE` is set in `~/.config/ivik-v0/env`, `serve`
+When `IVIK_V0_METRICS_FILE` is set, as it is in the installed unit, `serve`
 atomically writes the Prometheus text exposition file via a temp file +
 `os.replace()` at startup, after every request, and on shutdown (write
 failures are ignored so telemetry faults never break requests).
 
+- **Local OTLP collector (installed by default):** `ivik-v0-metrics.timer` runs
+  `python3 ivik.py push-metrics` every minute. It sends the metrics above to
+  `http://127.0.0.1:4318`, or to `OTEL_EXPORTER_OTLP_ENDPOINT`, which must also be on
+  this machine. Only the names and labels listed in `ivik/v0/ops.py` leave. It adds
+  `ivik_v0_metrics_age_seconds`, which grows when V0 stops, and
+  `ivik_v0_backup_age_seconds`, the age of the newest snapshot.
 - **`node_exporter` textfile collector:** Set `IVIK_V0_METRICS_FILE` to a
   `*.prom` file in a directory readable by `node_exporter` (for example
   `/var/lib/node_exporter/textfile_collector/ivik_v0.prom` or a dedicated
@@ -422,11 +434,8 @@ failures are ignored so telemetry faults never break requests).
   creates files as `0600`; if `node_exporter` runs as a different user, run a
   user-level collector or copy/expose via an OTel Collector running under the
   same user.
-- **OpenTelemetry Collector -> Prometheus / Grafana:** Because V0 ships no
-  bundled OTLP exporter, run an OTel Collector as the same user (or scrape
-  `GET /v1/metrics` via a local Unix-socket proxy / read the textfile) and
-  export via `prometheusremotewrite` or a `prometheus` scrape endpoint to
-  Prometheus, then build Grafana panels on request rate, error outcomes,
+- **Prometheus / Grafana:** have the collector export to Prometheus, then
+  build Grafana panels on request rate, error outcomes,
   p95/p99 `ivik_v0_request_duration_seconds`, `ivik_v0_store_healthy`, and
   `ivik_v0_index_build_seconds_total`.
 
@@ -440,7 +449,7 @@ failures are ignored so telemetry faults never break requests).
 - [ ] `UMask=0077` and `Restart=on-failure` present in
       `~/.config/systemd/user/ivik-v0.service`.
 - [ ] `~/.config/ivik-v0/env` has mode `0600` (if used).
-- [ ] `systemctl --user enable --now ivik-v0.service` succeeds and
+- [ ] `scripts/deploy.sh` succeeds and
       `journalctl --user -u ivik-v0.service` shows clean JSON logs with no
       startup errors.
 - [ ] Token file (`~/.local/share/ivik-v0/token`) and socket
@@ -449,7 +458,7 @@ failures are ignored so telemetry faults never break requests).
 - [ ] `GET /v1/health/live` returns `200 {"status":"live"}` and
       `GET /v1/health/ready` returns `200` with `"store":"ok"`.
 - [ ] Unauthenticated request returns `401 unauthorized`.
-- [ ] Scheduled `python3 ivik.py backup --out <dir>` tested and verified with
-      a dry-run `restore --from <dir>` into a temporary directory.
-- [ ] Optional: `journald` -> Loki and `IVIK_V0_METRICS_FILE` ->
-      `node_exporter`/OTel -> Prometheus/Grafana verified end-to-end.
+- [ ] `systemctl --user start ivik-v0-backup.service` succeeds, and
+      `restore --from <snapshot>/snapshot` works into a temporary directory.
+- [ ] Optional: `journald` -> Loki and `ivik-v0-metrics.timer` -> OTel ->
+      Prometheus/Grafana verified end-to-end.

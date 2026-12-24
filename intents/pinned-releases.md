@@ -4,7 +4,7 @@ title: Run IVIK's services from pinned releases
 ---
 # Run IVIK's services from pinned releases
 
-Proposed. Nothing changes until Derrik approves this plan.
+Approved on 2026-12-23. The code is in place. Weaver still has to be switched over (steps 3 to 5).
 
 ## Goal
 

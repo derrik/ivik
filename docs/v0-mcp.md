@@ -4,7 +4,9 @@ This document describes `python3 ivik.py mcp`: an optional, separately launched
 Model Context Protocol (MCP) server over stdio that exposes IVIK V0's local
 knowledge API (`serve`) to MCP-compatible clients.
 
-Nothing in this repository is installed, registered, or deployed automatically.
+Merging deploys nothing, and nothing registers the adapter with a client. On a host
+where `scripts/deploy.sh` has installed IVIK, clients should start the adapter from the
+deployed release, `~/.local/lib/ivik/current/ivik.py`, and not from a checkout.
 
 ## 1. Launching from a Clean Checkout
 

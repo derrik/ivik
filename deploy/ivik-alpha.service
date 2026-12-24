@@ -1,14 +1,15 @@
+# Installed by scripts/deploy.sh.
 [Unit]
 Description=IVIK Alpha memory service (CPU-only, loopback)
 After=default.target
 
 [Service]
 Type=simple
-WorkingDirectory=@REPO@
-Environment=PYTHONPATH=@REPO@
+WorkingDirectory=%h/.local/lib/ivik/current
 Environment=CUDA_VISIBLE_DEVICES=
 Environment=PYTHONUNBUFFERED=1
-ExecStart=@PYTHON@ -m ivik_alpha.service
+# pwd -P: stay on the release that was current at start.
+ExecStart=/bin/sh -c 'exec "$(pwd -P)/venv/bin/python" -m ivik_alpha.service'
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=30

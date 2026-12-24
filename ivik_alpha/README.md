@@ -99,26 +99,23 @@ Then:
 ## Install
 
 ```sh
-# 1. CPU-only environment (about 1 GB; does not touch any other venv)
-uv venv --python 3.12 ~/.local/share/ivik-alpha/venv
-VIRTUAL_ENV=~/.local/share/ivik-alpha/venv uv pip install \
-    --index-url https://download.pytorch.org/whl/cpu "torch==2.14.1+cpu"
-VIRTUAL_ENV=~/.local/share/ivik-alpha/venv uv pip install \
-    "transformers==5.25.1" safetensors pytest \
-    "opentelemetry-sdk==1.46.1" "opentelemetry-exporter-otlp-proto-http==1.46.1"
-
-# 2. The model (already present on Weaver from Experiment 006.6)
+# 1. The model (already present on Weaver from Experiment 006.6)
 ls ~/.local/share/ivik/exp0066/models/qwen3-4b-instruct-2507
 
-# 3. Unit file + launcher (~/.local/bin/ivik-alpha); starts nothing
-PYTHONPATH=~/Code/ivik ~/.local/share/ivik-alpha/venv/bin/python \
-    -m ivik_alpha.cli install
-
-# 4. Start (idempotent); --wait-ready waits for the reader (~20 s)
-ivik-alpha start --wait-ready
+# 2. Deploy: environment, unit and the ivik-alpha command, then start it
+scripts/deploy.sh
 ivik-alpha doctor
-# optional: start at login/boot
-systemctl --user enable ivik-alpha
+```
+
+`scripts/deploy.sh`, in the repository's root, installs a pinned release of `main` together with
+IVIK V0. The release has its own CPU-only environment, with the exact versions in
+`deploy/alpha-requirements.lock`. The service and the `ivik-alpha` command use that release, not a
+checkout. Research and tests from a checkout keep using `~/.local/share/ivik-alpha/venv`; to recreate it:
+
+```sh
+uv venv --python 3.12 ~/.local/share/ivik-alpha/venv
+uv pip sync --python ~/.local/share/ivik-alpha/venv/bin/python --index https://download.pytorch.org/whl/cpu \
+    --index-strategy unsafe-best-match deploy/alpha-requirements.lock
 ```
 
 ## Operate
