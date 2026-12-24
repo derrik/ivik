@@ -317,6 +317,7 @@ class SourceTests(ServiceCase):
                     after.append({hit["source"] for hit in got["hits"]})
                     if len(after) == 3:
                         return after
+                time.sleep(0.02)  # nonstop queries can keep the delete from ever getting the lock
 
         with ThreadPoolExecutor(4) as pool:
             futures = [pool.submit(query) for _ in range(4)]

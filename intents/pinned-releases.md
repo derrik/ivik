@@ -4,7 +4,7 @@ title: Run IVIK's services from pinned releases
 ---
 # Run IVIK's services from pinned releases
 
-Approved on 2026-12-23. The code is in place. Weaver still has to be switched over (steps 3 to 5).
+Done. Approved, built and switched over on Weaver on 2026-12-23. Both stores are unchanged, and every acceptance criterion below has been checked.
 
 ## Goal
 
