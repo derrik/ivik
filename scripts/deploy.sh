@@ -19,6 +19,7 @@ bin="$HOME/.local/bin"
 units="$HOME/.config/systemd/user"
 services=(ivik-v0.service ivik-alpha.service)
 timers=(ivik-v0-backup.timer ivik-v0-metrics.timer)
+python=3.12.16 # for Alpha; deploy/alpha-requirements.lock was made for 3.12
 command -v uv >/dev/null || die "uv not found"
 
 mkdir -p "$lib" "$bin" "$units"
@@ -48,7 +49,9 @@ build() {
     die "tests failed"
   rm -rf "$tmp/test"
   echo "building Alpha's environment" >&2
-  uv venv --quiet --relocatable --python /usr/bin/python3 "$tmp/venv"
+  # uv's own Python, not Ubuntu's: the 26.04 upgrade moved /usr/bin/python3 to 3.14 and left the
+  # deployed environment, whose packages were for 3.12, without any of them.
+  uv venv --quiet --relocatable --managed-python --python "$python" "$tmp/venv"
   uv pip sync --quiet --python "$tmp/venv/bin/python" --index https://download.pytorch.org/whl/cpu \
     --index-strategy unsafe-best-match "$tmp/deploy/alpha-requirements.lock"
   (cd "$tmp" && CUDA_VISIBLE_DEVICES='' venv/bin/python -c 'import ivik_alpha.cli, ivik_alpha.neural, ivik_alpha.reader, ivik_alpha.service') ||
